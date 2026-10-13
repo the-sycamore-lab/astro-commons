@@ -16,5 +16,6 @@
         "github.vscode-github-actions"
       ]
     }
-  }
+  },
+  "postCreateCommand": "npm install --frozen-lockfile --no-audit --prefer-offline"
 }
