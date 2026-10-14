@@ -1,0 +1,18 @@
+---
+/** Financing callout. Toggle with site.financing.enabled. */
+import { site } from '../../config/site';
+import Icon from '../ui/icon.astro';
+const f = site.financing;
+---
+{f.enabled && (
+  <section class="border-y border-base-300 bg-base-100">
+    <div class="wrap flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:gap-8">
+      <Icon name="dollar" size={44} class="shrink-0 text-primary" />
+      <div class="flex-1">
+        <h2 class="font-display text-2xl">{f.headline}</h2>
+        <p class="text-base-content/75">{f.body}</p>
+      </div>
+      <a href="/contact#request" class="btn btn-outline">Ask about financing</a>
+    </div>
+  </section>
+)}

@@ -1,0 +1,24 @@
+---
+/** Maintenance plan promo (e.g. "Care Club"). Toggle with site.membership.enabled. */
+import { site } from '../../config/site';
+import Icon from '../ui/icon.astro';
+const m = site.membership;
+---
+{m.enabled && (
+  <section class="section bg-neutral text-neutral-content">
+    <div class="wrap grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2 class="font-display text-4xl sm:text-5xl">{m.name}</h2>
+        <p class="mt-4 max-w-lg text-lg text-neutral-content/80">Catch small problems before they turn into a flooded basement. One yearly visit, and you skip the line whenever something goes wrong.</p>
+        <p class="mt-6 font-display text-5xl text-secondary">{m.price}</p>
+        <p class="text-sm text-neutral-content/70">Cancel any time.</p>
+      </div>
+      <div class="rounded-box bg-base-100 p-6 text-base-content sm:p-8">
+        <ul class="space-y-3">
+          {m.perks.map((p) => <li class="flex gap-3"><Icon name="check" class="shrink-0 text-success" />{p}</li>)}
+        </ul>
+        <a href="/contact#request" class="btn btn-primary mt-6 w-full">Join the {m.name}</a>
+      </div>
+    </div>
+  </section>
+)}

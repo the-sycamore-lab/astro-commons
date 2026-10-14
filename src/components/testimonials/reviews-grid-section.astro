@@ -1,0 +1,29 @@
+---
+/** Reviews variant: masonry-style wall of review cards with source and service. */
+import { site } from '../../config/site';
+import Stars from '../ui/stars.astro';
+import SectionHeading from '../ui/section-heading.astro';
+import { loadReviews, formatDate, type ReviewsProps } from './review-query';
+
+type Props = ReviewsProps;
+const { title = 'What neighbors say', ...query } = Astro.props;
+const reviews = await loadReviews(query);
+---
+<section class="section bg-base-200">
+  <div class="wrap">
+    <SectionHeading title={title} intro={`${site.stats.rating} average from ${site.stats.reviewCount.toLocaleString()} reviews on ${site.stats.reviewSource}.`} />
+    <div class="columns-1 gap-6 sm:columns-2 lg:columns-3">
+      {reviews.map((r) => (
+        <figure class="mb-6 break-inside-avoid rounded-box bg-base-100 p-6">
+          <Stars rating={r.data.rating} />
+          <blockquote class="mt-3 text-lg leading-relaxed">{r.data.body}</blockquote>
+          <figcaption class="mt-4 text-sm text-base-content/70">
+            <strong class="text-base-content">{r.data.author}</strong>, {r.data.location}
+            <br />{r.data.service && `${r.data.service}, `}{formatDate(r.data.date)} on {r.data.source}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    {site.pages.reviews && <p><a href="/reviews" class="link font-semibold">Read more reviews</a></p>}
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+/** Service-area list with optional map. */
+import { getCollection } from 'astro:content';
+import { site } from '../../config/site';
+import SectionHeading from '../ui/section-heading.astro';
+import Icon from '../ui/icon.astro';
+interface Props {
+  title?: string;
+  showMap?: boolean;
+}
+const { title = `Plumbers across ${site.contact.address.city} and nearby`, showMap = true } = Astro.props;
+const areas = await getCollection('areas');
+---
+<section class="section">
+  <div class:list={['wrap grid gap-10', showMap && 'lg:grid-cols-2']}>
+    <div>
+      <SectionHeading title={title} intro="Don’t see your town? Call us. If we can reach you within the hour, we’ll come." />
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+        {areas.map((a) => (
+          <li>
+            <a href={`/service-areas/${a.id}`} class="flex items-center gap-2 hover:text-primary hover:underline">
+              <Icon name="pin" size={18} class="shrink-0 text-primary" />{a.data.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    {showMap && (
+      <iframe
+        title={`Map of the ${site.name} service area`}
+        src={site.contact.mapEmbed}
+        class="min-h-80 w-full rounded-box border border-base-300"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    )}
+  </div>
+</section>

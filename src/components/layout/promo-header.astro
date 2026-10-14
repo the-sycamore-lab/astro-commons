@@ -1,0 +1,36 @@
+---
+/**
+ * Header variant: promo strip above a single sticky row.
+ * The strip pushes the top offer (first entry in src/data/specials.json).
+ * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
+ */
+import { getCollection } from 'astro:content';
+import { site } from '../../config/site';
+import Logo from '../ui/logo.astro';
+import CallButton from '../ui/call-button.astro';
+import NavLinks from './nav-links.astro';
+import MobileNav from './mobile-nav.astro';
+import ThemeToggle from '../ui/theme-toggle.astro';
+
+const [offer] = await getCollection('specials');
+---
+{offer && site.pages.specials && (
+  <a href="/specials" class="block bg-secondary text-secondary-content">
+    <p class="wrap py-2 text-center text-sm">
+      <strong class="font-semibold">{offer.data.amount} {offer.data.title.toLowerCase()}.</strong>{" "}
+      <span class="underline underline-offset-4">See all specials</span>
+    </p>
+  </a>
+)}
+<header class="sticky top-0 z-30 border-b border-base-300 bg-base-100/95 backdrop-blur">
+  <div class="wrap flex items-center justify-between gap-4 py-3">
+    <Logo />
+    <NavLinks />
+    <div class="flex items-center gap-2">
+      <ThemeToggle />
+      <CallButton class="btn-primary hidden sm:inline-flex" />
+      <CallButton class="btn-primary btn-square sm:hidden" label="" />
+      <MobileNav />
+    </div>
+  </div>
+</header>

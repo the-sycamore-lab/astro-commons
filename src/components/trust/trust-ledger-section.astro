@@ -1,0 +1,25 @@
+---
+/** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
+import { site, yearsInBusiness } from '../../config/site';
+const figures = [
+  { value: String(site.founded), label: 'Year founded' },
+  { value: site.stats.jobsCompleted, label: 'Jobs completed' },
+  { value: String(site.stats.technicians), label: 'Licensed plumbers on staff' },
+  { value: `${site.stats.rating}/5`, label: `Average of ${site.stats.reviewCount.toLocaleString()} reviews` },
+];
+---
+<section class="bg-neutral text-neutral-content" aria-label="Company facts">
+  <div class="wrap py-10">
+    <dl class="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
+      {figures.map((f) => (
+        <div class="flex flex-col border-l border-neutral-content/25 pl-4">
+          <dt class="text-sm text-neutral-content/70">{f.label}</dt>
+          <dd class="order-first font-display text-4xl sm:text-5xl">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-8 text-sm text-neutral-content/70">
+      {site.credentials.license}. {site.credentials.insured}. Member of {site.affiliations.join(', ')}. Family-owned for {yearsInBusiness} years.
+    </p>
+  </div>
+</section>

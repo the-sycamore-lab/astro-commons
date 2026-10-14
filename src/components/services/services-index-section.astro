@@ -1,0 +1,25 @@
+---
+/** Services variant: large typographic list, one row per service with its warning signs. */
+import SectionHeading from '../ui/section-heading.astro';
+import { loadServices, type ServicesProps } from './service-query';
+
+type Props = ServicesProps;
+const { title = 'Services', intro, ...query } = Astro.props;
+const services = await loadServices(query);
+---
+<section class="section">
+  <div class="wrap">
+    <SectionHeading title={title} intro={intro} />
+    <ul class="border-t-2 border-base-content">
+      {services.map((s) => (
+        <li class="border-b border-base-300">
+          <a href={`/services/${s.id}`} class="group grid gap-2 py-6 md:grid-cols-[1fr_1.2fr_auto] md:items-baseline md:gap-8">
+            <h3 class="font-display text-3xl group-hover:text-primary sm:text-4xl">{s.data.title}</h3>
+            <p class="text-base-content/75">{s.data.summary}</p>
+            <span class="text-sm font-semibold whitespace-nowrap">{s.data.priceFrom ? `From ${s.data.priceFrom}` : 'Free estimate'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/layout.astro';
+import { site, yearsInBusiness } from '../config/site';
+import { TrustSection, CtaSection } from '../config/variants';
+import PageHeader from '../components/sections/page-header.astro';
+import TeamSection from '../components/sections/team-section.astro';
+import GuaranteesSection from '../components/sections/guarantees-section.astro';
+import Photo from '../components/ui/photo.astro';
+
+if (!site.pages.about) return Astro.redirect('/');
+---
+<Layout title="About us" description={`${site.legalName}: family-owned since ${site.founded}.`}>
+  <PageHeader title={`Family-owned since ${site.founded}`} intro={`${yearsInBusiness} years, ${site.stats.technicians} plumbers, still answering the phone ourselves.`} crumbs={[{ label: 'About' }]} />
+  <TrustSection />
+  <section class="section">
+    <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div class="prose-plumb text-lg">
+        <h2 class="!mt-0 text-4xl">One van, one phone number</h2>
+        <p>Walt Brenner started {site.name} in {site.founded} with a single van and a promise he still repeats to every new hire: tell people the price before you pick up a wrench.</p>
+        <p>Today we run {site.stats.technicians} trucks across the region, but the phone number on the side hasn’t changed. Every plumber is a licensed employee, trained in our own shop, and we still review every large quote as a family before it goes out.</p>
+        <p>We sponsor two apprentices a year through the local trade school and donate a water heater install each winter to a family nominated by our customers.</p>
+      </div>
+      <Photo alt="The first Fairwater van, 1987" brief="Archive photo of the original van, or the current fleet lined up" class="aspect-[4/3] w-full rounded-box" />
+    </div>
+  </section>
+  <TeamSection />
+  <GuaranteesSection />
+  <CtaSection />
+</Layout>

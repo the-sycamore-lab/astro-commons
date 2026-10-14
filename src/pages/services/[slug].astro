@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/layout.astro';
+import { site } from '../../config/site';
+import { ReviewsSection, CtaSection } from '../../config/variants';
+import PageHeader from '../../components/sections/page-header.astro';
+import QuoteForm from '../../components/forms/quote-form.astro';
+import Icon from '../../components/ui/icon.astro';
+import Photo from '../../components/ui/photo.astro';
+import BookButton from '../../components/ui/book-button.astro';
+
+export async function getStaticPaths() {
+  if (!site.pages.services) return [];
+  const services = await getCollection('services');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+const d = service.data;
+const related = (await getCollection('services')).filter((s) => s.data.category === d.category && s.id !== service.id);
+---
+<Layout title={d.title} description={d.summary}>
+  <PageHeader title={d.title} intro={d.summary} crumbs={[{ label: 'Services', href: '/services' }, { label: d.title }]}>
+    <BookButton />
+  </PageHeader>
+
+  <div class="wrap grid gap-12 py-14 lg:grid-cols-[1.5fr_1fr]">
+    <article>
+      <Photo src={d.image} alt={d.title} brief={`${d.title} in progress`} class="mb-10 aspect-[16/9] w-full rounded-box" />
+      {d.signs.length > 0 && (
+        <section class="mb-10 rounded-box border-l-4 border-accent bg-base-200 p-6">
+          <h2 class="font-display text-2xl">Signs you need this</h2>
+          <ul class="mt-4 space-y-2">
+            {d.signs.map((s) => <li class="flex gap-3"><Icon name="alert" size={20} class="mt-0.5 shrink-0 text-accent" />{s}</li>)}
+          </ul>
+        </section>
+      )}
+      <div class="prose-plumb text-lg"><Content /></div>
+      {related.length > 0 && (
+        <section class="mt-12">
+          <h2 class="font-display text-2xl">Related services</h2>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {related.map((r) => <li><a href={`/services/${r.id}`} class="btn btn-outline btn-sm">{r.data.title}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </article>
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <div class="rounded-box border border-base-300 p-6">
+        {d.priceFrom && <p class="text-base-content/70">Starting at <strong class="block font-display text-4xl text-base-content">{d.priceFrom}</strong></p>}
+        {d.emergency && site.emergency.enabled && <p class="mt-3 flex items-center gap-2 font-semibold text-accent"><Icon name="clock" size={18} /> Available 24/7</p>}
+        <div class="divider"></div>
+        <QuoteForm compact id="service-request" title="Book this service" />
+      </div>
+    </aside>
+  </div>
+  <ReviewsSection />
+  <CtaSection />
+</Layout>

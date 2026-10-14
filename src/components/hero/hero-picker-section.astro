@@ -1,0 +1,40 @@
+---
+/**
+ * Hero variant: one question ("What do you need?") + ZIP, then on to the full
+ * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
+ */
+import { getCollection } from 'astro:content';
+import { site } from '../../config/site';
+import Photo from '../ui/photo.astro';
+import Icon from '../ui/icon.astro';
+
+interface Props {
+  title?: string;
+  image?: string;
+}
+const { title = 'Tell us what’s wrong. We’ll send the right plumber.', image } = Astro.props;
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="relative">
+  <div class="wrap grid gap-10 py-12 lg:grid-cols-2 lg:items-center lg:py-20">
+    <div>
+      <h1 class="font-display text-5xl sm:text-6xl">{title}</h1>
+      <p class="mt-5 max-w-xl text-lg text-base-content/75">{site.description}</p>
+      <form action="/contact" method="get" class="mt-8 flex flex-col gap-3 rounded-box bg-neutral p-3 text-neutral-content sm:flex-row">
+        <label class="sr-only" for="picker-service">What do you need help with?</label>
+        <select id="picker-service" name="service" class="select select-lg w-full bg-base-100 text-base-content sm:flex-[2]" required>
+          <option value="" disabled selected>What do you need help with?</option>
+          {services.map((s) => <option value={s.id}>{s.data.title}</option>)}
+          <option value="other">Something else</option>
+        </select>
+        <label class="sr-only" for="picker-zip">ZIP code</label>
+        <input id="picker-zip" name="zip" inputmode="numeric" placeholder="ZIP" class="input input-lg w-full bg-base-100 text-base-content sm:flex-1" />
+        <button class="btn btn-secondary btn-lg">Next</button>
+      </form>
+      <p class="mt-4 flex items-center gap-2 text-base-content/75">
+        <Icon name="phone" size={18} /> Rather talk? <a href={site.contact.phoneHref} class="link font-semibold">{site.contact.phone}</a>
+      </p>
+    </div>
+    <Photo src={image} alt={`${site.name} plumber at a customer’s front door`} brief="Technician in uniform at a customer's front door, van behind" class="aspect-[4/3] w-full rounded-box" />
+  </div>
+</section>

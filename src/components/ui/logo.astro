@@ -1,0 +1,18 @@
+---
+import { site } from '../../config/site';
+interface Props {
+  class?: string;
+  inverse?: boolean;
+}
+const { class: className = '', inverse = false } = Astro.props;
+---
+<a href="/" class:list={['inline-flex items-center gap-2.5', className]} aria-label={`${site.name} home`}>
+  <span
+    class:list={[
+      'grid size-10 place-items-center rounded-field font-display text-lg',
+      inverse ? 'bg-secondary text-secondary-content' : 'bg-primary text-primary-content',
+    ]}
+    aria-hidden="true">{site.logo.mark}</span
+  >
+  <span class="font-display text-2xl leading-none">{site.logo.text}</span>
+</a>

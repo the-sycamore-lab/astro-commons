@@ -1,0 +1,21 @@
+---
+/** Trust variant: single band of credentials and affiliations under the hero. */
+import { site, yearsInBusiness } from '../../config/site';
+import Icon from '../ui/icon.astro';
+const items = [
+  { icon: 'shield', text: site.credentials.license },
+  { icon: 'check', text: site.credentials.insured },
+  { icon: 'clock', text: `Since ${site.founded}, ${yearsInBusiness} years` },
+  { icon: 'star', text: `${site.stats.rating} stars, ${site.stats.reviewCount.toLocaleString()} reviews` },
+];
+---
+<section class="border-b border-base-300 bg-base-100" aria-label="Credentials">
+  <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
+    {items.map((i) => (
+      <li class="flex items-center gap-3 font-medium"><Icon name={i.icon} class="shrink-0 text-primary" /> {i.text}</li>
+    ))}
+  </ul>
+  <ul class="wrap flex flex-wrap gap-2 pb-6">
+    {site.affiliations.map((a) => <li class="badge badge-outline badge-lg">{a}</li>)}
+  </ul>
+</section>

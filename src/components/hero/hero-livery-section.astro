@@ -1,0 +1,72 @@
+---
+/**
+ * Hero variant: "Livery". The phone number is the headline, set like the
+ * lettering on the side of a service van. Best when calls are the main goal.
+ */
+import { site, yearsInBusiness } from '../../config/site';
+import BookButton from '../ui/book-button.astro';
+import Stars from '../ui/stars.astro';
+
+interface Props {
+  title?: string;
+}
+const { title = 'Leak, clog or no hot water? A licensed plumber can be at your door today.' } = Astro.props;
+---
+<section class="hero-livery relative overflow-hidden bg-primary text-primary-content">
+  <div class="wrap relative z-10 pt-14 pb-24 sm:pt-20 sm:pb-32">
+    <h1 class="max-w-3xl text-xl font-medium sm:text-2xl">{title}</h1>
+    <a
+      href={site.contact.phoneHref}
+      class="livery-number mt-4 block font-display leading-[0.85] whitespace-nowrap hover:text-secondary focus-visible:text-secondary"
+      aria-label={`Call ${site.contact.phone}`}
+    >{site.contact.phone}</a>
+    <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg">
+        <li>{site.emergency.enabled ? 'Open 24/7' : 'Same-day service'}</li>
+        <li>Price agreed before work starts</li>
+        <li>{yearsInBusiness} years in {site.contact.address.city}</li>
+      </ul>
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="flex flex-wrap items-center gap-2 text-sm"><Stars rating={site.stats.rating} /> {site.stats.rating} from {site.stats.reviewCount.toLocaleString()} reviews</span>
+        <BookButton class="btn-secondary" />
+      </div>
+    </div>
+  </div>
+  <div class="livery-stripes" aria-hidden="true"><span></span><span></span></div>
+</section>
+
+<style>
+  .livery-number {
+    font-size: clamp(3.2rem, 14.5vw, 12rem);
+    /* Livery lettering stays condensed whatever the theme's headline width */
+    font-stretch: 70%;
+    transition: color 0.15s;
+  }
+  /* Dark mode: the bright primary is tuned for text on dark; deepen it for a large surface */
+  :global([data-mode='dark']) .hero-livery {
+    background: color-mix(in oklab, var(--color-primary) 38%, var(--color-base-100));
+    color: var(--color-base-content);
+  }
+  .livery-stripes {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3.5rem;
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    gap: 0.4rem;
+    transform: skewY(-2deg);
+    transform-origin: left;
+    margin-bottom: -1.75rem;
+  }
+  .livery-stripes span:first-child { background: var(--color-secondary); }
+  .livery-stripes span:last-child { background: var(--color-accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .livery-stripes span { animation: livery-in 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; transform-origin: left; }
+    .livery-stripes span:last-child { animation-delay: 0.12s; }
+  }
+  @keyframes livery-in {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+</style>

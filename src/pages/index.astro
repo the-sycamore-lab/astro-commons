@@ -1,11 +1,26 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from '../layouts/layout.astro';
+import { HeroSection, TrustSection, ServicesSection, ReviewsSection, CtaSection } from '../config/variants';
+import { site } from '../config/site';
+import GuaranteesSection from '../components/sections/guarantees-section.astro';
+import ProcessSection from '../components/sections/process-section.astro';
+import CouponsSection from '../components/sections/coupons-section.astro';
+import MembershipSection from '../components/sections/membership-section.astro';
+import FinancingSection from '../components/sections/financing-section.astro';
+import AreasListSection from '../components/sections/areas-list-section.astro';
+import FaqSection from '../components/sections/faq-section.astro';
 ---
-
 <Layout>
-	<Welcome />
+  <HeroSection />
+  <TrustSection />
+  <ServicesSection featuredOnly title="What we fix" intro="Most repairs are done on the first visit. Our trucks carry the parts for the jobs below." />
+  <GuaranteesSection />
+  <ReviewsSection />
+  {site.pages.specials && <CouponsSection />}
+  <CtaSection />
+  <ProcessSection />
+  <MembershipSection />
+  <FinancingSection />
+  {site.pages.serviceAreas && <AreasListSection showMap={false} />}
+  {site.pages.faq && <FaqSection homeOnly />}
 </Layout>
