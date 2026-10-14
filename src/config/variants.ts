@@ -9,46 +9,46 @@
  */
 
 // Header
-import HeaderUtility from '../components/layout/HeaderUtility.astro';
-import HeaderPromo from '../components/layout/HeaderPromo.astro';
+import UtilityHeader from '../components/layout/UtilityHeader.astro';
+import PromoHeader from '../components/layout/PromoHeader.astro';
 // Footer
-import FooterFull from '../components/layout/FooterFull.astro';
-import FooterCompact from '../components/layout/FooterCompact.astro';
+import FullFooter from '../components/layout/FullFooter.astro';
+import CompactFooter from '../components/layout/CompactFooter.astro';
 // Hero (home page)
-import HeroLivery from '../components/hero/HeroLivery.astro';
-import HeroForm from '../components/hero/HeroForm.astro';
-import HeroPicker from '../components/hero/HeroPicker.astro';
+import HeroLiverySection from '../components/hero/HeroLiverySection.astro';
+import HeroFormSection from '../components/hero/HeroFormSection.astro';
+import HeroPickerSection from '../components/hero/HeroPickerSection.astro';
 // Trust band
-import TrustStrip from '../components/trust/TrustStrip.astro';
-import TrustLedger from '../components/trust/TrustLedger.astro';
+import TrustStripSection from '../components/trust/TrustStripSection.astro';
+import TrustLedgerSection from '../components/trust/TrustLedgerSection.astro';
 // Services listing
-import ServicesCards from '../components/services/ServicesCards.astro';
-import ServicesCategories from '../components/services/ServicesCategories.astro';
-import ServicesIndex from '../components/services/ServicesIndex.astro';
+import ServicesCardsSection from '../components/services/ServicesCardsSection.astro';
+import ServicesCategoriesSection from '../components/services/ServicesCategoriesSection.astro';
+import ServicesIndexSection from '../components/services/ServicesIndexSection.astro';
 // Reviews
-import ReviewsGrid from '../components/testimonials/ReviewsGrid.astro';
-import ReviewsSpotlight from '../components/testimonials/ReviewsSpotlight.astro';
+import ReviewsGridSection from '../components/testimonials/ReviewsGridSection.astro';
+import ReviewsSpotlightSection from '../components/testimonials/ReviewsSpotlightSection.astro';
 // Call-to-action band
-import CtaEmergency from '../components/cta/CtaEmergency.astro';
-import CtaSplit from '../components/cta/CtaSplit.astro';
+import CtaEmergencySection from '../components/cta/CtaEmergencySection.astro';
+import CtaSplitSection from '../components/cta/CtaSplitSection.astro';
 
 // ─── Active choices: edit these lines ───────────────────────────────────────
-export const Header = HeaderUtility; //   HeaderUtility | HeaderPromo
-export const Footer = FooterFull; //      FooterFull | FooterCompact
-export const Hero = HeroLivery; //        HeroLivery | HeroForm | HeroPicker
-export const Trust = TrustStrip; //       TrustStrip | TrustLedger
-export const Services = ServicesCards; // ServicesCards | ServicesCategories | ServicesIndex
-export const Reviews = ReviewsSpotlight; // ReviewsSpotlight | ReviewsGrid
-export const Cta = CtaEmergency; //       CtaEmergency | CtaSplit
+export const Header = UtilityHeader;                    // UtilityHeader | PromoHeader
+export const Footer = FullFooter;                       // FullFooter | CompactFooter
+export const HeroSection = HeroLiverySection;           // HeroLiverySection | HeroFormSection | HeroPickerSection
+export const TrustSection = TrustStripSection;          // TrustStripSection | TrustLedgerSection
+export const ServicesSection = ServicesCardsSection;    // ServicesCardsSection | ServicesCategoriesSection | ServicesIndexSection
+export const ReviewsSection = ReviewsSpotlightSection;  // ReviewsSpotlightSection | ReviewsGridSection
+export const CtaSection = CtaEmergencySection;          // CtaEmergencySection | CtaSplitSection
 // ────────────────────────────────────────────────────────────────────────────
 
 /** Every variant, grouped. Used by the /variants preview page. */
 export const catalog = {
-  Header: { HeaderUtility, HeaderPromo },
-  Hero: { HeroLivery, HeroForm, HeroPicker },
-  Trust: { TrustStrip, TrustLedger },
-  Services: { ServicesCards, ServicesCategories, ServicesIndex },
-  Reviews: { ReviewsSpotlight, ReviewsGrid },
-  Cta: { CtaEmergency, CtaSplit },
-  Footer: { FooterFull, FooterCompact },
+  Header: { UtilityHeader, PromoHeader },
+  HeroSection: { HeroLiverySection, HeroFormSection, HeroPickerSection },
+  TrustSection: { TrustStripSection, TrustLedgerSection },
+  ServicesSection: { ServicesCardsSection, ServicesCategoriesSection, ServicesIndexSection },
+  ReviewsSection: { ReviewsSpotlightSection, ReviewsGridSection },
+  CtaSection: { CtaEmergencySection, CtaSplitSection },
+  Footer: { FullFooter, CompactFooter },
 };

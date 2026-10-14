@@ -90,7 +90,7 @@ const enctype = site.formAction ? undefined : 'text/plain';
 </form>
 
 <script>
-  // Prefill from query string, e.g. /contact?service=drain-cleaning&zip=43215 (sent by HeroPicker)
+  // Prefill from query string, e.g. /contact?service=drain-cleaning&zip=43215 (sent by HeroPickerSection)
   const params = new URLSearchParams(location.search);
   document.querySelectorAll<HTMLFormElement>('form.quote-form').forEach((form) => {
     for (const key of ['service', 'zip']) {

@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { site, yearsInBusiness } from '../../config/site';
-import { Services, Reviews, Cta } from '../../config/variants';
+import { ServicesSection, ReviewsSection, CtaSection } from '../../config/variants';
 import PageHeader from '../../components/sections/PageHeader.astro';
-import Guarantees from '../../components/sections/Guarantees.astro';
+import GuaranteesSection from '../../components/sections/GuaranteesSection.astro';
 
 export async function getStaticPaths() {
   if (!site.pages.serviceAreas) return [];
@@ -22,8 +22,8 @@ const intro =
   {d.zips.length > 0 && (
     <p class="wrap pt-8 text-base-content/70">ZIP codes covered: {d.zips.join(', ')}</p>
   )}
-  <Services title={`Plumbing services in ${d.name}`} featuredOnly />
-  <Reviews />
-  <Guarantees />
-  <Cta />
+  <ServicesSection title={`Plumbing services in ${d.name}`} featuredOnly />
+  <ReviewsSection />
+  <GuaranteesSection />
+  <CtaSection />
 </Layout>

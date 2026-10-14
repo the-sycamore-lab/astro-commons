@@ -77,24 +77,28 @@ npm run preview   # serve the production build locally
 Sections that come in more than one style are exported from `src/config/variants.ts`:
 
 ```ts
-export const Hero = HeroLivery; //  HeroLivery | HeroForm | HeroPicker
+export const HeroSection = HeroLiverySection; // HeroLiverySection | HeroFormSection | HeroPickerSection
 ```
 
-Change the right-hand side to another component from the comment and every page using `Hero` picks it up. All variants in a group take the same props.
+Change the right-hand side to another component from the comment and every page using `HeroSection` picks it up. All variants in a group take the same props.
 
 Open `/variants` to see every variant rendered with the client's data, and use the buttons at the top to preview each theme.
 
-| Group | Variants |
+| Export | Variants |
 | --- | --- |
-| Header | `HeaderUtility`, `HeaderPromo` |
-| Hero | `HeroLivery`, `HeroForm`, `HeroPicker` |
-| Trust | `TrustStrip`, `TrustLedger` |
-| Services | `ServicesCards`, `ServicesCategories`, `ServicesIndex` |
-| Reviews | `ReviewsSpotlight`, `ReviewsGrid` |
-| Cta | `CtaEmergency`, `CtaSplit` |
-| Footer | `FooterFull`, `FooterCompact` |
+| `Header` | `UtilityHeader`, `PromoHeader` |
+| `HeroSection` | `HeroLiverySection`, `HeroFormSection`, `HeroPickerSection` |
+| `TrustSection` | `TrustStripSection`, `TrustLedgerSection` |
+| `ServicesSection` | `ServicesCardsSection`, `ServicesCategoriesSection`, `ServicesIndexSection` |
+| `ReviewsSection` | `ReviewsSpotlightSection`, `ReviewsGridSection` |
+| `CtaSection` | `CtaEmergencySection`, `CtaSplitSection` |
+| `Footer` | `FullFooter`, `CompactFooter` |
 
-Single-style sections live in `src/components/sections/`: Guarantees, Process, Coupons, Membership, Financing, AreasList, Faq, Team and PageHeader.
+Single-style sections live in `src/components/sections/`: `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `FaqSection`, `TeamSection` and `PageHeader`.
+
+### Naming convention
+
+Component names end with their type: page sections end in `Section` (`ReviewsSpotlightSection`), headers and footers end in `Header`/`Footer` (`UtilityHeader`, `FullFooter`), and UI pieces end in what they are (`CallButton`, `QuoteForm`, `MobileNav`).
 
 ### Photos
 

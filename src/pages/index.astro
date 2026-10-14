@@ -1,26 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Hero, Trust, Services, Reviews, Cta } from '../config/variants';
+import { HeroSection, TrustSection, ServicesSection, ReviewsSection, CtaSection } from '../config/variants';
 import { site } from '../config/site';
-import Guarantees from '../components/sections/Guarantees.astro';
-import Process from '../components/sections/Process.astro';
-import Coupons from '../components/sections/Coupons.astro';
-import Membership from '../components/sections/Membership.astro';
-import Financing from '../components/sections/Financing.astro';
-import AreasList from '../components/sections/AreasList.astro';
-import Faq from '../components/sections/Faq.astro';
+import GuaranteesSection from '../components/sections/GuaranteesSection.astro';
+import ProcessSection from '../components/sections/ProcessSection.astro';
+import CouponsSection from '../components/sections/CouponsSection.astro';
+import MembershipSection from '../components/sections/MembershipSection.astro';
+import FinancingSection from '../components/sections/FinancingSection.astro';
+import AreasListSection from '../components/sections/AreasListSection.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
 ---
 <Layout>
-  <Hero />
-  <Trust />
-  <Services featuredOnly title="What we fix" intro="Most repairs are done on the first visit. Our trucks carry the parts for the jobs below." />
-  <Guarantees />
-  <Reviews />
-  {site.pages.specials && <Coupons />}
-  <Cta />
-  <Process />
-  <Membership />
-  <Financing />
-  {site.pages.serviceAreas && <AreasList showMap={false} />}
-  {site.pages.faq && <Faq homeOnly />}
+  <HeroSection />
+  <TrustSection />
+  <ServicesSection featuredOnly title="What we fix" intro="Most repairs are done on the first visit. Our trucks carry the parts for the jobs below." />
+  <GuaranteesSection />
+  <ReviewsSection />
+  {site.pages.specials && <CouponsSection />}
+  <CtaSection />
+  <ProcessSection />
+  <MembershipSection />
+  <FinancingSection />
+  {site.pages.serviceAreas && <AreasListSection showMap={false} />}
+  {site.pages.faq && <FaqSection homeOnly />}
 </Layout>

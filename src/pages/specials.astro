@@ -1,18 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { site } from '../config/site';
-import { Cta } from '../config/variants';
+import { CtaSection } from '../config/variants';
 import PageHeader from '../components/sections/PageHeader.astro';
-import Coupons from '../components/sections/Coupons.astro';
-import Membership from '../components/sections/Membership.astro';
-import Financing from '../components/sections/Financing.astro';
+import CouponsSection from '../components/sections/CouponsSection.astro';
+import MembershipSection from '../components/sections/MembershipSection.astro';
+import FinancingSection from '../components/sections/FinancingSection.astro';
 
 if (!site.pages.specials) return Astro.redirect('/');
 ---
 <Layout title="Specials & coupons" description={`Current plumbing coupons and offers from ${site.name}.`}>
   <PageHeader title="Specials & coupons" intro="Mention the offer when you call or book online. One coupon per visit, not valid with other offers." crumbs={[{ label: 'Specials' }]} />
-  <Coupons showHeading={false} />
-  <Financing />
-  <Membership />
-  <Cta />
+  <CouponsSection showHeading={false} />
+  <FinancingSection />
+  <MembershipSection />
+  <CtaSection />
 </Layout>

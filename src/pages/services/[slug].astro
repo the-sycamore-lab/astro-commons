@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { site } from '../../config/site';
-import { Reviews, Cta } from '../../config/variants';
+import { ReviewsSection, CtaSection } from '../../config/variants';
 import PageHeader from '../../components/sections/PageHeader.astro';
 import QuoteForm from '../../components/forms/QuoteForm.astro';
 import Icon from '../../components/ui/Icon.astro';
@@ -55,6 +55,6 @@ const related = (await getCollection('services')).filter((s) => s.data.category 
       </div>
     </aside>
   </div>
-  <Reviews />
-  <Cta />
+  <ReviewsSection />
+  <CtaSection />
 </Layout>

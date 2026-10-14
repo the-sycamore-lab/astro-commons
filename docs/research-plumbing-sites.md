@@ -31,18 +31,18 @@ Coupons (4/5), maintenance membership (3/5), financing (3/5), FAQ, blog, stats, 
 
 | Observed | Component |
 | --- | --- |
-| Utility bar + main header | `HeaderUtility` |
-| Promo strip + single sticky row | `HeaderPromo` |
-| Headline + phone/book buttons, no form | `HeroLivery` |
-| Headline + full inline form | `HeroForm` |
-| One-field "what do you need?" start | `HeroPicker` |
-| Icon/image service cards | `ServicesCards` |
-| Category cards listing sub-services | `ServicesCategories` |
-| (typographic list, for service hub pages) | `ServicesIndex` |
-| Aggregate score + featured quotes | `ReviewsSpotlight` |
-| Review wall | `ReviewsGrid` |
-| Emergency CTA band | `CtaEmergency` |
-| Urgent vs. can-wait split | `CtaSplit` |
+| Utility bar + main header | `UtilityHeader` |
+| Promo strip + single sticky row | `PromoHeader` |
+| Headline + phone/book buttons, no form | `HeroLiverySection` |
+| Headline + full inline form | `HeroFormSection` |
+| One-field "what do you need?" start | `HeroPickerSection` |
+| Icon/image service cards | `ServicesCardsSection` |
+| Category cards listing sub-services | `ServicesCategoriesSection` |
+| (typographic list, for service hub pages) | `ServicesIndexSection` |
+| Aggregate score + featured quotes | `ReviewsSpotlightSection` |
+| Review wall | `ReviewsGridSection` |
+| Emergency CTA band | `CtaEmergencySection` |
+| Urgent vs. can-wait split | `CtaSplitSection` |
 
 ## Typical request-form fields
 

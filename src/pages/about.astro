@@ -1,17 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { site, yearsInBusiness } from '../config/site';
-import { Trust, Cta } from '../config/variants';
+import { TrustSection, CtaSection } from '../config/variants';
 import PageHeader from '../components/sections/PageHeader.astro';
-import Team from '../components/sections/Team.astro';
-import Guarantees from '../components/sections/Guarantees.astro';
+import TeamSection from '../components/sections/TeamSection.astro';
+import GuaranteesSection from '../components/sections/GuaranteesSection.astro';
 import Photo from '../components/ui/Photo.astro';
 
 if (!site.pages.about) return Astro.redirect('/');
 ---
 <Layout title="About us" description={`${site.legalName}: family-owned since ${site.founded}.`}>
   <PageHeader title={`Family-owned since ${site.founded}`} intro={`${yearsInBusiness} years, ${site.stats.technicians} plumbers, still answering the phone ourselves.`} crumbs={[{ label: 'About' }]} />
-  <Trust />
+  <TrustSection />
   <section class="section">
     <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
       <div class="prose-plumb text-lg">
@@ -23,7 +23,7 @@ if (!site.pages.about) return Astro.redirect('/');
       <Photo alt="The first Fairwater van, 1987" brief="Archive photo of the original van, or the current fleet lined up" class="aspect-[4/3] w-full rounded-box" />
     </div>
   </section>
-  <Team />
-  <Guarantees />
-  <Cta />
+  <TeamSection />
+  <GuaranteesSection />
+  <CtaSection />
 </Layout>
