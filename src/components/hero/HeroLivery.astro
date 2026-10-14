@@ -42,6 +42,11 @@ const { title = 'Leak, clog or no hot water? A licensed plumber can be at your d
     font-stretch: 70%;
     transition: color 0.15s;
   }
+  /* Dark mode: the bright primary is tuned for text on dark; deepen it for a large surface */
+  :global([data-mode='dark']) .hero-livery {
+    background: color-mix(in oklab, var(--color-primary) 38%, var(--color-base-100));
+    color: var(--color-base-content);
+  }
   .livery-stripes {
     position: absolute;
     inset-inline: 0;

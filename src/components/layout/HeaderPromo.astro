@@ -10,6 +10,7 @@ import Logo from '../ui/Logo.astro';
 import CallButton from '../ui/CallButton.astro';
 import NavLinks from './NavLinks.astro';
 import MobileNav from './MobileNav.astro';
+import ThemeToggle from '../ui/ThemeToggle.astro';
 
 const [offer] = await getCollection('specials');
 ---
@@ -26,6 +27,7 @@ const [offer] = await getCollection('specials');
     <Logo />
     <NavLinks />
     <div class="flex items-center gap-2">
+      <ThemeToggle />
       <CallButton class="btn-primary hidden sm:inline-flex" />
       <CallButton class="btn-primary btn-square sm:hidden" label="" />
       <MobileNav />

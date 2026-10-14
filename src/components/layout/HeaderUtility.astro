@@ -10,6 +10,7 @@ import Icon from '../ui/Icon.astro';
 import BookButton from '../ui/BookButton.astro';
 import NavLinks from './NavLinks.astro';
 import MobileNav from './MobileNav.astro';
+import ThemeToggle from '../ui/ThemeToggle.astro';
 ---
 <header class="relative z-30 bg-base-100">
   {site.features.utilityBar && (
@@ -36,6 +37,7 @@ import MobileNav from './MobileNav.astro';
           <span class="text-xs text-base-content/70">{site.emergency.enabled ? 'Call any time' : 'Call us'}</span>
           <span class="font-display text-2xl whitespace-nowrap text-primary">{site.contact.phone}</span>
         </a>
+        <ThemeToggle />
         <BookButton class="btn-secondary hidden md:inline-flex" />
         <a href={site.contact.phoneHref} class="btn btn-primary btn-square sm:hidden" aria-label={`Call ${site.contact.phone}`}><Icon name="phone" size={20} /></a>
         <MobileNav />

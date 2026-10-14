@@ -66,6 +66,7 @@ npm run preview   # serve the production build locally
 | --- | --- |
 | Business details, phone, hours, license, stats, guarantees, page and feature toggles | `src/config/site.ts` |
 | Theme (`livery`, `copper`, `clearwater`) | `theme` in `src/config/site.ts`; themes are defined in `src/styles/global.css` |
+| Dark mode (`system`, `light`, `dark`) and header toggle | `colorMode` in `src/config/site.ts`; each theme has a `-dark` twin in `src/styles/global.css` |
 | Which variant each section uses | `src/config/variants.ts` |
 | Services (one Markdown file each) | `src/content/services/*.md` |
 | Service areas, reviews, FAQs, team, specials | `src/data/*.json` |

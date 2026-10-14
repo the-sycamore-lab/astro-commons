@@ -1,0 +1,40 @@
+---
+/** Light/dark switch. Hidden when site.colorMode.toggle is false. */
+import { site } from '../../config/site';
+import Icon from './Icon.astro';
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+{site.colorMode.toggle && (
+  <button type="button" class:list={['theme-toggle btn btn-ghost btn-square', className]} aria-label="Switch to dark mode">
+    <Icon name="moon" size={20} class="mode-icon-moon" />
+    <Icon name="sun" size={20} class="mode-icon-sun" />
+  </button>
+)}
+
+<style is:global>
+  [data-mode='dark'] .theme-toggle .mode-icon-moon,
+  :root:not([data-mode='dark']) .theme-toggle .mode-icon-sun {
+    display: none;
+  }
+</style>
+
+<script>
+  const sync = () => {
+    const dark = document.documentElement.dataset.mode === 'dark';
+    document.querySelectorAll('.theme-toggle').forEach((b) => b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'));
+  };
+  document.querySelectorAll('.theme-toggle').forEach((button) =>
+    button.addEventListener('click', () => {
+      const next = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('color-mode', next);
+      } catch {}
+      (window as any).applyColorMode();
+      sync();
+    }),
+  );
+  sync();
+</script>

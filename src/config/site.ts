@@ -17,6 +17,15 @@ export const site = {
   /** daisyUI theme defined in src/styles/global.css */
   theme: 'livery' as Theme,
 
+  /**
+   * Light/dark mode. `default: 'system'` follows the visitor's OS setting.
+   * `toggle` shows a light/dark button in the header; the choice is remembered.
+   */
+  colorMode: {
+    default: 'system' as 'system' | 'light' | 'dark',
+    toggle: true,
+  },
+
   contact: {
     phone: '(614) 555-0142',
     phoneHref: 'tel:+16145550142',
