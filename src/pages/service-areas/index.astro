@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../config/site';
+import { Cta } from '../../config/variants';
+import PageHeader from '../../components/sections/PageHeader.astro';
+import AreasList from '../../components/sections/AreasList.astro';
+
+if (!site.pages.serviceAreas) return Astro.redirect('/');
+---
+<Layout title="Service areas" description={`Towns and neighborhoods served by ${site.name}.`}>
+  <PageHeader title="Where we work" intro={`Our trucks are based in ${site.contact.address.city} and cover the surrounding counties every day.`} />
+  <AreasList title="Towns we serve" />
+  <Cta />
+</Layout>

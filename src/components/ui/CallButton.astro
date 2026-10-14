@@ -1,0 +1,15 @@
+---
+import { site } from '../../config/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+  /** Visible label. Defaults to the phone number itself. */
+  label?: string;
+}
+const { class: className = 'btn-primary', label } = Astro.props;
+---
+<a href={site.contact.phoneHref} class:list={['btn', className]} aria-label={label === '' ? `Call ${site.contact.phone}` : undefined}>
+  <Icon name="phone" size={18} />
+  {label !== '' && <span>{label ?? site.contact.phone}</span>}
+</a>

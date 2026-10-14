@@ -1,0 +1,68 @@
+---
+/**
+ * Footer variant: four columns (company, services, areas, contact) + legal row.
+ * Matches the dense footers on every researched site.
+ */
+import { getCollection } from 'astro:content';
+import { site, yearsInBusiness } from '../../config/site';
+import Logo from '../ui/Logo.astro';
+import Icon from '../ui/Icon.astro';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const areas = await getCollection('areas');
+const a = site.contact.address;
+const socials = Object.entries(site.social).filter(([, url]) => url);
+---
+<footer class="bg-neutral pb-20 text-neutral-content sm:pb-0">
+  <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div>
+      <Logo inverse />
+      <p class="mt-4 max-w-xs text-neutral-content/80">{site.tagline}. {yearsInBusiness} years, {site.stats.technicians} licensed plumbers, one phone number.</p>
+      <p class="mt-4 text-sm text-neutral-content/70">{site.credentials.license}<br />{site.credentials.insured}</p>
+      {socials.length > 0 && (
+        <ul class="mt-5 flex flex-wrap gap-3 text-sm">
+          {socials.map(([name, url]) => <li><a href={url} class="capitalize underline underline-offset-4" rel="noopener">{name}</a></li>)}
+        </ul>
+      )}
+    </div>
+    {site.pages.services && (
+      <div>
+        <h2 class="font-display text-xl">Services</h2>
+        <ul class="mt-4 space-y-2 text-neutral-content/80">
+          {services.map((s) => <li><a class="hover:text-neutral-content hover:underline" href={`/services/${s.id}`}>{s.data.title}</a></li>)}
+        </ul>
+      </div>
+    )}
+    {site.pages.serviceAreas && (
+      <div>
+        <h2 class="font-display text-xl">Service areas</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/80 sm:grid-cols-1">
+          {areas.slice(0, 8).map((ar) => <li><a class="hover:text-neutral-content hover:underline" href={`/service-areas/${ar.id}`}>{ar.data.name}</a></li>)}
+          <li><a class="underline" href="/service-areas">All areas</a></li>
+        </ul>
+      </div>
+    )}
+    <div>
+      <h2 class="font-display text-xl">Get in touch</h2>
+      <a href={site.contact.phoneHref} class="mt-4 block font-display text-3xl text-secondary">{site.contact.phone}</a>
+      <ul class="mt-4 space-y-3 text-neutral-content/80">
+        <li class="flex gap-2"><Icon name="mail" size={20} class="mt-0.5 shrink-0" /><a href={`mailto:${site.contact.email}`} class="break-all hover:underline">{site.contact.email}</a></li>
+        <li class="flex gap-2"><Icon name="pin" size={20} class="mt-0.5 shrink-0" /><span>{a.street}<br />{a.city}, {a.region} {a.postalCode}</span></li>
+        <li class="flex gap-2"><Icon name="clock" size={20} class="mt-0.5 shrink-0" />
+          <dl class="grid grid-cols-[auto_1fr] gap-x-3">
+            {site.hours.map((h) => (<><dt>{h.days}</dt><dd>{h.time}</dd></>))}
+          </dl>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-neutral-content/15">
+    <div class="wrap flex flex-col gap-2 py-5 text-sm text-neutral-content/60 sm:flex-row sm:justify-between">
+      <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
+      <ul class="flex gap-4">
+        <li><a href="/privacy" class="hover:underline">Privacy</a></li>
+        <li><a href="/sitemap-index.xml" class="hover:underline">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

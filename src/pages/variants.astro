@@ -1,0 +1,56 @@
+---
+/**
+ * Variant gallery: every swappable section rendered with live client data.
+ * Use the theme buttons to preview themes. Pick variants in src/config/variants.ts.
+ */
+import Layout from '../layouts/Layout.astro';
+import { catalog } from '../config/variants';
+import { site } from '../config/site';
+
+const themes = ['livery', 'copper', 'clearwater'];
+---
+<Layout title="Variants" bare>
+  <meta name="robots" content="noindex" slot="head" />
+  <div class="sticky top-0 z-50 border-b border-base-300 bg-base-100/95 backdrop-blur">
+    <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
+      <strong class="font-display text-xl">Variant gallery</strong>
+      <div class="join" role="group" aria-label="Theme">
+        {themes.map((t) => (
+          <button type="button" data-theme-pick={t} class="btn btn-sm join-item">{t}</button>
+        ))}
+      </div>
+      <nav aria-label="Sections" class="flex flex-wrap gap-3 text-sm">
+        {Object.keys(catalog).map((g) => <a href={`#${g}`} class="link">{g}</a>)}
+      </nav>
+      <a href="/" class="ml-auto link text-sm">Back to site</a>
+    </div>
+  </div>
+  {Object.entries(catalog).map(([group, variants]) => (
+    <section id={group} class="scroll-mt-16 border-b-8 border-base-300">
+      {Object.entries(variants).map(([name, Variant]) => (
+        <div class="border-t border-dashed border-base-300">
+          <p class="wrap py-3 text-sm text-base-content/70">
+            <strong class="text-base-content">{group}</strong>: <code>{name}</code>
+          </p>
+          <Variant />
+        </div>
+      ))}
+    </section>
+  ))}
+</Layout>
+
+<script define:vars={{ defaultTheme: site.theme }}>
+  const root = document.documentElement;
+  const saved = new URLSearchParams(location.search).get('theme');
+  if (saved) root.dataset.theme = saved;
+  const mark = () =>
+    document.querySelectorAll('[data-theme-pick]').forEach((b) => b.classList.toggle('btn-primary', b.dataset.themePick === (root.dataset.theme || defaultTheme)));
+  document.querySelectorAll('[data-theme-pick]').forEach((b) =>
+    b.addEventListener('click', () => {
+      root.dataset.theme = b.dataset.themePick;
+      history.replaceState(null, '', `?theme=${b.dataset.themePick}${location.hash}`);
+      mark();
+    }),
+  );
+  mark();
+</script>

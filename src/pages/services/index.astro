@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../config/site';
+import { Services, Cta } from '../../config/variants';
+import PageHeader from '../../components/sections/PageHeader.astro';
+import Process from '../../components/sections/Process.astro';
+import Financing from '../../components/sections/Financing.astro';
+
+if (!site.pages.services) return Astro.redirect('/');
+---
+<Layout title="Plumbing services" description={`Every plumbing service ${site.name} offers, with starting prices.`}>
+  <PageHeader title="Plumbing services" intro="Repairs, replacements and installs for homes across the area. Flat-rate prices, approved by you before we start." />
+  <Services title="Everything we do" />
+  <Financing />
+  <Process />
+  <Cta />
+</Layout>

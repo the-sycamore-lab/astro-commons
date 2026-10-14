@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+import { Cta } from '../config/variants';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Faq from '../components/sections/Faq.astro';
+
+if (!site.pages.faq) return Astro.redirect('/');
+---
+<Layout title="Frequently asked questions" description={`Pricing, scheduling and warranty questions answered by ${site.name}.`}>
+  <PageHeader title="Frequently asked questions" crumbs={[{ label: 'FAQ' }]} />
+  <Faq title="Pricing, scheduling and warranties" />
+  <Cta />
+</Layout>

@@ -1,0 +1,39 @@
+---
+/** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
+import { site } from '../../config/site';
+import Stars from '../ui/Stars.astro';
+import { loadReviews, type ReviewsProps } from './reviewQuery';
+
+type Props = ReviewsProps;
+const { title = 'Rated by the people we’ve worked for', ...query } = Astro.props;
+const reviews = await loadReviews({ featuredOnly: true, ...query });
+const [lead, ...rest] = reviews;
+---
+<section class="section">
+  <div class="wrap grid gap-12 lg:grid-cols-[1fr_2fr]">
+    <div>
+      <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+      <p class="mt-6 font-display text-7xl text-primary">{site.stats.rating}</p>
+      <Stars rating={site.stats.rating} class="mt-2" />
+      <p class="mt-2 text-base-content/75">{site.stats.reviewCount.toLocaleString()} reviews on {site.stats.reviewSource}</p>
+      {site.social.google && <a href={site.social.google} class="btn btn-outline mt-6" rel="noopener">Read them on {site.stats.reviewSource}</a>}
+    </div>
+    <div>
+      {lead && (
+        <figure class="border-l-4 border-secondary pl-6">
+          <blockquote class="font-display text-2xl leading-snug sm:text-3xl">“{lead.data.body}”</blockquote>
+          <figcaption class="mt-4 text-base-content/70"><strong class="text-base-content">{lead.data.author}</strong>, {lead.data.location}, {lead.data.service}</figcaption>
+        </figure>
+      )}
+      <div class="mt-10 grid gap-8 sm:grid-cols-2">
+        {rest.slice(0, 2).map((r) => (
+          <figure>
+            <Stars rating={r.data.rating} />
+            <blockquote class="mt-2">{r.data.body}</blockquote>
+            <figcaption class="mt-3 text-sm text-base-content/70"><strong class="text-base-content">{r.data.author}</strong>, {r.data.location}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

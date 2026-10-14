@@ -4,7 +4,7 @@ A static-site template for brochure sites for small handyman businesses, built w
 
 You fill in one company's details, build, and deploy. Each client gets their own build. Every feature listed below is optional and is switched on or off per client.
 
-> **Status:** early. The repo is still the Astro starter. This README describes the planned feature set.
+> **Status:** first plumber design in place: 31 static pages, 3 themes and swappable section variants. See [docs/research-plumbing-sites.md](docs/research-plumbing-sites.md) for the research behind it.
 
 ## How it works
 
@@ -60,13 +60,51 @@ npm run build     # production build to ./dist/
 npm run preview   # serve the production build locally
 ```
 
+## Customizing a client site
+
+| What | Where |
+| --- | --- |
+| Business details, phone, hours, license, stats, guarantees, page and feature toggles | `src/config/site.ts` |
+| Theme (`livery`, `copper`, `clearwater`) | `theme` in `src/config/site.ts`; themes are defined in `src/styles/global.css` |
+| Which variant each section uses | `src/config/variants.ts` |
+| Services (one Markdown file each) | `src/content/services/*.md` |
+| Service areas, reviews, FAQs, team, specials | `src/data/*.json` |
+| Font | `fonts` in `astro.config.mjs` |
+
+### Switching variants
+
+Sections that come in more than one style are exported from `src/config/variants.ts`:
+
+```ts
+export const Hero = HeroLivery; //  HeroLivery | HeroForm | HeroPicker
+```
+
+Change the right-hand side to another component from the comment and every page using `Hero` picks it up. All variants in a group take the same props.
+
+Open `/variants` to see every variant rendered with the client's data, and use the buttons at the top to preview each theme.
+
+| Group | Variants |
+| --- | --- |
+| Header | `HeaderUtility`, `HeaderPromo` |
+| Hero | `HeroLivery`, `HeroForm`, `HeroPicker` |
+| Trust | `TrustStrip`, `TrustLedger` |
+| Services | `ServicesCards`, `ServicesCategories`, `ServicesIndex` |
+| Reviews | `ReviewsSpotlight`, `ReviewsGrid` |
+| Cta | `CtaEmergency`, `CtaSplit` |
+| Footer | `FooterFull`, `FooterCompact` |
+
+Single-style sections live in `src/components/sections/`: Guarantees, Process, Coupons, Membership, Financing, AreasList, Faq, Team and PageHeader.
+
+### Photos
+
+`<Photo>` shows a labelled placeholder describing the shot needed until you pass `src`. Put client photos in `public/images/` and set `image` in a service's frontmatter, or pass `image` to the hero and section components.
+
 ## Open decisions
 
 These are still being decided:
 
 - How client sites receive template updates (fork per client, external client data, or an npm package)
 - Format of client data (typed config, content collections, or a single YAML/JSON file)
-- What a layout variant means (whole themes, per-section variants, or both)
 - Hosting target and form backend
 - Booking: embed a third-party scheduler or build one
 - Reviews source: manual, Google Places at build time, or both

@@ -1,11 +1,26 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { Hero, Trust, Services, Reviews, Cta } from '../config/variants';
+import { site } from '../config/site';
+import Guarantees from '../components/sections/Guarantees.astro';
+import Process from '../components/sections/Process.astro';
+import Coupons from '../components/sections/Coupons.astro';
+import Membership from '../components/sections/Membership.astro';
+import Financing from '../components/sections/Financing.astro';
+import AreasList from '../components/sections/AreasList.astro';
+import Faq from '../components/sections/Faq.astro';
 ---
-
 <Layout>
-	<Welcome />
+  <Hero />
+  <Trust />
+  <Services featuredOnly title="What we fix" intro="Most repairs are done on the first visit. Our trucks carry the parts for the jobs below." />
+  <Guarantees />
+  <Reviews />
+  {site.pages.specials && <Coupons />}
+  <Cta />
+  <Process />
+  <Membership />
+  <Financing />
+  {site.pages.serviceAreas && <AreasList showMap={false} />}
+  {site.pages.faq && <Faq homeOnly />}
 </Layout>
