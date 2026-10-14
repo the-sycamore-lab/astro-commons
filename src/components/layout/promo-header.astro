@@ -6,11 +6,11 @@
  */
 import { getCollection } from 'astro:content';
 import { site } from '../../config/site';
-import Logo from '../ui/Logo.astro';
-import CallButton from '../ui/CallButton.astro';
-import NavLinks from './NavLinks.astro';
-import MobileNav from './MobileNav.astro';
-import ThemeToggle from '../ui/ThemeToggle.astro';
+import Logo from '../ui/logo.astro';
+import CallButton from '../ui/call-button.astro';
+import NavLinks from './nav-links.astro';
+import MobileNav from './mobile-nav.astro';
+import ThemeToggle from '../ui/theme-toggle.astro';
 
 const [offer] = await getCollection('specials');
 ---

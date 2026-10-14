@@ -1,8 +1,8 @@
 ---
 /** Services variant: icon cards with a short summary and starting price. */
-import Icon from '../ui/Icon.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
-import { loadServices, type ServicesProps } from './serviceQuery';
+import Icon from '../ui/icon.astro';
+import SectionHeading from '../ui/section-heading.astro';
+import { loadServices, type ServicesProps } from './service-query';
 
 type Props = ServicesProps;
 const { title = 'What we fix', intro, ...query } = Astro.props;

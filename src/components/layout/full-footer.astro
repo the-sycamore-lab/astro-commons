@@ -5,8 +5,8 @@
  */
 import { getCollection } from 'astro:content';
 import { site, yearsInBusiness } from '../../config/site';
-import Logo from '../ui/Logo.astro';
-import Icon from '../ui/Icon.astro';
+import Logo from '../ui/logo.astro';
+import Icon from '../ui/icon.astro';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const areas = await getCollection('areas');

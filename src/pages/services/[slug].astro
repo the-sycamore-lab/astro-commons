@@ -1,13 +1,13 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
+import Layout from '../../layouts/layout.astro';
 import { site } from '../../config/site';
 import { ReviewsSection, CtaSection } from '../../config/variants';
-import PageHeader from '../../components/sections/PageHeader.astro';
-import QuoteForm from '../../components/forms/QuoteForm.astro';
-import Icon from '../../components/ui/Icon.astro';
-import Photo from '../../components/ui/Photo.astro';
-import BookButton from '../../components/ui/BookButton.astro';
+import PageHeader from '../../components/sections/page-header.astro';
+import QuoteForm from '../../components/forms/quote-form.astro';
+import Icon from '../../components/ui/icon.astro';
+import Photo from '../../components/ui/photo.astro';
+import BookButton from '../../components/ui/book-button.astro';
 
 export async function getStaticPaths() {
   if (!site.pages.services) return [];

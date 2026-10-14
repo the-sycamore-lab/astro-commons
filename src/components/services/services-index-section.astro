@@ -1,7 +1,7 @@
 ---
 /** Services variant: large typographic list, one row per service with its warning signs. */
-import SectionHeading from '../ui/SectionHeading.astro';
-import { loadServices, type ServicesProps } from './serviceQuery';
+import SectionHeading from '../ui/section-heading.astro';
+import { loadServices, type ServicesProps } from './service-query';
 
 type Props = ServicesProps;
 const { title = 'Services', intro, ...query } = Astro.props;

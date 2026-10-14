@@ -1,9 +1,9 @@
 ---
 /** Reviews variant: masonry-style wall of review cards with source and service. */
 import { site } from '../../config/site';
-import Stars from '../ui/Stars.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
-import { loadReviews, formatDate, type ReviewsProps } from './reviewQuery';
+import Stars from '../ui/stars.astro';
+import SectionHeading from '../ui/section-heading.astro';
+import { loadReviews, formatDate, type ReviewsProps } from './review-query';
 
 type Props = ReviewsProps;
 const { title = 'What neighbors say', ...query } = Astro.props;

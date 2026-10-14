@@ -1,9 +1,9 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import Layout from '../../layouts/layout.astro';
 import { site } from '../../config/site';
 import { CtaSection } from '../../config/variants';
-import PageHeader from '../../components/sections/PageHeader.astro';
-import AreasListSection from '../../components/sections/AreasListSection.astro';
+import PageHeader from '../../components/sections/page-header.astro';
+import AreasListSection from '../../components/sections/areas-list-section.astro';
 
 if (!site.pages.serviceAreas) return Astro.redirect('/');
 ---

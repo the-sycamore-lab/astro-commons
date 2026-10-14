@@ -1,11 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/layout.astro';
 import { site, yearsInBusiness } from '../config/site';
 import { TrustSection, CtaSection } from '../config/variants';
-import PageHeader from '../components/sections/PageHeader.astro';
-import TeamSection from '../components/sections/TeamSection.astro';
-import GuaranteesSection from '../components/sections/GuaranteesSection.astro';
-import Photo from '../components/ui/Photo.astro';
+import PageHeader from '../components/sections/page-header.astro';
+import TeamSection from '../components/sections/team-section.astro';
+import GuaranteesSection from '../components/sections/guarantees-section.astro';
+import Photo from '../components/ui/photo.astro';
 
 if (!site.pages.about) return Astro.redirect('/');
 ---

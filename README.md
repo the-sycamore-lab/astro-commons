@@ -98,6 +98,8 @@ Single-style sections live in `src/components/sections/`: `GuaranteesSection`, `
 
 ### Naming convention
 
+All files and folders are kebab-case (`reviews-spotlight-section.astro`, `service-query.ts`). Components are imported under a PascalCase name, which Astro requires (`import ReviewsSpotlightSection from './reviews-spotlight-section.astro'`).
+
 Component names end with their type: page sections end in `Section` (`ReviewsSpotlightSection`), headers and footers end in `Header`/`Footer` (`UtilityHeader`, `FullFooter`), and UI pieces end in what they are (`CallButton`, `QuoteForm`, `MobileNav`).
 
 ### Photos

@@ -9,28 +9,28 @@
  */
 
 // Header
-import UtilityHeader from '../components/layout/UtilityHeader.astro';
-import PromoHeader from '../components/layout/PromoHeader.astro';
+import UtilityHeader from '../components/layout/utility-header.astro';
+import PromoHeader from '../components/layout/promo-header.astro';
 // Footer
-import FullFooter from '../components/layout/FullFooter.astro';
-import CompactFooter from '../components/layout/CompactFooter.astro';
+import FullFooter from '../components/layout/full-footer.astro';
+import CompactFooter from '../components/layout/compact-footer.astro';
 // Hero (home page)
-import HeroLiverySection from '../components/hero/HeroLiverySection.astro';
-import HeroFormSection from '../components/hero/HeroFormSection.astro';
-import HeroPickerSection from '../components/hero/HeroPickerSection.astro';
+import HeroLiverySection from '../components/hero/hero-livery-section.astro';
+import HeroFormSection from '../components/hero/hero-form-section.astro';
+import HeroPickerSection from '../components/hero/hero-picker-section.astro';
 // Trust band
-import TrustStripSection from '../components/trust/TrustStripSection.astro';
-import TrustLedgerSection from '../components/trust/TrustLedgerSection.astro';
+import TrustStripSection from '../components/trust/trust-strip-section.astro';
+import TrustLedgerSection from '../components/trust/trust-ledger-section.astro';
 // Services listing
-import ServicesCardsSection from '../components/services/ServicesCardsSection.astro';
-import ServicesCategoriesSection from '../components/services/ServicesCategoriesSection.astro';
-import ServicesIndexSection from '../components/services/ServicesIndexSection.astro';
+import ServicesCardsSection from '../components/services/services-cards-section.astro';
+import ServicesCategoriesSection from '../components/services/services-categories-section.astro';
+import ServicesIndexSection from '../components/services/services-index-section.astro';
 // Reviews
-import ReviewsGridSection from '../components/testimonials/ReviewsGridSection.astro';
-import ReviewsSpotlightSection from '../components/testimonials/ReviewsSpotlightSection.astro';
+import ReviewsGridSection from '../components/testimonials/reviews-grid-section.astro';
+import ReviewsSpotlightSection from '../components/testimonials/reviews-spotlight-section.astro';
 // Call-to-action band
-import CtaEmergencySection from '../components/cta/CtaEmergencySection.astro';
-import CtaSplitSection from '../components/cta/CtaSplitSection.astro';
+import CtaEmergencySection from '../components/cta/cta-emergency-section.astro';
+import CtaSplitSection from '../components/cta/cta-split-section.astro';
 
 // ─── Active choices: edit these lines ───────────────────────────────────────
 export const Header = UtilityHeader;                    // UtilityHeader | PromoHeader

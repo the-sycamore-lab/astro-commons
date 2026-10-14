@@ -1,9 +1,9 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/layout.astro';
 import { site } from '../config/site';
 import { CtaSection } from '../config/variants';
-import PageHeader from '../components/sections/PageHeader.astro';
-import ReviewsGridSection from '../components/testimonials/ReviewsGridSection.astro';
+import PageHeader from '../components/sections/page-header.astro';
+import ReviewsGridSection from '../components/testimonials/reviews-grid-section.astro';
 
 if (!site.pages.reviews) return Astro.redirect('/');
 ---

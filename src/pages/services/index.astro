@@ -1,10 +1,10 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import Layout from '../../layouts/layout.astro';
 import { site } from '../../config/site';
 import { ServicesSection, CtaSection } from '../../config/variants';
-import PageHeader from '../../components/sections/PageHeader.astro';
-import ProcessSection from '../../components/sections/ProcessSection.astro';
-import FinancingSection from '../../components/sections/FinancingSection.astro';
+import PageHeader from '../../components/sections/page-header.astro';
+import ProcessSection from '../../components/sections/process-section.astro';
+import FinancingSection from '../../components/sections/financing-section.astro';
 
 if (!site.pages.services) return Astro.redirect('/');
 ---

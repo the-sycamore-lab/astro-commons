@@ -1,9 +1,9 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/layout.astro';
 import { site } from '../config/site';
-import PageHeader from '../components/sections/PageHeader.astro';
-import QuoteForm from '../components/forms/QuoteForm.astro';
-import Icon from '../components/ui/Icon.astro';
+import PageHeader from '../components/sections/page-header.astro';
+import QuoteForm from '../components/forms/quote-form.astro';
+import Icon from '../components/ui/icon.astro';
 
 if (!site.pages.contact) return Astro.redirect('/');
 const a = site.contact.address;

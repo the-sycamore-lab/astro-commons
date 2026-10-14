@@ -1,8 +1,8 @@
 ---
 /** Services variant: one column per category, each listing linked services (Len The Plumber pattern). */
-import Icon from '../ui/Icon.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
-import { loadServices, type ServicesProps, type Service } from './serviceQuery';
+import Icon from '../ui/icon.astro';
+import SectionHeading from '../ui/section-heading.astro';
+import { loadServices, type ServicesProps, type Service } from './service-query';
 
 type Props = ServicesProps;
 const { title = 'Plumbing services', intro, ...query } = Astro.props;

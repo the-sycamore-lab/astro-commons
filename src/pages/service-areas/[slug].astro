@@ -1,10 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
+import Layout from '../../layouts/layout.astro';
 import { site, yearsInBusiness } from '../../config/site';
 import { ServicesSection, ReviewsSection, CtaSection } from '../../config/variants';
-import PageHeader from '../../components/sections/PageHeader.astro';
-import GuaranteesSection from '../../components/sections/GuaranteesSection.astro';
+import PageHeader from '../../components/sections/page-header.astro';
+import GuaranteesSection from '../../components/sections/guarantees-section.astro';
 
 export async function getStaticPaths() {
   if (!site.pages.serviceAreas) return [];

@@ -1,8 +1,8 @@
 ---
 /** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
 import { site } from '../../config/site';
-import Stars from '../ui/Stars.astro';
-import { loadReviews, type ReviewsProps } from './reviewQuery';
+import Stars from '../ui/stars.astro';
+import { loadReviews, type ReviewsProps } from './review-query';
 
 type Props = ReviewsProps;
 const { title = 'Rated by the people we’ve worked for', ...query } = Astro.props;
