@@ -13,7 +13,8 @@
         "esbenp.prettier-vscode",
         "streetsidesoftware.code-spell-checker",
         "eamodio.gitlens",
-        "github.vscode-github-actions"
+        "github.vscode-github-actions",
+        "bradlc.vscode-tailwindcss"
       ]
     }
   },
