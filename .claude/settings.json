@@ -1,11 +1,15 @@
 {
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "astro-docs"
+  ],
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "curl -fsSL https://raw.githubusercontent.com/the-sycamore-lab/claude-init/1.0.0/init.sh | bash",
+            "command": "curl -fsSL https://raw.githubusercontent.com/the-sycamore-lab/claude-plugins/main/init.sh | bash",
             "statusMessage": "Initializing plugins..."
           }
         ]
@@ -23,9 +27,16 @@
     "frontend-design@claude-plugins-official": true,
     "github@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "daisyui@daisyui": true
+    "daisyui@daisyui": true,
+    "workflow@sycamore": true
   },
   "extraKnownMarketplaces": {
+    "sycamore": {
+      "source": {
+        "source": "github",
+        "repo": "the-sycamore-lab/claude-plugins"
+      }
+    },
     "daisyui": {
       "source": {
         "source": "github",
