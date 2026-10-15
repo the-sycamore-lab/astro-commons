@@ -23,11 +23,13 @@ const { area } = Astro.props;
 const d = area.data;
 const intro =
   d.blurb ??
-  `${site.name} has served ${d.name} homeowners for ${yearsInBusiness} years. Same-day appointments, flat-rate pricing and a licensed plumber on every call.`;
+  `${site.name} has served ${d.name} homeowners${yearsInBusiness ? ` for ${yearsInBusiness} years` : ""}. Same-day appointments, flat-rate pricing and a licensed plumber on every call.`;
 ---
 
 <Layout
-  title={`Plumber in ${d.name}, ${site.contact.address.region}`}
+  title={[`Plumber in ${d.name}`, site.contact.address?.region]
+    .filter(Boolean)
+    .join(", ")}
   description={`Licensed plumbers serving ${d.name}, ${d.county} County. ${intro}`}
 >
   <PageHeader

@@ -13,6 +13,13 @@ interface Props {
 const {
   title = "Leak, clog or no hot water? A licensed plumber can be at your door today.",
 } = Astro.props;
+const { rating, reviewCount } = site.stats ?? {};
+const city = site.contact.address?.city;
+const tenure = yearsInBusiness
+  ? city
+    ? `${yearsInBusiness} years in ${city}`
+    : `${yearsInBusiness} years in business`
+  : undefined;
 ---
 
 <section class="hero-livery relative overflow-hidden bg-primary text-primary-content">
@@ -27,17 +34,18 @@ const {
     </a>
     <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg">
-        <li>{site.emergency.enabled ? "Open 24/7" : "Same-day service"}</li>
+        <li>{site.emergency?.enabled ? "Open 24/7" : "Same-day service"}</li>
         <li>Price agreed before work starts</li>
-        <li>
-          {yearsInBusiness} years in {site.contact.address.city}
-        </li>
+        {tenure && <li>{tenure}</li>}
       </ul>
       <div class="flex flex-wrap items-center gap-4">
-        <span class="flex flex-wrap items-center gap-2 text-sm">
-          <Stars rating={site.stats.rating} /> {site.stats.rating} from{" "}
-          {site.stats.reviewCount.toLocaleString()} reviews
-        </span>
+        {rating != null && (
+          <span class="flex flex-wrap items-center gap-2 text-sm">
+            <Stars rating={rating} /> {rating}
+            {reviewCount != null &&
+              ` from ${reviewCount.toLocaleString()} reviews`}
+          </span>
+        )}
         <BookButton class="btn-secondary" />
       </div>
     </div>

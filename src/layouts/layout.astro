@@ -24,19 +24,22 @@ const {
 } = Astro.props;
 const fullTitle = title
   ? `${title} | ${site.name}`
-  : `${site.name} | ${site.tagline}`;
+  : site.tagline
+    ? `${site.name} | ${site.tagline}`
+    : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const a = site.contact.address;
+const { rating, reviewCount } = site.stats ?? {};
 
 const localBusiness = {
   "@context": "https://schema.org",
   "@type": "Plumber",
-  name: site.legalName,
+  name: site.legalName ?? site.name,
   url: Astro.site?.toString(),
   telephone: site.contact.phone,
   email: site.contact.email,
-  foundingDate: String(site.founded),
-  address: {
+  foundingDate: site.founded ? String(site.founded) : undefined,
+  address: a && {
     "@type": "PostalAddress",
     streetAddress: a.street,
     addressLocality: a.city,
@@ -44,13 +47,12 @@ const localBusiness = {
     postalCode: a.postalCode,
     addressCountry: a.country,
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: site.stats.rating,
-    reviewCount: site.stats.reviewCount,
-  },
-  openingHours: site.emergency.enabled ? "Mo-Su 00:00-23:59" : undefined,
-  sameAs: Object.values(site.social).filter(Boolean),
+  aggregateRating:
+    rating && reviewCount
+      ? { "@type": "AggregateRating", ratingValue: rating, reviewCount }
+      : undefined,
+  openingHours: site.emergency?.enabled ? "Mo-Su 00:00-23:59" : undefined,
+  sameAs: Object.values(site.social ?? {}).filter(Boolean),
 };
 ---
 

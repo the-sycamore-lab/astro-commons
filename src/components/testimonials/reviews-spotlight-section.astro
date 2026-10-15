@@ -10,25 +10,29 @@ const { title = "Rated by the people we’ve worked for", ...query } =
   Astro.props;
 const reviews = await loadReviews({ featuredOnly: true, ...query });
 const [lead, ...rest] = reviews;
+const { rating, reviewCount, reviewSource } = site.stats ?? {};
+const googleUrl = site.social?.google;
 ---
 
 <section class="section">
   <div class="wrap grid gap-12 lg:grid-cols-[1fr_2fr]">
     <div>
       <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-      <p class="mt-6 font-display text-7xl text-primary">{site.stats.rating}</p>
-      <Stars rating={site.stats.rating} class="mt-2" />
-      <p class="mt-2 text-base-content/75">
-        {site.stats.reviewCount.toLocaleString()} reviews on{" "}
-        {site.stats.reviewSource}
-      </p>
-      {site.social.google && (
-        <a
-          href={site.social.google}
-          class="btn btn-outline mt-6"
-          rel="noopener"
-        >
-          Read them on {site.stats.reviewSource}
+      {rating != null && (
+        <>
+          <p class="mt-6 font-display text-7xl text-primary">{rating}</p>
+          <Stars rating={rating} class="mt-2" />
+        </>
+      )}
+      {reviewCount != null && (
+        <p class="mt-2 text-base-content/75">
+          {reviewCount.toLocaleString()} reviews
+          {reviewSource && ` on ${reviewSource}`}
+        </p>
+      )}
+      {googleUrl && (
+        <a href={googleUrl} class="btn btn-outline mt-6" rel="noopener">
+          Read them on {reviewSource ?? "Google"}
         </a>
       )}
     </div>

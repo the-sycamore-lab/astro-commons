@@ -9,36 +9,39 @@ interface Props {
   image?: string;
 }
 const { title = "Our promises, in writing", image } = Astro.props;
+const guarantees = site.guarantees ?? [];
 ---
 
-<section class="section">
-  <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
-    <div>
-      <SectionHeading
-        title={title}
-        intro="Every job, every plumber. If we don’t keep one of these, tell us and we’ll make it right."
-      />
-      <Photo
-        src={image}
-        alt="Plumber laying a drop cloth before starting work"
-        brief="Plumber in shoe covers laying a drop cloth in a kitchen"
-        class="hidden aspect-[4/3] w-full rounded-box lg:flex"
-      />
+{guarantees.length > 0 && (
+  <section class="section">
+    <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+      <div>
+        <SectionHeading
+          title={title}
+          intro="Every job, every plumber. If we don’t keep one of these, tell us and we’ll make it right."
+        />
+        <Photo
+          src={image}
+          alt="Plumber laying a drop cloth before starting work"
+          brief="Plumber in shoe covers laying a drop cloth in a kitchen"
+          class="hidden aspect-[4/3] w-full rounded-box lg:flex"
+        />
+      </div>
+      <dl class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        {guarantees.map((g) => (
+          <div>
+            <dt class="flex items-start gap-3 font-display text-2xl">
+              <Icon
+                name="shield"
+                size={28}
+                class="mt-0.5 shrink-0 text-primary"
+              />
+              {g.title}
+            </dt>
+            <dd class="mt-2 pl-10 text-base-content/75">{g.body}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
-    <dl class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
-      {site.guarantees.map((g) => (
-        <div>
-          <dt class="flex items-start gap-3 font-display text-2xl">
-            <Icon
-              name="shield"
-              size={28}
-              class="mt-0.5 shrink-0 text-primary"
-            />
-            {g.title}
-          </dt>
-          <dd class="mt-2 pl-10 text-base-content/75">{g.body}</dd>
-        </div>
-      ))}
-    </dl>
-  </div>
-</section>
+  </section>
+)}

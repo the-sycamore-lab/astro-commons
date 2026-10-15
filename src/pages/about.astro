@@ -8,15 +8,27 @@ import { CtaSection, TrustSection } from "../config/variants";
 import Layout from "../layouts/layout.astro";
 
 if (!site.pages.about) return Astro.redirect("/");
+const technicians = site.stats?.technicians;
+const intro = [
+  yearsInBusiness && `${yearsInBusiness} years`,
+  technicians && `${technicians} plumbers`,
+  "still answering the phone ourselves.",
+]
+  .filter(Boolean)
+  .join(", ");
 ---
 
 <Layout
   title="About us"
-  description={`${site.legalName}: family-owned since ${site.founded}.`}
+  description={`${site.legalName ?? site.name}: family-owned${site.founded ? ` since ${site.founded}` : ""}.`}
 >
   <PageHeader
-    title={`Family-owned since ${site.founded}`}
-    intro={`${yearsInBusiness} years, ${site.stats.technicians} plumbers, still answering the phone ourselves.`}
+    title={
+      site.founded
+        ? `Family-owned since ${site.founded}`
+        : "Family-owned and local"
+    }
+    intro={intro.charAt(0).toUpperCase() + intro.slice(1)}
     crumbs={[{ label: "About" }]}
   />
   <TrustSection />
@@ -25,15 +37,17 @@ if (!site.pages.about) return Astro.redirect("/");
       <div class="prose-plumb text-lg">
         <h2 class="!mt-0 text-4xl">One van, one phone number</h2>
         <p>
-          Walt Brenner started {site.name} in {site.founded} with a single van
-          and a promise he still repeats to every new hire: tell people the
-          price before you pick up a wrench.
+          Walt Brenner started {site.name}
+          {site.founded && ` in ${site.founded}`} with a single van and a
+          promise he still repeats to every new hire: tell people the price
+          before you pick up a wrench.
         </p>
         <p>
-          Today we run {site.stats.technicians} trucks across the region, but
-          the phone number on the side hasn’t changed. Every plumber is a
-          licensed employee, trained in our own shop, and we still review every
-          large quote as a family before it goes out.
+          Today we run{" "}
+          {technicians ? `${technicians} trucks` : "a fleet of trucks"} across
+          the region, but the phone number on the side hasn’t changed. Every
+          plumber is a licensed employee, trained in our own shop, and we still
+          review every large quote as a family before it goes out.
         </p>
         <p>
           We sponsor two apprentices a year through the local trade school and

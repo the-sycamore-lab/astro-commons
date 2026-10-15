@@ -7,12 +7,13 @@ interface Props {
   title?: string;
   body?: string;
 }
+const emergency = site.emergency?.enabled ? site.emergency : undefined;
 const {
-  title = site.emergency.enabled
+  title = emergency
     ? "Water where it shouldn’t be? Call now."
     : "Ready when you are.",
-  body = site.emergency.enabled
-    ? site.emergency.note
+  body = emergency
+    ? emergency.note
     : "Same-day appointments, Monday to Saturday.",
 } = Astro.props;
 ---

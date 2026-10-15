@@ -5,7 +5,7 @@
  */
 import { getCollection } from "astro:content";
 
-import { site, yearsInBusiness } from "../../config/site";
+import { addressLines, site, yearsInBusiness } from "../../config/site";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
 
@@ -13,23 +13,39 @@ const services = (await getCollection("services")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const areas = await getCollection("areas");
-const a = site.contact.address;
-const socials = Object.entries(site.social).filter(([, url]) => url);
+const socials = Object.entries(site.social ?? {}).filter(([, url]) => url);
+const technicians = site.stats?.technicians;
+const facts = [
+  yearsInBusiness && `${yearsInBusiness} years`,
+  technicians && `${technicians} licensed plumbers`,
+].filter(Boolean);
+const credentials = [
+  site.credentials?.license,
+  site.credentials?.insured,
+].filter(Boolean);
+const hours = site.hours ?? [];
 ---
 
 <footer class="bg-neutral pb-20 text-neutral-content sm:pb-0">
   <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
     <div>
       <Logo inverse />
-      <p class="mt-4 max-w-xs text-neutral-content/80">
-        {site.tagline}. {yearsInBusiness} years, {site.stats.technicians}{" "}
-        licensed plumbers, one phone number.
-      </p>
-      <p class="mt-4 text-sm text-neutral-content/70">
-        {site.credentials.license}
-        <br />
-        {site.credentials.insured}
-      </p>
+      {(site.tagline || facts.length > 0) && (
+        <p class="mt-4 max-w-xs text-neutral-content/80">
+          {site.tagline && `${site.tagline}. `}
+          {facts.length > 0 && `${facts.join(", ")}, one phone number.`}
+        </p>
+      )}
+      {credentials.length > 0 && (
+        <p class="mt-4 text-sm text-neutral-content/70">
+          {credentials.map((c, i) => (
+            <>
+              {i > 0 && <br />}
+              {c}
+            </>
+          ))}
+        </p>
+      )}
       {socials.length > 0 && (
         <ul class="mt-5 flex flex-wrap gap-3 text-sm">
           {socials.map(([name, url]) => (
@@ -103,32 +119,40 @@ const socials = Object.entries(site.social).filter(([, url]) => url);
             {site.contact.email}
           </a>
         </li>
-        <li class="flex gap-2">
-          <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
-          <span>
-            {a.street}
-            <br />
-            {a.city}, {a.region} {a.postalCode}
-          </span>
-        </li>
-        <li class="flex gap-2">
-          <Icon name="clock" size={20} class="mt-0.5 shrink-0" />
-          <dl class="grid grid-cols-[auto_1fr] gap-x-3">
-            {site.hours.map((h) => (
-              <>
-                <dt>{h.days}</dt>
-                <dd>{h.time}</dd>
-              </>
-            ))}
-          </dl>
-        </li>
+        {addressLines.length > 0 && (
+          <li class="flex gap-2">
+            <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
+            <span>
+              {addressLines.map((l, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {l}
+                </>
+              ))}
+            </span>
+          </li>
+        )}
+        {hours.length > 0 && (
+          <li class="flex gap-2">
+            <Icon name="clock" size={20} class="mt-0.5 shrink-0" />
+            <dl class="grid grid-cols-[auto_1fr] gap-x-3">
+              {hours.map((h) => (
+                <>
+                  <dt>{h.days}</dt>
+                  <dd>{h.time}</dd>
+                </>
+              ))}
+            </dl>
+          </li>
+        )}
       </ul>
     </div>
   </div>
   <div class="border-t border-neutral-content/15">
     <div class="wrap flex flex-col gap-2 py-5 text-sm text-neutral-content/60 sm:flex-row sm:justify-between">
       <p>
-        © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+        © {new Date().getFullYear()} {site.legalName ?? site.name}. All rights
+        reserved.
       </p>
       <ul class="flex gap-4">
         <li>

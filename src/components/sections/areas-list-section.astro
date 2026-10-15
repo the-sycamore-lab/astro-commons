@@ -9,10 +9,14 @@ interface Props {
   title?: string;
   showMap?: boolean;
 }
+const city = site.contact.address?.city;
 const {
-  title = `Plumbers across ${site.contact.address.city} and nearby`,
-  showMap = true,
+  title = city
+    ? `Plumbers across ${city} and nearby`
+    : "Plumbers across the area",
+  showMap: showMapProp = true,
 } = Astro.props;
+const showMap = showMapProp && !!site.contact.mapEmbed;
 const areas = await getCollection("areas");
 ---
 

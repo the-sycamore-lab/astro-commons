@@ -5,7 +5,76 @@
 
 export type Theme = "livery" | "copper" | "clearwater";
 
-export const site = {
+/**
+ * Optional fields (`?`) can be deleted or left `undefined`; every element that
+ * shows them is then left out, along with any label or sentence built around them.
+ */
+export type SiteConfig = {
+  name: string;
+  legalName?: string;
+  tagline?: string;
+  description: string;
+  founded?: number;
+  logo: { text: string; mark: string };
+  theme: Theme;
+  colorMode: { default: "system" | "light" | "dark"; toggle: boolean };
+  contact: {
+    phone: string;
+    phoneHref: string;
+    email: string;
+    sms?: string;
+    whatsapp?: string;
+    address?: {
+      street?: string;
+      city?: string;
+      region?: string;
+      postalCode?: string;
+      country?: string;
+    };
+    mapEmbed?: string;
+  };
+  hours?: { days: string; time: string }[];
+  emergency?: { enabled: boolean; label: string; note: string };
+  credentials?: { license?: string; insured?: string; bonded?: boolean };
+  stats?: {
+    rating?: number;
+    reviewCount?: number;
+    reviewSource?: string;
+    jobsCompleted?: string;
+    technicians?: number;
+  };
+  guarantees?: { title: string; body: string }[];
+  affiliations?: string[];
+  financing?: { enabled: boolean; headline: string; body: string };
+  membership?: {
+    enabled: boolean;
+    name: string;
+    price: string;
+    perks: string[];
+  };
+  booking: { url?: string };
+  social?: {
+    facebook?: string;
+    instagram?: string;
+    google?: string;
+    yelp?: string;
+    nextdoor?: string;
+  };
+  pages: Record<
+    | "services"
+    | "serviceAreas"
+    | "about"
+    | "reviews"
+    | "specials"
+    | "faq"
+    | "contact",
+    boolean
+  >;
+  features: Record<"mobileCallBar" | "textUs" | "quoteForm", boolean>;
+  formAction?: string;
+};
+
+export const site: SiteConfig = {
   name: "Fairwater Plumbing",
   legalName: "Fairwater Plumbing Co.",
   tagline: "Family-run plumbers serving Columbus since 1987",
@@ -15,14 +84,14 @@ export const site = {
   logo: { text: "Fairwater", mark: "FW" },
 
   /** daisyUI theme defined in src/styles/global.css */
-  theme: "livery" as Theme,
+  theme: "livery",
 
   /**
    * Light/dark mode. `default: 'system'` follows the visitor's OS setting.
    * `toggle` shows a light/dark button in the header; the choice is remembered.
    */
   colorMode: {
-    default: "system" as "system" | "light" | "dark",
+    default: "system",
     toggle: true,
   },
 
@@ -145,9 +214,20 @@ export const site = {
 
   /** Form endpoint (Formspree, Netlify Forms, Basin…). Empty = mailto fallback. */
   formAction: "",
-} as const;
+};
 
-export const yearsInBusiness = new Date().getFullYear() - site.founded;
+export const yearsInBusiness = site.founded
+  ? new Date().getFullYear() - site.founded
+  : undefined;
+
+/** Postal address as display lines, skipping missing parts: ['2180 Harmon Ave', 'Columbus, OH 43223']. */
+const addr = site.contact.address ?? {};
+export const addressLines = [
+  addr.street,
+  [addr.city, [addr.region, addr.postalCode].filter(Boolean).join(" ")]
+    .filter(Boolean)
+    .join(", "),
+].filter(Boolean) as string[];
 
 export type NavItem = { label: string; href: string };
 

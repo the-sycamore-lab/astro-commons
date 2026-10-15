@@ -2,11 +2,12 @@
 import QuoteForm from "../components/forms/quote-form.astro";
 import PageHeader from "../components/sections/page-header.astro";
 import Icon from "../components/ui/icon.astro";
-import { site } from "../config/site";
+import { addressLines, site } from "../config/site";
 import Layout from "../layouts/layout.astro";
 
 if (!site.pages.contact) return Astro.redirect("/");
-const a = site.contact.address;
+const emergency = site.emergency?.enabled ? site.emergency : undefined;
+const hours = site.hours ?? [];
 ---
 
 <Layout
@@ -31,46 +32,53 @@ const a = site.contact.address;
         >
           {site.contact.phone}
         </a>
-        {site.emergency.enabled && (
+        {emergency && (
           <p class="mt-1 text-base-content/75">
-            {site.emergency.label}. {site.emergency.note}
+            {emergency.label}. {emergency.note}
           </p>
         )}
-        {site.features.textUs && (
+        {site.features.textUs && site.contact.sms && (
           <a href={site.contact.sms} class="btn btn-outline btn-sm mt-3">
             <Icon name="message" size={16} /> Send a text
           </a>
         )}
       </div>
-      <div>
-        <h2 class="font-display text-2xl">Office hours</h2>
-        <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
-          {site.hours.map((h) => (
-            <>
-              <dt class="font-medium">{h.days}</dt>
-              <dd>{h.time}</dd>
-            </>
-          ))}
-        </dl>
-      </div>
+      {hours.length > 0 && (
+        <div>
+          <h2 class="font-display text-2xl">Office hours</h2>
+          <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+            {hours.map((h) => (
+              <>
+                <dt class="font-medium">{h.days}</dt>
+                <dd>{h.time}</dd>
+              </>
+            ))}
+          </dl>
+        </div>
+      )}
       <div>
         <h2 class="font-display text-2xl">Shop</h2>
-        <address class="mt-2 not-italic">
-          {a.street}
-          <br />
-          {a.city}, {a.region} {a.postalCode}
-        </address>
+        {addressLines.length > 0 && (
+          <address class="mt-2 not-italic">
+            {addressLines.map((l, i) => (
+              <>
+                {i > 0 && <br />}
+                {l}
+              </>
+            ))}
+          </address>
+        )}
         <a href={`mailto:${site.contact.email}`} class="link mt-2 block">
           {site.contact.email}
         </a>
       </div>
-      <iframe
+      {site.contact.mapEmbed && <iframe
         title={`Map to ${site.name}`}
         src={site.contact.mapEmbed}
         class="h-64 w-full rounded-box border border-base-300"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
-      ></iframe>
+      ></iframe>}
     </aside>
   </div>
 </Layout>

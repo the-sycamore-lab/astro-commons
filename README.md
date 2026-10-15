@@ -62,15 +62,15 @@ npm run preview   # serve the production build locally
 
 ## Customizing a client site
 
-| What                                                                                 | Where                                                                                         |
-| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Business details, phone, hours, license, stats, guarantees, page and feature toggles | `src/config/site.ts`                                                                          |
-| Theme (`livery`, `copper`, `clearwater`)                                             | `theme` in `src/config/site.ts`; themes are defined in `src/styles/global.css`                |
-| Dark mode (`system`, `light`, `dark`) and header toggle                              | `colorMode` in `src/config/site.ts`; each theme has a `-dark` twin in `src/styles/global.css` |
-| Which variant each section uses                                                      | `src/config/variants.ts`                                                                      |
-| Services (one Markdown file each)                                                    | `src/content/services/*.md`                                                                   |
-| Service areas, reviews, FAQs, team, specials                                         | `src/data/*.json`                                                                             |
-| Font                                                                                 | `fonts` in `astro.config.mjs`                                                                 |
+| What                                                                                                                                                                                 | Where                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Business details, phone, hours, license, stats, guarantees, page and feature toggles. Fields marked optional in `SiteConfig` can be deleted; whatever displays them is then left out | `src/config/site.ts`                                                                          |
+| Theme (`livery`, `copper`, `clearwater`)                                                                                                                                             | `theme` in `src/config/site.ts`; themes are defined in `src/styles/global.css`                |
+| Dark mode (`system`, `light`, `dark`) and header toggle                                                                                                                              | `colorMode` in `src/config/site.ts`; each theme has a `-dark` twin in `src/styles/global.css` |
+| Which variant each section uses                                                                                                                                                      | `src/config/variants.ts`                                                                      |
+| Services (one Markdown file each)                                                                                                                                                    | `src/content/services/*.md`                                                                   |
+| Service areas, reviews, FAQs, team, specials                                                                                                                                         | `src/data/*.json`                                                                             |
+| Font                                                                                                                                                                                 | `fonts` in `astro.config.mjs`                                                                 |
 
 ### Switching variants
 

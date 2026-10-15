@@ -6,18 +6,23 @@ import { CtaSection } from "../config/variants";
 import Layout from "../layouts/layout.astro";
 
 if (!site.pages.reviews) return Astro.redirect("/");
+const { rating, reviewCount } = site.stats ?? {};
+const count =
+  reviewCount != null ? ` from ${reviewCount.toLocaleString()} reviews` : "";
+const description =
+  rating != null
+    ? `${rating}-star average${count}.`
+    : `Customer reviews of ${site.name}.`;
+const intro = `${rating != null ? `${rating} stars${count}. ` : ""}Here are some recent ones, unedited.`;
 ---
 
-<Layout
-  title="Customer reviews"
-  description={`${site.stats.rating}-star average from ${site.stats.reviewCount} reviews.`}
->
+<Layout title="Customer reviews" description={description}>
   <PageHeader
     title="Customer reviews"
-    intro={`${site.stats.rating} stars from ${site.stats.reviewCount.toLocaleString()} reviews. Here are some recent ones, unedited.`}
+    intro={intro}
     crumbs={[{ label: "Reviews" }]}
   >
-    {site.social.google && (
+    {site.social?.google && (
       <a href={site.social.google} class="btn btn-outline" rel="noopener">
         Leave us a review
       </a>

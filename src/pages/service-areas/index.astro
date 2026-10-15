@@ -14,7 +14,11 @@ if (!site.pages.serviceAreas) return Astro.redirect("/");
 >
   <PageHeader
     title="Where we work"
-    intro={`Our trucks are based in ${site.contact.address.city} and cover the surrounding counties every day.`}
+    intro={
+      site.contact.address?.city
+        ? `Our trucks are based in ${site.contact.address.city} and cover the surrounding counties every day.`
+        : "Our trucks cover the surrounding counties every day."
+    }
   />
   <AreasListSection title="Towns we serve" />
   <CtaSection />
