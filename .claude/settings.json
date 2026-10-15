@@ -1,8 +1,6 @@
 {
   "enableAllProjectMcpServers": true,
-  "enabledMcpjsonServers": [
-    "astro-docs"
-  ],
+  "enabledMcpjsonServers": ["astro-docs"],
   "hooks": {
     "SessionStart": [
       {
@@ -35,7 +33,8 @@
       "source": {
         "source": "github",
         "repo": "the-sycamore-lab/claude-plugins"
-      }
+      },
+      "autoUpdate": true
     },
     "daisyui": {
       "source": {
