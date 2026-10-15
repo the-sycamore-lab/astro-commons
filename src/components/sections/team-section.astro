@@ -1,19 +1,28 @@
 ---
 /** Team grid from src/data/team.json. */
-import { getCollection } from 'astro:content';
-import SectionHeading from '../ui/section-heading.astro';
-import Photo from '../ui/photo.astro';
-const team = await getCollection('team');
+import { getCollection } from "astro:content";
+
+import Photo from "../ui/photo.astro";
+import SectionHeading from "../ui/section-heading.astro";
+const team = await getCollection("team");
 ---
+
 <section class="section bg-base-200">
   <div class="wrap">
     <SectionHeading title="The people you’ll talk to" />
     <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {team.map((t) => (
         <li>
-          <Photo src={t.data.photo} alt={t.data.name} brief={`Portrait of ${t.data.name}`} class="aspect-square w-full rounded-box" />
+          <Photo
+            src={t.data.photo}
+            alt={t.data.name}
+            brief={`Portrait of ${t.data.name}`}
+            class="aspect-square w-full rounded-box"
+          />
           <h3 class="mt-4 text-xl font-semibold">{t.data.name}</h3>
-          <p class="text-primary">{t.data.role}, since {t.data.since}</p>
+          <p class="text-primary">
+            {t.data.role}, since {t.data.since}
+          </p>
           <p class="mt-2 text-base-content/75">{t.data.bio}</p>
         </li>
       ))}

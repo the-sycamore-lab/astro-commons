@@ -1,16 +1,24 @@
 ---
-import Layout from '../layouts/layout.astro';
-import { site } from '../config/site';
-import { CtaSection } from '../config/variants';
-import PageHeader from '../components/sections/page-header.astro';
-import CouponsSection from '../components/sections/coupons-section.astro';
-import MembershipSection from '../components/sections/membership-section.astro';
-import FinancingSection from '../components/sections/financing-section.astro';
+import CouponsSection from "../components/sections/coupons-section.astro";
+import FinancingSection from "../components/sections/financing-section.astro";
+import MembershipSection from "../components/sections/membership-section.astro";
+import PageHeader from "../components/sections/page-header.astro";
+import { site } from "../config/site";
+import { CtaSection } from "../config/variants";
+import Layout from "../layouts/layout.astro";
 
-if (!site.pages.specials) return Astro.redirect('/');
+if (!site.pages.specials) return Astro.redirect("/");
 ---
-<Layout title="Specials & coupons" description={`Current plumbing coupons and offers from ${site.name}.`}>
-  <PageHeader title="Specials & coupons" intro="Mention the offer when you call or book online. One coupon per visit, not valid with other offers." crumbs={[{ label: 'Specials' }]} />
+
+<Layout
+  title="Specials & coupons"
+  description={`Current plumbing coupons and offers from ${site.name}.`}
+>
+  <PageHeader
+    title="Specials & coupons"
+    intro="Mention the offer when you call or book online. One coupon per visit, not valid with other offers."
+    crumbs={[{ label: "Specials" }]}
+  />
   <CouponsSection showHeading={false} />
   <FinancingSection />
   <MembershipSection />

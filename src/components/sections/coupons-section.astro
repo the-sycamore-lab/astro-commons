@@ -1,28 +1,43 @@
 ---
 /** Printable coupons from src/data/specials.json. Dashed border = cut-out coupon. */
-import { getCollection } from 'astro:content';
-import { site } from '../../config/site';
-import SectionHeading from '../ui/section-heading.astro';
+import { getCollection } from "astro:content";
+
+import { site } from "../../config/site";
+import SectionHeading from "../ui/section-heading.astro";
 interface Props {
   title?: string;
   limit?: number;
   showHeading?: boolean;
 }
-const { title = 'Current specials', limit, showHeading = true } = Astro.props;
-let specials = await getCollection('specials');
+const { title = "Current specials", limit, showHeading = true } = Astro.props;
+let specials = await getCollection("specials");
 if (limit) specials = specials.slice(0, limit);
 ---
+
 <section class="section">
   <div class="wrap">
-    {showHeading && <SectionHeading title={title} intro="Mention the offer when you call or book. One per visit." />}
+    {showHeading && (
+      <SectionHeading
+        title={title}
+        intro="Mention the offer when you call or book. One per visit."
+      />
+    )}
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {specials.map((s) => (
         <li class="flex flex-col rounded-box border-2 border-dashed border-base-content/40 bg-base-100 p-6">
           <p class="font-display text-5xl text-primary">{s.data.amount}</p>
           <h3 class="mt-2 text-lg font-semibold">{s.data.title}</h3>
-          <p class="mt-2 flex-1 text-sm text-base-content/70">{s.data.details}</p>
-          {s.data.expires && <p class="mt-4 text-xs text-base-content/60">Expires {s.data.expires}</p>}
-          <a href={site.contact.phoneHref} class="btn btn-sm btn-primary mt-4">Claim by phone</a>
+          <p class="mt-2 flex-1 text-sm text-base-content/70">
+            {s.data.details}
+          </p>
+          {s.data.expires && (
+            <p class="mt-4 text-xs text-base-content/60">
+              Expires {s.data.expires}
+            </p>
+          )}
+          <a href={site.contact.phoneHref} class="btn btn-sm btn-primary mt-4">
+            Claim by phone
+          </a>
         </li>
       ))}
     </ul>

@@ -1,15 +1,20 @@
 ---
-import { site } from '../../config/site';
-import Icon from './icon.astro';
+import { site } from "../../config/site";
+import Icon from "./icon.astro";
 
 interface Props {
   class?: string;
   /** Visible label. Defaults to the phone number itself. */
   label?: string;
 }
-const { class: className = 'btn-primary', label } = Astro.props;
+const { class: className = "btn-primary", label } = Astro.props;
 ---
-<a href={site.contact.phoneHref} class:list={['btn', className]} aria-label={label === '' ? `Call ${site.contact.phone}` : undefined}>
+
+<a
+  href={site.contact.phoneHref}
+  class:list={["btn", className]}
+  aria-label={label === "" ? `Call ${site.contact.phone}` : undefined}
+>
   <Icon name="phone" size={18} />
-  {label !== '' && <span>{label ?? site.contact.phone}</span>}
+  {label !== "" && <span>{label ?? site.contact.phone}</span>}
 </a>

@@ -1,14 +1,21 @@
 ---
-import Layout from '../../layouts/layout.astro';
-import { site } from '../../config/site';
-import { CtaSection } from '../../config/variants';
-import PageHeader from '../../components/sections/page-header.astro';
-import AreasListSection from '../../components/sections/areas-list-section.astro';
+import AreasListSection from "../../components/sections/areas-list-section.astro";
+import PageHeader from "../../components/sections/page-header.astro";
+import { site } from "../../config/site";
+import { CtaSection } from "../../config/variants";
+import Layout from "../../layouts/layout.astro";
 
-if (!site.pages.serviceAreas) return Astro.redirect('/');
+if (!site.pages.serviceAreas) return Astro.redirect("/");
 ---
-<Layout title="Service areas" description={`Towns and neighborhoods served by ${site.name}.`}>
-  <PageHeader title="Where we work" intro={`Our trucks are based in ${site.contact.address.city} and cover the surrounding counties every day.`} />
+
+<Layout
+  title="Service areas"
+  description={`Towns and neighborhoods served by ${site.name}.`}
+>
+  <PageHeader
+    title="Where we work"
+    intro={`Our trucks are based in ${site.contact.address.city} and cover the surrounding counties every day.`}
+  />
   <AreasListSection title="Towns we serve" />
   <CtaSection />
 </Layout>

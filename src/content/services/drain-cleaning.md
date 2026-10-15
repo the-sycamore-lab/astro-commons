@@ -13,6 +13,7 @@ signs:
   - More than one fixture backing up at once
   - Sewage smell near floor drains
 ---
+
 A single slow drain is usually a local clog. Several slow drains at once usually means a problem in the main line. We figure out which before we pick the tool.
 
 For grease, scale and roots we use hydro-jetting, which scours the pipe wall back to its full diameter instead of punching a hole through the clog.

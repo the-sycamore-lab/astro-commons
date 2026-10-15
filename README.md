@@ -62,15 +62,15 @@ npm run preview   # serve the production build locally
 
 ## Customizing a client site
 
-| What | Where |
-| --- | --- |
-| Business details, phone, hours, license, stats, guarantees, page and feature toggles | `src/config/site.ts` |
-| Theme (`livery`, `copper`, `clearwater`) | `theme` in `src/config/site.ts`; themes are defined in `src/styles/global.css` |
-| Dark mode (`system`, `light`, `dark`) and header toggle | `colorMode` in `src/config/site.ts`; each theme has a `-dark` twin in `src/styles/global.css` |
-| Which variant each section uses | `src/config/variants.ts` |
-| Services (one Markdown file each) | `src/content/services/*.md` |
-| Service areas, reviews, FAQs, team, specials | `src/data/*.json` |
-| Font | `fonts` in `astro.config.mjs` |
+| What                                                                                 | Where                                                                                         |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Business details, phone, hours, license, stats, guarantees, page and feature toggles | `src/config/site.ts`                                                                          |
+| Theme (`livery`, `copper`, `clearwater`)                                             | `theme` in `src/config/site.ts`; themes are defined in `src/styles/global.css`                |
+| Dark mode (`system`, `light`, `dark`) and header toggle                              | `colorMode` in `src/config/site.ts`; each theme has a `-dark` twin in `src/styles/global.css` |
+| Which variant each section uses                                                      | `src/config/variants.ts`                                                                      |
+| Services (one Markdown file each)                                                    | `src/content/services/*.md`                                                                   |
+| Service areas, reviews, FAQs, team, specials                                         | `src/data/*.json`                                                                             |
+| Font                                                                                 | `fonts` in `astro.config.mjs`                                                                 |
 
 ### Switching variants
 
@@ -84,15 +84,15 @@ Change the right-hand side to another component from the comment and every page 
 
 Open `/variants` to see every variant rendered with the client's data, and use the buttons at the top to preview each theme.
 
-| Export | Variants |
-| --- | --- |
-| `Header` | `UtilityHeader`, `PromoHeader` |
-| `HeroSection` | `HeroLiverySection`, `HeroFormSection`, `HeroPickerSection` |
-| `TrustSection` | `TrustStripSection`, `TrustLedgerSection` |
+| Export            | Variants                                                                    |
+| ----------------- | --------------------------------------------------------------------------- |
+| `Header`          | `UtilityHeader`, `PromoHeader`                                              |
+| `HeroSection`     | `HeroLiverySection`, `HeroFormSection`, `HeroPickerSection`                 |
+| `TrustSection`    | `TrustStripSection`, `TrustLedgerSection`                                   |
 | `ServicesSection` | `ServicesCardsSection`, `ServicesCategoriesSection`, `ServicesIndexSection` |
-| `ReviewsSection` | `ReviewsSpotlightSection`, `ReviewsGridSection` |
-| `CtaSection` | `CtaEmergencySection`, `CtaSplitSection` |
-| `Footer` | `FullFooter`, `CompactFooter` |
+| `ReviewsSection`  | `ReviewsSpotlightSection`, `ReviewsGridSection`                             |
+| `CtaSection`      | `CtaEmergencySection`, `CtaSplitSection`                                    |
+| `Footer`          | `FullFooter`, `CompactFooter`                                               |
 
 Single-style sections live in `src/components/sections/`: `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `FaqSection`, `TeamSection` and `PageHeader`.
 

@@ -5,12 +5,12 @@
  * Common on established multi-truck plumbers (e.g. Len The Plumber, Lewis MacLean).
  */
 import { site } from "../../config/site";
-import Logo from "../ui/logo.astro";
-import Icon from "../ui/icon.astro";
 import BookButton from "../ui/book-button.astro";
-import NavLinks from "./nav-links.astro";
-import MobileNav from "./mobile-nav.astro";
+import Icon from "../ui/icon.astro";
+import Logo from "../ui/logo.astro";
 import ThemeToggle from "../ui/theme-toggle.astro";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
 ---
 
 <header class="relative z-30 bg-base-100">
@@ -25,8 +25,9 @@ import ThemeToggle from "../ui/theme-toggle.astro";
           href={site.contact.phoneHref}
           class="btn btn-primary btn-square sm:hidden"
           aria-label={`Call ${site.contact.phone}`}
-          ><Icon name="phone" size={20} /></a
         >
+          <Icon name="phone" size={20} />
+        </a>
         <MobileNav />
       </div>
     </div>

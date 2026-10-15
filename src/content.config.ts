@@ -1,13 +1,19 @@
-import { defineCollection } from 'astro:content';
-import { glob, file } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { file, glob } from "astro/loaders";
+import { z } from "astro/zod";
+import { defineCollection } from "astro:content";
 
 const services = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/services" }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    category: z.enum(['Repairs', 'Drains & sewer', 'Water heaters', 'Installations', 'Water quality']),
+    category: z.enum([
+      "Repairs",
+      "Drains & sewer",
+      "Water heaters",
+      "Installations",
+      "Water quality",
+    ]),
     icon: z.string(),
     order: z.number().default(100),
     featured: z.boolean().default(false),
@@ -19,7 +25,7 @@ const services = defineCollection({
 });
 
 const areas = defineCollection({
-  loader: file('src/data/areas.json'),
+  loader: file("src/data/areas.json"),
   schema: z.object({
     name: z.string(),
     county: z.string(),
@@ -30,7 +36,7 @@ const areas = defineCollection({
 });
 
 const reviews = defineCollection({
-  loader: file('src/data/reviews.json'),
+  loader: file("src/data/reviews.json"),
   schema: z.object({
     author: z.string(),
     location: z.string(),
@@ -44,17 +50,17 @@ const reviews = defineCollection({
 });
 
 const faqs = defineCollection({
-  loader: file('src/data/faqs.json'),
+  loader: file("src/data/faqs.json"),
   schema: z.object({
     question: z.string(),
     answer: z.string(),
-    topic: z.string().default('General'),
+    topic: z.string().default("General"),
     home: z.boolean().default(false),
   }),
 });
 
 const team = defineCollection({
-  loader: file('src/data/team.json'),
+  loader: file("src/data/team.json"),
   schema: z.object({
     name: z.string(),
     role: z.string(),
@@ -65,7 +71,7 @@ const team = defineCollection({
 });
 
 const specials = defineCollection({
-  loader: file('src/data/specials.json'),
+  loader: file("src/data/specials.json"),
   schema: z.object({
     amount: z.string(),
     title: z.string(),

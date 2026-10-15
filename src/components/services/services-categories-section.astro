@@ -1,15 +1,18 @@
 ---
 /** Services variant: one column per category, each listing linked services (Len The Plumber pattern). */
-import Icon from '../ui/icon.astro';
-import SectionHeading from '../ui/section-heading.astro';
-import { loadServices, type ServicesProps, type Service } from './service-query';
+import Icon from "../ui/icon.astro";
+import SectionHeading from "../ui/section-heading.astro";
+import type { Service, ServicesProps } from "./service-query";
+import { loadServices } from "./service-query";
 
 type Props = ServicesProps;
-const { title = 'Plumbing services', intro, ...query } = Astro.props;
+const { title = "Plumbing services", intro, ...query } = Astro.props;
 const services = await loadServices(query);
 const groups = new Map<string, Service[]>();
-for (const s of services) groups.set(s.data.category, [...(groups.get(s.data.category) ?? []), s]);
+for (const s of services)
+  groups.set(s.data.category, [...(groups.get(s.data.category) ?? []), s]);
 ---
+
 <section class="section bg-base-200">
   <div class="wrap">
     <SectionHeading title={title} intro={intro} />
@@ -21,7 +24,10 @@ for (const s of services) groups.set(s.data.category, [...(groups.get(s.data.cat
           <ul class="mt-4 divide-y divide-base-300">
             {items.map((s) => (
               <li>
-                <a href={`/services/${s.id}`} class="flex items-center justify-between gap-3 py-2.5 hover:text-primary">
+                <a
+                  href={`/services/${s.id}`}
+                  class="flex items-center justify-between gap-3 py-2.5 hover:text-primary"
+                >
                   <span>{s.data.title}</span>
                   <Icon name="chevron" size={18} class="shrink-0 opacity-60" />
                 </a>

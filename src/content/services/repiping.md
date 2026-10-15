@@ -11,4 +11,5 @@ signs:
   - Frequent pinhole leaks
   - Grey polybutylene pipe in the basement
 ---
+
 Repiping sounds disruptive. Done well, it isn't. We protect floors and furniture, cut small access holes, and have running water back on at the end of each day.

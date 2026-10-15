@@ -1,21 +1,36 @@
 ---
 /** Footer variant: one band with phone, nav and legal. For smaller outfits with few pages. */
-import { site, nav } from '../../config/site';
-import Logo from '../ui/logo.astro';
+import { nav, site } from "../../config/site";
+import Logo from "../ui/logo.astro";
 const a = site.contact.address;
 ---
+
 <footer class="border-t border-base-300 bg-base-200 pb-20 sm:pb-0">
   <div class="wrap flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
     <div>
       <Logo />
-      <p class="mt-3 text-sm text-base-content/70">{a.street}, {a.city}, {a.region} {a.postalCode}<br />{site.credentials.license}</p>
+      <p class="mt-3 text-sm text-base-content/70">
+        {a.street}, {a.city}, {a.region} {a.postalCode}
+        <br />
+        {site.credentials.license}
+      </p>
     </div>
     <nav aria-label="Footer">
       <ul class="flex flex-wrap gap-x-5 gap-y-2">
-        {nav.map((n) => <li><a href={n.href} class="hover:underline">{n.label}</a></li>)}
+        {nav.map((n) => (
+          <li>
+            <a href={n.href} class="hover:underline">
+              {n.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
-    <a href={site.contact.phoneHref} class="font-display text-3xl text-primary">{site.contact.phone}</a>
+    <a href={site.contact.phoneHref} class="font-display text-3xl text-primary">
+      {site.contact.phone}
+    </a>
   </div>
-  <p class="wrap pb-6 text-sm text-base-content/60">© {new Date().getFullYear()} {site.legalName}</p>
+  <p class="wrap pb-6 text-sm text-base-content/60">
+    © {new Date().getFullYear()} {site.legalName}
+  </p>
 </footer>

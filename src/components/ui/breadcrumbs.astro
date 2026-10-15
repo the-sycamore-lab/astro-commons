@@ -4,9 +4,20 @@ interface Props {
 }
 const { items } = Astro.props;
 ---
+
 <nav class="breadcrumbs text-sm text-base-content/70" aria-label="Breadcrumb">
   <ul>
-    <li><a href="/">Home</a></li>
-    {items.map((i) => <li>{i.href ? <a href={i.href}>{i.label}</a> : <span aria-current="page">{i.label}</span>}</li>)}
+    <li>
+      <a href="/">Home</a>
+    </li>
+    {items.map((i) => (
+      <li>
+        {i.href ? (
+          <a href={i.href}>{i.label}</a>
+        ) : (
+          <span aria-current="page">{i.label}</span>
+        )}
+      </li>
+    ))}
   </ul>
 </nav>

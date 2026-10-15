@@ -6,24 +6,27 @@
  * Visitor choice (from ThemeToggle) is stored in localStorage under "color-mode".
  */
 ---
+
 <script is:inline>
   (() => {
     const root = document.documentElement;
-    const media = matchMedia('(prefers-color-scheme: dark)');
+    const media = matchMedia("(prefers-color-scheme: dark)");
     const stored = () => {
       try {
-        return localStorage.getItem('color-mode');
+        return localStorage.getItem("color-mode");
       } catch {
         return null;
       }
     };
     window.applyColorMode = () => {
-      const mode = stored() || root.dataset.modeDefault || 'system';
-      const dark = mode === 'dark' || (mode === 'system' && media.matches);
-      root.dataset.theme = dark ? `${root.dataset.brand}-dark` : root.dataset.brand;
-      root.dataset.mode = dark ? 'dark' : 'light';
+      const mode = stored() || root.dataset.modeDefault || "system";
+      const dark = mode === "dark" || (mode === "system" && media.matches);
+      root.dataset.theme = dark
+        ? `${root.dataset.brand}-dark`
+        : root.dataset.brand;
+      root.dataset.mode = dark ? "dark" : "light";
     };
     window.applyColorMode();
-    media.addEventListener('change', window.applyColorMode);
+    media.addEventListener("change", window.applyColorMode);
   })();
 </script>

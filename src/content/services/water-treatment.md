@@ -10,4 +10,5 @@ signs:
   - Spots on dishes
   - Chlorine taste or smell
 ---
+
 Columbus water is moderately hard. A softener extends the life of your water heater and fixtures. We test your water first so we only sell you what it actually needs.

@@ -1,9 +1,12 @@
 ---
-import { Font } from "astro:assets";
 import "../styles/global.css";
-import { site, type Theme } from "../config/site";
-import { Header, Footer } from "../config/variants";
+
+import { Font } from "astro:assets";
+
 import ColorModeScript from "../components/ui/color-mode-script.astro";
+import type { Theme } from "../config/site";
+import { site } from "../config/site";
+import { Footer, Header } from "../config/variants";
 
 interface Props {
   title?: string;
@@ -82,10 +85,13 @@ const localBusiness = {
     <a
       href="#main"
       class="btn btn-sm fixed top-2 left-2 z-50 -translate-y-20 focus:translate-y-0"
-      >Skip to content</a
     >
+      Skip to content
+    </a>
     {!bare && <Header />}
-    <main id="main"><slot /></main>
+    <main id="main">
+      <slot />
+    </main>
     {!bare && <Footer />}
   </body>
 </html>

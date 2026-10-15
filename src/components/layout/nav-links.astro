@@ -1,20 +1,29 @@
 ---
-import { nav } from '../../config/site';
-interface Props { class?: string }
-const { class: className = '' } = Astro.props;
+import { nav } from "../../config/site";
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
 const path = Astro.url.pathname;
 ---
-<nav aria-label="Main" class:list={['hidden xl:block', className]}>
+
+<nav aria-label="Main" class:list={["hidden xl:block", className]}>
   <ul class="flex items-center gap-1">
     {nav.map((item) => {
-      const active = path === item.href || path.startsWith(item.href + '/');
+      const active = path === item.href || path.startsWith(item.href + "/");
       return (
         <li>
           <a
             href={item.href}
-            aria-current={active ? 'page' : undefined}
-            class:list={['rounded-field px-3 py-2 font-medium whitespace-nowrap hover:bg-base-200', active && 'text-primary underline decoration-2 underline-offset-8']}
-          >{item.label}</a>
+            aria-current={active ? "page" : undefined}
+            class:list={[
+              "rounded-field px-3 py-2 font-medium whitespace-nowrap hover:bg-base-200",
+              active &&
+                "text-primary underline decoration-2 underline-offset-8",
+            ]}
+          >
+            {item.label}
+          </a>
         </li>
       );
     })}

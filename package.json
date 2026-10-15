@@ -8,7 +8,14 @@
   "scripts": {
     "run": "astro dev --host",
     "build": "astro build",
-    "preview": "astro preview --host"
+    "preview": "astro preview --host",
+    "check": "run-p --print-label --continue-on-error check:*",
+    "check:astro": "astro check",
+    "check:lint": "eslint .",
+    "check:format": "prettier --check .",
+    "fix": "run-p --print-label fix:*",
+    "fix:lint": "eslint . --fix",
+    "fix:format": "prettier --write ."
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -16,5 +23,17 @@
     "astro": "^7.3.8",
     "daisyui": "^5.7.50",
     "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "eslint": "^10.12.0",
+    "eslint-config-sycamore": "github:the-sycamore-lab/eslint-config-sycamore#5f5e66561772ad4f7b3d268961be1b07f759947b",
+    "eslint-plugin-astro": "^3.2.1",
+    "globals": "^17.13.0",
+    "npm-run-all2": "^9.0.3",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^6.0.3"
   }
 }

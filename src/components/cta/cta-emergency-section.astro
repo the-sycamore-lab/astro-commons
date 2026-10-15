@@ -1,17 +1,22 @@
 ---
 /** CTA variant: full-width emergency band with call and book buttons. */
-import { site } from '../../config/site';
-import CallButton from '../ui/call-button.astro';
-import BookButton from '../ui/book-button.astro';
+import { site } from "../../config/site";
+import BookButton from "../ui/book-button.astro";
+import CallButton from "../ui/call-button.astro";
 interface Props {
   title?: string;
   body?: string;
 }
 const {
-  title = site.emergency.enabled ? 'Water where it shouldn’t be? Call now.' : 'Ready when you are.',
-  body = site.emergency.enabled ? site.emergency.note : 'Same-day appointments, Monday to Saturday.',
+  title = site.emergency.enabled
+    ? "Water where it shouldn’t be? Call now."
+    : "Ready when you are.",
+  body = site.emergency.enabled
+    ? site.emergency.note
+    : "Same-day appointments, Monday to Saturday.",
 } = Astro.props;
 ---
+
 <section class="bg-accent text-accent-content">
   <div class="wrap flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
     <div>

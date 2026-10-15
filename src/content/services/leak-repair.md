@@ -13,6 +13,7 @@ signs:
   - The sound of running water when every tap is off
   - Warm spots on a slab floor
 ---
+
 Most leaks start small. A pinhole in a copper line or a failed fitting behind a wall can waste thousands of gallons before it shows up as a stain.
 
 Our technicians use acoustic listening gear and thermal imaging to pinpoint the source, so we open one small section of drywall instead of guessing. You get a flat-rate price for the repair before we start, and we patch the access hole when we're done.

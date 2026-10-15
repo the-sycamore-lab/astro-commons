@@ -4,8 +4,9 @@
  * `compact` drops address, scheduling and consent fields for hero/sidebar use.
  * Posts to site.formAction (Formspree, Netlify…) or falls back to mailto.
  */
-import { getCollection } from 'astro:content';
-import { site } from '../../config/site';
+import { getCollection } from "astro:content";
+
+import { site } from "../../config/site";
 
 interface Props {
   compact?: boolean;
@@ -13,43 +14,92 @@ interface Props {
   title?: string;
   class?: string;
 }
-const { compact = false, id = 'request', title, class: className = '' } = Astro.props;
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const {
+  compact = false,
+  id = "request",
+  title,
+  class: className = "",
+} = Astro.props;
+const services = (await getCollection("services")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 const action = site.formAction || `mailto:${site.contact.email}`;
-const enctype = site.formAction ? undefined : 'text/plain';
+const enctype = site.formAction ? undefined : "text/plain";
 ---
-<form id={id} action={action} method="post" enctype={enctype} class:list={['quote-form grid gap-4', className]}>
+
+<form
+  id={id}
+  action={action}
+  method="post"
+  enctype={enctype}
+  class:list={["quote-form grid gap-4", className]}
+>
   {title && <h2 class="font-display text-3xl">{title}</h2>}
   <div class="grid gap-4 sm:grid-cols-2">
     <label class="floating-label">
       <span>Full name</span>
-      <input class="input w-full" name="name" autocomplete="name" placeholder="Full name" required />
+      <input
+        class="input w-full"
+        name="name"
+        autocomplete="name"
+        placeholder="Full name"
+        required
+      />
     </label>
     <label class="floating-label">
       <span>Phone</span>
-      <input class="input w-full" name="phone" type="tel" autocomplete="tel" placeholder="Phone" required />
+      <input
+        class="input w-full"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        placeholder="Phone"
+        required
+      />
     </label>
     {!compact && (
       <label class="floating-label sm:col-span-2">
         <span>Email</span>
-        <input class="input w-full" name="email" type="email" autocomplete="email" placeholder="Email" />
+        <input
+          class="input w-full"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="Email"
+        />
       </label>
     )}
     {!compact && (
       <label class="floating-label">
         <span>Street address</span>
-        <input class="input w-full" name="address" autocomplete="street-address" placeholder="Street address" />
+        <input
+          class="input w-full"
+          name="address"
+          autocomplete="street-address"
+          placeholder="Street address"
+        />
       </label>
     )}
     <label class="floating-label">
       <span>ZIP code</span>
-      <input class="input w-full" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP code" required />
+      <input
+        class="input w-full"
+        name="zip"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        placeholder="ZIP code"
+        required
+      />
     </label>
-    <label class:list={['floating-label', compact ? '' : 'sm:col-span-2']}>
+    <label class:list={["floating-label", compact ? "" : "sm:col-span-2"]}>
       <span>What do you need?</span>
       <select class="select w-full" name="service" required>
-        <option value="" disabled selected>What do you need?</option>
-        {services.map((s) => <option value={s.id}>{s.data.title}</option>)}
+        <option value="" disabled selected>
+          What do you need?
+        </option>
+        {services.map((s) => (
+          <option value={s.id}>{s.data.title}</option>
+        ))}
         <option value="estimate">Free estimate</option>
         <option value="other">Something else</option>
       </select>
@@ -58,7 +108,12 @@ const enctype = site.formAction ? undefined : 'text/plain';
       <>
         <label class="floating-label">
           <span>Preferred date</span>
-          <input class="input w-full" name="date" type="date" placeholder="Preferred date" />
+          <input
+            class="input w-full"
+            name="date"
+            type="date"
+            placeholder="Preferred date"
+          />
         </label>
         <label class="floating-label">
           <span>Time window</span>
@@ -74,29 +129,57 @@ const enctype = site.formAction ? undefined : 'text/plain';
   </div>
   <label class="floating-label">
     <span>Tell us what's going on</span>
-    <textarea class="textarea w-full" name="details" rows={compact ? 2 : 4} placeholder="Tell us what's going on"></textarea>
+    <textarea
+      class="textarea w-full"
+      name="details"
+      rows={compact ? 2 : 4}
+      placeholder="Tell us what's going on"
+    ></textarea>
   </label>
   {!compact && (
     <label class="flex items-start gap-3 text-sm text-base-content/75">
-      <input type="checkbox" name="sms_ok" class="checkbox checkbox-sm mt-0.5" checked />
-      <span>Text me appointment updates and the technician's arrival time.</span>
+      <input
+        type="checkbox"
+        name="sms_ok"
+        class="checkbox checkbox-sm mt-0.5"
+        checked
+      />
+      <span>
+        Text me appointment updates and the technician's arrival time.
+      </span>
     </label>
   )}
-  <input type="text" name="company_website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-  <button class="btn btn-primary btn-lg" type="submit">Request service</button>
+  <input
+    type="text"
+    name="company_website"
+    class="hidden"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+  <button class="btn btn-primary btn-lg" type="submit">
+    Request service
+  </button>
   <p class="text-sm text-base-content/70">
-    We call back within 15 minutes during business hours. In an emergency, call <a class="link" href={site.contact.phoneHref}>{site.contact.phone}</a>.
+    We call back within 15 minutes during business hours. In an emergency, call{" "}
+    <a class="link" href={site.contact.phoneHref}>
+      {site.contact.phone}
+    </a>
+    .
   </p>
 </form>
 
 <script>
   // Prefill from query string, e.g. /contact?service=drain-cleaning&zip=43215 (sent by HeroPickerSection)
   const params = new URLSearchParams(location.search);
-  document.querySelectorAll<HTMLFormElement>('form.quote-form').forEach((form) => {
-    for (const key of ['service', 'zip']) {
-      const value = params.get(key);
-      const field = form.elements.namedItem(key) as HTMLInputElement | HTMLSelectElement | null;
-      if (value && field) field.value = value;
-    }
-  });
+  document
+    .querySelectorAll<HTMLFormElement>("form.quote-form")
+    .forEach((form) => {
+      for (const key of ["service", "zip"]) {
+        const value = params.get(key);
+        const field = form.elements.namedItem(key) as
+          HTMLInputElement | HTMLSelectElement | null;
+        if (value && field) field.value = value;
+      }
+    });
 </script>

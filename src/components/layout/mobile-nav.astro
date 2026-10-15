@@ -1,8 +1,9 @@
 ---
-import { nav, site } from '../../config/site';
-import Icon from '../ui/icon.astro';
+import { nav, site } from "../../config/site";
+import Icon from "../ui/icon.astro";
 /** Small-screen menu. Uses <details> so it works without JavaScript. */
 ---
+
 <details class="mobile-nav xl:hidden">
   <summary class="btn btn-ghost btn-square list-none" aria-label="Menu">
     <Icon name="menu" />
@@ -10,13 +11,23 @@ import Icon from '../ui/icon.astro';
   <div class="absolute inset-x-0 top-full z-40 border-t border-base-300 bg-base-100 shadow-lg">
     <ul class="wrap flex flex-col py-3">
       {nav.map((item) => (
-        <li><a href={item.href} class="block py-3 text-lg font-medium">{item.label}</a></li>
+        <li>
+          <a href={item.href} class="block py-3 text-lg font-medium">
+            {item.label}
+          </a>
+        </li>
       ))}
-      <li class="py-3"><a href={site.contact.phoneHref} class="btn btn-primary w-full"><Icon name="phone" size={18} /> Call {site.contact.phone}</a></li>
+      <li class="py-3">
+        <a href={site.contact.phoneHref} class="btn btn-primary w-full">
+          <Icon name="phone" size={18} /> Call {site.contact.phone}
+        </a>
+      </li>
     </ul>
   </div>
 </details>
 
 <style>
-  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
 </style>

@@ -1,14 +1,22 @@
 ---
-import { getCollection } from 'astro:content';
-import Layout from '../../layouts/layout.astro';
-import { site, yearsInBusiness } from '../../config/site';
-import { ServicesSection, ReviewsSection, CtaSection } from '../../config/variants';
-import PageHeader from '../../components/sections/page-header.astro';
-import GuaranteesSection from '../../components/sections/guarantees-section.astro';
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
-export async function getStaticPaths() {
+import GuaranteesSection from "../../components/sections/guarantees-section.astro";
+import PageHeader from "../../components/sections/page-header.astro";
+import { site, yearsInBusiness } from "../../config/site";
+import {
+  CtaSection,
+  ReviewsSection,
+  ServicesSection,
+} from "../../config/variants";
+import Layout from "../../layouts/layout.astro";
+
+export async function getStaticPaths(): Promise<
+  { params: { slug: string }; props: { area: CollectionEntry<"areas"> } }[]
+> {
   if (!site.pages.serviceAreas) return [];
-  const areas = await getCollection('areas');
+  const areas = await getCollection("areas");
   return areas.map((area) => ({ params: { slug: area.id }, props: { area } }));
 }
 const { area } = Astro.props;
@@ -17,10 +25,23 @@ const intro =
   d.blurb ??
   `${site.name} has served ${d.name} homeowners for ${yearsInBusiness} years. Same-day appointments, flat-rate pricing and a licensed plumber on every call.`;
 ---
-<Layout title={`Plumber in ${d.name}, ${site.contact.address.region}`} description={`Licensed plumbers serving ${d.name}, ${d.county} County. ${intro}`}>
-  <PageHeader title={`Plumber in ${d.name}`} intro={intro} crumbs={[{ label: 'Service areas', href: '/service-areas' }, { label: d.name }]} />
+
+<Layout
+  title={`Plumber in ${d.name}, ${site.contact.address.region}`}
+  description={`Licensed plumbers serving ${d.name}, ${d.county} County. ${intro}`}
+>
+  <PageHeader
+    title={`Plumber in ${d.name}`}
+    intro={intro}
+    crumbs={[
+      { label: "Service areas", href: "/service-areas" },
+      { label: d.name },
+    ]}
+  />
   {d.zips.length > 0 && (
-    <p class="wrap pt-8 text-base-content/70">ZIP codes covered: {d.zips.join(', ')}</p>
+    <p class="wrap pt-8 text-base-content/70">
+      ZIP codes covered: {d.zips.join(", ")}
+    </p>
   )}
   <ServicesSection title={`Plumbing services in ${d.name}`} featuredOnly />
   <ReviewsSection />

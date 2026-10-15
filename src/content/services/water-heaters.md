@@ -13,6 +13,7 @@ signs:
   - Rusty or discolored hot water
   - Water pooling around the base of the tank
 ---
+
 We stock 40- and 50-gallon gas and electric tanks on our trucks, so most replacements are done the day you call. If you're thinking about going tankless, we'll size it to your household and give you an honest comparison of running costs.
 
 ## What's included

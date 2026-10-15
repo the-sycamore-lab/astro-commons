@@ -1,20 +1,26 @@
 ---
 /** FAQ accordion with FAQPage structured data. */
-import { getCollection } from 'astro:content';
-import SectionHeading from '../ui/section-heading.astro';
+import { getCollection } from "astro:content";
+
+import SectionHeading from "../ui/section-heading.astro";
 interface Props {
   title?: string;
   homeOnly?: boolean;
 }
-const { title = 'Questions we hear a lot', homeOnly = false } = Astro.props;
-let faqs = await getCollection('faqs');
+const { title = "Questions we hear a lot", homeOnly = false } = Astro.props;
+let faqs = await getCollection("faqs");
 if (homeOnly) faqs = faqs.filter((f) => f.data.home);
 const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.data.question, acceptedAnswer: { '@type': 'Answer', text: f.data.answer } })),
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.data.question,
+    acceptedAnswer: { "@type": "Answer", text: f.data.answer },
+  })),
 };
 ---
+
 <section class="section">
   <div class="wrap max-w-3xl">
     <SectionHeading title={title} />
@@ -23,13 +29,24 @@ const schema = {
         <details class="group py-1">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold">
             {f.data.question}
-            <span class="text-2xl leading-none text-primary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            <span
+              class="text-2xl leading-none text-primary transition-transform group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
           </summary>
           <p class="pb-5 text-base-content/80">{f.data.answer}</p>
         </details>
       ))}
     </div>
-    {homeOnly && <p class="mt-6"><a href="/faq" class="link font-semibold">All questions</a></p>}
+    {homeOnly && (
+      <p class="mt-6">
+        <a href="/faq" class="link font-semibold">
+          All questions
+        </a>
+      </p>
+    )}
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </section>
