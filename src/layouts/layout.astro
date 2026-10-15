@@ -1,10 +1,9 @@
 ---
-import { Font } from 'astro:assets';
-import '../styles/global.css';
-import { site, type Theme } from '../config/site';
-import { Header, Footer } from '../config/variants';
-import MobileCallBar from '../components/layout/mobile-call-bar.astro';
-import ColorModeScript from '../components/ui/color-mode-script.astro';
+import { Font } from "astro:assets";
+import "../styles/global.css";
+import { site, type Theme } from "../config/site";
+import { Header, Footer } from "../config/variants";
+import ColorModeScript from "../components/ui/color-mode-script.astro";
 
 interface Props {
   title?: string;
@@ -14,27 +13,51 @@ interface Props {
   /** Hide header/footer chrome (used by /variants). */
   bare?: boolean;
 }
-const { title, description = site.description, theme = site.theme, bare = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const {
+  title,
+  description = site.description,
+  theme = site.theme,
+  bare = false,
+} = Astro.props;
+const fullTitle = title
+  ? `${title} | ${site.name}`
+  : `${site.name} | ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const a = site.contact.address;
 
 const localBusiness = {
-  '@context': 'https://schema.org',
-  '@type': 'Plumber',
+  "@context": "https://schema.org",
+  "@type": "Plumber",
   name: site.legalName,
   url: Astro.site?.toString(),
   telephone: site.contact.phone,
   email: site.contact.email,
   foundingDate: String(site.founded),
-  address: { '@type': 'PostalAddress', streetAddress: a.street, addressLocality: a.city, addressRegion: a.region, postalCode: a.postalCode, addressCountry: a.country },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: site.stats.rating, reviewCount: site.stats.reviewCount },
-  openingHours: site.emergency.enabled ? 'Mo-Su 00:00-23:59' : undefined,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: a.street,
+    addressLocality: a.city,
+    addressRegion: a.region,
+    postalCode: a.postalCode,
+    addressCountry: a.country,
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: site.stats.rating,
+    reviewCount: site.stats.reviewCount,
+  },
+  openingHours: site.emergency.enabled ? "Mo-Su 00:00-23:59" : undefined,
   sameAs: Object.values(site.social).filter(Boolean),
 };
 ---
+
 <!doctype html>
-<html lang="en" data-theme={theme} data-brand={theme} data-mode-default={site.colorMode.default}>
+<html
+  lang="en"
+  data-theme={theme}
+  data-brand={theme}
+  data-mode-default={site.colorMode.default}
+>
   <head>
     <meta charset="utf-8" />
     <ColorModeScript />
@@ -49,14 +72,20 @@ const localBusiness = {
     <meta property="og:url" content={canonical} />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-archivo" preload />
-    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(localBusiness)}
+    />
     <slot name="head" />
   </head>
   <body class="min-h-screen">
-    <a href="#main" class="btn btn-sm fixed top-2 left-2 z-50 -translate-y-20 focus:translate-y-0">Skip to content</a>
+    <a
+      href="#main"
+      class="btn btn-sm fixed top-2 left-2 z-50 -translate-y-20 focus:translate-y-0"
+      >Skip to content</a
+    >
     {!bare && <Header />}
     <main id="main"><slot /></main>
     {!bare && <Footer />}
-    {!bare && <MobileCallBar />}
   </body>
 </html>

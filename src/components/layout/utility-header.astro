@@ -4,42 +4,29 @@
  * Utility bar carries emergency/hours/license; main row has logo, nav, big phone and a book button.
  * Common on established multi-truck plumbers (e.g. Len The Plumber, Lewis MacLean).
  */
-import { site } from '../../config/site';
-import Logo from '../ui/logo.astro';
-import Icon from '../ui/icon.astro';
-import BookButton from '../ui/book-button.astro';
-import NavLinks from './nav-links.astro';
-import MobileNav from './mobile-nav.astro';
-import ThemeToggle from '../ui/theme-toggle.astro';
+import { site } from "../../config/site";
+import Logo from "../ui/logo.astro";
+import Icon from "../ui/icon.astro";
+import BookButton from "../ui/book-button.astro";
+import NavLinks from "./nav-links.astro";
+import MobileNav from "./mobile-nav.astro";
+import ThemeToggle from "../ui/theme-toggle.astro";
 ---
+
 <header class="relative z-30 bg-base-100">
-  {site.features.utilityBar && (
-    <div class="bg-neutral text-sm text-neutral-content">
-      <div class="wrap flex items-center justify-between gap-4 py-2">
-        <p class="flex items-center gap-2">
-          {site.emergency.enabled && <span class="inline-block size-2 rounded-full bg-accent motion-safe:animate-pulse" aria-hidden="true" />}
-          <span>{site.emergency.enabled ? site.emergency.label : `${site.hours[0].days} ${site.hours[0].time}`}</span>
-        </p>
-        <ul class="hidden items-center gap-5 sm:flex">
-          <li>{site.credentials.license}</li>
-          {site.pages.specials && <li><a href="/specials" class="underline-offset-4 hover:underline">Current specials</a></li>}
-          {site.features.textUs && <li><a href={site.contact.sms} class="underline-offset-4 hover:underline">Text us</a></li>}
-        </ul>
-      </div>
-    </div>
-  )}
   <div class="border-b border-base-300">
     <div class="wrap flex items-center justify-between gap-4 py-3">
       <Logo />
       <NavLinks />
       <div class="flex items-center gap-2">
-        <a href={site.contact.phoneHref} class="hidden flex-col items-end leading-tight sm:flex">
-          <span class="text-xs text-base-content/70">{site.emergency.enabled ? 'Call any time' : 'Call us'}</span>
-          <span class="font-display text-2xl whitespace-nowrap text-primary">{site.contact.phone}</span>
-        </a>
         <ThemeToggle />
         <BookButton class="btn-secondary hidden md:inline-flex" />
-        <a href={site.contact.phoneHref} class="btn btn-primary btn-square sm:hidden" aria-label={`Call ${site.contact.phone}`}><Icon name="phone" size={20} /></a>
+        <a
+          href={site.contact.phoneHref}
+          class="btn btn-primary btn-square sm:hidden"
+          aria-label={`Call ${site.contact.phone}`}
+          ><Icon name="phone" size={20} /></a
+        >
         <MobileNav />
       </div>
     </div>

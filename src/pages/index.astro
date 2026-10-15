@@ -1,19 +1,30 @@
 ---
-import Layout from '../layouts/layout.astro';
-import { HeroSection, TrustSection, ServicesSection, ReviewsSection, CtaSection } from '../config/variants';
-import { site } from '../config/site';
-import GuaranteesSection from '../components/sections/guarantees-section.astro';
-import ProcessSection from '../components/sections/process-section.astro';
-import CouponsSection from '../components/sections/coupons-section.astro';
-import MembershipSection from '../components/sections/membership-section.astro';
-import FinancingSection from '../components/sections/financing-section.astro';
-import AreasListSection from '../components/sections/areas-list-section.astro';
-import FaqSection from '../components/sections/faq-section.astro';
+import Layout from "../layouts/layout.astro";
+import {
+  HeroSection,
+  TrustSection,
+  ServicesSection,
+  ReviewsSection,
+  CtaSection,
+} from "../config/variants";
+import { site } from "../config/site";
+import GuaranteesSection from "../components/sections/guarantees-section.astro";
+import ProcessSection from "../components/sections/process-section.astro";
+import CouponsSection from "../components/sections/coupons-section.astro";
+import MembershipSection from "../components/sections/membership-section.astro";
+import FinancingSection from "../components/sections/financing-section.astro";
+import AreasListSection from "../components/sections/areas-list-section.astro";
+import FaqSection from "../components/sections/faq-section.astro";
 ---
+
 <Layout>
   <HeroSection />
   <TrustSection />
-  <ServicesSection featuredOnly title="What we fix" intro="Most repairs are done on the first visit. Our trucks carry the parts for the jobs below." />
+  <ServicesSection
+    featuredOnly
+    title="What we fix"
+    intro="Most repairs are done on the first visit. Our trucks carry the parts for the jobs below."
+  />
   <GuaranteesSection />
   <ReviewsSection />
   {site.pages.specials && <CouponsSection />}
