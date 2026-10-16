@@ -46,6 +46,8 @@ const paths: Record<string, string> = {
   home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
 };
 const body = paths[name] ?? paths.wrench;
+const role = label ? "img" : undefined;
+const ariaHidden = label ? undefined : "true";
 ---
 
 <svg
@@ -59,8 +61,8 @@ const body = paths[name] ?? paths.wrench;
   stroke-linecap="round"
   stroke-linejoin="round"
   class={className}
-  role={label ? "img" : undefined}
+  role={role}
   aria-label={label}
-  aria-hidden={label ? undefined : "true"}
+  aria-hidden={ariaHidden}
   set:html={body}
 />

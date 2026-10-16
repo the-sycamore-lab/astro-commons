@@ -20,6 +20,13 @@ const tenure = yearsInBusiness
     ? `${yearsInBusiness} years in ${city}`
     : `${yearsInBusiness} years in business`
   : undefined;
+const availability = site.emergency?.enabled ? "Open 24/7" : "Same-day service";
+const callLabel = `Call ${site.contact.phone}`;
+const showRating = rating != null;
+const reviewCountText =
+  reviewCount != null
+    ? ` from ${reviewCount.toLocaleString()} reviews`
+    : undefined;
 ---
 
 <section class="hero-livery relative overflow-hidden bg-primary text-primary-content">
@@ -28,22 +35,21 @@ const tenure = yearsInBusiness
     <a
       href={site.contact.phoneHref}
       class="livery-number mt-4 block font-display leading-[0.85] whitespace-nowrap hover:text-secondary focus-visible:text-secondary"
-      aria-label={`Call ${site.contact.phone}`}
+      aria-label={callLabel}
     >
       {site.contact.phone}
     </a>
     <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg">
-        <li>{site.emergency?.enabled ? "Open 24/7" : "Same-day service"}</li>
+        <li>{availability}</li>
         <li>Price agreed before work starts</li>
         {tenure && <li>{tenure}</li>}
       </ul>
       <div class="flex flex-wrap items-center gap-4">
-        {rating != null && (
+        {showRating && (
           <span class="flex flex-wrap items-center gap-2 text-sm">
             <Stars rating={rating} /> {rating}
-            {reviewCount != null &&
-              ` from ${reviewCount.toLocaleString()} reviews`}
+            {reviewCountText}
           </span>
         )}
         <BookButton class="btn-secondary" />

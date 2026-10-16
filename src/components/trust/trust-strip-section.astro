@@ -22,14 +22,16 @@ const items = [
   },
 ].filter(Boolean) as { icon: string; text: string }[];
 const affiliations = site.affiliations ?? [];
+const hasItems = items.length > 0;
+const hasAffiliations = affiliations.length > 0;
 ---
 
-{(items.length > 0 || affiliations.length > 0) && (
+{(hasItems || hasAffiliations) && (
   <section
     class="border-b border-base-300 bg-base-100"
     aria-label="Credentials"
   >
-    {items.length > 0 && (
+    {hasItems && (
       <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((i) => (
           <li class="flex items-center gap-3 font-medium">
@@ -38,13 +40,8 @@ const affiliations = site.affiliations ?? [];
         ))}
       </ul>
     )}
-    {affiliations.length > 0 && (
-      <ul
-        class:list={[
-          "wrap flex flex-wrap gap-2 pb-6",
-          items.length === 0 && "pt-6",
-        ]}
-      >
+    {hasAffiliations && (
+      <ul class:list={["wrap flex flex-wrap gap-2 pb-6", !hasItems && "pt-6"]}>
         {affiliations.map((a) => (
           <li class="badge badge-outline badge-lg">{a}</li>
         ))}

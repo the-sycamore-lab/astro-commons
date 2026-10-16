@@ -7,7 +7,10 @@ import { loadServices } from "./service-query";
 
 type Props = ServicesProps;
 const { title = "What we fix", intro, ...query } = Astro.props;
-const services = await loadServices(query);
+const services = (await loadServices(query)).map((s) => ({
+  ...s.data,
+  href: `/services/${s.id}`,
+}));
 ---
 
 <section class="section">
@@ -17,16 +20,16 @@ const services = await loadServices(query);
       {services.map((s) => (
         <li class="bg-base-100 lg:[&:last-child:nth-child(3n+2)]:col-span-2 sm:max-lg:[&:last-child:nth-child(odd)]:col-span-2">
           <a
-            href={`/services/${s.id}`}
+            href={s.href}
             class="group flex h-full flex-col p-6 hover:bg-base-200 sm:p-8"
           >
-            <Icon name={s.data.icon} size={36} class="text-primary" />
+            <Icon name={s.icon} size={36} class="text-primary" />
             <h3 class="mt-5 font-display text-2xl group-hover:underline">
-              {s.data.title}
+              {s.title}
             </h3>
-            <p class="mt-2 flex-1 text-base-content/75">{s.data.summary}</p>
-            {s.data.priceFrom && (
-              <p class="mt-4 text-sm font-semibold">From {s.data.priceFrom}</p>
+            <p class="mt-2 flex-1 text-base-content/75">{s.summary}</p>
+            {s.priceFrom && (
+              <p class="mt-4 text-sm font-semibold">From {s.priceFrom}</p>
             )}
           </a>
         </li>

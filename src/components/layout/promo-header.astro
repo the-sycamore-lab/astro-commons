@@ -14,14 +14,16 @@ import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
 
 const [offer] = await getCollection("specials");
+const promo =
+  offer && site.pages.specials
+    ? `${offer.data.amount} ${offer.data.title.toLowerCase()}.`
+    : undefined;
 ---
 
-{offer && site.pages.specials && (
+{promo && (
   <a href="/specials" class="block bg-secondary text-secondary-content">
     <p class="wrap py-2 text-center text-sm">
-      <strong class="font-semibold">
-        {offer.data.amount} {offer.data.title.toLowerCase()}.
-      </strong>{" "}
+      <strong class="font-semibold">{promo}</strong>{" "}
       <span class="underline underline-offset-4">See all specials</span>
     </p>
   </a>

@@ -18,17 +18,17 @@ const steps = [
     title: "Fixed, cleaned up, guaranteed",
     body: "We test the repair, clean up, and back it with a two-year warranty.",
   },
-];
+].map((step, i) => ({ ...step, number: i + 1 }));
 ---
 
 <section class="section bg-base-200">
   <div class="wrap">
     <SectionHeading title="How a service call works" />
     <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      {steps.map((s, i) => (
+      {steps.map((s) => (
         <li class="relative border-t-2 border-base-content pt-5">
           <span class="font-display text-5xl text-primary" aria-hidden="true">
-            {i + 1}
+            {s.number}
           </span>
           <h3 class="mt-2 text-xl font-semibold">{s.title}</h3>
           <p class="mt-2 text-base-content/75">{s.body}</p>

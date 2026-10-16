@@ -17,7 +17,11 @@ const {
   showMap: showMapProp = true,
 } = Astro.props;
 const showMap = showMapProp && !!site.contact.mapEmbed;
-const areas = await getCollection("areas");
+const mapTitle = `Map of the ${site.name} service area`;
+const areas = (await getCollection("areas")).map((a) => ({
+  name: a.data.name,
+  href: `/service-areas/${a.id}`,
+}));
 ---
 
 <section class="section">
@@ -31,18 +35,18 @@ const areas = await getCollection("areas");
         {areas.map((a) => (
           <li>
             <a
-              href={`/service-areas/${a.id}`}
+              href={a.href}
               class="flex items-center gap-2 hover:text-primary hover:underline"
             >
               <Icon name="pin" size={18} class="shrink-0 text-primary" />
-              {a.data.name}
+              {a.name}
             </a>
           </li>
         ))}
       </ul>
     </div>
     {showMap && <iframe
-      title={`Map of the ${site.name} service area`}
+      title={mapTitle}
       src={site.contact.mapEmbed}
       class="min-h-80 w-full rounded-box border border-base-300"
       loading="lazy"

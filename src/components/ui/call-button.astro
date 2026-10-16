@@ -8,13 +8,16 @@ interface Props {
   label?: string;
 }
 const { class: className = "btn-primary", label } = Astro.props;
+const iconOnly = label === "";
+const ariaLabel = iconOnly ? `Call ${site.contact.phone}` : undefined;
+const text = label ?? site.contact.phone;
 ---
 
 <a
   href={site.contact.phoneHref}
   class:list={["btn", className]}
-  aria-label={label === "" ? `Call ${site.contact.phone}` : undefined}
+  aria-label={ariaLabel}
 >
   <Icon name="phone" size={18} />
-  {label !== "" && <span>{label ?? site.contact.phone}</span>}
+  {!iconOnly && <span>{text}</span>}
 </a>

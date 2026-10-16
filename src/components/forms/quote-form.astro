@@ -25,6 +25,8 @@ const services = (await getCollection("services")).sort(
 );
 const action = site.formAction || `mailto:${site.contact.email}`;
 const enctype = site.formAction ? undefined : "text/plain";
+const serviceSpan = compact ? "" : "sm:col-span-2";
+const detailsRows = compact ? 2 : 4;
 ---
 
 <form
@@ -91,7 +93,7 @@ const enctype = site.formAction ? undefined : "text/plain";
         required
       />
     </label>
-    <label class:list={["floating-label", compact ? "" : "sm:col-span-2"]}>
+    <label class:list={["floating-label", serviceSpan]}>
       <span>What do you need?</span>
       <select class="select w-full" name="service" required>
         <option value="" disabled selected>
@@ -132,7 +134,7 @@ const enctype = site.formAction ? undefined : "text/plain";
     <textarea
       class="textarea w-full"
       name="details"
-      rows={compact ? 2 : 4}
+      rows={detailsRows}
       placeholder="Tell us what's going on"
     ></textarea>
   </label>

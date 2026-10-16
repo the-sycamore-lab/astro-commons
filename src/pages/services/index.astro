@@ -7,12 +7,10 @@ import { CtaSection, ServicesSection } from "../../config/variants";
 import Layout from "../../layouts/layout.astro";
 
 if (!site.pages.services) return Astro.redirect("/");
+const description = `Every plumbing service ${site.name} offers, with starting prices.`;
 ---
 
-<Layout
-  title="Plumbing services"
-  description={`Every plumbing service ${site.name} offers, with starting prices.`}
->
+<Layout title="Plumbing services" description={description}>
   <PageHeader
     title="Plumbing services"
     intro="Repairs, replacements and installs for homes across the area. Flat-rate prices, approved by you before we start."

@@ -11,6 +11,8 @@ import Logo from "../ui/logo.astro";
 import ThemeToggle from "../ui/theme-toggle.astro";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
+
+const callLabel = `Call ${site.contact.phone}`;
 ---
 
 <header class="relative z-30 bg-base-100">
@@ -24,7 +26,7 @@ import NavLinks from "./nav-links.astro";
         <a
           href={site.contact.phoneHref}
           class="btn btn-primary btn-square sm:hidden"
-          aria-label={`Call ${site.contact.phone}`}
+          aria-label={callLabel}
         >
           <Icon name="phone" size={20} />
         </a>

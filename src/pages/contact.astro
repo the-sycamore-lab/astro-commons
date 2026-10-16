@@ -8,12 +8,15 @@ import Layout from "../layouts/layout.astro";
 if (!site.pages.contact) return Astro.redirect("/");
 const emergency = site.emergency?.enabled ? site.emergency : undefined;
 const hours = site.hours ?? [];
+const description = `Call ${site.contact.phone} or request a plumber online.`;
+const showTextUs = site.features.textUs && site.contact.sms;
+const hasHours = hours.length > 0;
+const hasAddress = addressLines.length > 0;
+const emailHref = `mailto:${site.contact.email}`;
+const mapTitle = `Map to ${site.name}`;
 ---
 
-<Layout
-  title="Contact & book service"
-  description={`Call ${site.contact.phone} or request a plumber online.`}
->
+<Layout title="Contact & book service" description={description}>
   <PageHeader
     title="Book a plumber"
     intro="Call for the fastest response. Or send the form and dispatch will call you back to confirm a time."
@@ -37,13 +40,13 @@ const hours = site.hours ?? [];
             {emergency.label}. {emergency.note}
           </p>
         )}
-        {site.features.textUs && site.contact.sms && (
+        {showTextUs && (
           <a href={site.contact.sms} class="btn btn-outline btn-sm mt-3">
             <Icon name="message" size={16} /> Send a text
           </a>
         )}
       </div>
-      {hours.length > 0 && (
+      {hasHours && (
         <div>
           <h2 class="font-display text-2xl">Office hours</h2>
           <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
@@ -58,7 +61,7 @@ const hours = site.hours ?? [];
       )}
       <div>
         <h2 class="font-display text-2xl">Shop</h2>
-        {addressLines.length > 0 && (
+        {hasAddress && (
           <address class="mt-2 not-italic">
             {addressLines.map((l, i) => (
               <>
@@ -68,12 +71,12 @@ const hours = site.hours ?? [];
             ))}
           </address>
         )}
-        <a href={`mailto:${site.contact.email}`} class="link mt-2 block">
+        <a href={emailHref} class="link mt-2 block">
           {site.contact.email}
         </a>
       </div>
       {site.contact.mapEmbed && <iframe
-        title={`Map to ${site.name}`}
+        title={mapTitle}
         src={site.contact.mapEmbed}
         class="h-64 w-full rounded-box border border-base-300"
         loading="lazy"

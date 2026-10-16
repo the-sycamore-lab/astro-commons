@@ -8,12 +8,10 @@ import { CtaSection } from "../config/variants";
 import Layout from "../layouts/layout.astro";
 
 if (!site.pages.specials) return Astro.redirect("/");
+const description = `Current plumbing coupons and offers from ${site.name}.`;
 ---
 
-<Layout
-  title="Specials & coupons"
-  description={`Current plumbing coupons and offers from ${site.name}.`}
->
+<Layout title="Specials & coupons" description={description}>
   <PageHeader
     title="Specials & coupons"
     intro="Mention the offer when you call or book online. One coupon per visit, not valid with other offers."

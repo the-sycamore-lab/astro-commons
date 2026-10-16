@@ -18,6 +18,7 @@ const { title = "Tell us what’s wrong. We’ll send the right plumber.", image
 const services = (await getCollection("services")).sort(
   (a, b) => a.data.order - b.data.order,
 );
+const photoAlt = `${site.name} plumber at a customer’s front door`;
 ---
 
 <section class="relative">
@@ -70,7 +71,7 @@ const services = (await getCollection("services")).sort(
     </div>
     <Photo
       src={image}
-      alt={`${site.name} plumber at a customer’s front door`}
+      alt={photoAlt}
       brief="Technician in uniform at a customer's front door, van behind"
       class="aspect-[4/3] w-full rounded-box"
     />

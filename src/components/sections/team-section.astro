@@ -4,7 +4,10 @@ import { getCollection } from "astro:content";
 
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
-const team = await getCollection("team");
+const team = (await getCollection("team")).map((t) => ({
+  ...t.data,
+  brief: `Portrait of ${t.data.name}`,
+}));
 ---
 
 <section class="section bg-base-200">
@@ -14,16 +17,16 @@ const team = await getCollection("team");
       {team.map((t) => (
         <li>
           <Photo
-            src={t.data.photo}
-            alt={t.data.name}
-            brief={`Portrait of ${t.data.name}`}
+            src={t.photo}
+            alt={t.name}
+            brief={t.brief}
             class="aspect-square w-full rounded-box"
           />
-          <h3 class="mt-4 text-xl font-semibold">{t.data.name}</h3>
+          <h3 class="mt-4 text-xl font-semibold">{t.name}</h3>
           <p class="text-primary">
-            {t.data.role}, since {t.data.since}
+            {t.role}, since {t.since}
           </p>
-          <p class="mt-2 text-base-content/75">{t.data.bio}</p>
+          <p class="mt-2 text-base-content/75">{t.bio}</p>
         </li>
       ))}
     </ul>

@@ -15,6 +15,12 @@ interface Props {
 const { title = "Plumbing done right, priced up front, finished today." } =
   Astro.props;
 const { rating, reviewCount, reviewSource } = site.stats ?? {};
+const showRating = rating != null;
+const reviewCountText =
+  reviewCount != null
+    ? ` by ${reviewCount.toLocaleString()} neighbors`
+    : undefined;
+const reviewSourceText = reviewSource ? ` on ${reviewSource}` : undefined;
 const city = site.contact.address?.city;
 const points = [
   yearsInBusiness &&
@@ -30,12 +36,11 @@ const emergency = site.emergency?.enabled ? site.emergency : undefined;
 <section class="bg-base-200">
   <div class="wrap grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
     <div>
-      {rating != null && (
+      {showRating && (
         <p class="flex items-center gap-2 text-sm">
           <Stars rating={rating} /> Rated {rating}
-          {reviewCount != null &&
-            ` by ${reviewCount.toLocaleString()} neighbors`}
-          {reviewSource && ` on ${reviewSource}`}
+          {reviewCountText}
+          {reviewSourceText}
         </p>
       )}
       <h1 class="mt-4 font-display text-5xl sm:text-6xl lg:text-7xl">

@@ -11,24 +11,32 @@ const services = await loadServices(query);
 const groups = new Map<string, Service[]>();
 for (const s of services)
   groups.set(s.data.category, [...(groups.get(s.data.category) ?? []), s]);
+const categories = [...groups].map(([name, items]) => ({
+  name,
+  icon: items[0].data.icon,
+  services: items.map((s) => ({
+    title: s.data.title,
+    href: `/services/${s.id}`,
+  })),
+}));
 ---
 
 <section class="section bg-base-200">
   <div class="wrap">
     <SectionHeading title={title} intro={intro} />
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {[...groups].map(([category, items]) => (
+      {categories.map((category) => (
         <article class="rounded-box border-t-4 border-primary bg-base-100 p-6">
-          <Icon name={items[0].data.icon} size={32} class="text-primary" />
-          <h3 class="mt-4 font-display text-2xl">{category}</h3>
+          <Icon name={category.icon} size={32} class="text-primary" />
+          <h3 class="mt-4 font-display text-2xl">{category.name}</h3>
           <ul class="mt-4 divide-y divide-base-300">
-            {items.map((s) => (
+            {category.services.map((s) => (
               <li>
                 <a
-                  href={`/services/${s.id}`}
+                  href={s.href}
                   class="flex items-center justify-between gap-3 py-2.5 hover:text-primary"
                 >
-                  <span>{s.data.title}</span>
+                  <span>{s.title}</span>
                   <Icon name="chevron" size={18} class="shrink-0 opacity-60" />
                 </a>
               </li>

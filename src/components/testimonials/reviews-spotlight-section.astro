@@ -10,29 +10,34 @@ const { title = "Rated by the people we’ve worked for", ...query } =
   Astro.props;
 const reviews = await loadReviews({ featuredOnly: true, ...query });
 const [lead, ...rest] = reviews;
+const secondaryReviews = rest.slice(0, 2);
 const { rating, reviewCount, reviewSource } = site.stats ?? {};
+const showRating = rating != null;
+const reviewCountLabel = reviewCount?.toLocaleString();
+const reviewSourceSuffix = reviewSource && ` on ${reviewSource}`;
 const googleUrl = site.social?.google;
+const googleSourceName = reviewSource ?? "Google";
 ---
 
 <section class="section">
   <div class="wrap grid gap-12 lg:grid-cols-[1fr_2fr]">
     <div>
       <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-      {rating != null && (
+      {showRating && (
         <>
           <p class="mt-6 font-display text-7xl text-primary">{rating}</p>
           <Stars rating={rating} class="mt-2" />
         </>
       )}
-      {reviewCount != null && (
+      {reviewCountLabel != null && (
         <p class="mt-2 text-base-content/75">
-          {reviewCount.toLocaleString()} reviews
-          {reviewSource && ` on ${reviewSource}`}
+          {reviewCountLabel} reviews
+          {reviewSourceSuffix}
         </p>
       )}
       {googleUrl && (
         <a href={googleUrl} class="btn btn-outline mt-6" rel="noopener">
-          Read them on {reviewSource ?? "Google"}
+          Read them on {googleSourceName}
         </a>
       )}
     </div>
@@ -49,7 +54,7 @@ const googleUrl = site.social?.google;
         </figure>
       )}
       <div class="mt-10 grid gap-8 sm:grid-cols-2">
-        {rest.slice(0, 2).map((r) => (
+        {secondaryReviews.map((r) => (
           <figure>
             <Stars rating={r.data.rating} />
             <blockquote class="mt-2">{r.data.body}</blockquote>

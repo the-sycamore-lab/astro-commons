@@ -8,6 +8,11 @@ import { catalog } from "../config/variants";
 import Layout from "../layouts/layout.astro";
 
 const themes = ["livery", "copper", "clearwater"];
+const sections = Object.entries(catalog).map(([group, variants]) => ({
+  group,
+  href: `#${group}`,
+  variants: Object.entries(variants),
+}));
 ---
 
 <Layout title="Variants" bare>
@@ -27,9 +32,9 @@ const themes = ["livery", "copper", "clearwater"];
         ))}
       </div>
       <nav aria-label="Sections" class="flex flex-wrap gap-3 text-sm">
-        {Object.keys(catalog).map((g) => (
-          <a href={`#${g}`} class="link">
-            {g}
+        {sections.map((s) => (
+          <a href={s.href} class="link">
+            {s.group}
           </a>
         ))}
       </nav>
@@ -39,9 +44,9 @@ const themes = ["livery", "copper", "clearwater"];
       </a>
     </div>
   </div>
-  {Object.entries(catalog).map(([group, variants]) => (
+  {sections.map(({ group, variants }) => (
     <section id={group} class="scroll-mt-16 border-b-8 border-base-300">
-      {Object.entries(variants).map(([name, Variant]) => (
+      {variants.map(([name, Variant]) => (
         <div class="border-t border-dashed border-base-300">
           <p class="wrap py-3 text-sm text-base-content/70">
             <strong class="text-base-content">{group}</strong>:{" "}
