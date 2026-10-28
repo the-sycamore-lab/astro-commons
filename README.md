@@ -74,15 +74,20 @@ npm run preview   # serve the production build locally
 
 ### Switching variants
 
-Sections that come in more than one style are exported from `src/config/variants.ts`:
+Sections that come in more than one style are picked in `src/config/variants.ts`:
 
 ```ts
-export const HeroSection = HeroLiverySection; // HeroLiverySection | HeroFormSection | HeroPickerSection
+const active = {
+  HeroSection: HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
+  // ...
+};
 ```
 
-Change the right-hand side to another component from the comment and every page using `HeroSection` picks it up. All variants in a group take the same props.
+Change the value to another component from the comment and every page using `HeroSection` picks it up. All variants in a group take the same props.
 
-Open `/variants` to see every variant rendered with the client's data, and use the buttons at the top to preview each theme.
+To compare variants in place, run the dev server: each switchable section gets a button at its bottom-right corner. Click it to cycle to the next variant (the page reloads with it, and the pick sticks across pages), click × to go back to the one in `variants.ts`, and press Alt+V to hide or show the buttons. It only previews: copy the name you like into `variants.ts`. None of this is in the production build.
+
+Open `/variants` in dev to see every variant rendered with the client's data, and use the buttons at the top to preview each theme. It is not built for production.
 
 | Export            | Variants                                                                    |
 | ----------------- | --------------------------------------------------------------------------- |

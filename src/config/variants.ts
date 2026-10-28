@@ -5,13 +5,15 @@
  * look of a section site-wide, change which component the export points to.
  * Every variant in a group takes the same props, so swaps are safe.
  *
- * Preview every variant side by side at /variants (dev only).
+ * Preview every variant side by side at /variants (dev only), or use the
+ * floating button on each section in dev to cycle through its variants.
  */
 
 // Header
 // Call-to-action band
 import CtaEmergencySection from "../components/cta/cta-emergency-section.astro";
 import CtaSplitSection from "../components/cta/cta-split-section.astro";
+import { switchable } from "../components/dev/switchable";
 import HeroFormSection from "../components/hero/hero-form-section.astro";
 // Hero (home page)
 import HeroLiverySection from "../components/hero/hero-livery-section.astro";
@@ -32,17 +34,7 @@ import TrustLedgerSection from "../components/trust/trust-ledger-section.astro";
 // Trust band
 import TrustStripSection from "../components/trust/trust-strip-section.astro";
 
-// ─── Active choices: edit these lines ───────────────────────────────────────
-export const Header = UtilityHeader; // UtilityHeader | PromoHeader
-export const Footer = FullFooter; // FullFooter | CompactFooter
-export const HeroSection = HeroFormSection; // HeroLiverySection | HeroFormSection | HeroPickerSection
-export const TrustSection = TrustStripSection; // TrustStripSection | TrustLedgerSection
-export const ServicesSection = ServicesCardsSection; // ServicesCardsSection | ServicesCategoriesSection | ServicesIndexSection
-export const ReviewsSection = ReviewsSpotlightSection; // ReviewsSpotlightSection | ReviewsGridSection
-export const CtaSection = CtaEmergencySection; // CtaEmergencySection | CtaSplitSection
-// ────────────────────────────────────────────────────────────────────────────
-
-/** Every variant, grouped. Used by the /variants preview page. */
+/** Every variant, grouped. Used by the switcher and the /variants page. */
 export const catalog = {
   Header: { UtilityHeader, PromoHeader },
   HeroSection: { HeroLiverySection, HeroFormSection, HeroPickerSection },
@@ -56,3 +48,26 @@ export const catalog = {
   CtaSection: { CtaEmergencySection, CtaSplitSection },
   Footer: { FullFooter, CompactFooter },
 };
+
+// ─── Active choices: edit these lines ───────────────────────────────────────
+const active = {
+  Header: UtilityHeader, // UtilityHeader | PromoHeader
+  Footer: FullFooter, // FullFooter | CompactFooter
+  HeroSection: HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
+  TrustSection: TrustStripSection, // TrustStripSection | TrustLedgerSection
+  ServicesSection: ServicesCardsSection, // ServicesCardsSection | ServicesCategoriesSection | ServicesIndexSection
+  ReviewsSection: ReviewsSpotlightSection, // ReviewsSpotlightSection | ReviewsGridSection
+  CtaSection: CtaEmergencySection, // CtaEmergencySection | CtaSplitSection
+};
+// ────────────────────────────────────────────────────────────────────────────
+
+// In dev, each section gets a floating button to preview the other variants.
+export const {
+  Header,
+  Footer,
+  HeroSection,
+  TrustSection,
+  ServicesSection,
+  ReviewsSection,
+  CtaSection,
+} = import.meta.env.DEV ? switchable(active, catalog) : active;

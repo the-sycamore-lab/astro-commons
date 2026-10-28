@@ -3,6 +3,8 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
+import { devTools } from "./src/components/dev/integration";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://example-plumbing.com",
@@ -24,5 +26,5 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  integrations: [sitemap()],
+  integrations: [sitemap(), devTools()],
 });
