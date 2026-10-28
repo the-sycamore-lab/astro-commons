@@ -4,7 +4,13 @@ import { configs as astroConfigs } from "eslint-plugin-astro";
 import globals from "globals";
 
 export default defineConfig(
-  globalIgnores(["dist/", ".astro/", "node_modules/", ".claude/"]),
+  globalIgnores([
+    "dist/",
+    ".astro/",
+    ".lighthouseci/",
+    "node_modules/",
+    ".claude/",
+  ]),
   {
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
