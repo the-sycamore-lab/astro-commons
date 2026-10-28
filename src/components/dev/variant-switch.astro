@@ -1,0 +1,98 @@
+---
+/**
+ * Dev-only wrapper around one switchable section (see switchable.ts).
+ * Renders the variant picked with the floating button (stored in a cookie
+ * and handed over by integration.ts),
+ * falling back to the default from src/config/variants.ts.
+ *
+ * Click the button for the next variant, × to go back to the default,
+ * Alt+V to hide or show all buttons.
+ *
+ * Styles are inline and Tailwind skips this folder, so nothing here
+ * reaches the production CSS.
+ */
+import { cookiePrefix } from "./integration";
+import type { AstroComponent } from "./switchable";
+
+interface Props {
+  group: string;
+  variants: Record<string, AstroComponent>;
+  fallback: string;
+  props: Record<string, unknown>;
+}
+const { group, variants, fallback, props } = Astro.props;
+
+const cookie = `${cookiePrefix}${group}`;
+const picked = Astro.locals.variantPicks?.[group];
+const current = picked && picked in variants ? picked : fallback;
+const Variant = variants[current];
+const names = Object.keys(variants);
+const next = names[(names.indexOf(current) + 1) % names.length];
+const overridden = current !== fallback;
+const label = `${group} · ${current} ↻`;
+const title = `Switch to ${next}`;
+
+const boxStyle =
+  "position:absolute;right:12px;bottom:0;transform:translateY(50%);z-index:9999;display:flex;gap:4px;font:600 12px/1 ui-sans-serif,system-ui,sans-serif";
+const buttonStyle = `padding:8px 12px;border:0;border-radius:999px;cursor:pointer;color:#fff;box-shadow:0 2px 8px rgb(0 0 0/.3);background:${overridden ? "#d9480f" : "#212529"}`;
+---
+
+<Variant {...props}>
+  <slot />
+</Variant>
+<div data-variant-switch hidden style={boxStyle}>
+  <button type="button" data-pick={next} title={title} style={buttonStyle}>
+    {label}
+  </button>
+  {overridden && (
+    <button
+      type="button"
+      data-pick=""
+      title="Back to the default in variants.ts"
+      aria-label="Reset"
+      style={buttonStyle}
+    >
+      ×
+    </button>
+  )}
+</div>
+<script is:inline define:vars={{ cookie }}>
+  const box = document.currentScript.previousElementSibling;
+  const host = box.previousElementSibling;
+  if (host) {
+    if (getComputedStyle(host).position === "static") {
+      host.style.position = "relative";
+    }
+    host.append(box);
+  }
+  const hiddenKey = "variant-switch-hidden";
+  const isHidden = () => {
+    try {
+      return localStorage.getItem(hiddenKey) === "1";
+    } catch {
+      return false;
+    }
+  };
+  box.hidden = isHidden();
+  box.querySelectorAll("[data-pick]").forEach((button) =>
+    button.addEventListener("click", () => {
+      const name = button.dataset.pick;
+      const age = name ? 31536000 : 0;
+      document.cookie = `${cookie}=${name}; path=/; max-age=${age}`;
+      location.reload();
+    }),
+  );
+  if (!window.variantSwitchKeys) {
+    window.variantSwitchKeys = true;
+    addEventListener("keydown", (event) => {
+      if (!event.altKey || event.code !== "KeyV") return;
+      const hidden = !isHidden();
+      try {
+        localStorage.setItem(hiddenKey, hidden ? "1" : "0");
+      } catch {}
+      document
+        .querySelectorAll("[data-variant-switch]")
+        .forEach((el) => (el.hidden = hidden));
+    });
+  }
+</script>

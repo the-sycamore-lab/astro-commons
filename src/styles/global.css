@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Dev-only tools must not add utilities to the production CSS. */
+@source not "../components/dev";
 @plugin "daisyui" {
   themes: false;
 }
