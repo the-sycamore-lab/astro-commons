@@ -15,7 +15,13 @@
     "check:format": "prettier --check .",
     "fix": "run-p --print-label fix:*",
     "fix:lint": "eslint . --fix",
-    "fix:format": "prettier --write ."
+    "fix:format": "prettier --write .",
+    "lighthouse": "run-s lighthouse:mobile lighthouse:desktop lighthouse:summary",
+    "prelighthouse:mobile": "astro build",
+    "lighthouse:mobile": "lhci collect && lhci upload --outputDir=.lighthouseci/mobile",
+    "prelighthouse:desktop": "astro build",
+    "lighthouse:desktop": "lhci collect --settings.preset=desktop && lhci upload --outputDir=.lighthouseci/desktop",
+    "lighthouse:summary": "node scripts/lighthouse-summary.js"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -26,6 +32,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@lhci/cli": "^0.15.1",
     "eslint": "^10.12.0",
     "eslint-config-sycamore": "github:the-sycamore-lab/eslint-config-sycamore#2.0.0",
     "eslint-plugin-astro": "^3.2.1",
