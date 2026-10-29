@@ -11,7 +11,7 @@
 }
 
 /*
- * Three client themes. Pick one with `theme` in src/data/site.yaml.
+ * Three client themes. Pick one with `theme` in src/content/site.yaml.
  * Each theme sets colors AND a headline voice (--display-*), all from one
  * variable font with a width axis (Archivo in the demo), registered in
  * astro.config.mjs with `cssVariable: "--font-brand"`.

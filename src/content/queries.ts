@@ -65,7 +65,7 @@ export type CompanyInfo = Company & {
 export async function getCompany(): Promise<CompanyInfo> {
   const company = await getSingleton<Company>(
     "company",
-    "src/data/company.yaml",
+    "src/content/company.yaml",
   );
   const addr = company.contact.address ?? {};
   const addressLines = [
@@ -91,7 +91,7 @@ export type SiteInfo = Site & {
 };
 
 export async function getSite(): Promise<SiteInfo> {
-  const site = await getSingleton<Site>("site", "src/data/site.yaml");
+  const site = await getSingleton<Site>("site", "src/content/site.yaml");
   const nav = [
     site.pages.services && { label: "Services", href: "/services" },
     site.pages.specials && { label: "Specials", href: "/specials" },

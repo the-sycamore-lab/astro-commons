@@ -23,11 +23,11 @@ import { singleton } from "./singleton";
 
 export const collections = {
   company: defineCollection({
-    loader: singleton("src/data/company.yaml", "company"),
+    loader: singleton("src/content/company.yaml", "company"),
     schema: companySchema,
   }),
   site: defineCollection({
-    loader: singleton("src/data/site.yaml", "site"),
+    loader: singleton("src/content/site.yaml", "site"),
     schema: siteSchema,
   }),
   services: defineCollection({
@@ -35,23 +35,23 @@ export const collections = {
     schema: serviceSchema,
   }),
   areas: defineCollection({
-    loader: file("src/data/areas.json"),
+    loader: file("src/content/areas.json"),
     schema: areaSchema,
   }),
   reviews: defineCollection({
-    loader: file("src/data/reviews.json"),
+    loader: file("src/content/reviews.json"),
     schema: reviewSchema,
   }),
   faqs: defineCollection({
-    loader: file("src/data/faqs.json"),
+    loader: file("src/content/faqs.json"),
     schema: faqSchema,
   }),
   team: defineCollection({
-    loader: file("src/data/team.json"),
+    loader: file("src/content/team.json"),
     schema: teamSchema,
   }),
   specials: defineCollection({
-    loader: file("src/data/specials.json"),
+    loader: file("src/content/specials.json"),
     schema: specialSchema,
   }),
 };
