@@ -18,17 +18,11 @@ export function handyman(): AstroIntegration {
   return {
     name: "@sycamore/handyman",
     hooks: {
-      "astro:config:setup": ({ config, updateConfig }) => {
-        if (!config.site) {
-          throw new Error(
-            "Set `site` in astro.config.mjs to the client's URL. It's used for canonical links and the sitemap.",
-          );
-        }
-        updateConfig({
+      "astro:config:setup": ({ updateConfig }) =>
+        void updateConfig({
           vite: { plugins: [tailwindcss()] },
           integrations: [sitemap()],
-        });
-      },
+        }),
       "astro:server:setup": ({ server }) => {
         server.middlewares.use((req, _res, next) => {
           const variantPicks: Record<string, string> = {};
