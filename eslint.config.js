@@ -5,10 +5,10 @@ import globals from "globals";
 
 export default defineConfig(
   globalIgnores([
-    "dist/",
-    ".astro/",
-    ".lighthouseci/",
-    "node_modules/",
+    "**/dist/",
+    "**/.astro/",
+    "**/.lighthouseci/",
+    "**/node_modules/",
     ".claude/",
   ]),
   {

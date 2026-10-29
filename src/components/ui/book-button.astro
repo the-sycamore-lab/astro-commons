@@ -1,5 +1,5 @@
 ---
-import { site } from "../../config/site";
+import { getCompany } from "../../content/queries";
 import Icon from "./icon.astro";
 
 /** Goes to the external scheduler if one is configured, otherwise to the contact form. */
@@ -8,8 +8,9 @@ interface Props {
   label?: string;
 }
 const { class: className = "btn-secondary", label } = Astro.props;
-const href = site.booking.url || "/contact#request";
-const text = label ?? (site.booking.url ? "Book online" : "Request service");
+const company = await getCompany();
+const href = company.booking.url || "/contact#request";
+const text = label ?? (company.booking.url ? "Book online" : "Request service");
 ---
 
 <a href={href} class:list={["btn", className]}>

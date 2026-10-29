@@ -1,8 +1,11 @@
 ---
 /** Maintenance plan promo (e.g. "Care Club"). Toggle with site.membership.enabled, or leave site.membership out. */
-import { site } from "../../config/site";
+import { getCompany, getSite } from "../../content/queries";
 import Icon from "../ui/icon.astro";
-const m = site.membership;
+
+const company = await getCompany();
+const { copy } = await getSite();
+const m = company.membership;
 ---
 
 {m?.enabled && (
@@ -11,8 +14,7 @@ const m = site.membership;
       <div>
         <h2 class="font-display text-4xl sm:text-5xl">{m.name}</h2>
         <p class="mt-4 max-w-lg text-lg text-neutral-content/80">
-          Catch small problems before they turn into a flooded basement. One
-          yearly visit, and you skip the line whenever something goes wrong.
+          {copy.membershipBody}
         </p>
         <p class="mt-6 font-display text-5xl text-secondary">{m.price}</p>
         <p class="text-sm text-neutral-content/70">Cancel any time.</p>

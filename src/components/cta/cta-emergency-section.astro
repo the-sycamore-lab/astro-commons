@@ -1,17 +1,18 @@
 ---
 /** CTA variant: full-width emergency band with call and book buttons. */
-import { site } from "../../config/site";
+import { getCompany, getSite } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import CallButton from "../ui/call-button.astro";
+
+const company = await getCompany();
+const { copy } = await getSite();
 interface Props {
   title?: string;
   body?: string;
 }
-const emergency = site.emergency?.enabled ? site.emergency : undefined;
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const {
-  title = emergency
-    ? "Water where it shouldn’t be? Call now."
-    : "Ready when you are.",
+  title = emergency ? copy.ctaEmergencyTitle : "Ready when you are.",
   body = emergency
     ? emergency.note
     : "Same-day appointments, Monday to Saturday.",

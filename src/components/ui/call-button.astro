@@ -1,5 +1,5 @@
 ---
-import { site } from "../../config/site";
+import { getCompany } from "../../content/queries";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -8,13 +8,14 @@ interface Props {
   label?: string;
 }
 const { class: className = "btn-primary", label } = Astro.props;
+const { contact } = await getCompany();
 const iconOnly = label === "";
-const ariaLabel = iconOnly ? `Call ${site.contact.phone}` : undefined;
-const text = label ?? site.contact.phone;
+const ariaLabel = iconOnly ? `Call ${contact.phone}` : undefined;
+const text = label ?? contact.phone;
 ---
 
 <a
-  href={site.contact.phoneHref}
+  href={contact.phoneHref}
   class:list={["btn", className]}
   aria-label={ariaLabel}
 >

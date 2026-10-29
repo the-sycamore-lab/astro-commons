@@ -1,8 +1,10 @@
 ---
 /** Financing callout. Toggle with site.financing.enabled, or leave site.financing out. */
-import { site } from "../../config/site";
+import { getCompany } from "../../content/queries";
 import Icon from "../ui/icon.astro";
-const f = site.financing;
+
+const company = await getCompany();
+const f = company.financing;
 ---
 
 {f?.enabled && (

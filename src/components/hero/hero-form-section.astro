@@ -3,34 +3,36 @@
  * Hero variant: headline + full request form side by side.
  * Best when the client wants form leads (Gene Johnson pattern).
  */
-import { site, yearsInBusiness } from "../../config/site";
+import { getCompany, getSite } from "../../content/queries";
 import QuoteForm from "../forms/quote-form.astro";
 import CallButton from "../ui/call-button.astro";
 import Icon from "../ui/icon.astro";
 import Stars from "../ui/stars.astro";
 
+const company = await getCompany();
+const { copy } = await getSite();
+
 interface Props {
   title?: string;
 }
-const { title = "Plumbing done right, priced up front, finished today." } =
-  Astro.props;
-const { rating, reviewCount, reviewSource } = site.stats ?? {};
+const { title = copy.heroFormTitle } = Astro.props;
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const showRating = rating != null;
 const reviewCountText =
   reviewCount != null
     ? ` by ${reviewCount.toLocaleString()} neighbors`
     : undefined;
 const reviewSourceText = reviewSource ? ` on ${reviewSource}` : undefined;
-const city = site.contact.address?.city;
+const city = company.contact.address?.city;
 const points = [
-  yearsInBusiness &&
+  company.yearsInBusiness &&
     (city
-      ? `${yearsInBusiness} years serving ${city} families`
-      : `${yearsInBusiness} years in business`),
+      ? `${company.yearsInBusiness} years serving ${city} families`
+      : `${company.yearsInBusiness} years in business`),
   "Licensed, background-checked employees",
-  site.guarantees?.[1]?.title,
+  company.guarantees?.[1]?.title,
 ].filter(Boolean);
-const emergency = site.emergency?.enabled ? site.emergency : undefined;
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
 ---
 
 <section class="bg-base-200">
@@ -61,7 +63,7 @@ const emergency = site.emergency?.enabled ? site.emergency : undefined;
       </div>
     </div>
     <div class="rounded-box border border-base-300 bg-base-100 p-6 shadow-sm sm:p-8">
-      <QuoteForm compact id="hero-request" title="Request a plumber" />
+      <QuoteForm compact id="hero-request" title={copy.heroFormRequestTitle} />
     </div>
   </div>
 </section>

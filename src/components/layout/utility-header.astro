@@ -4,7 +4,7 @@
  * Utility bar carries emergency/hours/license; main row has logo, nav, big phone and a book button.
  * Common on established multi-truck plumbers (e.g. Len The Plumber, Lewis MacLean).
  */
-import { site } from "../../config/site";
+import { getCompany } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
@@ -12,7 +12,8 @@ import ThemeToggle from "../ui/theme-toggle.astro";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
 
-const callLabel = `Call ${site.contact.phone}`;
+const { contact } = await getCompany();
+const callLabel = `Call ${contact.phone}`;
 ---
 
 <header class="relative z-30 bg-base-100">
@@ -24,7 +25,7 @@ const callLabel = `Call ${site.contact.phone}`;
         <ThemeToggle />
         <BookButton class="btn-secondary hidden md:inline-flex" />
         <a
-          href={site.contact.phoneHref}
+          href={contact.phoneHref}
           class="btn btn-primary btn-square sm:hidden"
           aria-label={callLabel}
         >

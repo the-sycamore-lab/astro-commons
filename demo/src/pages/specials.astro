@@ -1,0 +1,29 @@
+---
+import {
+  CouponsSection,
+  FinancingSection,
+  MembershipSection,
+  PageHeader,
+} from "@sycamore/handyman";
+import { getCompany, getSite } from "@sycamore/handyman/data";
+
+import { CtaSection } from "../config/variants";
+import Layout from "../layouts/layout.astro";
+
+const company = await getCompany();
+const site = await getSite();
+if (!site.pages.specials) return Astro.redirect("/");
+const description = `Current plumbing coupons and offers from ${company.name}.`;
+---
+
+<Layout title="Specials & coupons" description={description}>
+  <PageHeader
+    title="Specials & coupons"
+    intro="Mention the offer when you call or book online. One coupon per visit, not valid with other offers."
+    crumbs={[{ label: "Specials" }]}
+  />
+  <CouponsSection showHeading={false} />
+  <FinancingSection />
+  <MembershipSection />
+  <CtaSection />
+</Layout>

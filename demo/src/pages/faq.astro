@@ -1,0 +1,18 @@
+---
+import { FaqSection, PageHeader } from "@sycamore/handyman";
+import { getCompany, getSite } from "@sycamore/handyman/data";
+
+import { CtaSection } from "../config/variants";
+import Layout from "../layouts/layout.astro";
+
+const company = await getCompany();
+const site = await getSite();
+if (!site.pages.faq) return Astro.redirect("/");
+const description = `Pricing, scheduling and warranty questions answered by ${company.name}.`;
+---
+
+<Layout title="Frequently asked questions" description={description}>
+  <PageHeader title="Frequently asked questions" crumbs={[{ label: "FAQ" }]} />
+  <FaqSection title="Pricing, scheduling and warranties" />
+  <CtaSection />
+</Layout>

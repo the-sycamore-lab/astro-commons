@@ -1,7 +1,10 @@
 ---
-import { nav, site } from "../../config/site";
-import Icon from "../ui/icon.astro";
 /** Small-screen menu. Uses <details> so it works without JavaScript. */
+import { getCompany, getSite } from "../../content/queries";
+import Icon from "../ui/icon.astro";
+
+const { contact } = await getCompany();
+const { nav } = await getSite();
 ---
 
 <details class="mobile-nav xl:hidden">
@@ -18,8 +21,8 @@ import Icon from "../ui/icon.astro";
         </li>
       ))}
       <li class="py-3">
-        <a href={site.contact.phoneHref} class="btn btn-primary w-full">
-          <Icon name="phone" size={18} /> Call {site.contact.phone}
+        <a href={contact.phoneHref} class="btn btn-primary w-full">
+          <Icon name="phone" size={18} /> Call {contact.phone}
         </a>
       </li>
     </ul>

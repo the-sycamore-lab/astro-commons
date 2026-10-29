@@ -1,0 +1,35 @@
+---
+import { PageHeader, ReviewsGridSection } from "@sycamore/handyman";
+import { getCompany, getSite } from "@sycamore/handyman/data";
+
+import { CtaSection } from "../config/variants";
+import Layout from "../layouts/layout.astro";
+
+const company = await getCompany();
+const site = await getSite();
+if (!site.pages.reviews) return Astro.redirect("/");
+const { rating, reviewCount } = company.stats ?? {};
+const count =
+  reviewCount != null ? ` from ${reviewCount.toLocaleString()} reviews` : "";
+const description =
+  rating != null
+    ? `${rating}-star average${count}.`
+    : `Customer reviews of ${company.name}.`;
+const intro = `${rating != null ? `${rating} stars${count}. ` : ""}Here are some recent ones, unedited.`;
+---
+
+<Layout title="Customer reviews" description={description}>
+  <PageHeader
+    title="Customer reviews"
+    intro={intro}
+    crumbs={[{ label: "Reviews" }]}
+  >
+    {company.social?.google && (
+      <a href={company.social.google} class="btn btn-outline" rel="noopener">
+        Leave us a review
+      </a>
+    )}
+  </PageHeader>
+  <ReviewsGridSection title="Recent reviews" />
+  <CtaSection />
+</Layout>

@@ -1,38 +1,55 @@
 {
-  "name": "handy-man-template",
+  "name": "@sycamore/handyman",
+  "version": "0.1.0",
+  "description": "Astro sections, layouts and content schemas for small home-service business sites.",
   "type": "module",
-  "version": "0.0.1",
   "engines": {
     "node": ">=22.12.0"
   },
+  "workspaces": [
+    "demo"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./content": "./src/content/index.ts",
+    "./data": "./src/data.ts",
+    "./variants": "./src/variants.ts",
+    "./integration": "./src/integration.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "astro-component"
+  ],
   "scripts": {
-    "run": "astro dev --host",
-    "build": "astro build",
-    "preview": "astro preview --host",
+    "run": "npm run dev -w demo",
+    "build": "npm run build -w demo",
+    "preview": "npm run preview -w demo",
+    "lighthouse": "npm run lighthouse -w demo",
     "check": "run-p --print-label --continue-on-error check:*",
     "check:astro": "astro check",
+    "check:demo": "npm run check -w demo",
     "check:lint": "eslint .",
     "check:format": "prettier --check .",
     "fix": "run-p --print-label fix:*",
     "fix:lint": "eslint . --fix",
-    "fix:format": "prettier --write .",
-    "lighthouse": "run-s lighthouse:mobile lighthouse:desktop lighthouse:summary",
-    "prelighthouse:mobile": "astro build",
-    "lighthouse:mobile": "lhci collect && lhci upload --outputDir=.lighthouseci/mobile",
-    "prelighthouse:desktop": "astro build",
-    "lighthouse:desktop": "lhci collect --settings.preset=desktop && lhci upload --outputDir=.lighthouseci/desktop",
-    "lighthouse:summary": "node scripts/lighthouse-summary.js"
+    "fix:format": "prettier --write ."
+  },
+  "peerDependencies": {
+    "astro": "^7.3.8"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.3.8",
     "daisyui": "^5.7.50",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "@lhci/cli": "^0.15.1",
+    "astro": "^7.3.8",
     "eslint": "^10.12.0",
     "eslint-config-sycamore": "github:the-sycamore-lab/eslint-config-sycamore#2.0.0",
     "eslint-plugin-astro": "^3.2.1",

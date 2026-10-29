@@ -1,9 +1,10 @@
 ---
 /** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
-import { site } from "../../config/site";
+import type { ReviewsProps } from "../../content/queries";
+import { getCompany, loadReviews } from "../../content/queries";
 import Stars from "../ui/stars.astro";
-import type { ReviewsProps } from "./review-query";
-import { loadReviews } from "./review-query";
+
+const company = await getCompany();
 
 type Props = ReviewsProps;
 const { title = "Rated by the people we’ve worked for", ...query } =
@@ -11,11 +12,11 @@ const { title = "Rated by the people we’ve worked for", ...query } =
 const reviews = await loadReviews({ featuredOnly: true, ...query });
 const [lead, ...rest] = reviews;
 const secondaryReviews = rest.slice(0, 2);
-const { rating, reviewCount, reviewSource } = site.stats ?? {};
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const showRating = rating != null;
 const reviewCountLabel = reviewCount?.toLocaleString();
 const reviewSourceSuffix = reviewSource && ` on ${reviewSource}`;
-const googleUrl = site.social?.google;
+const googleUrl = company.social?.google;
 const googleSourceName = reviewSource ?? "Google";
 ---
 

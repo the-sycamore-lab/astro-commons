@@ -1,11 +1,14 @@
 ---
 /** CTA variant: two panels, "it's urgent" (call) vs "it can wait" (book). */
-import { site } from "../../config/site";
+import { getCompany, getSite } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import CallButton from "../ui/call-button.astro";
 
-const emergencyNote = site.emergency?.note
-  ? ` ${site.emergency.note}`
+const company = await getCompany();
+const { copy } = await getSite();
+
+const emergencyNote = company.emergency?.note
+  ? ` ${company.emergency.note}`
   : undefined;
 ---
 
@@ -13,17 +16,14 @@ const emergencyNote = site.emergency?.note
   <div class="bg-accent px-6 py-12 text-accent-content sm:px-12">
     <h2 class="font-display text-4xl">It’s an emergency</h2>
     <p class="mt-3 max-w-md text-lg opacity-90">
-      Burst pipe, sewage backup or no water at all.
+      {copy.ctaSplitEmergencyBody}
       {emergencyNote}
     </p>
     <CallButton class="btn-lg mt-6 border-0 bg-base-100 text-base-content" />
   </div>
   <div class="bg-primary px-6 py-12 text-primary-content sm:px-12">
     <h2 class="font-display text-4xl">It can wait a day or two</h2>
-    <p class="mt-3 max-w-md text-lg opacity-90">
-      Pick a time that suits you. We’ll confirm by text and send a photo of your
-      plumber before they arrive.
-    </p>
+    <p class="mt-3 max-w-md text-lg opacity-90">{copy.ctaSplitBookBody}</p>
     <BookButton class="btn-secondary btn-lg mt-6" />
   </div>
 </section>

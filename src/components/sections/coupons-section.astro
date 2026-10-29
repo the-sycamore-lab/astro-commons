@@ -1,16 +1,16 @@
 ---
 /** Printable coupons from src/data/specials.json. Dashed border = cut-out coupon. */
-import { getCollection } from "astro:content";
-
-import { site } from "../../config/site";
+import { getCompany, getEntries } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
+
+const company = await getCompany();
 interface Props {
   title?: string;
   limit?: number;
   showHeading?: boolean;
 }
 const { title = "Current specials", limit, showHeading = true } = Astro.props;
-let specials = await getCollection("specials");
+let specials = await getEntries("specials");
 if (limit) specials = specials.slice(0, limit);
 ---
 
@@ -35,7 +35,10 @@ if (limit) specials = specials.slice(0, limit);
               Expires {s.data.expires}
             </p>
           )}
-          <a href={site.contact.phoneHref} class="btn btn-sm btn-primary mt-4">
+          <a
+            href={company.contact.phoneHref}
+            class="btn btn-sm btn-primary mt-4"
+          >
             Claim by phone
           </a>
         </li>

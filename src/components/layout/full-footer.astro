@@ -3,40 +3,41 @@
  * Footer variant: four columns (company, services, areas, contact) + legal row.
  * Matches the dense footers on every researched site.
  */
-import { getCollection } from "astro:content";
-
-import { addressLines, site, yearsInBusiness } from "../../config/site";
+import { getCompany, getEntries, getSite } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
 
-const services = (await getCollection("services"))
+const company = await getCompany();
+const site = await getSite();
+
+const services = (await getEntries("services"))
   .sort((a, b) => a.data.order - b.data.order)
   .map((s) => ({ href: `/services/${s.id}`, title: s.data.title }));
-const areas = (await getCollection("areas"))
+const areas = (await getEntries("areas"))
   .slice(0, 8)
   .map((ar) => ({ href: `/service-areas/${ar.id}`, name: ar.data.name }));
-const socials = Object.entries(site.social ?? {}).filter(([, url]) => url);
-const technicians = site.stats?.technicians;
+const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
+const technicians = company.stats?.technicians;
 const facts = [
-  yearsInBusiness && `${yearsInBusiness} years`,
-  technicians && `${technicians} licensed plumbers`,
+  company.yearsInBusiness && `${company.yearsInBusiness} years`,
+  technicians && `${technicians} ${site.copy.staff}`,
 ].filter(Boolean);
 const credentials = [
-  site.credentials?.license,
-  site.credentials?.insured,
+  company.credentials?.license,
+  company.credentials?.insured,
 ].filter(Boolean);
-const hours = site.hours ?? [];
-const taglineText = site.tagline ? `${site.tagline}. ` : undefined;
+const hours = company.hours ?? [];
+const taglineText = company.tagline ? `${company.tagline}. ` : undefined;
 const factsText =
   facts.length > 0 ? `${facts.join(", ")}, one phone number.` : undefined;
-const showIntro = Boolean(site.tagline) || facts.length > 0;
+const showIntro = Boolean(company.tagline) || facts.length > 0;
 const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;
-const hasAddress = addressLines.length > 0;
+const hasAddress = company.addressLines.length > 0;
 const hasHours = hours.length > 0;
-const emailHref = `mailto:${site.contact.email}`;
+const emailHref = `mailto:${company.contact.email}`;
 const year = new Date().getFullYear();
-const legalName = site.legalName ?? site.name;
+const legalName = company.legalName ?? company.name;
 ---
 
 <footer class="bg-neutral pb-20 text-neutral-content sm:pb-0">
@@ -117,23 +118,23 @@ const legalName = site.legalName ?? site.name;
     <div>
       <h2 class="font-display text-xl">Get in touch</h2>
       <a
-        href={site.contact.phoneHref}
+        href={company.contact.phoneHref}
         class="mt-4 block font-display text-3xl text-secondary"
       >
-        {site.contact.phone}
+        {company.contact.phone}
       </a>
       <ul class="mt-4 space-y-3 text-neutral-content/80">
         <li class="flex gap-2">
           <Icon name="mail" size={20} class="mt-0.5 shrink-0" />
           <a href={emailHref} class="break-all hover:underline">
-            {site.contact.email}
+            {company.contact.email}
           </a>
         </li>
         {hasAddress && (
           <li class="flex gap-2">
             <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
             <span>
-              {addressLines.map((l, i) => (
+              {company.addressLines.map((l, i) => (
                 <>
                   {i > 0 && <br />}
                   {l}

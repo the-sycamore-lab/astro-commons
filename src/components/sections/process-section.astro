@@ -1,24 +1,10 @@
 ---
 /** How a service call works. Real sequence, so steps are numbered. */
+import { getSite } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
-const steps = [
-  {
-    title: "Call or book online",
-    body: "A real person answers. We give you a two-hour arrival window.",
-  },
-  {
-    title: "We text when we’re on the way",
-    body: "With your plumber’s name and photo, so you know who’s at the door.",
-  },
-  {
-    title: "You approve the price",
-    body: "Your plumber diagnoses the problem and shows you options with flat-rate prices.",
-  },
-  {
-    title: "Fixed, cleaned up, guaranteed",
-    body: "We test the repair, clean up, and back it with a two-year warranty.",
-  },
-].map((step, i) => ({ ...step, number: i + 1 }));
+
+const { copy } = await getSite();
+const steps = copy.processSteps.map((step, i) => ({ ...step, number: i + 1 }));
 ---
 
 <section class="section bg-base-200">

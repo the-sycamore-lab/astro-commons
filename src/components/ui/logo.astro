@@ -1,11 +1,12 @@
 ---
-import { site } from "../../config/site";
+import { getCompany } from "../../content/queries";
 interface Props {
   class?: string;
   inverse?: boolean;
 }
 const { class: className = "", inverse = false } = Astro.props;
-const homeLabel = `${site.name} home`;
+const company = await getCompany();
+const homeLabel = `${company.name} home`;
 const markColors = inverse
   ? "bg-secondary text-secondary-content"
   : "bg-primary text-primary-content";
@@ -23,7 +24,7 @@ const markColors = inverse
     ]}
     aria-hidden="true"
   >
-    {site.logo.mark}
+    {company.logo.mark}
   </span>
-  <span class="font-display text-2xl leading-none">{site.logo.text}</span>
+  <span class="font-display text-2xl leading-none">{company.logo.text}</span>
 </a>

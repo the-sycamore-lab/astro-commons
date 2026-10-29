@@ -1,10 +1,9 @@
 ---
 /** Team grid from src/data/team.json. */
-import { getCollection } from "astro:content";
-
+import { getEntries } from "../../content/queries";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
-const team = (await getCollection("team")).map((t) => ({
+const team = (await getEntries("team")).map((t) => ({
   ...t.data,
   brief: `Portrait of ${t.data.name}`,
 }));
