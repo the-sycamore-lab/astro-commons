@@ -26,7 +26,8 @@
     "github@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true,
     "daisyui@daisyui": true,
-    "workflow@sycamore": true
+    "workflow@sycamore": true,
+    "typescript@sycamore": true
   },
   "extraKnownMarketplaces": {
     "sycamore": {
