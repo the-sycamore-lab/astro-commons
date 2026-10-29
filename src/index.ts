@@ -7,13 +7,14 @@ import type { ComponentProps } from "astro/types";
 
 import type BaseLayout from "./components/layout/base-layout.astro";
 
-// Page shell, headers and footers
+// Page shell, headers, promo bar and footers
 export { default as BaseLayout } from "./components/layout/base-layout.astro";
 export { default as CompactFooter } from "./components/layout/compact-footer.astro";
 export { default as FullFooter } from "./components/layout/full-footer.astro";
 export { default as MobileNav } from "./components/layout/mobile-nav.astro";
 export { default as NavLinks } from "./components/layout/nav-links.astro";
-export { default as PromoHeader } from "./components/layout/promo-header.astro";
+export { default as PromoBar } from "./components/layout/promo-bar.astro";
+export { default as StickyHeader } from "./components/layout/sticky-header.astro";
 export { default as UtilityHeader } from "./components/layout/utility-header.astro";
 
 // Hero variants

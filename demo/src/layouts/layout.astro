@@ -2,7 +2,7 @@
 import "../styles/global.css";
 
 import type { BaseLayoutProps } from "@sycamore/handyman";
-import { BaseLayout } from "@sycamore/handyman";
+import { BaseLayout, PromoBar } from "@sycamore/handyman";
 
 import { Footer, Header } from "../config/variants";
 
@@ -11,6 +11,7 @@ type Props = BaseLayoutProps;
 
 <BaseLayout {...Astro.props}>
   <slot name="head" slot="head" />
+  <PromoBar slot="header" />
   <Header slot="header" />
   <slot />
   <Footer slot="footer" />

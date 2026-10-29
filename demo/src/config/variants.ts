@@ -22,7 +22,7 @@ export const {
   CtaSection,
 } = defineVariants(catalog, {
   ...defaults,
-  Header: catalog.Header.UtilityHeader, // UtilityHeader | PromoHeader
+  Header: catalog.Header.UtilityHeader, // UtilityHeader | StickyHeader
   Footer: catalog.Footer.FullFooter, // FullFooter | CompactFooter
   HeroSection: catalog.HeroSection.HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
   TrustSection: catalog.TrustSection.TrustStripSection, // TrustStripSection | TrustLedgerSection
