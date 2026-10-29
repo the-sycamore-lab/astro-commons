@@ -11,6 +11,7 @@
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroIntegration } from "astro";
+import type { Connect } from "vite";
 
 import { cookiePrefix } from "./components/dev/cookie";
 
@@ -24,18 +25,24 @@ export function handyman(): AstroIntegration {
           integrations: [sitemap()],
         }),
       "astro:server:setup": ({ server }) => {
-        server.middlewares.use((req, _res, next) => {
-          const variantPicks: Record<string, string> = {};
-          for (const pair of req.headers.cookie?.split(";") ?? []) {
-            const [name, value] = pair.trim().split("=");
-            if (name.startsWith(cookiePrefix) && value) {
-              variantPicks[name.slice(cookiePrefix.length)] = value;
-            }
-          }
-          Reflect.set(req, Symbol.for("astro.locals"), { variantPicks });
-          next();
-        });
+        server.middlewares.use(variantCookieMiddleware);
       },
     },
   };
 }
+
+const variantCookieMiddleware: Connect.NextHandleFunction = (
+  req,
+  _res,
+  next,
+) => {
+  const variantPicks: Record<string, string> = {};
+  for (const pair of req.headers.cookie?.split(";") ?? []) {
+    const [name, value] = pair.trim().split("=");
+    if (name.startsWith(cookiePrefix) && value) {
+      variantPicks[name.slice(cookiePrefix.length)] = value;
+    }
+  }
+  Reflect.set(req, Symbol.for("astro.locals"), { variantPicks });
+  next();
+};
