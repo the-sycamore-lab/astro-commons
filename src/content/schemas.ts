@@ -16,7 +16,7 @@ const address = z.object({
   country: z.string().optional(),
 });
 
-/** What is true about the business. Lives in src/data/company.yaml. */
+/** What is true about the business. Lives in src/content/company.yaml. */
 export const companySchema = z.object({
   name: z.string(),
   legalName: z.string().optional(),
@@ -154,7 +154,7 @@ export const copySchema = z.object({
   servicesCategoriesTitle: z.string().default("Our services"),
 });
 
-/** How this build presents the business. Lives in src/data/site.yaml. */
+/** How this build presents the business. Lives in src/content/site.yaml. */
 export const siteSchema = z.object({
   /** daisyUI theme from the library's styles.css (livery, copper, clearwater) or one the client adds. */
   theme: z.string().default("livery"),
