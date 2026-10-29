@@ -12,7 +12,7 @@ import HeroLiverySection from "./hero/hero-livery-section.astro";
 import HeroPickerSection from "./hero/hero-picker-section.astro";
 import CompactFooter from "./layout/compact-footer.astro";
 import FullFooter from "./layout/full-footer.astro";
-import PromoHeader from "./layout/promo-header.astro";
+import StickyHeader from "./layout/sticky-header.astro";
 import UtilityHeader from "./layout/utility-header.astro";
 import ServicesCardsSection from "./services/services-cards-section.astro";
 import ServicesCategoriesSection from "./services/services-categories-section.astro";
@@ -24,7 +24,7 @@ import TrustStripSection from "./trust/trust-strip-section.astro";
 
 /** The library's variants, grouped by slot. */
 export const catalog = {
-  Header: { UtilityHeader, PromoHeader },
+  Header: { UtilityHeader, StickyHeader },
   Footer: { FullFooter, CompactFooter },
   HeroSection: { HeroLiverySection, HeroFormSection, HeroPickerSection },
   TrustSection: { TrustStripSection, TrustLedgerSection },

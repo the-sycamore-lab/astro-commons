@@ -111,7 +111,7 @@ A client project owns only these files:
 | `src/content/services/*.md` | One Markdown file per service                                                                                      |
 | `src/content.config.ts`     | `export { collections } from "@sycamore/handyman/content";`                                                        |
 | `src/config/variants.ts`    | Which variant each swappable section uses (and optionally a client catalog)                                        |
-| `src/layouts/layout.astro`  | Wraps the library's `BaseLayout` with the chosen header and footer                                                 |
+| `src/layouts/layout.astro`  | Wraps the library's `BaseLayout` with the promo bar, header and footer                                             |
 | `src/styles/global.css`     | Imports the library's styles; add client-only themes here                                                          |
 | `src/pages/**`              | Short page files                                                                                                   |
 
@@ -157,13 +157,15 @@ To compare variants in place, run the dev server: each switchable section gets a
 
 | Slot              | Variants                                                                    |
 | ----------------- | --------------------------------------------------------------------------- |
-| `Header`          | `UtilityHeader`, `PromoHeader`                                              |
+| `Header`          | `UtilityHeader`, `StickyHeader`                                             |
 | `HeroSection`     | `HeroLiverySection`, `HeroFormSection`, `HeroPickerSection`                 |
 | `TrustSection`    | `TrustStripSection`, `TrustLedgerSection`                                   |
 | `ServicesSection` | `ServicesCardsSection`, `ServicesCategoriesSection`, `ServicesIndexSection` |
 | `ReviewsSection`  | `ReviewsSpotlightSection`, `ReviewsGridSection`                             |
 | `CtaSection`      | `CtaEmergencySection`, `CtaSplitSection`                                    |
 | `Footer`          | `FullFooter`, `CompactFooter`                                               |
+
+`PromoBar` is not a header variant: it is a strip pushing the top special that sits above whichever header you pick. Add `<PromoBar slot="header" />` before the header in `src/layouts/layout.astro`, or remove it there to drop it. It renders nothing when there are no specials or the specials page is off.
 
 Single-style sections are imported straight from `@sycamore/handyman`: `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection` and `PageHeader`.
 

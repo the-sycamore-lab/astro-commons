@@ -1,0 +1,25 @@
+---
+/**
+ * Promo bar: a strip that pushes the top offer (first entry in
+ * src/content/specials.json). Renders nothing when there are no specials or
+ * the specials page is off. Place it above the header in the client's layout.
+ * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
+ */
+import { getEntries, getSite } from "../../content/queries";
+
+const site = await getSite();
+const [offer] = await getEntries("specials");
+const promo =
+  offer && site.pages.specials
+    ? `${offer.data.amount} ${offer.data.title.toLowerCase()}.`
+    : undefined;
+---
+
+{promo && (
+  <a href="/specials" class="block bg-secondary text-secondary-content">
+    <p class="wrap py-2 text-center text-sm">
+      <strong class="font-semibold">{promo}</strong>{" "}
+      <span class="underline underline-offset-4">See all specials</span>
+    </p>
+  </a>
+)}
