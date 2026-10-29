@@ -1,19 +1,19 @@
 ---
-/** Financing callout. Toggle with site.financing.enabled, or leave site.financing out. */
+/** Financing callout. Toggle with financing.enabled in company.yaml, or leave financing out. */
 import { getCompany } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 
 const company = await getCompany();
-const f = company.financing;
+const financing = company.financing?.enabled ? company.financing : undefined;
 ---
 
-{f?.enabled && (
+{financing && (
   <section class="border-y border-base-300 bg-base-100">
     <div class="wrap flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:gap-8">
       <Icon name="dollar" size={44} class="shrink-0 text-primary" />
       <div class="flex-1">
-        <h2 class="font-display text-2xl">{f.headline}</h2>
-        <p class="text-base-content/75">{f.body}</p>
+        <h2 class="font-display text-2xl">{financing.headline}</h2>
+        <p class="text-base-content/75">{financing.body}</p>
       </div>
       <a href="/contact#request" class="btn btn-outline">
         Ask about financing

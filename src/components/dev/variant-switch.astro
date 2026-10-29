@@ -11,7 +11,7 @@
  * Styles are inline and Tailwind skips this folder, so nothing here
  * reaches the production CSS.
  */
-import { cookiePrefix } from "./cookie";
+import { cookiePrefix } from "./cookie-prefix";
 import type { AstroComponent } from "./switchable";
 
 interface Props {
@@ -69,13 +69,13 @@ const buttonStyle = `padding:8px 12px;border:0;border-radius:999px;cursor:pointe
     host.append(box);
   }
   const hiddenKey = "variant-switch-hidden";
-  const isHidden = () => {
+  function isHidden() {
     try {
       return localStorage.getItem(hiddenKey) === "1";
     } catch {
       return false;
     }
-  };
+  }
   box.hidden = isHidden();
   box.querySelectorAll("[data-pick]").forEach((button) =>
     button.addEventListener("click", () => {

@@ -11,7 +11,7 @@
   (() => {
     const root = document.documentElement;
     const media = matchMedia("(prefers-color-scheme: dark)");
-    const stored = () => {
+    const readStoredMode = () => {
       try {
         return localStorage.getItem("color-mode");
       } catch {
@@ -19,7 +19,7 @@
       }
     };
     window.applyColorMode = () => {
-      const mode = stored() || root.dataset.modeDefault || "system";
+      const mode = readStoredMode() || root.dataset.modeDefault || "system";
       const dark = mode === "dark" || (mode === "system" && media.matches);
       root.dataset.theme = dark
         ? `${root.dataset.brand}-dark`

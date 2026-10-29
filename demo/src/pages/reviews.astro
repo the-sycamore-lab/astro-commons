@@ -9,13 +9,16 @@ const company = await getCompany();
 const site = await getSite();
 if (!site.pages.reviews) return Astro.redirect("/");
 const { rating, reviewCount } = company.stats ?? {};
-const count =
+const reviewCountPhrase =
   reviewCount != null ? ` from ${reviewCount.toLocaleString()} reviews` : "";
 const description =
   rating != null
-    ? `${rating}-star average${count}.`
+    ? `${rating}-star average${reviewCountPhrase}.`
     : `Customer reviews of ${company.name}.`;
-const intro = `${rating != null ? `${rating} stars${count}. ` : ""}Here are some recent ones, unedited.`;
+const ratingSummary =
+  rating != null ? `${rating} stars${reviewCountPhrase}. ` : "";
+const intro = `${ratingSummary}Here are some recent ones, unedited.`;
+const googleReviewUrl = company.social?.google;
 ---
 
 <Layout title="Customer reviews" description={description}>
@@ -24,8 +27,8 @@ const intro = `${rating != null ? `${rating} stars${count}. ` : ""}Here are some
     intro={intro}
     crumbs={[{ label: "Reviews" }]}
   >
-    {company.social?.google && (
-      <a href={company.social.google} class="btn btn-outline" rel="noopener">
+    {googleReviewUrl && (
+      <a href={googleReviewUrl} class="btn btn-outline" rel="noopener">
         Leave us a review
       </a>
     )}

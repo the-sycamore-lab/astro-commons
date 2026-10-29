@@ -13,23 +13,27 @@ const {
   ...query
 } = Astro.props;
 const services = await loadServices(query);
-const groups = new Map<string, Service[]>();
-for (const s of services)
-  groups.set(s.data.category, [...(groups.get(s.data.category) ?? []), s]);
-const rank = (name: string): number => {
-  const i = site.serviceCategories.indexOf(name);
-  return i === -1 ? Infinity : i;
-};
-const categories = [...groups]
-  .sort(([a], [b]) => rank(a) - rank(b))
+const servicesByCategory = new Map<string, Service[]>();
+for (const service of services)
+  servicesByCategory.set(service.data.category, [
+    ...(servicesByCategory.get(service.data.category) ?? []),
+    service,
+  ]);
+const categories = [...servicesByCategory]
+  .sort(([a], [b]) => categoryRank(a) - categoryRank(b))
   .map(([name, items]) => ({
     name,
     icon: items[0].data.icon,
-    services: items.map((s) => ({
-      title: s.data.title,
-      href: `/services/${s.id}`,
+    services: items.map((service) => ({
+      title: service.data.title,
+      href: `/services/${service.id}`,
     })),
   }));
+
+function categoryRank(name: string): number {
+  const index = site.serviceCategories.indexOf(name);
+  return index === -1 ? Infinity : index;
+}
 ---
 
 <section class="section bg-base-200">
@@ -41,13 +45,13 @@ const categories = [...groups]
           <Icon name={category.icon} size={32} class="text-primary" />
           <h3 class="mt-4 font-display text-2xl">{category.name}</h3>
           <ul class="mt-4 divide-y divide-base-300">
-            {category.services.map((s) => (
+            {category.services.map((service) => (
               <li>
                 <a
-                  href={s.href}
+                  href={service.href}
                   class="flex items-center justify-between gap-3 py-2.5 hover:text-primary"
                 >
-                  <span>{s.title}</span>
+                  <span>{service.title}</span>
                   <Icon name="chevron" size={18} class="shrink-0 opacity-60" />
                 </a>
               </li>

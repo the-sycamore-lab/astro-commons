@@ -4,12 +4,13 @@ import { getCompany, getSite } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import CallButton from "../ui/call-button.astro";
 
-const company = await getCompany();
-const { copy } = await getSite();
 interface Props {
   title?: string;
   body?: string;
 }
+
+const company = await getCompany();
+const { copy } = await getSite();
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const {
   title = emergency ? copy.ctaEmergencyTitle : "Ready when you are.",

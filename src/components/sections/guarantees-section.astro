@@ -1,21 +1,23 @@
 ---
-/** Why-choose-us block built from site.guarantees. */
+/** Why-choose-us block built from guarantees in company.yaml. */
 import { getCompany, getSite } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
-const company = await getCompany();
-const { copy } = await getSite();
 interface Props {
   title?: string;
   image?: string;
 }
+
 const { title = "Our promises, in writing", image } = Astro.props;
+const company = await getCompany();
+const { copy } = await getSite();
 const guarantees = company.guarantees ?? [];
+const hasGuarantees = guarantees.length > 0;
 ---
 
-{guarantees.length > 0 && (
+{hasGuarantees && (
   <section class="section">
     <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
       <div>
@@ -28,7 +30,7 @@ const guarantees = company.guarantees ?? [];
         />
       </div>
       <dl class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
-        {guarantees.map((g) => (
+        {guarantees.map((guarantee) => (
           <div>
             <dt class="flex items-start gap-3 font-display text-2xl">
               <Icon
@@ -36,9 +38,9 @@ const guarantees = company.guarantees ?? [];
                 size={28}
                 class="mt-0.5 shrink-0 text-primary"
               />
-              {g.title}
+              {guarantee.title}
             </dt>
-            <dd class="mt-2 pl-10 text-base-content/75">{g.body}</dd>
+            <dd class="mt-2 pl-10 text-base-content/75">{guarantee.body}</dd>
           </div>
         ))}
       </dl>

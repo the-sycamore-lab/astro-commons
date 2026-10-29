@@ -7,12 +7,12 @@ import { getCompany, getSite } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import Stars from "../ui/stars.astro";
 
-const company = await getCompany();
-const { copy } = await getSite();
-
 interface Props {
   title?: string;
 }
+
+const company = await getCompany();
+const { copy } = await getSite();
 const { title = copy.heroLiveryTitle } = Astro.props;
 const { rating, reviewCount } = company.stats ?? {};
 const city = company.contact.address?.city;

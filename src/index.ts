@@ -68,5 +68,5 @@ export { default as ThemeToggle } from "./components/ui/theme-toggle.astro";
 
 export type BaseLayoutProps = ComponentProps<typeof BaseLayout>;
 
-export * from "./components/dev/variants";
+export * from "./components/dev/define-variants";
 export * from "./components/variant-catalog";

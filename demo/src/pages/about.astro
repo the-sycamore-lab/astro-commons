@@ -15,7 +15,7 @@ const site = await getSite();
 if (!site.pages.about) return Astro.redirect("/");
 const { founded, yearsInBusiness } = company;
 const technicians = company.stats?.technicians;
-const intro = [
+const introPhrases = [
   yearsInBusiness && `${yearsInBusiness} years`,
   technicians && `${technicians} plumbers`,
   "still answering the phone ourselves.",
@@ -27,17 +27,13 @@ const description = `${businessName}: family-owned${founded ? ` since ${founded}
 const title = founded
   ? `Family-owned since ${founded}`
   : "Family-owned and local";
-const introSentence = intro.charAt(0).toUpperCase() + intro.slice(1);
-const foundedYear = founded ? ` in ${founded}` : "";
+const intro = introPhrases.charAt(0).toUpperCase() + introPhrases.slice(1);
+const foundingPhrase = founded ? ` in ${founded}` : "";
 const fleet = technicians ? `${technicians} trucks` : "a fleet of trucks";
 ---
 
 <Layout title="About us" description={description}>
-  <PageHeader
-    title={title}
-    intro={introSentence}
-    crumbs={[{ label: "About" }]}
-  />
+  <PageHeader title={title} intro={intro} crumbs={[{ label: "About" }]} />
   <TrustSection />
   <section class="section">
     <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
@@ -45,7 +41,7 @@ const fleet = technicians ? `${technicians} trucks` : "a fleet of trucks";
         <h2 class="!mt-0 text-4xl">One van, one phone number</h2>
         <p>
           Walt Brenner started {company.name}
-          {foundedYear} with a single van and a promise he still repeats to
+          {foundingPhrase} with a single van and a promise he still repeats to
           every new hire: tell people the price before you pick up a wrench.
         </p>
         <p>

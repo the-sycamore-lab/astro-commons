@@ -10,36 +10,50 @@ import {
 import SectionHeading from "../ui/section-heading.astro";
 import Stars from "../ui/stars.astro";
 
+type Props = ReviewsProps;
+
+const { title = "What neighbors say", ...query } = Astro.props;
 const company = await getCompany();
 const site = await getSite();
-
-type Props = ReviewsProps;
-const { title = "What neighbors say", ...query } = Astro.props;
-const reviews = (await loadReviews(query)).map((r) => ({
-  ...r.data,
-  servicePrefix: r.data.service && `${r.data.service}, `,
-  date: formatDate(r.data.date),
+const reviews = (await loadReviews(query)).map((review) => ({
+  ...review.data,
+  servicePrefix: review.data.service && `${review.data.service}, `,
+  date: formatDate(review.data.date),
 }));
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const intro =
   rating != null
-    ? `${rating} average${reviewCount != null ? ` from ${reviewCount.toLocaleString()} reviews` : ""}${reviewSource ? ` on ${reviewSource}` : ""}.`
+    ? summarizeRating(rating, reviewCount, reviewSource)
     : undefined;
+
+function summarizeRating(
+  rating: number,
+  reviewCount: number | undefined,
+  reviewSource: string | undefined,
+): string {
+  const countSuffix =
+    reviewCount != null ? ` from ${reviewCount.toLocaleString()} reviews` : "";
+  const sourceSuffix = reviewSource ? ` on ${reviewSource}` : "";
+  return `${rating} average${countSuffix}${sourceSuffix}.`;
+}
 ---
 
 <section class="section bg-base-200">
   <div class="wrap">
     <SectionHeading title={title} intro={intro} />
     <div class="columns-1 gap-6 sm:columns-2 lg:columns-3">
-      {reviews.map((r) => (
+      {reviews.map((review) => (
         <figure class="mb-6 break-inside-avoid rounded-box bg-base-100 p-6">
-          <Stars rating={r.rating} />
-          <blockquote class="mt-3 text-lg leading-relaxed">{r.body}</blockquote>
+          <Stars rating={review.rating} />
+          <blockquote class="mt-3 text-lg leading-relaxed">
+            {review.body}
+          </blockquote>
           <figcaption class="mt-4 text-sm text-base-content/70">
-            <strong class="text-base-content">{r.author}</strong>, {r.location}
+            <strong class="text-base-content">{review.author}</strong>,{" "}
+            {review.location}
             <br />
-            {r.servicePrefix}
-            {r.date} on {r.source}
+            {review.servicePrefix}
+            {review.date} on {review.source}
           </figcaption>
         </figure>
       ))}

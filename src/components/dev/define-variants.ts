@@ -1,7 +1,7 @@
 /**
  * Generic helpers for sections that come in more than one style. Nothing here
  * knows about the library's components; the handyman catalog and defaults live
- * in src/components/variants.ts.
+ * in src/components/variant-catalog.ts.
  *
  * A client picks its variants in src/config/variants.ts, from the library's
  * catalog or a catalog of its own:
@@ -17,16 +17,6 @@
  */
 import type { AstroComponent } from "./switchable";
 import { switchable } from "./switchable";
-
-export type { AstroComponent };
-
-/** Variants grouped by slot: `{ Slot: { VariantName: Component } }`. */
-export type VariantCatalog = Record<string, Record<string, AstroComponent>>;
-
-/** One pick per slot, each from that slot's variants. */
-export type Picks<C extends VariantCatalog> = {
-  [S in keyof C]: C[S][keyof C[S]];
-};
 
 /**
  * Checks that every pick is one of its slot's variants in `catalog`, and
@@ -47,3 +37,13 @@ export function defineVariants<C extends VariantCatalog>(
   }
   return import.meta.env.DEV ? switchable(picks, catalog) : picks;
 }
+
+export type { AstroComponent };
+
+/** Variants grouped by slot: `{ Slot: { VariantName: Component } }`. */
+export type VariantCatalog = Record<string, Record<string, AstroComponent>>;
+
+/** One pick per slot, each from that slot's variants. */
+export type Picks<C extends VariantCatalog> = {
+  [S in keyof C]: C[S][keyof C[S]];
+};

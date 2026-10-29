@@ -35,7 +35,7 @@ const fullTitle = title
     ? `${company.name} | ${company.tagline}`
     : company.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const a = company.contact.address;
+const address = company.contact.address;
 const { rating, reviewCount } = company.stats ?? {};
 
 const localBusiness = {
@@ -46,13 +46,13 @@ const localBusiness = {
   telephone: company.contact.phone,
   email: company.contact.email,
   foundingDate: company.founded ? String(company.founded) : undefined,
-  address: a && {
+  address: address && {
     "@type": "PostalAddress",
-    streetAddress: a.street,
-    addressLocality: a.city,
-    addressRegion: a.region,
-    postalCode: a.postalCode,
-    addressCountry: a.country,
+    streetAddress: address.street,
+    addressLocality: address.city,
+    addressRegion: address.region,
+    postalCode: address.postalCode,
+    addressCountry: address.country,
   },
   aggregateRating:
     rating && reviewCount

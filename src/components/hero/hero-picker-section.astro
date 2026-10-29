@@ -7,13 +7,13 @@ import { fill, getCompany, getEntries, getSite } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
 
-const company = await getCompany();
-const { copy } = await getSite();
-
 interface Props {
   title?: string;
   image?: string;
 }
+
+const company = await getCompany();
+const { copy } = await getSite();
 const { title = copy.heroPickerTitle, image } = Astro.props;
 const services = (await getEntries("services")).sort(
   (a, b) => a.data.order - b.data.order,

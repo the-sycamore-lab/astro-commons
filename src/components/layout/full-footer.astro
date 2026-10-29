@@ -15,7 +15,7 @@ const services = (await getEntries("services"))
   .map((s) => ({ href: `/services/${s.id}`, title: s.data.title }));
 const areas = (await getEntries("areas"))
   .slice(0, 8)
-  .map((ar) => ({ href: `/service-areas/${ar.id}`, name: ar.data.name }));
+  .map((area) => ({ href: `/service-areas/${area.id}`, name: area.data.name }));
 const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const technicians = company.stats?.technicians;
 const facts = [
@@ -97,13 +97,13 @@ const legalName = company.legalName ?? company.name;
       <div>
         <h2 class="font-display text-xl">Service areas</h2>
         <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/80 sm:grid-cols-1">
-          {areas.map((ar) => (
+          {areas.map((area) => (
             <li>
               <a
                 class="hover:text-neutral-content hover:underline"
-                href={ar.href}
+                href={area.href}
               >
-                {ar.name}
+                {area.name}
               </a>
             </li>
           ))}
