@@ -10,6 +10,8 @@ export default defineConfig(
     "**/.lighthouseci/",
     "**/node_modules/",
     ".claude/",
+    // The demo is a separate project with its own lint config.
+    "demo/",
   ]),
   {
     languageOptions: {

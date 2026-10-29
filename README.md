@@ -56,16 +56,26 @@ Everything here can be toggled per client.
 
 ## Getting started
 
-Requires Node.js `>=22.12.0`. Run everything from the repository root:
+Requires Node.js `>=22.12.0`. Run `npm install` once at the repository root; it installs both projects.
+
+The library and the demo are separate projects, each with its own scripts and its own TypeScript, ESLint and Prettier configs. Neither checks the other's files.
 
 ```sh
-npm install
-npm run run          # demo dev server, http://localhost:4321
-npm run build        # demo production build to demo/dist/
-npm run preview      # serve the demo build locally
-npm run check        # type-check library and demo, lint, format check
-npm run lighthouse   # Lighthouse audits of the demo build
+# Library (repository root)
+npm run check        # type-check, lint and format-check src/
+npm run fix          # autofix lint and formatting in src/
+npm run run          # shortcut for the demo's dev server
+
+# Demo (from demo/, or from the root with -w demo, e.g. npm run check -w demo)
+npm run run          # dev server, http://localhost:4321
+npm run build        # production build to demo/dist/
+npm run preview      # serve the build locally
+npm run check        # type-check, lint and format-check the demo
+npm run fix          # autofix lint and formatting
+npm run lighthouse   # Lighthouse audits of the build
 ```
+
+CI runs `npm run check` at the root; add `&& npm run check -w demo` to its `runCmd` to cover the demo too.
 
 ## Repository layout
 

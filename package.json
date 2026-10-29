@@ -24,13 +24,9 @@
     "astro-component"
   ],
   "scripts": {
-    "run": "npm run dev -w demo",
-    "build": "npm run build -w demo",
-    "preview": "npm run preview -w demo",
-    "lighthouse": "npm run lighthouse -w demo",
+    "run": "npm run run -w demo",
     "check": "run-p --print-label --continue-on-error check:*",
     "check:astro": "astro check",
-    "check:demo": "npm run check -w demo",
     "check:lint": "eslint .",
     "check:format": "prettier --check .",
     "fix": "run-p --print-label fix:*",
