@@ -15,8 +15,8 @@
  *     HeroSection: MyHero,
  *   });
  */
-import type { AstroComponent } from "../components/dev/switchable";
-import { switchable } from "../components/dev/switchable";
+import type { AstroComponent } from "./switchable";
+import { switchable } from "./switchable";
 
 export type { AstroComponent };
 

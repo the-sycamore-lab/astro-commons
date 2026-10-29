@@ -4,9 +4,9 @@
  * Pass both to `defineVariants` (src/utils/variants.ts), or spread them into a
  * client's own catalog and defaults.
  */
-import type { Picks, VariantCatalog } from "../utils/variants";
 import CtaEmergencySection from "./cta/cta-emergency-section.astro";
 import CtaSplitSection from "./cta/cta-split-section.astro";
+import type { Picks, VariantCatalog } from "./dev/variants";
 import HeroFormSection from "./hero/hero-form-section.astro";
 import HeroLiverySection from "./hero/hero-livery-section.astro";
 import HeroPickerSection from "./hero/hero-picker-section.astro";
