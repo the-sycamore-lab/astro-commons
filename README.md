@@ -85,7 +85,7 @@ src/                   the library (@sycamore/handyman), published as raw source
   content/             collection schemas, loaders, typed data accessors
   index.ts             "@sycamore/handyman": every component
   data.ts              "@sycamore/handyman/data": getCompany, getSite, page helpers
-  variants.ts          "@sycamore/handyman/variants": catalog, defineVariants
+  variants.ts          "@sycamore/handyman/variants": defineVariants, catalog, defaults
   integration.ts       "@sycamore/handyman/integration": handyman()
   styles.css           "@sycamore/handyman/styles.css": Tailwind, daisyUI, themes
 demo/                  example client project (an npm workspace)
@@ -108,7 +108,7 @@ A client project owns only these files:
 | `src/data/*.json`           | Service areas, reviews, FAQs, team, specials                                                                       |
 | `src/content/services/*.md` | One Markdown file per service                                                                                      |
 | `src/content.config.ts`     | `export { collections } from "@sycamore/handyman/content";`                                                        |
-| `src/config/variants.ts`    | Which variant each swappable section uses                                                                          |
+| `src/config/variants.ts`    | Which variant each swappable section uses (and optionally a client catalog)                                        |
 | `src/layouts/layout.astro`  | Wraps the library's `BaseLayout` with the chosen header and footer                                                 |
 | `src/styles/global.css`     | Imports the library's styles; add client-only themes here                                                          |
 | `src/pages/**`              | Short page files                                                                                                   |
@@ -121,16 +121,35 @@ Library components never name a trade. Wording that does, such as "Request a plu
 
 ### Switching variants
 
-Sections that come in more than one style are picked in `src/config/variants.ts`:
+Sections that come in more than one style are picked in `src/config/variants.ts`. The library only provides the `defineVariants` helper plus a ready-made `catalog` (every variant, grouped by slot) and `defaults` (a sensible pick per slot); the client decides what to pass it:
 
 ```ts
-export const { Header, Footer, HeroSection /* … */ } = defineVariants({
-  HeroSection: c.HeroSection.HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
+import { catalog, defaults, defineVariants } from "@sycamore/handyman/variants";
+
+export const { Header, Footer, HeroSection /* … */ } = defineVariants(catalog, {
+  ...defaults,
+  HeroSection: catalog.HeroSection.HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
   // ...
 });
 ```
 
-Change the pick to another variant from the comment and every page using `HeroSection` picks it up. Slots left out use the library's defaults. All variants in a slot take the same props.
+Change the pick to another variant from the comment and every page using `HeroSection` picks it up. Slots not overridden keep the library's `defaults`. All variants in a slot take the same props. `defineVariants` throws if a pick is not one of its slot's variants in the catalog.
+
+A client can also bring its own catalog and defaults, for example to add a one-off hero or a new slot:
+
+```ts
+import MyHero from "../components/my-hero.astro";
+
+const myCatalog = {
+  ...catalog,
+  HeroSection: { ...catalog.HeroSection, MyHero },
+};
+
+export const { HeroSection /* … */ } = defineVariants(myCatalog, {
+  ...defaults,
+  HeroSection: MyHero,
+});
+```
 
 To compare variants in place, run the dev server: each switchable section gets a button at its bottom-right corner. Click it to cycle to the next variant (the page reloads with it, and the pick sticks across pages), click × to go back to the one in `variants.ts`, and press Alt+V to hide or show the buttons. It only previews: copy the name you like into `variants.ts`. None of this is in the production build.
 
@@ -152,7 +171,7 @@ Add it to the library as a new variant or prop, so every client gets it. For a t
 
 ### Layering
 
-The library is built so a trade-specific layer (for example a plumbing library on top of this one) can be added later without changing clients: such a layer `.extend()`s the schemas in `src/content/schemas.ts` with its own `.default()`s (e.g. plumbing `copy`), spreads `catalog` to add variants, and re-exports `collections`. Values a layer provides are defaults; clients can still override them.
+The library is built so a trade-specific layer (for example a plumbing library on top of this one) can be added later without changing clients: such a layer `.extend()`s the schemas in `src/content/schemas.ts` with its own `.default()`s (e.g. plumbing `copy`), spreads `catalog` and `defaults` to add variants and change picks, and re-exports `collections`. Values a layer provides are defaults; clients can still override them.
 
 ## Releasing
 

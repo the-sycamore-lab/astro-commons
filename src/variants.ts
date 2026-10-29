@@ -2,14 +2,25 @@
  * Sections that come in more than one style. Every variant in a slot takes the
  * same props, so swaps are safe.
  *
- * A client picks its variants in src/config/variants.ts:
+ * The library provides `defineVariants` plus a ready-made `catalog` and
+ * `defaults`. A client picks its variants in src/config/variants.ts, either
+ * from the library's catalog:
  *
- *   export const { Header, Footer, HeroSection, … } = defineVariants({
- *     HeroSection: catalog.HeroSection.HeroFormSection,
+ *   export const { Header, Footer, HeroSection, … } = defineVariants(catalog, {
+ *     ...defaults,
+ *     HeroSection: catalog.HeroSection.HeroLiverySection,
  *   });
  *
- * Slots left out use `defaults` below. A child layer can spread `catalog` to
- * add variants and wrap `defineVariants` with its own defaults.
+ * or from a catalog of its own, e.g. the library's plus a client hero:
+ *
+ *   const myCatalog = {
+ *     ...catalog,
+ *     HeroSection: { ...catalog.HeroSection, MyHero },
+ *   };
+ *   export const { … } = defineVariants(myCatalog, {
+ *     ...defaults,
+ *     HeroSection: MyHero,
+ *   });
  */
 import CtaEmergencySection from "./components/cta/cta-emergency-section.astro";
 import CtaSplitSection from "./components/cta/cta-split-section.astro";
@@ -30,7 +41,17 @@ import ReviewsSpotlightSection from "./components/testimonials/reviews-spotlight
 import TrustLedgerSection from "./components/trust/trust-ledger-section.astro";
 import TrustStripSection from "./components/trust/trust-strip-section.astro";
 
-/** Every variant, grouped by slot. Used by the dev switcher. */
+export type { AstroComponent };
+
+/** Variants grouped by slot: `{ Slot: { VariantName: Component } }`. */
+export type VariantCatalog = Record<string, Record<string, AstroComponent>>;
+
+/** One pick per slot, each from that slot's variants. */
+export type Picks<C extends VariantCatalog> = {
+  [S in keyof C]: C[S][keyof C[S]];
+};
+
+/** The library's variants, grouped by slot. */
 export const catalog = {
   Header: { UtilityHeader, PromoHeader },
   Footer: { FullFooter, CompactFooter },
@@ -43,15 +64,12 @@ export const catalog = {
   },
   ReviewsSection: { ReviewsSpotlightSection, ReviewsGridSection },
   CtaSection: { CtaEmergencySection, CtaSplitSection },
-};
+} satisfies VariantCatalog;
 
 export type Catalog = typeof catalog;
 export type Slot = keyof Catalog;
-/** One pick per slot, each from that slot's variants. */
-export type Picks<C extends Record<string, Record<string, AstroComponent>>> = {
-  [S in keyof C]: C[S][keyof C[S]];
-};
 
+/** Sensible picks for `catalog`, to spread under a client's own picks. */
 export const defaults: Picks<Catalog> = {
   Header: UtilityHeader,
   Footer: FullFooter,
@@ -63,12 +81,21 @@ export const defaults: Picks<Catalog> = {
 };
 
 /**
- * Resolves the client's picks over `defaults`. In dev, each section also gets a
- * floating button to preview the other variants in its slot.
+ * Checks that every pick is one of its slot's variants in `catalog`, and
+ * returns the picks. In dev, each section also gets a floating button to
+ * preview the other variants in its slot.
  */
-export function defineVariants(
-  picks: Partial<Picks<Catalog>> = {},
-): Picks<Catalog> {
-  const active = { ...defaults, ...picks };
-  return import.meta.env.DEV ? switchable(active, catalog) : active;
+export function defineVariants<C extends VariantCatalog>(
+  catalog: C,
+  picks: Picks<C>,
+): Picks<C> {
+  for (const slot of Object.keys(catalog)) {
+    const variants = Object.values(catalog[slot]);
+    if (!variants.includes(picks[slot])) {
+      throw new Error(
+        `defineVariants: the pick for "${slot}" is not one of its variants in the catalog`,
+      );
+    }
+  }
+  return import.meta.env.DEV ? switchable(picks, catalog) : picks;
 }
