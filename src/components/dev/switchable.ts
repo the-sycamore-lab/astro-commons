@@ -1,7 +1,7 @@
 /**
  * Dev-only: wraps each active variant so it renders with a floating switcher
  * button. Only called when `import.meta.env.DEV` is true (see
- * src/variants.ts), so production pages render the plain components.
+ * src/utils/variants.ts), so production pages render the plain components.
  */
 // Internal Astro API (what compiled .astro files use). Dev-only, so a break
 // after an Astro upgrade can't reach production.

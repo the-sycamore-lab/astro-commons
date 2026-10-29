@@ -82,7 +82,9 @@ CI runs `npm run check` at the root; add `&& npm run check -w demo` to its `runC
 ```
 src/                   the library (@sycamore/handyman), published as raw source
   components/          sections, headers, footers, UI building blocks
+    variants.ts        the library's variant catalog and defaults
   content/             collection schemas, loaders, typed data accessors
+  utils/               generic helpers, e.g. variants.ts: defineVariants
   index.ts             "@sycamore/handyman": every component
   data.ts              "@sycamore/handyman/data": getCompany, getSite, page helpers
   variants.ts          "@sycamore/handyman/variants": defineVariants, catalog, defaults
