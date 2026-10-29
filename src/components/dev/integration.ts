@@ -15,13 +15,6 @@ export function devTools(): AstroIntegration {
   return {
     name: "dev-tools",
     hooks: {
-      "astro:config:setup": ({ command, injectRoute }) => {
-        if (command !== "dev") return;
-        injectRoute({
-          pattern: "/variants",
-          entrypoint: "./src/dev/variants-page.astro",
-        });
-      },
       "astro:server:setup": ({ server }) => {
         server.middlewares.use((req, _res, next) => {
           const variantPicks: Record<string, string> = {};
