@@ -124,7 +124,7 @@ The request form emails the business through [Web3Forms](https://web3forms.com) 
 1. On web3forms.com, enter the client's email. The access key is emailed to that address.
 2. Set it as `web3formsKey` in `src/content/site.yaml`.
 
-Requests then go straight to that inbox and the visitor sees a confirmation on the page. The key is meant to be public, so it is safe to commit. With no key set, the form falls back to opening the visitor's email app (`mailto:`).
+Requests then go straight to that inbox, and the visitor is sent to the client's `src/pages/thanks.astro` (copy it from the demo). Web3Forms only redirects to an absolute URL on the same domain, so the form builds it from `site` in `astro.config.mjs`; set that to the client's real domain. The key is meant to be public, so it is safe to commit. With no key set, the form falls back to opening the visitor's email app (`mailto:`).
 
 ### Trade wording
 
