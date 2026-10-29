@@ -1,0 +1,22 @@
+---
+import { AreasListSection, PageHeader } from "@sycamore/handyman";
+import { getCompany, getSite } from "@sycamore/handyman/data";
+
+import { CtaSection } from "../../config/variants";
+import Layout from "../../layouts/layout.astro";
+
+const company = await getCompany();
+const site = await getSite();
+if (!site.pages.serviceAreas) return Astro.redirect("/");
+const description = `Towns and neighborhoods served by ${company.name}.`;
+const city = company.contact.address?.city;
+const intro = city
+  ? `Our trucks are based in ${city} and cover the surrounding counties every day.`
+  : "Our trucks cover the surrounding counties every day.";
+---
+
+<Layout title="Service areas" description={description}>
+  <PageHeader title="Where we work" intro={intro} />
+  <AreasListSection title="Towns we serve" />
+  <CtaSection />
+</Layout>

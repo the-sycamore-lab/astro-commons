@@ -1,15 +1,17 @@
 ---
 /** Trust variant: single band of credentials and affiliations under the hero. */
-import { site, yearsInBusiness } from "../../config/site";
+import { getCompany } from "../../content/queries";
 import Icon from "../ui/icon.astro";
-const { license, insured } = site.credentials ?? {};
-const { rating, reviewCount } = site.stats ?? {};
+
+const company = await getCompany();
+const { license, insured } = company.credentials ?? {};
+const { rating, reviewCount } = company.stats ?? {};
 const items = [
   license && { icon: "shield", text: license },
   insured && { icon: "check", text: insured },
-  site.founded && {
+  company.founded && {
     icon: "clock",
-    text: `Since ${site.founded}, ${yearsInBusiness} years`,
+    text: `Since ${company.founded}, ${company.yearsInBusiness} years`,
   },
   rating && {
     icon: "star",
@@ -21,7 +23,7 @@ const items = [
       .join(", "),
   },
 ].filter(Boolean) as { icon: string; text: string }[];
-const affiliations = site.affiliations ?? [];
+const affiliations = company.affiliations ?? [];
 const hasItems = items.length > 0;
 const hasAffiliations = affiliations.length > 0;
 ---

@@ -1,0 +1,57 @@
+/**
+ * Every collection the library reads, at its default location in the client
+ * project. A client's src/content.config.ts re-exports this:
+ *
+ *   export { collections } from "@sycamore/handyman/content";
+ *
+ * or spreads it to swap a loader or extend a schema.
+ */
+import { file, glob } from "astro/loaders";
+import { defineCollection } from "astro:content";
+
+import {
+  areaSchema,
+  companySchema,
+  faqSchema,
+  reviewSchema,
+  serviceSchema,
+  siteSchema,
+  specialSchema,
+  teamSchema,
+} from "./schemas";
+import { singleton } from "./singleton";
+
+export const collections = {
+  company: defineCollection({
+    loader: singleton("src/data/company.yaml", "company"),
+    schema: companySchema,
+  }),
+  site: defineCollection({
+    loader: singleton("src/data/site.yaml", "site"),
+    schema: siteSchema,
+  }),
+  services: defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/services" }),
+    schema: serviceSchema,
+  }),
+  areas: defineCollection({
+    loader: file("src/data/areas.json"),
+    schema: areaSchema,
+  }),
+  reviews: defineCollection({
+    loader: file("src/data/reviews.json"),
+    schema: reviewSchema,
+  }),
+  faqs: defineCollection({
+    loader: file("src/data/faqs.json"),
+    schema: faqSchema,
+  }),
+  team: defineCollection({
+    loader: file("src/data/team.json"),
+    schema: teamSchema,
+  }),
+  specials: defineCollection({
+    loader: file("src/data/specials.json"),
+    schema: specialSchema,
+  }),
+};

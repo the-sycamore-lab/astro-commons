@@ -3,25 +3,28 @@
  * Hero variant: "Livery". The phone number is the headline, set like the
  * lettering on the side of a service van. Best when calls are the main goal.
  */
-import { site, yearsInBusiness } from "../../config/site";
+import { getCompany, getSite } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import Stars from "../ui/stars.astro";
+
+const company = await getCompany();
+const { copy } = await getSite();
 
 interface Props {
   title?: string;
 }
-const {
-  title = "Leak, clog or no hot water? A licensed plumber can be at your door today.",
-} = Astro.props;
-const { rating, reviewCount } = site.stats ?? {};
-const city = site.contact.address?.city;
-const tenure = yearsInBusiness
+const { title = copy.heroLiveryTitle } = Astro.props;
+const { rating, reviewCount } = company.stats ?? {};
+const city = company.contact.address?.city;
+const tenure = company.yearsInBusiness
   ? city
-    ? `${yearsInBusiness} years in ${city}`
-    : `${yearsInBusiness} years in business`
+    ? `${company.yearsInBusiness} years in ${city}`
+    : `${company.yearsInBusiness} years in business`
   : undefined;
-const availability = site.emergency?.enabled ? "Open 24/7" : "Same-day service";
-const callLabel = `Call ${site.contact.phone}`;
+const availability = company.emergency?.enabled
+  ? "Open 24/7"
+  : "Same-day service";
+const callLabel = `Call ${company.contact.phone}`;
 const showRating = rating != null;
 const reviewCountText =
   reviewCount != null
@@ -33,11 +36,11 @@ const reviewCountText =
   <div class="wrap relative z-10 pt-14 pb-24 sm:pt-20 sm:pb-32">
     <h1 class="max-w-3xl text-xl font-medium sm:text-2xl">{title}</h1>
     <a
-      href={site.contact.phoneHref}
+      href={company.contact.phoneHref}
       class="livery-number mt-4 block font-display leading-[0.85] whitespace-nowrap hover:text-secondary focus-visible:text-secondary"
       aria-label={callLabel}
     >
-      {site.contact.phone}
+      {company.contact.phone}
     </a>
     <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg">

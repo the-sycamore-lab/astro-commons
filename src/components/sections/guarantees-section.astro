@@ -1,29 +1,29 @@
 ---
 /** Why-choose-us block built from site.guarantees. */
-import { site } from "../../config/site";
+import { getCompany, getSite } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
+
+const company = await getCompany();
+const { copy } = await getSite();
 interface Props {
   title?: string;
   image?: string;
 }
 const { title = "Our promises, in writing", image } = Astro.props;
-const guarantees = site.guarantees ?? [];
+const guarantees = company.guarantees ?? [];
 ---
 
 {guarantees.length > 0 && (
   <section class="section">
     <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
       <div>
-        <SectionHeading
-          title={title}
-          intro="Every job, every plumber. If we don’t keep one of these, tell us and we’ll make it right."
-        />
+        <SectionHeading title={title} intro={copy.guaranteesIntro} />
         <Photo
           src={image}
-          alt="Plumber laying a drop cloth before starting work"
-          brief="Plumber in shoe covers laying a drop cloth in a kitchen"
+          alt={copy.guaranteesPhotoAlt}
+          brief={copy.guaranteesPhotoBrief}
           class="hidden aspect-[4/3] w-full rounded-box lg:flex"
         />
       </div>

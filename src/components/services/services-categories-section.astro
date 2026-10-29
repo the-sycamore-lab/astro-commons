@@ -1,24 +1,35 @@
 ---
 /** Services variant: one column per category, each listing linked services (Len The Plumber pattern). */
+import type { Service, ServicesProps } from "../../content/queries";
+import { getSite, loadServices } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
-import type { Service, ServicesProps } from "./service-query";
-import { loadServices } from "./service-query";
 
 type Props = ServicesProps;
-const { title = "Plumbing services", intro, ...query } = Astro.props;
+const site = await getSite();
+const {
+  title = site.copy.servicesCategoriesTitle,
+  intro,
+  ...query
+} = Astro.props;
 const services = await loadServices(query);
 const groups = new Map<string, Service[]>();
 for (const s of services)
   groups.set(s.data.category, [...(groups.get(s.data.category) ?? []), s]);
-const categories = [...groups].map(([name, items]) => ({
-  name,
-  icon: items[0].data.icon,
-  services: items.map((s) => ({
-    title: s.data.title,
-    href: `/services/${s.id}`,
-  })),
-}));
+const rank = (name: string): number => {
+  const i = site.serviceCategories.indexOf(name);
+  return i === -1 ? Infinity : i;
+};
+const categories = [...groups]
+  .sort(([a], [b]) => rank(a) - rank(b))
+  .map(([name, items]) => ({
+    name,
+    icon: items[0].data.icon,
+    services: items.map((s) => ({
+      title: s.data.title,
+      href: `/services/${s.id}`,
+    })),
+  }));
 ---
 
 <section class="section bg-base-200">

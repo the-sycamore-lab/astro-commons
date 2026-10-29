@@ -4,16 +4,15 @@
  * The strip pushes the top offer (first entry in src/data/specials.json).
  * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
  */
-import { getCollection } from "astro:content";
-
-import { site } from "../../config/site";
+import { getEntries, getSite } from "../../content/queries";
 import CallButton from "../ui/call-button.astro";
 import Logo from "../ui/logo.astro";
 import ThemeToggle from "../ui/theme-toggle.astro";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
 
-const [offer] = await getCollection("specials");
+const site = await getSite();
+const [offer] = await getEntries("specials");
 const promo =
   offer && site.pages.specials
     ? `${offer.data.amount} ${offer.data.title.toLowerCase()}.`

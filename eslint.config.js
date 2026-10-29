@@ -5,11 +5,13 @@ import globals from "globals";
 
 export default defineConfig(
   globalIgnores([
-    "dist/",
-    ".astro/",
-    ".lighthouseci/",
-    "node_modules/",
+    "**/dist/",
+    "**/.astro/",
+    "**/.lighthouseci/",
+    "**/node_modules/",
     ".claude/",
+    // The demo is a separate project with its own lint config.
+    "demo/",
   ]),
   {
     languageOptions: {

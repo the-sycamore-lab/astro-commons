@@ -1,15 +1,18 @@
 ---
 /** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
-import { site, yearsInBusiness } from "../../config/site";
-const { rating, reviewCount, jobsCompleted, technicians } = site.stats ?? {};
-const { license, insured } = site.credentials ?? {};
-const affiliations = site.affiliations ?? [];
+import { getCompany, getSite } from "../../content/queries";
+
+const company = await getCompany();
+const { copy } = await getSite();
+const { rating, reviewCount, jobsCompleted, technicians } = company.stats ?? {};
+const { license, insured } = company.credentials ?? {};
+const affiliations = company.affiliations ?? [];
 const figures = [
-  site.founded && { value: String(site.founded), label: "Year founded" },
+  company.founded && { value: String(company.founded), label: "Year founded" },
   jobsCompleted && { value: jobsCompleted, label: "Jobs completed" },
   technicians && {
     value: String(technicians),
-    label: "Licensed plumbers on staff",
+    label: `${copy.staff.charAt(0).toUpperCase()}${copy.staff.slice(1)} on staff`,
   },
   rating && {
     value: `${rating}/5`,
@@ -22,7 +25,8 @@ const facts = [
   license && `${license}.`,
   insured && `${insured}.`,
   affiliations.length > 0 && `Member of ${affiliations.join(", ")}.`,
-  yearsInBusiness && `Family-owned for ${yearsInBusiness} years.`,
+  company.yearsInBusiness &&
+    `Family-owned for ${company.yearsInBusiness} years.`,
 ].filter(Boolean);
 const hasFigures = figures.length > 0;
 const hasFacts = facts.length > 0;

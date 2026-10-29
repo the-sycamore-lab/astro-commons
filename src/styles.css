@@ -1,0 +1,316 @@
+@import "tailwindcss";
+/*
+ * The library's own components. Tailwind skips node_modules, so they are listed
+ * here; the client project's files are picked up automatically.
+ * Dev-only tools must not add utilities to the production CSS.
+ */
+@source "./components";
+@source not "./components/dev";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/*
+ * Three client themes. Pick one with `theme` in src/data/site.yaml.
+ * Each theme sets colors AND a headline voice (--display-*), all from one
+ * variable font with a width axis (Archivo in the demo), registered in
+ * astro.config.mjs with `cssVariable: "--font-brand"`.
+ */
+
+/* Livery: van-door lettering. Cobalt, signal yellow, condensed caps-free headlines. */
+@plugin "daisyui/theme" {
+  name: "livery";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #eef2f8;
+  --color-base-300: #d6deea;
+  --color-base-content: #0f1a2c;
+  --color-primary: #1846c9;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ffc627;
+  --color-secondary-content: #0f1a2c;
+  --color-accent: #d7261e;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0f1a2c;
+  --color-neutral-content: #eef2f8;
+  --color-info: #1846c9;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #ffc627;
+  --color-warning-content: #0f1a2c;
+  --color-error: #d7261e;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 2px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Copper: old-trade workshop. Verdigris green, copper, square corners, wide-set headlines. */
+@plugin "daisyui/theme" {
+  name: "copper";
+  color-scheme: light;
+  --color-base-100: #f5f7f6;
+  --color-base-200: #e5ebe8;
+  --color-base-300: #c9d4cf;
+  --color-base-content: #13302e;
+  --color-primary: #0f4c4a;
+  --color-primary-content: #f5f7f6;
+  --color-secondary: #b8692e;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b8692e;
+  --color-accent-content: #ffffff;
+  --color-neutral: #13302e;
+  --color-neutral-content: #e5ebe8;
+  --color-info: #0f4c4a;
+  --color-info-content: #ffffff;
+  --color-success: #2f7d4f;
+  --color-success-content: #ffffff;
+  --color-warning: #d9a441;
+  --color-warning-content: #13302e;
+  --color-error: #b3261e;
+  --color-error-content: #ffffff;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Clearwater: friendly and modern. Bright water blue, soft corners, wide headlines. */
+@plugin "daisyui/theme" {
+  name: "clearwater";
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #edf7fa;
+  --color-base-300: #cfe7ef;
+  --color-base-content: #082f49;
+  --color-primary: #0369a1;
+  --color-primary-content: #ffffff;
+  --color-secondary: #5eead4;
+  --color-secondary-content: #082f49;
+  --color-accent: #e11d48;
+  --color-accent-content: #ffffff;
+  --color-neutral: #082f49;
+  --color-neutral-content: #edf7fa;
+  --color-info: #0369a1;
+  --color-info-content: #ffffff;
+  --color-success: #059669;
+  --color-success-content: #ffffff;
+  --color-warning: #f59e0b;
+  --color-warning-content: #082f49;
+  --color-error: #e11d48;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* ─── Dark counterparts. Applied as "<theme>-dark" by the script in color-mode-script.astro ─── */
+
+@plugin "daisyui/theme" {
+  name: "livery-dark";
+  color-scheme: dark;
+  --color-base-100: #0d1524;
+  --color-base-200: #131d30;
+  --color-base-300: #24324c;
+  --color-base-content: #e6ebf3;
+  --color-primary: #6b8fff;
+  --color-primary-content: #08101f;
+  --color-secondary: #ffc627;
+  --color-secondary-content: #0f1a2c;
+  --color-accent: #ff5a4f;
+  --color-accent-content: #1a0503;
+  --color-neutral: #060b14;
+  --color-neutral-content: #e6ebf3;
+  --color-info: #6b8fff;
+  --color-info-content: #08101f;
+  --color-success: #4ade80;
+  --color-success-content: #052e16;
+  --color-warning: #ffc627;
+  --color-warning-content: #0f1a2c;
+  --color-error: #ff5a4f;
+  --color-error-content: #1a0503;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 2px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "copper-dark";
+  color-scheme: dark;
+  --color-base-100: #0f1c1b;
+  --color-base-200: #152625;
+  --color-base-300: #263b39;
+  --color-base-content: #e3ebe8;
+  --color-primary: #5fb3ac;
+  --color-primary-content: #071413;
+  --color-secondary: #d98c4f;
+  --color-secondary-content: #1a0e05;
+  --color-accent: #d98c4f;
+  --color-accent-content: #1a0e05;
+  --color-neutral: #081110;
+  --color-neutral-content: #e3ebe8;
+  --color-info: #5fb3ac;
+  --color-info-content: #071413;
+  --color-success: #6fcf97;
+  --color-success-content: #06210f;
+  --color-warning: #e6b862;
+  --color-warning-content: #1f1604;
+  --color-error: #f0796f;
+  --color-error-content: #210604;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "clearwater-dark";
+  color-scheme: dark;
+  --color-base-100: #071e30;
+  --color-base-200: #0b2940;
+  --color-base-300: #173c59;
+  --color-base-content: #e2f2f8;
+  --color-primary: #38bdf8;
+  --color-primary-content: #04202f;
+  --color-secondary: #5eead4;
+  --color-secondary-content: #04202f;
+  --color-accent: #fb7185;
+  --color-accent-content: #2a0610;
+  --color-neutral: #031420;
+  --color-neutral-content: #e2f2f8;
+  --color-info: #38bdf8;
+  --color-info-content: #04202f;
+  --color-success: #34d399;
+  --color-success-content: #022c1e;
+  --color-warning: #fbbf24;
+  --color-warning-content: #2a1c02;
+  --color-error: #fb7185;
+  --color-error-content: #2a0610;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Headline voice per theme (shared by light and dark) */
+[data-theme="livery"],
+[data-theme="livery-dark"] {
+  --display-stretch: 68%;
+  --display-weight: 820;
+  --display-tracking: -0.01em;
+  --display-leading: 0.92;
+}
+[data-theme="copper"],
+[data-theme="copper-dark"] {
+  --display-stretch: 112%;
+  --display-weight: 680;
+  --display-tracking: -0.02em;
+  --display-leading: 1.02;
+}
+[data-theme="clearwater"],
+[data-theme="clearwater-dark"] {
+  --display-stretch: 100%;
+  --display-weight: 720;
+  --display-tracking: -0.025em;
+  --display-leading: 1.04;
+}
+
+@theme {
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility font-display {
+  font-family: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: var(--display-stretch, 100%);
+  font-weight: var(--display-weight, 800);
+  letter-spacing: var(--display-tracking, -0.01em);
+  line-height: var(--display-leading, 1);
+  text-wrap: balance;
+}
+
+/* Section rhythm: one place to control vertical spacing between page sections */
+@utility section {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .prose-trade h2 {
+    font-family: var(--font-brand);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    font-size: 1.5rem;
+    line-height: 1.15;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-trade p {
+    margin-bottom: 1rem;
+    max-width: 68ch;
+  }
+  .prose-trade ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .prose-trade li {
+    margin-bottom: 0.35rem;
+  }
+}

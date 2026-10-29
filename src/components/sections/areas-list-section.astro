@@ -1,24 +1,25 @@
 ---
 /** Service-area list with optional map. */
-import { getCollection } from "astro:content";
-
-import { site } from "../../config/site";
+import { fill, getCompany, getEntries, getSite } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
+
+const company = await getCompany();
+const { copy } = await getSite();
 interface Props {
   title?: string;
   showMap?: boolean;
 }
-const city = site.contact.address?.city;
+const city = company.contact.address?.city;
 const {
   title = city
-    ? `Plumbers across ${city} and nearby`
-    : "Plumbers across the area",
+    ? fill(copy.areasTitle, company)
+    : fill(copy.areasTitleNoCity, company),
   showMap: showMapProp = true,
 } = Astro.props;
-const showMap = showMapProp && !!site.contact.mapEmbed;
-const mapTitle = `Map of the ${site.name} service area`;
-const areas = (await getCollection("areas")).map((a) => ({
+const showMap = showMapProp && !!company.contact.mapEmbed;
+const mapTitle = `Map of the ${company.name} service area`;
+const areas = (await getEntries("areas")).map((a) => ({
   name: a.data.name,
   href: `/service-areas/${a.id}`,
 }));
@@ -47,7 +48,7 @@ const areas = (await getCollection("areas")).map((a) => ({
     </div>
     {showMap && <iframe
       title={mapTitle}
-      src={site.contact.mapEmbed}
+      src={company.contact.mapEmbed}
       class="min-h-80 w-full rounded-box border border-base-300"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"

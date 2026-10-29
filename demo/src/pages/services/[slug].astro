@@ -1,0 +1,29 @@
+---
+import {
+  BookButton,
+  PageHeader,
+  ServiceDetailSection,
+} from "@sycamore/handyman";
+import type { Service } from "@sycamore/handyman/data";
+import { getServicePaths } from "@sycamore/handyman/data";
+
+import { CtaSection, ReviewsSection } from "../../config/variants";
+import Layout from "../../layouts/layout.astro";
+
+export const getStaticPaths = getServicePaths;
+const { service } = Astro.props as { service: Service };
+const { title, summary } = service.data;
+---
+
+<Layout title={title} description={summary}>
+  <PageHeader
+    title={title}
+    intro={summary}
+    crumbs={[{ label: "Services", href: "/services" }, { label: title }]}
+  >
+    <BookButton />
+  </PageHeader>
+  <ServiceDetailSection service={service} />
+  <ReviewsSection />
+  <CtaSection />
+</Layout>

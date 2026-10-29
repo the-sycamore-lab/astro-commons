@@ -1,14 +1,13 @@
 ---
 /** FAQ accordion with FAQPage structured data. */
-import { getCollection } from "astro:content";
-
+import { getEntries } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
 interface Props {
   title?: string;
   homeOnly?: boolean;
 }
 const { title = "Questions we hear a lot", homeOnly = false } = Astro.props;
-let faqs = await getCollection("faqs");
+let faqs = await getEntries("faqs");
 if (homeOnly) faqs = faqs.filter((f) => f.data.home);
 const schema = {
   "@context": "https://schema.org",

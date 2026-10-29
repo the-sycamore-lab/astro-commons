@@ -1,11 +1,12 @@
 ---
 /** Light/dark switch. Hidden when site.colorMode.toggle is false. */
-import { site } from "../../config/site";
+import { getSite } from "../../content/queries";
 import Icon from "./icon.astro";
 interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
+const site = await getSite();
 ---
 
 {site.colorMode.toggle && (

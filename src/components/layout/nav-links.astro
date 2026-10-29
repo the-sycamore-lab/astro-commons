@@ -1,9 +1,10 @@
 ---
-import { nav } from "../../config/site";
+import { getSite } from "../../content/queries";
 interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
+const { nav } = await getSite();
 const path = Astro.url.pathname;
 const links = nav.map((item) => {
   const active = path === item.href || path.startsWith(item.href + "/");

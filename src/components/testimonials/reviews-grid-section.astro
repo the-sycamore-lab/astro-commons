@@ -1,10 +1,17 @@
 ---
 /** Reviews variant: masonry-style wall of review cards with source and service. */
-import { site } from "../../config/site";
+import type { ReviewsProps } from "../../content/queries";
+import {
+  formatDate,
+  getCompany,
+  getSite,
+  loadReviews,
+} from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
 import Stars from "../ui/stars.astro";
-import type { ReviewsProps } from "./review-query";
-import { formatDate, loadReviews } from "./review-query";
+
+const company = await getCompany();
+const site = await getSite();
 
 type Props = ReviewsProps;
 const { title = "What neighbors say", ...query } = Astro.props;
@@ -13,7 +20,7 @@ const reviews = (await loadReviews(query)).map((r) => ({
   servicePrefix: r.data.service && `${r.data.service}, `,
   date: formatDate(r.data.date),
 }));
-const { rating, reviewCount, reviewSource } = site.stats ?? {};
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const intro =
   rating != null
     ? `${rating} average${reviewCount != null ? ` from ${reviewCount.toLocaleString()} reviews` : ""}${reviewSource ? ` on ${reviewSource}` : ""}.`

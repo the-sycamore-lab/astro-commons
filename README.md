@@ -1,8 +1,13 @@
 # Handyman Template
 
-A static-site template for brochure sites for small handyman businesses, built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
+A library of sections, layouts and content schemas for brochure sites of small home-service businesses (handymen, plumbers, electricians…), built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
-You fill in one company's details, build, and deploy. Each client gets their own build. Every feature listed below is optional and is switched on or off per client.
+Each client gets their own small project that installs this library, fills in the company's details, and keeps short page files that stack library sections. Every feature listed below is optional and is switched on or off per client.
+
+This repository holds two things:
+
+- **The library**, `@sycamore/handyman`, at the repository root (`src/`).
+- **The demo**, `demo/`: a complete client project (Fairwater Plumbing) built on the library. New client projects start as a copy of it.
 
 > **Status:** first plumber design in place: 31 static pages, 3 themes and swappable section variants. See [docs/research-plumbing-sites.md](docs/research-plumbing-sites.md) for the research behind it.
 
@@ -51,45 +56,85 @@ Everything here can be toggled per client.
 
 ## Getting started
 
-Requires Node.js `>=22.12.0`.
+Requires Node.js `>=22.12.0`. Run `npm install` once at the repository root; it installs both projects.
+
+The library and the demo are separate projects, each with its own scripts and its own TypeScript, ESLint and Prettier configs. Neither checks the other's files.
 
 ```sh
-npm install
-npm run run       # dev server (astro dev --host), http://localhost:4321
-npm run build     # production build to ./dist/
-npm run preview   # serve the production build locally
+# Library (repository root)
+npm run check        # type-check, lint and format-check src/
+npm run fix          # autofix lint and formatting in src/
+npm run run          # shortcut for the demo's dev server
+
+# Demo (from demo/, or from the root with -w demo, e.g. npm run check -w demo)
+npm run run          # dev server, http://localhost:4321
+npm run build        # production build to demo/dist/
+npm run preview      # serve the build locally
+npm run check        # type-check, lint and format-check the demo
+npm run fix          # autofix lint and formatting
+npm run lighthouse   # Lighthouse audits of the build
 ```
 
-## Customizing a client site
+CI runs `npm run check` at the root; add `&& npm run check -w demo` to its `runCmd` to cover the demo too.
 
-| What                                                                                                                                                                                 | Where                                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Business details, phone, hours, license, stats, guarantees, page and feature toggles. Fields marked optional in `SiteConfig` can be deleted; whatever displays them is then left out | `src/config/site.ts`                                                                          |
-| Theme (`livery`, `copper`, `clearwater`)                                                                                                                                             | `theme` in `src/config/site.ts`; themes are defined in `src/styles/global.css`                |
-| Dark mode (`system`, `light`, `dark`) and header toggle                                                                                                                              | `colorMode` in `src/config/site.ts`; each theme has a `-dark` twin in `src/styles/global.css` |
-| Which variant each section uses                                                                                                                                                      | `src/config/variants.ts`                                                                      |
-| Services (one Markdown file each)                                                                                                                                                    | `src/content/services/*.md`                                                                   |
-| Service areas, reviews, FAQs, team, specials                                                                                                                                         | `src/data/*.json`                                                                             |
-| Font                                                                                                                                                                                 | `fonts` in `astro.config.mjs`                                                                 |
+## Repository layout
+
+```
+src/                   the library (@sycamore/handyman), published as raw source
+  components/          sections, headers, footers, UI building blocks
+  content/             collection schemas, loaders, typed data accessors
+  index.ts             "@sycamore/handyman": every component
+  data.ts              "@sycamore/handyman/data": getCompany, getSite, page helpers
+  variants.ts          "@sycamore/handyman/variants": catalog, defineVariants
+  integration.ts       "@sycamore/handyman/integration": handyman()
+  styles.css           "@sycamore/handyman/styles.css": Tailwind, daisyUI, themes
+demo/                  example client project (an npm workspace)
+```
+
+## Starting a client project
+
+1. Copy `demo/` into a new repository.
+2. In its `package.json`, replace `"@sycamore/handyman": "file:.."` with a release tag: `"github:the-sycamore-lab/handyman-template#v0.1.0"`. Upgrading later means changing the tag.
+3. Fill in `src/data/company.yaml` and `src/data/site.yaml`, the collections in `src/data/` and `src/content/services/`, and `site` and `fonts` in `astro.config.mjs`.
+4. Edit the page files in `src/pages/`. They stack library sections, so most edits are adding, removing or reordering sections and changing copy.
+
+A client project owns only these files:
+
+| File                        | What it holds                                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `astro.config.mjs`          | Site URL, font (registered with `cssVariable: "--font-brand"`), `integrations: [handyman()]`                       |
+| `src/data/company.yaml`     | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social   |
+| `src/data/site.yaml`        | How the build presents it: theme, dark mode, page and feature toggles, form endpoint, service category order, copy |
+| `src/data/*.json`           | Service areas, reviews, FAQs, team, specials                                                                       |
+| `src/content/services/*.md` | One Markdown file per service                                                                                      |
+| `src/content.config.ts`     | `export { collections } from "@sycamore/handyman/content";`                                                        |
+| `src/config/variants.ts`    | Which variant each swappable section uses                                                                          |
+| `src/layouts/layout.astro`  | Wraps the library's `BaseLayout` with the chosen header and footer                                                 |
+| `src/styles/global.css`     | Imports the library's styles; add client-only themes here                                                          |
+| `src/pages/**`              | Short page files                                                                                                   |
+
+Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `site.yaml` has a default. Both files get editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on their first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
+
+### Trade wording
+
+Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `copy` in `site.yaml`, which has trade-neutral defaults. `{city}` and `{name}` are filled in from `company.yaml`. Page-specific wording stays in the client's page files, and any section's `title` or `intro` prop overrides its default.
 
 ### Switching variants
 
 Sections that come in more than one style are picked in `src/config/variants.ts`:
 
 ```ts
-const active = {
-  HeroSection: HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
+export const { Header, Footer, HeroSection /* … */ } = defineVariants({
+  HeroSection: c.HeroSection.HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
   // ...
-};
+});
 ```
 
-Change the value to another component from the comment and every page using `HeroSection` picks it up. All variants in a group take the same props.
+Change the pick to another variant from the comment and every page using `HeroSection` picks it up. Slots left out use the library's defaults. All variants in a slot take the same props.
 
 To compare variants in place, run the dev server: each switchable section gets a button at its bottom-right corner. Click it to cycle to the next variant (the page reloads with it, and the pick sticks across pages), click × to go back to the one in `variants.ts`, and press Alt+V to hide or show the buttons. It only previews: copy the name you like into `variants.ts`. None of this is in the production build.
 
-Open `/variants` in dev to see every variant rendered with the client's data, and use the buttons at the top to preview each theme. It is not built for production.
-
-| Export            | Variants                                                                    |
+| Slot              | Variants                                                                    |
 | ----------------- | --------------------------------------------------------------------------- |
 | `Header`          | `UtilityHeader`, `PromoHeader`                                              |
 | `HeroSection`     | `HeroLiverySection`, `HeroFormSection`, `HeroPickerSection`                 |
@@ -99,11 +144,23 @@ Open `/variants` in dev to see every variant rendered with the client's data, an
 | `CtaSection`      | `CtaEmergencySection`, `CtaSplitSection`                                    |
 | `Footer`          | `FullFooter`, `CompactFooter`                                               |
 
-Single-style sections live in `src/components/sections/`: `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `FaqSection`, `TeamSection` and `PageHeader`.
+Single-style sections are imported straight from `@sycamore/handyman`: `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection` and `PageHeader`.
+
+### When the library lacks something
+
+Add it to the library as a new variant or prop, so every client gets it. For a true one-off, write a component in the client's `src/components/` using the library's UI building blocks (`Icon`, `SectionHeading`, `CallButton`, `Photo`…) so it matches. Avoid copying a library section into a client and editing it: the copy stops receiving upgrades.
+
+### Layering
+
+The library is built so a trade-specific layer (for example a plumbing library on top of this one) can be added later without changing clients: such a layer `.extend()`s the schemas in `src/content/schemas.ts` with its own `.default()`s (e.g. plumbing `copy`), spreads `catalog` to add variants, and re-exports `collections`. Values a layer provides are defaults; clients can still override them.
+
+## Releasing
+
+Tag `main` with `vX.Y.Z` and push the tag. Client projects install that tag from GitHub. Only `src/` is installed (`files` in `package.json`).
 
 ### Naming convention
 
-All files and folders are kebab-case (`reviews-spotlight-section.astro`, `service-query.ts`). Components are imported under a PascalCase name, which Astro requires (`import ReviewsSpotlightSection from './reviews-spotlight-section.astro'`).
+All files and folders are kebab-case (`reviews-spotlight-section.astro`, `variant-switch.astro`). Components are imported under a PascalCase name, which Astro requires (`import ReviewsSpotlightSection from './reviews-spotlight-section.astro'`).
 
 Component names end with their type: page sections end in `Section` (`ReviewsSpotlightSection`), headers and footers end in `Header`/`Footer` (`UtilityHeader`, `FullFooter`), and UI pieces end in what they are (`CallButton`, `QuoteForm`, `MobileNav`).
 
@@ -115,8 +172,6 @@ Component names end with their type: page sections end in `Section` (`ReviewsSpo
 
 These are still being decided:
 
-- How client sites receive template updates (fork per client, external client data, or an npm package)
-- Format of client data (typed config, content collections, or a single YAML/JSON file)
 - Hosting target and form backend
 - Booking: embed a third-party scheduler or build one
 - Reviews source: manual, Google Places at build time, or both

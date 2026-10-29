@@ -1,13 +1,16 @@
 ---
 /** Footer variant: one band with phone, nav and legal. For smaller outfits with few pages. */
-import { addressLines, nav, site } from "../../config/site";
+import { getCompany, getSite } from "../../content/queries";
 import Logo from "../ui/logo.astro";
-const details = [addressLines.join(", "), site.credentials?.license].filter(
-  Boolean,
-);
+const company = await getCompany();
+const { nav } = await getSite();
+const details = [
+  company.addressLines.join(", "),
+  company.credentials?.license,
+].filter(Boolean);
 const hasDetails = details.length > 0;
 const year = new Date().getFullYear();
-const legalName = site.legalName ?? site.name;
+const legalName = company.legalName ?? company.name;
 ---
 
 <footer class="border-t border-base-300 bg-base-200 pb-20 sm:pb-0">
@@ -36,8 +39,11 @@ const legalName = site.legalName ?? site.name;
         ))}
       </ul>
     </nav>
-    <a href={site.contact.phoneHref} class="font-display text-3xl text-primary">
-      {site.contact.phone}
+    <a
+      href={company.contact.phoneHref}
+      class="font-display text-3xl text-primary"
+    >
+      {company.contact.phone}
     </a>
   </div>
   <p class="wrap pb-6 text-sm text-base-content/60">

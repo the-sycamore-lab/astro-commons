@@ -1,0 +1,42 @@
+---
+import {
+  AreasListSection,
+  CouponsSection,
+  FaqSection,
+  FinancingSection,
+  GuaranteesSection,
+  MembershipSection,
+  ProcessSection,
+} from "@sycamore/handyman";
+import { getSite } from "@sycamore/handyman/data";
+
+import {
+  CtaSection,
+  HeroSection,
+  ReviewsSection,
+  ServicesSection,
+  TrustSection,
+} from "../config/variants";
+import Layout from "../layouts/layout.astro";
+
+const site = await getSite();
+---
+
+<Layout>
+  <HeroSection />
+  <TrustSection />
+  <ServicesSection
+    featuredOnly
+    title="What we fix"
+    intro="Most repairs are done on the first visit. Our trucks carry the parts for the jobs below."
+  />
+  <GuaranteesSection />
+  <ReviewsSection />
+  {site.pages.specials && <CouponsSection />}
+  <CtaSection />
+  <ProcessSection />
+  <MembershipSection />
+  <FinancingSection />
+  {site.pages.serviceAreas && <AreasListSection showMap={false} />}
+  {site.pages.faq && <FaqSection homeOnly />}
+</Layout>
