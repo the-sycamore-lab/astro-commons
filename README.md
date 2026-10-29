@@ -106,7 +106,7 @@ A client project owns only these files:
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `astro.config.mjs`          | Site URL, font (registered with `cssVariable: "--font-brand"`), `integrations: [handyman()]`                       |
 | `src/content/company.yaml`  | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social   |
-| `src/content/site.yaml`     | How the build presents it: theme, dark mode, page and feature toggles, form endpoint, service category order, copy |
+| `src/content/site.yaml`     | How the build presents it: theme, dark mode, page and feature toggles, Web3Forms key, service category order, copy |
 | `src/content/*.json`        | Service areas, reviews, FAQs, team, specials                                                                       |
 | `src/content/services/*.md` | One Markdown file per service                                                                                      |
 | `src/content.config.ts`     | `export { collections } from "@sycamore/handyman/content";`                                                        |
@@ -116,6 +116,15 @@ A client project owns only these files:
 | `src/pages/**`              | Short page files                                                                                                   |
 
 Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `site.yaml` has a default. Both files get editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on their first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
+
+### Quote request emails
+
+The request form emails the business through [Web3Forms](https://web3forms.com) (free tier: about 250 submissions a month). Each client gets their own access key:
+
+1. On web3forms.com, enter the client's email. The access key is emailed to that address.
+2. Set it as `web3formsKey` in `src/content/site.yaml`.
+
+Requests then go straight to that inbox and the visitor sees a confirmation on the page. The key is meant to be public, so it is safe to commit. With no key set, the form falls back to opening the visitor's email app (`mailto:`).
 
 ### Trade wording
 
@@ -193,7 +202,7 @@ Component names end with their type: page sections end in `Section` (`ReviewsSpo
 
 These are still being decided:
 
-- Hosting target and form backend
+- Hosting target
 - Booking: embed a third-party scheduler or build one
 - Reviews source: manual, Google Places at build time, or both
 - SEO scope: structured data, sitemap, OG images, FAQ schema, blog
