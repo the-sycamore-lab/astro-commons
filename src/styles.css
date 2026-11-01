@@ -13,8 +13,8 @@
 /*
  * Three client themes. Pick one with `theme` in src/content/site.yaml.
  * Each theme sets colors AND a headline voice (--display-*), all from one
- * variable font with a width axis (Archivo in the demo), registered in
- * astro.config.mjs with `cssVariable: "--font-brand"`.
+ * variable font with a width axis (Archivo by default), registered as
+ * `--font-brand` by the handyman() integration.
  */
 
 /* Livery: van-door lettering. Cobalt, signal yellow, condensed caps-free headlines. */

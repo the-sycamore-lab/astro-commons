@@ -97,14 +97,14 @@ demo/                  example client project (an npm workspace)
 
 1. Copy `demo/` into a new repository.
 2. In its `package.json`, replace `"@sycamore/handyman": "file:.."` with a release tag: `"github:the-sycamore-lab/handyman-template#v0.1.0"`. Upgrading later means changing the tag.
-3. Fill in `src/content/company.yaml` and `src/content/site.yaml`, the collections in `src/content/` (JSON files and `services/`), and `site` and `fonts` in `astro.config.mjs`.
+3. Fill in `src/content/company.yaml` and `src/content/site.yaml`, the collections in `src/content/` (JSON files and `services/`), and `site` in `astro.config.mjs` (plus `handyman({ font })` to change the brand font from Archivo).
 4. Edit the page files in `src/pages/`. They stack library sections, so most edits are adding, removing or reordering sections and changing copy.
 
 A client project owns only these files:
 
 | File                        | What it holds                                                                                                      |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `astro.config.mjs`          | Site URL, font (registered with `cssVariable: "--font-brand"`), `integrations: [handyman()]`                       |
+| `astro.config.mjs`          | Site URL, `integrations: [handyman()]` (optionally `handyman({ font })` for a non-Archivo brand font)              |
 | `src/content/company.yaml`  | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social   |
 | `src/content/site.yaml`     | How the build presents it: theme, dark mode, page and feature toggles, Web3Forms key, service category order, copy |
 | `src/content/*.json`        | Service areas, reviews, FAQs, team, specials                                                                       |
