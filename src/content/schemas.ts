@@ -188,8 +188,11 @@ export const siteSchema = z.object({
       quoteForm: z.boolean().default(true),
     })
     .prefault({}),
-  /** Form endpoint (Formspree, Netlify Forms, Basin…). Empty = mailto fallback. */
-  formAction: z.string().optional(),
+  /**
+   * Web3Forms access key (free at https://web3forms.com, created with the client's email).
+   * Requests are emailed straight to that inbox. Empty = mailto fallback.
+   */
+  web3formsKey: z.string().optional(),
   /** Display order of service categories. Categories not listed sort last. */
   serviceCategories: z.array(z.string()).default([]),
   copy: copySchema.prefault({}),

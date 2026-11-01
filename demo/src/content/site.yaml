@@ -25,8 +25,9 @@ features:
   textUs: true
   quoteForm: true
 
-# Form endpoint (Formspree, Netlify Forms, Basin…). Leave out for a mailto fallback.
-# formAction: https://…
+# Web3Forms access key, created on web3forms.com with the client's email. Quote
+# requests are emailed straight to that inbox. Leave out for a mailto fallback.
+# web3formsKey: 00000000-0000-0000-0000-000000000000
 
 serviceCategories:
   - Repairs

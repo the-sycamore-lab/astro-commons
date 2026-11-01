@@ -1,0 +1,23 @@
+---
+/** Where the quote form lands after Web3Forms emails the request. */
+import { CallButton } from "@sycamore/handyman";
+
+import Layout from "../layouts/layout.astro";
+---
+
+<Layout title="Request received">
+  <meta name="robots" content="noindex" slot="head" />
+  <section class="wrap section">
+    <h1 class="font-display text-6xl">Thanks, your request is in</h1>
+    <p class="mt-4 max-w-xl text-lg text-base-content/75">
+      We call back within 15 minutes during business hours to confirm a time. If
+      water is coming through the ceiling, don’t wait for us: call now.
+    </p>
+    <CallButton class="btn-primary btn-lg mt-8" />
+    <p class="mt-6">
+      <a href="/" class="link">
+        Back to the home page
+      </a>
+    </p>
+  </section>
+</Layout>

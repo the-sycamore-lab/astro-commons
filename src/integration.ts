@@ -3,7 +3,7 @@
  *
  *   integrations: [handyman()]
  *
- * It adds Tailwind and the sitemap, and in dev passes the variant switcher's
+ * It adds Tailwind and the sitemap (without the quote form's /thanks page), and in dev passes the variant switcher's
  * cookies to pages. Pages are prerendered, so Astro hides request headers from
  * them even in dev; `locals` set on the raw request (the hook adapters use)
  * still gets through.
@@ -22,7 +22,11 @@ export function handyman(): AstroIntegration {
       "astro:config:setup": ({ updateConfig }) =>
         void updateConfig({
           vite: { plugins: [tailwindcss()] },
-          integrations: [sitemap()],
+          integrations: [
+            sitemap({
+              filter: (page) => new URL(page).pathname !== "/thanks/",
+            }),
+          ],
         }),
       "astro:server:setup": ({ server }) => {
         server.middlewares.use(variantCookieMiddleware);
