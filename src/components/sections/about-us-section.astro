@@ -1,0 +1,38 @@
+---
+/**
+ * Company story told in the client's own words: put an AboutUsSectionHeader
+ * and paragraphs in the slot. With imageAlt set, a photo sits beside the text.
+ */
+import Photo from "../ui/photo.astro";
+
+interface Props {
+  image?: string;
+  imageAlt?: string;
+  /** Describes the shot for the placeholder until image is set */
+  imageBrief?: string;
+}
+
+const { image, imageAlt, imageBrief } = Astro.props;
+const hasPhoto = imageAlt != null;
+---
+
+<section class="section">
+  <div
+    class:list={[
+      "wrap grid gap-12",
+      hasPhoto && "lg:grid-cols-2 lg:items-center",
+    ]}
+  >
+    <div class="prose-trade text-lg">
+      <slot />
+    </div>
+    {hasPhoto && (
+      <Photo
+        src={image}
+        alt={imageAlt}
+        brief={imageBrief}
+        class="aspect-[4/3] w-full rounded-box"
+      />
+    )}
+  </div>
+</section>

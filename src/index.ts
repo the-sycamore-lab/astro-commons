@@ -41,6 +41,8 @@ export { default as CtaEmergencySection } from "./components/cta/cta-emergency-s
 export { default as CtaSplitSection } from "./components/cta/cta-split-section.astro";
 
 // Sections
+export { default as AboutUsSection } from "./components/sections/about-us-section.astro";
+export { default as AboutUsSectionHeader } from "./components/sections/about-us-section-header.astro";
 export { default as AreasListSection } from "./components/sections/areas-list-section.astro";
 export { default as ContactSection } from "./components/sections/contact-section.astro";
 export { default as CouponsSection } from "./components/sections/coupons-section.astro";
