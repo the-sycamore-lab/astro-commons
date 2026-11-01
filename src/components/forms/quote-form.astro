@@ -7,9 +7,6 @@
  */
 import { getCompany, getEntries, getSite } from "../../content/queries";
 
-const company = await getCompany();
-const site = await getSite();
-
 interface Props {
   compact?: boolean;
   id?: string;
@@ -22,6 +19,8 @@ const {
   title,
   class: className = "",
 } = Astro.props;
+const company = await getCompany();
+const site = await getSite();
 const services = (await getEntries("services")).sort(
   (a, b) => a.data.order - b.data.order,
 );

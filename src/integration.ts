@@ -8,12 +8,14 @@
  * them even in dev; `locals` set on the raw request (the hook adapters use)
  * still gets through.
  */
+import type { ServerResponse } from "node:http";
+
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroIntegration } from "astro";
 import type { Connect } from "vite";
 
-import { cookiePrefix } from "./components/dev/cookie";
+import { cookiePrefix } from "./components/dev/cookie-prefix";
 
 export function handyman(): AstroIntegration {
   return {
@@ -35,11 +37,11 @@ export function handyman(): AstroIntegration {
   };
 }
 
-const variantCookieMiddleware: Connect.NextHandleFunction = (
-  req,
-  _res,
-  next,
-) => {
+function variantCookieMiddleware(
+  req: Connect.IncomingMessage,
+  _res: ServerResponse,
+  next: Connect.NextFunction,
+): void {
   const variantPicks: Record<string, string> = {};
   for (const pair of req.headers.cookie?.split(";") ?? []) {
     const [name, value] = pair.trim().split("=");
@@ -49,4 +51,4 @@ const variantCookieMiddleware: Connect.NextHandleFunction = (
   }
   Reflect.set(req, Symbol.for("astro.locals"), { variantPicks });
   next();
-};
+}

@@ -1,7 +1,7 @@
 /**
  * Dev-only: wraps each active variant so it renders with a floating switcher
  * button. Only called when `import.meta.env.DEV` is true (see
- * src/utils/variants.ts), so production pages render the plain components.
+ * ./define-variants.ts), so production pages render the plain components.
  */
 // Internal Astro API (what compiled .astro files use). Dev-only, so a break
 // after an Astro upgrade can't reach production.
@@ -12,9 +12,6 @@ import {
 } from "astro/compiler-runtime";
 
 import VariantSwitch from "./variant-switch.astro";
-
-export type AstroComponent = ReturnType<typeof createComponent>;
-type Groups = Record<string, AstroComponent>;
 
 export function switchable<T extends Groups>(
   active: T,
@@ -39,3 +36,7 @@ export function switchable<T extends Groups>(
   });
   return Object.fromEntries(wrapped) as T;
 }
+
+export type AstroComponent = ReturnType<typeof createComponent>;
+
+type Groups = Record<string, AstroComponent>;

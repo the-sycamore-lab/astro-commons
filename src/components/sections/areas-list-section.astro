@@ -4,12 +4,13 @@ import { fill, getCompany, getEntries, getSite } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
-const company = await getCompany();
-const { copy } = await getSite();
 interface Props {
   title?: string;
   showMap?: boolean;
 }
+
+const company = await getCompany();
+const { copy } = await getSite();
 const city = company.contact.address?.city;
 const {
   title = city
@@ -19,9 +20,9 @@ const {
 } = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
 const mapTitle = `Map of the ${company.name} service area`;
-const areas = (await getEntries("areas")).map((a) => ({
-  name: a.data.name,
-  href: `/service-areas/${a.id}`,
+const areas = (await getEntries("areas")).map((area) => ({
+  name: area.data.name,
+  href: `/service-areas/${area.id}`,
 }));
 ---
 
@@ -33,14 +34,14 @@ const areas = (await getEntries("areas")).map((a) => ({
         intro="Don’t see your town? Call us. If we can reach you within the hour, we’ll come."
       />
       <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
-        {areas.map((a) => (
+        {areas.map((area) => (
           <li>
             <a
-              href={a.href}
+              href={area.href}
               class="flex items-center gap-2 hover:text-primary hover:underline"
             >
               <Icon name="pin" size={18} class="shrink-0 text-primary" />
-              {a.name}
+              {area.name}
             </a>
           </li>
         ))}

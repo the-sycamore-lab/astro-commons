@@ -4,10 +4,10 @@ interface Props {
   class?: string;
 }
 const { rating, class: className = "" } = Astro.props;
-const full = Math.round(rating);
+const filledStarCount = Math.round(rating);
 const label = `${rating} out of 5 stars`;
-const starFills = [1, 2, 3, 4, 5].map((i) =>
-  i <= full ? "currentColor" : "none",
+const starFills = [1, 2, 3, 4, 5].map((position) =>
+  position <= filledStarCount ? "currentColor" : "none",
 );
 ---
 

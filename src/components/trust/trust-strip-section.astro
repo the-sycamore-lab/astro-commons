@@ -35,17 +35,17 @@ const hasAffiliations = affiliations.length > 0;
   >
     {hasItems && (
       <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((i) => (
+        {items.map((item) => (
           <li class="flex items-center gap-3 font-medium">
-            <Icon name={i.icon} class="shrink-0 text-primary" /> {i.text}
+            <Icon name={item.icon} class="shrink-0 text-primary" /> {item.text}
           </li>
         ))}
       </ul>
     )}
     {hasAffiliations && (
       <ul class:list={["wrap flex flex-wrap gap-2 pb-6", !hasItems && "pt-6"]}>
-        {affiliations.map((a) => (
-          <li class="badge badge-outline badge-lg">{a}</li>
+        {affiliations.map((affiliation) => (
+          <li class="badge badge-outline badge-lg">{affiliation}</li>
         ))}
       </ul>
     )}

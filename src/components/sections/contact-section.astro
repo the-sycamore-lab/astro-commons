@@ -8,6 +8,7 @@ const company = await getCompany();
 const site = await getSite();
 const { contact } = company;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
+const emergencyNote = emergency && `${emergency.label}. ${emergency.note}`;
 const hours = company.hours ?? [];
 const showTextUs = site.features.textUs && contact.sms;
 const hasHours = hours.length > 0;
@@ -29,10 +30,8 @@ const mapTitle = `Map to ${company.name}`;
       >
         {contact.phone}
       </a>
-      {emergency && (
-        <p class="mt-1 text-base-content/75">
-          {emergency.label}. {emergency.note}
-        </p>
+      {emergencyNote && (
+        <p class="mt-1 text-base-content/75">{emergencyNote}</p>
       )}
       {showTextUs && (
         <a href={contact.sms} class="btn btn-outline btn-sm mt-3">
@@ -44,10 +43,10 @@ const mapTitle = `Map to ${company.name}`;
       <div>
         <h2 class="font-display text-2xl">Office hours</h2>
         <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
-          {hours.map((h) => (
+          {hours.map((entry) => (
             <>
-              <dt class="font-medium">{h.days}</dt>
-              <dd>{h.time}</dd>
+              <dt class="font-medium">{entry.days}</dt>
+              <dd>{entry.time}</dd>
             </>
           ))}
         </dl>
@@ -57,10 +56,10 @@ const mapTitle = `Map to ${company.name}`;
       <h2 class="font-display text-2xl">Shop</h2>
       {hasAddress && (
         <address class="mt-2 not-italic">
-          {company.addressLines.map((l, i) => (
+          {company.addressLines.map((line, index) => (
             <>
-              {i > 0 && <br />}
-              {l}
+              {index > 0 && <br />}
+              {line}
             </>
           ))}
         </address>

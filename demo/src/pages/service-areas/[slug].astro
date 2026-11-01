@@ -11,21 +11,25 @@ import {
 import Layout from "../../layouts/layout.astro";
 
 export const getStaticPaths = getAreaPaths;
-const { area } = Astro.props as { area: Area };
+
+interface Props {
+  area: Area;
+}
+const { area } = Astro.props;
+const { name, county, zips, blurb } = area.data;
 const company = await getCompany();
-const d = area.data;
 const years = company.yearsInBusiness;
 const intro =
-  d.blurb ??
-  `${company.name} has served ${d.name} homeowners${years ? ` for ${years} years` : ""}. Same-day appointments, flat-rate pricing and a licensed plumber on every call.`;
-const title = `Plumber in ${d.name}`;
+  blurb ??
+  `${company.name} has served ${name} homeowners${years ? ` for ${years} years` : ""}. Same-day appointments, flat-rate pricing and a licensed plumber on every call.`;
+const title = `Plumber in ${name}`;
 const pageTitle = [title, company.contact.address?.region]
   .filter(Boolean)
   .join(", ");
-const description = `Licensed plumbers serving ${d.name}, ${d.county} County. ${intro}`;
-const hasZips = d.zips.length > 0;
-const zipList = d.zips.join(", ");
-const servicesTitle = `Plumbing services in ${d.name}`;
+const description = `Licensed plumbers serving ${name}, ${county} County. ${intro}`;
+const hasZips = zips.length > 0;
+const zipList = zips.join(", ");
+const servicesTitle = `Plumbing services in ${name}`;
 ---
 
 <Layout title={pageTitle} description={description}>
@@ -34,7 +38,7 @@ const servicesTitle = `Plumbing services in ${d.name}`;
     intro={intro}
     crumbs={[
       { label: "Service areas", href: "/service-areas" },
-      { label: d.name },
+      { label: name },
     ]}
   />
   {hasZips && (

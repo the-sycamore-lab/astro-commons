@@ -16,26 +16,6 @@ import type {
   TeamData,
 } from "./schemas";
 
-export interface Entry<T> {
-  id: string;
-  collection: string;
-  data: T;
-  body?: string;
-  filePath?: string;
-}
-
-interface CollectionData {
-  services: ServiceData;
-  areas: AreaData;
-  reviews: ReviewData;
-  faqs: FaqData;
-  team: TeamData;
-  specials: SpecialData;
-}
-
-export type Service = Entry<ServiceData>;
-export type Area = Entry<AreaData>;
-
 export async function getEntries<K extends keyof CollectionData>(
   name: K,
 ): Promise<Entry<CollectionData[K]>[]> {
@@ -45,32 +25,18 @@ export async function getEntries<K extends keyof CollectionData>(
   return load(name);
 }
 
-async function getSingleton<T>(name: string, path: string): Promise<T> {
-  const load = getEntry as unknown as (
-    collection: string,
-    id: string,
-  ) => Promise<Entry<T> | undefined>;
-  const entry = await load(name, name);
-  if (!entry) throw new Error(`Missing ${path}. Copy it from demo/${path}.`);
-  return entry.data;
-}
-
-export type CompanyInfo = Company & {
-  /** Years since `founded`, if set. */
-  yearsInBusiness?: number;
-  /** Postal address as display lines, skipping missing parts: ['2180 Harmon Ave', 'Columbus, OH 43223']. */
-  addressLines: string[];
-};
-
 export async function getCompany(): Promise<CompanyInfo> {
   const company = await getSingleton<Company>(
     "company",
     "src/content/company.yaml",
   );
-  const addr = company.contact.address ?? {};
+  const address = company.contact.address ?? {};
   const addressLines = [
-    addr.street,
-    [addr.city, [addr.region, addr.postalCode].filter(Boolean).join(" ")]
+    address.street,
+    [
+      address.city,
+      [address.region, address.postalCode].filter(Boolean).join(" "),
+    ]
       .filter(Boolean)
       .join(", "),
   ].filter(Boolean) as string[];
@@ -79,16 +45,6 @@ export async function getCompany(): Promise<CompanyInfo> {
     : undefined;
   return { ...company, yearsInBusiness, addressLines };
 }
-
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
-export type SiteInfo = Site & {
-  /** Main navigation, following the `pages` toggles. */
-  nav: NavItem[];
-};
 
 export async function getSite(): Promise<SiteInfo> {
   const site = await getSingleton<Site>("site", "src/content/site.yaml");
@@ -114,15 +70,6 @@ export function fill(template: string, company: Company): string {
     .replaceAll("{name}", company.name);
 }
 
-/** Shared props for every Services* variant so they are drop-in swappable. */
-export interface ServicesProps {
-  title?: string;
-  intro?: string;
-  /** Only show services marked `featured: true` */
-  featuredOnly?: boolean;
-  limit?: number;
-}
-
 export async function loadServices({
   featuredOnly = false,
   limit,
@@ -130,30 +77,24 @@ export async function loadServices({
   let list = (await getEntries("services")).sort(
     (a, b) => a.data.order - b.data.order,
   );
-  if (featuredOnly) list = list.filter((s) => s.data.featured);
+  if (featuredOnly) list = list.filter((service) => service.data.featured);
   return limit ? list.slice(0, limit) : list;
-}
-
-/** Shared props for every Reviews* variant so they are drop-in swappable. */
-export interface ReviewsProps {
-  title?: string;
-  limit?: number;
-  featuredOnly?: boolean;
 }
 
 export async function loadReviews({
   limit,
   featuredOnly = false,
-}: ReviewsProps = {}): Promise<Entry<ReviewData>[]> {
+}: ReviewsProps = {}): Promise<Review[]> {
   let list = (await getEntries("reviews")).sort(
     (a, b) => +b.data.date - +a.data.date,
   );
-  if (featuredOnly) list = list.filter((r) => r.data.featured);
+  if (featuredOnly) list = list.filter((review) => review.data.featured);
   return limit ? list.slice(0, limit) : list;
 }
 
-export const formatDate = (d: Date): string =>
-  d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+export function formatDate(date: Date): string {
+  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+}
 
 /** `getStaticPaths` for src/pages/services/[slug].astro. Empty when the services pages are off. */
 export async function getServicePaths(): Promise<
@@ -176,4 +117,68 @@ export async function getAreaPaths(): Promise<
   if (!site.pages.serviceAreas) return [];
   const areas = await getEntries("areas");
   return areas.map((area) => ({ params: { slug: area.id }, props: { area } }));
+}
+
+export interface Entry<T> {
+  id: string;
+  collection: string;
+  data: T;
+  body?: string;
+  filePath?: string;
+}
+
+export type Service = Entry<ServiceData>;
+export type Area = Entry<AreaData>;
+export type Review = Entry<ReviewData>;
+
+export type CompanyInfo = Company & {
+  /** Years since `founded`, if set. */
+  yearsInBusiness?: number;
+  /** Postal address as display lines, skipping missing parts: ['2180 Harmon Ave', 'Columbus, OH 43223']. */
+  addressLines: string[];
+};
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export type SiteInfo = Site & {
+  /** Main navigation, following the `pages` toggles. */
+  nav: NavItem[];
+};
+
+/** Shared props for every Services* variant so they are drop-in swappable. */
+export interface ServicesProps {
+  title?: string;
+  intro?: string;
+  /** Only show services marked `featured: true` */
+  featuredOnly?: boolean;
+  limit?: number;
+}
+
+/** Shared props for every Reviews* variant so they are drop-in swappable. */
+export interface ReviewsProps {
+  title?: string;
+  limit?: number;
+  featuredOnly?: boolean;
+}
+
+interface CollectionData {
+  services: ServiceData;
+  areas: AreaData;
+  reviews: ReviewData;
+  faqs: FaqData;
+  team: TeamData;
+  specials: SpecialData;
+}
+
+async function getSingleton<T>(name: string, path: string): Promise<T> {
+  const load = getEntry as unknown as (
+    collection: string,
+    id: string,
+  ) => Promise<Entry<T> | undefined>;
+  const entry = await load(name, name);
+  if (!entry) throw new Error(`Missing ${path}. Copy it from demo/${path}.`);
+  return entry.data;
 }

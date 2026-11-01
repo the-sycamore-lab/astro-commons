@@ -2,20 +2,21 @@
 /** FAQ accordion with FAQPage structured data. */
 import { getEntries } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
+
 interface Props {
   title?: string;
   homeOnly?: boolean;
 }
 const { title = "Questions we hear a lot", homeOnly = false } = Astro.props;
 let faqs = await getEntries("faqs");
-if (homeOnly) faqs = faqs.filter((f) => f.data.home);
+if (homeOnly) faqs = faqs.filter((faq) => faq.data.home);
 const schema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
+  mainEntity: faqs.map((faq) => ({
     "@type": "Question",
-    name: f.data.question,
-    acceptedAnswer: { "@type": "Answer", text: f.data.answer },
+    name: faq.data.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.data.answer },
   })),
 };
 ---
@@ -24,10 +25,10 @@ const schema = {
   <div class="wrap max-w-3xl">
     <SectionHeading title={title} />
     <div class="divide-y divide-base-300 border-y border-base-300">
-      {faqs.map((f) => (
+      {faqs.map((faq) => (
         <details class="group py-1">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold">
-            {f.data.question}
+            {faq.data.question}
             <span
               class="text-2xl leading-none text-primary transition-transform group-open:rotate-45"
               aria-hidden="true"
@@ -35,7 +36,7 @@ const schema = {
               +
             </span>
           </summary>
-          <p class="pb-5 text-base-content/80">{f.data.answer}</p>
+          <p class="pb-5 text-base-content/80">{faq.data.answer}</p>
         </details>
       ))}
     </div>

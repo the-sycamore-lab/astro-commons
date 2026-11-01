@@ -11,7 +11,11 @@ import { CtaSection, ReviewsSection } from "../../config/variants";
 import Layout from "../../layouts/layout.astro";
 
 export const getStaticPaths = getServicePaths;
-const { service } = Astro.props as { service: Service };
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
 const { title, summary } = service.data;
 ---
 

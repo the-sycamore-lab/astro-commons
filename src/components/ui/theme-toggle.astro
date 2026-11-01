@@ -1,5 +1,4 @@
 ---
-/** Light/dark switch. Hidden when site.colorMode.toggle is false. */
 import { getSite } from "../../content/queries";
 import Icon from "./icon.astro";
 interface Props {
@@ -28,17 +27,6 @@ const site = await getSite();
 </style>
 
 <script>
-  const sync = () => {
-    const dark = document.documentElement.dataset.mode === "dark";
-    document
-      .querySelectorAll(".theme-toggle")
-      .forEach((b) =>
-        b.setAttribute(
-          "aria-label",
-          dark ? "Switch to light mode" : "Switch to dark mode",
-        ),
-      );
-  };
   document.querySelectorAll(".theme-toggle").forEach((button) =>
     button.addEventListener("click", () => {
       const next =
@@ -47,8 +35,16 @@ const site = await getSite();
         localStorage.setItem("color-mode", next);
       } catch {}
       (window as any).applyColorMode();
-      sync();
+      syncToggleLabels();
     }),
   );
-  sync();
+  syncToggleLabels();
+
+  function syncToggleLabels() {
+    const dark = document.documentElement.dataset.mode === "dark";
+    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    document
+      .querySelectorAll(".theme-toggle")
+      .forEach((button) => button.setAttribute("aria-label", label));
+  }
 </script>

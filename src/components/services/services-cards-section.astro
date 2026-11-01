@@ -7,9 +7,9 @@ import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
 const { title = "What we fix", intro, ...query } = Astro.props;
-const services = (await loadServices(query)).map((s) => ({
-  ...s.data,
-  href: `/services/${s.id}`,
+const services = (await loadServices(query)).map((service) => ({
+  ...service.data,
+  href: `/services/${service.id}`,
 }));
 ---
 
@@ -17,19 +17,19 @@ const services = (await loadServices(query)).map((s) => ({
   <div class="wrap">
     <SectionHeading title={title} intro={intro} />
     <ul class="grid gap-px overflow-hidden rounded-box border border-base-300 bg-base-300 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map((s) => (
+      {services.map((service) => (
         <li class="bg-base-100 lg:[&:last-child:nth-child(3n+2)]:col-span-2 sm:max-lg:[&:last-child:nth-child(odd)]:col-span-2">
           <a
-            href={s.href}
+            href={service.href}
             class="group flex h-full flex-col p-6 hover:bg-base-200 sm:p-8"
           >
-            <Icon name={s.icon} size={36} class="text-primary" />
+            <Icon name={service.icon} size={36} class="text-primary" />
             <h3 class="mt-5 font-display text-2xl group-hover:underline">
-              {s.title}
+              {service.title}
             </h3>
-            <p class="mt-2 flex-1 text-base-content/75">{s.summary}</p>
-            {s.priceFrom && (
-              <p class="mt-4 text-sm font-semibold">From {s.priceFrom}</p>
+            <p class="mt-2 flex-1 text-base-content/75">{service.summary}</p>
+            {service.priceFrom && (
+              <p class="mt-4 text-sm font-semibold">From {service.priceFrom}</p>
             )}
           </a>
         </li>

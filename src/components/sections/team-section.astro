@@ -3,9 +3,10 @@
 import { getEntries } from "../../content/queries";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
-const team = (await getEntries("team")).map((t) => ({
-  ...t.data,
-  brief: `Portrait of ${t.data.name}`,
+
+const team = (await getEntries("team")).map((member) => ({
+  ...member.data,
+  brief: `Portrait of ${member.data.name}`,
 }));
 ---
 
@@ -13,19 +14,19 @@ const team = (await getEntries("team")).map((t) => ({
   <div class="wrap">
     <SectionHeading title="The people you’ll talk to" />
     <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      {team.map((t) => (
+      {team.map((member) => (
         <li>
           <Photo
-            src={t.photo}
-            alt={t.name}
-            brief={t.brief}
+            src={member.photo}
+            alt={member.name}
+            brief={member.brief}
             class="aspect-square w-full rounded-box"
           />
-          <h3 class="mt-4 text-xl font-semibold">{t.name}</h3>
+          <h3 class="mt-4 text-xl font-semibold">{member.name}</h3>
           <p class="text-primary">
-            {t.role}, since {t.since}
+            {member.role}, since {member.since}
           </p>
-          <p class="mt-2 text-base-content/75">{t.bio}</p>
+          <p class="mt-2 text-base-content/75">{member.bio}</p>
         </li>
       ))}
     </ul>

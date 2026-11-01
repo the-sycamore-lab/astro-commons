@@ -6,10 +6,12 @@ import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
 const { title = "Services", intro, ...query } = Astro.props;
-const services = (await loadServices(query)).map((s) => ({
-  ...s.data,
-  href: `/services/${s.id}`,
-  priceLabel: s.data.priceFrom ? `From ${s.data.priceFrom}` : "Free estimate",
+const services = (await loadServices(query)).map((service) => ({
+  ...service.data,
+  href: `/services/${service.id}`,
+  priceLabel: service.data.priceFrom
+    ? `From ${service.data.priceFrom}`
+    : "Free estimate",
 }));
 ---
 
@@ -17,18 +19,18 @@ const services = (await loadServices(query)).map((s) => ({
   <div class="wrap">
     <SectionHeading title={title} intro={intro} />
     <ul class="border-t-2 border-base-content">
-      {services.map((s) => (
+      {services.map((service) => (
         <li class="border-b border-base-300">
           <a
-            href={s.href}
+            href={service.href}
             class="group grid gap-2 py-6 md:grid-cols-[1fr_1.2fr_auto] md:items-baseline md:gap-8"
           >
             <h3 class="font-display text-3xl group-hover:text-primary sm:text-4xl">
-              {s.title}
+              {service.title}
             </h3>
-            <p class="text-base-content/75">{s.summary}</p>
+            <p class="text-base-content/75">{service.summary}</p>
             <span class="text-sm font-semibold whitespace-nowrap">
-              {s.priceLabel}
+              {service.priceLabel}
             </span>
           </a>
         </li>
