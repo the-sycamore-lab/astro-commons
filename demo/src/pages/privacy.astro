@@ -1,5 +1,5 @@
 ---
-import { PageHeader } from "@sycamore/handyman";
+import { PageHeader, ProseSection } from "@sycamore/handyman";
 import { getCompany } from "@sycamore/handyman/data";
 
 import Layout from "../layouts/layout.astro";
@@ -11,7 +11,7 @@ const emailHref = `mailto:${company.contact.email}`;
 
 <Layout title="Privacy policy">
   <PageHeader title="Privacy policy" crumbs={[{ label: "Privacy" }]} />
-  <div class="wrap prose-trade py-14 text-lg">
+  <ProseSection>
     <p>
       {businessName} collects the details you send through our forms (name,
       phone, email, address and a description of the job) only to schedule and
@@ -20,11 +20,11 @@ const emailHref = `mailto:${company.contact.email}`;
     </p>
     <p>
       To ask what we hold about you or to have it deleted, email{" "}
-      <a class="link" href={emailHref}>
+      <a href={emailHref}>
         {company.contact.email}
       </a>
       .
     </p>
     <p>Replace this page with the client’s own policy before launch.</p>
-  </div>
+  </ProseSection>
 </Layout>

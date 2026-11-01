@@ -1,5 +1,9 @@
 ---
-import { GuaranteesSection, PageHeader } from "@sycamore/handyman";
+import {
+  GuaranteesSection,
+  PageHeader,
+  ZipCodesSection,
+} from "@sycamore/handyman";
 import type { Area } from "@sycamore/handyman/data";
 import { getAreaPaths, getCompany } from "@sycamore/handyman/data";
 
@@ -27,8 +31,6 @@ const pageTitle = [title, company.contact.address?.region]
   .filter(Boolean)
   .join(", ");
 const description = `Licensed plumbers serving ${name}, ${county} County. ${intro}`;
-const hasZips = zips.length > 0;
-const zipList = zips.join(", ");
 const servicesTitle = `Plumbing services in ${name}`;
 ---
 
@@ -41,9 +43,7 @@ const servicesTitle = `Plumbing services in ${name}`;
       { label: name },
     ]}
   />
-  {hasZips && (
-    <p class="wrap pt-8 text-base-content/70">ZIP codes covered: {zipList}</p>
-  )}
+  <ZipCodesSection zips={zips} />
   <ServicesSection title={servicesTitle} featuredOnly />
   <ReviewsSection />
   <GuaranteesSection />

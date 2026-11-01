@@ -50,9 +50,12 @@ export { default as FaqSection } from "./components/sections/faq-section.astro";
 export { default as FinancingSection } from "./components/sections/financing-section.astro";
 export { default as GuaranteesSection } from "./components/sections/guarantees-section.astro";
 export { default as MembershipSection } from "./components/sections/membership-section.astro";
+export { default as MessageSection } from "./components/sections/message-section.astro";
 export { default as PageHeader } from "./components/sections/page-header.astro";
 export { default as ProcessSection } from "./components/sections/process-section.astro";
+export { default as ProseSection } from "./components/sections/prose-section.astro";
 export { default as TeamSection } from "./components/sections/team-section.astro";
+export { default as ZipCodesSection } from "./components/sections/zip-codes-section.astro";
 
 // Forms
 export { default as QuoteForm } from "./components/forms/quote-form.astro";
@@ -65,6 +68,7 @@ export { default as ColorModeScript } from "./components/ui/color-mode-script.as
 export { default as Icon } from "./components/ui/icon.astro";
 export { default as Logo } from "./components/ui/logo.astro";
 export { default as Photo } from "./components/ui/photo.astro";
+export { default as ReviewButton } from "./components/ui/review-button.astro";
 export { default as SectionHeading } from "./components/ui/section-heading.astro";
 export { default as Stars } from "./components/ui/stars.astro";
 export { default as ThemeToggle } from "./components/ui/theme-toggle.astro";
