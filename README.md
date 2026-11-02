@@ -97,7 +97,7 @@ demo/                  example client project (an npm workspace)
 
 1. Copy `demo/` into a new repository.
 2. In its `package.json`, replace `"@sycamore/handyman": "file:.."` with a release tag: `"github:the-sycamore-lab/handyman-template#v0.1.0"`. Upgrading later means changing the tag.
-3. Fill in `src/content/company.yaml` and `src/content/site.yaml`, the collections in `src/content/` (JSON files and `services/`), and `site` in `astro.config.mjs` (plus `handyman({ font })` to change the brand font from Archivo).
+3. Fill in `src/content/company.yaml` and `src/content/site.yaml`, the other collections in `src/content/` (YAML lists and `services/`), and `site` in `astro.config.mjs` (plus `handyman({ font })` to change the brand font from Archivo).
 4. Edit the page files in `src/pages/`. They stack library sections, so most edits are adding, removing or reordering sections and changing copy.
 
 A client project owns only these files:
@@ -107,7 +107,7 @@ A client project owns only these files:
 | `astro.config.mjs`          | Site URL, `integrations: [handyman()]` (optionally `handyman({ font })` for a non-Archivo brand font)              |
 | `src/content/company.yaml`  | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social   |
 | `src/content/site.yaml`     | How the build presents it: theme, dark mode, page and feature toggles, Web3Forms key, service category order, copy |
-| `src/content/*.json`        | Service areas, reviews, FAQs, team, specials                                                                       |
+| `src/content/*.yaml`        | Lists: service areas, reviews, FAQs, team, specials (one entry per item, each with a unique `id`)                  |
 | `src/content/services/*.md` | One Markdown file per service                                                                                      |
 | `src/content.config.ts`     | `export { collections } from "@sycamore/handyman/content";`                                                        |
 | `src/config/variants.ts`    | Which variant each swappable section uses (and optionally a client catalog)                                        |
@@ -115,7 +115,7 @@ A client project owns only these files:
 | `src/styles/global.css`     | Imports the library's styles; add client-only themes here                                                          |
 | `src/pages/**`              | Short page files                                                                                                   |
 
-Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `site.yaml` has a default. Both files get editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on their first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
+Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `site.yaml` has a default. Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
 
 ### Quote request emails
 
