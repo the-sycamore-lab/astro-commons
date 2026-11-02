@@ -22,10 +22,10 @@ const callLabel = `Call ${contact.phone}`;
       <NavLinks />
       <div class="flex items-center gap-2">
         <ThemeToggle />
-        <BookButton class="btn-secondary hidden md:inline-flex" />
+        <BookButton class="hidden btn-secondary md:inline-flex" />
         <a
           href={contact.phoneHref}
-          class="btn btn-primary btn-square sm:hidden"
+          class="btn btn-square btn-primary sm:hidden"
           aria-label={callLabel}
         >
           <Icon name="phone" size={20} />

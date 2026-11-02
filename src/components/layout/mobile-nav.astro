@@ -8,7 +8,7 @@ const nav = getNav();
 ---
 
 <details class="mobile-nav xl:hidden">
-  <summary class="btn btn-ghost btn-square list-none" aria-label="Menu">
+  <summary class="btn btn-square list-none btn-ghost" aria-label="Menu">
     <Icon name="menu" />
   </summary>
   <div class="absolute inset-x-0 top-full z-40 border-t border-base-300 bg-base-100 shadow-lg">
@@ -21,7 +21,7 @@ const nav = getNav();
         </li>
       ))}
       <li class="py-3">
-        <a href={contact.phoneHref} class="btn btn-primary w-full">
+        <a href={contact.phoneHref} class="btn w-full btn-primary">
           <Icon name="phone" size={18} /> Call {contact.phone}
         </a>
       </li>

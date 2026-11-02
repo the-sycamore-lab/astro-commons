@@ -33,7 +33,7 @@ const mapTitle = `Map to ${company.name}`;
         <p class="mt-1 text-base-content/75">{emergencyNote}</p>
       )}
       {showTextUs && (
-        <a href={contact.sms} class="btn btn-outline btn-sm mt-3">
+        <a href={contact.sms} class="btn mt-3 btn-outline btn-sm">
           <Icon name="message" size={16} /> Send a text
         </a>
       )}
@@ -63,7 +63,7 @@ const mapTitle = `Map to ${company.name}`;
           ))}
         </address>
       )}
-      <a href={emailHref} class="link mt-2 block">
+      <a href={emailHref} class="mt-2 block link">
         {contact.email}
       </a>
     </div>

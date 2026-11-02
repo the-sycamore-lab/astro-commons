@@ -9,7 +9,7 @@ const membership = company.membership?.enabled ? company.membership : undefined;
 ---
 
 {membership && (
-  <section class="section bg-neutral text-neutral-content">
+  <section class="bg-neutral section text-neutral-content">
     <div class="wrap grid gap-10 lg:grid-cols-2 lg:items-center">
       <div>
         <h2 class="font-display text-4xl sm:text-5xl">{membership.name}</h2>
@@ -30,7 +30,7 @@ const membership = company.membership?.enabled ? company.membership : undefined;
             </li>
           ))}
         </ul>
-        <a href="/contact#request" class="btn btn-primary mt-6 w-full">
+        <a href="/contact#request" class="btn mt-6 w-full btn-primary">
           Join the {membership.name}
         </a>
       </div>

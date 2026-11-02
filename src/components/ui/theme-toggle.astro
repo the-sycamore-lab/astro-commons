@@ -10,7 +10,7 @@ const { class: className = "" } = Astro.props;
 {colorMode.toggle && (
   <button
     type="button"
-    class:list={["theme-toggle btn btn-ghost btn-square", className]}
+    class:list={["theme-toggle btn btn-square btn-ghost", className]}
     aria-label="Switch to dark mode"
   >
     <Icon name="moon" size={20} class="mode-icon-moon" />
