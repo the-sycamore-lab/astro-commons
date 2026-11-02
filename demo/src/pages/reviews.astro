@@ -1,5 +1,9 @@
 ---
-import { PageHeader, ReviewsGridSection } from "@sycamore/handyman";
+import {
+  PageHeader,
+  ReviewButton,
+  ReviewsGridSection,
+} from "@sycamore/handyman";
 import { getCompany, getSite } from "@sycamore/handyman/data";
 
 import { CtaSection } from "../config/variants";
@@ -18,7 +22,6 @@ const description =
 const ratingSummary =
   rating != null ? `${rating} stars${reviewCountPhrase}. ` : "";
 const intro = `${ratingSummary}Here are some recent ones, unedited.`;
-const googleReviewUrl = company.social?.google;
 ---
 
 <Layout title="Customer reviews" description={description}>
@@ -27,11 +30,7 @@ const googleReviewUrl = company.social?.google;
     intro={intro}
     crumbs={[{ label: "Reviews" }]}
   >
-    {googleReviewUrl && (
-      <a href={googleReviewUrl} class="btn btn-outline" rel="noopener">
-        Leave us a review
-      </a>
-    )}
+    <ReviewButton />
   </PageHeader>
   <ReviewsGridSection title="Recent reviews" />
   <CtaSection />

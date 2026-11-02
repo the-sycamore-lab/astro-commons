@@ -1,0 +1,19 @@
+---
+/** Links to the Google review page from social.google in company.yaml; renders nothing without it. */
+import { getCompany } from "../../content/queries";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = "btn-outline", label = "Leave us a review" } =
+  Astro.props;
+const company = await getCompany();
+const href = company.social?.google;
+---
+
+{href && (
+  <a href={href} class:list={["btn", className]} rel="noopener">
+    {label}
+  </a>
+)}

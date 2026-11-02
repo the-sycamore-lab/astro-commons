@@ -313,4 +313,7 @@
   .prose-trade li {
     margin-bottom: 0.35rem;
   }
+  .prose-trade a {
+    text-decoration-line: underline;
+  }
 }
