@@ -4,17 +4,19 @@
  *   integrations: [handyman()]
  *
  * It adds Tailwind, the sitemap (without the quote form's /thanks page) and the
- * brand font, and in dev passes the variant switcher's cookies to pages. Pages
- * are prerendered, so Astro hides request headers from them even in dev;
- * `locals` set on the raw request (the hook adapters use) still gets through.
+ * brand font, declares the WEB3FORMS_KEY env variable, and hands its options and
+ * the project's page routes to components through "virtual:handyman/config". In
+ * dev it also passes the variant switcher's cookies to pages. Pages are
+ * prerendered, so Astro hides request headers from them even in dev; `locals`
+ * set on the raw request (the hook adapters use) still gets through.
  */
 import type { ServerResponse } from "node:http";
 
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroIntegration, AstroUserConfig, FontProvider } from "astro";
-import { fontProviders } from "astro/config";
-import type { Connect } from "vite";
+import { envField, fontProviders } from "astro/config";
+import type { Connect, Plugin, ViteDevServer } from "vite";
 
 import { cookiePrefix } from "./components/dev/cookie-prefix";
 
@@ -51,17 +53,39 @@ export interface HandymanOptions<TProvider extends FontProvider> {
    * yourself in astro.config.mjs.
    */
   font?: BrandFont<TProvider> | false;
+  colorMode?: ColorModeOptions;
+}
+
+export interface ColorModeOptions {
+  /** `system` follows the visitor's OS setting. */
+  default?: "system" | "light" | "dark";
+  /** Show a light/dark button in the header; the visitor's choice is remembered. */
+  toggle?: boolean;
 }
 
 export function handyman<TProvider extends FontProvider>({
   font,
+  colorMode: colorModeOptions,
 }: HandymanOptions<TProvider> = {}): AstroIntegration {
+  const colorMode: Required<ColorModeOptions> = {
+    default: "system",
+    toggle: true,
+    ...colorModeOptions,
+  };
+  let pagePaths: string[] = [];
+  let devServer: ViteDevServer | undefined;
   return {
     name: "@sycamore/handyman",
     hooks: {
       "astro:config:setup": ({ config, updateConfig }) =>
         void updateConfig({
-          vite: { plugins: [tailwindcss()] },
+          vite: {
+            plugins: [
+              tailwindcss(),
+              configModule(() => ({ colorMode, pagePaths })),
+            ],
+          },
+          env: { schema: envSchema },
           fonts:
             font === undefined
               ? brandFonts(defaultBrandFont, config.fonts)
@@ -72,7 +96,15 @@ export function handyman<TProvider extends FontProvider>({
             }),
           ],
         }),
+      // Runs again in dev whenever a page file is added or deleted.
+      "astro:routes:resolved": ({ routes }) => {
+        pagePaths = routes
+          .filter((route) => route.origin === "project")
+          .map((route) => route.pattern);
+        if (devServer) reloadConfigModule(devServer);
+      },
       "astro:server:setup": ({ server }) => {
+        devServer = server;
         server.middlewares.use(variantCookieMiddleware);
       },
     },
@@ -93,6 +125,43 @@ function brandFonts<TProvider extends FontProvider>(
   return font && !registered
     ? [{ ...font, cssVariable: brandFontVariable } as FontFamily<TProvider>]
     : [];
+}
+
+/** Web3Forms access key; the quote form falls back to mailto without it. */
+const envSchema = {
+  WEB3FORMS_KEY: envField.string({
+    context: "server",
+    access: "secret",
+    optional: true,
+  }),
+};
+
+const configModuleId = "virtual:handyman/config";
+const resolvedConfigModuleId = `\0${configModuleId}`;
+
+function configModule(read: () => Record<string, unknown>): Plugin {
+  return {
+    name: "handyman-config",
+    resolveId: (id) => (id === configModuleId ? resolvedConfigModuleId : null),
+    load: (id) =>
+      id === resolvedConfigModuleId
+        ? Object.entries(read())
+            .map(
+              ([name, value]) =>
+                `export const ${name} = ${JSON.stringify(value)};`,
+            )
+            .join("\n")
+        : null,
+  };
+}
+
+function reloadConfigModule(server: ViteDevServer): void {
+  for (const environment of Object.values(server.environments)) {
+    const module = environment.moduleGraph.getModuleById(
+      resolvedConfigModuleId,
+    );
+    if (module) void environment.reloadModule(module);
+  }
 }
 
 function variantCookieMiddleware(

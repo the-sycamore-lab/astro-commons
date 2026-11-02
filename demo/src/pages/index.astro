@@ -8,7 +8,7 @@ import {
   MembershipSection,
   ProcessSection,
 } from "@sycamore/handyman";
-import { getSite } from "@sycamore/handyman/data";
+import { hasPage } from "@sycamore/handyman/data";
 
 import {
   CtaSection,
@@ -19,7 +19,9 @@ import {
 } from "../config/variants";
 import Layout from "../layouts/layout.astro";
 
-const site = await getSite();
+const showSpecials = hasPage("/specials");
+const showAreas = hasPage("/service-areas");
+const showFaq = hasPage("/faq");
 ---
 
 <Layout>
@@ -32,11 +34,11 @@ const site = await getSite();
   />
   <GuaranteesSection />
   <ReviewsSection />
-  {site.pages.specials && <CouponsSection />}
+  {showSpecials && <CouponsSection />}
   <CtaSection />
   <ProcessSection />
   <MembershipSection />
   <FinancingSection />
-  {site.pages.serviceAreas && <AreasListSection showMap={false} />}
-  {site.pages.faq && <FaqSection homeOnly />}
+  {showAreas && <AreasListSection showMap={false} />}
+  {showFaq && <FaqSection homeOnly />}
 </Layout>

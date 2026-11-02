@@ -1,6 +1,6 @@
 ---
 /** Service-area list with optional map. */
-import { fill, getCompany, getEntries, getSite } from "../../content/queries";
+import { fill, getCompany, getCopy, getEntries } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const company = await getCompany();
-const { copy } = await getSite();
+const copy = await getCopy();
 const city = company.contact.address?.city;
 const {
   title = city

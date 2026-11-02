@@ -2,10 +2,12 @@
 /**
  * Service request form. Fields follow what the researched sites ask for.
  * `compact` drops address, scheduling and consent fields for hero/sidebar use.
- * Posts to Web3Forms when site.web3formsKey is set, which emails the request
+ * Posts to Web3Forms when the WEB3FORMS_KEY env variable is set, which emails the request
  * and redirects to the client's /thanks page. Falls back to mailto.
  */
-import { getCompany, getEntries, getSite } from "../../content/queries";
+import { getSecret } from "astro:env/server";
+
+import { getCompany, getEntries } from "../../content/queries";
 
 interface Props {
   compact?: boolean;
@@ -20,11 +22,10 @@ const {
   class: className = "",
 } = Astro.props;
 const company = await getCompany();
-const site = await getSite();
 const services = (await getEntries("services")).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const web3formsKey = site.web3formsKey;
+const web3formsKey = getSecret("WEB3FORMS_KEY");
 const action = web3formsKey
   ? "https://api.web3forms.com/submit"
   : `mailto:${company.contact.email}`;

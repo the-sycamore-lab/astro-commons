@@ -5,30 +5,23 @@
  * `footer` slots with the variants picked in src/config/variants.ts.
  *
  * Expects the client's layout to import its global.css (which imports the
- * library's styles.css), and the brand font registered as `--font-brand`
- * (the handyman() integration does this).
+ * library's styles.css and a theme), and the brand font registered as
+ * `--font-brand` (the handyman() integration does this).
  */
 import { Font } from "astro:assets";
 
-import { getCompany, getSite } from "../../content/queries";
+import { colorMode } from "../../build-config";
+import { getCompany } from "../../content/queries";
 import ColorModeScript from "../ui/color-mode-script.astro";
 
 interface Props {
   title?: string;
   description?: string;
-  /** Override the site theme for one page (used by /variants). */
-  theme?: string;
   /** Hide header/footer chrome (used by /variants). */
   bare?: boolean;
 }
 const company = await getCompany();
-const site = await getSite();
-const {
-  title,
-  description = company.description,
-  theme = site.theme,
-  bare = false,
-} = Astro.props;
+const { title, description = company.description, bare = false } = Astro.props;
 const fullTitle = title
   ? `${title} | ${company.name}`
   : company.tagline
@@ -64,12 +57,7 @@ const localBusiness = {
 ---
 
 <!doctype html>
-<html
-  lang="en"
-  data-theme={theme}
-  data-brand={theme}
-  data-mode-default={site.colorMode.default}
->
+<html lang="en" data-mode-default={colorMode.default}>
   <head>
     <meta charset="utf-8" />
     <ColorModeScript />

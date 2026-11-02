@@ -1,9 +1,9 @@
 ---
 /** How a service call works. Real sequence, so steps are numbered. */
-import { getSite } from "../../content/queries";
+import { getCopy } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
 
-const { copy } = await getSite();
+const copy = await getCopy();
 const steps = copy.processSteps.map((step, index) => ({
   ...step,
   number: index + 1,

@@ -86,8 +86,8 @@ export const companySchema = z.object({
 const step = z.object({ title: z.string(), body: z.string() });
 
 /**
- * Wording that depends on the trade. Defaults are trade-neutral; a trade layer
- * or the client's site.yaml replaces them. `{city}` and `{name}` are filled in
+ * Wording that depends on the trade. Lives in src/content/copy.yaml. Defaults
+ * are trade-neutral; a trade layer or the client's copy.yaml replaces them. `{city}` and `{name}` are filled in
  * from company.yaml. Keys ending in `NoCity` are used when no city is set.
  */
 export const copySchema = z.object({
@@ -154,48 +154,10 @@ export const copySchema = z.object({
   servicesCategoriesTitle: z.string().default("Our services"),
 });
 
-/** How this build presents the business. Lives in src/content/site.yaml. */
-export const siteSchema = z.object({
-  /** daisyUI theme from the library's styles.css (livery, copper, clearwater) or one the client adds. */
-  theme: z.string().default("livery"),
-  /**
-   * Light/dark mode. `default: system` follows the visitor's OS setting.
-   * `toggle` shows a light/dark button in the header; the choice is remembered.
-   */
-  colorMode: z
-    .object({
-      default: z.enum(["system", "light", "dark"]).default("system"),
-      toggle: z.boolean().default(true),
-    })
-    .prefault({}),
-  /** Switch whole pages on or off. Nav links and internal CTAs follow these. */
-  pages: z
-    .object({
-      services: z.boolean().default(true),
-      serviceAreas: z.boolean().default(true),
-      about: z.boolean().default(true),
-      reviews: z.boolean().default(true),
-      specials: z.boolean().default(true),
-      faq: z.boolean().default(true),
-      contact: z.boolean().default(true),
-    })
-    .prefault({}),
-  /** Switch smaller features on or off. */
-  features: z
-    .object({
-      mobileCallBar: z.boolean().default(true),
-      textUs: z.boolean().default(true),
-      quoteForm: z.boolean().default(true),
-    })
-    .prefault({}),
-  /**
-   * Web3Forms access key (free at https://web3forms.com, created with the client's email).
-   * Requests are emailed straight to that inbox. Empty = mailto fallback.
-   */
-  web3formsKey: z.string().optional(),
-  /** Display order of service categories. Categories not listed sort last. */
-  serviceCategories: z.array(z.string()).default([]),
-  copy: copySchema.prefault({}),
+/** Display order of service categories. Lives in src/content/services/categories.yaml. */
+export const serviceCategoriesSchema = z.object({
+  /** Categories not listed sort last. */
+  order: z.array(z.string()).default([]),
 });
 
 export const serviceSchema = z.object({
@@ -253,8 +215,8 @@ export const specialSchema = z.object({
 });
 
 export type Company = z.output<typeof companySchema>;
-export type Site = z.output<typeof siteSchema>;
 export type Copy = z.output<typeof copySchema>;
+export type ServiceCategories = z.output<typeof serviceCategoriesSchema>;
 export type ServiceData = z.output<typeof serviceSchema>;
 export type AreaData = z.output<typeof areaSchema>;
 export type ReviewData = z.output<typeof reviewSchema>;

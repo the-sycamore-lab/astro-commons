@@ -1,9 +1,9 @@
 ---
 /** Footer variant: one band with phone, nav and legal. For smaller outfits with few pages. */
-import { getCompany, getSite } from "../../content/queries";
+import { getCompany, getNav } from "../../content/queries";
 import Logo from "../ui/logo.astro";
 const company = await getCompany();
-const { nav } = await getSite();
+const nav = getNav();
 const details = [
   company.addressLines.join(", "),
   company.credentials?.license,

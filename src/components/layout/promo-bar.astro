@@ -2,15 +2,14 @@
 /**
  * Promo bar: a strip that pushes the top offer (first entry in
  * src/content/specials.yaml). Renders nothing when there are no specials or
- * the specials page is off. Place it above the header in the client's layout.
+ * the project has no /specials page. Place it above the header in the client's layout.
  * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
  */
-import { getEntries, getSite } from "../../content/queries";
+import { getEntries, hasPage } from "../../content/queries";
 
-const site = await getSite();
 const [offer] = await getEntries("specials");
 const promo =
-  offer && site.pages.specials
+  offer && hasPage("/specials")
     ? `${offer.data.amount} ${offer.data.title.toLowerCase()}.`
     : undefined;
 ---

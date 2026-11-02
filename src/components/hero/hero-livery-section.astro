@@ -3,7 +3,7 @@
  * Hero variant: "Livery". The phone number is the headline, set like the
  * lettering on the side of a service van. Best when calls are the main goal.
  */
-import { getCompany, getSite } from "../../content/queries";
+import { getCompany, getCopy } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import Stars from "../ui/stars.astro";
 
@@ -12,7 +12,7 @@ interface Props {
 }
 
 const company = await getCompany();
-const { copy } = await getSite();
+const copy = await getCopy();
 const { title = copy.heroLiveryTitle } = Astro.props;
 const { rating, reviewCount } = company.stats ?? {};
 const city = company.contact.address?.city;
@@ -73,7 +73,7 @@ const reviewCountText =
     transition: color 0.15s;
   }
   /* Dark mode: the bright primary is tuned for text on dark; deepen it for a large surface */
-  :global([data-mode="dark"]) .hero-livery {
+  :global([data-theme="dark"]) .hero-livery {
     background: color-mix(
       in oklab,
       var(--color-primary) 38%,

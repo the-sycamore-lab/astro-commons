@@ -4,14 +4,12 @@ import {
   ReviewButton,
   ReviewsGridSection,
 } from "@sycamore/handyman";
-import { getCompany, getSite } from "@sycamore/handyman/data";
+import { getCompany } from "@sycamore/handyman/data";
 
 import { CtaSection } from "../config/variants";
 import Layout from "../layouts/layout.astro";
 
 const company = await getCompany();
-const site = await getSite();
-if (!site.pages.reviews) return Astro.redirect("/");
 const { rating, reviewCount } = company.stats ?? {};
 const reviewCountPhrase =
   reviewCount != null ? ` from ${reviewCount.toLocaleString()} reviews` : "";

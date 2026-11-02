@@ -1,17 +1,18 @@
 ---
 /** Services variant: one column per category, each listing linked services (Len The Plumber pattern). */
 import type { Service, ServicesProps } from "../../content/queries";
-import { getSite, loadServices } from "../../content/queries";
+import {
+  getCopy,
+  getServiceCategoryOrder,
+  loadServices,
+} from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
-const site = await getSite();
-const {
-  title = site.copy.servicesCategoriesTitle,
-  intro,
-  ...query
-} = Astro.props;
+const copy = await getCopy();
+const categoryOrder = await getServiceCategoryOrder();
+const { title = copy.servicesCategoriesTitle, intro, ...query } = Astro.props;
 const services = await loadServices(query);
 const servicesByCategory = new Map<string, Service[]>();
 for (const service of services)
@@ -31,7 +32,7 @@ const categories = [...servicesByCategory]
   }));
 
 function categoryRank(name: string): number {
-  const index = site.serviceCategories.indexOf(name);
+  const index = categoryOrder.indexOf(name);
   return index === -1 ? Infinity : index;
 }
 ---

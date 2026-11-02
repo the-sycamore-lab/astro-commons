@@ -4,14 +4,12 @@ import {
   PageHeader,
   ProcessSection,
 } from "@sycamore/handyman";
-import { getCompany, getSite } from "@sycamore/handyman/data";
+import { getCompany } from "@sycamore/handyman/data";
 
 import { CtaSection, ServicesSection } from "../../config/variants";
 import Layout from "../../layouts/layout.astro";
 
 const company = await getCompany();
-const site = await getSite();
-if (!site.pages.services) return Astro.redirect("/");
 const description = `Every plumbing service ${company.name} offers, with starting prices.`;
 ---
 

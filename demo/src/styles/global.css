@@ -1,5 +1,8 @@
 /*
- * Tailwind, daisyUI and the library's themes. Add client-only themes below
- * with `@plugin "daisyui/theme" { name: "…"; … }` and pick one in site.yaml.
+ * Tailwind, daisyUI and one of the library's themes (livery, copper,
+ * clearwater). For a client-only theme, replace the theme import with two
+ * `@plugin "daisyui/theme"` blocks named "light" and "dark", copied from one
+ * of the library's theme files.
  */
 @import "@sycamore/handyman/styles.css";
+@import "@sycamore/handyman/themes/livery.css";

@@ -4,7 +4,7 @@ import type { ReviewsProps } from "../../content/queries";
 import {
   formatDate,
   getCompany,
-  getSite,
+  hasPage,
   loadReviews,
 } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
@@ -14,7 +14,7 @@ type Props = ReviewsProps;
 
 const { title = "What neighbors say", ...query } = Astro.props;
 const company = await getCompany();
-const site = await getSite();
+const showMoreLink = hasPage("/reviews");
 const reviews = (await loadReviews(query)).map((review) => ({
   ...review.data,
   servicePrefix: review.data.service && `${review.data.service}, `,
@@ -58,7 +58,7 @@ function summarizeRating(
         </figure>
       ))}
     </div>
-    {site.pages.reviews && (
+    {showMoreLink && (
       <p>
         <a href="/reviews" class="link font-semibold">
           Read more reviews

@@ -1,11 +1,11 @@
 ---
 /** CTA variant: two panels, "it's urgent" (call) vs "it can wait" (book). */
-import { getCompany, getSite } from "../../content/queries";
+import { getCompany, getCopy } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import CallButton from "../ui/call-button.astro";
 
 const company = await getCompany();
-const { copy } = await getSite();
+const copy = await getCopy();
 
 const emergencyNote = company.emergency?.note
   ? ` ${company.emergency.note}`
