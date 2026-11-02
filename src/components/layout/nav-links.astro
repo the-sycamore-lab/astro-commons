@@ -1,10 +1,12 @@
 ---
-import { getNav } from "../../content/queries";
+import { getNav, getUi } from "../../content/queries";
 interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
-const nav = getNav();
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const nav = await getNav(locale);
 const path = Astro.url.pathname;
 const links = nav.map((item) => {
   const active = path === item.href || path.startsWith(item.href + "/");
@@ -12,7 +14,7 @@ const links = nav.map((item) => {
 });
 ---
 
-<nav aria-label="Main" class:list={["hidden xl:block", className]}>
+<nav aria-label={ui.navMain} class:list={["hidden xl:block", className]}>
   <ul class="flex items-center gap-1">
     {links.map((item) => (
       <li>

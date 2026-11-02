@@ -1,11 +1,16 @@
 ---
+import { getUi } from "../../content/queries";
+import { format, formatNumber } from "../../i18n/format";
+
 interface Props {
   rating: number;
   class?: string;
 }
 const { rating, class: className = "" } = Astro.props;
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
 const filledStarCount = Math.round(rating);
-const label = `${rating} out of 5 stars`;
+const label = format(ui.starsLabel, { rating: formatNumber(rating, locale) });
 const starFills = [1, 2, 3, 4, 5].map((position) =>
   position <= filledStarCount ? "currentColor" : "none",
 );

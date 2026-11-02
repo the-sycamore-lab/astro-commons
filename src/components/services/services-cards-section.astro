@@ -1,16 +1,24 @@
 ---
 /** Services variant: icon cards with a short summary and starting price. */
 import type { ServicesProps } from "../../content/queries";
-import { loadServices } from "../../content/queries";
+import { getUi, loadServices } from "../../content/queries";
+import { format } from "../../i18n/format";
+import { localizePath } from "../../i18n/routing";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
-const { title = "What we fix", intro, ...query } = Astro.props;
-const services = (await loadServices(query)).map((service) => ({
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const { title = ui.servicesTitle, intro, ...query } = Astro.props;
+const services = (await loadServices(query, locale)).map((service) => ({
   ...service.data,
-  href: `/services/${service.id}`,
+  href: localizePath(`/services/${service.id}`, locale),
+  priceLabel:
+    service.data.priceFrom &&
+    format(ui.priceFrom, { price: service.data.priceFrom }),
 }));
+const servicesHref = localizePath("/services", locale);
 ---
 
 <section class="section">
@@ -28,16 +36,16 @@ const services = (await loadServices(query)).map((service) => ({
               {service.title}
             </h3>
             <p class="mt-2 flex-1 text-base-content/75">{service.summary}</p>
-            {service.priceFrom && (
-              <p class="mt-4 text-sm font-semibold">From {service.priceFrom}</p>
+            {service.priceLabel && (
+              <p class="mt-4 text-sm font-semibold">{service.priceLabel}</p>
             )}
           </a>
         </li>
       ))}
     </ul>
     <p class="mt-8">
-      <a href="/services" class="link font-semibold">
-        See all services
+      <a href={servicesHref} class="link font-semibold">
+        {ui.servicesSeeAll}
       </a>
     </p>
   </div>

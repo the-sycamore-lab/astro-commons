@@ -6,14 +6,16 @@ import {
   getServiceCategoryOrder,
   loadServices,
 } from "../../content/queries";
+import { localizePath } from "../../i18n/routing";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
-const copy = await getCopy();
-const categoryOrder = await getServiceCategoryOrder();
+const locale = Astro.currentLocale;
+const copy = await getCopy(locale);
+const categoryOrder = await getServiceCategoryOrder(locale);
 const { title = copy.servicesCategoriesTitle, intro, ...query } = Astro.props;
-const services = await loadServices(query);
+const services = await loadServices(query, locale);
 const servicesByCategory = new Map<string, Service[]>();
 for (const service of services)
   servicesByCategory.set(service.data.category, [
@@ -27,7 +29,7 @@ const categories = [...servicesByCategory]
     icon: items[0].data.icon,
     services: items.map((service) => ({
       title: service.data.title,
-      href: `/services/${service.id}`,
+      href: localizePath(`/services/${service.id}`, locale),
     })),
   }));
 

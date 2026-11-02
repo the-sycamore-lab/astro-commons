@@ -1,24 +1,34 @@
 ---
 /** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
 import type { ReviewsProps } from "../../content/queries";
-import { getCompany, loadReviews } from "../../content/queries";
+import { getCompany, getUi, loadReviews } from "../../content/queries";
+import { format, formatNumber } from "../../i18n/format";
 import Stars from "../ui/stars.astro";
 
 type Props = ReviewsProps;
 
-const { title = "Rated by the people we’ve worked for", ...query } =
-  Astro.props;
-const company = await getCompany();
-const reviews = await loadReviews({ featuredOnly: true, ...query });
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const { title = ui.reviewsSpotlightTitle, ...query } = Astro.props;
+const company = await getCompany(locale);
+const reviews = await loadReviews({ featuredOnly: true, ...query }, locale);
 const [leadReview, ...otherReviews] = reviews;
 const secondaryReviews = otherReviews.slice(0, 2);
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const showRating = rating != null;
+const ratingLabel = rating != null ? formatNumber(rating, locale) : undefined;
 const showReviewCount = reviewCount != null;
-const reviewCountLabel = reviewCount?.toLocaleString();
-const reviewSourceSuffix = reviewSource && ` on ${reviewSource}`;
+const reviewCountLabel = [
+  reviewCount != null &&
+    format(ui.reviewCount, { count: formatNumber(reviewCount, locale) }),
+  reviewSource && format(ui.onSource, { source: reviewSource }),
+]
+  .filter(Boolean)
+  .join(" ");
 const googleUrl = company.social?.google;
-const googleSourceName = reviewSource ?? "Google";
+const readOnLabel = format(ui.reviewsReadOn, {
+  source: reviewSource ?? "Google",
+});
 ---
 
 <section class="section">
@@ -27,19 +37,16 @@ const googleSourceName = reviewSource ?? "Google";
       <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
       {showRating && (
         <>
-          <p class="mt-6 font-display text-7xl text-primary">{rating}</p>
+          <p class="mt-6 font-display text-7xl text-primary">{ratingLabel}</p>
           <Stars rating={rating} class="mt-2" />
         </>
       )}
       {showReviewCount && (
-        <p class="mt-2 text-base-content/75">
-          {reviewCountLabel} reviews
-          {reviewSourceSuffix}
-        </p>
+        <p class="mt-2 text-base-content/75">{reviewCountLabel}</p>
       )}
       {googleUrl && (
         <a href={googleUrl} class="btn btn-outline mt-6" rel="noopener">
-          Read them on {googleSourceName}
+          {readOnLabel}
         </a>
       )}
     </div>

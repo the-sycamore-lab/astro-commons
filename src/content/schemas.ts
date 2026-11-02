@@ -2,11 +2,15 @@
  * Data shapes for every collection the library reads. A child layer (e.g. a
  * plumbing library) or a client can `.extend()` these, and can change a
  * default with `.default()` so clients no longer have to fill a field in.
+ * Copy and UI wording is the exception: its defaults live in the locale packs
+ * in src/i18n/, so they can differ per language.
  *
  * Optional fields (`.optional()`) can be left out; every element that shows
  * them is then left out too, along with any label or sentence built around them.
  */
 import { z } from "astro/zod";
+
+import { en } from "../i18n/en";
 
 const address = z.object({
   street: z.string().optional(),
@@ -86,73 +90,53 @@ export const companySchema = z.object({
 const step = z.object({ title: z.string(), body: z.string() });
 
 /**
- * Wording that depends on the trade. Lives in src/content/copy.yaml. Defaults
- * are trade-neutral; a trade layer or the client's copy.yaml replaces them. `{city}` and `{name}` are filled in
- * from company.yaml. Keys ending in `NoCity` are used when no city is set.
+ * Wording that depends on the trade. Lives in src/content/copy.yaml (and
+ * src/content/<locale>/copy.yaml per extra locale). Every key can be left out:
+ * the trade-neutral wording in the library's locale packs (src/i18n/) fills it
+ * in. `{city}` and `{name}` are filled in from company.yaml. Keys ending in
+ * `NoCity` are used when no city is set.
  */
 export const copySchema = z.object({
-  heroFormTitle: z
-    .string()
-    .default("Done right, priced up front, finished today."),
-  heroFormRequestTitle: z.string().default("Request a visit"),
-  heroLiveryTitle: z
-    .string()
-    .default("Something broken? A licensed pro can be at your door today."),
-  heroPickerTitle: z
-    .string()
-    .default("Tell us what’s wrong. We’ll send the right person."),
-  heroPickerPhotoAlt: z
-    .string()
-    .default("{name} technician at a customer’s front door"),
-  ctaEmergencyTitle: z.string().default("Something urgent? Call now."),
-  ctaSplitEmergencyBody: z
-    .string()
-    .default("Something broken that can’t wait until tomorrow."),
-  ctaSplitBookBody: z
-    .string()
-    .default(
-      "Pick a time that suits you. We’ll confirm by text and send a photo of your technician before they arrive.",
-    ),
+  heroFormTitle: z.string().optional(),
+  heroFormRequestTitle: z.string().optional(),
+  heroLiveryTitle: z.string().optional(),
+  heroPickerTitle: z.string().optional(),
+  heroPickerPhotoAlt: z.string().optional(),
+  /** Describes the shot for the hero photo placeholder until a photo is set. */
+  heroPickerPhotoBrief: z.string().optional(),
+  ctaEmergencyTitle: z.string().optional(),
+  /** CtaEmergencySection's title when emergency service is off. */
+  ctaReadyTitle: z.string().optional(),
+  /** CtaEmergencySection's text when emergency service is off. */
+  ctaReadyBody: z.string().optional(),
+  ctaSplitEmergencyBody: z.string().optional(),
+  ctaSplitBookBody: z.string().optional(),
   /** Plural noun phrase for the people on staff, e.g. "licensed plumbers". */
-  staff: z.string().default("licensed technicians"),
-  areasTitle: z.string().default("Serving {city} and nearby"),
-  areasTitleNoCity: z.string().default("Serving the whole area"),
-  guaranteesIntro: z
-    .string()
-    .default(
-      "Every job, every technician. If we don’t keep one of these, tell us and we’ll make it right.",
-    ),
-  guaranteesPhotoAlt: z
-    .string()
-    .default("Technician laying a drop cloth before starting work"),
-  guaranteesPhotoBrief: z
-    .string()
-    .default("Technician in shoe covers laying a drop cloth indoors"),
-  membershipBody: z
-    .string()
-    .default(
-      "Catch small problems before they turn into big repairs. One yearly visit, and you skip the line whenever something goes wrong.",
-    ),
-  processSteps: z.array(step).default([
-    {
-      title: "Call or book online",
-      body: "A real person answers. We give you a two-hour arrival window.",
-    },
-    {
-      title: "We text when we’re on the way",
-      body: "With your technician’s name and photo, so you know who’s at the door.",
-    },
-    {
-      title: "You approve the price",
-      body: "Your technician diagnoses the problem and shows you options with flat-rate prices.",
-    },
-    {
-      title: "Fixed, cleaned up, guaranteed",
-      body: "We test the work, clean up, and back it with a written warranty.",
-    },
-  ]),
-  servicesCategoriesTitle: z.string().default("Our services"),
+  staff: z.string().optional(),
+  areasTitle: z.string().optional(),
+  areasTitleNoCity: z.string().optional(),
+  guaranteesIntro: z.string().optional(),
+  guaranteesPhotoAlt: z.string().optional(),
+  guaranteesPhotoBrief: z.string().optional(),
+  membershipBody: z.string().optional(),
+  processSteps: z.array(step).optional(),
+  servicesCategoriesTitle: z.string().optional(),
 });
+
+/**
+ * Interface wording (labels, headings, button text) the library's components
+ * use. Lives in src/content/ui.yaml (and src/content/<locale>/ui.yaml); most
+ * sites leave it out. Each key's description shows its English wording.
+ * Placeholders such as `{phone}` are filled in by the component.
+ */
+export const uiSchema = z.object(
+  Object.fromEntries(
+    Object.entries(en.ui).map(([key, wording]) => [
+      key,
+      z.string().optional().describe(wording),
+    ]),
+  ) as Record<keyof typeof en.ui, z.ZodOptional<z.ZodString>>,
+);
 
 /** Display order of service categories. Lives in src/content/services/categories.yaml. */
 export const serviceCategoriesSchema = z.object({
@@ -216,6 +200,7 @@ export const specialSchema = z.object({
 
 export type Company = z.output<typeof companySchema>;
 export type Copy = z.output<typeof copySchema>;
+export type Ui = z.output<typeof uiSchema>;
 export type ServiceCategories = z.output<typeof serviceCategoriesSchema>;
 export type ServiceData = z.output<typeof serviceSchema>;
 export type AreaData = z.output<typeof areaSchema>;

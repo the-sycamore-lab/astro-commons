@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Spanish offers, matched to ../specials.yaml by `id`.
+
+- id: s1
+  amount: $50 de descuento
+  title: En cualquier reparación de más de $300
+  details: Un cupón por visita. Menciónelo al reservar.
+  expires: 31 dic 2026
+
+- id: s2
+  amount: $200 de descuento
+  title: En el cambio de calentador de agua
+  details: De tanque o sin tanque, instalado por Fairwater.
+  expires: 31 dic 2026
+
+- id: s3
+  amount: $99
+  title: Limpieza del desagüe principal
+  details: Un registro accesible. Inspección con cámara disponible como extra.
+  expires: 30 nov 2026
+
+- id: s4
+  amount: 10% de descuento
+  title: Personas mayores, militares y personal de emergencias
+  details: Todos los días, en cualquier servicio. No se combina con otras ofertas.

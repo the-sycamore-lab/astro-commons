@@ -1,0 +1,49 @@
+# Spanish wording for company.yaml. Only what reads differently in Spanish is
+# here; every other field (phone, address, stats…) comes from ../company.yaml.
+# No editor schema: it would flag the fields this file leaves out.
+
+tagline: Plomeros familiares al servicio de Columbus desde 1987
+description: Plomeros con licencia en Columbus para fugas, desagües, calentadores de agua y cambio de tuberías. Precios por adelantado, servicio el mismo día y emergencias 24/7.
+
+hours:
+  - days: Lun–Vie
+    time: 7am–7pm
+  - days: Sáb
+    time: 8am–4pm
+  - days: Dom
+    time: Solo emergencias
+
+emergency:
+  label: Servicio de emergencia 24/7
+  note: Un plomero con licencia contesta el teléfono, de día o de noche.
+
+credentials:
+  license: "Lic. de Ohio #PL.48213"
+  insured: Totalmente asegurados, responsabilidad civil de $2M
+
+stats:
+  jobsCompleted: Más de 62,000
+
+guarantees:
+  - title: Precio antes de empezar
+    body: Usted aprueba un precio fijo por escrito antes de cualquier trabajo. Sin cobro por hora.
+  - title: Garantía de 2 años en la mano de obra
+    body: Si nuestra reparación falla en dos años, volvemos y la arreglamos gratis.
+  - title: Puntuales o $50 de descuento
+    body: Le damos una ventana de dos horas y le llamamos cuando vamos en camino.
+  - title: Promesa de hogar limpio
+    body: Cubrezapatos, lonas protectoras, y nos llevamos las piezas viejas.
+
+financing:
+  headline: Financiamiento desde 0% APR
+  body: Pague un calentador de agua, un cambio de tuberías o una línea de drenaje en 12 a 60 meses. Aprobación en minutos, y consultar no afecta su historial de crédito.
+
+membership:
+  name: Club de Cuidado Fairwater
+  price: $14.95/mes
+  perks:
+    - Inspección anual de plomería de toda la casa
+    - Lavado anual del calentador de agua
+    - 15% de descuento en todas las reparaciones
+    - Prioridad en la agenda, sin cargos por horas extra
+    - Sin cargo por visita de servicio

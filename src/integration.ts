@@ -4,14 +4,16 @@
  *   integrations: [handyman()]
  *
  * It adds Tailwind, the sitemap (without the quote form's /thanks page) and the
- * brand font, declares the WEB3FORMS_KEY env variable, and hands its options and
- * the project's page routes to components through "virtual:handyman/config". In
+ * brand font, declares the WEB3FORMS_KEY env variable, and hands its options,
+ * the project's `i18n` locales and its page routes to components through
+ * "virtual:handyman/config". In
  * dev it also passes the variant switcher's cookies to pages. Pages are
  * prerendered, so Astro hides request headers from them even in dev; `locals`
  * set on the raw request (the hook adapters use) still gets through.
  */
 import type { ServerResponse } from "node:http";
 
+import type { SitemapOptions } from "@astrojs/sitemap";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroIntegration, AstroUserConfig, FontProvider } from "astro";
@@ -19,6 +21,8 @@ import { envField, fontProviders } from "astro/config";
 import type { Connect, Plugin, ViteDevServer } from "vite";
 
 import { cookiePrefix } from "./components/dev/cookie-prefix";
+import type { I18nConfig } from "./i18n/config";
+import { readI18nConfig } from "./i18n/config";
 
 /** A font family as registered in `fonts`, typed by its provider's options. */
 type FontFamily<TProvider extends FontProvider = FontProvider> = NonNullable<
@@ -77,12 +81,13 @@ export function handyman<TProvider extends FontProvider>({
   return {
     name: "@sycamore/handyman",
     hooks: {
-      "astro:config:setup": ({ config, updateConfig }) =>
-        void updateConfig({
+      "astro:config:setup": ({ config, updateConfig }) => {
+        const i18n = readI18nConfig(config.i18n);
+        updateConfig({
           vite: {
             plugins: [
               tailwindcss(),
-              configModule(() => ({ colorMode, pagePaths })),
+              configModule(() => ({ colorMode, i18n, pagePaths })),
             ],
           },
           env: { schema: envSchema },
@@ -92,10 +97,12 @@ export function handyman<TProvider extends FontProvider>({
               : brandFonts(font, config.fonts),
           integrations: [
             sitemap({
-              filter: (page) => new URL(page).pathname !== "/thanks/",
+              filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
+              i18n: sitemapI18n(i18n),
             }),
           ],
-        }),
+        });
+      },
       // Runs again in dev whenever a page file is added or deleted.
       "astro:routes:resolved": ({ routes }) => {
         pagePaths = routes
@@ -125,6 +132,18 @@ function brandFonts<TProvider extends FontProvider>(
   return font && !registered
     ? [{ ...font, cssVariable: brandFontVariable } as FontFamily<TProvider>]
     : [];
+}
+
+/** hreflang links in the sitemap, for sites with more than one locale. */
+function sitemapI18n({
+  defaultLocale,
+  locales,
+}: I18nConfig): NonNullable<SitemapOptions>["i18n"] {
+  if (locales.length < 2) return undefined;
+  return {
+    defaultLocale,
+    locales: Object.fromEntries(locales.map((locale) => [locale, locale])),
+  };
 }
 
 /** Web3Forms access key; the quote form falls back to mailto without it. */

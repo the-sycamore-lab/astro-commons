@@ -1,44 +1,54 @@
 ---
 /** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
-import { getCompany, getCopy } from "../../content/queries";
+import { getCompany, getCopy, getUi } from "../../content/queries";
+import { format, formatNumber } from "../../i18n/format";
+import { resolveLocale } from "../../i18n/routing";
 
-const company = await getCompany();
-const copy = await getCopy();
+const locale = resolveLocale(Astro.currentLocale);
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
 const { rating, reviewCount, jobsCompleted, technicians } = company.stats ?? {};
 const { license, insured } = company.credentials ?? {};
 const affiliations = company.affiliations ?? [];
 const figures = [
-  company.founded && { value: String(company.founded), label: "Year founded" },
-  jobsCompleted && { value: jobsCompleted, label: "Jobs completed" },
+  company.founded && {
+    value: String(company.founded),
+    label: ui.ledgerFounded,
+  },
+  jobsCompleted && { value: jobsCompleted, label: ui.ledgerJobs },
   technicians && {
     value: String(technicians),
-    label: `${capitalize(copy.staff)} on staff`,
+    label: capitalize(format(ui.ledgerStaff, { staff: copy.staff })),
   },
   rating && {
-    value: `${rating}/5`,
+    value: `${formatNumber(rating, locale)}/5`,
     label: reviewCount
-      ? `Average of ${reviewCount.toLocaleString()} reviews`
-      : "Average rating",
+      ? format(ui.ledgerAverageOf, {
+          count: formatNumber(reviewCount, locale),
+        })
+      : ui.ledgerAverage,
   },
 ].filter(Boolean) as { value: string; label: string }[];
 const facts = [
   license && `${license}.`,
   insured && `${insured}.`,
-  affiliations.length > 0 && `Member of ${affiliations.join(", ")}.`,
+  affiliations.length > 0 &&
+    format(ui.ledgerMemberOf, { affiliations: affiliations.join(", ") }),
   company.yearsInBusiness &&
-    `Family-owned for ${company.yearsInBusiness} years.`,
+    format(ui.ledgerFamilyOwned, { years: company.yearsInBusiness }),
 ].filter(Boolean);
 const hasFigures = figures.length > 0;
 const hasFacts = facts.length > 0;
 const factsText = facts.join(" ");
 
 function capitalize(text: string): string {
-  return `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+  return `${text.charAt(0).toLocaleUpperCase(locale)}${text.slice(1)}`;
 }
 ---
 
 {(hasFigures || hasFacts) && (
-  <section class="bg-neutral text-neutral-content" aria-label="Company facts">
+  <section class="bg-neutral text-neutral-content" aria-label={ui.ledgerFacts}>
     <div class="wrap py-10">
       {hasFigures && (
         <dl class="grid grid-cols-2 gap-y-8 lg:grid-cols-4">

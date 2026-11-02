@@ -1,11 +1,13 @@
 ---
 /** CTA variant: two panels, "it's urgent" (call) vs "it can wait" (book). */
-import { getCompany, getCopy } from "../../content/queries";
+import { getCompany, getCopy, getUi } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import CallButton from "../ui/call-button.astro";
 
-const company = await getCompany();
-const copy = await getCopy();
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
 
 const emergencyNote = company.emergency?.note
   ? ` ${company.emergency.note}`
@@ -14,7 +16,7 @@ const emergencyNote = company.emergency?.note
 
 <section class="grid md:grid-cols-2">
   <div class="bg-accent px-6 py-12 text-accent-content sm:px-12">
-    <h2 class="font-display text-4xl">It’s an emergency</h2>
+    <h2 class="font-display text-4xl">{ui.ctaEmergencyTitle}</h2>
     <p class="mt-3 max-w-md text-lg opacity-90">
       {copy.ctaSplitEmergencyBody}
       {emergencyNote}
@@ -22,7 +24,7 @@ const emergencyNote = company.emergency?.note
     <CallButton class="btn-lg mt-6 border-0 bg-base-100 text-base-content" />
   </div>
   <div class="bg-primary px-6 py-12 text-primary-content sm:px-12">
-    <h2 class="font-display text-4xl">It can wait a day or two</h2>
+    <h2 class="font-display text-4xl">{ui.ctaWaitTitle}</h2>
     <p class="mt-3 max-w-md text-lg opacity-90">{copy.ctaSplitBookBody}</p>
     <BookButton class="btn-secondary btn-lg mt-6" />
   </div>

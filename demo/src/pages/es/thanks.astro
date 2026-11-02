@@ -1,0 +1,20 @@
+---
+/** Where the Spanish quote form lands after Web3Forms emails the request. */
+import { MessageSection } from "@sycamore/handyman";
+
+import Layout from "../../layouts/layout.astro";
+---
+
+<Layout title="Solicitud recibida">
+  <meta name="robots" content="noindex" slot="head" />
+  <MessageSection
+    title="Gracias, recibimos su solicitud"
+    homeLinkLabel="Volver a la página de inicio"
+  >
+    <p>
+      Le devolvemos la llamada en menos de 15 minutos en horario de atención
+      para confirmar un horario. Si entra agua por el techo, no nos espere:
+      llame ahora.
+    </p>
+  </MessageSection>
+</Layout>

@@ -1,18 +1,25 @@
 ---
 /** Team grid from src/content/team.yaml. */
-import { getEntries } from "../../content/queries";
+import { getEntries, getUi } from "../../content/queries";
+import { format } from "../../i18n/format";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
-const team = (await getEntries("team")).map((member) => ({
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const team = (await getEntries("team", locale)).map((member) => ({
   ...member.data,
-  brief: `Portrait of ${member.data.name}`,
+  brief: format(ui.teamPortrait, { name: member.data.name }),
+  roleSince: format(ui.teamSince, {
+    role: member.data.role,
+    year: member.data.since,
+  }),
 }));
 ---
 
 <section class="section bg-base-200">
   <div class="wrap">
-    <SectionHeading title="The people you’ll talk to" />
+    <SectionHeading title={ui.teamTitle} />
     <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {team.map((member) => (
         <li>
@@ -23,9 +30,7 @@ const team = (await getEntries("team")).map((member) => ({
             class="aspect-square w-full rounded-box"
           />
           <h3 class="mt-4 text-xl font-semibold">{member.name}</h3>
-          <p class="text-primary">
-            {member.role}, since {member.since}
-          </p>
+          <p class="text-primary">{member.roleSince}</p>
           <p class="mt-2 text-base-content/75">{member.bio}</p>
         </li>
       ))}

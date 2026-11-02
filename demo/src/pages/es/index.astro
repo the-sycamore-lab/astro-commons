@@ -1,0 +1,41 @@
+---
+import {
+  CouponsSection,
+  FaqSection,
+  FinancingSection,
+  GuaranteesSection,
+  MembershipSection,
+  ProcessSection,
+} from "@sycamore/handyman";
+import { hasPage } from "@sycamore/handyman/data";
+
+import {
+  CtaSection,
+  HeroSection,
+  ReviewsSection,
+  ServicesSection,
+  TrustSection,
+} from "../../config/variants";
+import Layout from "../../layouts/layout.astro";
+
+const showSpecials = hasPage("/specials", "es");
+const showFaq = hasPage("/faq", "es");
+---
+
+<Layout>
+  <HeroSection />
+  <TrustSection />
+  <ServicesSection
+    featuredOnly
+    title="Lo que reparamos"
+    intro="La mayoría de las reparaciones se terminan en la primera visita. Nuestras camionetas llevan las piezas para los trabajos de abajo."
+  />
+  <GuaranteesSection />
+  <ReviewsSection />
+  {showSpecials && <CouponsSection />}
+  <CtaSection />
+  <ProcessSection />
+  <MembershipSection />
+  <FinancingSection />
+  {showFaq && <FaqSection homeOnly />}
+</Layout>

@@ -3,31 +3,38 @@
  * Footer variant: four columns (company, services, areas, contact) + legal row.
  * Matches the dense footers on every researched site.
  */
-import {
-  getCompany,
-  getCopy,
-  getEntries,
-  hasPage,
-} from "../../content/queries";
+import { getCompany, getCopy, getEntries, getUi } from "../../content/queries";
+import { format } from "../../i18n/format";
+import { hasPage, localizePath } from "../../i18n/routing";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
 
-const company = await getCompany();
-const copy = await getCopy();
-const showServices = hasPage("/services");
-const showAreas = hasPage("/service-areas");
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
+const showServices = hasPage("/services", locale);
+const showAreas = hasPage("/service-areas", locale);
 
-const services = (await getEntries("services"))
+const services = (await getEntries("services", locale))
   .sort((a, b) => a.data.order - b.data.order)
-  .map((s) => ({ href: `/services/${s.id}`, title: s.data.title }));
-const areas = (await getEntries("areas"))
-  .slice(0, 8)
-  .map((area) => ({ href: `/service-areas/${area.id}`, name: area.data.name }));
+  .map((s) => ({
+    href: localizePath(`/services/${s.id}`, locale),
+    title: s.data.title,
+  }));
+const areas = (await getEntries("areas", locale)).slice(0, 8).map((area) => ({
+  href: localizePath(`/service-areas/${area.id}`, locale),
+  name: area.data.name,
+}));
+const areasHref = localizePath("/service-areas", locale);
+const privacyHref = localizePath("/privacy", locale);
 const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const technicians = company.stats?.technicians;
 const facts = [
-  company.yearsInBusiness && `${company.yearsInBusiness} years`,
-  technicians && `${technicians} ${copy.staff}`,
+  company.yearsInBusiness &&
+    format(ui.footerYears, { years: company.yearsInBusiness }),
+  technicians &&
+    format(ui.footerStaff, { count: technicians, staff: copy.staff }),
 ].filter(Boolean);
 const credentials = [
   company.credentials?.license,
@@ -36,7 +43,9 @@ const credentials = [
 const hours = company.hours ?? [];
 const taglineText = company.tagline ? `${company.tagline}. ` : undefined;
 const factsText =
-  facts.length > 0 ? `${facts.join(", ")}, one phone number.` : undefined;
+  facts.length > 0
+    ? format(ui.footerFacts, { facts: facts.join(", ") })
+    : undefined;
 const showIntro = Boolean(company.tagline) || facts.length > 0;
 const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;
@@ -85,7 +94,7 @@ const legalName = company.legalName ?? company.name;
     </div>
     {showServices && (
       <div>
-        <h2 class="font-display text-xl">Services</h2>
+        <h2 class="font-display text-xl">{ui.navServices}</h2>
         <ul class="mt-4 space-y-2 text-neutral-content/80">
           {services.map((s) => (
             <li>
@@ -102,7 +111,7 @@ const legalName = company.legalName ?? company.name;
     )}
     {showAreas && (
       <div>
-        <h2 class="font-display text-xl">Service areas</h2>
+        <h2 class="font-display text-xl">{ui.navServiceAreas}</h2>
         <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/80 sm:grid-cols-1">
           {areas.map((area) => (
             <li>
@@ -115,15 +124,15 @@ const legalName = company.legalName ?? company.name;
             </li>
           ))}
           <li>
-            <a class="underline" href="/service-areas">
-              All areas
+            <a class="underline" href={areasHref}>
+              {ui.footerAllAreas}
             </a>
           </li>
         </ul>
       </div>
     )}
     <div>
-      <h2 class="font-display text-xl">Get in touch</h2>
+      <h2 class="font-display text-xl">{ui.footerGetInTouch}</h2>
       <a
         href={company.contact.phoneHref}
         class="mt-4 block font-display text-3xl text-secondary"
@@ -169,17 +178,17 @@ const legalName = company.legalName ?? company.name;
   <div class="border-t border-neutral-content/15">
     <div class="wrap flex flex-col gap-2 py-5 text-sm text-neutral-content/60 sm:flex-row sm:justify-between">
       <p>
-        © {year} {legalName}. All rights reserved.
+        © {year} {legalName}. {ui.footerRights}
       </p>
       <ul class="flex gap-4">
         <li>
-          <a href="/privacy" class="hover:underline">
-            Privacy
+          <a href={privacyHref} class="hover:underline">
+            {ui.footerPrivacy}
           </a>
         </li>
         <li>
           <a href="/sitemap-index.xml" class="hover:underline">
-            Sitemap
+            {ui.footerSitemap}
           </a>
         </li>
       </ul>

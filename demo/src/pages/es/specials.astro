@@ -1,0 +1,27 @@
+---
+import {
+  CouponsSection,
+  FinancingSection,
+  MembershipSection,
+  PageHeader,
+} from "@sycamore/handyman";
+import { getCompany } from "@sycamore/handyman/data";
+
+import { CtaSection } from "../../config/variants";
+import Layout from "../../layouts/layout.astro";
+
+const company = await getCompany("es");
+const description = `Cupones y ofertas de plomería vigentes de ${company.name}.`;
+---
+
+<Layout title="Ofertas y cupones" description={description}>
+  <PageHeader
+    title="Ofertas y cupones"
+    intro="Mencione la oferta al llamar o reservar en línea. Un cupón por visita, no válido con otras ofertas."
+    crumbs={[{ label: "Ofertas" }]}
+  />
+  <CouponsSection showHeading={false} />
+  <FinancingSection />
+  <MembershipSection />
+  <CtaSection />
+</Layout>

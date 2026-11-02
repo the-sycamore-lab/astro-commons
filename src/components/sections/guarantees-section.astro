@@ -1,6 +1,6 @@
 ---
 /** Why-choose-us block built from guarantees in company.yaml. */
-import { getCompany, getCopy } from "../../content/queries";
+import { getCompany, getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
@@ -10,9 +10,11 @@ interface Props {
   image?: string;
 }
 
-const { title = "Our promises, in writing", image } = Astro.props;
-const company = await getCompany();
-const copy = await getCopy();
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const { title = ui.guaranteesTitle, image } = Astro.props;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
 const guarantees = company.guarantees ?? [];
 const hasGuarantees = guarantees.length > 0;
 ---

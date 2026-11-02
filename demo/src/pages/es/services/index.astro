@@ -1,0 +1,25 @@
+---
+import {
+  FinancingSection,
+  PageHeader,
+  ProcessSection,
+} from "@sycamore/handyman";
+import { getCompany } from "@sycamore/handyman/data";
+
+import { CtaSection, ServicesSection } from "../../../config/variants";
+import Layout from "../../../layouts/layout.astro";
+
+const company = await getCompany("es");
+const description = `Todos los servicios de plomería de ${company.name}, con precios de referencia.`;
+---
+
+<Layout title="Servicios de plomería" description={description}>
+  <PageHeader
+    title="Servicios de plomería"
+    intro="Reparaciones, cambios e instalaciones para hogares de toda la zona. Precios fijos, aprobados por usted antes de empezar."
+  />
+  <ServicesSection title="Todo lo que hacemos" />
+  <FinancingSection />
+  <ProcessSection />
+  <CtaSection />
+</Layout>

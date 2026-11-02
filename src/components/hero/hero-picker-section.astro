@@ -3,7 +3,14 @@
  * Hero variant: one question ("What do you need?") + ZIP, then on to the full
  * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
  */
-import { fill, getCompany, getCopy, getEntries } from "../../content/queries";
+import {
+  fill,
+  getCompany,
+  getCopy,
+  getEntries,
+  getUi,
+} from "../../content/queries";
+import { localizePath } from "../../i18n/routing";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
 
@@ -12,13 +19,16 @@ interface Props {
   image?: string;
 }
 
-const company = await getCompany();
-const copy = await getCopy();
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
 const { title = copy.heroPickerTitle, image } = Astro.props;
-const services = (await getEntries("services")).sort(
+const services = (await getEntries("services", locale)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const photoAlt = fill(copy.heroPickerPhotoAlt, company);
+const contactHref = localizePath("/contact", locale);
 ---
 
 <section class="relative">
@@ -29,12 +39,12 @@ const photoAlt = fill(copy.heroPickerPhotoAlt, company);
         {company.description}
       </p>
       <form
-        action="/contact"
+        action={contactHref}
         method="get"
         class="mt-8 flex flex-col gap-3 rounded-box bg-neutral p-3 text-neutral-content sm:flex-row"
       >
         <label class="sr-only" for="picker-service">
-          What do you need help with?
+          {ui.pickerQuestion}
         </label>
         <select
           id="picker-service"
@@ -43,27 +53,27 @@ const photoAlt = fill(copy.heroPickerPhotoAlt, company);
           required
         >
           <option value="" disabled selected>
-            What do you need help with?
+            {ui.pickerQuestion}
           </option>
           {services.map((s) => (
             <option value={s.id}>{s.data.title}</option>
           ))}
-          <option value="other">Something else</option>
+          <option value="other">{ui.formSomethingElse}</option>
         </select>
         <label class="sr-only" for="picker-zip">
-          ZIP code
+          {ui.formZip}
         </label>
         <input
           id="picker-zip"
           name="zip"
           inputmode="numeric"
-          placeholder="ZIP"
+          placeholder={ui.pickerZip}
           class="input input-lg w-full bg-base-100 text-base-content sm:flex-1"
         />
-        <button class="btn btn-secondary btn-lg">Next</button>
+        <button class="btn btn-secondary btn-lg">{ui.pickerNext}</button>
       </form>
       <p class="mt-4 flex items-center gap-2 text-base-content/75">
-        <Icon name="phone" size={18} /> Rather talk?{" "}
+        <Icon name="phone" size={18} /> {ui.pickerRatherTalk}{" "}
         <a href={company.contact.phoneHref} class="link font-semibold">
           {company.contact.phone}
         </a>
@@ -72,7 +82,7 @@ const photoAlt = fill(copy.heroPickerPhotoAlt, company);
     <Photo
       src={image}
       alt={photoAlt}
-      brief="Technician in uniform at a customer's front door, van behind"
+      brief={copy.heroPickerPhotoBrief}
       class="aspect-4/3 w-full rounded-box"
     />
   </div>

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Spanish questions, matched to ../faqs.yaml by `id`. Fields left out (home,
+# topic) come from there.
+
+- id: f1
+  topic: Precios
+  question: ¿Cobran por hora?
+  answer: No. Después de diagnosticar el problema, su plomero le da un precio fijo por escrito. Usted lo aprueba antes de empezar, y ese es el precio que paga aunque el trabajo tome más tiempo de lo esperado.
+
+- id: f2
+  topic: Citas
+  question: ¿Pueden venir hoy?
+  answer: Normalmente, sí. Si llama antes del mediodía, casi siempre podemos enviarle un plomero el mismo día. Para fugas y emergencias sin calefacción atendemos a toda hora.
+
+- id: f3
+  topic: Precios
+  question: ¿Cobran por la visita?
+  answer: Hay un cargo de diagnóstico de $79, que no cobramos si sigue adelante con la reparación. Los miembros del Club de Cuidado nunca lo pagan.
+
+- id: f4
+  topic: Garantía
+  question: ¿Y si la reparación falla?
+  answer: Toda nuestra mano de obra tiene una garantía de dos años. Si algo que reparamos falla, volvemos y lo arreglamos sin costo.
+
+- id: f5
+  topic: Emergencias
+  question: ¿Qué hago mientras espero al plomero de emergencia?
+  answer: Cierre la llave de paso principal, normalmente donde la línea de agua entra a la casa, cerca del medidor. Si hay agua cerca de enchufes o aparatos, corte la electricidad de esa zona en el panel de interruptores.
+
+- id: f6
+  topic: Pagos
+  question: ¿Ofrecen financiamiento?
+  answer: Sí. Los trabajos grandes, como calentadores de agua, cambios de tuberías y líneas de drenaje, se pueden financiar en 12 a 60 meses, con opciones de 0% APR para compradores que califiquen.
+
+- id: f7
+  topic: General
+  question: ¿Sus plomeros son empleados o subcontratistas?
+  answer: Cada plomero es un empleado de Fairwater con licencia y antecedentes verificados. No subcontratamos visitas de servicio.

@@ -1,15 +1,19 @@
 ---
 /** FAQ accordion with FAQPage structured data. */
-import { getEntries } from "../../content/queries";
+import { getEntries, getUi } from "../../content/queries";
+import { localizePath } from "../../i18n/routing";
 import SectionHeading from "../ui/section-heading.astro";
 
 interface Props {
   title?: string;
   homeOnly?: boolean;
 }
-const { title = "Questions we hear a lot", homeOnly = false } = Astro.props;
-let faqs = await getEntries("faqs");
-if (homeOnly) faqs = faqs.filter((faq) => faq.data.home);
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const { title = ui.faqTitle, homeOnly = false } = Astro.props;
+const allFaqs = await getEntries("faqs", locale);
+const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;
+const faqHref = localizePath("/faq", locale);
 const schema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -42,8 +46,8 @@ const schema = {
     </div>
     {homeOnly && (
       <p class="mt-6">
-        <a href="/faq" class="link font-semibold">
-          All questions
+        <a href={faqHref} class="link font-semibold">
+          {ui.faqAll}
         </a>
       </p>
     )}

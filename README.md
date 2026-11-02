@@ -48,7 +48,7 @@ Everything here can be toggled per client.
 
 ### Internationalization
 
-- Multi-language sites
+- Multi-language sites: translated pages, content and interface wording, a language switcher, and hreflang links (see [Languages](#languages))
 
 ### General
 
@@ -85,6 +85,7 @@ src/                   the library (@sycamore/handyman), published as raw source
     variant-catalog.ts the library's variant catalog and defaults
     dev/               defineVariants and the dev-only variant switcher
   content/             collection schemas, loaders, typed data accessors
+  i18n/                locales, locale-aware links, and the library's wording per language (en, es)
   index.ts             "@sycamore/handyman": every component
   data.ts              "@sycamore/handyman/data": getCompany, getCopy, hasPage, page helpers
   variants.ts          "@sycamore/handyman/variants": defineVariants, catalog, defaults
@@ -109,6 +110,8 @@ A client project owns only these files:
 | `.env`                                 | `WEB3FORMS_KEY` (or set it in the host's build settings)                                                         |
 | `src/content/company.yaml`             | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social |
 | `src/content/copy.yaml`                | Trade wording                                                                                                    |
+| `src/content/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                               |
+| `src/content/<locale>/**`              | Optional: translations of the files above, one folder per extra language                                         |
 | `src/content/*.yaml`                   | Lists: service areas, reviews, FAQs, team, specials (one entry per item, each with a unique `id`)                |
 | `src/content/services/*.md`            | One Markdown file per service                                                                                    |
 | `src/content/services/categories.yaml` | Display order of service categories                                                                              |
@@ -118,7 +121,7 @@ A client project owns only these files:
 | `src/styles/global.css`                | Imports the library's styles and one theme, or defines a client-only theme                                       |
 | `src/pages/**`                         | Short page files. Only the pages that exist get linked                                                           |
 
-Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml` and `categories.yaml` has a default. Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
+Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`src/i18n/en.ts`, `src/i18n/es.ts`). Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
 
 ### Theme and dark mode
 
@@ -142,6 +145,21 @@ integrations: [handyman({ colorMode: { default: "system", toggle: true } })],
 ### Pages
 
 Only the pages that exist in `src/pages/` are linked. Delete `faq.astro` and the FAQ link leaves the nav, and the footer columns, "see all" links and promo bar that point at a missing page are left out. Page files can check the same thing with `hasPage("/faq")` from `@sycamore/handyman/data` (the demo's home page does this for its FAQ, specials and service-area sections).
+
+### Languages
+
+A site is English only until `i18n` is set in `astro.config.mjs` ([Astro's i18n routing](https://docs.astro.build/en/guides/internationalization/)). The demo has English and Spanish:
+
+```js
+i18n: { defaultLocale: "en", locales: ["en", "es"] },
+```
+
+- **Pages.** Default-language pages stay in `src/pages/`; another language's go in `src/pages/<locale>/`, with that language's page text. Translate only the pages you need: links to a page that a language doesn't have are left out, like any missing page. A translated `[slug]` page passes its locale: `getStaticPaths = () => getServicePaths("es")`.
+- **Content.** A file at the same path under `src/content/<locale>/` translates one in `src/content/`, and holds only what changes. `es/company.yaml` holds the tagline, hours and guarantees, and the phone number still comes from `company.yaml`. List entries match by `id`, and a service by its file name. Anything left untranslated shows in the default language.
+- **Wording.** `copy.yaml` and `ui.yaml` fall back to the library's pack for that language, not to the default language's file. The library ships English and Spanish; other languages fall back to English until a pack is added in `src/i18n/` or the client writes their own `ui.yaml` and `copy.yaml`.
+- **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers show a link to the current page in the other languages (`LanguageSwitcher`).
+
+Request emails stay in the default language, since they go to the business.
 
 ### Quote request emails
 
