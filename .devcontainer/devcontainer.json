@@ -15,7 +15,8 @@
         "streetsidesoftware.code-spell-checker",
         "eamodio.gitlens",
         "github.vscode-github-actions",
-        "bradlc.vscode-tailwindcss"
+        "bradlc.vscode-tailwindcss",
+        "redhat.vscode-yaml"
       ]
     }
   },
