@@ -1,7 +1,7 @@
 /**
- * Loaders that read a collection in every locale of the site's `i18n` config:
- * src/content/<path> for the default locale, src/content/<locale>/<path> for
- * the others. Default-locale entries keep their plain id; other locales' are
+ * Loaders that read a collection in every locale of the site's `i18n` config,
+ * from src/content/<locale>/<path> (src/content/en/ for a site without
+ * `i18n`). Default-locale entries keep their plain id; other locales' are
  * stored as "<locale>/<id>" and the queries in ./queries.ts pick them out.
  *
  * A locale's file is layered over the default locale's, so it only needs the
@@ -32,7 +32,7 @@ export function localizedSingleton(
 ): Loader {
   return localized("singleton-loader", fileName, async (context, locales) => {
     const read = (locale: string): Promise<unknown> =>
-      readYaml(context, sourceUrl(context, locales, locale, fileName));
+      readYaml(context, sourceUrl(context, locale, fileName));
     const base = await read(locales.defaultLocale);
     for (const locale of locales.locales) {
       const isDefault = locale === locales.defaultLocale;
@@ -48,9 +48,7 @@ export function localizedList(fileName: string): Loader {
   // Named like Astro's `file()` so it writes an editor JSON schema for a list.
   return localized("file-loader", fileName, async (context, locales) => {
     const read = async (locale: string): Promise<Item[]> =>
-      toItems(
-        await readYaml(context, sourceUrl(context, locales, locale, fileName)),
-      );
+      toItems(await readYaml(context, sourceUrl(context, locale, fileName)));
     const base = await read(locales.defaultLocale);
     for (const locale of locales.locales) {
       const own = locale === locales.defaultLocale ? base : await read(locale);
@@ -77,7 +75,7 @@ export function localizedMarkdown(directory: string): Loader {
     const read = (locale: string): Promise<Map<string, MarkdownFile>> =>
       readMarkdownDirectory(
         context,
-        sourceUrl(context, locales, locale, `${directory}/`),
+        sourceUrl(context, locale, `${directory}/`),
       );
     const base = await read(locales.defaultLocale);
     for (const locale of locales.locales) {
@@ -124,7 +122,7 @@ function localized(name: string, path: string, sync: SyncLocales): Loader {
       };
       await reload();
       const watched = locales.locales.map((locale) =>
-        fileURLToPath(sourceUrl(context, locales, locale, path)),
+        fileURLToPath(sourceUrl(context, locale, path)),
       );
       context.watcher?.on("all", (_event, changedPath) => {
         if (watched.some((source) => changedPath.startsWith(source))) {
@@ -158,14 +156,8 @@ async function setEntry(
   });
 }
 
-function sourceUrl(
-  context: LoaderContext,
-  locales: I18nConfig,
-  locale: string,
-  path: string,
-): URL {
-  const localeDir = locale === locales.defaultLocale ? "" : `${locale}/`;
-  return new URL(`${contentDir}/${localeDir}${path}`, context.config.root);
+function sourceUrl(context: LoaderContext, locale: string, path: string): URL {
+  return new URL(`${contentDir}/${locale}/${path}`, context.config.root);
 }
 
 async function readYaml(context: LoaderContext, url: URL): Promise<unknown> {

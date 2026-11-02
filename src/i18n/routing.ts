@@ -1,7 +1,8 @@
 /**
- * Locale-aware links. Components take the page's locale from
- * `Astro.currentLocale`, which is undefined without i18n routing; every helper
- * here then falls back to the default locale.
+ * Locale-aware links. A page is written once, in src/pages/[...locale]/, and
+ * built for every locale (see `getLocalePaths`). Components take the page's
+ * locale from `Astro.currentLocale`, which is undefined without i18n routing;
+ * every helper here then falls back to the default locale.
  */
 import { i18n, pagePaths } from "../build-config";
 
@@ -19,6 +20,20 @@ export function localizePath(path: string, locale?: string): string {
   return `/${resolved}${path}`;
 }
 
+/**
+ * `getStaticPaths` for a page in src/pages/[...locale]/: one path per locale.
+ * The default locale's param is undefined, so its pages sit at the site root,
+ * unless `prefixDefaultLocale` is set in astro.config.mjs.
+ */
+export function getLocalePaths(): LocalePath[] {
+  return locales.map((locale) => ({ params: { locale: localeParam(locale) } }));
+}
+
+/** The `[...locale]` route param for a locale. */
+export function localeParam(locale: string): string | undefined {
+  return localizePath("", locale).slice(1) || undefined;
+}
+
 /** Removes the locale prefix: "/es/services" → "/services". */
 export function unlocalizePath(path: string, locale?: string): string {
   const prefix = localizePath("", locale);
@@ -28,14 +43,18 @@ export function unlocalizePath(path: string, locale?: string): string {
 }
 
 /**
- * Whether the client project has a page at `path` (a file in src/pages/) in
- * the given locale. Links to missing pages are left out, so a locale can
- * translate only some pages.
+ * Whether the client project has a page at `path` in the given locale: a file
+ * in src/pages/[...locale]/ (every locale), or in src/pages/ outside it (the
+ * default locale only). Links to missing pages are left out.
  */
 export function hasPage(path: string, locale?: string): boolean {
   // Route patterns have no trailing slash; the root is "/".
-  const pattern = localizePath(path, locale).replace(/(.)\/$/, "$1");
-  return pagePaths.includes(pattern);
+  const pattern = path.replace(/(.)\/$/, "$1");
+  const localized = `/${localeRouteParam}${pattern === "/" ? "" : pattern}`;
+  return (
+    pagePaths.includes(localized) ||
+    (resolveLocale(locale) === defaultLocale && pagePaths.includes(pattern))
+  );
 }
 
 /**
@@ -49,7 +68,10 @@ export function getAlternates(
   locale?: string,
 ): Alternate[] {
   const current = resolveLocale(locale);
-  const pattern = unlocalizePath(routePattern, current);
+  const prefix = `/${localeRouteParam}`;
+  const pattern = routePattern.startsWith(prefix)
+    ? routePattern.slice(prefix.length) || "/"
+    : routePattern;
   const path = unlocalizePath(pathname, current);
   return locales
     .filter((other) => hasPage(pattern, other))
@@ -61,6 +83,10 @@ export function getAlternates(
     }));
 }
 
+export interface LocalePath {
+  params: { locale: string | undefined };
+}
+
 export interface Alternate {
   locale: string;
   href: string;
@@ -68,6 +94,8 @@ export interface Alternate {
   label: string;
   current: boolean;
 }
+
+const localeRouteParam = "[...locale]";
 
 function languageName(locale: string): string {
   const name = new Intl.DisplayNames([locale], { type: "language" }).of(locale);

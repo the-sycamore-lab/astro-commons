@@ -1,0 +1,23 @@
+---
+import {
+  FinancingSection,
+  PageHeader,
+  ProcessSection,
+} from "@sycamore/handyman";
+import { getLocalePaths, getPage } from "@sycamore/handyman/data";
+
+import { CtaSection, ServicesSection } from "../../../config/variants";
+import Layout from "../../../layouts/layout.astro";
+
+export const getStaticPaths = getLocalePaths;
+
+const { data: text } = await getPage("services", Astro.currentLocale);
+---
+
+<Layout title={text.title} description={text.description}>
+  <PageHeader title={text.title} intro={text.intro} />
+  <ServicesSection title={text.sectionTitle} />
+  <FinancingSection />
+  <ProcessSection />
+  <CtaSection />
+</Layout>

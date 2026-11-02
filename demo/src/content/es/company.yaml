@@ -1,5 +1,5 @@
 # Spanish wording for company.yaml. Only what reads differently in Spanish is
-# here; every other field (phone, address, stats…) comes from ../company.yaml.
+# here; every other field (phone, address, stats…) comes from ../en/company.yaml.
 # No editor schema: it would flag the fields this file leaves out.
 
 tagline: Plomeros familiares al servicio de Columbus desde 1987

@@ -99,27 +99,28 @@ demo/                  example client project (an npm workspace)
 
 1. Copy `demo/` into a new repository.
 2. In its `package.json`, replace `"@sycamore/handyman": "file:.."` with a release tag: `"github:the-sycamore-lab/handyman-template#v0.1.0"`. Upgrading later means changing the tag.
-3. Fill in `src/content/company.yaml` and `src/content/copy.yaml`, the other collections in `src/content/` (YAML lists and `services/`), and `site` and the `handyman()` options in `astro.config.mjs` (`handyman({ font })` changes the brand font from Archivo). Pick a theme in `src/styles/global.css`.
-4. Edit the page files in `src/pages/`. They stack library sections, so most edits are adding, removing or reordering sections and changing copy. Delete the files of pages the client doesn't want.
+3. Fill in `src/content/en/company.yaml` and `src/content/en/copy.yaml`, the other collections in `src/content/en/` (YAML lists, `services/` and each page's wording in `pages/`), and `site` and the `handyman()` options in `astro.config.mjs` (`handyman({ font })` changes the brand font from Archivo). Pick a theme in `src/styles/global.css`.
+4. Edit the page files in `src/pages/[...locale]/`. They stack library sections, so most edits are adding, removing or reordering sections. Their wording is in `src/content/en/pages/`. Delete the files of pages the client doesn't want.
 
 A client project owns only these files:
 
-| File                                   | What it holds                                                                                                    |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `astro.config.mjs`                     | Site URL, `integrations: [handyman({ colorMode })]` (optionally `font` for a non-Archivo brand font)             |
-| `.env`                                 | `WEB3FORMS_KEY` (or set it in the host's build settings)                                                         |
-| `src/content/company.yaml`             | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social |
-| `src/content/copy.yaml`                | Trade wording                                                                                                    |
-| `src/content/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                               |
-| `src/content/<locale>/**`              | Optional: translations of the files above, one folder per extra language                                         |
-| `src/content/*.yaml`                   | Lists: service areas, reviews, FAQs, team, specials (one entry per item, each with a unique `id`)                |
-| `src/content/services/*.md`            | One Markdown file per service                                                                                    |
-| `src/content/services/categories.yaml` | Display order of service categories                                                                              |
-| `src/content.config.ts`                | `export { collections } from "@sycamore/handyman/content";`                                                      |
-| `src/config/variants.ts`               | Which variant each swappable section uses (and optionally a client catalog)                                      |
-| `src/layouts/layout.astro`             | Wraps the library's `BaseLayout` with the promo bar, header and footer                                           |
-| `src/styles/global.css`                | Imports the library's styles and one theme, or defines a client-only theme                                       |
-| `src/pages/**`                         | Short page files. Only the pages that exist get linked                                                           |
+| File                                      | What it holds                                                                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `astro.config.mjs`                        | Site URL, `integrations: [handyman({ colorMode })]` (optionally `font` for a non-Archivo brand font)             |
+| `.env`                                    | `WEB3FORMS_KEY` (or set it in the host's build settings)                                                         |
+| `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social |
+| `src/content/en/copy.yaml`                | Trade wording                                                                                                    |
+| `src/content/en/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                               |
+| `src/content/en/*.yaml`                   | Lists: service areas, reviews, FAQs, team, specials (one entry per item, each with a unique `id`)                |
+| `src/content/en/services/*.md`            | One Markdown file per service                                                                                    |
+| `src/content/en/services/categories.yaml` | Display order of service categories                                                                              |
+| `src/content/en/pages/*.md`               | Each page's wording: titles and intros in the frontmatter, long text (privacy, about) in the body                |
+| `src/content/<locale>/**`                 | Other languages: the same files, holding only what differs from English                                          |
+| `src/content.config.ts`                   | `export { collections } from "@sycamore/handyman/content";`                                                      |
+| `src/config/variants.ts`                  | Which variant each swappable section uses (and optionally a client catalog)                                      |
+| `src/layouts/layout.astro`                | Wraps the library's `BaseLayout` with the promo bar, header and footer                                           |
+| `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                       |
+| `src/pages/[...locale]/**`                | Short page files, one per page for every language. Only the pages that exist get linked                          |
 
 Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`src/i18n/en.ts`, `src/i18n/es.ts`). Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
 
@@ -144,7 +145,7 @@ integrations: [handyman({ colorMode: { default: "system", toggle: true } })],
 
 ### Pages
 
-Only the pages that exist in `src/pages/` are linked. Delete `faq.astro` and the FAQ link leaves the nav, and the footer columns, "see all" links and promo bar that point at a missing page are left out. Page files can check the same thing with `hasPage("/faq")` from `@sycamore/handyman/data` (the demo's home page does this for its FAQ, specials and service-area sections).
+Only the pages that exist in `src/pages/[...locale]/` are linked. Delete `faq.astro` and the FAQ link leaves the nav, and the footer columns, "see all" links and promo bar that point at a missing page are left out. Page files can check the same thing with `hasPage("/faq")` from `@sycamore/handyman/data` (the demo's home page does this for its FAQ, specials and service-area sections).
 
 ### Languages
 
@@ -154,8 +155,9 @@ A site is English only until `i18n` is set in `astro.config.mjs` ([Astro's i18n 
 i18n: { defaultLocale: "en", locales: ["en", "es"] },
 ```
 
-- **Pages.** Default-language pages stay in `src/pages/`; another language's go in `src/pages/<locale>/`, with that language's page text. Translate only the pages you need: links to a page that a language doesn't have are left out, like any missing page. A translated `[slug]` page passes its locale: `getStaticPaths = () => getServicePaths("es")`.
-- **Content.** A file at the same path under `src/content/<locale>/` translates one in `src/content/`, and holds only what changes. `es/company.yaml` holds the tagline, hours and guarantees, and the phone number still comes from `company.yaml`. List entries match by `id`, and a service by its file name. Anything left untranslated shows in the default language.
+- **Pages.** Each page is one file in `src/pages/[...locale]/`, built for every language: `export const getStaticPaths = getLocalePaths;` (`getServicePaths` and `getAreaPaths` for the `[slug]` pages). English stays at the site root and Spanish is under `/es/`; set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well. `404.astro` stays outside the folder, because Astro serves one 404 page for the whole site.
+- **Page wording.** A page reads its text with `getPage("about", Astro.currentLocale)` from `src/content/<locale>/pages/about.md`: titles and intros in the frontmatter, long text in the body (`renderPage`). `{name}`, `{years}`, `{phone}` and the other company facts are filled in, so numbers stay current.
+- **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`). Another language's file holds only what differs from the default language's: `es/company.yaml` holds the tagline, hours and guarantees, and the phone number still comes from `en/company.yaml`. List entries match by `id`, and pages and services by file name. Anything left untranslated shows in English.
 - **Wording.** `copy.yaml` and `ui.yaml` fall back to the library's pack for that language, not to the default language's file. The library ships English and Spanish; other languages fall back to English until a pack is added in `src/i18n/` or the client writes their own `ui.yaml` and `copy.yaml`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers show a link to the current page in the other languages (`LanguageSwitcher`).
 
@@ -168,11 +170,11 @@ The request form emails the business through [Web3Forms](https://web3forms.com) 
 1. On web3forms.com, enter the client's email. The access key is emailed to that address.
 2. Set it as `WEB3FORMS_KEY` in the client project's `.env` (see `.env.example`) or in the host's build settings.
 
-Requests then go straight to that inbox, and the visitor is sent to the client's `src/pages/thanks.astro` (copy it from the demo). Web3Forms only redirects to an absolute URL on the same domain, so the form builds it from `site` in `astro.config.mjs`; set that to the client's real domain. The key is meant to be public, so the env variable is about keeping preview or local builds from emailing the client, not about secrecy. With no key set, the form falls back to opening the visitor's email app (`mailto:`).
+Requests then go straight to that inbox, and the visitor is sent to the client's `thanks` page (copy `src/pages/[...locale]/thanks.astro` and `src/content/en/pages/thanks.md` from the demo). Web3Forms only redirects to an absolute URL on the same domain, so the form builds it from `site` in `astro.config.mjs`; set that to the client's real domain. The key is meant to be public, so the env variable is about keeping preview or local builds from emailing the client, not about secrecy. With no key set, the form falls back to opening the visitor's email app (`mailto:`).
 
 ### Trade wording
 
-Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/copy.yaml`, which has trade-neutral defaults. `{city}` and `{name}` are filled in from `company.yaml`. Page-specific wording stays in the client's page files, and any section's `title` or `intro` prop overrides its default.
+Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/en/copy.yaml`, which has trade-neutral defaults. `{city}` and `{name}` are filled in from `company.yaml`. Page-specific wording is in `src/content/en/pages/`, and any section's `title` or `intro` prop overrides its default.
 
 ### Switching variants
 
@@ -218,7 +220,7 @@ To compare variants in place, run the dev server: each switchable section gets a
 | `CtaSection`      | `CtaEmergencySection`, `CtaSplitSection`                                    |
 | `Footer`          | `FullFooter`, `CompactFooter`                                               |
 
-`PromoBar` is not a header variant: it is a strip pushing the top special that sits above whichever header you pick. Add `<PromoBar slot="header" />` before the header in `src/layouts/layout.astro`, or remove it there to drop it. It renders nothing when there are no specials or no `src/pages/specials.astro`.
+`PromoBar` is not a header variant: it is a strip pushing the top special that sits above whichever header you pick. Add `<PromoBar slot="header" />` before the header in `src/layouts/layout.astro`, or remove it there to drop it. It renders nothing when there are no specials or no `specials.astro` page.
 
 Single-style sections are imported straight from `@sycamore/handyman`: `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `ZipCodesSection` and `PageHeader`.
 

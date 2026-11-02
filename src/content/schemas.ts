@@ -138,6 +138,14 @@ export const uiSchema = z.object(
   ) as Record<keyof typeof en.ui, z.ZodOptional<z.ZodString>>,
 );
 
+/**
+ * A page's own wording, one Markdown file per page in src/content/<locale>/pages/:
+ * text fields (title, description, intro…) in the frontmatter, long-form text
+ * in the body. Which fields a page uses is up to its page file. Placeholders
+ * such as `{name}` and `{years}` are filled in by `getPage`.
+ */
+export const pageSchema = z.record(z.string(), z.string());
+
 /** Display order of service categories. Lives in src/content/services/categories.yaml. */
 export const serviceCategoriesSchema = z.object({
   /** Categories not listed sort last. */
@@ -201,6 +209,7 @@ export const specialSchema = z.object({
 export type Company = z.output<typeof companySchema>;
 export type Copy = z.output<typeof copySchema>;
 export type Ui = z.output<typeof uiSchema>;
+export type PageData = z.output<typeof pageSchema>;
 export type ServiceCategories = z.output<typeof serviceCategoriesSchema>;
 export type ServiceData = z.output<typeof serviceSchema>;
 export type AreaData = z.output<typeof areaSchema>;

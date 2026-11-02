@@ -6,9 +6,9 @@
  *
  * or spreads it to swap a loader or extend a schema.
  *
- * Each file can be translated for the other locales in astro.config.mjs's
- * `i18n` by a file at the same path under src/content/<locale>/, holding only
- * what changes (see ./localized.ts).
+ * Files live in src/content/<locale>/, one folder per locale in
+ * astro.config.mjs's `i18n` (src/content/en/ without it). Another locale's
+ * file only needs what differs from the default locale's (see ./localized.ts).
  */
 import { defineCollection } from "astro:content";
 
@@ -22,6 +22,7 @@ import {
   companySchema,
   copySchema,
   faqSchema,
+  pageSchema,
   reviewSchema,
   serviceCategoriesSchema,
   serviceSchema,
@@ -44,6 +45,10 @@ export const collections = {
   ui: defineCollection({
     loader: localizedSingleton("ui.yaml", "ui", { inherit: false }),
     schema: uiSchema,
+  }),
+  pages: defineCollection({
+    loader: localizedMarkdown("pages"),
+    schema: pageSchema,
   }),
   serviceCategories: defineCollection({
     loader: localizedSingleton("services/categories.yaml", "serviceCategories"),

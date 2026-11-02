@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
 #
-# Spanish questions, matched to ../faqs.yaml by `id`. Fields left out (home,
+# Spanish questions, matched to ../en/faqs.yaml by `id`. Fields left out (home,
 # topic) come from there.
 
 - id: f1

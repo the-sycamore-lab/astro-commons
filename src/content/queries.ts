@@ -14,6 +14,7 @@ import { getPack } from "../i18n/packs";
 import {
   defaultLocale,
   hasPage,
+  localeParam,
   locales,
   localizePath,
   resolveLocale,
@@ -23,6 +24,7 @@ import type {
   Company,
   Copy,
   FaqData,
+  PageData,
   ReviewData,
   ServiceCategories,
   ServiceData,
@@ -133,28 +135,16 @@ export async function loadReviews(
   return limit ? list.slice(0, limit) : list;
 }
 
-/**
- * `getStaticPaths` for src/pages/services/[slug].astro. For another locale's
- * page, e.g. src/pages/es/services/[slug].astro:
- *
- *   export const getStaticPaths = () => getServicePaths("es");
- */
-export async function getServicePaths(
-  locale?: string,
-): Promise<{ params: { slug: string }; props: { service: Service } }[]> {
-  const services = await getEntries("services", locale);
-  return services.map((service) => ({
-    params: { slug: service.id },
-    props: { service },
-  }));
+/** `getStaticPaths` for src/pages/[...locale]/services/[slug].astro: every service in every locale. */
+export async function getServicePaths(): Promise<
+  EntryPath<{ service: Service }>[]
+> {
+  return entryPaths("services", (service) => ({ service }));
 }
 
-/** `getStaticPaths` for src/pages/service-areas/[slug].astro, as `getServicePaths`. */
-export async function getAreaPaths(
-  locale?: string,
-): Promise<{ params: { slug: string }; props: { area: Area } }[]> {
-  const areas = await getEntries("areas", locale);
-  return areas.map((area) => ({ params: { slug: area.id }, props: { area } }));
+/** `getStaticPaths` for src/pages/[...locale]/service-areas/[slug].astro. */
+export async function getAreaPaths(): Promise<EntryPath<{ area: Area }>[]> {
+  return entryPaths("areas", (area) => ({ area }));
 }
 
 export interface Entry<T> {
@@ -163,11 +153,18 @@ export interface Entry<T> {
   data: T;
   body?: string;
   filePath?: string;
+  rendered?: { html: string; metadata?: Record<string, unknown> };
+}
+
+export interface EntryPath<TProps> {
+  params: { locale: string | undefined; slug: string };
+  props: TProps;
 }
 
 export type Service = Entry<ServiceData>;
 export type Area = Entry<AreaData>;
 export type Review = Entry<ReviewData>;
+export type Page = Entry<PageData>;
 
 export type CompanyInfo = Company & {
   /** Years since `founded`, if set. */
@@ -211,12 +208,28 @@ const standardPages: { label: keyof Ui; path: string }[] = [
 ];
 
 interface CollectionData {
+  pages: PageData;
   services: ServiceData;
   areas: AreaData;
   reviews: ReviewData;
   faqs: FaqData;
   team: TeamData;
   specials: SpecialData;
+}
+
+async function entryPaths<K extends keyof CollectionData, TProps>(
+  name: K,
+  toProps: (entry: Entry<CollectionData[K]>) => TProps,
+): Promise<EntryPath<TProps>[]> {
+  const perLocale = await Promise.all(
+    locales.map(async (locale) =>
+      (await getEntries(name, locale)).map((entry) => ({
+        params: { locale: localeParam(locale), slug: entry.id },
+        props: toProps(entry),
+      })),
+    ),
+  );
+  return perLocale.flat();
 }
 
 /** The locale's entry of a singleton collection, if its file exists. */
