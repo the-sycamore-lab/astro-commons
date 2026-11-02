@@ -1,16 +1,15 @@
 ---
 /** Contact page body: full request form beside phone, hours, address and map. */
-import { getCompany, getSite } from "../../content/queries";
+import { getCompany } from "../../content/queries";
 import QuoteForm from "../forms/quote-form.astro";
 import Icon from "../ui/icon.astro";
 
 const company = await getCompany();
-const site = await getSite();
 const { contact } = company;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const emergencyNote = emergency && `${emergency.label}. ${emergency.note}`;
 const hours = company.hours ?? [];
-const showTextUs = site.features.textUs && contact.sms;
+const showTextUs = Boolean(contact.sms);
 const hasHours = hours.length > 0;
 const hasAddress = company.addressLines.length > 0;
 const emailHref = `mailto:${contact.email}`;

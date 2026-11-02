@@ -1,10 +1,10 @@
 ---
 /** Maintenance plan promo (e.g. "Care Club"). Toggle with membership.enabled in company.yaml, or leave membership out. */
-import { getCompany, getSite } from "../../content/queries";
+import { getCompany, getCopy } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 
 const company = await getCompany();
-const { copy } = await getSite();
+const copy = await getCopy();
 const membership = company.membership?.enabled ? company.membership : undefined;
 ---
 

@@ -3,7 +3,7 @@
  * Hero variant: one question ("What do you need?") + ZIP, then on to the full
  * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
  */
-import { fill, getCompany, getEntries, getSite } from "../../content/queries";
+import { fill, getCompany, getCopy, getEntries } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
 
@@ -13,7 +13,7 @@ interface Props {
 }
 
 const company = await getCompany();
-const { copy } = await getSite();
+const copy = await getCopy();
 const { title = copy.heroPickerTitle, image } = Astro.props;
 const services = (await getEntries("services")).sort(
   (a, b) => a.data.order - b.data.order,

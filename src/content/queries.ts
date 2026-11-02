@@ -5,13 +5,15 @@
  */
 import { getCollection, getEntry } from "astro:content";
 
+import { pagePaths } from "../build-config";
 import type {
   AreaData,
   Company,
+  Copy,
   FaqData,
   ReviewData,
+  ServiceCategories,
   ServiceData,
-  Site,
   SpecialData,
   TeamData,
 } from "./schemas";
@@ -46,21 +48,27 @@ export async function getCompany(): Promise<CompanyInfo> {
   return { ...company, yearsInBusiness, addressLines };
 }
 
-export async function getSite(): Promise<SiteInfo> {
-  const site = await getSingleton<Site>("site", "src/content/site.yaml");
-  const nav = [
-    site.pages.services && { label: "Services", href: "/services" },
-    site.pages.specials && { label: "Specials", href: "/specials" },
-    site.pages.serviceAreas && {
-      label: "Service areas",
-      href: "/service-areas",
-    },
-    site.pages.reviews && { label: "Reviews", href: "/reviews" },
-    site.pages.about && { label: "About", href: "/about" },
-    site.pages.faq && { label: "FAQ", href: "/faq" },
-    site.pages.contact && { label: "Contact", href: "/contact" },
-  ].filter(Boolean) as NavItem[];
-  return { ...site, nav };
+export async function getCopy(): Promise<Copy> {
+  return getSingleton<Copy>("copy", "src/content/copy.yaml");
+}
+
+/** Display order of service categories, from src/content/services/categories.yaml. */
+export async function getServiceCategoryOrder(): Promise<string[]> {
+  const categories = await getSingleton<ServiceCategories>(
+    "serviceCategories",
+    "src/content/services/categories.yaml",
+  );
+  return categories.order;
+}
+
+/** Whether the client project has a page at `path` (a file in src/pages/). Links to missing pages are left out. */
+export function hasPage(path: string): boolean {
+  return pagePaths.includes(path);
+}
+
+/** Main navigation: the standard pages the client project has. */
+export function getNav(): NavItem[] {
+  return standardPages.filter((item) => hasPage(item.href));
 }
 
 /** Fills `{city}` and `{name}` in a copy string from company.yaml. */
@@ -96,12 +104,10 @@ export function formatDate(date: Date): string {
   return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }
 
-/** `getStaticPaths` for src/pages/services/[slug].astro. Empty when the services pages are off. */
+/** `getStaticPaths` for src/pages/services/[slug].astro. */
 export async function getServicePaths(): Promise<
   { params: { slug: string }; props: { service: Service } }[]
 > {
-  const site = await getSite();
-  if (!site.pages.services) return [];
   const services = await getEntries("services");
   return services.map((service) => ({
     params: { slug: service.id },
@@ -109,12 +115,10 @@ export async function getServicePaths(): Promise<
   }));
 }
 
-/** `getStaticPaths` for src/pages/service-areas/[slug].astro. Empty when the service-area pages are off. */
+/** `getStaticPaths` for src/pages/service-areas/[slug].astro. */
 export async function getAreaPaths(): Promise<
   { params: { slug: string }; props: { area: Area } }[]
 > {
-  const site = await getSite();
-  if (!site.pages.serviceAreas) return [];
   const areas = await getEntries("areas");
   return areas.map((area) => ({ params: { slug: area.id }, props: { area } }));
 }
@@ -143,11 +147,6 @@ export interface NavItem {
   href: string;
 }
 
-export type SiteInfo = Site & {
-  /** Main navigation, following the `pages` toggles. */
-  nav: NavItem[];
-};
-
 /** Shared props for every Services* variant so they are drop-in swappable. */
 export interface ServicesProps {
   title?: string;
@@ -163,6 +162,16 @@ export interface ReviewsProps {
   limit?: number;
   featuredOnly?: boolean;
 }
+
+const standardPages: NavItem[] = [
+  { label: "Services", href: "/services" },
+  { label: "Specials", href: "/specials" },
+  { label: "Service areas", href: "/service-areas" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
+];
 
 interface CollectionData {
   services: ServiceData;

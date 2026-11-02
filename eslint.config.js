@@ -47,8 +47,9 @@ export default defineConfig(
       // relative imports into src/ folders, and publishes APIs like
       // "astro/config" as subpath exports.
       "import-x/no-internal-modules": "off",
-      // Virtual modules such as astro:content only exist inside Astro's build.
-      "import-x/no-unresolved": ["error", { ignore: ["^astro:"] }],
+      // Virtual modules such as astro:content (and the integration's
+      // virtual:handyman/config) only exist inside Astro's build.
+      "import-x/no-unresolved": ["error", { ignore: ["^astro:", "^virtual:"] }],
     },
   },
   {

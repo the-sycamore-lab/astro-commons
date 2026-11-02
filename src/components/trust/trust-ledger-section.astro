@@ -1,9 +1,9 @@
 ---
 /** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
-import { getCompany, getSite } from "../../content/queries";
+import { getCompany, getCopy } from "../../content/queries";
 
 const company = await getCompany();
-const { copy } = await getSite();
+const copy = await getCopy();
 const { rating, reviewCount, jobsCompleted, technicians } = company.stats ?? {};
 const { license, insured } = company.credentials ?? {};
 const affiliations = company.affiliations ?? [];

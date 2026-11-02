@@ -3,12 +3,19 @@
  * Footer variant: four columns (company, services, areas, contact) + legal row.
  * Matches the dense footers on every researched site.
  */
-import { getCompany, getEntries, getSite } from "../../content/queries";
+import {
+  getCompany,
+  getCopy,
+  getEntries,
+  hasPage,
+} from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
 
 const company = await getCompany();
-const site = await getSite();
+const copy = await getCopy();
+const showServices = hasPage("/services");
+const showAreas = hasPage("/service-areas");
 
 const services = (await getEntries("services"))
   .sort((a, b) => a.data.order - b.data.order)
@@ -20,7 +27,7 @@ const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const technicians = company.stats?.technicians;
 const facts = [
   company.yearsInBusiness && `${company.yearsInBusiness} years`,
-  technicians && `${technicians} ${site.copy.staff}`,
+  technicians && `${technicians} ${copy.staff}`,
 ].filter(Boolean);
 const credentials = [
   company.credentials?.license,
@@ -76,7 +83,7 @@ const legalName = company.legalName ?? company.name;
         </ul>
       )}
     </div>
-    {site.pages.services && (
+    {showServices && (
       <div>
         <h2 class="font-display text-xl">Services</h2>
         <ul class="mt-4 space-y-2 text-neutral-content/80">
@@ -93,7 +100,7 @@ const legalName = company.legalName ?? company.name;
         </ul>
       </div>
     )}
-    {site.pages.serviceAreas && (
+    {showAreas && (
       <div>
         <h2 class="font-display text-xl">Service areas</h2>
         <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/80 sm:grid-cols-1">

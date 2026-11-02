@@ -1,8 +1,8 @@
 ---
 /**
  * Runs before first paint so the page never flashes the wrong mode.
- * Sets <html data-theme> to the brand theme ("livery") or its dark twin ("livery-dark").
- * Brand comes from <html data-brand>; default mode from <html data-mode-default>.
+ * Sets <html data-theme> to "light" or "dark", the two themes a theme file defines.
+ * Default mode comes from <html data-mode-default>.
  * Visitor choice (from ThemeToggle) is stored in localStorage under "color-mode".
  */
 ---
@@ -21,10 +21,7 @@
     window.applyColorMode = () => {
       const mode = readStoredMode() || root.dataset.modeDefault || "system";
       const dark = mode === "dark" || (mode === "system" && media.matches);
-      root.dataset.theme = dark
-        ? `${root.dataset.brand}-dark`
-        : root.dataset.brand;
-      root.dataset.mode = dark ? "dark" : "light";
+      root.dataset.theme = dark ? "dark" : "light";
     };
     window.applyColorMode();
     media.addEventListener("change", window.applyColorMode);

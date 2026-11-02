@@ -12,10 +12,11 @@ import { defineCollection } from "astro:content";
 import {
   areaSchema,
   companySchema,
+  copySchema,
   faqSchema,
   reviewSchema,
+  serviceCategoriesSchema,
   serviceSchema,
-  siteSchema,
   specialSchema,
   teamSchema,
 } from "./schemas";
@@ -26,9 +27,16 @@ export const collections = {
     loader: singleton("src/content/company.yaml", "company"),
     schema: companySchema,
   }),
-  site: defineCollection({
-    loader: singleton("src/content/site.yaml", "site"),
-    schema: siteSchema,
+  copy: defineCollection({
+    loader: singleton("src/content/copy.yaml", "copy"),
+    schema: copySchema,
+  }),
+  serviceCategories: defineCollection({
+    loader: singleton(
+      "src/content/services/categories.yaml",
+      "serviceCategories",
+    ),
+    schema: serviceCategoriesSchema,
   }),
   services: defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/services" }),

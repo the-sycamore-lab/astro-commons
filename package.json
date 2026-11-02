@@ -15,7 +15,8 @@
     "./data": "./src/data.ts",
     "./variants": "./src/variants.ts",
     "./integration": "./src/integration.ts",
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./themes/*.css": "./src/themes/*.css"
   },
   "files": [
     "src"

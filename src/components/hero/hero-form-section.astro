@@ -3,7 +3,7 @@
  * Hero variant: headline + full request form side by side.
  * Best when the client wants form leads (Gene Johnson pattern).
  */
-import { getCompany, getSite } from "../../content/queries";
+import { getCompany, getCopy } from "../../content/queries";
 import QuoteForm from "../forms/quote-form.astro";
 import CallButton from "../ui/call-button.astro";
 import Icon from "../ui/icon.astro";
@@ -14,7 +14,7 @@ interface Props {
 }
 
 const company = await getCompany();
-const { copy } = await getSite();
+const copy = await getCopy();
 const { title = copy.heroFormTitle } = Astro.props;
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const showRating = rating != null;
