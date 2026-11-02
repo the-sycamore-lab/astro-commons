@@ -35,23 +35,23 @@ export const collections = {
     schema: serviceSchema,
   }),
   areas: defineCollection({
-    loader: file("src/content/areas.json"),
+    loader: file("src/content/areas.yaml"),
     schema: areaSchema,
   }),
   reviews: defineCollection({
-    loader: file("src/content/reviews.json"),
+    loader: file("src/content/reviews.yaml"),
     schema: reviewSchema,
   }),
   faqs: defineCollection({
-    loader: file("src/content/faqs.json"),
+    loader: file("src/content/faqs.yaml"),
     schema: faqSchema,
   }),
   team: defineCollection({
-    loader: file("src/content/team.json"),
+    loader: file("src/content/team.yaml"),
     schema: teamSchema,
   }),
   specials: defineCollection({
-    loader: file("src/content/specials.json"),
+    loader: file("src/content/specials.yaml"),
     schema: specialSchema,
   }),
 };
