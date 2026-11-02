@@ -50,6 +50,7 @@
     "eslint": "^10.12.0",
     "eslint-config-sycamore": "github:the-sycamore-lab/eslint-config-sycamore#2.0.0",
     "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-tailwindcss": "^4.4.0",
     "globals": "^17.13.0",
     "npm-run-all2": "^9.0.3",
     "prettier": "^3.9.10",

@@ -37,7 +37,7 @@ const reviewCountText =
     <h1 class="max-w-3xl text-xl font-medium sm:text-2xl">{title}</h1>
     <a
       href={company.contact.phoneHref}
-      class="livery-number mt-4 block font-display leading-[0.85] whitespace-nowrap hover:text-secondary focus-visible:text-secondary"
+      class="livery-number mt-4 block font-display whitespace-nowrap hover:text-secondary focus-visible:text-secondary"
       aria-label={callLabel}
     >
       {company.contact.phone}
@@ -68,6 +68,7 @@ const reviewCountText =
 <style>
   .livery-number {
     font-size: clamp(3.2rem, 14.5vw, 12rem);
+    line-height: 0.85;
     /* Livery lettering stays condensed whatever the theme's headline width */
     font-stretch: 70%;
     transition: color 0.15s;

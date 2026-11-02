@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import sycamore from "eslint-config-sycamore";
 import { configs as astroConfigs } from "eslint-plugin-astro";
+import tailwind from "eslint-plugin-tailwindcss";
 import globals from "globals";
 
 export default defineConfig(
@@ -17,6 +18,24 @@ export default defineConfig(
   },
   sycamore,
   astroConfigs.recommended,
+  {
+    ...tailwind.configs.recommended,
+    name: "project/tailwind",
+    files: ["**/*.{js,mjs,cjs,ts,mts,cts,astro}"],
+    settings: {
+      tailwindcss:
+        /** @type {import("eslint-plugin-tailwindcss").PluginSettings} */
+        ({
+          cssConfigPath: "./src/styles/global.css",
+          attributes: ["class", "class:list", "@apply"],
+        }),
+    },
+    rules: {
+      ...tailwind.configs.recommended.rules,
+      // prettier-plugin-tailwindcss already sorts classes.
+      "tailwindcss/classnames-order": "off",
+    },
+  },
   {
     name: "project/typed-linting",
     languageOptions: {
