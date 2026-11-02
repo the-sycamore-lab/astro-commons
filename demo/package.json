@@ -18,9 +18,9 @@
     "fix:format": "prettier --write .",
     "lighthouse": "run-s lighthouse:mobile lighthouse:desktop lighthouse:summary",
     "prelighthouse:mobile": "astro build",
-    "lighthouse:mobile": "lhci collect && lhci upload --outputDir=.lighthouseci/mobile",
+    "lighthouse:mobile": "lhci collect && lhci upload --outputDir=.lighthoue/mobile",
     "prelighthouse:desktop": "astro build",
-    "lighthouse:desktop": "lhci collect --settings.preset=desktop && lhci upload --outputDir=.lighthouseci/desktop",
+    "lighthouse:desktop": "lhci collect --settings.preset=desktop && lhci upload --outputDir=.lighthoue/desktop",
     "lighthouse:summary": "node scripts/lighthouse-summary.js"
   },
   "dependencies": {
