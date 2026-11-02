@@ -7,7 +7,7 @@ export default defineConfig(
   globalIgnores([
     "**/dist/",
     "**/.astro/",
-    "**/.lighthouseci/",
+    "**/.lighthoue/",
     "**/node_modules/",
     ".claude/",
     // The demo is a separate project with its own lint config.

@@ -15,7 +15,7 @@ const categories = {
  */
 
 const rows = devices.flatMap((device) => {
-  const path = `.lighthouseci/${device}/manifest.json`;
+  const path = `.lighthoue/${device}/manifest.json`;
   if (!existsSync(path)) return [];
   /** @type {ManifestEntry[]} */
   const manifest = JSON.parse(readFileSync(path, "utf8"));
