@@ -13,14 +13,15 @@
     "check:astro": "astro check",
     "check:lint": "eslint .",
     "check:format": "prettier --check .",
+    "check:spelling": "cspell --no-progress --unique .",
     "fix": "run-p --print-label fix:*",
     "fix:lint": "eslint . --fix",
     "fix:format": "prettier --write .",
     "lighthouse": "run-s lighthouse:mobile lighthouse:desktop lighthouse:summary",
     "prelighthouse:mobile": "astro build",
-    "lighthouse:mobile": "lhci collect && lhci upload --outputDir=.lighthoue/mobile",
+    "lighthouse:mobile": "lhci collect && lhci upload --outputDir=.lighthouse/mobile",
     "prelighthouse:desktop": "astro build",
-    "lighthouse:desktop": "lhci collect --settings.preset=desktop && lhci upload --outputDir=.lighthoue/desktop",
+    "lighthouse:desktop": "lhci collect --settings.preset=desktop && lhci upload --outputDir=.lighthouse/desktop",
     "lighthouse:summary": "node scripts/lighthouse-summary.js"
   },
   "dependencies": {
@@ -29,7 +30,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@cspell/dict-es-es": "^3.0.9",
     "@lhci/cli": "^0.15.1",
+    "cspell": "^10.4.0",
     "eslint": "^10.12.0",
     "eslint-config-sycamore": "github:the-sycamore-lab/eslint-config-sycamore#2.0.0",
     "eslint-plugin-astro": "^3.2.1",

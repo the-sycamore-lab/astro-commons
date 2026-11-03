@@ -7,7 +7,7 @@ import { parse } from "yaml";
  * Astro's own `file()` loader expects a list of entries keyed by id, which is
  * awkward for a file that describes one thing (the company, the copy).
  *
- * The loader is renamed because Astro recognises `file()` by name and writes
+ * The loader is renamed because Astro recognizes `file()` by name and writes
  * an editor JSON schema for a list of entries, which flags every top-level key
  * of a singleton file.
  */

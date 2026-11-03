@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "import": ["@cspell/dict-es-es/cspell-ext.json"],
+  "language": "en,es",
+  "useGitignore": true,
+  "ignorePaths": ["package-lock.json", ".claude/"],
+  "words": [
+    "Angi",
+    "botcheck",
+    "claude",
+    "cubrezapatos",
+    "daisyui",
+    "Fairwater",
+    "Fallon",
+    "faqs",
+    "frontmatter",
+    "Housecall",
+    "oklab",
+    "Pimlico",
+    "prefault",
+    "prefersdark",
+    "prerendered",
+    "tailwindcss",
+    "tsconfigs",
+    "unlocalize",
+    "wdth",
+    "whatsapp"
+  ]
+}
