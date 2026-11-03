@@ -2,13 +2,13 @@
 /**
  * Dev-only wrapper around one switchable section (see switchable.ts).
  * Renders the variant picked with the floating button (stored in a cookie
- * and handed over by src/integration.ts),
+ * and handed over by ./integration.ts),
  * falling back to the pick in the client's src/config/variants.ts.
  *
  * Click the button for the next variant, × to go back to the default,
  * Alt+V to hide or show all buttons.
  *
- * Styles are inline and Tailwind skips this folder, so nothing here
+ * Styles are inline and Tailwind only scans src/components, so nothing here
  * reaches the production CSS.
  */
 import { cookiePrefix } from "./cookie-prefix";

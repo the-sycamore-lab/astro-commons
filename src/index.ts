@@ -1,7 +1,7 @@
 /**
- * Components. Slot variants (heroes, headers, …) are also grouped in
- * "@sycamore/handyman/variants"; pages usually take those from the client's
- * src/config/variants.ts instead of importing them directly.
+ * Components. Slot variants (heroes, headers, …) are also grouped in `catalog`;
+ * pages usually take those from the client's src/config/variants.ts instead of
+ * importing them directly.
  */
 import type { ComponentProps } from "astro/types";
 
@@ -76,5 +76,6 @@ export { default as ThemeToggle } from "./components/ui/theme-toggle.astro";
 
 export type BaseLayoutProps = ComponentProps<typeof BaseLayout>;
 
-export * from "./components/dev/define-variants";
 export * from "./components/variant-catalog";
+export type { AstroComponent, Picks, VariantCatalog } from "./variant";
+export { defineVariants } from "./variant";

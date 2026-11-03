@@ -1,12 +1,12 @@
 /**
  * The library's swappable sections, grouped by slot, and a sensible pick for
  * each. Every variant in a slot takes the same props, so swaps are safe.
- * Pass both to `defineVariants` (./dev/define-variants.ts), or spread them into a
- * client's own catalog and defaults.
+ * Pass both to `defineVariants` (src/variant), or spread them into a client's
+ * own catalog and defaults.
  */
+import type { Picks, VariantCatalog } from "../variant";
 import CtaEmergencySection from "./cta/cta-emergency-section.astro";
 import CtaSplitSection from "./cta/cta-split-section.astro";
-import type { Picks, VariantCatalog } from "./dev/define-variants";
 import HeroFormSection from "./hero/hero-form-section.astro";
 import HeroLiverySection from "./hero/hero-livery-section.astro";
 import HeroPickerSection from "./hero/hero-picker-section.astro";

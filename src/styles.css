@@ -2,10 +2,9 @@
 /*
  * The library's own components. Tailwind skips node_modules, so they are listed
  * here; the client project's files are picked up automatically.
- * Dev-only tools must not add utilities to the production CSS.
+ * src/variant stays out: dev-only tools must not add utilities to the production CSS.
  */
 @source "./components";
-@source not "./components/dev";
 @plugin "daisyui" {
   themes: false;
 }
