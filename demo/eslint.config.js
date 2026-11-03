@@ -8,7 +8,7 @@ export default defineConfig(
   globalIgnores([
     "**/dist/",
     "**/.astro/",
-    "**/.lighthoue/",
+    "**/.lighthouse/",
     "**/node_modules/",
   ]),
   {

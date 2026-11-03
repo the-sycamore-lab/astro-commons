@@ -30,6 +30,7 @@
     "check:astro": "astro check",
     "check:lint": "eslint .",
     "check:format": "prettier --check .",
+    "check:spelling": "cspell --no-progress --unique --exclude \"demo/**\" .",
     "fix": "run-p --print-label fix:*",
     "fix:lint": "eslint . --fix",
     "fix:format": "prettier --write ."
@@ -46,7 +47,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@cspell/dict-es-es": "^3.0.9",
     "astro": "^7.3.8",
+    "cspell": "^10.4.0",
     "eslint": "^10.12.0",
     "eslint-config-sycamore": "github:the-sycamore-lab/eslint-config-sycamore#2.0.0",
     "eslint-plugin-astro": "^3.2.1",
