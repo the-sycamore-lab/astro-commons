@@ -1,6 +1,6 @@
 /**
  * Generic helpers for sections that come in more than one style. Nothing here
- * knows about the library's components; the handyman catalog and defaults live
+ * knows about any library's components; the handyman catalog and defaults live
  * in src/components/variant-catalog.ts.
  *
  * A client picks its variants in src/config/variants.ts, from the library's

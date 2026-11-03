@@ -83,12 +83,11 @@ CI runs `npm run check` at the root; add `&& npm run check -w demo` to its `runC
 src/                   the library (@sycamore/handyman), published as raw source
   components/          sections, headers, footers, UI building blocks
     variant-catalog.ts the library's variant catalog and defaults
-    dev/               defineVariants and the dev-only variant switcher
   content/             collection schemas, loaders, typed data accessors
   i18n/                locales, locale-aware links, and the library's wording per language (en, es)
-  index.ts             "@sycamore/handyman": every component
+  variant/             template-agnostic: defineVariants, the dev-only VariantSwitch and its variantSwitcher() integration
+  index.ts             "@sycamore/handyman": every component, defineVariants, catalog, defaults
   data.ts              "@sycamore/handyman/data": getCompany, getCopy, hasPage, page helpers
-  variants.ts          "@sycamore/handyman/variants": defineVariants, catalog, defaults
   integration.ts       "@sycamore/handyman/integration": handyman()
   styles.css           "@sycamore/handyman/styles.css": Tailwind, daisyUI, base styles
   themes/              "@sycamore/handyman/themes/*.css": livery, copper, clearwater
@@ -181,7 +180,7 @@ Library components never name a trade. Wording that does, such as "Request a plu
 Sections that come in more than one style are picked in `src/config/variants.ts`. The library only provides the `defineVariants` helper plus a ready-made `catalog` (every variant, grouped by slot) and `defaults` (a sensible pick per slot); the client decides what to pass it:
 
 ```ts
-import { catalog, defaults, defineVariants } from "@sycamore/handyman/variants";
+import { catalog, defaults, defineVariants } from "@sycamore/handyman";
 
 export const { Header, Footer, HeroSection /* … */ } = defineVariants(catalog, {
   ...defaults,
