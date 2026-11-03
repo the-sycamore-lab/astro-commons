@@ -4,7 +4,7 @@
  * locale from `Astro.currentLocale`, which is undefined without i18n routing;
  * every helper here then falls back to the default locale.
  */
-import { i18n, pagePaths } from "../build-config";
+import { i18n, pagePaths } from "virtual:sycamore-i18n/config";
 
 export const { defaultLocale, locales } = i18n;
 

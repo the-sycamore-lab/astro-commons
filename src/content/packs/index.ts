@@ -2,17 +2,14 @@
  * The library's wording in each language it ships. A client's copy.yaml and
  * ui.yaml for a locale are layered over that locale's pack.
  */
-import type { Copy, Ui } from "../content/schemas";
+import { pickByLocale } from "../../i18n";
+import type { Copy, Ui } from "../schemas";
 import { en } from "./en";
 import { es } from "./es";
 
-/**
- * The pack for a locale tag, matched exactly ("es-MX") or by language ("es").
- * Languages the library doesn't ship fall back to English.
- */
+/** Languages the library doesn't ship fall back to English. */
 export function getPack(locale: string): LocalePack {
-  const [language] = locale.split("-");
-  return packs[locale] ?? packs[language] ?? packs.en;
+  return pickByLocale(packs, locale) ?? en;
 }
 
 export interface LocalePack {

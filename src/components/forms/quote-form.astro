@@ -8,8 +8,7 @@
 import { getSecret } from "astro:env/server";
 
 import { getCompany, getEntries, getUi } from "../../content/queries";
-import { format, splitAround } from "../../i18n/format";
-import { defaultLocale, localizePath } from "../../i18n/routing";
+import { defaultLocale, format, localizePath, splitAround } from "../../i18n";
 
 interface Props {
   compact?: boolean;

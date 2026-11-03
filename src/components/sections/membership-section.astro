@@ -1,8 +1,7 @@
 ---
 /** Maintenance plan promo (e.g. "Care Club"). Toggle with membership.enabled in company.yaml, or leave membership out. */
 import { getCompany, getCopy, getUi } from "../../content/queries";
-import { format } from "../../i18n/format";
-import { localizePath } from "../../i18n/routing";
+import { format, localizePath } from "../../i18n";
 import Icon from "../ui/icon.astro";
 
 const locale = Astro.currentLocale;

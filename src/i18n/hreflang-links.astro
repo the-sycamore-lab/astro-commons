@@ -1,0 +1,26 @@
+---
+/**
+ * <head> links to the current page in the site's other locales. Renders nothing
+ * on a single-locale site or a page that exists in one locale only.
+ */
+import { defaultLocale, getAlternates } from "./routing";
+
+const alternates = getAlternates(
+  Astro.routePattern,
+  Astro.url.pathname,
+  Astro.currentLocale,
+);
+const languageLinks =
+  alternates.length > 1
+    ? [
+        ...alternates.map(({ locale: hreflang, href }) => ({ hreflang, href })),
+        ...alternates
+          .filter((alternate) => alternate.locale === defaultLocale)
+          .map(({ href }) => ({ hreflang: "x-default", href })),
+      ].map((link) => ({ ...link, href: new URL(link.href, Astro.site).href }))
+    : [];
+---
+
+{languageLinks.map((link) => (
+  <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+))}

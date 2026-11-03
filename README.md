@@ -83,8 +83,8 @@ CI runs `npm run check` at the root; add `&& npm run check -w demo` to its `runC
 src/                   the library (@sycamore/handyman), published as raw source
   components/          sections, headers, footers, UI building blocks
     variant-catalog.ts the library's variant catalog and defaults
-  content/             collection schemas, loaders, typed data accessors
-  i18n/                locales, locale-aware links, and the library's wording per language (en, es)
+  content/             collection schemas, typed data accessors, and the library's wording per language in packs/ (en, es)
+  i18n/                template-agnostic: locale-aware links, layered content loaders, formatting, HreflangLinks and its localeRoutes() integration
   variant/             template-agnostic: defineVariants, the dev-only VariantSwitch and its variantSwitcher() integration
   index.ts             "@sycamore/handyman": every component, defineVariants, catalog, defaults
   data.ts              "@sycamore/handyman/data": getCompany, getCopy, hasPage, page helpers
@@ -121,7 +121,7 @@ A client project owns only these files:
 | `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                       |
 | `src/pages/[...locale]/**`                | Short page files, one per page for every language. Only the pages that exist get linked                          |
 
-Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`src/i18n/en.ts`, `src/i18n/es.ts`). Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
+Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`src/content/packs/en.ts`, `src/content/packs/es.ts`). Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
 
 ### Theme and dark mode
 
@@ -157,7 +157,7 @@ i18n: { defaultLocale: "en", locales: ["en", "es"] },
 - **Pages.** Each page is one file in `src/pages/[...locale]/`, built for every language: `export const getStaticPaths = getLocalePaths;` (`getServicePaths` and `getAreaPaths` for the `[slug]` pages). English stays at the site root and Spanish is under `/es/`; set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well. `404.astro` stays outside the folder, because Astro serves one 404 page for the whole site.
 - **Page wording.** A page reads its text with `getPage("about", Astro.currentLocale)` from `src/content/<locale>/pages/about.md`: titles and intros in the frontmatter, long text in the body (`renderPage`). `{name}`, `{years}`, `{phone}` and the other company facts are filled in, so numbers stay current.
 - **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`). Another language's file holds only what differs from the default language's: `es/company.yaml` holds the tagline, hours and guarantees, and the phone number still comes from `en/company.yaml`. List entries match by `id`, and pages and services by file name. Anything left untranslated shows in English.
-- **Wording.** `copy.yaml` and `ui.yaml` fall back to the library's pack for that language, not to the default language's file. The library ships English and Spanish; other languages fall back to English until a pack is added in `src/i18n/` or the client writes their own `ui.yaml` and `copy.yaml`.
+- **Wording.** `copy.yaml` and `ui.yaml` fall back to the library's pack for that language, not to the default language's file. The library ships English and Spanish; other languages fall back to English until a pack is added in `src/content/packs/` or the client writes their own `ui.yaml` and `copy.yaml`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers show a link to the current page in the other languages (`LanguageSwitcher`).
 
 Request emails stay in the default language, since they go to the business.

@@ -4,19 +4,18 @@
  *   integrations: [handyman()]
  *
  * It adds Tailwind, the sitemap (without the quote form's /thanks page) and the
- * brand font, declares the WEB3FORMS_KEY env variable, and hands its options,
- * the project's `i18n` locales and its page routes to components through
- * "virtual:handyman/config". It also installs the dev variant switcher.
+ * brand font, declares the WEB3FORMS_KEY env variable, and hands its options to
+ * components through "virtual:handyman/config". It also installs the locale
+ * routes and the dev variant switcher.
  */
-import type { SitemapOptions } from "@astrojs/sitemap";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroIntegration, AstroUserConfig, FontProvider } from "astro";
 import { envField, fontProviders } from "astro/config";
-import type { Plugin, ViteDevServer } from "vite";
+import type { Plugin } from "vite";
 
-import type { I18nConfig } from "./i18n/config";
 import { readI18nConfig } from "./i18n/config";
+import { localeRoutes, sitemapI18n } from "./i18n/integration";
 import { variantSwitcher } from "./variant/integration";
 
 /** A font family as registered in `fonts`, typed by its provider's options. */
@@ -71,20 +70,12 @@ export function handyman<TProvider extends FontProvider>({
     toggle: true,
     ...colorModeOptions,
   };
-  let pagePaths: string[] = [];
-  let devServer: ViteDevServer | undefined;
   return {
     name: "@sycamore/handyman",
     hooks: {
       "astro:config:setup": ({ config, updateConfig }) => {
-        const i18n = readI18nConfig(config.i18n);
         updateConfig({
-          vite: {
-            plugins: [
-              tailwindcss(),
-              configModule(() => ({ colorMode, i18n, pagePaths })),
-            ],
-          },
+          vite: { plugins: [tailwindcss(), configModule({ colorMode })] },
           env: { schema: envSchema },
           fonts:
             font === undefined
@@ -93,21 +84,12 @@ export function handyman<TProvider extends FontProvider>({
           integrations: [
             sitemap({
               filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
-              i18n: sitemapI18n(i18n),
+              i18n: sitemapI18n(readI18nConfig(config.i18n)),
             }),
+            localeRoutes(),
             variantSwitcher(),
           ],
         });
-      },
-      // Runs again in dev whenever a page file is added or deleted.
-      "astro:routes:resolved": ({ routes }) => {
-        pagePaths = routes
-          .filter((route) => route.origin === "project")
-          .map((route) => route.pattern);
-        if (devServer) reloadConfigModule(devServer);
-      },
-      "astro:server:setup": ({ server }) => {
-        devServer = server;
       },
     },
   };
@@ -129,18 +111,6 @@ function brandFonts<TProvider extends FontProvider>(
     : [];
 }
 
-/** hreflang links in the sitemap, for sites with more than one locale. */
-function sitemapI18n({
-  defaultLocale,
-  locales,
-}: I18nConfig): NonNullable<SitemapOptions>["i18n"] {
-  if (locales.length < 2) return undefined;
-  return {
-    defaultLocale,
-    locales: Object.fromEntries(locales.map((locale) => [locale, locale])),
-  };
-}
-
 /** Web3Forms access key; the quote form falls back to mailto without it. */
 const envSchema = {
   WEB3FORMS_KEY: envField.string({
@@ -153,13 +123,13 @@ const envSchema = {
 const configModuleId = "virtual:handyman/config";
 const resolvedConfigModuleId = `\0${configModuleId}`;
 
-function configModule(read: () => Record<string, unknown>): Plugin {
+function configModule(values: Record<string, unknown>): Plugin {
   return {
     name: "handyman-config",
     resolveId: (id) => (id === configModuleId ? resolvedConfigModuleId : null),
     load: (id) =>
       id === resolvedConfigModuleId
-        ? Object.entries(read())
+        ? Object.entries(values)
             .map(
               ([name, value]) =>
                 `export const ${name} = ${JSON.stringify(value)};`,
@@ -167,13 +137,4 @@ function configModule(read: () => Record<string, unknown>): Plugin {
             .join("\n")
         : null,
   };
-}
-
-function reloadConfigModule(server: ViteDevServer): void {
-  for (const environment of Object.values(server.environments)) {
-    const module = environment.moduleGraph.getModuleById(
-      resolvedConfigModuleId,
-    );
-    if (module) void environment.reloadModule(module);
-  }
 }

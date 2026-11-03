@@ -6,7 +6,7 @@
  * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
  */
 import { getEntries, getUi } from "../../content/queries";
-import { hasPage, localizePath, resolveLocale } from "../../i18n/routing";
+import { hasPage, localizePath, resolveLocale } from "../../i18n";
 
 const locale = resolveLocale(Astro.currentLocale);
 const ui = await getUi(locale);

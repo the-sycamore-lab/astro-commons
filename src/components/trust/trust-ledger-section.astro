@@ -1,8 +1,7 @@
 ---
 /** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
 import { getCompany, getCopy, getUi } from "../../content/queries";
-import { format, formatNumber } from "../../i18n/format";
-import { resolveLocale } from "../../i18n/routing";
+import { format, formatNumber, resolveLocale } from "../../i18n";
 
 const locale = resolveLocale(Astro.currentLocale);
 const company = await getCompany(locale);

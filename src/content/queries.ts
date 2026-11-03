@@ -9,16 +9,17 @@
  */
 import { getCollection, getEntry } from "astro:content";
 
-import { format } from "../i18n/format";
-import { getPack } from "../i18n/packs";
 import {
-  defaultLocale,
+  format,
   hasPage,
+  inLocale,
+  localeEntryId,
   localeParam,
   locales,
   localizePath,
   resolveLocale,
-} from "../i18n/routing";
+} from "../i18n";
+import { getPack } from "./packs";
 import type {
   AreaData,
   Company,
@@ -241,27 +242,5 @@ async function getSingleton<T>(
     collection: string,
     id: string,
   ) => Promise<Entry<T> | undefined>;
-  const resolved = resolveLocale(locale);
-  const id = resolved === defaultLocale ? name : `${resolved}/${name}`;
-  return (await load(name, id))?.data;
-}
-
-/**
- * Picks the locale's entries out of a collection loaded by ./localized.ts and
- * strips their "<locale>/" id prefix. A collection with no entries for the
- * locale (e.g. one a client loads with Astro's own `file()`) falls back to the
- * default locale's.
- */
-function inLocale<T>(entries: Entry<T>[], locale?: string): Entry<T>[] {
-  const otherLocales = locales.filter((other) => other !== defaultLocale);
-  const defaultEntries = entries.filter(
-    (entry) => !otherLocales.some((other) => entry.id.startsWith(`${other}/`)),
-  );
-  const resolved = resolveLocale(locale);
-  if (resolved === defaultLocale) return defaultEntries;
-  const prefix = `${resolved}/`;
-  const localized = entries
-    .filter((entry) => entry.id.startsWith(prefix))
-    .map((entry) => ({ ...entry, id: entry.id.slice(prefix.length) }));
-  return localized.length > 0 ? localized : defaultEntries;
+  return (await load(name, localeEntryId(name, locale)))?.data;
 }

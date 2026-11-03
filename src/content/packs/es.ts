@@ -1,4 +1,4 @@
-import type { LocalePack } from "./packs";
+import type { LocalePack } from "./index";
 
 /** Spanish wording, addressing the visitor as "usted". */
 export const es: LocalePack = {
