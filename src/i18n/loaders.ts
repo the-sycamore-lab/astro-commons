@@ -2,7 +2,7 @@
  * Loaders that read a collection in every locale of the site's `i18n` config,
  * from src/content/<locale>/<path> (src/content/en/ for a site without
  * `i18n`). Default-locale entries keep their plain id; other locales' are
- * stored as "<locale>/<id>" and the queries in ./queries.ts pick them out.
+ * stored as "<locale>/<id>" and ./entries.ts picks them out.
  *
  * A locale's file is layered over the default locale's, so it only needs the
  * fields that change (texts), and entries it leaves out still show up in the
@@ -16,8 +16,8 @@ import { fileURLToPath } from "node:url";
 import type { Loader, LoaderContext } from "astro/loaders";
 import { parse } from "yaml";
 
-import type { I18nConfig } from "../i18n/config";
-import { readI18nConfig } from "../i18n/config";
+import type { I18nConfig } from "./config";
+import { readI18nConfig } from "./config";
 
 /**
  * One YAML file per locale describing one thing (the company, the copy), as a

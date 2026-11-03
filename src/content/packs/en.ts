@@ -1,6 +1,6 @@
 /**
  * English wording: the reference pack. Its `ui` keys define what
- * src/content/ui.yaml accepts, and every other pack must have the same keys.
+ * src/content/<locale>/ui.yaml accepts, and every other pack must have the same keys.
  */
 export const en = {
   copy: {

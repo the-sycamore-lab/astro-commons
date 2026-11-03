@@ -8,7 +8,7 @@
  *
  * Files live in src/content/<locale>/, one folder per locale in
  * astro.config.mjs's `i18n` (src/content/en/ without it). Another locale's
- * file only needs what differs from the default locale's (see ./localized.ts).
+ * file only needs what differs from the default locale's (see ../i18n/loaders.ts).
  */
 import { defineCollection } from "astro:content";
 
@@ -16,7 +16,7 @@ import {
   localizedList,
   localizedMarkdown,
   localizedSingleton,
-} from "./localized";
+} from "../i18n/loaders";
 import {
   areaSchema,
   companySchema,

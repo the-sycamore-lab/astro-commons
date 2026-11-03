@@ -2,8 +2,13 @@
 /** Reviews variant: masonry-style wall of review cards with source and service. */
 import type { ReviewsProps } from "../../content/queries";
 import { getCompany, getUi, loadReviews } from "../../content/queries";
-import { format, formatDate, formatNumber } from "../../i18n/format";
-import { hasPage, localizePath } from "../../i18n/routing";
+import {
+  format,
+  formatDate,
+  formatNumber,
+  hasPage,
+  localizePath,
+} from "../../i18n";
 import SectionHeading from "../ui/section-heading.astro";
 import Stars from "../ui/stars.astro";
 

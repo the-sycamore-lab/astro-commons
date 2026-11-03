@@ -1,8 +1,7 @@
 /** Each page's own wording, from src/content/<locale>/pages/. */
 import { render } from "astro:content";
 
-import { format, formatNumber } from "../i18n/format";
-import { defaultLocale } from "../i18n/routing";
+import { defaultLocale, format, formatNumber } from "../i18n";
 import type { Page } from "./queries";
 import { getCompany, getEntries } from "./queries";
 

@@ -3,14 +3,14 @@
  * plumbing library) or a client can `.extend()` these, and can change a
  * default with `.default()` so clients no longer have to fill a field in.
  * Copy and UI wording is the exception: its defaults live in the locale packs
- * in src/i18n/, so they can differ per language.
+ * in ./packs/, so they can differ per language.
  *
  * Optional fields (`.optional()`) can be left out; every element that shows
  * them is then left out too, along with any label or sentence built around them.
  */
 import { z } from "astro/zod";
 
-import { en } from "../i18n/en";
+import { en } from "./packs/en";
 
 const address = z.object({
   street: z.string().optional(),
@@ -92,7 +92,7 @@ const step = z.object({ title: z.string(), body: z.string() });
 /**
  * Wording that depends on the trade. Lives in src/content/copy.yaml (and
  * src/content/<locale>/copy.yaml per extra locale). Every key can be left out:
- * the trade-neutral wording in the library's locale packs (src/i18n/) fills it
+ * the trade-neutral wording in the library's locale packs (./packs/) fills it
  * in. `{city}` and `{name}` are filled in from company.yaml. Keys ending in
  * `NoCity` are used when no city is set.
  */
