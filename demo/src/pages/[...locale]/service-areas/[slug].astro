@@ -1,0 +1,52 @@
+---
+import {
+  GuaranteesSection,
+  PageHeader,
+  ZipCodesSection,
+} from "@sycamore/handyman";
+import type { Area } from "@sycamore/handyman/data";
+import {
+  format,
+  getAreaPaths,
+  getPage,
+  getUi,
+  localizePath,
+} from "@sycamore/handyman/data";
+
+import {
+  CtaSection,
+  ReviewsSection,
+  ServicesSection,
+} from "../../../config/variants";
+import Layout from "../../../layouts/layout.astro";
+
+export const getStaticPaths = getAreaPaths;
+
+interface Props {
+  area: Area;
+}
+const { area } = Astro.props;
+const { name, county, zips, blurb } = area.data;
+const locale = Astro.currentLocale;
+const { data: text } = await getPage("service-area", locale, {
+  area: name,
+  county,
+});
+const ui = await getUi(locale);
+const intro = blurb ?? text.intro;
+const description = format(text.description, { intro });
+const areasHref = localizePath("/service-areas", locale);
+---
+
+<Layout title={text.title} description={description}>
+  <PageHeader
+    title={text.heading}
+    intro={intro}
+    crumbs={[{ label: ui.navServiceAreas, href: areasHref }, { label: name }]}
+  />
+  <ZipCodesSection zips={zips} />
+  <ServicesSection title={text.servicesTitle} featuredOnly />
+  <ReviewsSection />
+  <GuaranteesSection />
+  <CtaSection />
+</Layout>

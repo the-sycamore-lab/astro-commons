@@ -1,6 +1,14 @@
 ---
 /** Service-area list with optional map. */
-import { fill, getCompany, getCopy, getEntries } from "../../content/queries";
+import {
+  fill,
+  getCompany,
+  getCopy,
+  getEntries,
+  getUi,
+} from "../../content/queries";
+import { format } from "../../i18n/format";
+import { localizePath } from "../../i18n/routing";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
@@ -9,8 +17,10 @@ interface Props {
   showMap?: boolean;
 }
 
-const company = await getCompany();
-const copy = await getCopy();
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
 const city = company.contact.address?.city;
 const {
   title = city
@@ -19,20 +29,17 @@ const {
   showMap: showMapProp = true,
 } = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
-const mapTitle = `Map of the ${company.name} service area`;
-const areas = (await getEntries("areas")).map((area) => ({
+const mapTitle = format(ui.areasMapTitle, { name: company.name });
+const areas = (await getEntries("areas", locale)).map((area) => ({
   name: area.data.name,
-  href: `/service-areas/${area.id}`,
+  href: localizePath(`/service-areas/${area.id}`, locale),
 }));
 ---
 
 <section class="section">
   <div class:list={["wrap grid gap-10", showMap && "lg:grid-cols-2"]}>
     <div>
-      <SectionHeading
-        title={title}
-        intro="Don’t see your town? Call us. If we can reach you within the hour, we’ll come."
-      />
+      <SectionHeading title={title} intro={ui.areasIntro} />
       <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
         {areas.map((area) => (
           <li>

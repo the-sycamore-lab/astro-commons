@@ -1,0 +1,21 @@
+---
+import { ContactSection, PageHeader } from "@sycamore/handyman";
+import { getLocalePaths, getPage, getUi } from "@sycamore/handyman/data";
+
+import Layout from "../../layouts/layout.astro";
+
+export const getStaticPaths = getLocalePaths;
+
+const locale = Astro.currentLocale;
+const { data: text } = await getPage("contact", locale);
+const ui = await getUi(locale);
+---
+
+<Layout title={text.title} description={text.description}>
+  <PageHeader
+    title={text.heading}
+    intro={text.intro}
+    crumbs={[{ label: ui.navContact }]}
+  />
+  <ContactSection />
+</Layout>

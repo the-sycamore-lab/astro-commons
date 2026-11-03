@@ -1,0 +1,48 @@
+---
+import {
+  AreasListSection,
+  CouponsSection,
+  FaqSection,
+  FinancingSection,
+  GuaranteesSection,
+  MembershipSection,
+  ProcessSection,
+} from "@sycamore/handyman";
+import { getLocalePaths, getPage, hasPage } from "@sycamore/handyman/data";
+
+import {
+  CtaSection,
+  HeroSection,
+  ReviewsSection,
+  ServicesSection,
+  TrustSection,
+} from "../../config/variants";
+import Layout from "../../layouts/layout.astro";
+
+export const getStaticPaths = getLocalePaths;
+
+const locale = Astro.currentLocale;
+const { data: text } = await getPage("home", locale);
+const showSpecials = hasPage("/specials", locale);
+const showAreas = hasPage("/service-areas", locale);
+const showFaq = hasPage("/faq", locale);
+---
+
+<Layout>
+  <HeroSection />
+  <TrustSection />
+  <ServicesSection
+    featuredOnly
+    title={text.servicesTitle}
+    intro={text.servicesIntro}
+  />
+  <GuaranteesSection />
+  <ReviewsSection />
+  {showSpecials && <CouponsSection />}
+  <CtaSection />
+  <ProcessSection />
+  <MembershipSection />
+  <FinancingSection />
+  {showAreas && <AreasListSection showMap={false} />}
+  {showFaq && <FaqSection homeOnly />}
+</Layout>

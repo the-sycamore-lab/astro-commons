@@ -66,6 +66,7 @@ export { default as Breadcrumbs } from "./components/ui/breadcrumbs.astro";
 export { default as CallButton } from "./components/ui/call-button.astro";
 export { default as ColorModeScript } from "./components/ui/color-mode-script.astro";
 export { default as Icon } from "./components/ui/icon.astro";
+export { default as LanguageSwitcher } from "./components/ui/language-switcher.astro";
 export { default as Logo } from "./components/ui/logo.astro";
 export { default as Photo } from "./components/ui/photo.astro";
 export { default as ReviewButton } from "./components/ui/review-button.astro";

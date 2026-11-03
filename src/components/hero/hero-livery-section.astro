@@ -3,7 +3,8 @@
  * Hero variant: "Livery". The phone number is the headline, set like the
  * lettering on the side of a service van. Best when calls are the main goal.
  */
-import { getCompany, getCopy } from "../../content/queries";
+import { getCompany, getCopy, getUi } from "../../content/queries";
+import { format, formatNumber } from "../../i18n/format";
 import BookButton from "../ui/book-button.astro";
 import Stars from "../ui/stars.astro";
 
@@ -11,24 +12,33 @@ interface Props {
   title?: string;
 }
 
-const company = await getCompany();
-const copy = await getCopy();
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
 const { title = copy.heroLiveryTitle } = Astro.props;
 const { rating, reviewCount } = company.stats ?? {};
 const city = company.contact.address?.city;
-const tenure = company.yearsInBusiness
+const years = company.yearsInBusiness;
+const tenure = years
   ? city
-    ? `${company.yearsInBusiness} years in ${city}`
-    : `${company.yearsInBusiness} years in business`
+    ? format(ui.yearsInCity, { years, city })
+    : format(ui.yearsInBusiness, { years })
   : undefined;
 const availability = company.emergency?.enabled
-  ? "Open 24/7"
-  : "Same-day service";
-const callLabel = `Call ${company.contact.phone}`;
+  ? ui.open247
+  : ui.sameDayService;
+const callLabel = format(ui.callPhone, { phone: company.contact.phone });
 const showRating = rating != null;
-const reviewCountText =
-  reviewCount != null
-    ? ` from ${reviewCount.toLocaleString()} reviews`
+const ratingText =
+  rating != null
+    ? [
+        formatNumber(rating, locale),
+        reviewCount != null &&
+          format(ui.fromReviews, { count: formatNumber(reviewCount, locale) }),
+      ]
+        .filter(Boolean)
+        .join(" ")
     : undefined;
 ---
 
@@ -45,14 +55,13 @@ const reviewCountText =
     <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg">
         <li>{availability}</li>
-        <li>Price agreed before work starts</li>
+        <li>{ui.priceAgreed}</li>
         {tenure && <li>{tenure}</li>}
       </ul>
       <div class="flex flex-wrap items-center gap-4">
         {showRating && (
           <span class="flex flex-wrap items-center gap-2 text-sm">
-            <Stars rating={rating} /> {rating}
-            {reviewCountText}
+            <Stars rating={rating} /> {ratingText}
           </span>
         )}
         <BookButton class="btn-secondary" />

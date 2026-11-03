@@ -1,6 +1,7 @@
 ---
 /** Printable coupons from src/content/specials.yaml. Dashed border = cut-out coupon. */
-import { getCompany, getEntries } from "../../content/queries";
+import { getCompany, getEntries, getUi } from "../../content/queries";
+import { format } from "../../i18n/format";
 import SectionHeading from "../ui/section-heading.astro";
 
 interface Props {
@@ -9,40 +10,40 @@ interface Props {
   showHeading?: boolean;
 }
 
-const { title = "Current specials", limit, showHeading = true } = Astro.props;
-const company = await getCompany();
-let specials = await getEntries("specials");
-if (limit) specials = specials.slice(0, limit);
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const { title = ui.specialsTitle, limit, showHeading = true } = Astro.props;
+const company = await getCompany(locale);
+const allSpecials = await getEntries("specials", locale);
+const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
+  (special) => ({
+    ...special.data,
+    expiry:
+      special.data.expires &&
+      format(ui.specialsExpires, { date: special.data.expires }),
+  }),
+);
 ---
 
 <section class="section">
   <div class="wrap">
-    {showHeading && (
-      <SectionHeading
-        title={title}
-        intro="Mention the offer when you call or book. One per visit."
-      />
-    )}
+    {showHeading && <SectionHeading title={title} intro={ui.specialsIntro} />}
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {specials.map((special) => (
         <li class="flex flex-col rounded-box border-2 border-dashed border-base-content/40 bg-base-100 p-6">
-          <p class="font-display text-5xl text-primary">
-            {special.data.amount}
-          </p>
-          <h3 class="mt-2 text-lg font-semibold">{special.data.title}</h3>
+          <p class="font-display text-5xl text-primary">{special.amount}</p>
+          <h3 class="mt-2 text-lg font-semibold">{special.title}</h3>
           <p class="mt-2 flex-1 text-sm text-base-content/70">
-            {special.data.details}
+            {special.details}
           </p>
-          {special.data.expires && (
-            <p class="mt-4 text-xs text-base-content/60">
-              Expires {special.data.expires}
-            </p>
+          {special.expiry && (
+            <p class="mt-4 text-xs text-base-content/60">{special.expiry}</p>
           )}
           <a
             href={company.contact.phoneHref}
             class="btn btn-sm btn-primary mt-4"
           >
-            Claim by phone
+            {ui.specialsClaim}
           </a>
         </li>
       ))}

@@ -1,9 +1,11 @@
 ---
 /** How a service call works. Real sequence, so steps are numbered. */
-import { getCopy } from "../../content/queries";
+import { getCopy, getUi } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
 
-const copy = await getCopy();
+const locale = Astro.currentLocale;
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
 const steps = copy.processSteps.map((step, index) => ({
   ...step,
   number: index + 1,
@@ -12,7 +14,7 @@ const steps = copy.processSteps.map((step, index) => ({
 
 <section class="section bg-base-200">
   <div class="wrap">
-    <SectionHeading title="How a service call works" />
+    <SectionHeading title={ui.processTitle} />
     <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step) => (
         <li class="relative border-t-2 border-base-content pt-5">

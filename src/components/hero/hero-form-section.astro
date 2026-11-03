@@ -3,7 +3,8 @@
  * Hero variant: headline + full request form side by side.
  * Best when the client wants form leads (Gene Johnson pattern).
  */
-import { getCompany, getCopy } from "../../content/queries";
+import { getCompany, getCopy, getUi } from "../../content/queries";
+import { format, formatNumber } from "../../i18n/format";
 import QuoteForm from "../forms/quote-form.astro";
 import CallButton from "../ui/call-button.astro";
 import Icon from "../ui/icon.astro";
@@ -13,23 +14,34 @@ interface Props {
   title?: string;
 }
 
-const company = await getCompany();
-const copy = await getCopy();
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
 const { title = copy.heroFormTitle } = Astro.props;
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const showRating = rating != null;
-const reviewCountText =
-  reviewCount != null
-    ? ` by ${reviewCount.toLocaleString()} neighbors`
+const ratingText =
+  rating != null
+    ? [
+        format(ui.ratedValue, { rating: formatNumber(rating, locale) }),
+        reviewCount != null &&
+          format(ui.byNeighbors, {
+            count: formatNumber(reviewCount, locale),
+          }),
+        reviewSource && format(ui.onSource, { source: reviewSource }),
+      ]
+        .filter(Boolean)
+        .join(" ")
     : undefined;
-const reviewSourceText = reviewSource ? ` on ${reviewSource}` : undefined;
 const city = company.contact.address?.city;
+const years = company.yearsInBusiness;
 const points = [
-  company.yearsInBusiness &&
+  years &&
     (city
-      ? `${company.yearsInBusiness} years serving ${city} families`
-      : `${company.yearsInBusiness} years in business`),
-  "Licensed, background-checked employees",
+      ? format(ui.yearsServingCity, { years, city })
+      : format(ui.yearsInBusiness, { years })),
+  ui.licensedEmployees,
   company.guarantees?.[1]?.title,
 ].filter(Boolean);
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
@@ -40,9 +52,7 @@ const emergency = company.emergency?.enabled ? company.emergency : undefined;
     <div>
       {showRating && (
         <p class="flex items-center gap-2 text-sm">
-          <Stars rating={rating} /> Rated {rating}
-          {reviewCountText}
-          {reviewSourceText}
+          <Stars rating={rating} /> {ratingText}
         </p>
       )}
       <h1 class="mt-4 font-display text-5xl sm:text-6xl lg:text-7xl">

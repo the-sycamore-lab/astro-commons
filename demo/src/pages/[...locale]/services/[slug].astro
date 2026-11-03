@@ -1,0 +1,36 @@
+---
+import {
+  BookButton,
+  PageHeader,
+  ServiceDetailSection,
+} from "@sycamore/handyman";
+import type { Service } from "@sycamore/handyman/data";
+import { getServicePaths, getUi, localizePath } from "@sycamore/handyman/data";
+
+import { CtaSection, ReviewsSection } from "../../../config/variants";
+import Layout from "../../../layouts/layout.astro";
+
+export const getStaticPaths = getServicePaths;
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const { title, summary } = service.data;
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const servicesHref = localizePath("/services", locale);
+---
+
+<Layout title={title} description={summary}>
+  <PageHeader
+    title={title}
+    intro={summary}
+    crumbs={[{ label: ui.navServices, href: servicesHref }, { label: title }]}
+  >
+    <BookButton />
+  </PageHeader>
+  <ServiceDetailSection service={service} />
+  <ReviewsSection />
+  <CtaSection />
+</Layout>

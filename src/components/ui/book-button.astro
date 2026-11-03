@@ -1,5 +1,6 @@
 ---
-import { getCompany } from "../../content/queries";
+import { getCompany, getUi } from "../../content/queries";
+import { localizePath } from "../../i18n/routing";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -7,9 +8,12 @@ interface Props {
   label?: string;
 }
 const { class: className = "btn-secondary", label } = Astro.props;
-const company = await getCompany();
-const href = company.booking.url || "/contact#request";
-const text = label ?? (company.booking.url ? "Book online" : "Request service");
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const ui = await getUi(locale);
+const href =
+  company.booking.url || localizePath("/contact", locale) + "#request";
+const text = label ?? (company.booking.url ? ui.bookOnline : ui.requestService);
 ---
 
 <a href={href} class:list={["btn", className]}>

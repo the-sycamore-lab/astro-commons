@@ -3,6 +3,7 @@
  * Standalone message page body (404, form confirmation): H1, the client's
  * wording in the slot, a call button and an optional link home.
  */
+import { localizePath } from "../../i18n/routing";
 import CallButton from "../ui/call-button.astro";
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
   homeLinkLabel?: string;
 }
 const { title, homeLinkLabel } = Astro.props;
+const homeHref = localizePath("/", Astro.currentLocale);
 ---
 
 <section class="wrap section">
@@ -21,7 +23,7 @@ const { title, homeLinkLabel } = Astro.props;
   <CallButton class="btn-primary btn-lg mt-8" />
   {homeLinkLabel && (
     <p class="mt-6">
-      <a href="/" class="link">
+      <a href={homeHref} class="link">
         {homeLinkLabel}
       </a>
     </p>

@@ -1,11 +1,18 @@
 ---
 /** Maintenance plan promo (e.g. "Care Club"). Toggle with membership.enabled in company.yaml, or leave membership out. */
-import { getCompany, getCopy } from "../../content/queries";
+import { getCompany, getCopy, getUi } from "../../content/queries";
+import { format } from "../../i18n/format";
+import { localizePath } from "../../i18n/routing";
 import Icon from "../ui/icon.astro";
 
-const company = await getCompany();
-const copy = await getCopy();
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
 const membership = company.membership?.enabled ? company.membership : undefined;
+const joinLabel =
+  membership && format(ui.membershipJoin, { name: membership.name });
+const requestHref = localizePath("/contact", locale) + "#request";
 ---
 
 {membership && (
@@ -19,7 +26,7 @@ const membership = company.membership?.enabled ? company.membership : undefined;
         <p class="mt-6 font-display text-5xl text-secondary">
           {membership.price}
         </p>
-        <p class="text-sm text-neutral-content/70">Cancel any time.</p>
+        <p class="text-sm text-neutral-content/70">{ui.membershipCancel}</p>
       </div>
       <div class="rounded-box bg-base-100 p-6 text-base-content sm:p-8">
         <ul class="space-y-3">
@@ -30,8 +37,8 @@ const membership = company.membership?.enabled ? company.membership : undefined;
             </li>
           ))}
         </ul>
-        <a href="/contact#request" class="btn btn-primary mt-6 w-full">
-          Join the {membership.name}
+        <a href={requestHref} class="btn btn-primary mt-6 w-full">
+          {joinLabel}
         </a>
       </div>
     </div>

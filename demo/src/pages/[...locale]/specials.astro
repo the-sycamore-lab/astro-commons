@@ -1,0 +1,30 @@
+---
+import {
+  CouponsSection,
+  FinancingSection,
+  MembershipSection,
+  PageHeader,
+} from "@sycamore/handyman";
+import { getLocalePaths, getPage, getUi } from "@sycamore/handyman/data";
+
+import { CtaSection } from "../../config/variants";
+import Layout from "../../layouts/layout.astro";
+
+export const getStaticPaths = getLocalePaths;
+
+const locale = Astro.currentLocale;
+const { data: text } = await getPage("specials", locale);
+const ui = await getUi(locale);
+---
+
+<Layout title={text.title} description={text.description}>
+  <PageHeader
+    title={text.title}
+    intro={text.intro}
+    crumbs={[{ label: ui.navSpecials }]}
+  />
+  <CouponsSection showHeading={false} />
+  <FinancingSection />
+  <MembershipSection />
+  <CtaSection />
+</Layout>

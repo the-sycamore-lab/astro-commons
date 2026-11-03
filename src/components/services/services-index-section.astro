@@ -1,17 +1,21 @@
 ---
 /** Services variant: large typographic list, one row per service with its warning signs. */
 import type { ServicesProps } from "../../content/queries";
-import { loadServices } from "../../content/queries";
+import { getUi, loadServices } from "../../content/queries";
+import { format } from "../../i18n/format";
+import { localizePath } from "../../i18n/routing";
 import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
-const { title = "Services", intro, ...query } = Astro.props;
-const services = (await loadServices(query)).map((service) => ({
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const { title = ui.servicesIndexTitle, intro, ...query } = Astro.props;
+const services = (await loadServices(query, locale)).map((service) => ({
   ...service.data,
-  href: `/services/${service.id}`,
+  href: localizePath(`/services/${service.id}`, locale),
   priceLabel: service.data.priceFrom
-    ? `From ${service.data.priceFrom}`
-    : "Free estimate",
+    ? format(ui.priceFrom, { price: service.data.priceFrom })
+    : ui.freeEstimate,
 }));
 ---
 

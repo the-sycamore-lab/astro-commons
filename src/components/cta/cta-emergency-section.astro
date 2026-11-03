@@ -9,14 +9,13 @@ interface Props {
   body?: string;
 }
 
-const company = await getCompany();
-const copy = await getCopy();
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const {
-  title = emergency ? copy.ctaEmergencyTitle : "Ready when you are.",
-  body = emergency
-    ? emergency.note
-    : "Same-day appointments, Monday to Saturday.",
+  title = emergency ? copy.ctaEmergencyTitle : copy.ctaReadyTitle,
+  body = emergency ? emergency.note : copy.ctaReadyBody,
 } = Astro.props;
 ---
 

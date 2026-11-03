@@ -5,61 +5,77 @@
  *   export { collections } from "@sycamore/handyman/content";
  *
  * or spreads it to swap a loader or extend a schema.
+ *
+ * Files live in src/content/<locale>/, one folder per locale in
+ * astro.config.mjs's `i18n` (src/content/en/ without it). Another locale's
+ * file only needs what differs from the default locale's (see ./localized.ts).
  */
-import { file, glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 
+import {
+  localizedList,
+  localizedMarkdown,
+  localizedSingleton,
+} from "./localized";
 import {
   areaSchema,
   companySchema,
   copySchema,
   faqSchema,
+  pageSchema,
   reviewSchema,
   serviceCategoriesSchema,
   serviceSchema,
   specialSchema,
   teamSchema,
+  uiSchema,
 } from "./schemas";
-import { singleton } from "./singleton";
 
 export const collections = {
   company: defineCollection({
-    loader: singleton("src/content/company.yaml", "company"),
+    loader: localizedSingleton("company.yaml", "company"),
     schema: companySchema,
   }),
+  // Wording falls back to the library's pack for the same locale, not to the
+  // default locale's file, so these are not layered across locales.
   copy: defineCollection({
-    loader: singleton("src/content/copy.yaml", "copy"),
+    loader: localizedSingleton("copy.yaml", "copy", { inherit: false }),
     schema: copySchema,
   }),
+  ui: defineCollection({
+    loader: localizedSingleton("ui.yaml", "ui", { inherit: false }),
+    schema: uiSchema,
+  }),
+  pages: defineCollection({
+    loader: localizedMarkdown("pages"),
+    schema: pageSchema,
+  }),
   serviceCategories: defineCollection({
-    loader: singleton(
-      "src/content/services/categories.yaml",
-      "serviceCategories",
-    ),
+    loader: localizedSingleton("services/categories.yaml", "serviceCategories"),
     schema: serviceCategoriesSchema,
   }),
   services: defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/content/services" }),
+    loader: localizedMarkdown("services"),
     schema: serviceSchema,
   }),
   areas: defineCollection({
-    loader: file("src/content/areas.yaml"),
+    loader: localizedList("areas.yaml"),
     schema: areaSchema,
   }),
   reviews: defineCollection({
-    loader: file("src/content/reviews.yaml"),
+    loader: localizedList("reviews.yaml"),
     schema: reviewSchema,
   }),
   faqs: defineCollection({
-    loader: file("src/content/faqs.yaml"),
+    loader: localizedList("faqs.yaml"),
     schema: faqSchema,
   }),
   team: defineCollection({
-    loader: file("src/content/team.yaml"),
+    loader: localizedList("team.yaml"),
     schema: teamSchema,
   }),
   specials: defineCollection({
-    loader: file("src/content/specials.yaml"),
+    loader: localizedList("specials.yaml"),
     schema: specialSchema,
   }),
 };

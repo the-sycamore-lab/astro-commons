@@ -5,20 +5,24 @@
  * the project has no /specials page. Place it above the header in the client's layout.
  * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
  */
-import { getEntries, hasPage } from "../../content/queries";
+import { getEntries, getUi } from "../../content/queries";
+import { hasPage, localizePath, resolveLocale } from "../../i18n/routing";
 
-const [offer] = await getEntries("specials");
+const locale = resolveLocale(Astro.currentLocale);
+const ui = await getUi(locale);
+const [offer] = await getEntries("specials", locale);
 const promo =
-  offer && hasPage("/specials")
-    ? `${offer.data.amount} ${offer.data.title.toLowerCase()}.`
+  offer && hasPage("/specials", locale)
+    ? `${offer.data.amount} ${offer.data.title.toLocaleLowerCase(locale)}.`
     : undefined;
+const specialsHref = localizePath("/specials", locale);
 ---
 
 {promo && (
-  <a href="/specials" class="block bg-secondary text-secondary-content">
+  <a href={specialsHref} class="block bg-secondary text-secondary-content">
     <p class="wrap py-2 text-center text-sm">
       <strong class="font-semibold">{promo}</strong>{" "}
-      <span class="underline underline-offset-4">See all specials</span>
+      <span class="underline underline-offset-4">{ui.seeAllSpecials}</span>
     </p>
   </a>
 )}

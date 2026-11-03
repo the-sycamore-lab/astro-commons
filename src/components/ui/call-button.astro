@@ -1,5 +1,6 @@
 ---
-import { getCompany } from "../../content/queries";
+import { getCompany, getUi } from "../../content/queries";
+import { format } from "../../i18n/format";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -8,9 +9,13 @@ interface Props {
   label?: string;
 }
 const { class: className = "btn-primary", label } = Astro.props;
-const { contact } = await getCompany();
+const locale = Astro.currentLocale;
+const { contact } = await getCompany(locale);
+const ui = await getUi(locale);
 const iconOnly = label === "";
-const ariaLabel = iconOnly ? `Call ${contact.phone}` : undefined;
+const ariaLabel = iconOnly
+  ? format(ui.callPhone, { phone: contact.phone })
+  : undefined;
 const text = label ?? contact.phone;
 ---
 

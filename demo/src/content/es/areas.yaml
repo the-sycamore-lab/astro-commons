@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Spanish area descriptions, matched to ../en/areas.yaml by `id`. Names, counties
+# and ZIP codes come from there.
+
+- id: columbus
+  blurb: Nuestro taller está en el lado oeste, así que la mayoría de las llamadas en Columbus reciben un plomero en menos de dos horas.
+
+- id: dublin
+  blurb: Muchas casas de los años noventa con calentadores de agua y tuberías de polibutileno originales; las conocemos bien.
+
+- id: upper-arlington
+  blurb: Casas antiguas con tuberías de drenaje de barro; pasamos una cámara antes de cotizar cualquier trabajo de drenaje.

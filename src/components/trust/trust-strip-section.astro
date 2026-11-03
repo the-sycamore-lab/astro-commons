@@ -1,9 +1,12 @@
 ---
 /** Trust variant: single band of credentials and affiliations under the hero. */
-import { getCompany } from "../../content/queries";
+import { getCompany, getUi } from "../../content/queries";
+import { format, formatNumber } from "../../i18n/format";
 import Icon from "../ui/icon.astro";
 
-const company = await getCompany();
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const ui = await getUi(locale);
 const { license, insured } = company.credentials ?? {};
 const { rating, reviewCount } = company.stats ?? {};
 const items = [
@@ -11,13 +14,17 @@ const items = [
   insured && { icon: "check", text: insured },
   company.founded && {
     icon: "clock",
-    text: `Since ${company.founded}, ${company.yearsInBusiness} years`,
+    text: format(ui.trustSince, {
+      year: company.founded,
+      years: company.yearsInBusiness ?? 0,
+    }),
   },
   rating && {
     icon: "star",
     text: [
-      `${rating} stars`,
-      reviewCount && `${reviewCount.toLocaleString()} reviews`,
+      format(ui.trustStars, { rating: formatNumber(rating, locale) }),
+      reviewCount &&
+        format(ui.reviewCount, { count: formatNumber(reviewCount, locale) }),
     ]
       .filter(Boolean)
       .join(", "),
@@ -31,7 +38,7 @@ const hasAffiliations = affiliations.length > 0;
 {(hasItems || hasAffiliations) && (
   <section
     class="border-b border-base-300 bg-base-100"
-    aria-label="Credentials"
+    aria-label={ui.trustCredentials}
   >
     {hasItems && (
       <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">

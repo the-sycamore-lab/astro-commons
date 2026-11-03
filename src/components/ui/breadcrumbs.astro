@@ -1,14 +1,24 @@
 ---
+import { getUi } from "../../content/queries";
+import { localizePath } from "../../i18n/routing";
+
 interface Props {
+  /** Links are site paths in the page's locale (see `localizePath`). */
   items: { label: string; href?: string }[];
 }
 const { items } = Astro.props;
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const homeHref = localizePath("/", locale);
 ---
 
-<nav class="breadcrumbs text-sm text-base-content/70" aria-label="Breadcrumb">
+<nav
+  class="breadcrumbs text-sm text-base-content/70"
+  aria-label={ui.navBreadcrumb}
+>
   <ul>
     <li>
-      <a href="/">Home</a>
+      <a href={homeHref}>{ui.breadcrumbHome}</a>
     </li>
     {items.map((item) => (
       <li>

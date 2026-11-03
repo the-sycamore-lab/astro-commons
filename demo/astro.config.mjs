@@ -5,6 +5,8 @@ import { defineConfig } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   site: "https://example-plumbing.com",
+  // Spanish pages live in src/pages/es/, Spanish content in src/content/es/.
+  i18n: { defaultLocale: "en", locales: ["en", "es"] },
   integrations: [
     handyman({
       // Also registers the brand font (Archivo). Pass `font` to change it.
