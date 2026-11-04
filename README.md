@@ -84,6 +84,7 @@ src/                   the library (@sycamore/handyman), published as raw source
   components/          sections, headers, footers, UI building blocks
     variant-catalog.ts the library's variant catalog and defaults
   content/             collection schemas, typed data accessors, and the library's wording per language in packs/ (en, es)
+  color-mode/          template-agnostic: ColorModeScript, toggleColorMode and its colorModeConfig() integration
   i18n/                template-agnostic: locale-aware links, layered content loaders, formatting, HreflangLinks and its localeRoutes() integration
   variant/             template-agnostic: defineVariants, the dev-only VariantSwitch and its variantSwitcher() integration
   index.ts             "@sycamore/handyman": every component, defineVariants, catalog, defaults
