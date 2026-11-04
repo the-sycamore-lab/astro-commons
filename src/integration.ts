@@ -4,32 +4,27 @@
  *   integrations: [handyman()]
  *
  * It adds Tailwind, the sitemap (without the quote form's /thanks page) and the
- * brand font, declares the WEB3FORMS_KEY env variable, and hands its options to
- * components through "virtual:handyman/config". It also installs the locale
- * routes and the dev variant switcher.
+ * brand font, and declares the WEB3FORMS_KEY env variable. It also installs the
+ * color mode config, the locale routes and the dev variant switcher.
  */
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroIntegration, AstroUserConfig } from "astro";
 import { envField, fontProviders } from "astro/config";
-import type { Plugin } from "vite";
 
+import type { ColorModeOptions } from "./color-mode/integration";
+import { colorModeConfig } from "./color-mode/integration";
 import { readI18nConfig } from "./i18n/config";
 import { localeRoutes, sitemapI18n } from "./i18n/integration";
 import { variantSwitcher } from "./variant/integration";
 
 export function handyman(option: HandymanOptions = {}): AstroIntegration {
-  const colorMode: Required<ColorModeOptions> = {
-    default: "system",
-    toggle: true,
-    ...option.colorMode,
-  };
   return {
     name: "@sycamore/handyman",
     hooks: {
       "astro:config:setup": ({ config, updateConfig }) => {
         updateConfig({
-          vite: { plugins: [tailwindcss(), configModule({ colorMode })] },
+          vite: { plugins: [tailwindcss()] },
           env: { schema: envSchema },
           fonts: [brandFont],
           integrations: [
@@ -37,6 +32,7 @@ export function handyman(option: HandymanOptions = {}): AstroIntegration {
               filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
               i18n: sitemapI18n(readI18nConfig(config.i18n)),
             }),
+            colorModeConfig(option.colorMode),
             localeRoutes(),
             variantSwitcher(),
           ],
@@ -50,12 +46,7 @@ export interface HandymanOptions {
   colorMode?: ColorModeOptions;
 }
 
-export interface ColorModeOptions {
-  /** `system` follows the visitor's OS setting. */
-  default?: "system" | "light" | "dark";
-  /** Show a light/dark button in the header; the visitor's choice is remembered. */
-  toggle?: boolean;
-}
+export type { ColorModeOptions };
 
 /**
  * One family, two voices: condensed widths for headlines (van-door lettering),
@@ -84,22 +75,3 @@ const envSchema = {
     optional: true,
   }),
 };
-
-const configModuleId = "virtual:handyman/config";
-const resolvedConfigModuleId = `\0${configModuleId}`;
-
-function configModule(values: Record<string, unknown>): Plugin {
-  return {
-    name: "handyman-config",
-    resolveId: (id) => (id === configModuleId ? resolvedConfigModuleId : null),
-    load: (id) =>
-      id === resolvedConfigModuleId
-        ? Object.entries(values)
-            .map(
-              ([name, value]) =>
-                `export const ${name} = ${JSON.stringify(value)};`,
-            )
-            .join("\n")
-        : null,
-  };
-}

@@ -64,7 +64,6 @@ export { default as QuoteForm } from "./components/forms/quote-form.astro";
 export { default as BookButton } from "./components/ui/book-button.astro";
 export { default as Breadcrumbs } from "./components/ui/breadcrumbs.astro";
 export { default as CallButton } from "./components/ui/call-button.astro";
-export { default as ColorModeScript } from "./components/ui/color-mode-script.astro";
 export { default as Icon } from "./components/ui/icon.astro";
 export { default as LanguageSwitcher } from "./components/ui/language-switcher.astro";
 export { default as Logo } from "./components/ui/logo.astro";
@@ -76,6 +75,7 @@ export { default as ThemeToggle } from "./components/ui/theme-toggle.astro";
 
 export type BaseLayoutProps = ComponentProps<typeof BaseLayout>;
 
+export { ColorModeScript } from "./color-mode";
 export * from "./components/variant-catalog";
 export type { AstroComponent, Picks, VariantCatalog } from "./variant";
 export { defineVariants } from "./variant";

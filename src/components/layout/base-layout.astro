@@ -10,10 +10,9 @@
  */
 import { Font } from "astro:assets";
 
-import { colorMode } from "../../build-config";
+import { colorMode, ColorModeScript } from "../../color-mode";
 import { getCompany, getUi } from "../../content/queries";
 import { HreflangLinks, resolveLocale } from "../../i18n";
-import ColorModeScript from "../ui/color-mode-script.astro";
 
 interface Props {
   title?: string;

@@ -86,7 +86,7 @@ export default defineConfig(
       // "astro/config" as subpath exports.
       "import-x/no-internal-modules": "off",
       // Virtual modules such as astro:content (and the integrations'
-      // virtual:handyman/config) only exist inside Astro's build.
+      // virtual:sycamore-i18n/config) only exist inside Astro's build.
       "import-x/no-unresolved": ["error", { ignore: ["^astro:", "^virtual:"] }],
     },
   },
