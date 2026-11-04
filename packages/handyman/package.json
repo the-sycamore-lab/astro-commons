@@ -1,0 +1,47 @@
+{
+  "name": "@sycamore/handyman",
+  "version": "0.1.0",
+  "description": "Astro sections, layouts and content schemas for small home-service business sites.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./content": "./src/content/index.ts",
+    "./data": "./src/data.ts",
+    "./integration": "./src/integration.ts",
+    "./styles.css": "./src/styles.css",
+    "./themes/*.css": "./src/themes/*.css"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "astro-component"
+  ],
+  "scripts": {
+    "typecheck": "astro check",
+    "lint": "eslint .",
+    "lint-fix": "eslint . --fix",
+    "format-check": "prettier --check --ignore-path ../../.prettierignore .",
+    "format-fix": "prettier --write --ignore-path ../../.prettierignore .",
+    "spelling": "cspell --no-progress --unique ."
+  },
+  "peerDependencies": {
+    "astro": "^7.3.8"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@sycamore/color-mode": "^0.1.0",
+    "@sycamore/component-variation": "^0.1.0",
+    "@sycamore/i18n": "^0.1.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "daisyui": "^5.7.50",
+    "tailwindcss": "^4.3.3",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@sycamore/eslint-config": "^0.1.0"
+  }
+}

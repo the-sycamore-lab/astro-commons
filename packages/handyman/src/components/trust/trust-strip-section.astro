@@ -1,0 +1,61 @@
+---
+/** Trust variant: single band of credentials and affiliations under the hero. */
+import { format, formatNumber } from "@sycamore/i18n";
+
+import { getCompany, getUi } from "../../content/queries";
+import Icon from "../ui/icon.astro";
+
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const ui = await getUi(locale);
+const { license, insured } = company.credentials ?? {};
+const { rating, reviewCount } = company.stats ?? {};
+const items = [
+  license && { icon: "shield", text: license },
+  insured && { icon: "check", text: insured },
+  company.founded && {
+    icon: "clock",
+    text: format(ui.trustSince, {
+      year: company.founded,
+      years: company.yearsInBusiness ?? 0,
+    }),
+  },
+  rating && {
+    icon: "star",
+    text: [
+      format(ui.trustStars, { rating: formatNumber(rating, locale) }),
+      reviewCount &&
+        format(ui.reviewCount, { count: formatNumber(reviewCount, locale) }),
+    ]
+      .filter(Boolean)
+      .join(", "),
+  },
+].filter(Boolean) as { icon: string; text: string }[];
+const affiliations = company.affiliations ?? [];
+const hasItems = items.length > 0;
+const hasAffiliations = affiliations.length > 0;
+---
+
+{(hasItems || hasAffiliations) && (
+  <section
+    class="border-b border-base-300 bg-base-100"
+    aria-label={ui.trustCredentials}
+  >
+    {hasItems && (
+      <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((item) => (
+          <li class="flex items-center gap-3 font-medium">
+            <Icon name={item.icon} class="shrink-0 text-primary" /> {item.text}
+          </li>
+        ))}
+      </ul>
+    )}
+    {hasAffiliations && (
+      <ul class:list={["wrap flex flex-wrap gap-2 pb-6", !hasItems && "pt-6"]}>
+        {affiliations.map((affiliation) => (
+          <li class="badge badge-outline badge-lg">{affiliation}</li>
+        ))}
+      </ul>
+    )}
+  </section>
+)}
