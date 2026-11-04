@@ -12,13 +12,6 @@
   "files": [
     "src"
   ],
-  "scripts": {
-    "lint": "eslint .",
-    "lint-fix": "eslint . --fix",
-    "format-check": "prettier --check --ignore-path ../../.prettierignore .",
-    "format-fix": "prettier --write --ignore-path ../../.prettierignore .",
-    "spelling": "cspell --no-progress --unique ."
-  },
   "peerDependencies": {
     "eslint": "^10.12.0"
   },

@@ -66,7 +66,7 @@ Everything here can be toggled per client.
 
 Requires Node.js `>=22.12.0`. Run `npm install` once at the repository root; it installs every package.
 
-Run everything from the root. Nx caches results and skips tasks whose inputs haven't changed.
+Run everything from the root. Each package's tasks are in its `project.json`. `check` and `fix` run their commands in parallel, and Nx caches `check` and `build`, skipping them when their inputs haven't changed.
 
 ```sh
 npm run check        # type-check, lint, format-check and spell-check every package
@@ -74,9 +74,9 @@ npm run fix          # autofix lint and formatting in every package
 npm run run          # the demo's dev server, http://localhost:4321
 npm run build        # production build to packages/handyman-demo/dist/
 
-npx nx affected -t typecheck lint   # only what the current branch changed
-npx nx lint @sycamore/i18n          # one target of one package
-npx nx graph                        # how the packages depend on each other
+npx nx affected -t check   # only what the current branch changed
+npx nx check i18n          # one task of one package
+npx nx graph               # how the packages depend on each other
 
 # Demo only
 npx nx preview handyman-demo     # serve the build locally
@@ -110,7 +110,7 @@ nx.json                    task caching and inputs
 ## Starting a client project
 
 1. Copy `packages/handyman-demo/` into a new repository.
-2. In its `package.json`, replace `"@sycamore/handyman": "file:.."` with a release tag: `"github:the-sycamore-lab/handyman-template#v0.1.0"`. Upgrading later means changing the tag.
+2. Delete its `project.json`, which only Nx reads, and add the commands you need to `package.json` as scripts (`astro dev --host`, `astro build`).
 3. Fill in `src/content/en/company.yaml` and `src/content/en/copy.yaml`, the other collections in `src/content/en/` (YAML lists, `services/` and each page's wording in `pages/`), and `site` and the `handyman()` options in `astro.config.mjs` (`handyman({ font })` changes the brand font from Archivo). Pick a theme in `src/styles/global.css`.
 4. Edit the page files in `src/pages/[...locale]/`. They stack library sections, so most edits are adding, removing or reordering sections. Their wording is in `src/content/en/pages/`. Delete the files of pages the client doesn't want.
 

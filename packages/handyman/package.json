@@ -20,14 +20,6 @@
   "keywords": [
     "astro-component"
   ],
-  "scripts": {
-    "typecheck": "astro check",
-    "lint": "eslint .",
-    "lint-fix": "eslint . --fix",
-    "format-check": "prettier --check --ignore-path ../../.prettierignore .",
-    "format-fix": "prettier --write --ignore-path ../../.prettierignore .",
-    "spelling": "cspell --no-progress --unique ."
-  },
   "peerDependencies": {
     "astro": "^7.3.8"
   },

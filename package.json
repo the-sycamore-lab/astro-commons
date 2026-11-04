@@ -11,11 +11,8 @@
   "scripts": {
     "run": "nx run handyman-demo:run",
     "build": "nx run-many -t build",
-    "check": "nx run-many -t typecheck lint format-check spelling",
-    "fix": "nx run-many -t lint-fix format-fix",
-    "format-check": "prettier --check . \"!packages/**\"",
-    "format-fix": "prettier --write . \"!packages/**\"",
-    "spelling": "cspell --no-progress --unique --exclude \"packages/**\" ."
+    "check": "nx run-many -t check",
+    "fix": "nx run-many -t fix"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
@@ -30,11 +27,6 @@
     "typescript": "^6.0.3"
   },
   "nx": {
-    "name": "handyman-workspace",
-    "includedScripts": [
-      "format-check",
-      "format-fix",
-      "spelling"
-    ]
+    "includedScripts": []
   }
 }

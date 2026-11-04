@@ -1,0 +1,36 @@
+{
+  "name": "handyman-workspace",
+  "$schema": "./node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "parallel": true,
+        "commands": [
+          {
+            "prefix": "format",
+            "command": "prettier --check . \"!packages/**\""
+          },
+          {
+            "prefix": "spelling",
+            "command": "cspell --no-progress --unique --exclude \"packages/**\" ."
+          }
+        ]
+      }
+    },
+    "fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "parallel": true,
+        "commands": [
+          {
+            "prefix": "format",
+            "command": "prettier --write . \"!packages/**\""
+          }
+        ]
+      }
+    }
+  }
+}

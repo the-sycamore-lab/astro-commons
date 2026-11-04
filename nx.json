@@ -10,25 +10,15 @@
       "inputs": ["default", "^default"],
       "outputs": ["{projectRoot}/dist"]
     },
-    "typecheck": {
-      "cache": true,
-      "inputs": ["default", "^default"]
-    },
-    "lint": {
-      "cache": true,
-      "inputs": ["default", "^default"]
-    },
-    "format-check": {
+    "check": {
       "cache": true,
       "inputs": [
         "default",
+        "^default",
         "{workspaceRoot}/.prettierrc.json",
-        "{workspaceRoot}/.prettierignore"
+        "{workspaceRoot}/.prettierignore",
+        "{workspaceRoot}/cspell.json"
       ]
-    },
-    "spelling": {
-      "cache": true,
-      "inputs": ["default", "{workspaceRoot}/cspell.json"]
     }
   }
 }

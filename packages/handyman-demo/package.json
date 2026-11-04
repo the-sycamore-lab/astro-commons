@@ -5,23 +5,6 @@
   "engines": {
     "node": ">=22.12.0"
   },
-  "scripts": {
-    "run": "astro dev --host",
-    "build": "astro build",
-    "preview": "astro preview --host",
-    "typecheck": "astro check",
-    "lint": "eslint .",
-    "lint-fix": "eslint . --fix",
-    "format-check": "prettier --check .",
-    "format-fix": "prettier --write .",
-    "spelling": "cspell --no-progress --unique .",
-    "lighthouse": "run-s lighthouse:mobile lighthouse:desktop lighthouse:summary",
-    "prelighthouse:mobile": "astro build",
-    "lighthouse:mobile": "lhci collect && lhci upload --outputDir=.lighthouse/mobile",
-    "prelighthouse:desktop": "astro build",
-    "lighthouse:desktop": "lhci collect --settings.preset=desktop && lhci upload --outputDir=.lighthouse/desktop",
-    "lighthouse:summary": "node scripts/lighthouse-summary.js"
-  },
   "dependencies": {
     "@sycamore/handyman": "^0.1.0",
     "astro": "^7.3.8"
@@ -33,7 +16,6 @@
     "@sycamore/eslint-config": "^0.1.0",
     "cspell": "^10.4.0",
     "eslint": "^10.12.0",
-    "npm-run-all2": "^9.0.3",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
