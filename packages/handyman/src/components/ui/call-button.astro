@@ -1,0 +1,30 @@
+---
+import { format } from "@sycamore/i18n";
+
+import { getCompany, getUi } from "../../content/queries";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  /** Visible label. Defaults to the phone number itself. */
+  label?: string;
+}
+const { class: className = "btn-primary", label } = Astro.props;
+const locale = Astro.currentLocale;
+const { contact } = await getCompany(locale);
+const ui = await getUi(locale);
+const iconOnly = label === "";
+const ariaLabel = iconOnly
+  ? format(ui.callPhone, { phone: contact.phone })
+  : undefined;
+const text = label ?? contact.phone;
+---
+
+<a
+  href={contact.phoneHref}
+  class:list={["btn", className]}
+  aria-label={ariaLabel}
+>
+  <Icon name="phone" size={18} />
+  {!iconOnly && <span>{text}</span>}
+</a>

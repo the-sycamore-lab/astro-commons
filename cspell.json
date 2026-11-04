@@ -4,7 +4,7 @@
   "import": ["@cspell/dict-es-es/cspell-ext.json"],
   "language": "en,es",
   "useGitignore": true,
-  "ignorePaths": ["package-lock.json", ".claude/"],
+  "ignorePaths": ["package-lock.json", ".claude/", ".nx/"],
   "words": [
     "Angi",
     "botcheck",

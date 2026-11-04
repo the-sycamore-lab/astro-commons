@@ -1,0 +1,55 @@
+---
+import { colorMode } from "@sycamore/color-mode";
+
+import { getUi } from "../../content/queries";
+import Icon from "./icon.astro";
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const ui = await getUi(Astro.currentLocale);
+---
+
+{colorMode.toggle && (
+  <button
+    type="button"
+    class:list={["theme-toggle btn btn-ghost btn-square", className]}
+    aria-label={ui.switchToDark}
+    data-label-dark={ui.switchToDark}
+    data-label-light={ui.switchToLight}
+  >
+    <Icon name="moon" size={20} class="mode-icon-moon" />
+    <Icon name="sun" size={20} class="mode-icon-sun" />
+  </button>
+)}
+
+<style is:global>
+  [data-theme="dark"] .theme-toggle .mode-icon-moon,
+  :root:not([data-theme="dark"]) .theme-toggle .mode-icon-sun {
+    display: none;
+  }
+</style>
+
+<script>
+  import { toggleColorMode } from "@sycamore/color-mode/toggle-color-mode";
+
+  document.querySelectorAll(".theme-toggle").forEach((button) =>
+    button.addEventListener("click", () => {
+      toggleColorMode();
+      syncToggleLabels();
+    }),
+  );
+  syncToggleLabels();
+
+  function syncToggleLabels() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    document
+      .querySelectorAll<HTMLElement>(".theme-toggle")
+      .forEach((button) => {
+        const label = dark
+          ? button.dataset.labelLight
+          : button.dataset.labelDark;
+        if (label) button.setAttribute("aria-label", label);
+      });
+  }
+</script>

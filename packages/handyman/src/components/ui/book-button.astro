@@ -1,0 +1,23 @@
+---
+import { localizePath } from "@sycamore/i18n";
+
+import { getCompany, getUi } from "../../content/queries";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = "btn-secondary", label } = Astro.props;
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const ui = await getUi(locale);
+const href =
+  company.booking.url || localizePath("/contact", locale) + "#request";
+const text = label ?? (company.booking.url ? ui.bookOnline : ui.requestService);
+---
+
+<a href={href} class:list={["btn", className]}>
+  <Icon name="calendar" size={18} />
+  <span>{text}</span>
+</a>

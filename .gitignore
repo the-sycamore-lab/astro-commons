@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # lighthouse reports
 .lighthouse/
+
+# nx cache and workspace data
+.nx/

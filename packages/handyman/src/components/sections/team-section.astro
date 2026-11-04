@@ -1,0 +1,40 @@
+---
+/** Team grid from src/content/team.yaml. */
+import { format } from "@sycamore/i18n";
+
+import { getEntries, getUi } from "../../content/queries";
+import Photo from "../ui/photo.astro";
+import SectionHeading from "../ui/section-heading.astro";
+
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const team = (await getEntries("team", locale)).map((member) => ({
+  ...member.data,
+  brief: format(ui.teamPortrait, { name: member.data.name }),
+  roleSince: format(ui.teamSince, {
+    role: member.data.role,
+    year: member.data.since,
+  }),
+}));
+---
+
+<section class="section bg-base-200">
+  <div class="wrap">
+    <SectionHeading title={ui.teamTitle} />
+    <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {team.map((member) => (
+        <li>
+          <Photo
+            src={member.photo}
+            alt={member.name}
+            brief={member.brief}
+            class="aspect-square w-full rounded-box"
+          />
+          <h3 class="mt-4 text-xl font-semibold">{member.name}</h3>
+          <p class="text-primary">{member.roleSince}</p>
+          <p class="mt-2 text-base-content/75">{member.bio}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

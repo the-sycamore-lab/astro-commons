@@ -30,4 +30,4 @@ jobs:
           imageName: ghcr.io/the-sycamore-lab/handyman-template-dev-container
           cacheFrom: ghcr.io/the-sycamore-lab/handyman-template-dev-container
           push: always
-          runCmd: npm run check && npm run check -w demo
+          runCmd: npm run check

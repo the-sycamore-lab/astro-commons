@@ -1,0 +1,46 @@
+---
+/** Maintenance plan promo (e.g. "Care Club"). Toggle with membership.enabled in company.yaml, or leave membership out. */
+import { format, localizePath } from "@sycamore/i18n";
+
+import { getCompany, getCopy, getUi } from "../../content/queries";
+import Icon from "../ui/icon.astro";
+
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
+const membership = company.membership?.enabled ? company.membership : undefined;
+const joinLabel =
+  membership && format(ui.membershipJoin, { name: membership.name });
+const requestHref = localizePath("/contact", locale) + "#request";
+---
+
+{membership && (
+  <section class="section bg-neutral text-neutral-content">
+    <div class="wrap grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2 class="font-display text-4xl sm:text-5xl">{membership.name}</h2>
+        <p class="mt-4 max-w-lg text-lg text-neutral-content/80">
+          {copy.membershipBody}
+        </p>
+        <p class="mt-6 font-display text-5xl text-secondary">
+          {membership.price}
+        </p>
+        <p class="text-sm text-neutral-content/70">{ui.membershipCancel}</p>
+      </div>
+      <div class="rounded-box bg-base-100 p-6 text-base-content sm:p-8">
+        <ul class="space-y-3">
+          {membership.perks.map((perk) => (
+            <li class="flex gap-3">
+              <Icon name="check" class="shrink-0 text-success" />
+              {perk}
+            </li>
+          ))}
+        </ul>
+        <a href={requestHref} class="btn btn-primary mt-6 w-full">
+          {joinLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+)}

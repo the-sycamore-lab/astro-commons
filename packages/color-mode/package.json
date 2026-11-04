@@ -1,0 +1,26 @@
+{
+  "name": "@sycamore/color-mode",
+  "version": "0.1.0",
+  "description": "Light and dark mode for Astro sites, with no flash of the wrong mode on load.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./integration": "./src/integration.ts",
+    "./toggle-color-mode": "./src/toggle-color-mode.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "astro-component"
+  ],
+  "peerDependencies": {
+    "astro": "^7.3.8"
+  },
+  "devDependencies": {
+    "@sycamore/eslint-config": "^0.1.0"
+  }
+}

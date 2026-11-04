@@ -1,0 +1,65 @@
+---
+/** Service-area list with optional map. */
+import { format, localizePath } from "@sycamore/i18n";
+
+import {
+  fill,
+  getCompany,
+  getCopy,
+  getEntries,
+  getUi,
+} from "../../content/queries";
+import Icon from "../ui/icon.astro";
+import SectionHeading from "../ui/section-heading.astro";
+
+interface Props {
+  title?: string;
+  showMap?: boolean;
+}
+
+const locale = Astro.currentLocale;
+const company = await getCompany(locale);
+const copy = await getCopy(locale);
+const ui = await getUi(locale);
+const city = company.contact.address?.city;
+const {
+  title = city
+    ? fill(copy.areasTitle, company)
+    : fill(copy.areasTitleNoCity, company),
+  showMap: showMapProp = true,
+} = Astro.props;
+const showMap = showMapProp && !!company.contact.mapEmbed;
+const mapTitle = format(ui.areasMapTitle, { name: company.name });
+const areas = (await getEntries("areas", locale)).map((area) => ({
+  name: area.data.name,
+  href: localizePath(`/service-areas/${area.id}`, locale),
+}));
+---
+
+<section class="section">
+  <div class:list={["wrap grid gap-10", showMap && "lg:grid-cols-2"]}>
+    <div>
+      <SectionHeading title={title} intro={ui.areasIntro} />
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+        {areas.map((area) => (
+          <li>
+            <a
+              href={area.href}
+              class="flex items-center gap-2 hover:text-primary hover:underline"
+            >
+              <Icon name="pin" size={18} class="shrink-0 text-primary" />
+              {area.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    {showMap && <iframe
+      title={mapTitle}
+      src={company.contact.mapEmbed}
+      class="min-h-80 w-full rounded-box border border-base-300"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>}
+  </div>
+</section>

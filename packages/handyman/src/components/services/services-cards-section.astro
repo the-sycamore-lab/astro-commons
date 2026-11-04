@@ -1,0 +1,52 @@
+---
+/** Services variant: icon cards with a short summary and starting price. */
+import { format, localizePath } from "@sycamore/i18n";
+
+import type { ServicesProps } from "../../content/queries";
+import { getUi, loadServices } from "../../content/queries";
+import Icon from "../ui/icon.astro";
+import SectionHeading from "../ui/section-heading.astro";
+
+type Props = ServicesProps;
+const locale = Astro.currentLocale;
+const ui = await getUi(locale);
+const { title = ui.servicesTitle, intro, ...query } = Astro.props;
+const services = (await loadServices(query, locale)).map((service) => ({
+  ...service.data,
+  href: localizePath(`/services/${service.id}`, locale),
+  priceLabel:
+    service.data.priceFrom &&
+    format(ui.priceFrom, { price: service.data.priceFrom }),
+}));
+const servicesHref = localizePath("/services", locale);
+---
+
+<section class="section">
+  <div class="wrap">
+    <SectionHeading title={title} intro={intro} />
+    <ul class="grid gap-px overflow-hidden rounded-box border border-base-300 bg-base-300 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <li class="bg-base-100 lg:[&:last-child:nth-child(3n+2)]:col-span-2 sm:max-lg:[&:last-child:nth-child(odd)]:col-span-2">
+          <a
+            href={service.href}
+            class="group flex h-full flex-col p-6 hover:bg-base-200 sm:p-8"
+          >
+            <Icon name={service.icon} size={36} class="text-primary" />
+            <h3 class="mt-5 font-display text-2xl group-hover:underline">
+              {service.title}
+            </h3>
+            <p class="mt-2 flex-1 text-base-content/75">{service.summary}</p>
+            {service.priceLabel && (
+              <p class="mt-4 text-sm font-semibold">{service.priceLabel}</p>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8">
+      <a href={servicesHref} class="link font-semibold">
+        {ui.servicesSeeAll}
+      </a>
+    </p>
+  </div>
+</section>

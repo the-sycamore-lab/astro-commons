@@ -4,10 +4,18 @@ A library of sections, layouts and content schemas for brochure sites of small h
 
 Each client gets their own small project that installs this library, fills in the company's details, and keeps short page files that stack library sections. Every feature listed below is optional and is switched on or off per client.
 
-This repository holds two things:
+This repository is an [Nx](https://nx.dev) monorepo on npm workspaces, with these packages in `packages/`:
 
-- **The library**, `@sycamore/handyman`, at the repository root (`src/`).
-- **The demo**, `demo/`: a complete client project (Fairwater Plumbing) built on the library. New client projects start as a copy of it.
+| Package                         | Folder                | What it is                                                                                |
+| ------------------------------- | --------------------- | ----------------------------------------------------------------------------------------- |
+| `@sycamore/handyman`            | `handyman`            | The library: sections, layouts, content schemas, themes and the `handyman()` integration  |
+| `handyman-demo`                 | `handyman-demo`       | A complete client project (Fairwater Plumbing). New client projects start as a copy of it |
+| `@sycamore/i18n`                | `i18n`                | Locale-aware links, layered content loaders, formatting and `HreflangLinks`               |
+| `@sycamore/component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                        |
+| `@sycamore/color-mode`          | `color-mode`          | `ColorModeScript`, `toggleColorMode` and the color mode config                            |
+| `@sycamore/eslint-config`       | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                 |
+
+`handyman` depends on `i18n`, `component-variation` and `color-mode`, which know nothing about it or each other.
 
 > **Status:** first plumber design in place: 31 static pages, 3 themes and swappable section variants. See [docs/research-plumbing-sites.md](docs/research-plumbing-sites.md) for the research behind it.
 
@@ -56,49 +64,53 @@ Everything here can be toggled per client.
 
 ## Getting started
 
-Requires Node.js `>=22.12.0`. Run `npm install` once at the repository root; it installs both projects.
+Requires Node.js `>=22.12.0`. Run `npm install` once at the repository root; it installs every package.
 
-The library and the demo are separate projects, each with its own scripts and its own TypeScript, ESLint and Prettier configs. Neither checks the other's files.
+Run everything from the root. Each package's tasks are in its `project.json`. `check` and `fix` run their commands in parallel, and Nx caches `check` and `build`, skipping them when their inputs haven't changed.
 
 ```sh
-# Library (repository root)
-npm run check        # type-check, lint and format-check src/
-npm run fix          # autofix lint and formatting in src/
-npm run run          # shortcut for the demo's dev server
+npm run check        # type-check, lint, format-check and spell-check every package
+npm run fix          # autofix lint and formatting in every package
+npm run run          # the demo's dev server, http://localhost:4321
+npm run build        # production build to packages/handyman-demo/dist/
 
-# Demo (from demo/, or from the root with -w demo, e.g. npm run check -w demo)
-npm run run          # dev server, http://localhost:4321
-npm run build        # production build to demo/dist/
-npm run preview      # serve the build locally
-npm run check        # type-check, lint and format-check the demo
-npm run fix          # autofix lint and formatting
-npm run lighthouse   # Lighthouse audits of the build
+npx nx affected -t check   # only what the current branch changed
+npx nx check i18n          # one task of one package
+npx nx graph               # how the packages depend on each other
+
+# Demo only
+npx nx preview handyman-demo     # serve the build locally
+npx nx lighthouse handyman-demo  # Lighthouse audits of the build
 ```
 
-CI runs `npm run check` at the root; add `&& npm run check -w demo` to its `runCmd` to cover the demo too.
+CI runs `npm run check`.
 
 ## Repository layout
 
 ```
-src/                   the library (@sycamore/handyman), published as raw source
-  components/          sections, headers, footers, UI building blocks
-    variant-catalog.ts the library's variant catalog and defaults
-  content/             collection schemas, typed data accessors, and the library's wording per language in packs/ (en, es)
-  color-mode/          template-agnostic: ColorModeScript, toggleColorMode and its colorModeConfig() integration
-  i18n/                template-agnostic: locale-aware links, layered content loaders, formatting, HreflangLinks and its localeRoutes() integration
-  variant/             template-agnostic: defineVariants, the dev-only VariantSwitch and its variantSwitcher() integration
-  index.ts             "@sycamore/handyman": every component, defineVariants, catalog, defaults
-  data.ts              "@sycamore/handyman/data": getCompany, getCopy, hasPage, page helpers
-  integration.ts       "@sycamore/handyman/integration": handyman()
-  styles.css           "@sycamore/handyman/styles.css": Tailwind, daisyUI, base styles
-  themes/              "@sycamore/handyman/themes/*.css": livery, copper, clearwater
-demo/                  example client project (an npm workspace)
+packages/
+  handyman/                the library (@sycamore/handyman), published as raw source
+    src/
+      components/          sections, headers, footers, UI building blocks
+        variant-catalog.ts the library's variant catalog and defaults
+      content/             collection schemas, typed data accessors, and the library's wording per language in packs/ (en, es)
+      index.ts             "@sycamore/handyman": every component, defineVariants, catalog, defaults
+      data.ts              "@sycamore/handyman/data": getCompany, getCopy, hasPage, page helpers
+      integration.ts       "@sycamore/handyman/integration": handyman()
+      styles.css           "@sycamore/handyman/styles.css": Tailwind, daisyUI, base styles
+      themes/              "@sycamore/handyman/themes/*.css": livery, copper, clearwater
+  handyman-demo/           example client project
+  i18n/                    template-agnostic: its localeRoutes() integration is "@sycamore/i18n/integration"
+  component-variation/     template-agnostic: its variantSwitcher() integration is "@sycamore/component-variation/integration"
+  color-mode/              template-agnostic: its colorModeConfig() integration is "@sycamore/color-mode/integration"
+  eslint-config/           shared ESLint config
+nx.json                    task caching and inputs
 ```
 
 ## Starting a client project
 
-1. Copy `demo/` into a new repository.
-2. In its `package.json`, replace `"@sycamore/handyman": "file:.."` with a release tag: `"github:the-sycamore-lab/handyman-template#v0.1.0"`. Upgrading later means changing the tag.
+1. Copy `packages/handyman-demo/` into a new repository.
+2. Delete its `project.json`, which only Nx reads, and add the commands you need to `package.json` as scripts (`astro dev --host`, `astro build`).
 3. Fill in `src/content/en/company.yaml` and `src/content/en/copy.yaml`, the other collections in `src/content/en/` (YAML lists, `services/` and each page's wording in `pages/`), and `site` and the `handyman()` options in `astro.config.mjs` (`handyman({ font })` changes the brand font from Archivo). Pick a theme in `src/styles/global.css`.
 4. Edit the page files in `src/pages/[...locale]/`. They stack library sections, so most edits are adding, removing or reordering sections. Their wording is in `src/content/en/pages/`. Delete the files of pages the client doesn't want.
 
@@ -122,7 +134,7 @@ A client project owns only these files:
 | `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                       |
 | `src/pages/[...locale]/**`                | Short page files, one per page for every language. Only the pages that exist get linked                          |
 
-Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`src/content/packs/en.ts`, `src/content/packs/es.ts`). Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `src/content/schemas.ts`.
+Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts`, `packages/handyman/src/content/packs/es.ts`). Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `packages/handyman/src/content/schemas.ts`.
 
 ### Theme and dark mode
 
@@ -158,7 +170,7 @@ i18n: { defaultLocale: "en", locales: ["en", "es"] },
 - **Pages.** Each page is one file in `src/pages/[...locale]/`, built for every language: `export const getStaticPaths = getLocalePaths;` (`getServicePaths` and `getAreaPaths` for the `[slug]` pages). English stays at the site root and Spanish is under `/es/`; set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well. `404.astro` stays outside the folder, because Astro serves one 404 page for the whole site.
 - **Page wording.** A page reads its text with `getPage("about", Astro.currentLocale)` from `src/content/<locale>/pages/about.md`: titles and intros in the frontmatter, long text in the body (`renderPage`). `{name}`, `{years}`, `{phone}` and the other company facts are filled in, so numbers stay current.
 - **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`). Another language's file holds only what differs from the default language's: `es/company.yaml` holds the tagline, hours and guarantees, and the phone number still comes from `en/company.yaml`. List entries match by `id`, and pages and services by file name. Anything left untranslated shows in English.
-- **Wording.** `copy.yaml` and `ui.yaml` fall back to the library's pack for that language, not to the default language's file. The library ships English and Spanish; other languages fall back to English until a pack is added in `src/content/packs/` or the client writes their own `ui.yaml` and `copy.yaml`.
+- **Wording.** `copy.yaml` and `ui.yaml` fall back to the library's pack for that language, not to the default language's file. The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman/src/content/packs/` or the client writes their own `ui.yaml` and `copy.yaml`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers show a link to the current page in the other languages (`LanguageSwitcher`).
 
 Request emails stay in the default language, since they go to the business.
@@ -232,11 +244,11 @@ Add it to the library as a new variant or prop, so every client gets it. For a t
 
 ### Layering
 
-The library is built so a trade-specific layer (for example a plumbing library on top of this one) can be added later without changing clients: such a layer `.extend()`s the schemas in `src/content/schemas.ts` with its own `.default()`s (e.g. plumbing `copy`), spreads `catalog` and `defaults` to add variants and change picks, and re-exports `collections`. Values a layer provides are defaults; clients can still override them.
+The library is built so a trade-specific layer (for example a plumbing library on top of this one) can be added later without changing clients: such a layer `.extend()`s the schemas in `packages/handyman/src/content/schemas.ts` with its own `.default()`s (e.g. plumbing `copy`), spreads `catalog` and `defaults` to add variants and change picks, and re-exports `collections`. Values a layer provides are defaults; clients can still override them.
 
 ## Releasing
 
-Tag `main` with `vX.Y.Z` and push the tag. Client projects install that tag from GitHub. Only `src/` is installed (`files` in `package.json`).
+Client projects can't install these packages from a Git tag, because npm can't install a subfolder of a repository. The packages have to be published to a registry, and that isn't set up yet. Each package publishes only `src/` (`files` in its `package.json`).
 
 ### Naming convention
 
