@@ -4,6 +4,13 @@
   "sourceRoot": "packages/handyman-demo/src",
   "projectType": "application",
   "targets": {
+    "setup": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "astro sync"
+      }
+    },
     "run": {
       "executor": "nx:run-commands",
       "continuous": true,

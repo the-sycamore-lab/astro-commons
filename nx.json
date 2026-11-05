@@ -1,24 +1,13 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
-  "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
-    "sharedGlobals": ["{workspaceRoot}/package-lock.json"]
-  },
   "targetDefaults": {
     "build": {
-      "cache": true,
-      "inputs": ["default", "^default"],
-      "outputs": ["{projectRoot}/dist"]
+      "dependsOn": ["setup", "^build"],
+      "cache": true
     },
     "check": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/.prettierrc.json",
-        "{workspaceRoot}/.prettierignore",
-        "{workspaceRoot}/cspell.json"
-      ]
+      "dependsOn": ["setup", "^build"],
+      "cache": true
     }
   },
   "analytics": false
