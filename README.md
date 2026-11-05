@@ -10,7 +10,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces, with thes
 | ------------------------------- | --------------------- | ----------------------------------------------------------------------------------------- |
 | `@sycamore/handyman`            | `handyman`            | The library: sections, layouts, content schemas, themes and the `handyman()` integration  |
 | `handyman-demo`                 | `handyman-demo`       | A complete client project (Fairwater Plumbing). New client projects start as a copy of it |
-| `@sycamore/i18n`                | `i18n`                | Locale-aware links, layered content loaders, formatting and `HreflangLinks`               |
+| `@sycamore/i18n`                | `i18n`                | Locale from a path, per-locale content loaders and getters, `HreflangLinks`               |
 | `@sycamore/component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                        |
 | `@sycamore/color-mode`          | `color-mode`          | `ColorModeScript`, `toggleColorMode` and the color mode config                            |
 | `@sycamore/web3-forms`          | `web3-forms`          | `Web3FormsKeyInput`, `web3FormsKey` and the `web3Forms()` env variable integration        |
@@ -96,12 +96,12 @@ packages/
         variant-catalog.ts the library's variant catalog and defaults
       content/             collection schemas, typed data accessors, and the library's wording per language in packs/ (en, es)
       index.ts             "@sycamore/handyman": every component, defineVariants, catalog, defaults
-      data.ts              "@sycamore/handyman/data": getCompany, getCopy, hasPage, page helpers
+      data.ts              "@sycamore/handyman/data": getCompany, getCopy, page helpers
       integration.ts       "@sycamore/handyman/integration": handyman()
       styles.css           "@sycamore/handyman/styles.css": Tailwind, daisyUI, base styles
       themes/              "@sycamore/handyman/themes/*.css": livery, copper, clearwater
   handyman-demo/           example client project
-  i18n/                    template-agnostic: its localeRoutes() integration is "@sycamore/i18n/integration"
+  i18n/                    template-agnostic: needs `i18n` in the Astro config, which handyman() defaults to English
   component-variation/     template-agnostic: its variantSwitcher() integration is "@sycamore/component-variation/integration"
   color-mode/              template-agnostic: its colorModeConfig() integration is "@sycamore/color-mode/integration"
   web3-forms/              template-agnostic: its web3Forms() integration is "@sycamore/web3-forms/integration"
@@ -129,7 +129,7 @@ A client project owns only these files:
 | `src/content/en/services/*.md`            | One Markdown file per service                                                                                    |
 | `src/content/en/services/categories.yaml` | Display order of service categories                                                                              |
 | `src/content/en/pages/*.md`               | Each page's wording: titles and intros in the frontmatter, long text (privacy, about) in the body                |
-| `src/content/<locale>/**`                 | Other languages: the same files, holding only what differs from English                                          |
+| `src/content/<locale>/**`                 | Other languages: complete copies of the same files, translated; nothing falls back to English                    |
 | `src/content.config.ts`                   | `export { collections } from "@sycamore/handyman/content";`                                                      |
 | `src/config/variants.ts`                  | Which variant each swappable section uses (and optionally a client catalog)                                      |
 | `src/layouts/layout.astro`                | Wraps the library's `BaseLayout` with the promo bar, header and footer                                           |
@@ -159,7 +159,7 @@ integrations: [handyman({ colorMode: { default: "system", toggle: true } })],
 
 ### Pages
 
-Only the pages that exist in `src/pages/[...locale]/` are linked. Delete `faq.astro` and the FAQ link leaves the nav, and the footer columns, "see all" links and promo bar that point at a missing page are left out. Page files can check the same thing with `hasPage("/faq")` from `@sycamore/handyman/data` (the demo's home page does this for its FAQ, specials and service-area sections).
+The nav, footer, "see all" links and promo bar always link to the standard pages, so deleting a page file such as `faq.astro` leaves links that 404: remove or replace those sections too.
 
 ### Languages
 
@@ -171,8 +171,9 @@ i18n: { defaultLocale: "en", locales: ["en", "es"] },
 
 - **Pages.** Each page is one file in `src/pages/[...locale]/`, built for every language: `export const getStaticPaths = getLocalePaths;` (`getServicePaths` and `getAreaPaths` for the `[slug]` pages). English stays at the site root and Spanish is under `/es/`; set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well. `404.astro` stays outside the folder, because Astro serves one 404 page for the whole site.
 - **Page wording.** A page reads its text with `getPage("about", Astro.currentLocale)` from `src/content/<locale>/pages/about.md`: titles and intros in the frontmatter, long text in the body (`renderPage`). `{name}`, `{years}`, `{phone}` and the other company facts are filled in, so numbers stay current.
-- **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`). Another language's file holds only what differs from the default language's: `es/company.yaml` holds the tagline, hours and guarantees, and the phone number still comes from `en/company.yaml`. List entries match by `id`, and pages and services by file name. Anything left untranslated shows in English.
-- **Wording.** `copy.yaml` and `ui.yaml` fall back to the library's pack for that language, not to the default language's file. The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman/src/content/packs/` or the client writes their own `ui.yaml` and `copy.yaml`.
+- **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and each folder is complete: a language only shows the entries and fields in its own files. Nothing falls back to English, so `es/company.yaml` repeats the phone number, and a page or entry missing from `es/` doesn't exist in Spanish. Read collections with `getLocalizedCollection` and `getLocalizedEntry` from `@sycamore/i18n`, and get a page's locale with `getLocaleFromPath(Astro.url.pathname)`.
+- **Links.** Use Astro's `getRelativeLocaleUrl(locale, "/services")` from `astro:i18n`. The language switcher and hreflang tags assume every page in `src/pages/[...locale]/` exists in every language.
+- **Wording.** `copy.yaml` and `ui.yaml` are the one exception to complete folders: they fall back to the library's pack for that language. The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman/src/content/packs/` or the client writes their own `ui.yaml` and `copy.yaml`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers show a link to the current page in the other languages (`LanguageSwitcher`).
 
 Request emails stay in the default language, since they go to the business.

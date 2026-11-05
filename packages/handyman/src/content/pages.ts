@@ -1,7 +1,8 @@
 /** Each page's own wording, from src/content/<locale>/pages/. */
-import { defaultLocale, format, formatNumber } from "@sycamore/i18n";
+import { defaultLocale } from "@sycamore/i18n";
 import { render } from "astro:content";
 
+import { format } from "./format";
 import type { Page } from "./queries";
 import { getCompany, getEntries } from "./queries";
 
@@ -21,7 +22,7 @@ export async function getPage(
   );
   if (!page) {
     throw new Error(
-      `Missing src/content/${defaultLocale}/pages/${id}.md for page "${id}".`,
+      `Missing src/content/${locale ?? defaultLocale}/pages/${id}.md for page "${id}".`,
     );
   }
   const allValues = { ...(await companyValues(locale)), ...values };
@@ -61,9 +62,8 @@ async function companyValues(
     founded: company.founded,
     years: company.yearsInBusiness,
     technicians,
-    rating: rating == null ? undefined : formatNumber(rating, locale),
-    reviewCount:
-      reviewCount == null ? undefined : formatNumber(reviewCount, locale),
+    rating: rating?.toLocaleString(locale),
+    reviewCount: reviewCount?.toLocaleString(locale),
   };
   return Object.fromEntries(
     Object.entries(values).filter(([, value]) => value !== undefined),

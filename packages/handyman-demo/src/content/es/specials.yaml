@@ -1,6 +1,4 @@
 # yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
-#
-# Spanish offers, matched to ../en/specials.yaml by `id`.
 
 - id: s1
   amount: $50 de descuento

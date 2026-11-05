@@ -1,17 +1,19 @@
 ---
-import { format, localizePath } from "@sycamore/i18n";
+import { getLocaleFromPath } from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
+import { format } from "../../content/format";
 import { getCompany, getUi } from "../../content/queries";
 interface Props {
   class?: string;
   inverse?: boolean;
 }
 const { class: className = "", inverse = false } = Astro.props;
-const locale = Astro.currentLocale;
+const locale = getLocaleFromPath(Astro.url.pathname);
 const company = await getCompany(locale);
 const ui = await getUi(locale);
 const homeLabel = format(ui.logoHome, { name: company.name });
-const homeHref = localizePath("/", locale);
+const homeHref = getRelativeLocaleUrl(locale, "/");
 const markColors = inverse
   ? "bg-secondary text-secondary-content"
   : "bg-primary text-primary-content";

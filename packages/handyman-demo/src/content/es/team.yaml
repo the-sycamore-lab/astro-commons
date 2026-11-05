@@ -1,19 +1,25 @@
 # yaml-language-server: $schema=../../../.astro/collections/team.schema.json
-#
-# Spanish roles and bios, matched to ../en/team.yaml by `id`.
 
 - id: walt
+  name: Walt Brenner
   role: Fundador, maestro plomero
+  since: 1987
   bio: Fundó Fairwater con una sola camioneta después de doce años en el sindicato local. Todavía revisa en persona cada cotización de drenaje.
 
 - id: jess
+  name: Jess Brenner-Ortiz
   role: Dueña y gerente general
+  since: 2004
   bio: Creció acompañando las visitas de servicio. Se hizo cargo de la operación diaria en 2015 y creó nuestro servicio de despacho 24/7.
 
 - id: marcus
+  name: Marcus Hale
   role: Plomero de servicio principal
+  since: 2011
   bio: Especialista en calentadores de agua y quien capacita a los técnicos nuevos.
 
 - id: ana
+  name: Ana Ruiz
   role: Jefa de despacho
+  since: 2016
   bio: La voz que probablemente oirá cuando llame. Conoce el tráfico de la ciudad mejor que cualquier aplicación de mapas.

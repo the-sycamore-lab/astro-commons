@@ -5,20 +5,18 @@
  *
  * Every getter takes the page's locale (`Astro.currentLocale`) and returns
  * that locale's entries, with plain ids. Without one it reads the default
- * locale.
+ * locale. A locale only has the entries in its own files.
  */
 import {
-  format,
-  hasPage,
-  inLocale,
-  localeEntryId,
+  defaultLocale,
+  getLocalizedCollection,
+  getLocalizedEntry,
   localeParam,
   locales,
-  localizePath,
-  resolveLocale,
 } from "@sycamore/i18n";
-import { getCollection, getEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
+import { format } from "./format";
 import { getPack } from "./packs";
 import type {
   AreaData,
@@ -38,19 +36,16 @@ export async function getEntries<K extends keyof CollectionData>(
   name: K,
   locale?: string,
 ): Promise<Entry<CollectionData[K]>[]> {
-  const load = getCollection as unknown as (
-    name: K,
-  ) => Promise<Entry<CollectionData[K]>[]>;
-  return inLocale(await load(name), locale);
+  return getLocalizedCollection<Entry<CollectionData[K]>>(name, locale);
 }
 
-export async function getCompany(locale?: string): Promise<CompanyInfo> {
-  const company =
-    (await getSingleton<Company>("company", locale)) ??
-    (await getSingleton<Company>("company"));
+export async function getCompany(
+  locale: string = defaultLocale,
+): Promise<CompanyInfo> {
+  const company = await getSingleton<Company>("company", locale);
   if (!company) {
     throw new Error(
-      "Missing src/content/company.yaml. Copy it from packages/handyman-demo/src/content/en/company.yaml.",
+      `Missing src/content/${locale}/company.yaml. Copy it from packages/handyman-demo/src/content/en/company.yaml.`,
     );
   }
   const address = company.contact.address ?? {};
@@ -70,17 +65,19 @@ export async function getCompany(locale?: string): Promise<CompanyInfo> {
 }
 
 /** Trade wording: the locale's copy.yaml over the library's pack for that locale. */
-export async function getCopy(locale?: string): Promise<Required<Copy>> {
-  const resolved = resolveLocale(locale);
-  const overrides = await getSingleton<Copy>("copy", resolved);
-  return { ...getPack(resolved).copy, ...overrides };
+export async function getCopy(
+  locale: string = defaultLocale,
+): Promise<Required<Copy>> {
+  const overrides = await getSingleton<Copy>("copy", locale);
+  return { ...getPack(locale).copy, ...overrides };
 }
 
 /** Interface wording: the locale's ui.yaml over the library's pack for that locale. */
-export async function getUi(locale?: string): Promise<Required<Ui>> {
-  const resolved = resolveLocale(locale);
-  const overrides = await getSingleton<Ui>("ui", resolved);
-  return { ...getPack(resolved).ui, ...overrides };
+export async function getUi(
+  locale: string = defaultLocale,
+): Promise<Required<Ui>> {
+  const overrides = await getSingleton<Ui>("ui", locale);
+  return { ...getPack(locale).ui, ...overrides };
 }
 
 /** Display order of service categories, from src/content/services/categories.yaml. */
@@ -94,16 +91,16 @@ export async function getServiceCategoryOrder(
   return categories?.order ?? [];
 }
 
-/** Main navigation: the standard pages the client project has in this locale. */
-export async function getNav(locale?: string): Promise<NavItem[]> {
+/** Main navigation: the standard pages. */
+export async function getNav(
+  locale: string = defaultLocale,
+): Promise<NavItem[]> {
   const ui = await getUi(locale);
-  return standardPages
-    .filter((page) => hasPage(page.path, locale))
-    .map((page) => ({
-      label: ui[page.label],
-      href: localizePath(page.path, locale),
-      path: page.path,
-    }));
+  return standardPages.map((page) => ({
+    label: ui[page.label],
+    href: getRelativeLocaleUrl(locale, page.path),
+    path: page.path,
+  }));
 }
 
 /** Fills `{city}` and `{name}` in a copy string from company.yaml. */
@@ -238,9 +235,5 @@ async function getSingleton<T>(
   name: string,
   locale?: string,
 ): Promise<T | undefined> {
-  const load = getEntry as unknown as (
-    collection: string,
-    id: string,
-  ) => Promise<Entry<T> | undefined>;
-  return (await load(name, localeEntryId(name, locale)))?.data;
+  return (await getLocalizedEntry<Entry<T>>(name, name, locale))?.data;
 }

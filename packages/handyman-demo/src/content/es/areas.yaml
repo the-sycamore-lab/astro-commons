@@ -1,13 +1,87 @@
 # yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
-#
-# Spanish area descriptions, matched to ../en/areas.yaml by `id`. Names, counties
-# and ZIP codes come from there.
 
 - id: columbus
+  name: Columbus
+  county: Franklin
+  primary: true
+  zips:
+    - "43201"
+    - "43202"
+    - "43204"
+    - "43206"
+    - "43209"
+    - "43214"
+    - "43215"
+    - "43223"
   blurb: Nuestro taller está en el lado oeste, así que la mayoría de las llamadas en Columbus reciben un plomero en menos de dos horas.
 
 - id: dublin
+  name: Dublin
+  county: Franklin
+  zips:
+    - "43016"
+    - "43017"
   blurb: Muchas casas de los años noventa con calentadores de agua y tuberías de polibutileno originales; las conocemos bien.
 
+- id: westerville
+  name: Westerville
+  county: Franklin
+  zips:
+    - "43081"
+    - "43082"
+
+- id: hilliard
+  name: Hilliard
+  county: Franklin
+  zips:
+    - "43026"
+
+- id: grove-city
+  name: Grove City
+  county: Franklin
+  zips:
+    - "43123"
+
 - id: upper-arlington
+  name: Upper Arlington
+  county: Franklin
+  zips:
+    - "43220"
+    - "43221"
   blurb: Casas antiguas con tuberías de drenaje de barro; pasamos una cámara antes de cotizar cualquier trabajo de drenaje.
+
+- id: worthington
+  name: Worthington
+  county: Franklin
+  zips:
+    - "43085"
+
+- id: gahanna
+  name: Gahanna
+  county: Franklin
+  zips:
+    - "43230"
+
+- id: reynoldsburg
+  name: Reynoldsburg
+  county: Licking
+  zips:
+    - "43068"
+
+- id: delaware
+  name: Delaware
+  county: Delaware
+  zips:
+    - "43015"
+
+- id: pickerington
+  name: Pickerington
+  county: Fairfield
+  zips:
+    - "43147"
+
+- id: powell
+  name: Powell
+  county: Delaware
+  zips:
+    - "43065"

@@ -1,18 +1,16 @@
 {
   "name": "@sycamore/i18n",
   "version": "0.1.0",
-  "description": "Locale-aware links, layered content loaders and formatting for multi-language Astro sites.",
+  "description": "Extract the locale from a path and load content collections by locale in multi-language Astro sites.",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
   },
   "exports": {
     ".": "./src/index.ts",
-    "./config": "./src/config.ts",
-    "./format": "./src/format.ts",
-    "./integration": "./src/integration.ts",
     "./loaders": "./src/loaders.ts",
-    "./routing": "./src/routing.ts"
+    "./paths": "./src/paths.ts",
+    "./sitemap": "./src/sitemap.ts"
   },
   "files": [
     "src"
@@ -22,9 +20,6 @@
   ],
   "peerDependencies": {
     "astro": "^7.3.8"
-  },
-  "dependencies": {
-    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@sycamore/eslint-config": "^0.1.0"

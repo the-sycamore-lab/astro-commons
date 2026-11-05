@@ -1,23 +1,21 @@
 ---
 /**
- * <head> links to the current page in the site's other locales. Renders nothing
- * on a single-locale site or a page that exists in one locale only.
+ * <head> links to the current page in the site's other locales. Assumes a page
+ * in src/pages/[...locale]/ exists in every locale; other pages get no links.
  */
-import { defaultLocale, getAlternates } from "./routing";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
-const alternates = getAlternates(
-  Astro.routePattern,
-  Astro.url.pathname,
-  Astro.currentLocale,
-);
+import { defaultLocale, locales, removeLocaleFromPath } from "./paths";
+
+const path = removeLocaleFromPath(Astro.url.pathname);
+const href = (locale: string): string =>
+  new URL(getRelativeLocaleUrl(locale, path), Astro.site).href;
 const languageLinks =
-  alternates.length > 1
+  locales.length > 1 && Astro.routePattern.startsWith("/[...locale]")
     ? [
-        ...alternates.map(({ locale: hreflang, href }) => ({ hreflang, href })),
-        ...alternates
-          .filter((alternate) => alternate.locale === defaultLocale)
-          .map(({ href }) => ({ hreflang: "x-default", href })),
-      ].map((link) => ({ ...link, href: new URL(link.href, Astro.site).href }))
+        ...locales.map((locale) => ({ hreflang: locale, href: href(locale) })),
+        { hreflang: "x-default", href: href(defaultLocale) },
+      ]
     : [];
 ---
 

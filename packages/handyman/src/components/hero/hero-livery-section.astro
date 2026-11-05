@@ -3,8 +3,7 @@
  * Hero variant: "Livery". The phone number is the headline, set like the
  * lettering on the side of a service van. Best when calls are the main goal.
  */
-import { format, formatNumber } from "@sycamore/i18n";
-
+import { format } from "../../content/format";
 import { getCompany, getCopy, getUi } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import Stars from "../ui/stars.astro";
@@ -34,9 +33,9 @@ const showRating = rating != null;
 const ratingText =
   rating != null
     ? [
-        formatNumber(rating, locale),
+        rating.toLocaleString(locale),
         reviewCount != null &&
-          format(ui.fromReviews, { count: formatNumber(reviewCount, locale) }),
+          format(ui.fromReviews, { count: reviewCount.toLocaleString(locale) }),
       ]
         .filter(Boolean)
         .join(" ")

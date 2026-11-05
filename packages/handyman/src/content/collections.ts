@@ -7,8 +7,8 @@
  * or spreads it to swap a loader or extend a schema.
  *
  * Files live in src/content/<locale>/, one folder per locale in
- * astro.config.mjs's `i18n` (src/content/en/ without it). Another locale's
- * file only needs what differs from the default locale's (see ../i18n/loaders.ts).
+ * astro.config.mjs's `i18n` (src/content/en/ without it). Each locale's files
+ * are complete: nothing falls back to another locale.
  */
 import {
   localizedList,
@@ -36,14 +36,13 @@ export const collections = {
     loader: localizedSingleton("company.yaml", "company"),
     schema: companySchema,
   }),
-  // Wording falls back to the library's pack for the same locale, not to the
-  // default locale's file, so these are not layered across locales.
+  // Wording falls back to the library's pack for the same locale.
   copy: defineCollection({
-    loader: localizedSingleton("copy.yaml", "copy", { inherit: false }),
+    loader: localizedSingleton("copy.yaml", "copy"),
     schema: copySchema,
   }),
   ui: defineCollection({
-    loader: localizedSingleton("ui.yaml", "ui", { inherit: false }),
+    loader: localizedSingleton("ui.yaml", "ui"),
     schema: uiSchema,
   }),
   pages: defineCollection({

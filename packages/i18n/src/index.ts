@@ -1,11 +1,8 @@
 /**
- * Multi-language sites on top of Astro's `i18n` config. This barrel is for
- * pages and components. Config-time code has its own entries, because
- * astro.config.mjs and content.config.ts can't load .astro files or the
- * virtual module: ./integration.ts and ./loaders.ts.
+ * For pages and components. Config-time code has its own entries, because
+ * astro.config.mjs and content.config.ts can't load .astro files or astro:*
+ * modules: ./loaders.ts and ./sitemap.ts.
  */
-export * from "./entries";
-export * from "./format";
+export * from "./collections";
 export { default as HreflangLinks } from "./hreflang-links.astro";
-export * from "./pick-by-locale";
-export * from "./routing";
+export * from "./paths";

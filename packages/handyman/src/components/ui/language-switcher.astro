@@ -1,10 +1,15 @@
 ---
 /**
  * Links to the current page in the site's other locales, each named in its
- * own language. Renders nothing on a single-locale site or a page that exists
- * in one locale only.
+ * own language. Assumes a page in src/pages/[...locale]/ exists in every locale;
+ * renders nothing on other pages or a single-locale site.
  */
-import { getAlternates } from "@sycamore/i18n";
+import {
+  getLocaleFromPath,
+  locales,
+  removeLocaleFromPath,
+} from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getUi } from "../../content/queries";
 
@@ -12,14 +17,27 @@ interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
-const locale = Astro.currentLocale;
+const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
-const others = getAlternates(
-  Astro.routePattern,
-  Astro.url.pathname,
-  locale,
-).filter((alternate) => !alternate.current);
+const path = removeLocaleFromPath(Astro.url.pathname);
+const others = Astro.routePattern.startsWith("/[...locale]")
+  ? locales
+      .filter((other) => other !== locale)
+      .map((other) => ({
+        locale: other,
+        href: getRelativeLocaleUrl(other, path),
+        label: languageName(other),
+      }))
+  : [];
 const hasOthers = others.length > 0;
+
+function languageName(language: string): string {
+  const name = new Intl.DisplayNames([language], { type: "language" }).of(
+    language,
+  );
+  if (!name) return language;
+  return `${name.charAt(0).toLocaleUpperCase(language)}${name.slice(1)}`;
+}
 ---
 
 {hasOthers && (

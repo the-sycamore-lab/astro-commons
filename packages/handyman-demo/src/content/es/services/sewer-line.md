@@ -2,6 +2,10 @@
 title: Reparación de la línea de drenaje
 summary: Inspección con cámara, reparaciones puntuales y reemplazo sin zanja de la línea de su casa a la calle.
 category: Desagües y drenaje
+icon: pipe
+order: 4
+featured: true
+priceFrom: $3,400
 signs:
   - Tapones repetidos en la línea principal
   - Zonas encharcadas, hundidas o demasiado verdes en el jardín

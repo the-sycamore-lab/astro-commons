@@ -1,24 +1,25 @@
 # yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
-#
-# Spanish questions, matched to ../en/faqs.yaml by `id`. Fields left out (home,
-# topic) come from there.
 
 - id: f1
+  home: true
   topic: Precios
   question: ¿Cobran por hora?
   answer: No. Después de diagnosticar el problema, su plomero le da un precio fijo por escrito. Usted lo aprueba antes de empezar, y ese es el precio que paga aunque el trabajo tome más tiempo de lo esperado.
 
 - id: f2
+  home: true
   topic: Citas
   question: ¿Pueden venir hoy?
   answer: Normalmente, sí. Si llama antes del mediodía, casi siempre podemos enviarle un plomero el mismo día. Para fugas y emergencias sin calefacción atendemos a toda hora.
 
 - id: f3
+  home: true
   topic: Precios
   question: ¿Cobran por la visita?
   answer: Hay un cargo de diagnóstico de $79, que no cobramos si sigue adelante con la reparación. Los miembros del Club de Cuidado nunca lo pagan.
 
 - id: f4
+  home: true
   topic: Garantía
   question: ¿Y si la reparación falla?
   answer: Toda nuestra mano de obra tiene una garantía de dos años. Si algo que reparamos falla, volvemos y lo arreglamos sin costo.

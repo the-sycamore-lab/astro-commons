@@ -3,7 +3,8 @@
  * Standalone message page body (404, form confirmation): H1, the client's
  * wording in the slot, a call button and an optional link home.
  */
-import { localizePath } from "@sycamore/i18n";
+import { getLocaleFromPath } from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
 import CallButton from "../ui/call-button.astro";
 
@@ -13,7 +14,10 @@ interface Props {
   homeLinkLabel?: string;
 }
 const { title, homeLinkLabel } = Astro.props;
-const homeHref = localizePath("/", Astro.currentLocale);
+const homeHref = getRelativeLocaleUrl(
+  getLocaleFromPath(Astro.url.pathname),
+  "/",
+);
 ---
 
 <section class="wrap section">

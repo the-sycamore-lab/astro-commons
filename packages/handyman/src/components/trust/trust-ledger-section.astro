@@ -1,10 +1,11 @@
 ---
 /** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
-import { format, formatNumber, resolveLocale } from "@sycamore/i18n";
+import { getLocaleFromPath } from "@sycamore/i18n";
 
+import { format } from "../../content/format";
 import { getCompany, getCopy, getUi } from "../../content/queries";
 
-const locale = resolveLocale(Astro.currentLocale);
+const locale = getLocaleFromPath(Astro.url.pathname);
 const company = await getCompany(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
@@ -22,10 +23,10 @@ const figures = [
     label: capitalize(format(ui.ledgerStaff, { staff: copy.staff })),
   },
   rating && {
-    value: `${formatNumber(rating, locale)}/5`,
+    value: `${rating.toLocaleString(locale)}/5`,
     label: reviewCount
       ? format(ui.ledgerAverageOf, {
-          count: formatNumber(reviewCount, locale),
+          count: reviewCount.toLocaleString(locale),
         })
       : ui.ledgerAverage,
   },

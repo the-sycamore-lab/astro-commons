@@ -1,7 +1,6 @@
 ---
 /** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
-import { format, formatNumber } from "@sycamore/i18n";
-
+import { format } from "../../content/format";
 import type { ReviewsProps } from "../../content/queries";
 import { getCompany, getUi, loadReviews } from "../../content/queries";
 import Stars from "../ui/stars.astro";
@@ -17,11 +16,11 @@ const [leadReview, ...otherReviews] = reviews;
 const secondaryReviews = otherReviews.slice(0, 2);
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const showRating = rating != null;
-const ratingLabel = rating != null ? formatNumber(rating, locale) : undefined;
+const ratingLabel = rating != null ? rating.toLocaleString(locale) : undefined;
 const showReviewCount = reviewCount != null;
 const reviewCountLabel = [
   reviewCount != null &&
-    format(ui.reviewCount, { count: formatNumber(reviewCount, locale) }),
+    format(ui.reviewCount, { count: reviewCount.toLocaleString(locale) }),
   reviewSource && format(ui.onSource, { source: reviewSource }),
 ]
   .filter(Boolean)

@@ -2,6 +2,11 @@
 title: Limpieza de desagües
 summary: Lavabos lentos, regaderas tapadas e inodoros que borbotean, destapados con máquina de cable o hidrolavado.
 category: Desagües y drenaje
+icon: drain
+order: 2
+featured: true
+emergency: true
+priceFrom: $149
 signs:
   - El agua se acumula en la tina mientras se baña
   - Los desagües borbotean cuando se jala el inodoro

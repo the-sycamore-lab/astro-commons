@@ -2,6 +2,8 @@
 title: Suavizadores y filtración de agua
 summary: Suavizadores, filtros para toda la casa y sistemas de ósmosis inversa, dimensionados con una prueba de agua gratis.
 category: Calidad del agua
+icon: filter
+order: 8
 priceFrom: Prueba de agua gratis
 signs:
   - Costra blanca en las llaves y el vidrio de la regadera
