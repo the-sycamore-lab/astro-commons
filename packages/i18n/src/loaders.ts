@@ -1,34 +1,21 @@
 /**
- * Loaders that read a collection from src/content/<locale>/ in every locale and
- * store entries as "<locale>/<id>" (see ./entry-id.ts). A locale only has the
- * entries in its own files: nothing falls back to another locale.
+ * For collections in src/content/<locale>/, stored as "<locale>/<id>" (see
+ * ./entry-id.ts). A locale only has the entries in its own files: nothing falls
+ * back to another locale. Most collections call Astro's `glob()` with
+ * `localeGlob`; a list needs `localizedList`, as `glob()` makes one entry per file.
  */
 import { existsSync } from "node:fs";
 
 import type { Loader, LoaderContext } from "astro/loaders";
-import { file, glob } from "astro/loaders";
+import { file } from "astro/loaders";
 
 import { attachLocale } from "./entry-id";
 
-const contentDir = "src/content";
+export const contentDir = "src/content";
 
-/** One Markdown file per entry in `directory`, id from the file name. */
-export function localizedMarkdown(directory: string): Loader {
-  return glob({
-    base: contentDir,
-    pattern: `*/${directory}/**/*.md`,
-    generateId: ({ entry }) =>
-      entry.replace(`/${directory}/`, "/").replace(/\.md$/, ""),
-  });
-}
-
-/** One YAML file per locale describing one thing, as a single entry with this `id`. */
-export function localizedSingleton(fileName: string, id: string): Loader {
-  return glob({
-    base: contentDir,
-    pattern: `*/${fileName}`,
-    generateId: ({ entry }) => attachLocale(id, entry.split("/")[0]),
-  });
+/** A glob for one locale-less path in every locale's folder: "company.yaml" → "**\/company.yaml". */
+export function localeGlob(pattern: string): string {
+  return `**/${pattern}`;
 }
 
 /** One YAML list per locale: Astro's `file()`, run once per locale. */

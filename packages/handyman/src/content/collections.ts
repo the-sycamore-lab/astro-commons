@@ -10,11 +10,9 @@
  * astro.config.mjs's `i18n` (src/content/en/ without it). Each locale's files
  * are complete: nothing falls back to another locale.
  */
-import {
-  localizedList,
-  localizedMarkdown,
-  localizedSingleton,
-} from "@sycamore/i18n/loaders";
+import { attachLocale } from "@sycamore/i18n/entry-id";
+import { contentDir, localeGlob, localizedList } from "@sycamore/i18n/loaders";
+import { glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 
 import {
@@ -33,28 +31,52 @@ import {
 
 export const collections = {
   company: defineCollection({
-    loader: localizedSingleton("company.yaml", "company"),
+    loader: glob({
+      base: contentDir,
+      pattern: localeGlob("company.yaml"),
+      generateId: singletonId("company"),
+    }),
     schema: companySchema,
   }),
   // Wording falls back to the library's pack for the same locale.
   copy: defineCollection({
-    loader: localizedSingleton("copy.yaml", "copy"),
+    loader: glob({
+      base: contentDir,
+      pattern: localeGlob("copy.yaml"),
+      generateId: singletonId("copy"),
+    }),
     schema: copySchema,
   }),
   ui: defineCollection({
-    loader: localizedSingleton("ui.yaml", "ui"),
+    loader: glob({
+      base: contentDir,
+      pattern: localeGlob("ui.yaml"),
+      generateId: singletonId("ui"),
+    }),
     schema: uiSchema,
   }),
   pages: defineCollection({
-    loader: localizedMarkdown("pages"),
+    loader: glob({
+      base: contentDir,
+      pattern: localeGlob("pages/**/*.md"),
+      generateId: markdownId("pages"),
+    }),
     schema: pageSchema,
   }),
   serviceCategories: defineCollection({
-    loader: localizedSingleton("services/categories.yaml", "serviceCategories"),
+    loader: glob({
+      base: contentDir,
+      pattern: localeGlob("services/categories.yaml"),
+      generateId: singletonId("serviceCategories"),
+    }),
     schema: serviceCategoriesSchema,
   }),
   services: defineCollection({
-    loader: localizedMarkdown("services"),
+    loader: glob({
+      base: contentDir,
+      pattern: localeGlob("services/**/*.md"),
+      generateId: markdownId("services"),
+    }),
     schema: serviceSchema,
   }),
   areas: defineCollection({
@@ -78,3 +100,16 @@ export const collections = {
     schema: specialSchema,
   }),
 };
+
+/** "es/company.yaml" → "es/company": one file per locale, one entry. */
+function singletonId(id: string): GenerateId {
+  return ({ entry }) => attachLocale(id, entry.split("/")[0]);
+}
+
+/** "es/pages/home.md" → "es/home": the id doesn't repeat the directory. */
+function markdownId(directory: string): GenerateId {
+  return ({ entry }) =>
+    entry.replace(`/${directory}/`, "/").replace(/\.md$/, "");
+}
+
+type GenerateId = NonNullable<Parameters<typeof glob>[0]["generateId"]>;
