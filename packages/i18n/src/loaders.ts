@@ -1,12 +1,14 @@
 /**
  * Loaders that read a collection from src/content/<locale>/ in every locale and
- * store entries as "<locale>/<id>"; ./collections.ts reads them. A locale only
- * has the entries in its own files: nothing falls back to another locale.
+ * store entries as "<locale>/<id>" (see ./entry-id.ts). A locale only has the
+ * entries in its own files: nothing falls back to another locale.
  */
 import { existsSync } from "node:fs";
 
 import type { Loader, LoaderContext } from "astro/loaders";
 import { file, glob } from "astro/loaders";
+
+import { attachLocale } from "./entry-id";
 
 const contentDir = "src/content";
 
@@ -25,7 +27,7 @@ export function localizedSingleton(fileName: string, id: string): Loader {
   return glob({
     base: contentDir,
     pattern: `*/${fileName}`,
-    generateId: ({ entry }) => `${entry.split("/")[0]}/${id}`,
+    generateId: ({ entry }) => attachLocale(id, entry.split("/")[0]),
   });
 }
 
@@ -53,10 +55,10 @@ function localeStore(
   store: LoaderContext["store"],
   locale: string,
 ): LoaderContext["store"] {
-  const prefix = `${locale}/`;
+  const prefix = attachLocale("", locale);
   return {
     ...store,
-    set: (entry) => store.set({ ...entry, id: `${prefix}${entry.id}` }),
+    set: (entry) => store.set({ ...entry, id: attachLocale(entry.id, locale) }),
     clear: () => {
       for (const id of store.keys()) {
         if (id.startsWith(prefix)) store.delete(id);

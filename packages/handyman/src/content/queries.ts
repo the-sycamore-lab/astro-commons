@@ -8,12 +8,13 @@
  * locale. A locale only has the entries in its own files.
  */
 import {
+  attachLocale,
   defaultLocale,
-  getLocalizedCollection,
-  getLocalizedEntry,
+  detachLocale,
   localeParam,
   locales,
 } from "@sycamore/i18n";
+import { getCollection, getEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "./format";
@@ -34,9 +35,15 @@ import type {
 
 export async function getEntries<K extends keyof CollectionData>(
   name: K,
-  locale?: string,
+  locale: string = defaultLocale,
 ): Promise<Entry<CollectionData[K]>[]> {
-  return getLocalizedCollection<Entry<CollectionData[K]>>(name, locale);
+  const load = getCollection as unknown as (
+    name: K,
+  ) => Promise<Entry<CollectionData[K]>[]>;
+  const prefix = attachLocale("", locale);
+  return (await load(name))
+    .filter((entry) => entry.id.startsWith(prefix))
+    .map((entry) => ({ ...entry, id: detachLocale(entry.id) }));
 }
 
 export async function getCompany(
@@ -233,7 +240,11 @@ async function entryPaths<K extends keyof CollectionData, TProps>(
 /** The locale's entry of a singleton collection, if its file exists. */
 async function getSingleton<T>(
   name: string,
-  locale?: string,
+  locale: string = defaultLocale,
 ): Promise<T | undefined> {
-  return (await getLocalizedEntry<Entry<T>>(name, name, locale))?.data;
+  const load = getEntry as unknown as (
+    collection: string,
+    id: string,
+  ) => Promise<Entry<T> | undefined>;
+  return (await load(name, attachLocale(name, locale)))?.data;
 }
