@@ -27,7 +27,7 @@ jobs:
       - name: Verify code correctness
         uses: devcontainers/ci@v0.2
         with:
-          imageName: ghcr.io/the-sycamore-lab/handyman-template-dev-container
-          cacheFrom: ghcr.io/the-sycamore-lab/handyman-template-dev-container
+          imageName: ghcr.io/the-sycamore-lab/astro-commons-dev-container
+          cacheFrom: ghcr.io/the-sycamore-lab/astro-commons-dev-container
           push: always
           runCmd: npm run check

@@ -1,5 +1,5 @@
 {
-  "name": "handyman-workspace",
+  "name": "astro-commons",
   "$schema": "./node_modules/nx/schemas/project-schema.json",
   "targets": {
     "check": {

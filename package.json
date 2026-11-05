@@ -1,5 +1,5 @@
 {
-  "name": "handyman-workspace",
+  "name": "astro-commons",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,12 +8,6 @@
   "workspaces": [
     "packages/*"
   ],
-  "scripts": {
-    "run": "nx run handyman-demo:run",
-    "build": "nx run-many -t build",
-    "check": "nx run-many -t check",
-    "fix": "nx run-many -t fix"
-  },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@cspell/dict-es-es": "^3.0.9",

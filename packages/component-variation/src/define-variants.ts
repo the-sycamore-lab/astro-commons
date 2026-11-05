@@ -1,7 +1,5 @@
 /**
- * Generic helpers for sections that come in more than one style. Nothing here
- * knows about any library's components; the handyman catalog and defaults live
- * in @sycamore/handyman.
+ * Generic helpers for sections that come in more than one style.
  *
  * A client picks its variants in src/config/variants.ts, from the library's
  * catalog or a catalog of its own:
