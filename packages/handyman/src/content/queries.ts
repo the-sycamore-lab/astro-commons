@@ -1,11 +1,10 @@
 /**
- * Typed access to the collections in ./collections.ts. Library code reads data
- * only through these, so it doesn't depend on the types Astro generates for
- * each client project.
+ * The collections in ./collections.ts with what the library adds to them: company
+ * facts, wording packs, sorting. For anything else, use astro:content directly.
  *
- * Every getter takes the page's locale (`Astro.currentLocale`) and returns
- * that locale's entries, with plain ids. Without one it reads the default
- * locale. A locale only has the entries in its own files.
+ * Every getter takes the page's locale and returns that locale's entries, or
+ * the default locale's without one. Entry ids keep their locale: use
+ * `detachLocale` for the id in a URL.
  */
 import {
   attachLocale,
@@ -14,42 +13,19 @@ import {
   localeParam,
   locales,
 } from "@sycamore/i18n";
+import type { CollectionEntry } from "astro:content";
 import { getCollection, getEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "./format";
 import { getPack } from "./packs";
-import type {
-  AreaData,
-  Company,
-  Copy,
-  FaqData,
-  PageData,
-  ReviewData,
-  ServiceCategories,
-  ServiceData,
-  SpecialData,
-  TeamData,
-  Ui,
-} from "./schemas";
-
-export async function getEntries<K extends keyof CollectionData>(
-  name: K,
-  locale: string = defaultLocale,
-): Promise<Entry<CollectionData[K]>[]> {
-  const load = getCollection as unknown as (
-    name: K,
-  ) => Promise<Entry<CollectionData[K]>[]>;
-  const prefix = attachLocale("", locale);
-  return (await load(name))
-    .filter((entry) => entry.id.startsWith(prefix))
-    .map((entry) => ({ ...entry, id: detachLocale(entry.id) }));
-}
+import type { Company, Copy, Ui } from "./schemas";
 
 export async function getCompany(
   locale: string = defaultLocale,
 ): Promise<CompanyInfo> {
-  const company = await getSingleton<Company>("company", locale);
+  const company = (await getEntry("company", attachLocale("company", locale)))
+    ?.data;
   if (!company) {
     throw new Error(
       `Missing src/content/${locale}/company.yaml. Copy it from packages/handyman-demo/src/content/en/company.yaml.`,
@@ -75,7 +51,8 @@ export async function getCompany(
 export async function getCopy(
   locale: string = defaultLocale,
 ): Promise<Required<Copy>> {
-  const overrides = await getSingleton<Copy>("copy", locale);
+  const overrides = (await getEntry("copy", attachLocale("copy", locale)))
+    ?.data;
   return { ...getPack(locale).copy, ...overrides };
 }
 
@@ -83,19 +60,19 @@ export async function getCopy(
 export async function getUi(
   locale: string = defaultLocale,
 ): Promise<Required<Ui>> {
-  const overrides = await getSingleton<Ui>("ui", locale);
+  const overrides = (await getEntry("ui", attachLocale("ui", locale)))?.data;
   return { ...getPack(locale).ui, ...overrides };
 }
 
 /** Display order of service categories, from src/content/services/categories.yaml. */
 export async function getServiceCategoryOrder(
-  locale?: string,
+  locale: string = defaultLocale,
 ): Promise<string[]> {
-  const categories = await getSingleton<ServiceCategories>(
+  const categories = await getEntry(
     "serviceCategories",
-    locale,
+    attachLocale("serviceCategories", locale),
   );
-  return categories?.order ?? [];
+  return categories?.data.order ?? [];
 }
 
 /** Main navigation: the standard pages. */
@@ -120,22 +97,26 @@ export function fill(template: string, company: Company): string {
 
 export async function loadServices(
   { featuredOnly = false, limit }: ServicesProps = {},
-  locale?: string,
+  locale: string = defaultLocale,
 ): Promise<Service[]> {
-  let list = (await getEntries("services", locale)).sort(
-    (a, b) => a.data.order - b.data.order,
-  );
+  let list = (
+    await getCollection("services", (entry) =>
+      entry.id.startsWith(attachLocale("", locale)),
+    )
+  ).sort((a, b) => a.data.order - b.data.order);
   if (featuredOnly) list = list.filter((service) => service.data.featured);
   return limit ? list.slice(0, limit) : list;
 }
 
 export async function loadReviews(
   { limit, featuredOnly = false }: ReviewsProps = {},
-  locale?: string,
+  locale: string = defaultLocale,
 ): Promise<Review[]> {
-  let list = (await getEntries("reviews", locale)).sort(
-    (a, b) => +b.data.date - +a.data.date,
-  );
+  let list = (
+    await getCollection("reviews", (entry) =>
+      entry.id.startsWith(attachLocale("", locale)),
+    )
+  ).sort((a, b) => +b.data.date - +a.data.date);
   if (featuredOnly) list = list.filter((review) => review.data.featured);
   return limit ? list.slice(0, limit) : list;
 }
@@ -144,21 +125,24 @@ export async function loadReviews(
 export async function getServicePaths(): Promise<
   EntryPath<{ service: Service }>[]
 > {
-  return entryPaths("services", (service) => ({ service }));
+  return entryPaths(
+    (locale) =>
+      getCollection("services", (entry) =>
+        entry.id.startsWith(attachLocale("", locale)),
+      ),
+    (service) => ({ service }),
+  );
 }
 
 /** `getStaticPaths` for src/pages/[...locale]/service-areas/[slug].astro. */
 export async function getAreaPaths(): Promise<EntryPath<{ area: Area }>[]> {
-  return entryPaths("areas", (area) => ({ area }));
-}
-
-export interface Entry<T> {
-  id: string;
-  collection: string;
-  data: T;
-  body?: string;
-  filePath?: string;
-  rendered?: { html: string; metadata?: Record<string, unknown> };
+  return entryPaths(
+    (locale) =>
+      getCollection("areas", (entry) =>
+        entry.id.startsWith(attachLocale("", locale)),
+      ),
+    (area) => ({ area }),
+  );
 }
 
 export interface EntryPath<TProps> {
@@ -166,10 +150,10 @@ export interface EntryPath<TProps> {
   props: TProps;
 }
 
-export type Service = Entry<ServiceData>;
-export type Area = Entry<AreaData>;
-export type Review = Entry<ReviewData>;
-export type Page = Entry<PageData>;
+export type Service = CollectionEntry<"services">;
+export type Area = CollectionEntry<"areas">;
+export type Review = CollectionEntry<"reviews">;
+export type Page = CollectionEntry<"pages">;
 
 export type CompanyInfo = Company & {
   /** Years since `founded`, if set. */
@@ -212,39 +196,17 @@ const standardPages: { label: keyof Ui; path: string }[] = [
   { label: "navContact", path: "/contact" },
 ];
 
-interface CollectionData {
-  pages: PageData;
-  services: ServiceData;
-  areas: AreaData;
-  reviews: ReviewData;
-  faqs: FaqData;
-  team: TeamData;
-  specials: SpecialData;
-}
-
-async function entryPaths<K extends keyof CollectionData, TProps>(
-  name: K,
-  toProps: (entry: Entry<CollectionData[K]>) => TProps,
+async function entryPaths<TEntry extends { id: string }, TProps>(
+  load: (locale: string) => Promise<TEntry[]>,
+  toProps: (entry: TEntry) => TProps,
 ): Promise<EntryPath<TProps>[]> {
   const perLocale = await Promise.all(
     locales.map(async (locale) =>
-      (await getEntries(name, locale)).map((entry) => ({
-        params: { locale: localeParam(locale), slug: entry.id },
+      (await load(locale)).map((entry) => ({
+        params: { locale: localeParam(locale), slug: detachLocale(entry.id) },
         props: toProps(entry),
       })),
     ),
   );
   return perLocale.flat();
-}
-
-/** The locale's entry of a singleton collection, if its file exists. */
-async function getSingleton<T>(
-  name: string,
-  locale: string = defaultLocale,
-): Promise<T | undefined> {
-  const load = getEntry as unknown as (
-    collection: string,
-    id: string,
-  ) => Promise<Entry<T> | undefined>;
-  return (await load(name, attachLocale(name, locale)))?.data;
 }

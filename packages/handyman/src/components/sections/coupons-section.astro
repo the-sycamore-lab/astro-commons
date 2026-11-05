@@ -1,7 +1,10 @@
 ---
 /** Printable coupons from src/content/specials.yaml. Dashed border = cut-out coupon. */
+import { attachLocale, getLocaleFromPath } from "@sycamore/i18n";
+import { getCollection } from "astro:content";
+
 import { format } from "../../content/format";
-import { getCompany, getEntries, getUi } from "../../content/queries";
+import { getCompany, getUi } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
 
 interface Props {
@@ -10,11 +13,13 @@ interface Props {
   showHeading?: boolean;
 }
 
-const locale = Astro.currentLocale;
+const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
 const { title = ui.specialsTitle, limit, showHeading = true } = Astro.props;
 const company = await getCompany(locale);
-const allSpecials = await getEntries("specials", locale);
+const allSpecials = await getCollection("specials", (entry) =>
+  entry.id.startsWith(attachLocale("", locale)),
+);
 const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
   (special) => ({
     ...special.data,

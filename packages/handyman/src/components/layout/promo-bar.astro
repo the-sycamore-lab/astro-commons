@@ -5,14 +5,17 @@
  * Place it above the header in the client's layout.
  * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
  */
-import { getLocaleFromPath } from "@sycamore/i18n";
+import { attachLocale, getLocaleFromPath } from "@sycamore/i18n";
+import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getEntries, getUi } from "../../content/queries";
+import { getUi } from "../../content/queries";
 
 const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
-const [offer] = await getEntries("specials", locale);
+const [offer] = await getCollection("specials", (entry) =>
+  entry.id.startsWith(attachLocale("", locale)),
+);
 const promo =
   offer &&
   `${offer.data.amount} ${offer.data.title.toLocaleLowerCase(locale)}.`;

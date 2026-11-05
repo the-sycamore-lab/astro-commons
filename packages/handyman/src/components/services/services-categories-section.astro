@@ -1,6 +1,6 @@
 ---
 /** Services variant: one column per category, each listing linked services (Len The Plumber pattern). */
-import { getLocaleFromPath } from "@sycamore/i18n";
+import { detachLocale, getLocaleFromPath } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import type { Service, ServicesProps } from "../../content/queries";
@@ -31,7 +31,10 @@ const categories = [...servicesByCategory]
     icon: items[0].data.icon,
     services: items.map((service) => ({
       title: service.data.title,
-      href: getRelativeLocaleUrl(locale, `/services/${service.id}`),
+      href: getRelativeLocaleUrl(
+        locale,
+        `/services/${detachLocale(service.id)}`,
+      ),
     })),
   }));
 

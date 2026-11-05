@@ -1,10 +1,10 @@
 /** Each page's own wording, from src/content/<locale>/pages/. */
-import { defaultLocale } from "@sycamore/i18n";
-import { render } from "astro:content";
+import { attachLocale, defaultLocale } from "@sycamore/i18n";
+import { getEntry, render } from "astro:content";
 
 import { format } from "./format";
 import type { Page } from "./queries";
-import { getCompany, getEntries } from "./queries";
+import { getCompany } from "./queries";
 
 /**
  * A page's wording from src/content/<locale>/pages/<id>.md, with placeholders
@@ -14,15 +14,13 @@ import { getCompany, getEntries } from "./queries";
  */
 export async function getPage(
   id: string,
-  locale?: string,
+  locale: string = defaultLocale,
   values: Record<string, string | number> = {},
 ): Promise<Page> {
-  const [page] = (await getEntries("pages", locale)).filter(
-    (entry) => entry.id === id,
-  );
+  const page = await getEntry("pages", attachLocale(id, locale));
   if (!page) {
     throw new Error(
-      `Missing src/content/${locale ?? defaultLocale}/pages/${id}.md for page "${id}".`,
+      `Missing src/content/${locale}/pages/${id}.md for page "${id}".`,
     );
   }
   const allValues = { ...(await companyValues(locale)), ...values };
@@ -43,7 +41,7 @@ export async function getPage(
 export async function renderPage(
   page: Page,
 ): Promise<Awaited<ReturnType<typeof render>>> {
-  return render(page as Parameters<typeof render>[0]);
+  return render(page);
 }
 
 async function companyValues(
