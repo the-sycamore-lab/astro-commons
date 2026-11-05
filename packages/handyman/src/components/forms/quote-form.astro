@@ -11,6 +11,7 @@ import {
   localizePath,
   splitAround,
 } from "@sycamore/i18n";
+import { Web3FormsKeyInput, web3formsSecretName } from "@sycamore/web3forms";
 import { getSecret } from "astro:env/server";
 
 import { getCompany, getEntries, getUi } from "../../content/queries";
@@ -35,7 +36,7 @@ const emailUi = await getUi(defaultLocale);
 const services = (await getEntries("services", locale)).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const web3formsKey = getSecret("WEB3FORMS_KEY");
+const web3formsKey = getSecret(web3formsSecretName);
 const action = web3formsKey
   ? "https://api.web3forms.com/submit"
   : `mailto:${company.contact.email}`;
@@ -172,7 +173,7 @@ const detailsRows = compact ? 2 : 4;
   )}
   {web3formsKey && (
     <>
-      <input type="hidden" name="access_key" value={web3formsKey} />
+      <Web3FormsKeyInput />
       <input type="hidden" name="subject" value={subject} />
       <input type="hidden" name="from_name" value={fromName} />
       {thanksUrl && <input type="hidden" name="redirect" value={thanksUrl} />}
