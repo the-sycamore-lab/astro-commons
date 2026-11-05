@@ -20,5 +20,6 @@
         "{workspaceRoot}/cspell.json"
       ]
     }
-  }
+  },
+  "analytics": false
 }
