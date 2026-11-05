@@ -5,17 +5,17 @@
 import type { AstroIntegration } from "astro";
 import { envField } from "astro/config";
 
-import { web3formsSecretName } from "./web3forms-secret-name";
+import { web3FormsSecretName } from "./web3-forms-secret-name";
 
-export function web3forms(): AstroIntegration {
+export function web3Forms(): AstroIntegration {
   return {
-    name: "@sycamore/web3forms",
+    name: "@sycamore/web3-forms",
     hooks: {
       "astro:config:setup": ({ updateConfig }) => {
         updateConfig({
           env: {
             schema: {
-              [web3formsSecretName]: envField.string({
+              [web3FormsSecretName]: envField.string({
                 context: "server",
                 access: "secret",
                 optional: true,

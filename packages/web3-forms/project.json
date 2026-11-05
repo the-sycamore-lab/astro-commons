@@ -1,7 +1,7 @@
 {
-  "name": "web3forms",
+  "name": "web3-forms",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "packages/web3forms/src",
+  "sourceRoot": "packages/web3-forms/src",
   "projectType": "library",
   "targets": {
     "check": {

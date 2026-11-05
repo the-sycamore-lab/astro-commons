@@ -11,7 +11,7 @@ import {
   localizePath,
   splitAround,
 } from "@sycamore/i18n";
-import { Web3FormsKeyInput, web3formsSecretName } from "@sycamore/web3forms";
+import { Web3FormsKeyInput, web3FormsSecretName } from "@sycamore/web3-forms";
 import { getSecret } from "astro:env/server";
 
 import { getCompany, getEntries, getUi } from "../../content/queries";
@@ -36,11 +36,11 @@ const emailUi = await getUi(defaultLocale);
 const services = (await getEntries("services", locale)).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const web3formsKey = getSecret(web3formsSecretName);
-const action = web3formsKey
+const web3FormsKey = getSecret(web3FormsSecretName);
+const action = web3FormsKey
   ? "https://api.web3forms.com/submit"
   : `mailto:${company.contact.email}`;
-const enctype = web3formsKey ? undefined : "text/plain";
+const enctype = web3FormsKey ? undefined : "text/plain";
 const subject = format(emailUi.formEmailSubject, { name: company.name });
 const fromName = format(emailUi.formEmailFrom, { name: company.name });
 // Web3Forms needs an absolute, same-domain URL; without `site` it shows its own page.
@@ -171,7 +171,7 @@ const detailsRows = compact ? 2 : 4;
       <span>{ui.formSmsConsent}</span>
     </label>
   )}
-  {web3formsKey && (
+  {web3FormsKey && (
     <>
       <Web3FormsKeyInput />
       <input type="hidden" name="subject" value={subject} />

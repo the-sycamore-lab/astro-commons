@@ -13,10 +13,10 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces, with thes
 | `@sycamore/i18n`                | `i18n`                | Locale-aware links, layered content loaders, formatting and `HreflangLinks`               |
 | `@sycamore/component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                        |
 | `@sycamore/color-mode`          | `color-mode`          | `ColorModeScript`, `toggleColorMode` and the color mode config                            |
-| `@sycamore/web3forms`           | `web3forms`           | `Web3FormsKeyInput`, `web3formsSecretName` and the `web3forms()` env variable integration |
+| `@sycamore/web3-forms`          | `web3-forms`          | `Web3FormsKeyInput`, `web3FormsSecretName` and the `web3Forms()` env variable integration |
 | `@sycamore/eslint-config`       | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                 |
 
-`handyman` depends on `i18n`, `component-variation`, `color-mode` and `web3forms`, which know nothing about it or each other.
+`handyman` depends on `i18n`, `component-variation`, `color-mode` and `web3-forms`, which know nothing about it or each other.
 
 > **Status:** first plumber design in place: 31 static pages, 3 themes and swappable section variants. See [docs/research-plumbing-sites.md](docs/research-plumbing-sites.md) for the research behind it.
 
@@ -104,7 +104,7 @@ packages/
   i18n/                    template-agnostic: its localeRoutes() integration is "@sycamore/i18n/integration"
   component-variation/     template-agnostic: its variantSwitcher() integration is "@sycamore/component-variation/integration"
   color-mode/              template-agnostic: its colorModeConfig() integration is "@sycamore/color-mode/integration"
-  web3forms/               template-agnostic: its web3forms() integration is "@sycamore/web3forms/integration"
+  web3-forms/              template-agnostic: its web3Forms() integration is "@sycamore/web3-forms/integration"
   eslint-config/           shared ESLint config
 nx.json                    task caching and inputs
 ```

@@ -13,7 +13,7 @@ import { colorModeConfig } from "@sycamore/color-mode/integration";
 import { variantSwitcher } from "@sycamore/component-variation/integration";
 import { readI18nConfig } from "@sycamore/i18n/config";
 import { localeRoutes, sitemapI18n } from "@sycamore/i18n/integration";
-import { web3forms } from "@sycamore/web3forms/integration";
+import { web3Forms } from "@sycamore/web3-forms/integration";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroIntegration, AstroUserConfig } from "astro";
 import { fontProviders } from "astro/config";
@@ -34,7 +34,7 @@ export function handyman(option: HandymanOptions = {}): AstroIntegration {
             colorModeConfig(option.colorMode),
             localeRoutes(),
             variantSwitcher(),
-            web3forms(),
+            web3Forms(),
           ],
         });
       },
