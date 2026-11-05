@@ -121,7 +121,7 @@ A client project owns only these files:
 | File                                      | What it holds                                                                                                    |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `astro.config.mjs`                        | Site URL, `integrations: [handyman({ colorMode })]` (optionally `font` for a non-Archivo brand font)             |
-| `.env`                                    | `WEB3FORMS_KEY` (or set it in the host's build settings)                                                         |
+| `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                        |
 | `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social |
 | `src/content/en/copy.yaml`                | Trade wording                                                                                                    |
 | `src/content/en/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                               |
@@ -182,7 +182,7 @@ Request emails stay in the default language, since they go to the business.
 The request form emails the business through [Web3Forms](https://web3forms.com) (free tier: about 250 submissions a month). Each client gets their own access key:
 
 1. On web3forms.com, enter the client's email. The access key is emailed to that address.
-2. Set it as `WEB3FORMS_KEY` in the client project's `.env` (see `.env.example`) or in the host's build settings.
+2. Set it as `WEB3_FORMS_KEY` in the client project's `.env` (see `.env.example`) or in the host's build settings.
 
 Requests then go straight to that inbox, and the visitor is sent to the client's `thanks` page (copy `src/pages/[...locale]/thanks.astro` and `src/content/en/pages/thanks.md` from the demo). Web3Forms only redirects to an absolute URL on the same domain, so the form builds it from `site` in `astro.config.mjs`; set that to the client's real domain. The key is meant to be public, so the env variable is about keeping preview or local builds from emailing the client, not about secrecy. With no key set, the form falls back to opening the visitor's email app (`mailto:`).
 

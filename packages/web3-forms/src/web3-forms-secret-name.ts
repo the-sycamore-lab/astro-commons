@@ -1,1 +1,1 @@
-export const web3FormsSecretName = "WEB3FORMS_KEY";
+export const web3FormsSecretName = "WEB3_FORMS_KEY";
