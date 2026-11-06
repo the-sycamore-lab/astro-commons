@@ -1,3 +1,5 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+
 - id: walt
   name: Walt Brenner
   role: Fundador, maestro plomero

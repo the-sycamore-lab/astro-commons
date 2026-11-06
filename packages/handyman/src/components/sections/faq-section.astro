@@ -1,6 +1,6 @@
 ---
 /** FAQ accordion with FAQPage structured data. */
-import { getLocaleFromPath } from "@sycamore/i18n";
+import { getByLocale, getLocaleFromPath } from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -14,18 +14,16 @@ interface Props {
 const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
 const { title = ui.faqTitle, homeOnly = false } = Astro.props;
-const allFaqs = await getCollection("faqs", (entry) => locale in entry.data);
-const faqs = homeOnly
-  ? allFaqs.filter((faq) => faq.data[locale].home)
-  : allFaqs;
+const allFaqs = await getCollection("faqs", getByLocale(locale));
+const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;
 const faqHref = getRelativeLocaleUrl(locale, "/faq");
 const schema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faqs.map((faq) => ({
     "@type": "Question",
-    name: faq.data[locale].question,
-    acceptedAnswer: { "@type": "Answer", text: faq.data[locale].answer },
+    name: faq.data.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.data.answer },
   })),
 };
 ---
@@ -37,7 +35,7 @@ const schema = {
       {faqs.map((faq) => (
         <details class="group py-1">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold">
-            {faq.data[locale].question}
+            {faq.data.question}
             <span
               class="text-2xl leading-none text-primary transition-transform group-open:rotate-45"
               aria-hidden="true"
@@ -45,7 +43,7 @@ const schema = {
               +
             </span>
           </summary>
-          <p class="pb-5 text-base-content/80">{faq.data[locale].answer}</p>
+          <p class="pb-5 text-base-content/80">{faq.data.answer}</p>
         </details>
       ))}
     </div>

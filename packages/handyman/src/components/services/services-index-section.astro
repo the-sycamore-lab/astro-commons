@@ -1,6 +1,6 @@
 ---
 /** Services variant: large typographic list, one row per service with its warning signs. */
-import { getLocaleFromPath } from "@sycamore/i18n";
+import { detachLocale, getLocaleFromPath } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "../../content/format";
@@ -13,10 +13,10 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
 const { title = ui.servicesIndexTitle, intro, ...query } = Astro.props;
 const services = (await loadServices(query, locale)).map((service) => ({
-  ...service.data[locale],
-  href: getRelativeLocaleUrl(locale, `/services/${service.id}`),
-  priceLabel: service.data[locale].priceFrom
-    ? format(ui.priceFrom, { price: service.data[locale].priceFrom })
+  ...service.data,
+  href: getRelativeLocaleUrl(locale, `/services/${detachLocale(service.id)}`),
+  priceLabel: service.data.priceFrom
+    ? format(ui.priceFrom, { price: service.data.priceFrom })
     : ui.freeEstimate,
 }));
 ---

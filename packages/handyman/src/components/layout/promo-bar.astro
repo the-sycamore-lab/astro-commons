@@ -5,7 +5,7 @@
  * Place it above the header in the client's layout.
  * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
  */
-import { getLocaleFromPath } from "@sycamore/i18n";
+import { getByLocale, getLocaleFromPath } from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -13,13 +13,10 @@ import { getUi } from "../../content/queries";
 
 const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
-const [offer] = await getCollection(
-  "specials",
-  (entry) => locale in entry.data,
-);
+const [offer] = await getCollection("specials", getByLocale(locale));
 const promo =
   offer &&
-  `${offer.data[locale].amount} ${offer.data[locale].title.toLocaleLowerCase(locale)}.`;
+  `${offer.data.amount} ${offer.data.title.toLocaleLowerCase(locale)}.`;
 const specialsHref = getRelativeLocaleUrl(locale, "/specials");
 ---
 

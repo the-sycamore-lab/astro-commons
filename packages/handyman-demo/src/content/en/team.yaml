@@ -1,3 +1,5 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
 # Team members. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore/handyman.
 

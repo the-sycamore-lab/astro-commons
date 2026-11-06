@@ -27,8 +27,8 @@ interface Props {
   area: Area;
 }
 const { area } = Astro.props;
+const { name, county, zips, blurb } = area.data;
 const locale = getLocaleFromPath(Astro.url.pathname);
-const { name, county, zips, blurb } = area.data[locale];
 const { data: text } = await getPage("service-area", locale, {
   area: name,
   county,

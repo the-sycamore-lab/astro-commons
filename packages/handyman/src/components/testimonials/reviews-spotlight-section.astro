@@ -1,7 +1,5 @@
 ---
 /** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
-import { getLocaleFromPath } from "@sycamore/i18n";
-
 import { format } from "../../content/format";
 import type { ReviewsProps } from "../../content/queries";
 import { getCompany, getUi, loadReviews } from "../../content/queries";
@@ -9,7 +7,7 @@ import Stars from "../ui/stars.astro";
 
 type Props = ReviewsProps;
 
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale;
 const ui = await getUi(locale);
 const { title = ui.reviewsSpotlightTitle, ...query } = Astro.props;
 const company = await getCompany(locale);
@@ -56,27 +54,22 @@ const readOnLabel = format(ui.reviewsReadOn, {
       {leadReview && (
         <figure class="border-l-4 border-secondary pl-6">
           <blockquote class="font-display text-2xl leading-snug sm:text-3xl">
-            “{leadReview.data[locale].body}”
+            “{leadReview.data.body}”
           </blockquote>
           <figcaption class="mt-4 text-base-content/70">
-            <strong class="text-base-content">
-              {leadReview.data[locale].author}
-            </strong>
-            , {leadReview.data[locale].location},{" "}
-            {leadReview.data[locale].service}
+            <strong class="text-base-content">{leadReview.data.author}</strong>,{" "}
+            {leadReview.data.location}, {leadReview.data.service}
           </figcaption>
         </figure>
       )}
       <div class="mt-10 grid gap-8 sm:grid-cols-2">
         {secondaryReviews.map((review) => (
           <figure>
-            <Stars rating={review.data[locale].rating} />
-            <blockquote class="mt-2">{review.data[locale].body}</blockquote>
+            <Stars rating={review.data.rating} />
+            <blockquote class="mt-2">{review.data.body}</blockquote>
             <figcaption class="mt-3 text-sm text-base-content/70">
-              <strong class="text-base-content">
-                {review.data[locale].author}
-              </strong>
-              , {review.data[locale].location}
+              <strong class="text-base-content">{review.data.author}</strong>,{" "}
+              {review.data.location}
             </figcaption>
           </figure>
         ))}

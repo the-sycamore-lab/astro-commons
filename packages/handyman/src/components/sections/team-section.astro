@@ -1,6 +1,6 @@
 ---
 /** Team grid from src/content/team.yaml. */
-import { getLocaleFromPath } from "@sycamore/i18n";
+import { getByLocale, getLocaleFromPath } from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 
 import { format } from "../../content/format";
@@ -10,13 +10,13 @@ import SectionHeading from "../ui/section-heading.astro";
 
 const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
-const team = (await getCollection("team", (entry) => locale in entry.data)).map(
+const team = (await getCollection("team", getByLocale(locale))).map(
   (member) => ({
-    ...member.data[locale],
-    brief: format(ui.teamPortrait, { name: member.data[locale].name }),
+    ...member.data,
+    brief: format(ui.teamPortrait, { name: member.data.name }),
     roleSince: format(ui.teamSince, {
-      role: member.data[locale].role,
-      year: member.data[locale].since,
+      role: member.data.role,
+      year: member.data.since,
     }),
   }),
 );

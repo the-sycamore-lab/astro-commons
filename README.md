@@ -10,7 +10,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces, with thes
 | ------------------------------- | --------------------- | ----------------------------------------------------------------------------------------- |
 | `@sycamore/handyman`            | `handyman`            | The library: sections, layouts, content schemas, themes and the `handyman()` integration  |
 | `handyman-demo`                 | `handyman-demo`       | A complete client project (Fairwater Plumbing). New client projects start as a copy of it |
-| `@sycamore/i18n`                | `i18n`                | Locale from a path, localized content loaders and schemas, `HreflangLinks`                |
+| `@sycamore/i18n`                | `i18n`                | Locale from a path, per-locale content loaders and getters, `HreflangLinks`               |
 | `@sycamore/component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                        |
 | `@sycamore/color-mode`          | `color-mode`          | `ColorModeScript`, `toggleColorMode` and the color mode config                            |
 | `@sycamore/web3-forms`          | `web3-forms`          | `Web3FormsKeyInput`, `web3FormsKey` and the `web3Forms()` env variable integration        |
@@ -136,7 +136,7 @@ A client project owns only these files:
 | `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                       |
 | `src/pages/[...locale]/**`                | Short page files, one per page for every language. Only the pages that exist get linked                          |
 
-Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts`, `packages/handyman/src/content/packs/es.ts`). Field docs live in `packages/handyman/src/content/schemas.ts`.
+Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts`, `packages/handyman/src/content/packs/es.ts`). Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `packages/handyman/src/content/schemas.ts`.
 
 ### Theme and dark mode
 
@@ -171,8 +171,7 @@ i18n: { defaultLocale: "en", locales: ["en", "es"] },
 
 - **Pages.** Each page is one file in `src/pages/[...locale]/`, built for every language: `export const getStaticPaths = getLocalePaths;` (`getServicePaths` and `getAreaPaths` for the `[slug]` pages). English stays at the site root and Spanish is under `/es/`; set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well. `404.astro` stays outside the folder, because Astro serves one 404 page for the whole site.
 - **Page wording.** A page reads its text with `getPage("about", Astro.currentLocale)` from `src/content/<locale>/pages/about.md`: titles and intros in the frontmatter, long text in the body (`renderPage`). `{name}`, `{years}`, `{phone}` and the other company facts are filled in, so numbers stay current.
-- **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and each folder is complete: a language only shows the entries and fields in its own files. Nothing falls back to English, so `es/company.yaml` repeats the phone number, and a page or entry missing from `es/` doesn't exist in Spanish. An entry holds every language: `(await getEntry("services", "fixtures"))?.data[locale]`. Filter a collection with `getCollection("services", (entry) => locale in entry.data)`, and get a page's locale with `getLocaleFromPath(Astro.url.pathname)`.
-- **Images in Markdown.** Use `/public` paths or full URLs: relative paths like `./photo.png` don't resolve.
+- **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and each folder is complete: a language only shows the entries and fields in its own files. Nothing falls back to English, so `es/company.yaml` repeats the phone number, and a page or entry missing from `es/` doesn't exist in Spanish. Entry ids are `<locale>/<id>`: read one with `getEntry("services", attachLocale(locale, "fixtures"))`, filter a collection with `getCollection("services", getByLocale(locale))`, use `detachLocale(entry.id)` for an id in a URL, and get a page's locale with `getLocaleFromPath(Astro.url.pathname)`.
 - **Links.** Use Astro's `getRelativeLocaleUrl(locale, "/services")` from `astro:i18n`. The language switcher and hreflang tags assume every page in `src/pages/[...locale]/` exists in every language.
 - **Wording.** `copy.yaml` and `ui.yaml` are the one exception to complete folders: they fall back to the library's pack for that language. The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman/src/content/packs/` or the client writes their own `ui.yaml` and `copy.yaml`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers show a link to the current page in the other languages (`LanguageSwitcher`).

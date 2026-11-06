@@ -1,6 +1,6 @@
 ---
 /** Printable coupons from src/content/specials.yaml. Dashed border = cut-out coupon. */
-import { getLocaleFromPath } from "@sycamore/i18n";
+import { getByLocale, getLocaleFromPath } from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 
 import { format } from "../../content/format";
@@ -17,16 +17,13 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
 const { title = ui.specialsTitle, limit, showHeading = true } = Astro.props;
 const company = await getCompany(locale);
-const allSpecials = await getCollection(
-  "specials",
-  (entry) => locale in entry.data,
-);
+const allSpecials = await getCollection("specials", getByLocale(locale));
 const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
   (special) => ({
-    ...special.data[locale],
+    ...special.data,
     expiry:
-      special.data[locale].expires &&
-      format(ui.specialsExpires, { date: special.data[locale].expires }),
+      special.data.expires &&
+      format(ui.specialsExpires, { date: special.data.expires }),
   }),
 );
 ---

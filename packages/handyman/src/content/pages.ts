@@ -1,11 +1,10 @@
 /** Each page's own wording, from src/content/<locale>/pages/. */
-import { defaultLocale, localeContent } from "@sycamore/i18n";
-import type { CollectionEntry } from "astro:content";
+import { attachLocale, defaultLocale } from "@sycamore/i18n";
 import { getEntry, render } from "astro:content";
 
 import { format } from "./format";
+import type { Page } from "./queries";
 import { getCompany } from "./queries";
-import type { PageData } from "./schemas";
 
 /**
  * A page's wording from src/content/<locale>/pages/<id>.md, with placeholders
@@ -18,39 +17,32 @@ export async function getPage(
   locale: string = defaultLocale,
   values: Record<string, string | number> = {},
 ): Promise<Page> {
-  const page = await getEntry("pages", id);
-  const text = page?.data[locale];
-  if (!page || !text) {
+  const page = await getEntry("pages", attachLocale(locale, id));
+  if (!page) {
     throw new Error(
       `Missing src/content/${locale}/pages/${id}.md for page "${id}".`,
     );
   }
   const allValues = { ...(await companyValues(locale)), ...values };
   const data = Object.fromEntries(
-    Object.entries(text).map(([key, text]) => [key, format(text, allValues)]),
+    Object.entries(page.data).map(([key, text]) => [
+      key,
+      format(text, allValues),
+    ]),
   );
-  const { rendered, filePath } = localeContent(page, locale);
-  return {
-    ...page,
-    data,
-    filePath,
-    rendered: rendered && {
-      ...rendered,
-      html: format(rendered.html, mapValues(allValues, escapeHtml)),
-    },
+  const rendered = page.rendered && {
+    ...page.rendered,
+    html: format(page.rendered.html, mapValues(allValues, escapeHtml)),
   };
+  return { ...page, data, rendered };
 }
 
 /** A page's Markdown body, for `const { Content } = await renderPage(page)`. */
 export async function renderPage(
   page: Page,
 ): Promise<Awaited<ReturnType<typeof render>>> {
-  // `render` only reads the content, and a page's data is already one locale's.
-  return render({ ...page, data: {} });
+  return render(page);
 }
-
-/** A page in one locale, with its placeholders filled in. */
-export type Page = Omit<CollectionEntry<"pages">, "data"> & { data: PageData };
 
 async function companyValues(
   locale?: string,

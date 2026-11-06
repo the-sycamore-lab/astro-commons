@@ -21,8 +21,8 @@ interface Props {
   service: Service;
 }
 const { service } = Astro.props;
+const { title, summary } = service.data;
 const locale = getLocaleFromPath(Astro.url.pathname);
-const { title, summary } = service.data[locale];
 const ui = await getUi(locale);
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---

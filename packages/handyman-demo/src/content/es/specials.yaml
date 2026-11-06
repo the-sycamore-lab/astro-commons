@@ -1,3 +1,5 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+
 - id: s1
   amount: $50 de descuento
   title: En cualquier reparación de más de $300

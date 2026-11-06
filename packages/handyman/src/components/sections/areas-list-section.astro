@@ -1,6 +1,6 @@
 ---
 /** Service-area list with optional map. */
-import { getLocaleFromPath } from "@sycamore/i18n";
+import { detachLocale, getByLocale, getLocaleFromPath } from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -27,12 +27,15 @@ const {
 } = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
 const mapTitle = format(ui.areasMapTitle, { name: company.name });
-const areas = (
-  await getCollection("areas", (entry) => locale in entry.data)
-).map((area) => ({
-  name: area.data[locale].name,
-  href: getRelativeLocaleUrl(locale, `/service-areas/${area.id}`),
-}));
+const areas = (await getCollection("areas", getByLocale(locale))).map(
+  (area) => ({
+    name: area.data.name,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/service-areas/${detachLocale(area.id)}`,
+    ),
+  }),
+);
 ---
 
 <section class="section">
