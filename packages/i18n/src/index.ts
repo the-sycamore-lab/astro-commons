@@ -1,3 +1,4 @@
 export * from "./entry-id";
+export * from "./get-localized-entry";
 export { default as HreflangLinks } from "./hreflang-links.astro";
 export * from "./paths";

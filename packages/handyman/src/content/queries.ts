@@ -7,15 +7,15 @@
  * `detachLocale` for the id in a URL.
  */
 import {
-  attachLocale,
   defaultLocale,
   detachLocale,
   getByLocale,
+  getLocalizedEntry,
   localeParam,
   locales,
 } from "@sycamore/i18n";
 import type { CollectionEntry } from "astro:content";
-import { getCollection, getEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "./format";
@@ -25,8 +25,7 @@ import type { Company, Copy, Ui } from "./schemas";
 export async function getCompany(
   locale: string = defaultLocale,
 ): Promise<CompanyInfo> {
-  const company = (await getEntry("company", attachLocale(locale, "company")))
-    ?.data;
+  const company = (await getLocalizedEntry(locale, "company", "company"))?.data;
   if (!company) {
     throw new Error(
       `Missing src/content/${locale}/company.yaml. Copy it from packages/handyman-demo/src/content/en/company.yaml.`,
@@ -52,8 +51,7 @@ export async function getCompany(
 export async function getCopy(
   locale: string = defaultLocale,
 ): Promise<Required<Copy>> {
-  const overrides = (await getEntry("copy", attachLocale(locale, "copy")))
-    ?.data;
+  const overrides = (await getLocalizedEntry(locale, "copy", "copy"))?.data;
   return { ...getPack(locale).copy, ...overrides };
 }
 
@@ -61,7 +59,7 @@ export async function getCopy(
 export async function getUi(
   locale: string = defaultLocale,
 ): Promise<Required<Ui>> {
-  const overrides = (await getEntry("ui", attachLocale(locale, "ui")))?.data;
+  const overrides = (await getLocalizedEntry(locale, "ui", "ui"))?.data;
   return { ...getPack(locale).ui, ...overrides };
 }
 
@@ -69,9 +67,10 @@ export async function getUi(
 export async function getServiceCategoryOrder(
   locale: string = defaultLocale,
 ): Promise<string[]> {
-  const categories = await getEntry(
+  const categories = await getLocalizedEntry(
+    locale,
     "serviceCategories",
-    attachLocale(locale, "categories"),
+    "categories",
   );
   return categories?.data.order ?? [];
 }

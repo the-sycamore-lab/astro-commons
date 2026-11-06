@@ -1,6 +1,6 @@
 /** Each page's own wording, from src/content/<locale>/pages/. */
-import { attachLocale, defaultLocale } from "@sycamore/i18n";
-import { getEntry, render } from "astro:content";
+import { defaultLocale, getLocalizedEntry } from "@sycamore/i18n";
+import { render } from "astro:content";
 
 import { format } from "./format";
 import type { Page } from "./queries";
@@ -17,7 +17,7 @@ export async function getPage(
   locale: string = defaultLocale,
   values: Record<string, string | number> = {},
 ): Promise<Page> {
-  const page = await getEntry("pages", attachLocale(locale, id));
+  const page = await getLocalizedEntry(locale, "pages", id);
   if (!page) {
     throw new Error(
       `Missing src/content/${locale}/pages/${id}.md for page "${id}".`,
