@@ -1,10 +1,6 @@
 ---
 /** The hidden access key field a Web3Forms form posts. Renders nothing with no key set. */
-import { getSecret } from "astro:env/server";
-
-import { web3FormsSecretName } from "./web3-forms-secret-name";
-
-const accessKey = getSecret(web3FormsSecretName);
+import { web3FormsKey } from "./web3-forms-key";
 ---
 
-{accessKey && <input type="hidden" name="access_key" value={accessKey} />}
+{web3FormsKey && <input type="hidden" name="access_key" value={web3FormsKey} />}

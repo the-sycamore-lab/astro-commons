@@ -13,7 +13,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces, with thes
 | `@sycamore/i18n`                | `i18n`                | Locale-aware links, layered content loaders, formatting and `HreflangLinks`               |
 | `@sycamore/component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                        |
 | `@sycamore/color-mode`          | `color-mode`          | `ColorModeScript`, `toggleColorMode` and the color mode config                            |
-| `@sycamore/web3-forms`          | `web3-forms`          | `Web3FormsKeyInput`, `web3FormsSecretName` and the `web3Forms()` env variable integration |
+| `@sycamore/web3-forms`          | `web3-forms`          | `Web3FormsKeyInput`, `web3FormsKey` and the `web3Forms()` env variable integration        |
 | `@sycamore/eslint-config`       | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                 |
 
 `handyman` depends on `i18n`, `component-variation`, `color-mode` and `web3-forms`, which know nothing about it or each other.
