@@ -1,63 +1,22 @@
-/**
- * Loaders that read src/content/<locale>/ in every locale of the `i18n` config
- * into one entry per id, whose data maps each locale to that locale's data. An
- * entry only has the locales whose files contain it: nothing falls back.
- *
- * Relative images in Markdown don't resolve: Astro finds them through an entry's
- * one `filePath`, and these entries come from one file per locale.
- */
-import { existsSync } from "node:fs";
-
 import type { Loader, LoaderContext } from "astro/loaders";
 import { file, glob } from "astro/loaders";
-import { z } from "astro/zod";
 
 import { localeContentKey } from "./locale-content";
 
-/** Astro's `glob()` in each locale's folder. `base` is relative to that folder. */
-export function localizedGlob({
-  base = "",
-  ...options
-}: LocalizedGlobOptions): Loader {
+export function localizedGlob(options: Parameters<typeof glob>[0]): Loader {
   return localizedLoader("localized-glob-loader", (folder) =>
-    glob({ ...options, base: `${folder}/${base}` }),
+    glob({ ...options, base: `${folder}/${options.base}` }),
   );
 }
 
-/** Astro's `file()` in each locale's folder. A locale without the file is skipped. */
 export function localizedFile(
   fileName: string,
   options?: Parameters<typeof file>[1],
 ): Loader {
-  return localizedLoader("localized-file-loader", (folder, { config }) => {
-    const path = `${folder}/${fileName}`;
-    return existsSync(new URL(path, config.root))
-      ? file(path, options)
-      : undefined;
-  });
+  return localizedLoader("localized-file-loader", (folder) =>
+    file(`${folder}/${fileName}`, options),
+  );
 }
-
-/** The schema of a localized entry's data: locale => `schema`. */
-export function localizeSchema<TSchema extends z.ZodType>(
-  schema: TSchema,
-): z.ZodRecord<z.ZodString, TSchema> {
-  return z.record(z.string(), schema);
-}
-
-type LocalizedGlobOptions = Omit<Parameters<typeof glob>[0], "base"> & {
-  base?: string;
-};
-
-type LoaderEntry = Parameters<LoaderContext["store"]["set"]>[0];
-
-type LocaleEntries = Map<string, Map<string, LoaderEntry>>;
-
-interface Publisher {
-  markChanged: (id: string) => void;
-  settled: () => Promise<void>;
-}
-
-const contentDir = "src/content";
 
 function localizedLoader(
   name: string,
@@ -86,6 +45,12 @@ function localizedLoader(
   };
 }
 
+type LoaderEntry = Parameters<LoaderContext["store"]["set"]>[0];
+
+type LocaleEntries = Map<string, Map<string, LoaderEntry>>;
+
+const contentDir = "src/content";
+
 function createPublisher(
   context: LoaderContext,
   localeEntries: LocaleEntries,
@@ -106,6 +71,11 @@ function createPublisher(
     },
     settled: () => publishing,
   };
+}
+
+interface Publisher {
+  markChanged: (id: string) => void;
+  settled: () => Promise<void>;
 }
 
 async function publish(
