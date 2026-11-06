@@ -1,0 +1,6 @@
+---
+/** The hidden access key field a Web3Forms form posts. Renders nothing with no key set. */
+import { web3FormsKey } from "./web3-forms-key";
+---
+
+{web3FormsKey && <input type="hidden" name="access_key" value={web3FormsKey} />}

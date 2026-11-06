@@ -13,9 +13,10 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces, with thes
 | `@sycamore/i18n`                | `i18n`                | Locale-aware links, layered content loaders, formatting and `HreflangLinks`               |
 | `@sycamore/component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                        |
 | `@sycamore/color-mode`          | `color-mode`          | `ColorModeScript`, `toggleColorMode` and the color mode config                            |
+| `@sycamore/web3-forms`          | `web3-forms`          | `Web3FormsKeyInput`, `web3FormsKey` and the `web3Forms()` env variable integration        |
 | `@sycamore/eslint-config`       | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                 |
 
-`handyman` depends on `i18n`, `component-variation` and `color-mode`, which know nothing about it or each other.
+`handyman` depends on `i18n`, `component-variation`, `color-mode` and `web3-forms`, which know nothing about it or each other.
 
 > **Status:** first plumber design in place: 31 static pages, 3 themes and swappable section variants. See [docs/research-plumbing-sites.md](docs/research-plumbing-sites.md) for the research behind it.
 
@@ -103,6 +104,7 @@ packages/
   i18n/                    template-agnostic: its localeRoutes() integration is "@sycamore/i18n/integration"
   component-variation/     template-agnostic: its variantSwitcher() integration is "@sycamore/component-variation/integration"
   color-mode/              template-agnostic: its colorModeConfig() integration is "@sycamore/color-mode/integration"
+  web3-forms/              template-agnostic: its web3Forms() integration is "@sycamore/web3-forms/integration"
   eslint-config/           shared ESLint config
 nx.json                    task caching and inputs
 ```
@@ -119,7 +121,7 @@ A client project owns only these files:
 | File                                      | What it holds                                                                                                    |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `astro.config.mjs`                        | Site URL, `integrations: [handyman({ colorMode })]` (optionally `font` for a non-Archivo brand font)             |
-| `.env`                                    | `WEB3FORMS_KEY` (or set it in the host's build settings)                                                         |
+| `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                        |
 | `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social |
 | `src/content/en/copy.yaml`                | Trade wording                                                                                                    |
 | `src/content/en/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                               |
@@ -180,7 +182,7 @@ Request emails stay in the default language, since they go to the business.
 The request form emails the business through [Web3Forms](https://web3forms.com) (free tier: about 250 submissions a month). Each client gets their own access key:
 
 1. On web3forms.com, enter the client's email. The access key is emailed to that address.
-2. Set it as `WEB3FORMS_KEY` in the client project's `.env` (see `.env.example`) or in the host's build settings.
+2. Set it as `WEB3_FORMS_KEY` in the client project's `.env` (see `.env.example`) or in the host's build settings.
 
 Requests then go straight to that inbox, and the visitor is sent to the client's `thanks` page (copy `src/pages/[...locale]/thanks.astro` and `src/content/en/pages/thanks.md` from the demo). Web3Forms only redirects to an absolute URL on the same domain, so the form builds it from `site` in `astro.config.mjs`; set that to the client's real domain. The key is meant to be public, so the env variable is about keeping preview or local builds from emailing the client, not about secrecy. With no key set, the form falls back to opening the visitor's email app (`mailto:`).
 

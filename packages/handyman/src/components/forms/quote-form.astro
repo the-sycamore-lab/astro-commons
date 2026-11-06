@@ -2,7 +2,7 @@
 /**
  * Service request form. Fields follow what the researched sites ask for.
  * `compact` drops address, scheduling and consent fields for hero/sidebar use.
- * Posts to Web3Forms when the WEB3FORMS_KEY env variable is set, which emails the request
+ * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails the request
  * and redirects to the client's /thanks page. Falls back to mailto.
  */
 import {
@@ -11,7 +11,7 @@ import {
   localizePath,
   splitAround,
 } from "@sycamore/i18n";
-import { getSecret } from "astro:env/server";
+import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms";
 
 import { getCompany, getEntries, getUi } from "../../content/queries";
 
@@ -35,11 +35,10 @@ const emailUi = await getUi(defaultLocale);
 const services = (await getEntries("services", locale)).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const web3formsKey = getSecret("WEB3FORMS_KEY");
-const action = web3formsKey
+const action = web3FormsKey
   ? "https://api.web3forms.com/submit"
   : `mailto:${company.contact.email}`;
-const enctype = web3formsKey ? undefined : "text/plain";
+const enctype = web3FormsKey ? undefined : "text/plain";
 const subject = format(emailUi.formEmailSubject, { name: company.name });
 const fromName = format(emailUi.formEmailFrom, { name: company.name });
 // Web3Forms needs an absolute, same-domain URL; without `site` it shows its own page.
@@ -170,9 +169,9 @@ const detailsRows = compact ? 2 : 4;
       <span>{ui.formSmsConsent}</span>
     </label>
   )}
-  {web3formsKey && (
+  {web3FormsKey && (
     <>
-      <input type="hidden" name="access_key" value={web3formsKey} />
+      <Web3FormsKeyInput />
       <input type="hidden" name="subject" value={subject} />
       <input type="hidden" name="from_name" value={fromName} />
       {thanksUrl && <input type="hidden" name="redirect" value={thanksUrl} />}

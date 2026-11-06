@@ -1,0 +1,25 @@
+{
+  "name": "@sycamore/web3-forms",
+  "version": "0.1.0",
+  "description": "The Web3Forms access key for Astro forms: its env variable and hidden input.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./integration": "./src/integration.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "astro-component"
+  ],
+  "peerDependencies": {
+    "astro": "^7.3.8"
+  },
+  "devDependencies": {
+    "@sycamore/eslint-config": "^0.1.0"
+  }
+}
