@@ -1,14 +1,14 @@
 import type { Loader, LoaderContext } from "astro/loaders";
 import { file, glob } from "astro/loaders";
 
-import { attachLocale, detachLocale } from "./entry-id";
+import { destructureLocalizedId, getLocalizedId } from "./entry-id";
 
 export function localizedGlob({
   base = "",
   ...options
 }: Parameters<typeof glob>[0]): Loader {
-  return localizedLoader("localized-glob-loader", (folder) =>
-    glob({ ...options, base: `${folder}/${String(base)}` }),
+  return localizedLoader("localized-glob-loader", (localeDir) =>
+    glob({ ...options, base: `${localeDir}/${String(base)}` }),
   );
 }
 
@@ -17,8 +17,8 @@ export function localizedFile(
   options?: Parameters<typeof file>[1],
 ): Loader {
   // Astro recognizes `file()` by this name to write an editor schema for a list.
-  return localizedLoader("file-loader", (folder) =>
-    file(`${folder}/${fileName}`, options),
+  return localizedLoader("file-loader", (localeDir) =>
+    file(`${localeDir}/${fileName}`, options),
   );
 }
 
@@ -28,20 +28,21 @@ function localizedLoader(
 ): Loader {
   return {
     name,
-    load: async (context) => {
-      for (const locale of localesOf(context)) {
-        await createLoader(`${contentDir}/${locale}`).load({
-          ...context,
-          store: localeStore(context.store, locale),
-        });
-      }
-    },
+    load: (context) =>
+      Promise.all(
+        getLocalePaths(context).map((locale) =>
+          createLoader(`${contentDir}/${locale}`).load({
+            ...context,
+            store: localeStore(context.store, locale),
+          }),
+        ),
+      ).then(() => undefined),
   };
 }
 
 const contentDir = "src/content";
 
-function localesOf({ config }: LoaderContext): string[] {
+function getLocalePaths({ config }: LoaderContext): string[] {
   return (config.i18n?.locales ?? []).map((locale) =>
     typeof locale === "string" ? locale : locale.path,
   );
@@ -53,16 +54,21 @@ function localeStore(
   locale: string,
 ): LoaderContext["store"] {
   const ownEntries = (): ReturnType<LoaderContext["store"]["entries"]> =>
-    store.entries().filter(([id]) => id.startsWith(attachLocale(locale, "")));
+    store
+      .entries()
+      .filter(([id]) => destructureLocalizedId(id).locale === locale);
   return {
     ...store,
-    get: (id) => store.get(attachLocale(locale, id)),
-    has: (id) => store.has(attachLocale(locale, id)),
-    set: (entry) => store.set({ ...entry, id: attachLocale(locale, entry.id) }),
-    delete: (id) => store.delete(attachLocale(locale, id)),
-    keys: () => ownEntries().map(([id]) => detachLocale(id)),
+    get: (id) => store.get(getLocalizedId(locale, id)),
+    has: (id) => store.has(getLocalizedId(locale, id)),
+    set: (entry) =>
+      store.set({ ...entry, id: getLocalizedId(locale, entry.id) }),
+    delete: (id) => store.delete(getLocalizedId(locale, id)),
+    keys: () =>
+      store.keys().filter((id) => destructureLocalizedId(id).locale === locale),
     values: () => ownEntries().map(([, entry]) => entry),
-    entries: () => ownEntries().map(([id, entry]) => [detachLocale(id), entry]),
+    entries: () =>
+      ownEntries().map(([id, entry]) => [destructureLocalizedId(id).id, entry]),
     clear: () => ownEntries().forEach(([id]) => store.delete(id)),
   };
 }

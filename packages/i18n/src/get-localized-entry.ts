@@ -1,7 +1,7 @@
 import type { CollectionEntry, CollectionKey } from "astro:content";
 import { getEntry } from "astro:content";
 
-import { attachLocale } from "./entry-id";
+import { getLocalizedId } from "./entry-id";
 
 /** Astro's `getEntry`, with a locale in front and an id without one. The returned entry's id keeps its locale. */
 export function getLocalizedEntry<C extends CollectionKey>(
@@ -26,5 +26,5 @@ export function getLocalizedEntry(
     collection: string,
     id: string,
   ) => Promise<unknown>;
-  return load(collection, attachLocale(locale, entryId));
+  return load(collection, getLocalizedId(locale, entryId));
 }
