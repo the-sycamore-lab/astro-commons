@@ -17,14 +17,15 @@ const { title = ui.reviewsGridTitle, ...query } = Astro.props;
 const company = await getCompany(locale);
 const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const reviews = (await loadReviews(query, locale)).map((review) => ({
-  ...review.data,
-  servicePrefix: review.data.service && `${review.data.service}, `,
+  ...review.data[locale],
+  servicePrefix:
+    review.data[locale].service && `${review.data[locale].service}, `,
   dateLine: format(ui.reviewDate, {
-    date: review.data.date.toLocaleDateString(locale, {
+    date: review.data[locale].date.toLocaleDateString(locale, {
       month: "long",
       year: "numeric",
     }),
-    source: review.data.source,
+    source: review.data[locale].source,
   }),
 }));
 const { rating, reviewCount, reviewSource } = company.stats ?? {};

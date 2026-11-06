@@ -1,6 +1,6 @@
 ---
 /** Services variant: icon cards with a short summary and starting price. */
-import { detachLocale, getLocaleFromPath } from "@sycamore/i18n";
+import { getLocaleFromPath } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "../../content/format";
@@ -14,11 +14,11 @@ const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
 const { title = ui.servicesTitle, intro, ...query } = Astro.props;
 const services = (await loadServices(query, locale)).map((service) => ({
-  ...service.data,
-  href: getRelativeLocaleUrl(locale, `/services/${detachLocale(service.id)}`),
+  ...service.data[locale],
+  href: getRelativeLocaleUrl(locale, `/services/${service.id}`),
   priceLabel:
-    service.data.priceFrom &&
-    format(ui.priceFrom, { price: service.data.priceFrom }),
+    service.data[locale].priceFrom &&
+    format(ui.priceFrom, { price: service.data[locale].priceFrom }),
 }));
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---

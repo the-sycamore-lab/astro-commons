@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=../../../../.astro/collections/serviceCategories.schema.json
-
 order:
   - Reparaciones
   - Desagües y drenaje

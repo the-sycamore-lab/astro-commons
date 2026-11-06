@@ -1,6 +1,6 @@
 ---
 /** Body of a service page: photo, warning signs, write-up, related services, and a sticky booking card. */
-import { attachLocale, detachLocale, getLocaleFromPath } from "@sycamore/i18n";
+import { getLocaleFromPath, localeContent } from "@sycamore/i18n";
 import { getCollection, render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -18,20 +18,22 @@ const { service } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const company = await getCompany(locale);
 const ui = await getUi(locale);
-const { Content } = await render(service);
-const details = service.data;
+const { Content } = await render({
+  ...service,
+  ...localeContent(service, locale),
+});
+const details = service.data[locale];
 const related = (
-  await getCollection("services", (entry) =>
-    entry.id.startsWith(attachLocale("", locale)),
-  )
+  await getCollection("services", (entry) => locale in entry.data)
 )
   .filter(
     (other) =>
-      other.data.category === details.category && other.id !== service.id,
+      other.data[locale].category === details.category &&
+      other.id !== service.id,
   )
   .map((other) => ({
-    href: getRelativeLocaleUrl(locale, `/services/${detachLocale(other.id)}`),
-    title: other.data.title,
+    href: getRelativeLocaleUrl(locale, `/services/${other.id}`),
+    title: other.data[locale].title,
   }));
 const photoBrief = format(ui.servicePhotoBrief, { title: details.title });
 const hasSigns = details.signs.length > 0;

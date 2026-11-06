@@ -3,7 +3,7 @@
  * Footer variant: four columns (company, services, areas, contact) + legal row.
  * Matches the dense footers on every researched site.
  */
-import { attachLocale, detachLocale, getLocaleFromPath } from "@sycamore/i18n";
+import { getLocaleFromPath } from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -18,27 +18,18 @@ const copy = await getCopy(locale);
 const ui = await getUi(locale);
 
 const services = (
-  await getCollection("services", (entry) =>
-    entry.id.startsWith(attachLocale("", locale)),
-  )
+  await getCollection("services", (entry) => locale in entry.data)
 )
-  .sort((a, b) => a.data.order - b.data.order)
+  .sort((a, b) => a.data[locale].order - b.data[locale].order)
   .map((s) => ({
-    href: getRelativeLocaleUrl(locale, `/services/${detachLocale(s.id)}`),
-    title: s.data.title,
+    href: getRelativeLocaleUrl(locale, `/services/${s.id}`),
+    title: s.data[locale].title,
   }));
-const areas = (
-  await getCollection("areas", (entry) =>
-    entry.id.startsWith(attachLocale("", locale)),
-  )
-)
+const areas = (await getCollection("areas", (entry) => locale in entry.data))
   .slice(0, 8)
   .map((area) => ({
-    href: getRelativeLocaleUrl(
-      locale,
-      `/service-areas/${detachLocale(area.id)}`,
-    ),
-    name: area.data.name,
+    href: getRelativeLocaleUrl(locale, `/service-areas/${area.id}`),
+    name: area.data[locale].name,
   }));
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 const privacyHref = getRelativeLocaleUrl(locale, "/privacy");

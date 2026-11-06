@@ -5,12 +5,7 @@
  * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails the request
  * and redirects to the client's /thanks page. Falls back to mailto.
  */
-import {
-  attachLocale,
-  defaultLocale,
-  detachLocale,
-  getLocaleFromPath,
-} from "@sycamore/i18n";
+import { defaultLocale, getLocaleFromPath } from "@sycamore/i18n";
 import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -36,10 +31,8 @@ const ui = await getUi(locale);
 // Request emails go to the business, so they're worded in its own language.
 const emailUi = await getUi(defaultLocale);
 const services = (
-  await getCollection("services", (entry) =>
-    entry.id.startsWith(attachLocale("", locale)),
-  )
-).sort((a, b) => a.data.order - b.data.order);
+  await getCollection("services", (entry) => locale in entry.data)
+).sort((a, b) => a.data[locale].order - b.data[locale].order);
 const action = web3FormsKey
   ? "https://api.web3forms.com/submit"
   : `mailto:${company.contact.email}`;
@@ -126,7 +119,7 @@ const detailsRows = compact ? 2 : 4;
           {ui.formService}
         </option>
         {services.map((s) => (
-          <option value={detachLocale(s.id)}>{s.data.title}</option>
+          <option value={s.id}>{s.data[locale].title}</option>
         ))}
         <option value="estimate">{ui.freeEstimate}</option>
         <option value="other">{ui.formSomethingElse}</option>

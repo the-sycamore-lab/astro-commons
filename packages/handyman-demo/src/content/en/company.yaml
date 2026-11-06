@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
-#
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore/handyman.

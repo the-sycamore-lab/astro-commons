@@ -3,7 +3,7 @@
  * Hero variant: one question ("What do you need?") + ZIP, then on to the full
  * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
  */
-import { attachLocale, detachLocale, getLocaleFromPath } from "@sycamore/i18n";
+import { getLocaleFromPath } from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -22,10 +22,8 @@ const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const { title = copy.heroPickerTitle, image } = Astro.props;
 const services = (
-  await getCollection("services", (entry) =>
-    entry.id.startsWith(attachLocale("", locale)),
-  )
-).sort((a, b) => a.data.order - b.data.order);
+  await getCollection("services", (entry) => locale in entry.data)
+).sort((a, b) => a.data[locale].order - b.data[locale].order);
 const photoAlt = fill(copy.heroPickerPhotoAlt, company);
 const contactHref = getRelativeLocaleUrl(locale, "/contact");
 ---
@@ -55,7 +53,7 @@ const contactHref = getRelativeLocaleUrl(locale, "/contact");
             {ui.pickerQuestion}
           </option>
           {services.map((s) => (
-            <option value={detachLocale(s.id)}>{s.data.title}</option>
+            <option value={s.id}>{s.data[locale].title}</option>
           ))}
           <option value="other">{ui.formSomethingElse}</option>
         </select>

@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=../../../.astro/collections/copy.schema.json
-#
 # Spanish trade wording. Keys left out use the library's Spanish wording, not
 # ../en/copy.yaml. {city} and {name} come from company.yaml.
 heroFormTitle: Plomería bien hecha, con precio por adelantado, terminada hoy.

@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
-
 name: Fairwater Plumbing
 legalName: Fairwater Plumbing Co.
 tagline: Plomeros familiares al servicio de Columbus desde 1987

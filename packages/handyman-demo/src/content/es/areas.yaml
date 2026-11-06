@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
-
 - id: columbus
   name: Columbus
   county: Franklin

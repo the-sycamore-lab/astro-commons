@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=../../../.astro/collections/copy.schema.json
-#
 # Wording that depends on the trade. Every key has a trade-neutral default and
 # can be left out. {city} and {name} come from company.yaml. Field docs:
 # src/content/schemas.ts in @sycamore/handyman.

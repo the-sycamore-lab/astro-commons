@@ -1,6 +1,6 @@
 ---
 /** Services variant: one column per category, each listing linked services (Len The Plumber pattern). */
-import { detachLocale, getLocaleFromPath } from "@sycamore/i18n";
+import { getLocaleFromPath } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import type { Service, ServicesProps } from "../../content/queries";
@@ -20,21 +20,18 @@ const { title = copy.servicesCategoriesTitle, intro, ...query } = Astro.props;
 const services = await loadServices(query, locale);
 const servicesByCategory = new Map<string, Service[]>();
 for (const service of services)
-  servicesByCategory.set(service.data.category, [
-    ...(servicesByCategory.get(service.data.category) ?? []),
+  servicesByCategory.set(service.data[locale].category, [
+    ...(servicesByCategory.get(service.data[locale].category) ?? []),
     service,
   ]);
 const categories = [...servicesByCategory]
   .sort(([a], [b]) => categoryRank(a) - categoryRank(b))
   .map(([name, items]) => ({
     name,
-    icon: items[0].data.icon,
+    icon: items[0].data[locale].icon,
     services: items.map((service) => ({
-      title: service.data.title,
-      href: getRelativeLocaleUrl(
-        locale,
-        `/services/${detachLocale(service.id)}`,
-      ),
+      title: service.data[locale].title,
+      href: getRelativeLocaleUrl(locale, `/services/${service.id}`),
     })),
   }));
 

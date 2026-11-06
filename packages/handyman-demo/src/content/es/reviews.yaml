@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
-
 - id: r1
   author: Dana P.
   location: Clintonville

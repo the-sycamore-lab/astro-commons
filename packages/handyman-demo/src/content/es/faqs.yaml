@@ -1,5 +1,3 @@
-# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
-
 - id: f1
   home: true
   topic: Precios
