@@ -2,6 +2,10 @@
 title: Reparación y cambio de calentadores de agua
 summary: Calentadores de tanque y sin tanque reparados, lavados o reemplazados, normalmente el mismo día.
 category: Calentadores de agua
+icon: flame
+order: 3
+featured: true
+emergency: true
 priceFrom: $1,895 instalado
 signs:
   - El agua caliente se acaba más rápido que antes

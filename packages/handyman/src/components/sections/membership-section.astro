@@ -1,18 +1,19 @@
 ---
 /** Maintenance plan promo (e.g. "Care Club"). Toggle with membership.enabled in company.yaml, or leave membership out. */
-import { format, localizePath } from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
+import { format } from "../../content/format";
 import { getCompany, getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const membership = company.membership?.enabled ? company.membership : undefined;
 const joinLabel =
   membership && format(ui.membershipJoin, { name: membership.name });
-const requestHref = localizePath("/contact", locale) + "#request";
+const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
 ---
 
 {membership && (

@@ -1,230 +1,73 @@
-/**
- * Loaders that read a collection in every locale of the site's `i18n` config,
- * from src/content/<locale>/<path> (src/content/en/ for a site without
- * `i18n`). Default-locale entries keep their plain id; other locales' are
- * stored as "<locale>/<id>" and ./entries.ts picks them out.
- *
- * A locale's file is layered over the default locale's, so it only needs the
- * fields that change (texts), and entries it leaves out still show up in the
- * default locale's wording. Objects merge key by key; lists and other values
- * are replaced.
- */
-import { existsSync, promises as fs } from "node:fs";
-import { relative } from "node:path";
-import { fileURLToPath } from "node:url";
-
 import type { Loader, LoaderContext } from "astro/loaders";
-import { parse } from "yaml";
+import { file, glob } from "astro/loaders";
+import { join } from "path";
+import { contentDir } from "virtual:sycamore-i18n/config";
 
-import type { I18nConfig } from "./config";
-import { readI18nConfig } from "./config";
+import { destructureLocalizedId, getLocalizedId } from "./entry-id";
 
-/**
- * One YAML file per locale describing one thing (the company, the copy), as a
- * single entry with the given `id`. With `inherit: false` a locale's file is
- * not layered over the default locale's, for wording whose fallback is the
- * locale's own pack rather than another language.
- */
-export function localizedSingleton(
+export function localizedGlob({
+  base = "",
+  ...options
+}: Parameters<typeof glob>[0]): Loader {
+  return localizedLoader("localized-glob-loader", (localeDir) =>
+    glob({ ...options, base: join(localeDir, String(base)) }),
+  );
+}
+
+export function localizedFile(
   fileName: string,
-  id: string,
-  { inherit = true }: { inherit?: boolean } = {},
+  options?: Parameters<typeof file>[1],
 ): Loader {
-  return localized("singleton-loader", fileName, async (context, locales) => {
-    const read = (locale: string): Promise<unknown> =>
-      readYaml(context, sourceUrl(context, locale, fileName));
-    const base = await read(locales.defaultLocale);
-    for (const locale of locales.locales) {
-      const isDefault = locale === locales.defaultLocale;
-      const own = isDefault ? base : await read(locale);
-      const data = !isDefault && inherit ? layer(base, own) : own;
-      if (data) await setEntry(context, locales, locale, id, toRecord(data));
-    }
-  });
+  // Astro recognizes `file()` by this name to write an editor schema for a list.
+  return localizedLoader("file-loader", (localeDir) =>
+    file(join(localeDir, fileName), options),
+  );
 }
 
-/** One YAML list per locale, entries matched across locales by `id`. */
-export function localizedList(fileName: string): Loader {
-  // Named like Astro's `file()` so it writes an editor JSON schema for a list.
-  return localized("file-loader", fileName, async (context, locales) => {
-    const read = async (locale: string): Promise<Item[]> =>
-      toItems(await readYaml(context, sourceUrl(context, locale, fileName)));
-    const base = await read(locales.defaultLocale);
-    for (const locale of locales.locales) {
-      const own = locale === locales.defaultLocale ? base : await read(locale);
-      const ownById = new Map(own.map((item) => [item.id, item]));
-      const baseIds = new Set(base.map((item) => item.id));
-      const items = [
-        ...base.map((item) => toRecord(layer(item, ownById.get(item.id)))),
-        ...own.filter((item) => !baseIds.has(item.id)),
-      ];
-      for (const item of items) {
-        await setEntry(context, locales, locale, String(item.id), item);
-      }
-    }
-  });
-}
-
-/**
- * One Markdown file per entry in `directory`, id from the file name. A
- * locale's file layers its frontmatter over the default locale's and replaces
- * the body unless its own body is empty.
- */
-export function localizedMarkdown(directory: string): Loader {
-  return localized("markdown-loader", directory, async (context, locales) => {
-    const read = (locale: string): Promise<Map<string, MarkdownFile>> =>
-      readMarkdownDirectory(
-        context,
-        sourceUrl(context, locale, `${directory}/`),
-      );
-    const base = await read(locales.defaultLocale);
-    for (const locale of locales.locales) {
-      const own = locale === locales.defaultLocale ? base : await read(locale);
-      for (const id of new Set([...base.keys(), ...own.keys()])) {
-        const [data, file] = layerMarkdown(base.get(id), own.get(id));
-        const rendered = await context.renderMarkdown(file.body, {
-          fileURL: new URL(file.path, context.config.root),
-        });
-        await setEntry(context, locales, locale, id, data, {
-          body: file.body,
-          rendered,
-          filePath: file.path,
-        });
-      }
-    }
-  });
-}
-
-type SyncLocales = (
-  context: LoaderContext,
-  locales: I18nConfig,
-) => Promise<void>;
-
-interface MarkdownFile {
-  /** Relative to the project root */
-  path: string;
-  data: Record<string, unknown>;
-  body: string;
-}
-
-type Item = Record<string, unknown> & { id: unknown };
-
-const contentDir = "src/content";
-
-function localized(name: string, path: string, sync: SyncLocales): Loader {
+function localizedLoader(
+  name: string,
+  createLoader: (folder: string) => Loader,
+): Loader {
   return {
     name,
-    load: async (context) => {
-      const locales = readI18nConfig(context.config.i18n);
-      const reload = async (): Promise<void> => {
-        context.store.clear();
-        await sync(context, locales);
-      };
-      await reload();
-      const watched = locales.locales.map((locale) =>
-        fileURLToPath(sourceUrl(context, locale, path)),
-      );
-      context.watcher?.on("all", (_event, changedPath) => {
-        if (watched.some((source) => changedPath.startsWith(source))) {
-          context.logger.info(`Reloading ${path}`);
-          void reload();
-        }
-      });
-    },
+    load: (context) =>
+      Promise.all(
+        getLocalePaths(context).map((locale) =>
+          createLoader(join(contentDir, locale)).load({
+            ...context,
+            store: localeStore(context.store, locale),
+          }),
+        ),
+      ).then(() => undefined),
   };
 }
 
-async function setEntry(
-  context: LoaderContext,
-  locales: I18nConfig,
+function getLocalePaths({ config }: LoaderContext): string[] {
+  return (config.i18n?.locales ?? []).map((locale) =>
+    typeof locale === "string" ? locale : locale.path,
+  );
+}
+
+/** The real store, as one locale's `glob()` or `file()` should see it: only its own entries, without the locale in their ids. */
+function localeStore(
+  store: LoaderContext["store"],
   locale: string,
-  id: string,
-  data: Record<string, unknown>,
-  extra: {
-    body?: string;
-    rendered?: Awaited<ReturnType<LoaderContext["renderMarkdown"]>>;
-    filePath?: string;
-  } = {},
-): Promise<void> {
-  const entryId = locale === locales.defaultLocale ? id : `${locale}/${id}`;
-  const parsed = await context.parseData({ id: entryId, data });
-  context.store.set({
-    id: entryId,
-    data: parsed,
-    digest: context.generateDigest({ data, body: extra.body ?? "" }),
-    ...extra,
-  });
-}
-
-function sourceUrl(context: LoaderContext, locale: string, path: string): URL {
-  return new URL(`${contentDir}/${locale}/${path}`, context.config.root);
-}
-
-async function readYaml(context: LoaderContext, url: URL): Promise<unknown> {
-  if (!existsSync(url)) return undefined;
-  try {
-    return parse(await fs.readFile(url, "utf-8")) ?? {};
-  } catch (error) {
-    context.logger.error(`Error reading ${fileURLToPath(url)}`);
-    throw error;
-  }
-}
-
-async function readMarkdownDirectory(
-  context: LoaderContext,
-  url: URL,
-): Promise<Map<string, MarkdownFile>> {
-  const files = new Map<string, MarkdownFile>();
-  if (!existsSync(url)) return files;
-  const names = await fs.readdir(url, { recursive: true });
-  for (const name of names.filter((file) => file.endsWith(".md")).sort()) {
-    const fileUrl = new URL(name, url);
-    const contents = await fs.readFile(fileUrl, "utf-8");
-    const [, frontmatter = "", body = contents] =
-      /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(contents) ?? [];
-    files.set(name.replace(/\.md$/, "").replaceAll("\\", "/"), {
-      path: relative(
-        fileURLToPath(context.config.root),
-        fileURLToPath(fileUrl),
-      ).replaceAll("\\", "/"),
-      data: toRecord(parse(frontmatter) ?? {}),
-      body,
-    });
-  }
-  return files;
-}
-
-/** A Markdown file's frontmatter and body layered as `localizedMarkdown` describes. */
-function layerMarkdown(
-  base: MarkdownFile | undefined,
-  own: MarkdownFile | undefined,
-): [data: Record<string, unknown>, file: MarkdownFile] {
-  const file = own?.body.trim() ? own : (base ?? own);
-  if (!file) throw new Error("layerMarkdown needs at least one file");
-  return [toRecord(layer(base?.data, own?.data)), file];
-}
-
-/** `own` layered over `base`: plain objects merge key by key, anything else replaces. */
-function layer(base: unknown, own: unknown): unknown {
-  if (own === undefined) return base;
-  if (!isPlainObject(base) || !isPlainObject(own)) return own;
-  const merged: Record<string, unknown> = { ...base };
-  for (const [key, value] of Object.entries(own)) {
-    merged[key] = layer(base[key], value);
-  }
-  return merged;
-}
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function toRecord(value: unknown): Record<string, unknown> {
-  return isPlainObject(value) ? value : {};
-}
-
-function toItems(value: unknown): Item[] {
-  return Array.isArray(value)
-    ? value.filter((item): item is Item => isPlainObject(item) && "id" in item)
-    : [];
+): LoaderContext["store"] {
+  const ownEntries = (): ReturnType<LoaderContext["store"]["entries"]> =>
+    store
+      .entries()
+      .filter(([id]) => destructureLocalizedId(id).locale === locale);
+  return {
+    ...store,
+    get: (id) => store.get(getLocalizedId(locale, id)),
+    has: (id) => store.has(getLocalizedId(locale, id)),
+    set: (entry) =>
+      store.set({ ...entry, id: getLocalizedId(locale, entry.id) }),
+    delete: (id) => store.delete(getLocalizedId(locale, id)),
+    keys: () => ownEntries().map(([id]) => destructureLocalizedId(id).id),
+    values: () => ownEntries().map(([, entry]) => entry),
+    entries: () =>
+      ownEntries().map(([id, entry]) => [destructureLocalizedId(id).id, entry]),
+    clear: () => ownEntries().forEach(([id]) => store.delete(id)),
+  };
 }

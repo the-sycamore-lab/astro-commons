@@ -1,10 +1,26 @@
-# Spanish wording for company.yaml. Only what reads differently in Spanish is
-# here; every other field (phone, address, stats…) comes from ../en/company.yaml.
-# No editor schema: it would flag the fields this file leaves out.
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
 
+name: Fairwater Plumbing
+legalName: Fairwater Plumbing Co.
 tagline: Plomeros familiares al servicio de Columbus desde 1987
 description: Plomeros con licencia en Columbus para fugas, desagües, calentadores de agua y cambio de tuberías. Precios por adelantado, servicio el mismo día y emergencias 24/7.
-
+founded: 1987
+businessType: Plumber
+logo:
+  text: Fairwater
+  mark: FW
+contact:
+  phone: (614) 555-0142
+  phoneHref: tel:+16145550142
+  sms: sms:+16145550142
+  email: service@fairwaterplumbing.example
+  address:
+    street: 2180 Harmon Ave
+    city: Columbus
+    region: OH
+    postalCode: "43223"
+    country: US
+  mapEmbed: https://www.google.com/maps?q=Columbus,+OH&output=embed
 hours:
   - days: Lun–Vie
     time: 7am–7pm
@@ -12,18 +28,20 @@ hours:
     time: 8am–4pm
   - days: Dom
     time: Solo emergencias
-
 emergency:
+  enabled: true
   label: Servicio de emergencia 24/7
   note: Un plomero con licencia contesta el teléfono, de día o de noche.
-
 credentials:
   license: "Lic. de Ohio #PL.48213"
   insured: Totalmente asegurados, responsabilidad civil de $2M
-
+  bonded: true
 stats:
+  rating: 4.9
+  reviewCount: 1840
+  reviewSource: Google
   jobsCompleted: Más de 62,000
-
+  technicians: 34
 guarantees:
   - title: Precio antes de empezar
     body: Usted aprueba un precio fijo por escrito antes de cualquier trabajo. Sin cobro por hora.
@@ -33,12 +51,17 @@ guarantees:
     body: Le damos una ventana de dos horas y le llamamos cuando vamos en camino.
   - title: Promesa de hogar limpio
     body: Cubrezapatos, lonas protectoras, y nos llevamos las piezas viejas.
-
+affiliations:
+  - BBB A+
+  - Angi Super Service
+  - PHCC Member
+  - Google Guaranteed
 financing:
+  enabled: true
   headline: Financiamiento desde 0% APR
   body: Pague un calentador de agua, un cambio de tuberías o una línea de drenaje en 12 a 60 meses. Aprobación en minutos, y consultar no afecta su historial de crédito.
-
 membership:
+  enabled: true
   name: Club de Cuidado Fairwater
   price: $14.95/mes
   perks:
@@ -47,3 +70,6 @@ membership:
     - 15% de descuento en todas las reparaciones
     - Prioridad en la agenda, sin cargos por horas extra
     - Sin cargo por visita de servicio
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/

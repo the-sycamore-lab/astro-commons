@@ -1,13 +1,8 @@
 ---
 /** Reviews variant: masonry-style wall of review cards with source and service. */
-import {
-  format,
-  formatDate,
-  formatNumber,
-  hasPage,
-  localizePath,
-} from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
+import { format } from "../../content/format";
 import type { ReviewsProps } from "../../content/queries";
 import { getCompany, getUi, loadReviews } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
@@ -15,17 +10,19 @@ import Stars from "../ui/stars.astro";
 
 type Props = ReviewsProps;
 
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.reviewsGridTitle, ...query } = Astro.props;
 const company = await getCompany(locale);
-const showMoreLink = hasPage("/reviews", locale);
-const reviewsHref = localizePath("/reviews", locale);
+const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const reviews = (await loadReviews(query, locale)).map((review) => ({
   ...review.data,
   servicePrefix: review.data.service && `${review.data.service}, `,
   dateLine: format(ui.reviewDate, {
-    date: formatDate(review.data.date, locale),
+    date: review.data.date.toLocaleDateString(locale, {
+      month: "long",
+      year: "numeric",
+    }),
     source: review.data.source,
   }),
 }));
@@ -41,9 +38,9 @@ function summarizeRating(
   reviewSource: string | undefined,
 ): string {
   const parts = [
-    format(ui.ratingAverage, { rating: formatNumber(rating, locale) }),
+    format(ui.ratingAverage, { rating: rating.toLocaleString(locale) }),
     reviewCount != null &&
-      format(ui.fromReviews, { count: formatNumber(reviewCount, locale) }),
+      format(ui.fromReviews, { count: reviewCount.toLocaleString(locale) }),
     reviewSource && format(ui.onSource, { source: reviewSource }),
   ];
   return `${parts.filter(Boolean).join(" ")}.`;
@@ -70,12 +67,10 @@ function summarizeRating(
         </figure>
       ))}
     </div>
-    {showMoreLink && (
-      <p>
-        <a href={reviewsHref} class="link font-semibold">
-          {ui.reviewsReadMore}
-        </a>
-      </p>
-    )}
+    <p>
+      <a href={reviewsHref} class="link font-semibold">
+        {ui.reviewsReadMore}
+      </a>
+    </p>
   </div>
 </section>

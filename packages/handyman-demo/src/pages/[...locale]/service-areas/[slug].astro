@@ -5,13 +5,8 @@ import {
   ZipCodesSection,
 } from "@sycamore/handyman";
 import type { Area } from "@sycamore/handyman/data";
-import {
-  format,
-  getAreaPaths,
-  getPage,
-  getUi,
-  localizePath,
-} from "@sycamore/handyman/data";
+import { format, getAreaPaths, getPage, getUi } from "@sycamore/handyman/data";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   CtaSection,
@@ -27,7 +22,7 @@ interface Props {
 }
 const { area } = Astro.props;
 const { name, county, zips, blurb } = area.data;
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const { data: text } = await getPage("service-area", locale, {
   area: name,
   county,
@@ -35,7 +30,7 @@ const { data: text } = await getPage("service-area", locale, {
 const ui = await getUi(locale);
 const intro = blurb ?? text.intro;
 const description = format(text.description, { intro });
-const areasHref = localizePath("/service-areas", locale);
+const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 ---
 
 <Layout title={text.title} description={description}>

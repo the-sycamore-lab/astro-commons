@@ -3,31 +3,39 @@
  * Footer variant: four columns (company, services, areas, contact) + legal row.
  * Matches the dense footers on every researched site.
  */
-import { format, hasPage, localizePath } from "@sycamore/i18n";
+import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getCompany, getCopy, getEntries, getUi } from "../../content/queries";
+import { format } from "../../content/format";
+import { getCompany, getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
 
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
-const showServices = hasPage("/services", locale);
-const showAreas = hasPage("/service-areas", locale);
 
-const services = (await getEntries("services", locale))
+const services = (await getLocalizedCollection(locale, "services"))
   .sort((a, b) => a.data.order - b.data.order)
   .map((s) => ({
-    href: localizePath(`/services/${s.id}`, locale),
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(s.id).id}`,
+    ),
     title: s.data.title,
   }));
-const areas = (await getEntries("areas", locale)).slice(0, 8).map((area) => ({
-  href: localizePath(`/service-areas/${area.id}`, locale),
-  name: area.data.name,
-}));
-const areasHref = localizePath("/service-areas", locale);
-const privacyHref = localizePath("/privacy", locale);
+const areas = (await getLocalizedCollection(locale, "areas"))
+  .slice(0, 8)
+  .map((area) => ({
+    href: getRelativeLocaleUrl(
+      locale,
+      `/service-areas/${destructureLocalizedId(area.id).id}`,
+    ),
+    name: area.data.name,
+  }));
+const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
+const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
 const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const technicians = company.stats?.technicians;
 const facts = [
@@ -92,45 +100,38 @@ const legalName = company.legalName ?? company.name;
         </ul>
       )}
     </div>
-    {showServices && (
-      <div>
-        <h2 class="font-display text-xl">{ui.navServices}</h2>
-        <ul class="mt-4 space-y-2 text-neutral-content/80">
-          {services.map((s) => (
-            <li>
-              <a
-                class="hover:text-neutral-content hover:underline"
-                href={s.href}
-              >
-                {s.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )}
-    {showAreas && (
-      <div>
-        <h2 class="font-display text-xl">{ui.navServiceAreas}</h2>
-        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/80 sm:grid-cols-1">
-          {areas.map((area) => (
-            <li>
-              <a
-                class="hover:text-neutral-content hover:underline"
-                href={area.href}
-              >
-                {area.name}
-              </a>
-            </li>
-          ))}
+    <div>
+      <h2 class="font-display text-xl">{ui.navServices}</h2>
+      <ul class="mt-4 space-y-2 text-neutral-content/80">
+        {services.map((s) => (
           <li>
-            <a class="underline" href={areasHref}>
-              {ui.footerAllAreas}
+            <a class="hover:text-neutral-content hover:underline" href={s.href}>
+              {s.title}
             </a>
           </li>
-        </ul>
-      </div>
-    )}
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-display text-xl">{ui.navServiceAreas}</h2>
+      <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/80 sm:grid-cols-1">
+        {areas.map((area) => (
+          <li>
+            <a
+              class="hover:text-neutral-content hover:underline"
+              href={area.href}
+            >
+              {area.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="underline" href={areasHref}>
+            {ui.footerAllAreas}
+          </a>
+        </li>
+      </ul>
+    </div>
     <div>
       <h2 class="font-display text-xl">{ui.footerGetInTouch}</h2>
       <a

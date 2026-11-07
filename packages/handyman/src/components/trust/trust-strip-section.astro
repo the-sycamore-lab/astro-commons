@@ -1,7 +1,6 @@
 ---
 /** Trust variant: single band of credentials and affiliations under the hero. */
-import { format, formatNumber } from "@sycamore/i18n";
-
+import { format } from "../../content/format";
 import { getCompany, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 
@@ -23,9 +22,9 @@ const items = [
   rating && {
     icon: "star",
     text: [
-      format(ui.trustStars, { rating: formatNumber(rating, locale) }),
+      format(ui.trustStars, { rating: rating.toLocaleString(locale) }),
       reviewCount &&
-        format(ui.reviewCount, { count: formatNumber(reviewCount, locale) }),
+        format(ui.reviewCount, { count: reviewCount.toLocaleString(locale) }),
     ]
       .filter(Boolean)
       .join(", "),

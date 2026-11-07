@@ -5,7 +5,7 @@ import { defineConfig } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   site: "https://example-plumbing.com",
-  // Spanish pages live in src/pages/es/, Spanish content in src/content/es/.
+  // Pages in src/pages/[...locale]/ are built for both; Spanish content is in src/content/es/.
   i18n: { defaultLocale: "en", locales: ["en", "es"] },
   integrations: [
     handyman({

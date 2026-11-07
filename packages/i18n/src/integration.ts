@@ -1,76 +1,38 @@
 /**
- * Hands the project's `i18n` locales and page routes to ./routing.ts through
- * "virtual:sycamore-i18n/config".
+ * Hands the i18n options to the content loaders through
+ * "virtual:sycamore-i18n/config". Astro passes loaders no integration options.
  */
 import type { AstroIntegration } from "astro";
-import type { Plugin, ViteDevServer } from "vite";
+import type { Plugin } from "vite";
 
-import type { I18nConfig } from "./config";
-import { readI18nConfig } from "./config";
-
-export function localeRoutes(): AstroIntegration {
-  let pagePaths: string[] = [];
-  let devServer: ViteDevServer | undefined;
+export function i18nConfig({
+  contentDir = "src/content",
+}: I18nOptions = {}): AstroIntegration {
   return {
-    name: "@sycamore/locale-routes",
+    name: "@sycamore/i18n",
     hooks: {
-      "astro:config:setup": ({ config, updateConfig }) => {
-        const i18n = readI18nConfig(config.i18n);
-        updateConfig({
-          vite: { plugins: [configModule(() => ({ i18n, pagePaths }))] },
-        });
-      },
-      // Runs again in dev whenever a page file is added or deleted.
-      "astro:routes:resolved": ({ routes }) => {
-        pagePaths = routes
-          .filter((route) => route.origin === "project")
-          .map((route) => route.pattern);
-        if (devServer) reloadConfigModule(devServer);
-      },
-      "astro:server:setup": ({ server }) => {
-        devServer = server;
+      "astro:config:setup": ({ updateConfig }) => {
+        updateConfig({ vite: { plugins: [configModule(contentDir)] } });
       },
     },
   };
 }
 
-/** The `i18n` option of @astrojs/sitemap, for sites with more than one locale. */
-export function sitemapI18n({
-  defaultLocale,
-  locales,
-}: I18nConfig):
-  { defaultLocale: string; locales: Record<string, string> } | undefined {
-  if (locales.length < 2) return undefined;
-  return {
-    defaultLocale,
-    locales: Object.fromEntries(locales.map((locale) => [locale, locale])),
-  };
+export interface I18nOptions {
+  /** The folder holding one folder per locale, relative to the project root. */
+  contentDir?: string;
 }
 
 const configModuleId = "virtual:sycamore-i18n/config";
 const resolvedConfigModuleId = `\0${configModuleId}`;
 
-function configModule(read: () => Record<string, unknown>): Plugin {
+function configModule(contentDir: string): Plugin {
   return {
     name: "sycamore-i18n-config",
     resolveId: (id) => (id === configModuleId ? resolvedConfigModuleId : null),
     load: (id) =>
       id === resolvedConfigModuleId
-        ? Object.entries(read())
-            .map(
-              ([name, value]) =>
-                `export const ${name} = ${JSON.stringify(value)};`,
-            )
-            .join("\n")
+        ? `export const contentDir = ${JSON.stringify(contentDir)};`
         : null,
   };
-}
-
-function reloadConfigModule(server: ViteDevServer): void {
-  for (const environment of Object.values(server.environments)) {
-    const module = environment.moduleGraph.getModuleById(
-      resolvedConfigModuleId,
-    );
-    if (module) void environment.reloadModule(module);
-  }
 }

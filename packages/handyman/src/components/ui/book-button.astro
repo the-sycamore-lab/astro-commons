@@ -1,5 +1,5 @@
 ---
-import { localizePath } from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getCompany, getUi } from "../../content/queries";
 import Icon from "./icon.astro";
@@ -9,11 +9,11 @@ interface Props {
   label?: string;
 }
 const { class: className = "btn-secondary", label } = Astro.props;
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const ui = await getUi(locale);
 const href =
-  company.booking.url || localizePath("/contact", locale) + "#request";
+  company.booking.url || getRelativeLocaleUrl(locale, "/contact") + "#request";
 const text = label ?? (company.booking.url ? ui.bookOnline : ui.requestService);
 ---
 

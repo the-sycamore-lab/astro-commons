@@ -1,22 +1,22 @@
 ---
 /**
  * Promo bar: a strip that pushes the top offer (first entry in
- * src/content/specials.yaml). Renders nothing when there are no specials or
- * the project has no /specials page. Place it above the header in the client's layout.
+ * src/content/specials.yaml). Renders nothing when there are no specials.
+ * Place it above the header in the client's layout.
  * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
  */
-import { hasPage, localizePath, resolveLocale } from "@sycamore/i18n";
+import { getLocalizedCollection } from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getEntries, getUi } from "../../content/queries";
+import { getUi } from "../../content/queries";
 
-const locale = resolveLocale(Astro.currentLocale);
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
-const [offer] = await getEntries("specials", locale);
+const [offer] = await getLocalizedCollection(locale, "specials");
 const promo =
-  offer && hasPage("/specials", locale)
-    ? `${offer.data.amount} ${offer.data.title.toLocaleLowerCase(locale)}.`
-    : undefined;
-const specialsHref = localizePath("/specials", locale);
+  offer &&
+  `${offer.data.amount} ${offer.data.title.toLocaleLowerCase(locale)}.`;
+const specialsHref = getRelativeLocaleUrl(locale, "/specials");
 ---
 
 {promo && (

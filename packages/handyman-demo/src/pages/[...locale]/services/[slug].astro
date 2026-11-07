@@ -5,7 +5,8 @@ import {
   ServiceDetailSection,
 } from "@sycamore/handyman";
 import type { Service } from "@sycamore/handyman/data";
-import { getServicePaths, getUi, localizePath } from "@sycamore/handyman/data";
+import { getServicePaths, getUi } from "@sycamore/handyman/data";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { CtaSection, ReviewsSection } from "../../../config/variants";
 import Layout from "../../../layouts/layout.astro";
@@ -17,9 +18,9 @@ interface Props {
 }
 const { service } = Astro.props;
 const { title, summary } = service.data;
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
-const servicesHref = localizePath("/services", locale);
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---
 
 <Layout title={title} description={summary}>

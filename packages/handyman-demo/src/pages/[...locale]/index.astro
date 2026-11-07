@@ -8,7 +8,7 @@ import {
   MembershipSection,
   ProcessSection,
 } from "@sycamore/handyman";
-import { getLocalePaths, getPage, hasPage } from "@sycamore/handyman/data";
+import { getLocalePaths, getPage } from "@sycamore/handyman/data";
 
 import {
   CtaSection,
@@ -23,9 +23,6 @@ export const getStaticPaths = getLocalePaths;
 
 const locale = Astro.currentLocale;
 const { data: text } = await getPage("home", locale);
-const showSpecials = hasPage("/specials", locale);
-const showAreas = hasPage("/service-areas", locale);
-const showFaq = hasPage("/faq", locale);
 ---
 
 <Layout>
@@ -38,11 +35,11 @@ const showFaq = hasPage("/faq", locale);
   />
   <GuaranteesSection />
   <ReviewsSection />
-  {showSpecials && <CouponsSection />}
+  <CouponsSection />
   <CtaSection />
   <ProcessSection />
   <MembershipSection />
   <FinancingSection />
-  {showAreas && <AreasListSection showMap={false} />}
-  {showFaq && <FaqSection homeOnly />}
+  <AreasListSection showMap={false} />
+  <FaqSection homeOnly />
 </Layout>

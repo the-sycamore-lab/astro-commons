@@ -7,13 +7,14 @@
  */
 import {
   defaultLocale,
-  format,
-  localizePath,
-  splitAround,
+  destructureLocalizedId,
+  getLocalizedCollection,
 } from "@sycamore/i18n";
 import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getCompany, getEntries, getUi } from "../../content/queries";
+import { format } from "../../content/format";
+import { getCompany, getUi } from "../../content/queries";
 
 interface Props {
   compact?: boolean;
@@ -27,12 +28,12 @@ const {
   title,
   class: className = "",
 } = Astro.props;
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const ui = await getUi(locale);
 // Request emails go to the business, so they're worded in its own language.
 const emailUi = await getUi(defaultLocale);
-const services = (await getEntries("services", locale)).sort(
+const services = (await getLocalizedCollection(locale, "services")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const action = web3FormsKey
@@ -43,8 +44,9 @@ const subject = format(emailUi.formEmailSubject, { name: company.name });
 const fromName = format(emailUi.formEmailFrom, { name: company.name });
 // Web3Forms needs an absolute, same-domain URL; without `site` it shows its own page.
 const thanksUrl =
-  Astro.site && new URL(localizePath("/thanks", locale), Astro.site).href;
-const [callbackBefore, callbackAfter] = splitAround(ui.formCallback, "phone");
+  Astro.site &&
+  new URL(getRelativeLocaleUrl(locale, "/thanks"), Astro.site).href;
+const [callbackBefore, callbackAfter] = ui.formCallback.split("{phone}");
 const serviceSpan = compact ? "" : "sm:col-span-2";
 const detailsRows = compact ? 2 : 4;
 ---
@@ -120,7 +122,9 @@ const detailsRows = compact ? 2 : 4;
           {ui.formService}
         </option>
         {services.map((s) => (
-          <option value={s.id}>{s.data.title}</option>
+          <option value={destructureLocalizedId(s.id).id}>
+            {s.data.title}
+          </option>
         ))}
         <option value="estimate">{ui.freeEstimate}</option>
         <option value="other">{ui.formSomethingElse}</option>

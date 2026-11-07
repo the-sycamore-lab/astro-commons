@@ -4,18 +4,19 @@
  *   integrations: [handyman()]
  *
  * It adds Tailwind, the sitemap (without the quote form's /thanks page) and the
- * brand font. It also installs the color mode config, the locale routes, the dev
- * variant switcher and the Web3Forms env variable.
+ * brand font. It also installs the color mode config, the dev variant switcher
+ * and the Web3Forms env variable, and gives a site without `i18n` a single
+ * English locale, which astro:i18n needs.
  */
 import sitemap from "@astrojs/sitemap";
 import type { ColorModeOptions } from "@sycamore/color-mode/integration";
 import { colorModeConfig } from "@sycamore/color-mode/integration";
 import { variantSwitcher } from "@sycamore/component-variation/integration";
-import { readI18nConfig } from "@sycamore/i18n/config";
-import { localeRoutes, sitemapI18n } from "@sycamore/i18n/integration";
+import { i18nConfig } from "@sycamore/i18n/integration";
+import { sitemapI18n } from "@sycamore/i18n/sitemap";
 import { web3Forms } from "@sycamore/web3-forms/integration";
 import tailwindcss from "@tailwindcss/vite";
-import type { AstroIntegration, AstroUserConfig } from "astro";
+import type { AstroConfig, AstroIntegration, AstroUserConfig } from "astro";
 import { fontProviders } from "astro/config";
 
 export function handyman(option: HandymanOptions = {}): AstroIntegration {
@@ -24,15 +25,18 @@ export function handyman(option: HandymanOptions = {}): AstroIntegration {
     hooks: {
       "astro:config:setup": ({ config, updateConfig }) => {
         updateConfig({
+          // Only when unset: Astro merges this into the existing config, which
+          // would repeat every locale.
+          ...(config.i18n ? {} : { i18n: englishOnly }),
           vite: { plugins: [tailwindcss()] },
           fonts: [brandFont],
           integrations: [
             sitemap({
               filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
-              i18n: sitemapI18n(readI18nConfig(config.i18n)),
+              i18n: sitemapI18n(config.i18n),
             }),
+            i18nConfig({ contentDir: option.contentDir }),
             colorModeConfig(option.colorMode),
-            localeRoutes(),
             variantSwitcher(),
             web3Forms(),
           ],
@@ -42,8 +46,21 @@ export function handyman(option: HandymanOptions = {}): AstroIntegration {
   };
 }
 
+const englishOnly: AstroConfig["i18n"] = {
+  defaultLocale: "en",
+  locales: ["en"],
+  // Astro's validators read this before filling in its defaults.
+  routing: {
+    prefixDefaultLocale: false,
+    redirectToDefaultLocale: false,
+    fallbackType: "redirect",
+  },
+};
+
 export interface HandymanOptions {
   colorMode?: ColorModeOptions;
+  /** The folder holding one folder per locale. Defaults to src/content. */
+  contentDir?: string;
 }
 
 export type { ColorModeOptions };

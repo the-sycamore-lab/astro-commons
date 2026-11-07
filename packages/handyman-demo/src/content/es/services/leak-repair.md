@@ -2,6 +2,11 @@
 title: Detección y reparación de fugas
 summary: Encontramos fugas ocultas con equipo acústico y térmico, y las reparamos sin abrir más pared de la necesaria.
 category: Reparaciones
+icon: drop
+order: 1
+featured: true
+emergency: true
+priceFrom: $189
 signs:
   - El recibo del agua subió sin cambiar el consumo
   - Tablaroca húmeda, pintura con burbujas u olor a humedad

@@ -2,6 +2,8 @@
 title: Cambio de tuberías de toda la casa
 summary: Reemplazamos tuberías galvanizadas o de polibutileno en mal estado por PEX o cobre, normalmente en dos a cuatro días.
 category: Instalaciones
+icon: wrench
+order: 5
 priceFrom: Presupuesto gratis
 signs:
   - Baja presión de agua en toda la casa

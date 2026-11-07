@@ -3,15 +3,10 @@
  * Hero variant: one question ("What do you need?") + ZIP, then on to the full
  * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
  */
-import { localizePath } from "@sycamore/i18n";
+import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
-import {
-  fill,
-  getCompany,
-  getCopy,
-  getEntries,
-  getUi,
-} from "../../content/queries";
+import { fill, getCompany, getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
 
@@ -20,16 +15,16 @@ interface Props {
   image?: string;
 }
 
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const { title = copy.heroPickerTitle, image } = Astro.props;
-const services = (await getEntries("services", locale)).sort(
+const services = (await getLocalizedCollection(locale, "services")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const photoAlt = fill(copy.heroPickerPhotoAlt, company);
-const contactHref = localizePath("/contact", locale);
+const contactHref = getRelativeLocaleUrl(locale, "/contact");
 ---
 
 <section class="relative">
@@ -57,7 +52,9 @@ const contactHref = localizePath("/contact", locale);
             {ui.pickerQuestion}
           </option>
           {services.map((s) => (
-            <option value={s.id}>{s.data.title}</option>
+            <option value={destructureLocalizedId(s.id).id}>
+              {s.data.title}
+            </option>
           ))}
           <option value="other">{ui.formSomethingElse}</option>
         </select>

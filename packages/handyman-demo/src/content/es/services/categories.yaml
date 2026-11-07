@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=../../../../.astro/collections/serviceCategories.schema.json
-#
-# Display order of the Spanish `category` values in ./*.md.
+
 order:
   - Reparaciones
   - Desagües y drenaje

@@ -1,14 +1,15 @@
 ---
 /** Team grid from src/content/team.yaml. */
-import { format } from "@sycamore/i18n";
+import { getLocalizedCollection } from "@sycamore/i18n";
 
-import { getEntries, getUi } from "../../content/queries";
+import { format } from "../../content/format";
+import { getUi } from "../../content/queries";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
-const team = (await getEntries("team", locale)).map((member) => ({
+const team = (await getLocalizedCollection(locale, "team")).map((member) => ({
   ...member.data,
   brief: format(ui.teamPortrait, { name: member.data.name }),
   roleSince: format(ui.teamSince, {

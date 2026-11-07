@@ -1,20 +1,21 @@
 ---
 /** FAQ accordion with FAQPage structured data. */
-import { localizePath } from "@sycamore/i18n";
+import { getLocalizedCollection } from "@sycamore/i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getEntries, getUi } from "../../content/queries";
+import { getUi } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
 
 interface Props {
   title?: string;
   homeOnly?: boolean;
 }
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.faqTitle, homeOnly = false } = Astro.props;
-const allFaqs = await getEntries("faqs", locale);
+const allFaqs = await getLocalizedCollection(locale, "faqs");
 const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;
-const faqHref = localizePath("/faq", locale);
+const faqHref = getRelativeLocaleUrl(locale, "/faq");
 const schema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
