@@ -1,6 +1,7 @@
 import type { Loader, LoaderContext } from "astro/loaders";
 import { file, glob } from "astro/loaders";
 import { join } from "path";
+import { contentDir } from "virtual:sycamore-i18n/config";
 
 import { destructureLocalizedId, getLocalizedId } from "./entry-id";
 
@@ -40,9 +41,6 @@ function localizedLoader(
       ).then(() => undefined),
   };
 }
-
-// TODO: make this configurable through integration params
-const contentDir = "src/content";
 
 function getLocalePaths({ config }: LoaderContext): string[] {
   return (config.i18n?.locales ?? []).map((locale) =>

@@ -28,7 +28,7 @@ export async function getCompany(
   const company = (await getLocalizedEntry(locale, "company", "company"))?.data;
   if (!company) {
     throw new Error(
-      `Missing src/content/${locale}/company.yaml. Copy it from packages/handyman-demo/src/content/en/company.yaml.`,
+      `Missing ${locale}/company.yaml in the content folder. Copy it from packages/handyman-demo/src/content/en/company.yaml.`,
     );
   }
   const address = company.contact.address ?? {};

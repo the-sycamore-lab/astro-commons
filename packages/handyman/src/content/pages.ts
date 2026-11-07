@@ -20,7 +20,7 @@ export async function getPage(
   const page = await getLocalizedEntry(locale, "pages", id);
   if (!page) {
     throw new Error(
-      `Missing src/content/${locale}/pages/${id}.md for page "${id}".`,
+      `Missing ${locale}/pages/${id}.md in the content folder, for page "${id}".`,
     );
   }
   const allValues = { ...(await companyValues(locale)), ...values };

@@ -6,8 +6,8 @@
  *
  * or spreads it to swap a loader or extend a schema.
  *
- * Files live in src/content/<locale>/, one folder per locale in
- * astro.config.mjs's `i18n` (src/content/en/ without it). Entry ids are
+ * Files live in src/content/<locale>/, or under handyman()'s `contentDir`, one
+ * folder per locale in astro.config.mjs's `i18n` (en/ without it). Entry ids are
  * "<locale>/<id>", and nothing falls back to another locale.
  */
 import { localizedFile, localizedGlob } from "@sycamore/i18n/loaders";

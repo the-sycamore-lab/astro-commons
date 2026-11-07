@@ -12,6 +12,7 @@ import sitemap from "@astrojs/sitemap";
 import type { ColorModeOptions } from "@sycamore/color-mode/integration";
 import { colorModeConfig } from "@sycamore/color-mode/integration";
 import { variantSwitcher } from "@sycamore/component-variation/integration";
+import { i18nConfig } from "@sycamore/i18n/integration";
 import { sitemapI18n } from "@sycamore/i18n/sitemap";
 import { web3Forms } from "@sycamore/web3-forms/integration";
 import tailwindcss from "@tailwindcss/vite";
@@ -34,6 +35,7 @@ export function handyman(option: HandymanOptions = {}): AstroIntegration {
               filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
               i18n: sitemapI18n(config.i18n),
             }),
+            i18nConfig({ contentDir: option.contentDir }),
             colorModeConfig(option.colorMode),
             variantSwitcher(),
             web3Forms(),
@@ -57,6 +59,8 @@ const englishOnly: AstroConfig["i18n"] = {
 
 export interface HandymanOptions {
   colorMode?: ColorModeOptions;
+  /** The folder holding one folder per locale. Defaults to src/content. */
+  contentDir?: string;
 }
 
 export type { ColorModeOptions };
