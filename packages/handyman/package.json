@@ -9,7 +9,6 @@
   "exports": {
     ".": "./src/index.ts",
     "./content": "./src/content/index.ts",
-    "./data": "./src/data.ts",
     "./integration": "./src/integration.ts",
     "./styles.css": "./src/styles.css",
     "./themes/*.css": "./src/themes/*.css"
