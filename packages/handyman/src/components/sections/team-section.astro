@@ -1,7 +1,6 @@
 ---
 /** Team grid from src/content/team.yaml. */
-import { getByLocale, getLocaleFromPath } from "@sycamore/i18n";
-import { getCollection } from "astro:content";
+import { getLocaleFromPath, getLocalizedCollection } from "@sycamore/i18n";
 
 import { format } from "../../content/format";
 import { getUi } from "../../content/queries";
@@ -10,16 +9,14 @@ import SectionHeading from "../ui/section-heading.astro";
 
 const locale = getLocaleFromPath(Astro.url.pathname);
 const ui = await getUi(locale);
-const team = (await getCollection("team", getByLocale(locale))).map(
-  (member) => ({
-    ...member.data,
-    brief: format(ui.teamPortrait, { name: member.data.name }),
-    roleSince: format(ui.teamSince, {
-      role: member.data.role,
-      year: member.data.since,
-    }),
+const team = (await getLocalizedCollection(locale, "team")).map((member) => ({
+  ...member.data,
+  brief: format(ui.teamPortrait, { name: member.data.name }),
+  roleSince: format(ui.teamSince, {
+    role: member.data.role,
+    year: member.data.since,
   }),
-);
+}));
 ---
 
 <section class="section bg-base-200">

@@ -5,10 +5,9 @@
  */
 import {
   destructureLocalizedId,
-  getByLocale,
   getLocaleFromPath,
+  getLocalizedCollection,
 } from "@sycamore/i18n";
-import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { fill, getCompany, getCopy, getUi } from "../../content/queries";
@@ -25,7 +24,7 @@ const company = await getCompany(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const { title = copy.heroPickerTitle, image } = Astro.props;
-const services = (await getCollection("services", getByLocale(locale))).sort(
+const services = (await getLocalizedCollection(locale, "services")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const photoAlt = fill(copy.heroPickerPhotoAlt, company);

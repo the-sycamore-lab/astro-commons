@@ -8,11 +8,10 @@
 import {
   defaultLocale,
   destructureLocalizedId,
-  getByLocale,
   getLocaleFromPath,
+  getLocalizedCollection,
 } from "@sycamore/i18n";
 import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms";
-import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "../../content/format";
@@ -35,7 +34,7 @@ const company = await getCompany(locale);
 const ui = await getUi(locale);
 // Request emails go to the business, so they're worded in its own language.
 const emailUi = await getUi(defaultLocale);
-const services = (await getCollection("services", getByLocale(locale))).sort(
+const services = (await getLocalizedCollection(locale, "services")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const action = web3FormsKey

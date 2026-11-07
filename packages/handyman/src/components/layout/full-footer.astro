@@ -5,10 +5,9 @@
  */
 import {
   destructureLocalizedId,
-  getByLocale,
   getLocaleFromPath,
+  getLocalizedCollection,
 } from "@sycamore/i18n";
-import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "../../content/format";
@@ -21,7 +20,7 @@ const company = await getCompany(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 
-const services = (await getCollection("services", getByLocale(locale)))
+const services = (await getLocalizedCollection(locale, "services"))
   .sort((a, b) => a.data.order - b.data.order)
   .map((s) => ({
     href: getRelativeLocaleUrl(
@@ -30,7 +29,7 @@ const services = (await getCollection("services", getByLocale(locale)))
     ),
     title: s.data.title,
   }));
-const areas = (await getCollection("areas", getByLocale(locale)))
+const areas = (await getLocalizedCollection(locale, "areas"))
   .slice(0, 8)
   .map((area) => ({
     href: getRelativeLocaleUrl(

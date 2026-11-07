@@ -2,10 +2,10 @@
 /** Body of a service page: photo, warning signs, write-up, related services, and a sticky booking card. */
 import {
   destructureLocalizedId,
-  getByLocale,
   getLocaleFromPath,
+  getLocalizedCollection,
 } from "@sycamore/i18n";
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "../../content/format";
@@ -24,7 +24,7 @@ const company = await getCompany(locale);
 const ui = await getUi(locale);
 const { Content } = await render(service);
 const details = service.data;
-const related = (await getCollection("services", getByLocale(locale)))
+const related = (await getLocalizedCollection(locale, "services"))
   .filter(
     (other) =>
       other.data.category === details.category && other.id !== service.id,

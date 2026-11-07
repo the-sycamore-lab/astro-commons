@@ -9,13 +9,12 @@
 import {
   defaultLocale,
   destructureLocalizedId,
-  getByLocale,
+  getLocalizedCollection,
   getLocalizedEntry,
   localeParam,
   locales,
 } from "@sycamore/i18n";
 import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "./format";
@@ -99,7 +98,7 @@ export async function loadServices(
   { featuredOnly = false, limit }: ServicesProps = {},
   locale: string = defaultLocale,
 ): Promise<Service[]> {
-  let list = (await getCollection("services", getByLocale(locale))).sort(
+  let list = (await getLocalizedCollection(locale, "services")).sort(
     (a, b) => a.data.order - b.data.order,
   );
   if (featuredOnly) list = list.filter((service) => service.data.featured);
@@ -110,7 +109,7 @@ export async function loadReviews(
   { limit, featuredOnly = false }: ReviewsProps = {},
   locale: string = defaultLocale,
 ): Promise<Review[]> {
-  let list = (await getCollection("reviews", getByLocale(locale))).sort(
+  let list = (await getLocalizedCollection(locale, "reviews")).sort(
     (a, b) => +b.data.date - +a.data.date,
   );
   if (featuredOnly) list = list.filter((review) => review.data.featured);
@@ -122,7 +121,7 @@ export async function getServicePaths(): Promise<
   EntryPath<{ service: Service }>[]
 > {
   return entryPaths(
-    (locale) => getCollection("services", getByLocale(locale)),
+    (locale) => getLocalizedCollection(locale, "services"),
     (service) => ({ service }),
   );
 }
@@ -130,7 +129,7 @@ export async function getServicePaths(): Promise<
 /** `getStaticPaths` for src/pages/[...locale]/service-areas/[slug].astro. */
 export async function getAreaPaths(): Promise<EntryPath<{ area: Area }>[]> {
   return entryPaths(
-    (locale) => getCollection("areas", getByLocale(locale)),
+    (locale) => getLocalizedCollection(locale, "areas"),
     (area) => ({ area }),
   );
 }

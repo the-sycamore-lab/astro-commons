@@ -2,10 +2,9 @@
 /** Service-area list with optional map. */
 import {
   destructureLocalizedId,
-  getByLocale,
   getLocaleFromPath,
+  getLocalizedCollection,
 } from "@sycamore/i18n";
-import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "../../content/format";
@@ -31,15 +30,13 @@ const {
 } = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
 const mapTitle = format(ui.areasMapTitle, { name: company.name });
-const areas = (await getCollection("areas", getByLocale(locale))).map(
-  (area) => ({
-    name: area.data.name,
-    href: getRelativeLocaleUrl(
-      locale,
-      `/service-areas/${destructureLocalizedId(area.id).id}`,
-    ),
-  }),
-);
+const areas = (await getLocalizedCollection(locale, "areas")).map((area) => ({
+  name: area.data.name,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/service-areas/${destructureLocalizedId(area.id).id}`,
+  ),
+}));
 ---
 
 <section class="section">
