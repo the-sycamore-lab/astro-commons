@@ -1,11 +1,10 @@
 ---
 /** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
-import { getLocaleFromPath } from "@sycamore/i18n";
 
 import { format } from "../../content/format";
 import { getCompany, getCopy, getUi } from "../../content/queries";
 
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);

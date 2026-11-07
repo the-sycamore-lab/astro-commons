@@ -1,6 +1,6 @@
 ---
 /** FAQ accordion with FAQPage structured data. */
-import { getLocaleFromPath, getLocalizedCollection } from "@sycamore/i18n";
+import { getLocalizedCollection } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getUi } from "../../content/queries";
@@ -10,7 +10,7 @@ interface Props {
   title?: string;
   homeOnly?: boolean;
 }
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.faqTitle, homeOnly = false } = Astro.props;
 const allFaqs = await getLocalizedCollection(locale, "faqs");

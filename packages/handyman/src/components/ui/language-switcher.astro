@@ -4,11 +4,7 @@
  * own language. Assumes a page in src/pages/[...locale]/ exists in every locale;
  * renders nothing on other pages or a single-locale site.
  */
-import {
-  getLocaleFromPath,
-  locales,
-  removeLocaleFromPath,
-} from "@sycamore/i18n";
+import { locales, removeLocaleFromPath } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getUi } from "../../content/queries";
@@ -17,7 +13,7 @@ interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const path = removeLocaleFromPath(Astro.url.pathname);
 const others = Astro.routePattern.startsWith("/[...locale]")

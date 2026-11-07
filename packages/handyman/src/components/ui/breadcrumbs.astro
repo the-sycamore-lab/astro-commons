@@ -1,5 +1,4 @@
 ---
-import { getLocaleFromPath } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getUi } from "../../content/queries";
@@ -9,7 +8,7 @@ interface Props {
   items: { label: string; href?: string }[];
 }
 const { items } = Astro.props;
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const homeHref = getRelativeLocaleUrl(locale, "/");
 ---

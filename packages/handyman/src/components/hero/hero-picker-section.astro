@@ -3,11 +3,7 @@
  * Hero variant: one question ("What do you need?") + ZIP, then on to the full
  * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
  */
-import {
-  destructureLocalizedId,
-  getLocaleFromPath,
-  getLocalizedCollection,
-} from "@sycamore/i18n";
+import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { fill, getCompany, getCopy, getUi } from "../../content/queries";
@@ -19,7 +15,7 @@ interface Props {
   image?: string;
 }
 
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);

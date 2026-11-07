@@ -1,10 +1,6 @@
 ---
 /** Body of a service page: photo, warning signs, write-up, related services, and a sticky booking card. */
-import {
-  destructureLocalizedId,
-  getLocaleFromPath,
-  getLocalizedCollection,
-} from "@sycamore/i18n";
+import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -19,7 +15,7 @@ interface Props {
   service: Service;
 }
 const { service } = Astro.props;
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const ui = await getUi(locale);
 const { Content } = await render(service);

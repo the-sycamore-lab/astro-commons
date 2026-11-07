@@ -3,11 +3,7 @@
  * Footer variant: four columns (company, services, areas, contact) + legal row.
  * Matches the dense footers on every researched site.
  */
-import {
-  destructureLocalizedId,
-  getLocaleFromPath,
-  getLocalizedCollection,
-} from "@sycamore/i18n";
+import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "../../content/format";
@@ -15,7 +11,7 @@ import { getCompany, getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
 
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);

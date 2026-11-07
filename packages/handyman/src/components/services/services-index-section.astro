@@ -1,6 +1,6 @@
 ---
 /** Services variant: large typographic list, one row per service with its warning signs. */
-import { destructureLocalizedId, getLocaleFromPath } from "@sycamore/i18n";
+import { destructureLocalizedId } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "../../content/format";
@@ -9,7 +9,7 @@ import { getUi, loadServices } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.servicesIndexTitle, intro, ...query } = Astro.props;
 const services = (await loadServices(query, locale)).map((service) => ({

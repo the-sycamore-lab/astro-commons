@@ -6,7 +6,6 @@ import {
 } from "@sycamore/handyman";
 import type { Service } from "@sycamore/handyman/data";
 import {
-  getLocaleFromPath,
   getServicePaths,
   getUi,
 } from "@sycamore/handyman/data";
@@ -22,7 +21,7 @@ interface Props {
 }
 const { service } = Astro.props;
 const { title, summary } = service.data;
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---

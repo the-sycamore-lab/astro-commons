@@ -8,7 +8,6 @@ import type { Area } from "@sycamore/handyman/data";
 import {
   format,
   getAreaPaths,
-  getLocaleFromPath,
   getPage,
   getUi,
 } from "@sycamore/handyman/data";
@@ -28,7 +27,7 @@ interface Props {
 }
 const { area } = Astro.props;
 const { name, county, zips, blurb } = area.data;
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const { data: text } = await getPage("service-area", locale, {
   area: name,
   county,

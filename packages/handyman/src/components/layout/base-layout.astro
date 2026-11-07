@@ -9,7 +9,7 @@
  * `--font-brand` (the handyman() integration does this).
  */
 import { colorMode, ColorModeScript } from "@sycamore/color-mode";
-import { getLocaleFromPath, HreflangLinks } from "@sycamore/i18n";
+import { HreflangLinks } from "@sycamore/i18n";
 import { Font } from "astro:assets";
 
 import { getCompany, getUi } from "../../content/queries";
@@ -20,7 +20,7 @@ interface Props {
   /** Hide header/footer chrome (used by /variants). */
   bare?: boolean;
 }
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const ui = await getUi(locale);
 const { title, description = company.description, bare = false } = Astro.props;

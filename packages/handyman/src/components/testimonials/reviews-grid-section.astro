@@ -1,6 +1,5 @@
 ---
 /** Reviews variant: masonry-style wall of review cards with source and service. */
-import { getLocaleFromPath } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { format } from "../../content/format";
@@ -11,7 +10,7 @@ import Stars from "../ui/stars.astro";
 
 type Props = ReviewsProps;
 
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.reviewsGridTitle, ...query } = Astro.props;
 const company = await getCompany(locale);

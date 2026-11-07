@@ -8,7 +8,6 @@
 import {
   defaultLocale,
   destructureLocalizedId,
-  getLocaleFromPath,
   getLocalizedCollection,
 } from "@sycamore/i18n";
 import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms";
@@ -29,7 +28,7 @@ const {
   title,
   class: className = "",
 } = Astro.props;
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const ui = await getUi(locale);
 // Request emails go to the business, so they're worded in its own language.

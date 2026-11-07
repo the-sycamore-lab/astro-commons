@@ -1,6 +1,6 @@
 ---
 /** Services variant: one column per category, each listing linked services (Len The Plumber pattern). */
-import { destructureLocalizedId, getLocaleFromPath } from "@sycamore/i18n";
+import { destructureLocalizedId } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import type { Service, ServicesProps } from "../../content/queries";
@@ -13,7 +13,7 @@ import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
-const locale = getLocaleFromPath(Astro.url.pathname);
+const locale = Astro.currentLocale!;
 const copy = await getCopy(locale);
 const categoryOrder = await getServiceCategoryOrder(locale);
 const { title = copy.servicesCategoriesTitle, intro, ...query } = Astro.props;

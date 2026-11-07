@@ -6,15 +6,6 @@ if (!i18n) throw new Error("@sycamore/i18n needs `i18n` in astro.config.mjs.");
 export const { defaultLocale } = i18n;
 export const locales = toPaths(i18n.locales);
 
-/** The locale a path is in: "/es/services/" → "es", "/services/" → the default. */
-export function getLocaleFromPath(pathname: string): string {
-  const segment = localeSegment(withoutBase(pathname));
-  return (
-    locales.find((locale) => normalizeTheLocale(locale) === segment) ??
-    defaultLocale
-  );
-}
-
 /** The path without its base and locale: "/es/services/" → "/services/". */
 export function removeLocaleFromPath(pathname: string): string {
   const path = withoutBase(pathname);
