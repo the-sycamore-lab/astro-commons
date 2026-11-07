@@ -4,11 +4,11 @@
  *
  * Every getter takes the page's locale and returns that locale's entries, or
  * the default locale's without one. Entry ids keep their locale: use
- * `detachLocale` for the id in a URL.
+ * `destructureLocalizedId` for the id in a URL.
  */
 import {
   defaultLocale,
-  detachLocale,
+  destructureLocalizedId,
   getByLocale,
   getLocalizedEntry,
   localeParam,
@@ -193,7 +193,10 @@ async function entryPaths<TEntry extends { id: string }, TProps>(
   const perLocale = await Promise.all(
     locales.map(async (locale) =>
       (await load(locale)).map((entry) => ({
-        params: { locale: localeParam(locale), slug: detachLocale(entry.id) },
+        params: {
+          locale: localeParam(locale),
+          slug: destructureLocalizedId(entry.id).id,
+        },
         props: toProps(entry),
       })),
     ),

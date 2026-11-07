@@ -1,6 +1,10 @@
 ---
 /** Service-area list with optional map. */
-import { detachLocale, getByLocale, getLocaleFromPath } from "@sycamore/i18n";
+import {
+  destructureLocalizedId,
+  getByLocale,
+  getLocaleFromPath,
+} from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -32,7 +36,7 @@ const areas = (await getCollection("areas", getByLocale(locale))).map(
     name: area.data.name,
     href: getRelativeLocaleUrl(
       locale,
-      `/service-areas/${detachLocale(area.id)}`,
+      `/service-areas/${destructureLocalizedId(area.id).id}`,
     ),
   }),
 );

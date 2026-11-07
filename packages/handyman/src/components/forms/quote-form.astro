@@ -7,7 +7,7 @@
  */
 import {
   defaultLocale,
-  detachLocale,
+  destructureLocalizedId,
   getByLocale,
   getLocaleFromPath,
 } from "@sycamore/i18n";
@@ -124,7 +124,9 @@ const detailsRows = compact ? 2 : 4;
           {ui.formService}
         </option>
         {services.map((s) => (
-          <option value={detachLocale(s.id)}>{s.data.title}</option>
+          <option value={destructureLocalizedId(s.id).id}>
+            {s.data.title}
+          </option>
         ))}
         <option value="estimate">{ui.freeEstimate}</option>
         <option value="other">{ui.formSomethingElse}</option>

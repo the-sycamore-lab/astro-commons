@@ -3,7 +3,11 @@
  * Footer variant: four columns (company, services, areas, contact) + legal row.
  * Matches the dense footers on every researched site.
  */
-import { detachLocale, getByLocale, getLocaleFromPath } from "@sycamore/i18n";
+import {
+  destructureLocalizedId,
+  getByLocale,
+  getLocaleFromPath,
+} from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -20,7 +24,10 @@ const ui = await getUi(locale);
 const services = (await getCollection("services", getByLocale(locale)))
   .sort((a, b) => a.data.order - b.data.order)
   .map((s) => ({
-    href: getRelativeLocaleUrl(locale, `/services/${detachLocale(s.id)}`),
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(s.id).id}`,
+    ),
     title: s.data.title,
   }));
 const areas = (await getCollection("areas", getByLocale(locale)))
@@ -28,7 +35,7 @@ const areas = (await getCollection("areas", getByLocale(locale)))
   .map((area) => ({
     href: getRelativeLocaleUrl(
       locale,
-      `/service-areas/${detachLocale(area.id)}`,
+      `/service-areas/${destructureLocalizedId(area.id).id}`,
     ),
     name: area.data.name,
   }));

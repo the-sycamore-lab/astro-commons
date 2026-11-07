@@ -3,7 +3,11 @@
  * Hero variant: one question ("What do you need?") + ZIP, then on to the full
  * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
  */
-import { detachLocale, getByLocale, getLocaleFromPath } from "@sycamore/i18n";
+import {
+  destructureLocalizedId,
+  getByLocale,
+  getLocaleFromPath,
+} from "@sycamore/i18n";
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -53,7 +57,9 @@ const contactHref = getRelativeLocaleUrl(locale, "/contact");
             {ui.pickerQuestion}
           </option>
           {services.map((s) => (
-            <option value={detachLocale(s.id)}>{s.data.title}</option>
+            <option value={destructureLocalizedId(s.id).id}>
+              {s.data.title}
+            </option>
           ))}
           <option value="other">{ui.formSomethingElse}</option>
         </select>
