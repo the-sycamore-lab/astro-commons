@@ -1,7 +1,3 @@
-/**
- * The locale in a URL path. Locale links themselves come from Astro's
- * `getRelativeLocaleUrl` in astro:i18n. Needs `i18n` in astro.config.mjs.
- */
 import { i18n } from "astro:config/client";
 import { getRelativeLocaleUrl, normalizeTheLocale, toPaths } from "astro:i18n";
 

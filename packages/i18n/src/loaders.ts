@@ -1,5 +1,6 @@
 import type { Loader, LoaderContext } from "astro/loaders";
 import { file, glob } from "astro/loaders";
+import { join } from "path";
 
 import { destructureLocalizedId, getLocalizedId } from "./entry-id";
 
@@ -8,7 +9,7 @@ export function localizedGlob({
   ...options
 }: Parameters<typeof glob>[0]): Loader {
   return localizedLoader("localized-glob-loader", (localeDir) =>
-    glob({ ...options, base: `${localeDir}/${String(base)}` }),
+    glob({ ...options, base: join(localeDir, String(base)) }),
   );
 }
 
@@ -18,7 +19,7 @@ export function localizedFile(
 ): Loader {
   // Astro recognizes `file()` by this name to write an editor schema for a list.
   return localizedLoader("file-loader", (localeDir) =>
-    file(`${localeDir}/${fileName}`, options),
+    file(join(localeDir, fileName), options),
   );
 }
 
@@ -31,7 +32,7 @@ function localizedLoader(
     load: (context) =>
       Promise.all(
         getLocalePaths(context).map((locale) =>
-          createLoader(`${contentDir}/${locale}`).load({
+          createLoader(join(contentDir, locale)).load({
             ...context,
             store: localeStore(context.store, locale),
           }),
@@ -40,6 +41,7 @@ function localizedLoader(
   };
 }
 
+// TODO: make this configurable through integration params
 const contentDir = "src/content";
 
 function getLocalePaths({ config }: LoaderContext): string[] {
