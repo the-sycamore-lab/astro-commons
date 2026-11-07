@@ -1,0 +1,30 @@
+---
+import {
+  ContactSection,
+  fillPage,
+  getUi,
+  PageHeader,
+} from "@sycamore/handyman";
+import type { MarkdownLayoutProps } from "astro";
+
+import Layout from "./layout.astro";
+
+type Props = MarkdownLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+}>;
+const locale = Astro.currentLocale;
+const { text } = await fillPage(Astro.props, locale);
+const ui = await getUi(locale);
+---
+
+<Layout title={text.title} description={text.description}>
+  <PageHeader
+    title={text.heading}
+    intro={text.intro}
+    crumbs={[{ label: ui.navContact }]}
+  />
+  <ContactSection />
+</Layout>

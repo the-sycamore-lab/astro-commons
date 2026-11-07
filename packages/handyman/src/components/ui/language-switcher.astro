@@ -1,10 +1,9 @@
 ---
 /**
  * Links to the current page in the site's other locales, each named in its
- * own language. Assumes a page in src/pages/[...locale]/ exists in every locale;
- * renders nothing on other pages or a single-locale site.
+ * own language. Renders nothing on 404 and 500 pages or a single-locale site.
  */
-import { locales, removeLocaleFromPath } from "@sycamore/i18n";
+import { hasAlternates, locales, removeLocaleFromPath } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getUi } from "../../content/queries";
@@ -16,7 +15,7 @@ const { class: className = "" } = Astro.props;
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const path = removeLocaleFromPath(Astro.url.pathname);
-const others = Astro.routePattern.startsWith("/[...locale]")
+const others = hasAlternates(Astro.routePattern)
   ? locales
       .filter((other) => other !== locale)
       .map((other) => ({

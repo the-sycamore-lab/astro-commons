@@ -1,4 +1,4 @@
-/** Read-time helpers for client pages: company and site data, page helpers, locales. */
+/** Read-time helpers for client layouts: company and site data, page helpers, locales. */
 export * from "./content/format";
 export * from "./content/pages";
 export * from "./content/queries";

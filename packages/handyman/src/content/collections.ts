@@ -18,7 +18,6 @@ import {
   companySchema,
   copySchema,
   faqSchema,
-  pageSchema,
   reviewSchema,
   serviceCategoriesSchema,
   serviceSchema,
@@ -40,10 +39,6 @@ export const collections = {
   ui: defineCollection({
     loader: localizedGlob({ pattern: "ui.yaml" }),
     schema: uiSchema,
-  }),
-  pages: defineCollection({
-    loader: localizedGlob({ base: "pages", pattern: "**/*.md" }),
-    schema: pageSchema,
   }),
   serviceCategories: defineCollection({
     loader: localizedGlob({ base: "services", pattern: "categories.yaml" }),

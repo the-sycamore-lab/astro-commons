@@ -1,0 +1,28 @@
+---
+import {
+  fillPage,
+  FinancingSection,
+  PageHeader,
+  ProcessSection,
+} from "@sycamore/handyman";
+import type { MarkdownLayoutProps } from "astro";
+
+import { CtaSection, ServicesSection } from "../config/variants";
+import Layout from "./layout.astro";
+
+type Props = MarkdownLayoutProps<{
+  title: string;
+  description: string;
+  intro: string;
+  sectionTitle: string;
+}>;
+const { text } = await fillPage(Astro.props, Astro.currentLocale);
+---
+
+<Layout title={text.title} description={text.description}>
+  <PageHeader title={text.title} intro={text.intro} />
+  <ServicesSection title={text.sectionTitle} />
+  <FinancingSection />
+  <ProcessSection />
+  <CtaSection />
+</Layout>

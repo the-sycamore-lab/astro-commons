@@ -1,47 +1,38 @@
-/** Each page's own wording, from src/content/<locale>/pages/. */
-import { defaultLocale, getLocalizedEntry } from "@sycamore/i18n";
-import { render } from "astro:content";
+/** Each page's own wording, from its Markdown or MDX file in src/pages/. */
+import { defaultLocale } from "@sycamore/i18n";
+import type { MarkdownLayoutProps, MDXLayoutProps } from "astro";
 
 import { format } from "./format";
-import type { Page } from "./queries";
 import { getCompany } from "./queries";
 
 /**
- * A page's wording from src/content/<locale>/pages/<id>.md, with placeholders
- * filled in: company facts ({name}, {legalName}, {city}, {region}, {phone},
- * {email}, {founded}, {years}, {technicians}, {rating}, {reviewCount}) plus
- * any `values` the page passes. Render the body with `renderPage(page)`.
+ * For a page's layout: the page's frontmatter and Markdown body with
+ * placeholders filled in: company facts ({name}, {legalName}, {city},
+ * {region}, {phone}, {email}, {founded}, {years}, {technicians}, {rating},
+ * {reviewCount}) plus any `values` the layout passes. `body` is HTML, for
+ * `<Fragment set:html={body} />`. MDX pages have no `body`, as their
+ * `{expressions}` are code.
  */
-export async function getPage(
-  id: string,
+export async function fillPage<TText extends Record<string, unknown>>(
+  page: MarkdownLayoutProps<TText> | MDXLayoutProps<TText>,
   locale: string = defaultLocale,
   values: Record<string, string | number> = {},
-): Promise<Page> {
-  const page = await getLocalizedEntry(locale, "pages", id);
-  if (!page) {
-    throw new Error(
-      `Missing ${locale}/pages/${id}.md in the content folder, for page "${id}".`,
-    );
-  }
+): Promise<FilledPage<TText>> {
   const allValues = { ...(await companyValues(locale)), ...values };
-  const data = Object.fromEntries(
-    Object.entries(page.data).map(([key, text]) => [
+  const text = Object.fromEntries(
+    Object.entries(page.frontmatter).map(([key, value]) => [
       key,
-      format(text, allValues),
+      typeof value === "string" ? format(value, allValues) : value,
     ]),
-  );
-  const rendered = page.rendered && {
-    ...page.rendered,
-    html: format(page.rendered.html, mapValues(allValues, escapeHtml)),
-  };
-  return { ...page, data, rendered };
+  ) as TText;
+  const html = "compiledContent" in page ? await page.compiledContent() : "";
+  const body = format(html, mapValues(allValues, escapeHtml));
+  return { text, body };
 }
 
-/** A page's Markdown body, for `const { Content } = await renderPage(page)`. */
-export async function renderPage(
-  page: Page,
-): Promise<Awaited<ReturnType<typeof render>>> {
-  return render(page);
+export interface FilledPage<TText> {
+  text: TText;
+  body: string;
 }
 
 async function companyValues(

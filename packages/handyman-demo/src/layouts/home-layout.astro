@@ -1,0 +1,47 @@
+---
+import {
+  AreasListSection,
+  CouponsSection,
+  FaqSection,
+  fillPage,
+  FinancingSection,
+  GuaranteesSection,
+  MembershipSection,
+  ProcessSection,
+} from "@sycamore/handyman";
+import type { MarkdownLayoutProps } from "astro";
+
+import {
+  CtaSection,
+  HeroSection,
+  ReviewsSection,
+  ServicesSection,
+  TrustSection,
+} from "../config/variants";
+import Layout from "./layout.astro";
+
+type Props = MarkdownLayoutProps<{
+  servicesTitle: string;
+  servicesIntro: string;
+}>;
+const { text } = await fillPage(Astro.props, Astro.currentLocale);
+---
+
+<Layout>
+  <HeroSection />
+  <TrustSection />
+  <ServicesSection
+    featuredOnly
+    title={text.servicesTitle}
+    intro={text.servicesIntro}
+  />
+  <GuaranteesSection />
+  <ReviewsSection />
+  <CouponsSection />
+  <CtaSection />
+  <ProcessSection />
+  <MembershipSection />
+  <FinancingSection />
+  <AreasListSection showMap={false} />
+  <FaqSection homeOnly />
+</Layout>

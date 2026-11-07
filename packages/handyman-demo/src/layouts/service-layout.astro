@@ -1,0 +1,35 @@
+---
+/** For each locale's services/[slug].mdx: one page per service in services/. */
+import {
+  BookButton,
+  getService,
+  getUi,
+  PageHeader,
+  ServiceDetailSection,
+} from "@sycamore/handyman";
+import type { MDXLayoutProps } from "astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { CtaSection, ReviewsSection } from "../config/variants";
+import Layout from "./layout.astro";
+
+type Props = MDXLayoutProps<Record<string, never>>;
+const locale = Astro.currentLocale!;
+const service = await getService(Astro.params.slug, locale);
+const { title, summary } = service.data;
+const ui = await getUi(locale);
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
+---
+
+<Layout title={title} description={summary}>
+  <PageHeader
+    title={title}
+    intro={summary}
+    crumbs={[{ label: ui.navServices, href: servicesHref }, { label: title }]}
+  >
+    <BookButton />
+  </PageHeader>
+  <ServiceDetailSection service={service} />
+  <ReviewsSection />
+  <CtaSection />
+</Layout>

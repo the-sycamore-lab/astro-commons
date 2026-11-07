@@ -3,11 +3,13 @@
  *
  *   integrations: [handyman()]
  *
- * It adds Tailwind, the sitemap (without the quote form's /thanks page) and the
- * brand font. It also installs the color mode config, the dev variant switcher
- * and the Web3Forms env variable, and gives a site without `i18n` a single
- * English locale, which astro:i18n needs.
+ * It adds Tailwind, MDX (for the src/pages/ files of [slug] routes), the sitemap
+ * (without the quote form's /thanks page) and the brand font. It also installs
+ * the color mode config, the dev variant switcher and the Web3Forms env
+ * variable, and gives a site without `i18n` a single English locale, which
+ * astro:i18n needs.
  */
+import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import type { ColorModeOptions } from "@sycamore/color-mode/integration";
 import { colorModeConfig } from "@sycamore/color-mode/integration";
@@ -30,6 +32,7 @@ export function handyman(option: HandymanOptions = {}): AstroIntegration {
           vite: { plugins: [tailwindcss()] },
           fonts: [brandFont],
           integrations: [
+            mdx(),
             sitemap({
               filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
               i18n: sitemapI18n(config.i18n),

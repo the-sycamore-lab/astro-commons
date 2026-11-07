@@ -11,8 +11,6 @@ import {
   destructureLocalizedId,
   getLocalizedCollection,
   getLocalizedEntry,
-  localeParam,
-  locales,
 } from "@sycamore/i18n";
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -116,33 +114,51 @@ export async function loadReviews(
   return limit ? list.slice(0, limit) : list;
 }
 
-/** `getStaticPaths` for src/pages/[...locale]/services/[slug].astro: every service in every locale. */
-export async function getServicePaths(): Promise<
-  EntryPath<{ service: Service }>[]
-> {
-  return entryPaths(
-    (locale) => getLocalizedCollection(locale, "services"),
-    (service) => ({ service }),
+/** `getStaticPaths` for a locale's services/[slug].mdx in src/pages/: one path per service. */
+export async function getServicePaths(
+  locale: string = defaultLocale,
+): Promise<SlugPath[]> {
+  return slugPaths(await getLocalizedCollection(locale, "services"));
+}
+
+/** `getStaticPaths` for a locale's service-areas/[slug].mdx in src/pages/: one path per area. */
+export async function getAreaPaths(
+  locale: string = defaultLocale,
+): Promise<SlugPath[]> {
+  return slugPaths(await getLocalizedCollection(locale, "areas"));
+}
+
+/** The service a services/[slug].mdx page is for, from `Astro.params.slug`. */
+export async function getService(
+  slug: string | undefined,
+  locale: string = defaultLocale,
+): Promise<Service> {
+  return requireEntry(
+    await getLocalizedEntry(locale, "services", slug ?? ""),
+    `services/${slug}.md`,
+    locale,
   );
 }
 
-/** `getStaticPaths` for src/pages/[...locale]/service-areas/[slug].astro. */
-export async function getAreaPaths(): Promise<EntryPath<{ area: Area }>[]> {
-  return entryPaths(
-    (locale) => getLocalizedCollection(locale, "areas"),
-    (area) => ({ area }),
+/** The area a service-areas/[slug].mdx page is for, from `Astro.params.slug`. */
+export async function getArea(
+  slug: string | undefined,
+  locale: string = defaultLocale,
+): Promise<Area> {
+  return requireEntry(
+    await getLocalizedEntry(locale, "areas", slug ?? ""),
+    `an entry "${slug}" in areas.yaml`,
+    locale,
   );
 }
 
-export interface EntryPath<TProps> {
-  params: { locale: string | undefined; slug: string };
-  props: TProps;
+export interface SlugPath {
+  params: { slug: string };
 }
 
 export type Service = CollectionEntry<"services">;
 export type Area = CollectionEntry<"areas">;
 export type Review = CollectionEntry<"reviews">;
-export type Page = CollectionEntry<"pages">;
 
 export type CompanyInfo = Company & {
   /** Years since `founded`, if set. */
@@ -185,20 +201,19 @@ const standardPages: { label: keyof Ui; path: string }[] = [
   { label: "navContact", path: "/contact" },
 ];
 
-async function entryPaths<TEntry extends { id: string }, TProps>(
-  load: (locale: string) => Promise<TEntry[]>,
-  toProps: (entry: TEntry) => TProps,
-): Promise<EntryPath<TProps>[]> {
-  const perLocale = await Promise.all(
-    locales.map(async (locale) =>
-      (await load(locale)).map((entry) => ({
-        params: {
-          locale: localeParam(locale),
-          slug: destructureLocalizedId(entry.id).id,
-        },
-        props: toProps(entry),
-      })),
-    ),
-  );
-  return perLocale.flat();
+function slugPaths(entries: { id: string }[]): SlugPath[] {
+  return entries.map((entry) => ({
+    params: { slug: destructureLocalizedId(entry.id).id },
+  }));
+}
+
+function requireEntry<TEntry>(
+  entry: TEntry | undefined,
+  what: string,
+  locale: string,
+): TEntry {
+  if (!entry) {
+    throw new Error(`Missing ${what} in the content folder for "${locale}".`);
+  }
+  return entry;
 }
