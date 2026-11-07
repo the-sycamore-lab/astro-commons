@@ -64,8 +64,7 @@ function localeStore(
     set: (entry) =>
       store.set({ ...entry, id: getLocalizedId(locale, entry.id) }),
     delete: (id) => store.delete(getLocalizedId(locale, id)),
-    keys: () =>
-      store.keys().filter((id) => destructureLocalizedId(id).locale === locale),
+    keys: () => ownEntries().map(([id]) => destructureLocalizedId(id).id),
     values: () => ownEntries().map(([, entry]) => entry),
     entries: () =>
       ownEntries().map(([id, entry]) => [destructureLocalizedId(id).id, entry]),
