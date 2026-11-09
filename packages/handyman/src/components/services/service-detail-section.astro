@@ -6,7 +6,8 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
 import type { Service } from "../../content/queries";
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import QuoteForm from "../forms/quote-form.astro";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
@@ -17,7 +18,7 @@ interface Props {
 const { service } = Astro.props;
 const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { Content } = await render(service);
 const details = service.data;
 const related = (await getLocalizedCollection(locale, "services"))

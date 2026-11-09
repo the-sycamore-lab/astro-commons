@@ -3,12 +3,12 @@
 import { getLocalizedCollection } from "@sycamore/i18n";
 import pupa from "pupa";
 
-import { getUi } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const team = (await getLocalizedCollection(locale, "team")).map((member) => ({
   ...member.data,
   brief: pupa(ui.teamPortrait, { name: member.data.name }),

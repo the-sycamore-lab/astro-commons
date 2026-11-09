@@ -5,7 +5,8 @@
  */
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import BookButton from "../ui/book-button.astro";
 import Icon from "../ui/icon.astro";
 import LanguageSwitcher from "../ui/language-switcher.astro";
@@ -16,7 +17,7 @@ import NavLinks from "./nav-links.astro";
 
 const locale = Astro.currentLocale;
 const { contact } = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const callLabel = pupa(ui.callPhone, { phone: contact.phone });
 ---
 

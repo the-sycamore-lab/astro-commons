@@ -4,14 +4,15 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
 import type { ReviewsProps } from "../../content/queries";
-import { getCompany, getUi, loadReviews } from "../../content/queries";
+import { getCompany, loadReviews } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import SectionHeading from "../ui/section-heading.astro";
 import Stars from "../ui/stars.astro";
 
 type Props = ReviewsProps;
 
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { title = ui.reviewsGridTitle, ...query } = Astro.props;
 const company = await getCompany(locale);
 const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");

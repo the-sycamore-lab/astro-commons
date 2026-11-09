@@ -3,7 +3,8 @@
 import { getLocalizedCollection } from "@sycamore/i18n";
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import SectionHeading from "../ui/section-heading.astro";
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { title = ui.specialsTitle, limit, showHeading = true } = Astro.props;
 const company = await getCompany(locale);
 const allSpecials = await getLocalizedCollection(locale, "specials");

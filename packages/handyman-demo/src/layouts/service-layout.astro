@@ -2,8 +2,8 @@
 /** For each locale's services/[slug].mdx: one page per service in services/. */
 import {
   BookButton,
+  getEntryWithDefault,
   getService,
-  getUi,
   PageHeader,
   ServiceDetailSection,
 } from "@sycamore/handyman";
@@ -17,7 +17,7 @@ type Props = MDXLayoutProps<Record<string, never>>;
 const locale = Astro.currentLocale!;
 const service = await getService(Astro.params.slug, locale);
 const { title, summary } = service.data;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---
 

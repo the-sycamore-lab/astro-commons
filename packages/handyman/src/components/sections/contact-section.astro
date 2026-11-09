@@ -2,13 +2,14 @@
 /** Contact page body: full request form beside phone, hours, address and map. */
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import QuoteForm from "../forms/quote-form.astro";
 import Icon from "../ui/icon.astro";
 
 const locale = Astro.currentLocale;
 const company = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { contact } = company;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const emergencyNote = emergency && `${emergency.label}. ${emergency.note}`;

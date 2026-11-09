@@ -1,13 +1,17 @@
 ---
 import { colorMode } from "@sycamore/color-mode";
 
-import { getUi } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "./icon.astro";
 interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
-const ui = await getUi(Astro.currentLocale);
+const { data: ui } = await getEntryWithDefault(
+  Astro.currentLocale!,
+  "ui",
+  "ui",
+);
 ---
 
 {colorMode.toggle && (

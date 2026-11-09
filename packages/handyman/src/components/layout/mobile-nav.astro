@@ -2,12 +2,13 @@
 /** Small-screen menu. Uses <details> so it works without JavaScript. */
 import pupa from "pupa";
 
-import { getCompany, getNav, getUi } from "../../content/queries";
+import { getCompany, getNav } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "../ui/icon.astro";
 
 const locale = Astro.currentLocale;
 const { contact } = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const nav = await getNav(locale);
 const callLabel = pupa(ui.callPhone, { phone: contact.phone });
 ---

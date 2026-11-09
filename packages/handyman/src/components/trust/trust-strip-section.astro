@@ -2,12 +2,13 @@
 /** Trust variant: single band of credentials and affiliations under the hero. */
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "../ui/icon.astro";
 
 const locale = Astro.currentLocale;
 const company = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { license, insured } = company.credentials ?? {};
 const { rating, reviewCount } = company.stats ?? {};
 const items = [

@@ -1,7 +1,7 @@
 ---
 import pupa from "pupa";
 
-import { getUi } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 
 interface Props {
   rating: number;
@@ -9,7 +9,7 @@ interface Props {
 }
 const { rating, class: className = "" } = Astro.props;
 const locale = Astro.currentLocale;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const filledStarCount = Math.round(rating);
 const label = pupa(ui.starsLabel, { rating: rating.toLocaleString(locale) });
 const starFills = [1, 2, 3, 4, 5].map((position) =>

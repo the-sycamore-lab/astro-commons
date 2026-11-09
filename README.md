@@ -96,7 +96,7 @@ packages/
         variant-catalog.ts the library's variant catalog and defaults
       content/             collection schemas, typed data accessors, and the library's wording per language in packs/ (en, es)
       index.ts             "@sycamore/handyman": every component, defineVariants, catalog, defaults, and data.ts
-      data.ts              read-time helpers: getCompany, getCopy, getFilledProps and the other layout and locale helpers
+      data.ts              read-time helpers: getCompany, getEntryWithDefault, getFilledProps and the other layout and locale helpers
       integration.ts       "@sycamore/handyman/integration": handyman()
       styles.css           "@sycamore/handyman/styles.css": Tailwind, daisyUI, base styles
       themes/              "@sycamore/handyman/themes/*.css": livery, copper, clearwater

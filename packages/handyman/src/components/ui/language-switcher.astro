@@ -6,14 +6,14 @@
 import { hasAlternates, locales, removeLocaleFromPath } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getUi } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 
 interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const path = removeLocaleFromPath(Astro.url.pathname);
 const others = hasAlternates(Astro.routePattern)
   ? locales

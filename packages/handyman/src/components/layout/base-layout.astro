@@ -12,7 +12,8 @@ import { colorMode, ColorModeScript } from "@sycamore/color-mode";
 import { HreflangLinks } from "@sycamore/i18n";
 import { Font } from "astro:assets";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 
 interface Props {
   title?: string;
@@ -22,7 +23,7 @@ interface Props {
 }
 const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { title, description = company.description, bare = false } = Astro.props;
 const fullTitle = title
   ? `${title} | ${company.name}`

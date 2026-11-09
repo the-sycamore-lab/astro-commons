@@ -3,7 +3,7 @@
 import { getLocalizedCollection } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getUi } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import SectionHeading from "../ui/section-heading.astro";
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
   homeOnly?: boolean;
 }
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { title = ui.faqTitle, homeOnly = false } = Astro.props;
 const allFaqs = await getLocalizedCollection(locale, "faqs");
 const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;

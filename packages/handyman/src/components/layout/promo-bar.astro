@@ -8,10 +8,10 @@
 import { getLocalizedCollection } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getUi } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const [offer] = await getLocalizedCollection(locale, "specials");
 const promo =
   offer &&

@@ -2,13 +2,13 @@
 /** One-line list of the ZIP codes a service area covers. */
 import pupa from "pupa";
 
-import { getUi } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 
 interface Props {
   zips: readonly string[];
 }
 const { zips } = Astro.props;
-const ui = await getUi(Astro.currentLocale);
+const { data: ui } = await getEntryWithDefault(Astro.currentLocale, "ui", "ui");
 const hasZips = zips.length > 0;
 const coverage = pupa(ui.zipCodesCovered, { zips: zips.join(", ") });
 ---

@@ -2,8 +2,8 @@
 /** For each locale's service-areas/[slug].mdx: one page per area in areas.yaml. */
 import {
   getArea,
+  getEntryWithDefault,
   getFilledProps,
-  getUi,
   GuaranteesSection,
   metaValues,
   PageHeader,
@@ -41,7 +41,7 @@ const { frontmatter: text } = await getFilledProps(Astro.props, locale, {
   ...values,
   intro,
 });
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 ---
 

@@ -1,7 +1,8 @@
 ---
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 const { class: className = "btn-primary", label } = Astro.props;
 const locale = Astro.currentLocale;
 const { contact } = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const iconOnly = label === "";
 const ariaLabel = iconOnly
   ? pupa(ui.callPhone, { phone: contact.phone })

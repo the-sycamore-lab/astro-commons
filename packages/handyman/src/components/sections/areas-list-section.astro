@@ -4,7 +4,8 @@ import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import { fill, getCompany, getCopy, getUi } from "../../content/queries";
+import { fill, getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
@@ -15,8 +16,8 @@ interface Props {
 
 const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
+const { data: copy } = await getEntryWithDefault(locale, "copy", "copy");
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const city = company.contact.address?.city;
 const {
   title = city

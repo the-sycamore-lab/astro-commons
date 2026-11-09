@@ -2,12 +2,13 @@
 /** Financing callout. Toggle with financing.enabled in company.yaml, or leave financing out. */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "../ui/icon.astro";
 
 const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
 const financing = company.financing?.enabled ? company.financing : undefined;
 ---

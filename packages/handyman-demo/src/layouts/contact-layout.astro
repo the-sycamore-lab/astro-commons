@@ -1,8 +1,8 @@
 ---
 import {
   ContactSection,
+  getEntryWithDefault,
   getFilledProps,
-  getUi,
   PageHeader,
 } from "@sycamore/handyman";
 import type { MarkdownLayoutProps } from "astro";
@@ -17,7 +17,7 @@ type Props = MarkdownLayoutProps<{
 }>;
 const locale = Astro.currentLocale;
 const { frontmatter: text } = await getFilledProps(Astro.props, locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 ---
 
 <Layout title={text.title} description={text.description}>

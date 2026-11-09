@@ -14,7 +14,8 @@ import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 
 interface Props {
   compact?: boolean;
@@ -30,9 +31,9 @@ const {
 } = Astro.props;
 const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 // Request emails go to the business, so they're worded in its own language.
-const emailUi = await getUi(defaultLocale);
+const { data: emailUi } = await getEntryWithDefault(defaultLocale, "ui", "ui");
 const services = (await getLocalizedCollection(locale, "services")).sort(
   (a, b) => a.data.order - b.data.order,
 );

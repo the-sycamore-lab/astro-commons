@@ -2,8 +2,8 @@
 import {
   AboutUsSection,
   AboutUsSectionHeader,
+  getEntryWithDefault,
   getFilledProps,
-  getUi,
   GuaranteesSection,
   PageHeader,
   TeamSection,
@@ -27,7 +27,7 @@ const { frontmatter: text, compiledContent } = await getFilledProps(
   Astro.props,
   locale,
 );
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 ---
 
 <Layout title={text.title} description={text.description}>

@@ -7,14 +7,15 @@ import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import { getCompany, getCopy, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
 
 const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
+const { data: copy } = await getEntryWithDefault(locale, "copy", "copy");
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 
 const services = (await getLocalizedCollection(locale, "services"))
   .sort((a, b) => a.data.order - b.data.order)

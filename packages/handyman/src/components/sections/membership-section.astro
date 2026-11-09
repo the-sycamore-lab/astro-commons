@@ -3,13 +3,14 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import { getCompany, getCopy, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "../ui/icon.astro";
 
 const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
+const { data: copy } = await getEntryWithDefault(locale, "copy", "copy");
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const membership = company.membership?.enabled ? company.membership : undefined;
 const joinLabel =
   membership && pupa(ui.membershipJoin, { name: membership.name });

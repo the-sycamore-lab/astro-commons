@@ -4,17 +4,14 @@ import { destructureLocalizedId } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import type { Service, ServicesProps } from "../../content/queries";
-import {
-  getCopy,
-  getServiceCategoryOrder,
-  loadServices,
-} from "../../content/queries";
+import { getServiceCategoryOrder, loadServices } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
 const locale = Astro.currentLocale!;
-const copy = await getCopy(locale);
+const { data: copy } = await getEntryWithDefault(locale, "copy", "copy");
 const categoryOrder = await getServiceCategoryOrder(locale);
 const { title = copy.servicesCategoriesTitle, intro, ...query } = Astro.props;
 const services = await loadServices(query, locale);

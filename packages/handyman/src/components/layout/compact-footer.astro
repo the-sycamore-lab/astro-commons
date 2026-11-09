@@ -1,10 +1,11 @@
 ---
 /** Footer variant: one band with phone, nav and legal. For smaller outfits with few pages. */
-import { getCompany, getNav, getUi } from "../../content/queries";
+import { getCompany, getNav } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Logo from "../ui/logo.astro";
 const locale = Astro.currentLocale;
 const company = await getCompany(locale);
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const nav = await getNav(locale);
 const details = [
   company.addressLines.join(", "),

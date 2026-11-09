@@ -1,11 +1,11 @@
 ---
 /** How a service call works. Real sequence, so steps are numbered. */
-import { getCopy, getUi } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import SectionHeading from "../ui/section-heading.astro";
 
 const locale = Astro.currentLocale;
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
+const { data: copy } = await getEntryWithDefault(locale, "copy", "copy");
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const steps = copy.processSteps.map((step, index) => ({
   ...step,
   number: index + 1,

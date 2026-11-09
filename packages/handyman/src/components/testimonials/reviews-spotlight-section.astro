@@ -3,13 +3,14 @@
 import pupa from "pupa";
 
 import type { ReviewsProps } from "../../content/queries";
-import { getCompany, getUi, loadReviews } from "../../content/queries";
+import { getCompany, loadReviews } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Stars from "../ui/stars.astro";
 
 type Props = ReviewsProps;
 
 const locale = Astro.currentLocale;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { title = ui.reviewsSpotlightTitle, ...query } = Astro.props;
 const company = await getCompany(locale);
 const reviews = await loadReviews({ featuredOnly: true, ...query }, locale);

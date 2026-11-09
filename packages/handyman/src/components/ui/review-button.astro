@@ -1,13 +1,14 @@
 ---
 /** Links to the Google review page from social.google in company.yaml; renders nothing without it. */
-import { getCompany, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 
 interface Props {
   class?: string;
   label?: string;
 }
 const locale = Astro.currentLocale;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { class: className = "btn-outline", label = ui.leaveReview } =
   Astro.props;
 const company = await getCompany(locale);

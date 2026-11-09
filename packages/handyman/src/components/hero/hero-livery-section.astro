@@ -5,7 +5,8 @@
  */
 import pupa from "pupa";
 
-import { getCompany, getCopy, getUi } from "../../content/queries";
+import { getCompany } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import BookButton from "../ui/book-button.astro";
 import Stars from "../ui/stars.astro";
 
@@ -15,8 +16,8 @@ interface Props {
 
 const locale = Astro.currentLocale;
 const company = await getCompany(locale);
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
+const { data: copy } = await getEntryWithDefault(locale, "copy", "copy");
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { title = copy.heroLiveryTitle } = Astro.props;
 const { rating, reviewCount } = company.stats ?? {};
 const city = company.contact.address?.city;

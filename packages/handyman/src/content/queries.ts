@@ -1,6 +1,6 @@
 /**
  * The collections in ./collections.ts with what the library adds to them: company
- * facts, wording packs, sorting. For anything else, use astro:content directly.
+ * facts, sorting. For wording, see ./with-default.ts. For anything else, use astro:content directly.
  *
  * Every getter takes the page's locale and returns that locale's entries, or
  * the default locale's without one. Entry ids keep their locale: use
@@ -16,8 +16,8 @@ import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import { getPack } from "./packs";
-import type { Company, Copy, Ui } from "./schemas";
+import type { Company, Ui } from "./schemas";
+import { getEntryWithDefault } from "./with-default";
 
 export async function getCompany(
   locale: string = defaultLocale,
@@ -44,22 +44,6 @@ export async function getCompany(
   return { ...company, yearsInBusiness, addressLines };
 }
 
-/** Trade wording: the locale's copy.yaml over the library's pack for that locale. */
-export async function getCopy(
-  locale: string = defaultLocale,
-): Promise<Required<Copy>> {
-  const overrides = (await getLocalizedEntry(locale, "copy", "copy"))?.data;
-  return { ...getPack(locale).copy, ...overrides };
-}
-
-/** Interface wording: the locale's ui.yaml over the library's pack for that locale. */
-export async function getUi(
-  locale: string = defaultLocale,
-): Promise<Required<Ui>> {
-  const overrides = (await getLocalizedEntry(locale, "ui", "ui"))?.data;
-  return { ...getPack(locale).ui, ...overrides };
-}
-
 /** Display order of service categories, from src/content/services/categories.yaml. */
 export async function getServiceCategoryOrder(
   locale: string = defaultLocale,
@@ -76,7 +60,7 @@ export async function getServiceCategoryOrder(
 export async function getNav(
   locale: string = defaultLocale,
 ): Promise<NavItem[]> {
-  const ui = await getUi(locale);
+  const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
   return standardPages.map((page) => ({
     label: ui[page.label],
     href: getRelativeLocaleUrl(locale, page.path),

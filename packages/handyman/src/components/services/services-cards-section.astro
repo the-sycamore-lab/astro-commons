@@ -5,13 +5,14 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
 import type { ServicesProps } from "../../content/queries";
-import { getUi, loadServices } from "../../content/queries";
+import { loadServices } from "../../content/queries";
+import { getEntryWithDefault } from "../../content/with-default";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
 type Props = ServicesProps;
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const { data: ui } = await getEntryWithDefault(locale, "ui", "ui");
 const { title = ui.servicesTitle, intro, ...query } = Astro.props;
 const services = (await loadServices(query, locale)).map((service) => ({
   ...service.data,
