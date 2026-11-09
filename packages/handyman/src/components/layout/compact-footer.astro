@@ -3,7 +3,7 @@
 import { getLocalizedEntry } from "@sycamore/i18n";
 
 import { getCompanyAddressLines, getNav, getUi } from "../../content/queries";
-import Logo from "../ui/logo.astro";
+import { Logo } from "../ui";
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const addressLines = await getCompanyAddressLines(locale);

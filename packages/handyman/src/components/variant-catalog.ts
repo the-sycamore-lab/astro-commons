@@ -6,22 +6,21 @@
  */
 import type { Picks, VariantCatalog } from "@sycamore/component-variation";
 
-import CtaEmergencySection from "./cta/cta-emergency-section.astro";
-import CtaSplitSection from "./cta/cta-split-section.astro";
-import HeroFormSection from "./hero/hero-form-section.astro";
-import HeroLiverySection from "./hero/hero-livery-section.astro";
-import HeroPickerSection from "./hero/hero-picker-section.astro";
-import CompactFooter from "./layout/compact-footer.astro";
-import FullFooter from "./layout/full-footer.astro";
-import StickyHeader from "./layout/sticky-header.astro";
-import UtilityHeader from "./layout/utility-header.astro";
-import ServicesCardsSection from "./services/services-cards-section.astro";
-import ServicesCategoriesSection from "./services/services-categories-section.astro";
-import ServicesIndexSection from "./services/services-index-section.astro";
-import ReviewsGridSection from "./testimonials/reviews-grid-section.astro";
-import ReviewsSpotlightSection from "./testimonials/reviews-spotlight-section.astro";
-import TrustLedgerSection from "./trust/trust-ledger-section.astro";
-import TrustStripSection from "./trust/trust-strip-section.astro";
+import { CtaEmergencySection, CtaSplitSection } from "./cta";
+import { HeroFormSection, HeroLiverySection, HeroPickerSection } from "./hero";
+import {
+  CompactFooter,
+  FullFooter,
+  StickyHeader,
+  UtilityHeader,
+} from "./layout";
+import {
+  ServicesCardsSection,
+  ServicesCategoriesSection,
+  ServicesIndexSection,
+} from "./services";
+import { ReviewsGridSection, ReviewsSpotlightSection } from "./testimonials";
+import { TrustLedgerSection, TrustStripSection } from "./trust";
 
 /** The library's variants, grouped by slot. */
 export const catalog = {

@@ -5,7 +5,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
 import { getCopy, getUi } from "../../content/queries";
-import Icon from "../ui/icon.astro";
+import { Icon } from "../ui";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(locale, "company", "company");

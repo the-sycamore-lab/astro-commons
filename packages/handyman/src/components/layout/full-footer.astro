@@ -17,8 +17,7 @@ import {
   getCopy,
   getUi,
 } from "../../content/queries";
-import Icon from "../ui/icon.astro";
-import Logo from "../ui/logo.astro";
+import { Icon, Logo } from "../ui";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(locale, "company", "company");

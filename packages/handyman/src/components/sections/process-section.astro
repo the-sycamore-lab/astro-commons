@@ -1,7 +1,7 @@
 ---
 /** How a service call works. Real sequence, so steps are numbered. */
 import { getCopy, getUi } from "../../content/queries";
-import SectionHeading from "../ui/section-heading.astro";
+import { SectionHeading } from "../ui";
 
 const locale = Astro.currentLocale;
 const copy = await getCopy(locale);
