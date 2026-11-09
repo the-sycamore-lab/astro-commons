@@ -9,12 +9,13 @@ import {
   defaultLocale,
   destructureLocalizedId,
   getLocalizedCollection,
+  getLocalizedEntry,
 } from "@sycamore/i18n";
 import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getUi } from "../../content/queries";
 
 interface Props {
   compact?: boolean;
@@ -29,7 +30,7 @@ const {
   class: className = "",
 } = Astro.props;
 const locale = Astro.currentLocale!;
-const company = await getCompany(locale);
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const ui = await getUi(locale);
 // Request emails go to the business, so they're worded in its own language.
 const emailUi = await getUi(defaultLocale);

@@ -1,6 +1,8 @@
 ---
 /** Why-choose-us block built from guarantees in company.yaml. */
-import { getCompany, getCopy, getUi } from "../../content/queries";
+import { getLocalizedEntry } from "@sycamore/i18n";
+
+import { getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
@@ -10,10 +12,10 @@ interface Props {
   image?: string;
 }
 
-const locale = Astro.currentLocale;
+const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.guaranteesTitle, image } = Astro.props;
-const company = await getCompany(locale);
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const copy = await getCopy(locale);
 const guarantees = company.guarantees ?? [];
 const hasGuarantees = guarantees.length > 0;

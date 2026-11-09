@@ -1,15 +1,16 @@
 ---
+import { getLocalizedEntry } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getUi } from "../../content/queries";
 interface Props {
   class?: string;
   inverse?: boolean;
 }
 const { class: className = "", inverse = false } = Astro.props;
 const locale = Astro.currentLocale!;
-const company = await getCompany(locale);
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const ui = await getUi(locale);
 const homeLabel = pupa(ui.logoHome, { name: company.name });
 const homeHref = getRelativeLocaleUrl(locale, "/");

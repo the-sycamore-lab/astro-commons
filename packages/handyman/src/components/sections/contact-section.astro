@@ -1,13 +1,15 @@
 ---
 /** Contact page body: full request form beside phone, hours, address and map. */
+import { getLocalizedEntry } from "@sycamore/i18n";
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompanyAddressLines, getUi } from "../../content/queries";
 import QuoteForm from "../forms/quote-form.astro";
 import Icon from "../ui/icon.astro";
 
-const locale = Astro.currentLocale;
-const company = await getCompany(locale);
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const addressLines = await getCompanyAddressLines(locale);
 const ui = await getUi(locale);
 const { contact } = company;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
@@ -15,7 +17,7 @@ const emergencyNote = emergency && `${emergency.label}. ${emergency.note}`;
 const hours = company.hours ?? [];
 const showTextUs = Boolean(contact.sms);
 const hasHours = hours.length > 0;
-const hasAddress = company.addressLines.length > 0;
+const hasAddress = addressLines.length > 0;
 const emailHref = `mailto:${contact.email}`;
 const mapTitle = pupa(ui.contactMapTitle, { name: company.name });
 ---
@@ -59,7 +61,7 @@ const mapTitle = pupa(ui.contactMapTitle, { name: company.name });
       <h2 class="font-display text-2xl">{ui.contactShop}</h2>
       {hasAddress && (
         <address class="mt-2 not-italic">
-          {company.addressLines.map((line, index) => (
+          {addressLines.map((line, index) => (
             <>
               {index > 0 && <br />}
               {line}

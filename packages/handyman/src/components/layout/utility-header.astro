@@ -3,9 +3,10 @@
  * Header variant: logo, nav and a book button, with a call icon on small screens.
  * Common on established multi-truck plumbers (e.g. Len The Plumber, Lewis MacLean).
  */
+import { getLocalizedEntry } from "@sycamore/i18n";
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getUi } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import Icon from "../ui/icon.astro";
 import LanguageSwitcher from "../ui/language-switcher.astro";
@@ -14,8 +15,10 @@ import ThemeToggle from "../ui/theme-toggle.astro";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
 
-const locale = Astro.currentLocale;
-const { contact } = await getCompany(locale);
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(locale, "company", "company");
 const ui = await getUi(locale);
 const callLabel = pupa(ui.callPhone, { phone: contact.phone });
 ---

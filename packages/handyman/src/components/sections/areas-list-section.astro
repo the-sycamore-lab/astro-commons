@@ -1,10 +1,14 @@
 ---
 /** Service-area list with optional map. */
-import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import { fill, getCompany, getCopy, getUi } from "../../content/queries";
+import { fill, getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
 
@@ -14,7 +18,7 @@ interface Props {
 }
 
 const locale = Astro.currentLocale!;
-const company = await getCompany(locale);
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const city = company.contact.address?.city;

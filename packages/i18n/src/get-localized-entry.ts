@@ -8,11 +8,11 @@ export function getLocalizedEntry<C extends CollectionKey>(
   locale: string,
   collection: C,
   id: string,
-): Promise<CollectionEntry<C> | undefined>;
+): Promise<CollectionEntry<C>>;
 export function getLocalizedEntry<C extends CollectionKey>(
   locale: string,
   entry: { collection: C; id: string },
-): Promise<CollectionEntry<C> | undefined>;
+): Promise<CollectionEntry<C>>;
 export function getLocalizedEntry(
   locale: string,
   collectionOrEntry: string | { collection: string; id: string },

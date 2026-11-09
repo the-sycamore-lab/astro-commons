@@ -7,6 +7,6 @@ description: "Plomeros con licencia en {area}, condado de {county}. {intro}"
 servicesTitle: Servicios de plomería en {area}
 ---
 
-import { getAreaPaths } from "@sycamore/handyman";
+import { getAreaPageStaticPaths } from "@sycamore/handyman";
 
-export const getStaticPaths = () => getAreaPaths("es");
+export const getStaticPaths = () => getAreaPageStaticPaths("es");

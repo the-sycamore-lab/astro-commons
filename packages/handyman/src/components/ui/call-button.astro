@@ -1,7 +1,8 @@
 ---
+import { getLocalizedEntry } from "@sycamore/i18n";
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getUi } from "../../content/queries";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -10,8 +11,10 @@ interface Props {
   label?: string;
 }
 const { class: className = "btn-primary", label } = Astro.props;
-const locale = Astro.currentLocale;
-const { contact } = await getCompany(locale);
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(locale, "company", "company");
 const ui = await getUi(locale);
 const iconOnly = label === "";
 const ariaLabel = iconOnly

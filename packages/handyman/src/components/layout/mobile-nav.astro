@@ -1,12 +1,15 @@
 ---
 /** Small-screen menu. Uses <details> so it works without JavaScript. */
+import { getLocalizedEntry } from "@sycamore/i18n";
 import pupa from "pupa";
 
-import { getCompany, getNav, getUi } from "../../content/queries";
+import { getNav, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 
-const locale = Astro.currentLocale;
-const { contact } = await getCompany(locale);
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(locale, "company", "company");
 const ui = await getUi(locale);
 const nav = await getNav(locale);
 const callLabel = pupa(ui.callPhone, { phone: contact.phone });

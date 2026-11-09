@@ -3,9 +3,14 @@
  * Hero variant: "Livery". The phone number is the headline, set like the
  * lettering on the side of a service van. Best when calls are the main goal.
  */
+import { getLocalizedEntry } from "@sycamore/i18n";
 import pupa from "pupa";
 
-import { getCompany, getCopy, getUi } from "../../content/queries";
+import {
+  getCompanyYearsInBusiness,
+  getCopy,
+  getUi,
+} from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import Stars from "../ui/stars.astro";
 
@@ -13,14 +18,15 @@ interface Props {
   title?: string;
 }
 
-const locale = Astro.currentLocale;
-const company = await getCompany(locale);
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const { title = copy.heroLiveryTitle } = Astro.props;
 const { rating, reviewCount } = company.stats ?? {};
 const city = company.contact.address?.city;
-const years = company.yearsInBusiness;
+const years = yearsInBusiness;
 const tenure = years
   ? city
     ? pupa(ui.yearsInCity, { years, city })

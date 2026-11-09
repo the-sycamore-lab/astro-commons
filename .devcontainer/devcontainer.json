@@ -17,7 +17,8 @@
         "eamodio.gitlens",
         "github.vscode-github-actions",
         "bradlc.vscode-tailwindcss",
-        "redhat.vscode-yaml"
+        "redhat.vscode-yaml",
+        "unifiedjs.vscode-mdx"
       ]
     }
   },
