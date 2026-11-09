@@ -12,6 +12,7 @@ import {
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore/i18n";
+import type { GetStaticPathsResult } from "astro";
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
@@ -98,10 +99,10 @@ export function fill(template: string, company: Company): string {
   });
 }
 
-export async function loadServices(
+export async function listServices(
   { featuredOnly = false, limit }: ServicesProps = {},
   locale: string = defaultLocale,
-): Promise<Service[]> {
+): Promise<CollectionEntry<"services">[]> {
   let list = (await getLocalizedCollection(locale, "services")).sort(
     (a, b) => a.data.order - b.data.order,
   );
@@ -113,15 +114,14 @@ export async function loadServices(
 export type ServicesProps = {
   title?: string;
   intro?: string;
-  /** Only show services marked `featured: true` */
   featuredOnly?: boolean;
   limit?: number;
 };
 
-export async function loadReviews(
+export async function listReviews(
   { limit, featuredOnly = false }: ReviewsProps = {},
   locale: string = defaultLocale,
-): Promise<Review[]> {
+): Promise<CollectionEntry<"reviews">[]> {
   let list = (await getLocalizedCollection(locale, "reviews")).sort(
     (a, b) => +b.data.date - +a.data.date,
   );
@@ -136,29 +136,25 @@ export type ReviewsProps = {
   featuredOnly?: boolean;
 };
 
-/** `getStaticPaths` for a locale's services/[slug].mdx in src/pages/: one path per service. */
-export async function getServicePaths(
+export async function getServicePageStaticPaths(
   locale: string = defaultLocale,
-): Promise<SlugPath[]> {
-  return slugPaths(await getLocalizedCollection(locale, "services"));
+): Promise<GetStaticPathsResult> {
+  return getStaticPathFromEntries(
+    await getLocalizedCollection(locale, "services"),
+  );
 }
 
-/** `getStaticPaths` for a locale's service-areas/[slug].mdx in src/pages/: one path per area. */
-export async function getAreaPaths(
+export async function getAreaPageStaticPaths(
   locale: string = defaultLocale,
-): Promise<SlugPath[]> {
-  return slugPaths(await getLocalizedCollection(locale, "areas"));
+): Promise<GetStaticPathsResult> {
+  return getStaticPathFromEntries(
+    await getLocalizedCollection(locale, "areas"),
+  );
 }
 
-export type SlugPath = {
-  params: { slug: string };
-};
-
-export type Service = CollectionEntry<"services">;
-export type Area = CollectionEntry<"areas">;
-export type Review = CollectionEntry<"reviews">;
-
-function slugPaths(entries: { id: string }[]): SlugPath[] {
+function getStaticPathFromEntries(
+  entries: { id: string }[],
+): GetStaticPathsResult {
   return entries.map((entry) => ({
     params: { slug: destructureLocalizedId(entry.id).id },
   }));
