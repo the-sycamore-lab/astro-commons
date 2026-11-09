@@ -1,11 +1,12 @@
 ---
+import type { Service } from "@sycamore/handyman";
 import {
   BookButton,
+  getServicePaths,
+  getUi,
   PageHeader,
   ServiceDetailSection,
 } from "@sycamore/handyman";
-import type { Service } from "@sycamore/handyman/data";
-import { getServicePaths, getUi } from "@sycamore/handyman/data";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { CtaSection, ReviewsSection } from "../../../config/variants";

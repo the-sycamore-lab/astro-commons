@@ -9,9 +9,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./integration": "./src/integration.ts",
-    "./loaders": "./src/loaders.ts",
-    "./paths": "./src/paths.ts",
-    "./sitemap": "./src/sitemap.ts"
+    "./loaders": "./src/loaders.ts"
   },
   "files": [
     "src"
