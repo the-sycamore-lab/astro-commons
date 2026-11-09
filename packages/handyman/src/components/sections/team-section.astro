@@ -4,8 +4,7 @@ import { getLocalizedCollection } from "@sycamore/i18n";
 import pupa from "pupa";
 
 import { getUi } from "../../content/queries";
-import Photo from "../ui/photo.astro";
-import SectionHeading from "../ui/section-heading.astro";
+import { Photo, SectionHeading } from "../ui";
 
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);

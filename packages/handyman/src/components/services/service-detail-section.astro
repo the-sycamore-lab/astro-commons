@@ -11,9 +11,8 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
 import { getUi } from "../../content/queries";
-import QuoteForm from "../forms/quote-form.astro";
-import Icon from "../ui/icon.astro";
-import Photo from "../ui/photo.astro";
+import { QuoteForm } from "../forms";
+import { Icon, Photo } from "../ui";
 
 interface Props {
   service: CollectionEntry<"services">;
