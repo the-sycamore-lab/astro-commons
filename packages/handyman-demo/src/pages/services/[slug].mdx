@@ -2,6 +2,6 @@
 layout: ../../layouts/service-layout.astro
 ---
 
-import { getServicePaths } from "@sycamore/handyman";
+import { getServicePageStaticPaths } from "@sycamore/handyman";
 
-export const getStaticPaths = () => getServicePaths("en");
+export const getStaticPaths = () => getServicePageStaticPaths("en");

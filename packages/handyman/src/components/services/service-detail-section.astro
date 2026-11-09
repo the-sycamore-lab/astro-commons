@@ -5,18 +5,18 @@ import {
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore/i18n";
+import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import type { Service } from "../../content/queries";
 import { getUi } from "../../content/queries";
 import QuoteForm from "../forms/quote-form.astro";
 import Icon from "../ui/icon.astro";
 import Photo from "../ui/photo.astro";
 
 interface Props {
-  service: Service;
+  service: CollectionEntry<"services">;
 }
 const { service } = Astro.props;
 const locale = Astro.currentLocale!;

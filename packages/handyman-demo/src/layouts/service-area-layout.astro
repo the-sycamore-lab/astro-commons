@@ -1,8 +1,8 @@
 ---
 /** For each locale's service-areas/[slug].mdx: one page per area in areas.yaml. */
 import {
-  getArea,
   getFilledProps,
+  getLocalizedEntry,
   getUi,
   GuaranteesSection,
   metaValues,
@@ -28,7 +28,7 @@ type Props = MDXLayoutProps<{
   servicesTitle: string;
 }>;
 const locale = Astro.currentLocale!;
-const area = await getArea(Astro.params.slug, locale);
+const area = await getLocalizedEntry(locale, "areas", Astro.params.slug!);
 const { name, county, zips, blurb } = area.data;
 const values = { area: name, county };
 const intro =

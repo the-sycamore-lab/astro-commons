@@ -5,7 +5,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
 import type { ReviewsProps } from "../../content/queries";
-import { getUi, loadReviews } from "../../content/queries";
+import { getUi, listReviews } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
 import Stars from "../ui/stars.astro";
 
@@ -16,7 +16,7 @@ const ui = await getUi(locale);
 const { title = ui.reviewsGridTitle, ...query } = Astro.props;
 const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
-const reviews = (await loadReviews(query, locale)).map((review) => ({
+const reviews = (await listReviews(query, locale)).map((review) => ({
   ...review.data,
   servicePrefix: review.data.service && `${review.data.service}, `,
   dateLine: pupa(ui.reviewDate, {
