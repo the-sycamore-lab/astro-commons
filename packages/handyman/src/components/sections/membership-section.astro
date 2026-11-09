@@ -1,8 +1,8 @@
 ---
 /** Maintenance plan promo (e.g. "Care Club"). Toggle with membership.enabled in company.yaml, or leave membership out. */
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
-import { format } from "../../content/format";
 import { getCompany, getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 
@@ -12,7 +12,7 @@ const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const membership = company.membership?.enabled ? company.membership : undefined;
 const joinLabel =
-  membership && format(ui.membershipJoin, { name: membership.name });
+  membership && pupa(ui.membershipJoin, { name: membership.name });
 const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
 ---
 

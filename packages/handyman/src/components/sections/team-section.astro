@@ -1,8 +1,8 @@
 ---
 /** Team grid from src/content/team.yaml. */
 import { getLocalizedCollection } from "@sycamore/i18n";
+import pupa from "pupa";
 
-import { format } from "../../content/format";
 import { getUi } from "../../content/queries";
 import Photo from "../ui/photo.astro";
 import SectionHeading from "../ui/section-heading.astro";
@@ -11,8 +11,8 @@ const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const team = (await getLocalizedCollection(locale, "team")).map((member) => ({
   ...member.data,
-  brief: format(ui.teamPortrait, { name: member.data.name }),
-  roleSince: format(ui.teamSince, {
+  brief: pupa(ui.teamPortrait, { name: member.data.name }),
+  roleSince: pupa(ui.teamSince, {
     role: member.data.role,
     year: member.data.since,
   }),

@@ -1,8 +1,8 @@
 ---
 /** Reviews variant: masonry-style wall of review cards with source and service. */
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
-import { format } from "../../content/format";
 import type { ReviewsProps } from "../../content/queries";
 import { getCompany, getUi, loadReviews } from "../../content/queries";
 import SectionHeading from "../ui/section-heading.astro";
@@ -18,7 +18,7 @@ const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const reviews = (await loadReviews(query, locale)).map((review) => ({
   ...review.data,
   servicePrefix: review.data.service && `${review.data.service}, `,
-  dateLine: format(ui.reviewDate, {
+  dateLine: pupa(ui.reviewDate, {
     date: review.data.date.toLocaleDateString(locale, {
       month: "long",
       year: "numeric",
@@ -38,10 +38,10 @@ function summarizeRating(
   reviewSource: string | undefined,
 ): string {
   const parts = [
-    format(ui.ratingAverage, { rating: rating.toLocaleString(locale) }),
+    pupa(ui.ratingAverage, { rating: rating.toLocaleString(locale) }),
     reviewCount != null &&
-      format(ui.fromReviews, { count: reviewCount.toLocaleString(locale) }),
-    reviewSource && format(ui.onSource, { source: reviewSource }),
+      pupa(ui.fromReviews, { count: reviewCount.toLocaleString(locale) }),
+    reviewSource && pupa(ui.onSource, { source: reviewSource }),
   ];
   return `${parts.filter(Boolean).join(" ")}.`;
 }

@@ -1,6 +1,7 @@
 ---
 /** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
-import { format } from "../../content/format";
+import pupa from "pupa";
+
 import type { ReviewsProps } from "../../content/queries";
 import { getCompany, getUi, loadReviews } from "../../content/queries";
 import Stars from "../ui/stars.astro";
@@ -20,13 +21,13 @@ const ratingLabel = rating != null ? rating.toLocaleString(locale) : undefined;
 const showReviewCount = reviewCount != null;
 const reviewCountLabel = [
   reviewCount != null &&
-    format(ui.reviewCount, { count: reviewCount.toLocaleString(locale) }),
-  reviewSource && format(ui.onSource, { source: reviewSource }),
+    pupa(ui.reviewCount, { count: reviewCount.toLocaleString(locale) }),
+  reviewSource && pupa(ui.onSource, { source: reviewSource }),
 ]
   .filter(Boolean)
   .join(" ");
 const googleUrl = company.social?.google;
-const readOnLabel = format(ui.reviewsReadOn, {
+const readOnLabel = pupa(ui.reviewsReadOn, {
   source: reviewSource ?? "Google",
 });
 ---

@@ -3,8 +3,8 @@
 import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
-import { format } from "../../content/format";
 import type { Service } from "../../content/queries";
 import { getCompany, getUi } from "../../content/queries";
 import QuoteForm from "../forms/quote-form.astro";
@@ -32,7 +32,7 @@ const related = (await getLocalizedCollection(locale, "services"))
     ),
     title: other.data.title,
   }));
-const photoBrief = format(ui.servicePhotoBrief, { title: details.title });
+const photoBrief = pupa(ui.servicePhotoBrief, { title: details.title });
 const hasSigns = details.signs.length > 0;
 const hasRelated = related.length > 0;
 const showEmergency = details.emergency && company.emergency?.enabled;

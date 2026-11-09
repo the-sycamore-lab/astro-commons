@@ -1,7 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
-import { format } from "../../content/format";
 import { getCompany, getUi } from "../../content/queries";
 interface Props {
   class?: string;
@@ -11,7 +11,7 @@ const { class: className = "", inverse = false } = Astro.props;
 const locale = Astro.currentLocale!;
 const company = await getCompany(locale);
 const ui = await getUi(locale);
-const homeLabel = format(ui.logoHome, { name: company.name });
+const homeLabel = pupa(ui.logoHome, { name: company.name });
 const homeHref = getRelativeLocaleUrl(locale, "/");
 const markColors = inverse
   ? "bg-secondary text-secondary-content"

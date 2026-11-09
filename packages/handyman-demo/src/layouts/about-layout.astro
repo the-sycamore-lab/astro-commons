@@ -2,7 +2,7 @@
 import {
   AboutUsSection,
   AboutUsSectionHeader,
-  fillPage,
+  getFilledProps,
   getUi,
   GuaranteesSection,
   PageHeader,
@@ -23,7 +23,10 @@ type Props = MarkdownLayoutProps<{
   storyTitle: string;
 }>;
 const locale = Astro.currentLocale;
-const { text, body } = await fillPage(Astro.props, locale);
+const { frontmatter: text, compiledContent } = await getFilledProps(
+  Astro.props,
+  locale,
+);
 const ui = await getUi(locale);
 ---
 
@@ -36,7 +39,7 @@ const ui = await getUi(locale);
   <TrustSection />
   <AboutUsSection imageAlt={text.photoAlt} imageBrief={text.photoBrief}>
     <AboutUsSectionHeader>{text.storyTitle}</AboutUsSectionHeader>
-    <Fragment set:html={body} />
+    <Fragment set:html={await compiledContent()} />
   </AboutUsSection>
   <TeamSection />
   <GuaranteesSection />

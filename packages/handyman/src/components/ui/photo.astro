@@ -3,7 +3,8 @@
  * Client photo slot. Pass `src` once the client supplies a photo; until then a
  * labelled placeholder shows what kind of shot belongs here.
  */
-import { format } from "../../content/format";
+import pupa from "pupa";
+
 import { getUi } from "../../content/queries";
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 }
 const { src, alt, class: className = "", brief } = Astro.props;
 const ui = await getUi(Astro.currentLocale);
-const caption = format(ui.photoPlaceholder, { caption: brief ?? alt });
+const caption = pupa(ui.photoPlaceholder, { caption: brief ?? alt });
 ---
 
 {src ? (

@@ -1,7 +1,8 @@
 ---
 /** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
 
-import { format } from "../../content/format";
+import pupa from "pupa";
+
 import { getCompany, getCopy, getUi } from "../../content/queries";
 
 const locale = Astro.currentLocale!;
@@ -19,12 +20,12 @@ const figures = [
   jobsCompleted && { value: jobsCompleted, label: ui.ledgerJobs },
   technicians && {
     value: String(technicians),
-    label: capitalize(format(ui.ledgerStaff, { staff: copy.staff })),
+    label: capitalize(pupa(ui.ledgerStaff, { staff: copy.staff })),
   },
   rating && {
     value: `${rating.toLocaleString(locale)}/5`,
     label: reviewCount
-      ? format(ui.ledgerAverageOf, {
+      ? pupa(ui.ledgerAverageOf, {
           count: reviewCount.toLocaleString(locale),
         })
       : ui.ledgerAverage,
@@ -34,9 +35,9 @@ const facts = [
   license && `${license}.`,
   insured && `${insured}.`,
   affiliations.length > 0 &&
-    format(ui.ledgerMemberOf, { affiliations: affiliations.join(", ") }),
+    pupa(ui.ledgerMemberOf, { affiliations: affiliations.join(", ") }),
   company.yearsInBusiness &&
-    format(ui.ledgerFamilyOwned, { years: company.yearsInBusiness }),
+    pupa(ui.ledgerFamilyOwned, { years: company.yearsInBusiness }),
 ].filter(Boolean);
 const hasFigures = figures.length > 0;
 const hasFacts = facts.length > 0;

@@ -1,6 +1,6 @@
 ---
 /** Where the quote form lands after Web3Forms emails the request. */
-import { fillPage, MessageSection } from "@sycamore/handyman";
+import { getFilledProps, MessageSection } from "@sycamore/handyman";
 import type { MarkdownLayoutProps } from "astro";
 
 import Layout from "./layout.astro";
@@ -10,12 +10,15 @@ type Props = MarkdownLayoutProps<{
   heading: string;
   homeLink: string;
 }>;
-const { text, body } = await fillPage(Astro.props, Astro.currentLocale);
+const { frontmatter: text, compiledContent } = await getFilledProps(
+  Astro.props,
+  Astro.currentLocale,
+);
 ---
 
 <Layout title={text.title}>
   <meta name="robots" content="noindex" slot="head" />
   <MessageSection title={text.heading} homeLinkLabel={text.homeLink}>
-    <Fragment set:html={body} />
+    <Fragment set:html={await compiledContent()} />
   </MessageSection>
 </Layout>
