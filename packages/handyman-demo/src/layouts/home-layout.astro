@@ -3,8 +3,8 @@ import {
   AreasListSection,
   CouponsSection,
   FaqSection,
-  fillPage,
   FinancingSection,
+  getFilledProps,
   GuaranteesSection,
   MembershipSection,
   ProcessSection,
@@ -24,7 +24,10 @@ type Props = MarkdownLayoutProps<{
   servicesTitle: string;
   servicesIntro: string;
 }>;
-const { text } = await fillPage(Astro.props, Astro.currentLocale);
+const { frontmatter: text } = await getFilledProps(
+  Astro.props,
+  Astro.currentLocale,
+);
 ---
 
 <Layout>

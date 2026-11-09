@@ -1,6 +1,7 @@
 ---
 /** Trust variant: single band of credentials and affiliations under the hero. */
-import { format } from "../../content/format";
+import pupa from "pupa";
+
 import { getCompany, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 
@@ -14,7 +15,7 @@ const items = [
   insured && { icon: "check", text: insured },
   company.founded && {
     icon: "clock",
-    text: format(ui.trustSince, {
+    text: pupa(ui.trustSince, {
       year: company.founded,
       years: company.yearsInBusiness ?? 0,
     }),
@@ -22,9 +23,9 @@ const items = [
   rating && {
     icon: "star",
     text: [
-      format(ui.trustStars, { rating: rating.toLocaleString(locale) }),
+      pupa(ui.trustStars, { rating: rating.toLocaleString(locale) }),
       reviewCount &&
-        format(ui.reviewCount, { count: reviewCount.toLocaleString(locale) }),
+        pupa(ui.reviewCount, { count: reviewCount.toLocaleString(locale) }),
     ]
       .filter(Boolean)
       .join(", "),

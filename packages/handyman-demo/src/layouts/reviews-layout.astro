@@ -1,6 +1,6 @@
 ---
 import {
-  fillPage,
+  getFilledProps,
   getUi,
   PageHeader,
   ReviewButton,
@@ -18,7 +18,7 @@ type Props = MarkdownLayoutProps<{
   sectionTitle: string;
 }>;
 const locale = Astro.currentLocale;
-const { text } = await fillPage(Astro.props, locale);
+const { frontmatter: text } = await getFilledProps(Astro.props, locale);
 const ui = await getUi(locale);
 ---
 

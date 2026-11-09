@@ -1,41 +1,47 @@
 /** Each page's own wording, from its Markdown or MDX file in src/pages/. */
 import { defaultLocale } from "@sycamore/i18n";
 import type { MarkdownLayoutProps, MDXLayoutProps } from "astro";
+import pupa from "pupa";
 
-import { format } from "./format";
 import { getCompany } from "./queries";
 
 /**
- * For a page's layout: the page's frontmatter and Markdown body with
- * placeholders filled in: company facts ({name}, {legalName}, {city},
- * {region}, {phone}, {email}, {founded}, {years}, {technicians}, {rating},
- * {reviewCount}) plus any `values` the layout passes. `body` is HTML, for
- * `<Fragment set:html={body} />`. MDX pages have no `body`, as their
- * `{expressions}` are code.
+ * For a page's layout: `Astro.props` with placeholders filled in, in its
+ * string frontmatter fields and its Markdown body (`compiledContent()`).
+ * The values are {@link metaValues} plus any `values` the layout passes;
+ * a placeholder with no value throws. MDX bodies are left as they are, as
+ * their `{expressions}` are code.
  */
-export async function fillPage<TText extends Record<string, unknown>>(
-  page: MarkdownLayoutProps<TText> | MDXLayoutProps<TText>,
+export async function getFilledProps<
+  TProps extends
+    | MarkdownLayoutProps<Record<string, unknown>>
+    | MDXLayoutProps<Record<string, unknown>>,
+>(
+  props: TProps,
   locale: string = defaultLocale,
   values: Record<string, string | number> = {},
-): Promise<FilledPage<TText>> {
-  const allValues = { ...(await companyValues(locale)), ...values };
-  const text = Object.fromEntries(
-    Object.entries(page.frontmatter).map(([key, value]) => [
+): Promise<TProps> {
+  const allValues = { ...(await metaValues(locale)), ...values };
+  const frontmatter = Object.fromEntries(
+    Object.entries(props.frontmatter).map(([key, value]) => [
       key,
-      typeof value === "string" ? format(value, allValues) : value,
+      typeof value === "string" ? pupa(value, allValues) : value,
     ]),
-  ) as TText;
-  const html = "compiledContent" in page ? await page.compiledContent() : "";
-  const body = format(html, mapValues(allValues, escapeHtml));
-  return { text, body };
+  );
+  if (!("compiledContent" in props)) return { ...props, frontmatter };
+  const html = pupa(
+    await props.compiledContent(),
+    mapValues(allValues, escapeHtml),
+  );
+  return { ...props, frontmatter, compiledContent: async () => html };
 }
 
-export interface FilledPage<TText> {
-  text: TText;
-  body: string;
-}
-
-async function companyValues(
+/**
+ * Company facts every page can use as placeholders: {name}, {legalName},
+ * {city}, {region}, {phone}, {email}, {founded}, {years}, {technicians},
+ * {rating}, {reviewCount}. Facts company.yaml leaves out are not included.
+ */
+export async function metaValues(
   locale?: string,
 ): Promise<Record<string, string | number>> {
   const company = await getCompany(locale);

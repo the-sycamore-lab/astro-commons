@@ -1,16 +1,17 @@
 ---
 /** For each locale's service-areas/[slug].mdx: one page per area in areas.yaml. */
 import {
-  fillPage,
-  format,
   getArea,
+  getFilledProps,
   getUi,
   GuaranteesSection,
+  metaValues,
   PageHeader,
   ZipCodesSection,
 } from "@sycamore/handyman";
 import type { MDXLayoutProps } from "astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
 import {
   CtaSection,
@@ -29,14 +30,22 @@ type Props = MDXLayoutProps<{
 const locale = Astro.currentLocale!;
 const area = await getArea(Astro.params.slug, locale);
 const { name, county, zips, blurb } = area.data;
-const { text } = await fillPage(Astro.props, locale, { area: name, county });
+const values = { area: name, county };
+const intro =
+  blurb ??
+  pupa(Astro.props.frontmatter.intro, {
+    ...(await metaValues(locale)),
+    ...values,
+  });
+const { frontmatter: text } = await getFilledProps(Astro.props, locale, {
+  ...values,
+  intro,
+});
 const ui = await getUi(locale);
-const intro = blurb ?? text.intro;
-const description = format(text.description, { intro });
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 ---
 
-<Layout title={text.title} description={description}>
+<Layout title={text.title} description={text.description}>
   <PageHeader
     title={text.heading}
     intro={intro}

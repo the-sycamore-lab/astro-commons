@@ -2,8 +2,8 @@
 /** Service-area list with optional map. */
 import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
-import { format } from "../../content/format";
 import { fill, getCompany, getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import SectionHeading from "../ui/section-heading.astro";
@@ -25,7 +25,7 @@ const {
   showMap: showMapProp = true,
 } = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
-const mapTitle = format(ui.areasMapTitle, { name: company.name });
+const mapTitle = pupa(ui.areasMapTitle, { name: company.name });
 const areas = (await getLocalizedCollection(locale, "areas")).map((area) => ({
   name: area.data.name,
   href: getRelativeLocaleUrl(

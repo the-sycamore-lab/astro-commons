@@ -5,8 +5,8 @@
  */
 import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
-import { format } from "../../content/format";
 import { getCompany, getCopy, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
@@ -40,9 +40,9 @@ const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const technicians = company.stats?.technicians;
 const facts = [
   company.yearsInBusiness &&
-    format(ui.footerYears, { years: company.yearsInBusiness }),
+    pupa(ui.footerYears, { years: company.yearsInBusiness }),
   technicians &&
-    format(ui.footerStaff, { count: technicians, staff: copy.staff }),
+    pupa(ui.footerStaff, { count: technicians, staff: copy.staff }),
 ].filter(Boolean);
 const credentials = [
   company.credentials?.license,
@@ -52,7 +52,7 @@ const hours = company.hours ?? [];
 const taglineText = company.tagline ? `${company.tagline}. ` : undefined;
 const factsText =
   facts.length > 0
-    ? format(ui.footerFacts, { facts: facts.join(", ") })
+    ? pupa(ui.footerFacts, { facts: facts.join(", ") })
     : undefined;
 const showIntro = Boolean(company.tagline) || facts.length > 0;
 const hasCredentials = credentials.length > 0;

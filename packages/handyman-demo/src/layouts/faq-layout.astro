@@ -1,5 +1,10 @@
 ---
-import { FaqSection, fillPage, getUi, PageHeader } from "@sycamore/handyman";
+import {
+  FaqSection,
+  getFilledProps,
+  getUi,
+  PageHeader,
+} from "@sycamore/handyman";
 import type { MarkdownLayoutProps } from "astro";
 
 import { CtaSection } from "../config/variants";
@@ -11,7 +16,7 @@ type Props = MarkdownLayoutProps<{
   sectionTitle: string;
 }>;
 const locale = Astro.currentLocale;
-const { text } = await fillPage(Astro.props, locale);
+const { frontmatter: text } = await getFilledProps(Astro.props, locale);
 const ui = await getUi(locale);
 ---
 

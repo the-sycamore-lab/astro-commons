@@ -3,7 +3,8 @@
  * Hero variant: "Livery". The phone number is the headline, set like the
  * lettering on the side of a service van. Best when calls are the main goal.
  */
-import { format } from "../../content/format";
+import pupa from "pupa";
+
 import { getCompany, getCopy, getUi } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import Stars from "../ui/stars.astro";
@@ -22,20 +23,20 @@ const city = company.contact.address?.city;
 const years = company.yearsInBusiness;
 const tenure = years
   ? city
-    ? format(ui.yearsInCity, { years, city })
-    : format(ui.yearsInBusiness, { years })
+    ? pupa(ui.yearsInCity, { years, city })
+    : pupa(ui.yearsInBusiness, { years })
   : undefined;
 const availability = company.emergency?.enabled
   ? ui.open247
   : ui.sameDayService;
-const callLabel = format(ui.callPhone, { phone: company.contact.phone });
+const callLabel = pupa(ui.callPhone, { phone: company.contact.phone });
 const showRating = rating != null;
 const ratingText =
   rating != null
     ? [
         rating.toLocaleString(locale),
         reviewCount != null &&
-          format(ui.fromReviews, { count: reviewCount.toLocaleString(locale) }),
+          pupa(ui.fromReviews, { count: reviewCount.toLocaleString(locale) }),
       ]
         .filter(Boolean)
         .join(" ")

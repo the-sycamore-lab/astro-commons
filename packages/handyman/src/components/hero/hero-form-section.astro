@@ -3,7 +3,8 @@
  * Hero variant: headline + full request form side by side.
  * Best when the client wants form leads (Gene Johnson pattern).
  */
-import { format } from "../../content/format";
+import pupa from "pupa";
+
 import { getCompany, getCopy, getUi } from "../../content/queries";
 import QuoteForm from "../forms/quote-form.astro";
 import CallButton from "../ui/call-button.astro";
@@ -24,12 +25,12 @@ const showRating = rating != null;
 const ratingText =
   rating != null
     ? [
-        format(ui.ratedValue, { rating: rating.toLocaleString(locale) }),
+        pupa(ui.ratedValue, { rating: rating.toLocaleString(locale) }),
         reviewCount != null &&
-          format(ui.byNeighbors, {
+          pupa(ui.byNeighbors, {
             count: reviewCount.toLocaleString(locale),
           }),
-        reviewSource && format(ui.onSource, { source: reviewSource }),
+        reviewSource && pupa(ui.onSource, { source: reviewSource }),
       ]
         .filter(Boolean)
         .join(" ")
@@ -39,8 +40,8 @@ const years = company.yearsInBusiness;
 const points = [
   years &&
     (city
-      ? format(ui.yearsServingCity, { years, city })
-      : format(ui.yearsInBusiness, { years })),
+      ? pupa(ui.yearsServingCity, { years, city })
+      : pupa(ui.yearsInBusiness, { years })),
   ui.licensedEmployees,
   company.guarantees?.[1]?.title,
 ].filter(Boolean);

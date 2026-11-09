@@ -14,8 +14,8 @@ import {
 } from "@sycamore/i18n";
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
-import { format } from "./format";
 import { getPack } from "./packs";
 import type { Company, Copy, Ui } from "./schemas";
 
@@ -86,7 +86,7 @@ export async function getNav(
 
 /** Fills `{city}` and `{name}` in a copy string from company.yaml. */
 export function fill(template: string, company: Company): string {
-  return format(template, {
+  return pupa(template, {
     city: company.contact.address?.city ?? "",
     name: company.name,
   });

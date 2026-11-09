@@ -3,7 +3,8 @@
  * Header variant: logo, nav and a book button, with a call icon on small screens.
  * Common on established multi-truck plumbers (e.g. Len The Plumber, Lewis MacLean).
  */
-import { format } from "../../content/format";
+import pupa from "pupa";
+
 import { getCompany, getUi } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import Icon from "../ui/icon.astro";
@@ -16,7 +17,7 @@ import NavLinks from "./nav-links.astro";
 const locale = Astro.currentLocale;
 const { contact } = await getCompany(locale);
 const ui = await getUi(locale);
-const callLabel = format(ui.callPhone, { phone: contact.phone });
+const callLabel = pupa(ui.callPhone, { phone: contact.phone });
 ---
 
 <header class="relative z-30 bg-base-100">

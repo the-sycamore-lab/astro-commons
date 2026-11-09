@@ -12,8 +12,8 @@ import {
 } from "@sycamore/i18n";
 import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
-import { format } from "../../content/format";
 import { getCompany, getUi } from "../../content/queries";
 
 interface Props {
@@ -40,8 +40,8 @@ const action = web3FormsKey
   ? "https://api.web3forms.com/submit"
   : `mailto:${company.contact.email}`;
 const enctype = web3FormsKey ? undefined : "text/plain";
-const subject = format(emailUi.formEmailSubject, { name: company.name });
-const fromName = format(emailUi.formEmailFrom, { name: company.name });
+const subject = pupa(emailUi.formEmailSubject, { name: company.name });
+const fromName = pupa(emailUi.formEmailFrom, { name: company.name });
 // Web3Forms needs an absolute, same-domain URL; without `site` it shows its own page.
 const thanksUrl =
   Astro.site &&

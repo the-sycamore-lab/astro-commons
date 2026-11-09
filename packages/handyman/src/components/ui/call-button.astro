@@ -1,5 +1,6 @@
 ---
-import { format } from "../../content/format";
+import pupa from "pupa";
+
 import { getCompany, getUi } from "../../content/queries";
 import Icon from "./icon.astro";
 
@@ -14,7 +15,7 @@ const { contact } = await getCompany(locale);
 const ui = await getUi(locale);
 const iconOnly = label === "";
 const ariaLabel = iconOnly
-  ? format(ui.callPhone, { phone: contact.phone })
+  ? pupa(ui.callPhone, { phone: contact.phone })
   : undefined;
 const text = label ?? contact.phone;
 ---

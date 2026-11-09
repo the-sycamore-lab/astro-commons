@@ -1,16 +1,18 @@
 ---
 /** Astro serves one 404 page for the whole site, so it is in the default locale. */
-import { fillPage, MessageSection } from "@sycamore/handyman";
+import { getFilledProps, MessageSection } from "@sycamore/handyman";
 import type { MarkdownLayoutProps } from "astro";
 
 import Layout from "./layout.astro";
 
 type Props = MarkdownLayoutProps<{ title: string; heading: string }>;
-const { text, body } = await fillPage(Astro.props);
+const { frontmatter: text, compiledContent } = await getFilledProps(
+  Astro.props,
+);
 ---
 
 <Layout title={text.title}>
   <MessageSection title={text.heading}>
-    <Fragment set:html={body} />
+    <Fragment set:html={await compiledContent()} />
   </MessageSection>
 </Layout>

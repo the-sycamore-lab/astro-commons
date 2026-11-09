@@ -1,5 +1,9 @@
 ---
-import { AreasListSection, fillPage, PageHeader } from "@sycamore/handyman";
+import {
+  AreasListSection,
+  getFilledProps,
+  PageHeader,
+} from "@sycamore/handyman";
 import type { MarkdownLayoutProps } from "astro";
 
 import { CtaSection } from "../config/variants";
@@ -12,7 +16,10 @@ type Props = MarkdownLayoutProps<{
   description: string;
   sectionTitle: string;
 }>;
-const { text } = await fillPage(Astro.props, Astro.currentLocale);
+const { frontmatter: text } = await getFilledProps(
+  Astro.props,
+  Astro.currentLocale,
+);
 ---
 
 <Layout title={text.title} description={text.description}>

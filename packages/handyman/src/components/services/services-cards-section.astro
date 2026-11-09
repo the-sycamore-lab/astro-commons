@@ -2,8 +2,8 @@
 /** Services variant: icon cards with a short summary and starting price. */
 import { destructureLocalizedId } from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import pupa from "pupa";
 
-import { format } from "../../content/format";
 import type { ServicesProps } from "../../content/queries";
 import { getUi, loadServices } from "../../content/queries";
 import Icon from "../ui/icon.astro";
@@ -21,7 +21,7 @@ const services = (await loadServices(query, locale)).map((service) => ({
   ),
   priceLabel:
     service.data.priceFrom &&
-    format(ui.priceFrom, { price: service.data.priceFrom }),
+    pupa(ui.priceFrom, { price: service.data.priceFrom }),
 }));
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---

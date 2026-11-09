@@ -1,6 +1,7 @@
 ---
 /** Contact page body: full request form beside phone, hours, address and map. */
-import { format } from "../../content/format";
+import pupa from "pupa";
+
 import { getCompany, getUi } from "../../content/queries";
 import QuoteForm from "../forms/quote-form.astro";
 import Icon from "../ui/icon.astro";
@@ -16,7 +17,7 @@ const showTextUs = Boolean(contact.sms);
 const hasHours = hours.length > 0;
 const hasAddress = company.addressLines.length > 0;
 const emailHref = `mailto:${contact.email}`;
-const mapTitle = format(ui.contactMapTitle, { name: company.name });
+const mapTitle = pupa(ui.contactMapTitle, { name: company.name });
 ---
 
 <div class="wrap grid gap-12 py-14 lg:grid-cols-[1.4fr_1fr]">
