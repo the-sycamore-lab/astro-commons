@@ -1,18 +1,36 @@
 /**
  * Hands the i18n options to the content loaders through
- * "virtual:sycamore-i18n/config". Astro passes loaders no integration options.
+ * "virtual:sycamore-i18n/config", as Astro passes loaders no integration
+ * options. Also reports pages in src/pages/ missing from some locale: the
+ * build fails, the dev server warns so a page can be translated after it is
+ * written.
  */
 import type { AstroConfig, AstroIntegration } from "astro";
 import type { Plugin } from "vite";
 
+import { findMissingPages } from "./locale-pages";
+
 export function i18nConfig({
   contentDir = "src/content",
 }: I18nOptions = {}): AstroIntegration {
+  let isBuild = false;
+  let i18n: AstroConfig["i18n"];
   return {
     name: "@sycamore/i18n",
     hooks: {
-      "astro:config:setup": ({ updateConfig }) => {
+      "astro:config:setup": ({ command, updateConfig }) => {
+        isBuild = command === "build";
         updateConfig({ vite: { plugins: [configModule(contentDir)] } });
+      },
+      "astro:config:done": ({ config }) => {
+        i18n = config.i18n;
+      },
+      "astro:routes:resolved": ({ routes, logger }) => {
+        const missing = i18n ? findMissingPages(routes, i18n) : [];
+        if (missing.length === 0) return;
+        const message = `Missing pages in src/pages/, so links to them 404: ${missing.join(", ")}`;
+        if (isBuild) throw new Error(message);
+        logger.warn(message);
       },
     },
   };

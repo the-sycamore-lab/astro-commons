@@ -1,5 +1,7 @@
 import { i18n } from "astro:config/client";
-import { getRelativeLocaleUrl, normalizeTheLocale, toPaths } from "astro:i18n";
+import { normalizeTheLocale, toPaths } from "astro:i18n";
+
+import { localeNeutralRoutes } from "./locale-pages";
 
 if (!i18n) throw new Error("@sycamore/i18n needs `i18n` in astro.config.mjs.");
 
@@ -17,24 +19,12 @@ export function removeLocaleFromPath(pathname: string): string {
 }
 
 /**
- * `getStaticPaths` for a page in src/pages/[...locale]/: one path per locale.
- * The param is undefined for a locale served at the site root.
+ * Whether the page at this route pattern (`Astro.routePattern`) exists in every
+ * locale, so it can link to its other languages. The i18nConfig() integration
+ * checks that every other page exists in every locale.
  */
-export function getLocalePaths(): LocalePath[] {
-  return locales.map((locale) => ({
-    params: { locale: localeParam(locale) },
-  }));
-}
-
-/** The `[...locale]` route param for a locale. */
-export function localeParam(locale: string): string | undefined {
-  return (
-    withoutBase(getRelativeLocaleUrl(locale)).replaceAll("/", "") || undefined
-  );
-}
-
-export interface LocalePath {
-  params: { locale: string | undefined };
+export function hasAlternates(routePattern: string): boolean {
+  return locales.length > 1 && !localeNeutralRoutes.includes(routePattern);
 }
 
 function localeSegment(path: string): string {

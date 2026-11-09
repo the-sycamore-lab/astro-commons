@@ -10,7 +10,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces, with thes
 | ------------------------------- | --------------------- | ----------------------------------------------------------------------------------------- |
 | `@sycamore/handyman`            | `handyman`            | The library: sections, layouts, content schemas, themes and the `handyman()` integration  |
 | `handyman-demo`                 | `handyman-demo`       | A complete client project (Fairwater Plumbing). New client projects start as a copy of it |
-| `@sycamore/i18n`                | `i18n`                | Locale from a path, per-locale content loaders and getters, `HreflangLinks`               |
+| `@sycamore/i18n`                | `i18n`                | Locale from a path, per-locale content loaders and getters, `HreflangLinks`, page checks  |
 | `@sycamore/component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                        |
 | `@sycamore/color-mode`          | `color-mode`          | `ColorModeScript`, `toggleColorMode` and the color mode config                            |
 | `@sycamore/web3-forms`          | `web3-forms`          | `Web3FormsKeyInput`, `web3FormsKey` and the `web3Forms()` env variable integration        |
@@ -96,7 +96,7 @@ packages/
         variant-catalog.ts the library's variant catalog and defaults
       content/             collection schemas, typed data accessors, and the library's wording per language in packs/ (en, es)
       index.ts             "@sycamore/handyman": every component, defineVariants, catalog, defaults, and data.ts
-      data.ts              read-time helpers: getCompany, getCopy, page and locale helpers
+      data.ts              read-time helpers: getCompany, getCopy, fillPage and the other layout and locale helpers
       integration.ts       "@sycamore/handyman/integration": handyman()
       styles.css           "@sycamore/handyman/styles.css": Tailwind, daisyUI, base styles
       themes/              "@sycamore/handyman/themes/*.css": livery, copper, clearwater
@@ -113,8 +113,8 @@ nx.json                    task caching and inputs
 
 1. Copy `packages/handyman-demo/` into a new repository.
 2. Delete its `project.json`, which only Nx reads, and add the commands you need to `package.json` as scripts (`astro dev --host`, `astro build`).
-3. Fill in `src/content/en/company.yaml` and `src/content/en/copy.yaml`, the other collections in `src/content/en/` (YAML lists, `services/` and each page's wording in `pages/`), and `site` and the `handyman()` options in `astro.config.mjs` (`handyman({ font })` changes the brand font from Archivo, and `handyman({ contentDir })` moves `src/content`). Pick a theme in `src/styles/global.css`.
-4. Edit the page files in `src/pages/[...locale]/`. They stack library sections, so most edits are adding, removing or reordering sections. Their wording is in `src/content/en/pages/`. Delete the files of pages the client doesn't want.
+3. Fill in `src/content/en/company.yaml` and `src/content/en/copy.yaml`, the other collections in `src/content/en/` (YAML lists and `services/`), and `site` and the `handyman()` options in `astro.config.mjs` (`handyman({ font })` changes the brand font from Archivo, and `handyman({ contentDir })` moves `src/content`). Pick a theme in `src/styles/global.css`.
+4. Edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
 
 A client project owns only these files:
 
@@ -128,13 +128,13 @@ A client project owns only these files:
 | `src/content/en/*.yaml`                   | Lists: service areas, reviews, FAQs, team, specials (one entry per item, each with a unique `id`)                                                        |
 | `src/content/en/services/*.md`            | One Markdown file per service                                                                                                                            |
 | `src/content/en/services/categories.yaml` | Display order of service categories                                                                                                                      |
-| `src/content/en/pages/*.md`               | Each page's wording: titles and intros in the frontmatter, long text (privacy, about) in the body                                                        |
 | `src/content/<locale>/**`                 | Other languages: complete copies of the same files, translated; nothing falls back to English                                                            |
 | `src/content.config.ts`                   | `export { collections } from "@sycamore/handyman/content";`                                                                                              |
 | `src/config/variants.ts`                  | Which variant each swappable section uses (and optionally a client catalog)                                                                              |
 | `src/layouts/layout.astro`                | Wraps the library's `BaseLayout` with the promo bar, header and footer                                                                                   |
+| `src/layouts/*-layout.astro`              | One layout per page, wrapping `layout.astro`: the library sections the page stacks                                                                       |
 | `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                                                               |
-| `src/pages/[...locale]/**`                | Short page files, one per page for every language. Only the pages that exist get linked                                                                  |
+| `src/pages/**`                            | One Markdown file per page and language, naming its layout: titles and intros in the frontmatter, long text (privacy, about) in the body                 |
 
 Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts`, `packages/handyman/src/content/packs/es.ts`). Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `packages/handyman/src/content/schemas.ts`.
 
@@ -159,7 +159,7 @@ integrations: [handyman({ colorMode: { default: "system", toggle: true } })],
 
 ### Pages
 
-The nav, footer, "see all" links and promo bar always link to the standard pages, so deleting a page file such as `faq.astro` leaves links that 404: remove or replace those sections too.
+The nav, footer, "see all" links and promo bar always link to the standard pages, so deleting a page such as `faq.md` leaves links that 404: remove or replace those sections too.
 
 ### Languages
 
@@ -169,10 +169,11 @@ A site is English only until `i18n` is set in `astro.config.mjs` ([Astro's i18n 
 i18n: { defaultLocale: "en", locales: ["en", "es"] },
 ```
 
-- **Pages.** Each page is one file in `src/pages/[...locale]/`, built for every language: `export const getStaticPaths = getLocalePaths;` (`getServicePaths` and `getAreaPaths` for the `[slug]` pages). English stays at the site root and Spanish is under `/es/`; set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well. `404.astro` stays outside the folder, because Astro serves one 404 page for the whole site.
-- **Page wording.** A page reads its text with `getPage("about", Astro.currentLocale)` from `src/content/<locale>/pages/about.md`: titles and intros in the frontmatter, long text in the body (`renderPage`). `{name}`, `{years}`, `{phone}` and the other company facts are filled in, so numbers stay current.
+- **Pages.** Each page is a [Markdown page](https://docs.astro.build/en/guides/markdown-content/#individual-markdown-pages) per language: `src/pages/about.md` for English at the site root, `src/pages/es/about.md` for Spanish under `/es/`. Its `layout` frontmatter names the page's layout in `src/layouts/`, which is shared by every language. Set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well, and move its files to `src/pages/en/`. The build fails if a page is missing from a language (the dev server only warns). `404.md` is English only, because Astro serves one 404 page for the whole site.
+- **Page wording.** A layout reads its page's text with `const { text, body } = await fillPage(Astro.props, Astro.currentLocale)`: the frontmatter fields, and the body as HTML for `<Fragment set:html={body} />`. `{name}`, `{years}`, `{phone}` and the other company facts are filled in, so numbers stay current. Type the fields with `type Props = MarkdownLayoutProps<{ title: string }>` (from `astro`); nothing checks the Markdown against it, so a missing field shows as empty.
+- **`[slug]` pages.** A service or service area page is an MDX file per language, as only MDX pages can export `getStaticPaths`: `src/pages/es/services/[slug].mdx` exports `getStaticPaths = () => getServicePaths("es")` (`getAreaPaths` for areas). Its layout gets no props from `getStaticPaths`, so it reads the entry with `getService(Astro.params.slug, locale)` (`getArea`). Keep their wording in the frontmatter: in an MDX body, `{name}` is code.
 - **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and each folder is complete: a language only shows the entries and fields in its own files. Nothing falls back to English, so `es/company.yaml` repeats the phone number, and a page or entry missing from `es/` doesn't exist in Spanish. Entry ids are `<locale>/<id>`: read one with `getLocalizedEntry(locale, "services", "fixtures")`, read a collection with `getLocalizedCollection(locale, "services")`, use `destructureLocalizedId(entry.id).id` for an id in a URL, and get a page's locale from `Astro.currentLocale`.
-- **Links.** Use Astro's `getRelativeLocaleUrl(locale, "/services")` from `astro:i18n`. The language switcher and hreflang tags assume every page in `src/pages/[...locale]/` exists in every language.
+- **Links.** Use Astro's `getRelativeLocaleUrl(locale, "/services")` from `astro:i18n`. The language switcher and hreflang tags link every page but 404 to the same path in each language.
 - **Wording.** `copy.yaml` and `ui.yaml` are the one exception to complete folders: they fall back to the library's pack for that language. The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman/src/content/packs/` or the client writes their own `ui.yaml` and `copy.yaml`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers show a link to the current page in the other languages (`LanguageSwitcher`).
 
@@ -185,11 +186,11 @@ The request form emails the business through [Web3Forms](https://web3forms.com) 
 1. On web3forms.com, enter the client's email. The access key is emailed to that address.
 2. Set it as `WEB3_FORMS_KEY` in the client project's `.env` (see `.env.example`) or in the host's build settings.
 
-Requests then go straight to that inbox, and the visitor is sent to the client's `thanks` page (copy `src/pages/[...locale]/thanks.astro` and `src/content/en/pages/thanks.md` from the demo). Web3Forms only redirects to an absolute URL on the same domain, so the form builds it from `site` in `astro.config.mjs`; set that to the client's real domain. The key is meant to be public, so the env variable is about keeping preview or local builds from emailing the client, not about secrecy. With no key set, the form falls back to opening the visitor's email app (`mailto:`).
+Requests then go straight to that inbox, and the visitor is sent to the client's `thanks` page (copy `src/pages/thanks.md`, its translations and `src/layouts/thanks-layout.astro` from the demo). Web3Forms only redirects to an absolute URL on the same domain, so the form builds it from `site` in `astro.config.mjs`; set that to the client's real domain. The key is meant to be public, so the env variable is about keeping preview or local builds from emailing the client, not about secrecy. With no key set, the form falls back to opening the visitor's email app (`mailto:`).
 
 ### Trade wording
 
-Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/en/copy.yaml`, which has trade-neutral defaults. `{city}` and `{name}` are filled in from `company.yaml`. Page-specific wording is in `src/content/en/pages/`, and any section's `title` or `intro` prop overrides its default.
+Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/en/copy.yaml`, which has trade-neutral defaults. `{city}` and `{name}` are filled in from `company.yaml`. Page-specific wording is in each page's Markdown file in `src/pages/`, and any section's `title` or `intro` prop overrides its default.
 
 ### Switching variants
 
@@ -235,7 +236,7 @@ To compare variants in place, run the dev server: each switchable section gets a
 | `CtaSection`      | `CtaEmergencySection`, `CtaSplitSection`                                    |
 | `Footer`          | `FullFooter`, `CompactFooter`                                               |
 
-`PromoBar` is not a header variant: it is a strip pushing the top special that sits above whichever header you pick. Add `<PromoBar slot="header" />` before the header in `src/layouts/layout.astro`, or remove it there to drop it. It renders nothing when there are no specials or no `specials.astro` page.
+`PromoBar` is not a header variant: it is a strip pushing the top special that sits above whichever header you pick. Add `<PromoBar slot="header" />` before the header in `src/layouts/layout.astro`, or remove it there to drop it. It renders nothing when there are no specials.
 
 Single-style sections are imported straight from `@sycamore/handyman`: `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `ZipCodesSection` and `PageHeader`.
 
