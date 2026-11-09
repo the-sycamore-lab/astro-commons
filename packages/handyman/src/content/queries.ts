@@ -80,6 +80,16 @@ export type NavItem = {
   path: string;
 };
 
+const standardPages: { label: keyof Ui; path: string }[] = [
+  { label: "navServices", path: "/services" },
+  { label: "navSpecials", path: "/specials" },
+  { label: "navServiceAreas", path: "/service-areas" },
+  { label: "navReviews", path: "/reviews" },
+  { label: "navAbout", path: "/about" },
+  { label: "navFaq", path: "/faq" },
+  { label: "navContact", path: "/contact" },
+];
+
 /** Fills `{city}` and `{name}` in a copy string from company.yaml. */
 export function fill(template: string, company: Company): string {
   return pupa(template, {
@@ -99,6 +109,15 @@ export async function loadServices(
   return limit ? list.slice(0, limit) : list;
 }
 
+/** Shared props for every Services* variant so they are drop-in swappable. */
+export type ServicesProps = {
+  title?: string;
+  intro?: string;
+  /** Only show services marked `featured: true` */
+  featuredOnly?: boolean;
+  limit?: number;
+};
+
 export async function loadReviews(
   { limit, featuredOnly = false }: ReviewsProps = {},
   locale: string = defaultLocale,
@@ -109,6 +128,13 @@ export async function loadReviews(
   if (featuredOnly) list = list.filter((review) => review.data.featured);
   return limit ? list.slice(0, limit) : list;
 }
+
+/** Shared props for every Reviews* variant so they are drop-in swappable. */
+export type ReviewsProps = {
+  title?: string;
+  limit?: number;
+  featuredOnly?: boolean;
+};
 
 /** `getStaticPaths` for a locale's services/[slug].mdx in src/pages/: one path per service. */
 export async function getServicePaths(
@@ -124,77 +150,16 @@ export async function getAreaPaths(
   return slugPaths(await getLocalizedCollection(locale, "areas"));
 }
 
-/** The service a services/[slug].mdx page is for, from `Astro.params.slug`. */
-export async function getService(
-  slug: string | undefined,
-  locale: string = defaultLocale,
-): Promise<Service> {
-  return requireEntry(
-    await getLocalizedEntry(locale, "services", slug ?? ""),
-    `services/${slug}.md`,
-    locale,
-  );
-}
-
-/** The area a service-areas/[slug].mdx page is for, from `Astro.params.slug`. */
-export async function getArea(
-  slug: string | undefined,
-  locale: string = defaultLocale,
-): Promise<Area> {
-  return requireEntry(
-    await getLocalizedEntry(locale, "areas", slug ?? ""),
-    `an entry "${slug}" in areas.yaml`,
-    locale,
-  );
-}
-
-export interface SlugPath {
+export type SlugPath = {
   params: { slug: string };
-}
+};
 
 export type Service = CollectionEntry<"services">;
 export type Area = CollectionEntry<"areas">;
 export type Review = CollectionEntry<"reviews">;
 
-/** Shared props for every Services* variant so they are drop-in swappable. */
-export interface ServicesProps {
-  title?: string;
-  intro?: string;
-  /** Only show services marked `featured: true` */
-  featuredOnly?: boolean;
-  limit?: number;
-}
-
-/** Shared props for every Reviews* variant so they are drop-in swappable. */
-export interface ReviewsProps {
-  title?: string;
-  limit?: number;
-  featuredOnly?: boolean;
-}
-
-const standardPages: { label: keyof Ui; path: string }[] = [
-  { label: "navServices", path: "/services" },
-  { label: "navSpecials", path: "/specials" },
-  { label: "navServiceAreas", path: "/service-areas" },
-  { label: "navReviews", path: "/reviews" },
-  { label: "navAbout", path: "/about" },
-  { label: "navFaq", path: "/faq" },
-  { label: "navContact", path: "/contact" },
-];
-
 function slugPaths(entries: { id: string }[]): SlugPath[] {
   return entries.map((entry) => ({
     params: { slug: destructureLocalizedId(entry.id).id },
   }));
-}
-
-function requireEntry<TEntry>(
-  entry: TEntry | undefined,
-  what: string,
-  locale: string,
-): TEntry {
-  if (!entry) {
-    throw new Error(`Missing ${what} in the content folder for "${locale}".`);
-  }
-  return entry;
 }
