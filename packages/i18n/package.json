@@ -7,9 +7,10 @@
     "node": ">=22.12.0"
   },
   "exports": {
-    ".": "./src/index.ts",
     "./integration": "./src/integration.ts",
-    "./loaders": "./src/loaders.ts"
+    "./content": "./src/content.ts",
+    "./server": "./src/server.ts",
+    "./client": "./src/client.ts"
   },
   "files": [
     "src"

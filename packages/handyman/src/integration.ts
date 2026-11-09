@@ -8,21 +8,26 @@
  * the color mode config, the dev variant switcher and the Web3Forms env
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
+ *
+ * Each installed integration's options are an option of handyman() under the
+ * same name, and everything their ./integration entries export is re-exported
+ * here, so a client's astro.config.mjs only imports this package.
  */
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import type { ColorModeOptions } from "@sycamore/color-mode/integration";
 import { colorModeConfig } from "@sycamore/color-mode/integration";
 import { variantSwitcher } from "@sycamore/component-variation/integration";
+import type { I18nOptions } from "@sycamore/i18n/integration";
 import { i18nConfig, sitemapI18n } from "@sycamore/i18n/integration";
 import { web3Forms } from "@sycamore/web3-forms/integration";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroConfig, AstroIntegration, AstroUserConfig } from "astro";
 import { fontProviders } from "astro/config";
 
-export function handyman(option: HandymanOptions = {}): AstroIntegration {
+export function handyman(options: HandymanOptions = {}): AstroIntegration {
   return {
-    name: "@sycamore/handyman",
+    name: "@sycamore/handyman/server",
     hooks: {
       "astro:config:setup": ({ config, updateConfig }) => {
         updateConfig({
@@ -37,8 +42,8 @@ export function handyman(option: HandymanOptions = {}): AstroIntegration {
               filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
               i18n: sitemapI18n(config.i18n),
             }),
-            i18nConfig({ contentDir: option.contentDir }),
-            colorModeConfig(option.colorMode),
+            i18nConfig(options.i18n),
+            colorModeConfig(options.colorMode),
             variantSwitcher(),
             web3Forms(),
           ],
@@ -61,11 +66,13 @@ const englishOnly: AstroConfig["i18n"] = {
 
 export interface HandymanOptions {
   colorMode?: ColorModeOptions;
-  /** The folder holding one folder per locale. Defaults to src/content. */
-  contentDir?: string;
+  i18n?: I18nOptions;
 }
 
-export type { ColorModeOptions };
+export * from "@sycamore/color-mode/integration";
+export * from "@sycamore/component-variation/integration";
+export * from "@sycamore/i18n/integration";
+export * from "@sycamore/web3-forms/integration";
 
 /**
  * One family, two voices: condensed widths for headlines (van-door lettering),

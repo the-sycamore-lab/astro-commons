@@ -1,5 +1,5 @@
 /** Each page's own wording, from its Markdown or MDX file in src/pages/. */
-import { defaultLocale, getLocalizedEntry } from "@sycamore/i18n";
+import { defaultLocale, getLocalizedEntry } from "@sycamore/i18n/server";
 import type { MarkdownLayoutProps, MDXLayoutProps } from "astro";
 import pupa from "pupa";
 

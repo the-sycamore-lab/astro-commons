@@ -10,7 +10,7 @@
  * In dev, use the floating button on each section to cycle through its
  * variants.
  */
-import { catalog, defaults, defineVariants } from "@sycamore/handyman";
+import { catalog, defaults, defineVariants } from "@sycamore/handyman/server";
 
 export const {
   Header,

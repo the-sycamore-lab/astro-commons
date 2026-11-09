@@ -95,46 +95,60 @@ packages/
       components/          sections, headers, footers, UI building blocks
         variant-catalog.ts the library's variant catalog and defaults
       content/             collection schemas, typed data accessors, and the library's wording per language in packs/ (en, es)
-      index.ts             "@sycamore/handyman": every component, defineVariants, catalog, defaults, and data.ts
-      data.ts              read-time helpers: getCopy, getFilledProps and the other layout and locale helpers
-      integration.ts       "@sycamore/handyman/integration": handyman()
-      styles.css           "@sycamore/handyman/styles.css": Tailwind, daisyUI, base styles
-      themes/              "@sycamore/handyman/themes/*.css": livery, copper, clearwater
+      integration.ts       "@sycamore/handyman/integration", for astro.config.mjs: handyman()
+      content.ts           "@sycamore/handyman/content", for src/content.config.ts: collections, schemas, singleton() and the i18n loaders
+      server.ts            "@sycamore/handyman/server", for pages, layouts and frontmatter: every component, catalog, defaults, read-time helpers (getCopy, getFilledProps, …)
+      client.ts            "@sycamore/handyman/client", for <script> blocks: toggleColorMode, locale paths, web3FormsKey
+      styles/              "@sycamore/handyman/styles": Tailwind, daisyUI, base styles; themes/ is "@sycamore/handyman/styles/themes/*.css": livery, copper, clearwater
   handyman-demo/           example client project
-  i18n/                    template-agnostic: needs `i18n` in the Astro config, which handyman() defaults to English; its loaders need the i18nConfig() integration, which handyman() adds
-  component-variation/     template-agnostic: its variantSwitcher() integration is "@sycamore/component-variation/integration"
-  color-mode/              template-agnostic: its colorModeConfig() integration is "@sycamore/color-mode/integration"
-  web3-forms/              template-agnostic: its web3Forms() integration is "@sycamore/web3-forms/integration"
+  i18n/                    template-agnostic: needs `i18n` in the Astro config, which handyman() defaults to English; its loaders need the i18nConfig() integration, which handyman() adds and configures with handyman({ i18n })
+  component-variation/     template-agnostic
+  color-mode/              template-agnostic
+  web3-forms/              template-agnostic
   eslint-config/           shared ESLint config
 nx.json                    task caching and inputs
 ```
+
+### Package entries
+
+A package has no root `index.ts` export. It has up to five entries, one per place Astro runs code. Each can only import what is available there:
+
+| Entry          | Imported by                        | Runs                                                                                           |
+| -------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `/integration` | `astro.config.mjs`                 | Before any integration: no Vite plugins, no `astro:*` modules, no `.astro` files               |
+| `/content`     | `src/content.config.ts`            | During content sync: plugins and `astro:content`, but no pages, `.astro` files or `astro:i18n` |
+| `/server`      | Frontmatter, endpoints, middleware | At build for prerendered pages, per request otherwise                                          |
+| `/client`      | `<script>` blocks                  | In the browser                                                                                 |
+| `/styles`      | CSS `@import`                      | Tailwind; `/styles/*` for further files such as themes                                         |
+
+A parent package re-exports each child's entry from its own entry of the same name (`@sycamore/handyman/server` re-exports `@sycamore/i18n/server`, …), and takes each child integration's options under the child's name (`handyman({ i18n: { contentDir } })`). A helper that works in several places, such as an entry id function, is exported from every entry whose code needs it. Inside a package, a folder whose code all runs in one place may have an `index.ts`; a folder that mixes them has one barrel per entry instead (`content/content.ts`, `content/server.ts`).
 
 ## Starting a client project
 
 1. Copy `packages/handyman-demo/` into a new repository.
 2. Delete its `project.json`, which only Nx reads, and add the commands you need to `package.json` as scripts (`astro dev --host`, `astro build`).
-3. Fill in `src/content/en/company.yaml` and `src/content/en/copy.yaml`, the other collections in `src/content/en/` (YAML lists and `services/`), and `site` and the `handyman()` options in `astro.config.mjs` (`handyman({ font })` changes the brand font from Archivo, and `handyman({ contentDir })` moves `src/content`). Pick a theme in `src/styles/global.css`.
+3. Fill in `src/content/en/company.yaml` and `src/content/en/copy.yaml`, the other collections in `src/content/en/` (YAML lists and `services/`), and `site` and the `handyman()` options in `astro.config.mjs` (`handyman({ font })` changes the brand font from Archivo, and `handyman({ i18n: { contentDir } })` moves `src/content`). Pick a theme in `src/styles/global.css`.
 4. Edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
 
 A client project owns only these files:
 
-| File                                      | What it holds                                                                                                                                            |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `astro.config.mjs`                        | Site URL, `integrations: [handyman({ colorMode })]` (optionally `font` for a non-Archivo brand font, `contentDir` for a folder other than `src/content`) |
-| `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                                                |
-| `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social                                         |
-| `src/content/en/copy.yaml`                | Trade wording                                                                                                                                            |
-| `src/content/en/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                                                                       |
-| `src/content/en/*.yaml`                   | Lists: service areas, reviews, FAQs, team, specials (one entry per item, each with a unique `id`)                                                        |
-| `src/content/en/services/*.md`            | One Markdown file per service                                                                                                                            |
-| `src/content/en/services/categories.yaml` | Display order of service categories                                                                                                                      |
-| `src/content/<locale>/**`                 | Other languages: complete copies of the same files, translated; nothing falls back to English                                                            |
-| `src/content.config.ts`                   | `export { collections } from "@sycamore/handyman/content";`                                                                                              |
-| `src/config/variants.ts`                  | Which variant each swappable section uses (and optionally a client catalog)                                                                              |
-| `src/layouts/layout.astro`                | Wraps the library's `BaseLayout` with the promo bar, header and footer                                                                                   |
-| `src/layouts/*-layout.astro`              | One layout per page, wrapping `layout.astro`: the library sections the page stacks                                                                       |
-| `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                                                               |
-| `src/pages/**`                            | One Markdown file per page and language, naming its layout: titles and intros in the frontmatter, long text (privacy, about) in the body                 |
+| File                                      | What it holds                                                                                                                                                      |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `astro.config.mjs`                        | Site URL, `integrations: [handyman({ colorMode })]` (optionally `font` for a non-Archivo brand font, `i18n: { contentDir }` for a folder other than `src/content`) |
+| `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                                                          |
+| `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, license, stats, guarantees, financing, membership, social                                                   |
+| `src/content/en/copy.yaml`                | Trade wording                                                                                                                                                      |
+| `src/content/en/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                                                                                 |
+| `src/content/en/*.yaml`                   | Lists: service areas, reviews, FAQs, team, specials (one entry per item, each with a unique `id`)                                                                  |
+| `src/content/en/services/*.md`            | One Markdown file per service                                                                                                                                      |
+| `src/content/en/services/categories.yaml` | Display order of service categories                                                                                                                                |
+| `src/content/<locale>/**`                 | Other languages: complete copies of the same files, translated; nothing falls back to English                                                                      |
+| `src/content.config.ts`                   | `export { collections } from "@sycamore/handyman/content";`                                                                                                        |
+| `src/config/variants.ts`                  | Which variant each swappable section uses (and optionally a client catalog)                                                                                        |
+| `src/layouts/layout.astro`                | Wraps the library's `BaseLayout` with the promo bar, header and footer                                                                                             |
+| `src/layouts/*-layout.astro`              | One layout per page, wrapping `layout.astro`: the library sections the page stacks                                                                                 |
+| `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                                                                         |
+| `src/pages/**`                            | One Markdown file per page and language, naming its layout: titles and intros in the frontmatter, long text (privacy, about) in the body                           |
 
 Optional fields in `company.yaml` can be deleted; whatever displays them is then left out. Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts`, `packages/handyman/src/content/packs/es.ts`). Every content file gets editor autocompletion from the schemas Astro generates (the `yaml-language-server` comment on its first line; needs the Red Hat YAML extension in VS Code). Field docs live in `packages/handyman/src/content/schemas.ts`.
 
@@ -143,8 +157,8 @@ Optional fields in `company.yaml` can be deleted; whatever displays them is then
 `src/styles/global.css` imports the library's styles and one theme file:
 
 ```css
-@import "@sycamore/handyman/styles.css";
-@import "@sycamore/handyman/themes/livery.css"; /* or copper.css, clearwater.css */
+@import "@sycamore/handyman/styles";
+@import "@sycamore/handyman/styles/themes/livery.css"; /* or copper.css, clearwater.css */
 ```
 
 Each theme file defines two daisyUI themes, `light` and `dark`, plus the headline voice (`--display-*`). For a client-only theme, replace the theme import with your own `light` and `dark` blocks, copied from one of the library's theme files.
@@ -197,7 +211,7 @@ Library components never name a trade. Wording that does, such as "Request a plu
 Sections that come in more than one style are picked in `src/config/variants.ts`. The library only provides the `defineVariants` helper plus a ready-made `catalog` (every variant, grouped by slot) and `defaults` (a sensible pick per slot); the client decides what to pass it:
 
 ```ts
-import { catalog, defaults, defineVariants } from "@sycamore/handyman";
+import { catalog, defaults, defineVariants } from "@sycamore/handyman/server";
 
 export const { Header, Footer, HeroSection /* … */ } = defineVariants(catalog, {
   ...defaults,
@@ -238,7 +252,7 @@ To compare variants in place, run the dev server: each switchable section gets a
 
 `PromoBar` is not a header variant: it is a strip pushing the top special that sits above whichever header you pick. Add `<PromoBar slot="header" />` before the header in `src/layouts/layout.astro`, or remove it there to drop it. It renders nothing when there are no specials.
 
-Single-style sections are imported straight from `@sycamore/handyman`: `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `ZipCodesSection` and `PageHeader`.
+Single-style sections are imported straight from `@sycamore/handyman/server`: `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `ZipCodesSection` and `PageHeader`.
 
 Page files shouldn't need Tailwind classes. Wording that belongs to one page goes into the slot of a section that lays it out: `AboutUsSection` (with `AboutUsSectionHeader`) for the company story, `ProseSection` for long-form text such as the privacy policy, and `MessageSection` for the 404 and thanks pages. Links inside these slots are styled by the section, so they don't need `class="link"` either. Keep classes in a client project for its own one-off components.
 

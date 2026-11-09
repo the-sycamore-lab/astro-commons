@@ -3,7 +3,11 @@
  * Links to the current page in the site's other locales, each named in its
  * own language. Renders nothing on 404 and 500 pages or a single-locale site.
  */
-import { hasAlternates, locales, removeLocaleFromPath } from "@sycamore/i18n";
+import {
+  hasAlternates,
+  locales,
+  removeLocaleFromPath,
+} from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getUi } from "../../content/queries";

@@ -4,7 +4,7 @@
  * here; the client project's files are picked up automatically.
  * @sycamore/component-variation stays out: dev-only tools must not add utilities to the production CSS.
  */
-@source "./components";
+@source "../components";
 @plugin "daisyui" {
   themes: false;
 }

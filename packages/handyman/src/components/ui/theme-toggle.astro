@@ -1,5 +1,5 @@
 ---
-import { colorMode } from "@sycamore/color-mode";
+import { colorMode } from "@sycamore/color-mode/server";
 
 import { getUi } from "../../content/queries";
 import Icon from "./icon.astro";
@@ -31,7 +31,7 @@ const ui = await getUi(Astro.currentLocale);
 </style>
 
 <script>
-  import { toggleColorMode } from "@sycamore/color-mode/toggle-color-mode";
+  import { toggleColorMode } from "@sycamore/color-mode/client";
 
   document.querySelectorAll(".theme-toggle").forEach((button) =>
     button.addEventListener("click", () => {

@@ -4,7 +4,10 @@
  * Pass both to `defineVariants` (@sycamore/component-variation), or spread them into a client's
  * own catalog and defaults.
  */
-import type { Picks, VariantCatalog } from "@sycamore/component-variation";
+import type {
+  Picks,
+  VariantCatalog,
+} from "@sycamore/component-variation/server";
 
 import { CtaEmergencySection, CtaSplitSection } from "./cta";
 import { HeroFormSection, HeroLiverySection, HeroPickerSection } from "./hero";
