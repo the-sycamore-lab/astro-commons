@@ -1,1 +1,1 @@
-export { collections } from "@sycamore/handyman/integration";
+export { collections } from "@sycamore/handyman/content";

@@ -9,6 +9,6 @@ description: "Licensed plumbers serving {area}, {county} County. {intro}"
 servicesTitle: Plumbing services in {area}
 ---
 
-import { getAreaPageStaticPaths } from "@sycamore/handyman";
+import { getAreaPageStaticPaths } from "@sycamore/handyman/server";
 
 export const getStaticPaths = () => getAreaPageStaticPaths("en");

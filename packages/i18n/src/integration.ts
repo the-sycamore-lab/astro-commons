@@ -1,6 +1,5 @@
 /**
- * Config-time code: this integration, and the content loaders for a
- * src/content.config.ts. Hands the i18n options to the loaders through
+ * Hands the i18n options to the content loaders through
  * "virtual:sycamore-i18n/config", as Astro passes loaders no integration
  * options. Also reports pages in src/pages/ missing from some locale: the
  * build fails, the dev server warns so a page can be translated after it is
@@ -50,8 +49,6 @@ export function sitemapI18n(
     locales: Object.fromEntries(locales.map((locale) => [locale, locale])),
   };
 }
-
-export * from "./loaders";
 
 export interface I18nOptions {
   /** The folder holding one folder per locale, relative to the project root. */

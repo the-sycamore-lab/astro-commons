@@ -11,7 +11,7 @@ import {
   destructureLocalizedId,
   getLocalizedCollection,
   getLocalizedEntry,
-} from "@sycamore/i18n";
+} from "@sycamore/i18n/server";
 import type { GetStaticPathsResult } from "astro";
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";

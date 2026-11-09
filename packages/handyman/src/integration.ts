@@ -1,7 +1,5 @@
 /**
- * Config-time code: the library's Astro integration, and the collections,
- * schemas and loaders for a client's src/content.config.ts. A client's
- * astro.config.mjs only needs:
+ * The library's Astro integration. A client's astro.config.mjs only needs:
  *
  *   integrations: [handyman()]
  *
@@ -29,7 +27,7 @@ import { fontProviders } from "astro/config";
 
 export function handyman(options: HandymanOptions = {}): AstroIntegration {
   return {
-    name: "@sycamore/handyman",
+    name: "@sycamore/handyman/server",
     hooks: {
       "astro:config:setup": ({ config, updateConfig }) => {
         updateConfig({
@@ -71,9 +69,6 @@ export interface HandymanOptions {
   i18n?: I18nOptions;
 }
 
-export * from "./content/collections";
-export * from "./content/schemas";
-export * from "./content/singleton";
 export * from "@sycamore/color-mode/integration";
 export * from "@sycamore/component-variation/integration";
 export * from "@sycamore/i18n/integration";

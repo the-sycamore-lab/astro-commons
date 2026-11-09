@@ -1,6 +1,7 @@
 import type { Loader, LoaderContext } from "astro/loaders";
 import { file, glob } from "astro/loaders";
 import { join } from "path";
+import { contentDir } from "virtual:sycamore-i18n/config";
 
 import { destructureLocalizedId, getLocalizedId } from "./entry-id";
 
@@ -29,19 +30,15 @@ function localizedLoader(
 ): Loader {
   return {
     name,
-    load: async (context) => {
-      // Imported here, not at the top, so astro.config.mjs can load this file
-      // through ./integration.ts: only Astro's content sync resolves the module.
-      const { contentDir } = await import("virtual:sycamore-i18n/config");
-      await Promise.all(
+    load: (context) =>
+      Promise.all(
         getLocalePaths(context).map((locale) =>
           createLoader(join(contentDir, locale)).load({
             ...context,
             store: localeStore(context.store, locale),
           }),
         ),
-      );
-    },
+      ).then(() => undefined),
   };
 }
 

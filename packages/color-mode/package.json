@@ -7,9 +7,9 @@
     "node": ">=22.12.0"
   },
   "exports": {
-    ".": "./src/index.ts",
     "./integration": "./src/integration.ts",
-    "./toggle-color-mode": "./src/toggle-color-mode.ts"
+    "./server": "./src/server.ts",
+    "./client": "./src/client.ts"
   },
   "files": [
     "src"
