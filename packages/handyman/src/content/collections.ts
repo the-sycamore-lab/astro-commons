@@ -2,16 +2,18 @@
  * Every collection the library reads, at its default location in the client
  * project. A client's src/content.config.ts re-exports this:
  *
- *   export { collections } from "@sycamore/handyman/content";
+ *   export { collections } from "@sycamore/handyman/integration";
  *
  * or spreads it to swap a loader or extend a schema.
  *
- * Files live in src/content/<locale>/, or under handyman()'s `contentDir`, one
+ * Files live in src/content/<locale>/, or under handyman()'s `i18n.contentDir`, one
  * folder per locale in astro.config.mjs's `i18n` (en/ without it). Entry ids are
  * "<locale>/<id>", and nothing falls back to another locale.
  */
-import { localizedFile, localizedGlob } from "@sycamore/i18n/loaders";
-import { defineCollection } from "astro:content";
+import { localizedFile, localizedGlob } from "@sycamore/i18n/integration";
+// Not astro:content, which astro.config.mjs (it loads this through
+// ../integration.ts) can't resolve. It is the same function.
+import { defineCollection } from "astro/content/config";
 
 import {
   areaSchema,
