@@ -1,12 +1,14 @@
 ---
 /** Trust variant: single band of credentials and affiliations under the hero. */
+import { getLocalizedEntry } from "@sycamore/i18n";
 import pupa from "pupa";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getCompanyYearsInBusiness, getUi } from "../../content/queries";
 import Icon from "../ui/icon.astro";
 
-const locale = Astro.currentLocale;
-const company = await getCompany(locale);
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
 const ui = await getUi(locale);
 const { license, insured } = company.credentials ?? {};
 const { rating, reviewCount } = company.stats ?? {};
@@ -17,7 +19,7 @@ const items = [
     icon: "clock",
     text: pupa(ui.trustSince, {
       year: company.founded,
-      years: company.yearsInBusiness ?? 0,
+      years: yearsInBusiness ?? 0,
     }),
   },
   rating && {

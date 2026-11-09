@@ -3,9 +3,14 @@
  * Hero variant: headline + full request form side by side.
  * Best when the client wants form leads (Gene Johnson pattern).
  */
+import { getLocalizedEntry } from "@sycamore/i18n";
 import pupa from "pupa";
 
-import { getCompany, getCopy, getUi } from "../../content/queries";
+import {
+  getCompanyYearsInBusiness,
+  getCopy,
+  getUi,
+} from "../../content/queries";
 import QuoteForm from "../forms/quote-form.astro";
 import CallButton from "../ui/call-button.astro";
 import Icon from "../ui/icon.astro";
@@ -15,8 +20,9 @@ interface Props {
   title?: string;
 }
 
-const locale = Astro.currentLocale;
-const company = await getCompany(locale);
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const { title = copy.heroFormTitle } = Astro.props;
@@ -36,7 +42,7 @@ const ratingText =
         .join(" ")
     : undefined;
 const city = company.contact.address?.city;
-const years = company.yearsInBusiness;
+const years = yearsInBusiness;
 const points = [
   years &&
     (city

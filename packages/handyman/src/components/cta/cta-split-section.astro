@@ -1,11 +1,13 @@
 ---
 /** CTA variant: two panels, "it's urgent" (call) vs "it can wait" (book). */
-import { getCompany, getCopy, getUi } from "../../content/queries";
+import { getLocalizedEntry } from "@sycamore/i18n";
+
+import { getCopy, getUi } from "../../content/queries";
 import BookButton from "../ui/book-button.astro";
 import CallButton from "../ui/call-button.astro";
 
-const locale = Astro.currentLocale;
-const company = await getCompany(locale);
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 

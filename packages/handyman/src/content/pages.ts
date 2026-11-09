@@ -1,9 +1,9 @@
 /** Each page's own wording, from its Markdown or MDX file in src/pages/. */
-import { defaultLocale } from "@sycamore/i18n";
+import { defaultLocale, getLocalizedEntry } from "@sycamore/i18n";
 import type { MarkdownLayoutProps, MDXLayoutProps } from "astro";
 import pupa from "pupa";
 
-import { getCompany } from "./queries";
+import { getCompanyYearsInBusiness } from "./queries";
 
 /**
  * For a page's layout: `Astro.props` with placeholders filled in, in its
@@ -42,9 +42,14 @@ export async function getFilledProps<
  * {rating}, {reviewCount}. Facts company.yaml leaves out are not included.
  */
 export async function metaValues(
-  locale?: string,
+  locale: string = defaultLocale,
 ): Promise<Record<string, string | number>> {
-  const company = await getCompany(locale);
+  const { data: company } = await getLocalizedEntry(
+    locale,
+    "company",
+    "company",
+  );
+  const yearsInBusiness = await getCompanyYearsInBusiness(locale);
   const { address } = company.contact;
   const { rating, reviewCount, technicians } = company.stats ?? {};
   const values = {
@@ -55,7 +60,7 @@ export async function metaValues(
     phone: company.contact.phone,
     email: company.contact.email,
     founded: company.founded,
-    years: company.yearsInBusiness,
+    years: yearsInBusiness,
     technicians,
     rating: rating?.toLocaleString(locale),
     reviewCount: reviewCount?.toLocaleString(locale),

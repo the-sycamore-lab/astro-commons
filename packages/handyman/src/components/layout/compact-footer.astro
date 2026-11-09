@@ -1,15 +1,17 @@
 ---
 /** Footer variant: one band with phone, nav and legal. For smaller outfits with few pages. */
-import { getCompany, getNav, getUi } from "../../content/queries";
+import { getLocalizedEntry } from "@sycamore/i18n";
+
+import { getCompanyAddressLines, getNav, getUi } from "../../content/queries";
 import Logo from "../ui/logo.astro";
-const locale = Astro.currentLocale;
-const company = await getCompany(locale);
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const addressLines = await getCompanyAddressLines(locale);
 const ui = await getUi(locale);
 const nav = await getNav(locale);
-const details = [
-  company.addressLines.join(", "),
-  company.credentials?.license,
-].filter(Boolean);
+const details = [addressLines.join(", "), company.credentials?.license].filter(
+  Boolean,
+);
 const hasDetails = details.length > 0;
 const year = new Date().getFullYear();
 const legalName = company.legalName ?? company.name;

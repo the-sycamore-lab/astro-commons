@@ -9,10 +9,10 @@
  * `--font-brand` (the handyman() integration does this).
  */
 import { colorMode, ColorModeScript } from "@sycamore/color-mode";
-import { HreflangLinks } from "@sycamore/i18n";
+import { getLocalizedEntry, HreflangLinks } from "@sycamore/i18n";
 import { Font } from "astro:assets";
 
-import { getCompany, getUi } from "../../content/queries";
+import { getUi } from "../../content/queries";
 
 interface Props {
   title?: string;
@@ -21,7 +21,7 @@ interface Props {
   bare?: boolean;
 }
 const locale = Astro.currentLocale!;
-const company = await getCompany(locale);
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const ui = await getUi(locale);
 const { title, description = company.description, bare = false } = Astro.props;
 const fullTitle = title

@@ -3,16 +3,27 @@
  * Footer variant: four columns (company, services, areas, contact) + legal row.
  * Matches the dense footers on every researched site.
  */
-import { destructureLocalizedId, getLocalizedCollection } from "@sycamore/i18n";
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore/i18n";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import { getCompany, getCopy, getUi } from "../../content/queries";
+import {
+  getCompanyAddressLines,
+  getCompanyYearsInBusiness,
+  getCopy,
+  getUi,
+} from "../../content/queries";
 import Icon from "../ui/icon.astro";
 import Logo from "../ui/logo.astro";
 
 const locale = Astro.currentLocale!;
-const company = await getCompany(locale);
+const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
+const addressLines = await getCompanyAddressLines(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 
@@ -39,8 +50,7 @@ const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
 const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const technicians = company.stats?.technicians;
 const facts = [
-  company.yearsInBusiness &&
-    pupa(ui.footerYears, { years: company.yearsInBusiness }),
+  yearsInBusiness && pupa(ui.footerYears, { years: yearsInBusiness }),
   technicians &&
     pupa(ui.footerStaff, { count: technicians, staff: copy.staff }),
 ].filter(Boolean);
@@ -57,7 +67,7 @@ const factsText =
 const showIntro = Boolean(company.tagline) || facts.length > 0;
 const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;
-const hasAddress = company.addressLines.length > 0;
+const hasAddress = addressLines.length > 0;
 const hasHours = hours.length > 0;
 const emailHref = `mailto:${company.contact.email}`;
 const year = new Date().getFullYear();
@@ -151,7 +161,7 @@ const legalName = company.legalName ?? company.name;
           <li class="flex gap-2">
             <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
             <span>
-              {company.addressLines.map((l, i) => (
+              {addressLines.map((l, i) => (
                 <>
                   {i > 0 && <br />}
                   {l}
