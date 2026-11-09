@@ -19,31 +19,6 @@ import pupa from "pupa";
 import { getPack } from "./packs";
 import type { Company, Copy, Ui } from "./schemas";
 
-export async function getCompany(
-  locale: string = defaultLocale,
-): Promise<CompanyInfo> {
-  const company = (await getLocalizedEntry(locale, "company", "company"))?.data;
-  if (!company) {
-    throw new Error(
-      `Missing ${locale}/company.yaml in the content folder. Copy it from packages/handyman-demo/src/content/en/company.yaml.`,
-    );
-  }
-  const address = company.contact.address ?? {};
-  const addressLines = [
-    address.street,
-    [
-      address.city,
-      [address.region, address.postalCode].filter(Boolean).join(" "),
-    ]
-      .filter(Boolean)
-      .join(", "),
-  ].filter(Boolean) as string[];
-  const yearsInBusiness = company.founded
-    ? new Date().getFullYear() - company.founded
-    : undefined;
-  return { ...company, yearsInBusiness, addressLines };
-}
-
 /** Trade wording: the locale's copy.yaml over the library's pack for that locale. */
 export async function getCopy(
   locale: string = defaultLocale,
@@ -60,16 +35,29 @@ export async function getUi(
   return { ...getPack(locale).ui, ...overrides };
 }
 
-/** Display order of service categories, from src/content/services/categories.yaml. */
-export async function getServiceCategoryOrder(
+export async function getCompanyYearsInBusiness(
+  locale: string = defaultLocale,
+): Promise<number | undefined> {
+  const company = (await getLocalizedEntry(locale, "company", "company"))?.data;
+  return company?.founded
+    ? new Date().getFullYear() - company.founded
+    : undefined;
+}
+
+export async function getCompanyAddressLines(
   locale: string = defaultLocale,
 ): Promise<string[]> {
-  const categories = await getLocalizedEntry(
-    locale,
-    "serviceCategories",
-    "categories",
-  );
-  return categories?.data.order ?? [];
+  const company = (await getLocalizedEntry(locale, "company", "company"))?.data;
+  const address = company.contact.address ?? {};
+  return [
+    address.street,
+    [
+      address.city,
+      [address.region, address.postalCode].filter(Boolean).join(" "),
+    ]
+      .filter(Boolean)
+      .join(", "),
+  ].filter(Boolean) as string[];
 }
 
 /** Main navigation: the standard pages. */
@@ -83,6 +71,14 @@ export async function getNav(
     path: page.path,
   }));
 }
+
+export type NavItem = {
+  label: string;
+  /** Link in the page's locale */
+  href: string;
+  /** The page's path in the default locale, e.g. "/services" */
+  path: string;
+};
 
 /** Fills `{city}` and `{name}` in a copy string from company.yaml. */
 export function fill(template: string, company: Company): string {
@@ -159,21 +155,6 @@ export interface SlugPath {
 export type Service = CollectionEntry<"services">;
 export type Area = CollectionEntry<"areas">;
 export type Review = CollectionEntry<"reviews">;
-
-export type CompanyInfo = Company & {
-  /** Years since `founded`, if set. */
-  yearsInBusiness?: number;
-  /** Postal address as display lines, skipping missing parts: ['2180 Harmon Ave', 'Columbus, OH 43223']. */
-  addressLines: string[];
-};
-
-export interface NavItem {
-  label: string;
-  /** Link in the page's locale */
-  href: string;
-  /** The page's path in the default locale, e.g. "/services" */
-  path: string;
-}
 
 /** Shared props for every Services* variant so they are drop-in swappable. */
 export interface ServicesProps {
