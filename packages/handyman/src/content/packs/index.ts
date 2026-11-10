@@ -26,3 +26,5 @@ export interface LocalePack {
 }
 
 const packs: Record<string, LocalePack> = { en, es };
+
+export { en };
