@@ -14,9 +14,10 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces, with thes
 | `@sycamore/component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                        |
 | `@sycamore/color-mode`          | `color-mode`          | `ColorModeScript`, `toggleColorMode` and the color mode config                            |
 | `@sycamore/web3-forms`          | `web3-forms`          | `Web3FormsKeyInput`, `web3FormsKey` and the `web3Forms()` env variable integration        |
+| `@sycamore/singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                |
 | `@sycamore/eslint-config`       | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                 |
 
-`handyman` depends on `i18n`, `component-variation`, `color-mode` and `web3-forms`, which know nothing about it or each other.
+`handyman` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms` and `singleton-loader`, which know nothing about it or each other.
 
 > **Status:** first plumber design in place: 31 static pages, 3 themes and swappable section variants. See [docs/research-plumbing-sites.md](docs/research-plumbing-sites.md) for the research behind it.
 
@@ -105,6 +106,7 @@ packages/
   component-variation/     template-agnostic
   color-mode/              template-agnostic
   web3-forms/              template-agnostic
+  singleton-loader/        template-agnostic
   eslint-config/           shared ESLint config
 nx.json                    task caching and inputs
 ```
