@@ -3,8 +3,9 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import pupa from "pupa";
 
-import { getNav, getUi } from "../../content/queries";
+import { getUi } from "../../content/queries";
 import { Icon } from "../ui";
+import { getNav } from "./nav";
 
 const locale = Astro.currentLocale!;
 const {
