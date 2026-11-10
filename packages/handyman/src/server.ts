@@ -5,6 +5,7 @@
  */
 export * from "./components";
 export * from "./content/server";
+export * from "./paths";
 export * from "@sycamore/color-mode/server";
 export * from "@sycamore/component-variation/server";
 export * from "@sycamore/i18n/server";

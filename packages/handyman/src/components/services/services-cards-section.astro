@@ -4,11 +4,11 @@ import { destructureLocalizedId } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import type { ServicesProps } from "../../content/queries";
 import { getUi, listServices } from "../../content/queries";
 import { Icon, SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
 
-type Props = ServicesProps;
+type Props = ServicesComponentProps;
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.servicesTitle, intro, ...query } = Astro.props;

@@ -8,11 +8,9 @@
  */
 import {
   defaultLocale,
-  destructureLocalizedId,
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore/i18n/server";
-import type { GetStaticPathsResult } from "astro";
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
@@ -100,7 +98,7 @@ export function fill(template: string, company: Company): string {
 }
 
 export async function listServices(
-  { featuredOnly = false, limit }: ServicesProps = {},
+  { featuredOnly = false, limit }: ServicesQuery = {},
   locale: string = defaultLocale,
 ): Promise<CollectionEntry<"services">[]> {
   let list = (await getLocalizedCollection(locale, "services")).sort(
@@ -110,16 +108,13 @@ export async function listServices(
   return limit ? list.slice(0, limit) : list;
 }
 
-/** Shared props for every Services* variant so they are drop-in swappable. */
-export type ServicesProps = {
-  title?: string;
-  intro?: string;
+export type ServicesQuery = {
   featuredOnly?: boolean;
   limit?: number;
 };
 
 export async function listReviews(
-  { limit, featuredOnly = false }: ReviewsProps = {},
+  { limit, featuredOnly = false }: ReviewsQuery = {},
   locale: string = defaultLocale,
 ): Promise<CollectionEntry<"reviews">[]> {
   let list = (await getLocalizedCollection(locale, "reviews")).sort(
@@ -129,33 +124,7 @@ export async function listReviews(
   return limit ? list.slice(0, limit) : list;
 }
 
-/** Shared props for every Reviews* variant so they are drop-in swappable. */
-export type ReviewsProps = {
-  title?: string;
+export type ReviewsQuery = {
   limit?: number;
   featuredOnly?: boolean;
 };
-
-export async function getServicePageStaticPaths(
-  locale: string = defaultLocale,
-): Promise<GetStaticPathsResult> {
-  return getStaticPathFromEntries(
-    await getLocalizedCollection(locale, "services"),
-  );
-}
-
-export async function getAreaPageStaticPaths(
-  locale: string = defaultLocale,
-): Promise<GetStaticPathsResult> {
-  return getStaticPathFromEntries(
-    await getLocalizedCollection(locale, "areas"),
-  );
-}
-
-function getStaticPathFromEntries(
-  entries: { id: string }[],
-): GetStaticPathsResult {
-  return entries.map((entry) => ({
-    params: { slug: destructureLocalizedId(entry.id).id },
-  }));
-}
