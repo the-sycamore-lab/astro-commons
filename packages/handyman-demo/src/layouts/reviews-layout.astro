@@ -1,24 +1,24 @@
 ---
+import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
-  getFilledProps,
+  getPageText,
   getUi,
   PageHeader,
   ReviewButton,
   ReviewsGridSection,
 } from "@sycamore/handyman/server";
-import type { MarkdownLayoutProps } from "astro";
 
 import { CtaSection } from "../config/variants";
 import Layout from "./layout.astro";
 
-type Props = MarkdownLayoutProps<{
+type Props = PageLayoutProps<{
   title: string;
   description: string;
   intro: string;
   sectionTitle: string;
 }>;
 const locale = Astro.currentLocale;
-const { frontmatter: text } = await getFilledProps(Astro.props, locale);
+const text = getPageText(Astro.props);
 const ui = await getUi(locale);
 ---
 

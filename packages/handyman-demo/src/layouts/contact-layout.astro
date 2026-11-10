@@ -1,22 +1,22 @@
 ---
+import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
   ContactSection,
-  getFilledProps,
+  getPageText,
   getUi,
   PageHeader,
 } from "@sycamore/handyman/server";
-import type { MarkdownLayoutProps } from "astro";
 
 import Layout from "./layout.astro";
 
-type Props = MarkdownLayoutProps<{
+type Props = PageLayoutProps<{
   title: string;
   heading: string;
   intro: string;
   description: string;
 }>;
 const locale = Astro.currentLocale;
-const { frontmatter: text } = await getFilledProps(Astro.props, locale);
+const text = getPageText(Astro.props);
 const ui = await getUi(locale);
 ---
 

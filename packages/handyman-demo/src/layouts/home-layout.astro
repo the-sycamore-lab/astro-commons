@@ -1,15 +1,15 @@
 ---
+import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
   AreasListSection,
   CouponsSection,
   FaqSection,
   FinancingSection,
-  getFilledProps,
+  getPageText,
   GuaranteesSection,
   MembershipSection,
   ProcessSection,
 } from "@sycamore/handyman/server";
-import type { MarkdownLayoutProps } from "astro";
 
 import {
   CtaSection,
@@ -20,14 +20,11 @@ import {
 } from "../config/variants";
 import Layout from "./layout.astro";
 
-type Props = MarkdownLayoutProps<{
+type Props = PageLayoutProps<{
   servicesTitle: string;
   servicesIntro: string;
 }>;
-const { frontmatter: text } = await getFilledProps(
-  Astro.props,
-  Astro.currentLocale,
-);
+const text = getPageText(Astro.props);
 ---
 
 <Layout>

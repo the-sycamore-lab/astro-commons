@@ -1,0 +1,12 @@
+import { companyValues } from "@sycamore/handyman/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const company = await companyValues("es");
+
+<ServicesLayout
+  title="Servicios de plomería"
+  intro="Reparaciones, cambios e instalaciones para hogares de toda la zona. Precios fijos, aprobados por usted antes de empezar."
+  description={`Todos los servicios de plomería de ${company.name}, con precios de referencia.`}
+  sectionTitle="Todo lo que hacemos"
+/>

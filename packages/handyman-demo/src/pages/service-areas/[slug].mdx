@@ -1,14 +1,16 @@
----
-layout: ../../layouts/service-area-layout.astro
-# One page per area in areas.yaml. {area} and {county} come from the area,
-# {intro} is the area's blurb or the intro below.
-title: Plumber in {area}, {region}
-heading: Plumber in {area}
-intro: "{name} has served {area} homeowners for {years} years. Same-day appointments, flat-rate pricing and a licensed plumber on every call."
-description: "Licensed plumbers serving {area}, {county} County. {intro}"
-servicesTitle: Plumbing services in {area}
----
-
+import { companyValues } from "@sycamore/handyman/server";
 import { getAreaPageStaticPaths } from "@sycamore/handyman/server";
 
+import ServiceAreaLayout from "../../layouts/service-area-layout.astro";
+
 export const getStaticPaths = () => getAreaPageStaticPaths("en");
+
+export const company = await companyValues("en");
+
+<ServiceAreaLayout
+  title={`Plumber in ${props.area.name}, ${company.region}`}
+  heading={`Plumber in ${props.area.name}`}
+  intro={`${company.name} has served ${props.area.name} homeowners for ${company.years} years. Same-day appointments, flat-rate pricing and a licensed plumber on every call.`}
+  description={`Licensed plumbers serving ${props.area.name}, ${props.area.county} County.`}
+  servicesTitle={`Plumbing services in ${props.area.name}`}
+/>

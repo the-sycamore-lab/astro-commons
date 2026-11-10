@@ -63,7 +63,7 @@ packages/
     src/
       integration.ts         "@sycamore/handyman/integration", for astro.config.mjs: handyman()
       content.ts             "@sycamore/handyman/content", for src/content.config.ts: collections, schemas, singleton() and the i18n loaders
-      server.ts              "@sycamore/handyman/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getCopy, getFilledProps, …)
+      server.ts              "@sycamore/handyman/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getCopy, getPageText, …)
       paths.ts               getServicePageStaticPaths and getAreaPageStaticPaths, for [slug] pages
       client.ts              "@sycamore/handyman/client", for <script> blocks: toggleColorMode, locale paths, web3FormsKey
       components/            one folder per kind, each with an index.ts barrel
@@ -78,7 +78,8 @@ packages/
         schemas.ts           the collections' data shapes and field docs
         packs/               the library's wording per language (en, es)
         queries.ts           getters over the collections: getCopy, getUi, listServices, listReviews, …
-        pages.ts             getFilledProps and metaValues, for page wording
+        pages.ts             getPageText, for a layout to read its page's wording
+        company-values.ts    companyValues, the company facts for MDX page wording
         content.ts, server.ts   the folder's barrels, one per entry
       styles/
         index.css            "@sycamore/handyman/styles": Tailwind, daisyUI, base styles
@@ -113,7 +114,7 @@ Which package has which:
 
 | Package               | `/integration`                | `/content`                       | `/server`                                                                    | `/client`                                                           | `/styles` |
 | --------------------- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
-| `handyman`            | `handyman()`                  | `collections`, schemas           | Components, `catalog`, `defaults`, queries, `getFilledProps`                 | Only its children's                                                 | Yes       |
+| `handyman`            | `handyman()`                  | `collections`, schemas           | Components, `catalog`, `defaults`, queries, `getPageText`, `companyValues`   | Only its children's                                                 | Yes       |
 | `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile` | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
 | `component-variation` | `variantSwitcher()`           |                                  | `defineVariants`, `VariantSwitch`                                            |                                                                     |           |
 | `color-mode`          | `colorModeConfig()`           |                                  | `ColorModeScript`, `colorMode`                                               | `toggleColorMode`                                                   |           |
@@ -166,74 +167,89 @@ What the library covers:
 
 A client project owns only these files:
 
-| File                                      | What it holds                                                                                                                            |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handyman({ colorMode, i18n })]`                                           |
-| `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                                |
-| `src/content.config.ts`                   | `export { collections } from "@sycamore/handyman/content";`                                                                              |
-| `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, credentials, stats, guarantees, financing, membership, booking, social            |
-| `src/content/en/copy.yaml`                | Trade wording                                                                                                                            |
-| `src/content/en/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                                                       |
-| `src/content/en/*.yaml`                   | Lists: `areas`, `reviews`, `faqs`, `team`, `specials` (one entry per item, each with a unique `id`)                                      |
-| `src/content/en/services/*.md`            | One Markdown file per service                                                                                                            |
-| `src/content/en/services/categories.yaml` | Display order of service categories                                                                                                      |
-| `src/content/<locale>/**`                 | Other languages: complete copies of the same files, translated                                                                           |
-| `src/config/variants.ts`                  | Which variant each swappable section uses (and optionally a client catalog)                                                              |
-| `src/layouts/layout.astro`                | Wraps the library's `BaseLayout` with the promo bar, header and footer                                                                   |
-| `src/layouts/*-layout.astro`              | One layout per page, wrapping `layout.astro`: the library sections the page stacks                                                       |
-| `src/pages/**`                            | One Markdown file per page and language, naming its layout: titles and intros in the frontmatter, long text (privacy, about) in the body |
-| `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                                               |
-| `public/`                                 | `favicon.svg`, and client photos in `images/`                                                                                            |
+| File                                      | What it holds                                                                                                                 |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handyman({ colorMode, i18n })]`                                |
+| `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                     |
+| `src/content.config.ts`                   | `export { collections } from "@sycamore/handyman/content";`                                                                   |
+| `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, credentials, stats, guarantees, financing, membership, booking, social |
+| `src/content/en/copy.yaml`                | Trade wording                                                                                                                 |
+| `src/content/en/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                                            |
+| `src/content/en/*.yaml`                   | Lists: `areas`, `reviews`, `faqs`, `team`, `specials` (one entry per item, each with a unique `id`)                           |
+| `src/content/en/services/*.md`            | One Markdown file per service                                                                                                 |
+| `src/content/en/services/categories.yaml` | Display order of service categories                                                                                           |
+| `src/content/<locale>/**`                 | Other languages: complete copies of the same files, translated                                                                |
+| `src/config/variants.ts`                  | Which variant each swappable section uses (and optionally a client catalog)                                                   |
+| `src/layouts/layout.astro`                | Wraps the library's `BaseLayout` with the promo bar, header and footer                                                        |
+| `src/layouts/*-layout.astro`              | One layout per page, wrapping `layout.astro`: the library sections the page stacks                                            |
+| `src/pages/**`                            | One Markdown or MDX file per page and language: titles and intros for its layout, long text (privacy, about) in the body      |
+| `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                                    |
+| `public/`                                 | `favicon.svg`, and client photos in `images/`                                                                                 |
 
 Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts` and `es.ts`). Field docs live in `packages/handyman/src/content/schemas.ts`. To move `src/content`, pass `handyman({ i18n: { contentDir } })`.
 
 ### Pages and layouts
 
-Each page is a [Markdown page](https://docs.astro.build/en/guides/markdown-content/#individual-markdown-pages) whose `layout` frontmatter names its layout in `src/layouts/`:
+A page whose wording is fixed is a [Markdown page](https://docs.astro.build/en/guides/markdown-content/#individual-markdown-pages) whose `layout` frontmatter names its layout in `src/layouts/`:
 
 ```md
 ---
-layout: ../layouts/about-layout.astro
-title: About us
-heading: Family-owned since {founded}
-intro: "{years} years, {technicians} plumbers, still answering the phone ourselves."
+layout: ../layouts/services-layout.astro
+title: Plumbing services
+intro: Repairs, replacements and new installs for homes across the region.
 ---
-
-Walt Brenner started {name} in {founded} with a single van…
 ```
 
-The layout reads the page's wording and stacks sections:
+A page whose wording uses company facts or other values is an [MDX page](https://docs.astro.build/en/guides/integrations-guide/mdx/) that renders the same layout itself and passes the wording as props:
+
+```mdx
+import { companyValues } from "@sycamore/handyman/server";
+
+import AboutLayout from "../layouts/about-layout.astro";
+
+export const company = await companyValues("en");
+
+<AboutLayout
+  title="About us"
+  heading={`Family-owned since ${company.founded}`}
+  intro={`${company.years} years, ${company.technicians} plumbers, still answering the phone ourselves.`}
+>
+
+Walt Brenner started {company.name} in {company.founded} with a single van…
+
+</AboutLayout>
+```
+
+The layout takes its wording either way and stacks sections:
 
 ```astro
 ---
-import { getFilledProps, PageHeader } from "@sycamore/handyman/server";
-import type { MarkdownLayoutProps } from "astro";
+import type { PageLayoutProps } from "@sycamore/handyman/server";
+import { getPageText, PageHeader } from "@sycamore/handyman/server";
 
 import { CtaSection, TrustSection } from "../config/variants";
 import Layout from "./layout.astro";
 
-type Props = MarkdownLayoutProps<{
+type Props = PageLayoutProps<{
   title: string;
   heading: string;
   intro: string;
 }>;
-const { frontmatter: text, compiledContent } = await getFilledProps(
-  Astro.props,
-  Astro.currentLocale,
-);
+const text = getPageText(Astro.props);
 ---
 
 <Layout title={text.title}>
   <PageHeader title={text.heading} intro={text.intro} />
   <TrustSection />
-  <Fragment set:html={await compiledContent()} />
+  <slot />
   <CtaSection />
 </Layout>
 ```
 
-- **Placeholders.** `getFilledProps` returns the same props with `{name}`, `{legalName}`, `{city}`, `{region}`, `{phone}`, `{email}`, `{founded}`, `{years}`, `{technicians}`, `{rating}` and `{reviewCount}` filled in from `company.yaml` (`metaValues`), in the string frontmatter fields and the Markdown body, so numbers stay current. A layout can pass more values as a third argument. A placeholder with no value fails the build.
-- **Types.** Nothing checks the Markdown against `MarkdownLayoutProps<…>`, so a missing field shows as empty.
-- **`[slug]` pages.** A service or service-area page is an MDX file, as only MDX pages can export `getStaticPaths`: `src/pages/services/[slug].mdx` exports `getStaticPaths = () => getServicePageStaticPaths("en")` (`getAreaPageStaticPaths` for areas). Its layout gets no props from `getStaticPaths`, so it reads the entry with `getLocalizedEntry(locale, "services", Astro.params.slug!)` (`"areas"` for areas). MDX bodies are not filled in: in MDX, `{name}` is code.
+- **Company facts.** `companyValues(locale)` gives `name`, `legalName`, `city`, `region`, `phone`, `email`, `founded`, `years`, `technicians`, `rating` and `reviewCount` from `company.yaml`, so numbers stay current. Reading a misspelled name, or a fact `company.yaml` leaves out, fails the build.
+- **Types.** Nothing checks a page's frontmatter or props against `PageLayoutProps<…>`, so a missing field shows as empty.
+- **`[slug]` pages.** A service or service-area page is an MDX file, as only MDX pages can export `getStaticPaths`: `src/pages/services/[slug].mdx` exports `getStaticPaths = () => getServicePageStaticPaths("en")` (`getAreaPageStaticPaths` for areas). A service-area page gets its area as `props.area` (`props.area.name`, `props.area.county`, …) for its wording. The layouts read the entry themselves with `getLocalizedEntry(locale, "services", Astro.params.slug!)` (`"areas"` for areas).
+- **Imports in MDX pages.** Keep each `import` and `export` before the layout on one line: when one wraps, Astro adds a second `<meta charset>` in front of the page's `<html>`.
 - **Deleting a page.** The nav, footer, "see all" links and promo bar always link to the standard pages (`/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq`, `/contact`), so deleting one leaves links that 404: remove or replace those sections too.
 - **No Tailwind in page files.** Wording that belongs to one page goes into the slot of a section that lays it out: `AboutUsSection` (with `AboutUsSectionHeader`) for the company story, `ProseSection` for long-form text such as the privacy policy, and `MessageSection` for the 404 and thanks pages. Links inside these slots are styled by the section. Keep classes in a client project for its own one-off components.
 
@@ -284,7 +300,7 @@ Requests then go straight to that inbox, and the visitor is sent to the client's
 
 ### Trade wording
 
-Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/en/copy.yaml`, which has trade-neutral defaults. `{city}` and `{name}` in it are filled in from `company.yaml`. Page-specific wording is in each page's Markdown file in `src/pages/`, and any section's `title` or `intro` prop overrides its default.
+Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/en/copy.yaml`, which has trade-neutral defaults. `{city}` and `{name}` in it are filled in from `company.yaml`. Page-specific wording is in each page's Markdown or MDX file in `src/pages/`, and any section's `title` or `intro` prop overrides its default.
 
 ### Switching variants
 
