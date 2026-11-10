@@ -7,11 +7,11 @@ import {
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import type { ServicesProps } from "../../content/queries";
 import { getCopy, listServices } from "../../content/queries";
 import { Icon, SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
 
-type Props = ServicesProps;
+type Props = ServicesComponentProps;
 const locale = Astro.currentLocale!;
 const copy = await getCopy(locale);
 const {

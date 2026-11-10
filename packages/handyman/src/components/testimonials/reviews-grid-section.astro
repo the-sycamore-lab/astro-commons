@@ -4,11 +4,11 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import pupa from "pupa";
 
-import type { ReviewsProps } from "../../content/queries";
 import { getUi, listReviews } from "../../content/queries";
 import { SectionHeading, Stars } from "../ui";
+import type { ReviewsComponentProps } from "./reviews-component-props";
 
-type Props = ReviewsProps;
+type Props = ReviewsComponentProps;
 
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
