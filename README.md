@@ -63,7 +63,7 @@ packages/
     src/
       integration.ts         "@sycamore/handyman/integration", for astro.config.mjs: handyman()
       content.ts             "@sycamore/handyman/content", for src/content.config.ts: collections, schemas, singleton() and the i18n loaders
-      server.ts              "@sycamore/handyman/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getCopy, getPageText, …)
+      server.ts              "@sycamore/handyman/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getCopy, unpackPageLayoutProps, …)
       paths.ts               getServicePageStaticPaths and getAreaPageStaticPaths, for [slug] pages
       client.ts              "@sycamore/handyman/client", for <script> blocks: toggleColorMode, locale paths, web3FormsKey
       components/            one folder per kind, each with an index.ts barrel
@@ -78,7 +78,7 @@ packages/
         schemas.ts           the collections' data shapes and field docs
         packs/               the library's wording per language (en, es)
         queries.ts           getters over the collections: getCopy, getUi, listServices, listReviews, …
-        pages.ts             getPageText, for a layout to read its page's wording
+        pages.ts             unpackPageLayoutProps, for a layout to read its page's wording
         company-values.ts    companyValues, the company facts for MDX page wording
         content.ts, server.ts   the folder's barrels, one per entry
       styles/
@@ -112,14 +112,14 @@ An Astro package has no root `index.ts` export. It has up to five entries, one p
 
 Which package has which:
 
-| Package               | `/integration`                | `/content`                       | `/server`                                                                    | `/client`                                                           | `/styles` |
-| --------------------- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
-| `handyman`            | `handyman()`                  | `collections`, schemas           | Components, `catalog`, `defaults`, queries, `getPageText`, `companyValues`   | Only its children's                                                 | Yes       |
-| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile` | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
-| `component-variation` | `variantSwitcher()`           |                                  | `defineVariants`, `VariantSwitch`                                            |                                                                     |           |
-| `color-mode`          | `colorModeConfig()`           |                                  | `ColorModeScript`, `colorMode`                                               | `toggleColorMode`                                                   |           |
-| `singleton-loader`    |                               | `singleton()`                    |                                                                              |                                                                     |           |
-| `web3-forms`          | `web3Forms()`                 |                                  | `Web3FormsKeyInput`, `web3FormsKey`                                          | `web3FormsKey`                                                      |           |
+| Package               | `/integration`                | `/content`                       | `/server`                                                                            | `/client`                                                           | `/styles` |
+| --------------------- | ----------------------------- | -------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | --------- |
+| `handyman`            | `handyman()`                  | `collections`, schemas           | Components, `catalog`, `defaults`, queries, `unpackPageLayoutProps`, `companyValues` | Only its children's                                                 | Yes       |
+| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile` | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths         | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
+| `component-variation` | `variantSwitcher()`           |                                  | `defineVariants`, `VariantSwitch`                                                    |                                                                     |           |
+| `color-mode`          | `colorModeConfig()`           |                                  | `ColorModeScript`, `colorMode`                                                       | `toggleColorMode`                                                   |           |
+| `singleton-loader`    |                               | `singleton()`                    |                                                                                      |                                                                     |           |
+| `web3-forms`          | `web3Forms()`                 |                                  | `Web3FormsKeyInput`, `web3FormsKey`                                                  | `web3FormsKey`                                                      |           |
 
 `eslint-config` is the exception: it is not an Astro package, and exports `astroConfig()` from its root.
 
@@ -225,7 +225,7 @@ The layout takes its wording either way and stacks sections:
 ```astro
 ---
 import type { PageLayoutProps } from "@sycamore/handyman/server";
-import { getPageText, PageHeader } from "@sycamore/handyman/server";
+import { unpackPageLayoutProps, PageHeader } from "@sycamore/handyman/server";
 
 import { CtaSection, TrustSection } from "../config/variants";
 import Layout from "./layout.astro";
@@ -235,7 +235,7 @@ type Props = PageLayoutProps<{
   heading: string;
   intro: string;
 }>;
-const text = getPageText(Astro.props);
+const text = unpackPageLayoutProps(Astro.props);
 ---
 
 <Layout title={text.title}>

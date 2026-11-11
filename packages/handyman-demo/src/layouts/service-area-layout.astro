@@ -6,10 +6,10 @@
 import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
   getLocalizedEntry,
-  getPageText,
   getUi,
   GuaranteesSection,
   PageHeader,
+  unpackPageLayoutProps,
   ZipCodesSection,
 } from "@sycamore/handyman/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -31,20 +31,20 @@ type Props = PageLayoutProps<{
 const locale = Astro.currentLocale!;
 const area = await getLocalizedEntry(locale, "areas", Astro.params.slug!);
 const { name, zips, blurb } = area.data;
-const text = getPageText(Astro.props);
-const intro = blurb ?? text.intro;
+const props = unpackPageLayoutProps(Astro.props);
+const intro = blurb ?? props.intro;
 const ui = await getUi(locale);
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 ---
 
-<Layout title={text.title} description={`${text.description} ${intro}`}>
+<Layout title={props.title} description={`${props.description} ${intro}`}>
   <PageHeader
-    title={text.heading}
+    title={props.heading}
     intro={intro}
     crumbs={[{ label: ui.navServiceAreas, href: areasHref }, { label: name }]}
   />
   <ZipCodesSection zips={zips} />
-  <ServicesSection title={text.servicesTitle} featuredOnly />
+  <ServicesSection title={props.servicesTitle} featuredOnly />
   <ReviewsSection />
   <GuaranteesSection />
   <CtaSection />

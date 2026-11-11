@@ -2,9 +2,9 @@
 import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
   FinancingSection,
-  getPageText,
   PageHeader,
   ProcessSection,
+  unpackPageLayoutProps,
 } from "@sycamore/handyman/server";
 
 import { CtaSection, ServicesSection } from "../config/variants";
@@ -16,12 +16,12 @@ type Props = PageLayoutProps<{
   intro: string;
   sectionTitle: string;
 }>;
-const text = getPageText(Astro.props);
+const props = unpackPageLayoutProps(Astro.props);
 ---
 
-<Layout title={text.title} description={text.description}>
-  <PageHeader title={text.title} intro={text.intro} />
-  <ServicesSection title={text.sectionTitle} />
+<Layout title={props.title} description={props.description}>
+  <PageHeader title={props.title} intro={props.intro} />
+  <ServicesSection title={props.sectionTitle} />
   <FinancingSection />
   <ProcessSection />
   <CtaSection />

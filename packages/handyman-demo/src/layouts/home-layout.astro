@@ -5,10 +5,10 @@ import {
   CouponsSection,
   FaqSection,
   FinancingSection,
-  getPageText,
   GuaranteesSection,
   MembershipSection,
   ProcessSection,
+  unpackPageLayoutProps,
 } from "@sycamore/handyman/server";
 
 import {
@@ -24,7 +24,7 @@ type Props = PageLayoutProps<{
   servicesTitle: string;
   servicesIntro: string;
 }>;
-const text = getPageText(Astro.props);
+const props = unpackPageLayoutProps(Astro.props);
 ---
 
 <Layout>
@@ -32,8 +32,8 @@ const text = getPageText(Astro.props);
   <TrustSection />
   <ServicesSection
     featuredOnly
-    title={text.servicesTitle}
-    intro={text.servicesIntro}
+    title={props.servicesTitle}
+    intro={props.servicesIntro}
   />
   <GuaranteesSection />
   <ReviewsSection />

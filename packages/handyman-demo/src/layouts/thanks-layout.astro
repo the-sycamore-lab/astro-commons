@@ -1,7 +1,10 @@
 ---
 /** Where the quote form lands after Web3Forms emails the request. */
 import type { PageLayoutProps } from "@sycamore/handyman/server";
-import { getPageText, MessageSection } from "@sycamore/handyman/server";
+import {
+  MessageSection,
+  unpackPageLayoutProps,
+} from "@sycamore/handyman/server";
 
 import Layout from "./layout.astro";
 
@@ -10,12 +13,12 @@ type Props = PageLayoutProps<{
   heading: string;
   homeLink: string;
 }>;
-const text = getPageText(Astro.props);
+const props = unpackPageLayoutProps(Astro.props);
 ---
 
-<Layout title={text.title}>
+<Layout title={props.title}>
   <meta name="robots" content="noindex" slot="head" />
-  <MessageSection title={text.heading} homeLinkLabel={text.homeLink}>
+  <MessageSection title={props.heading} homeLinkLabel={props.homeLink}>
     <slot />
   </MessageSection>
 </Layout>
