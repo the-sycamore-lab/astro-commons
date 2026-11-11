@@ -17,9 +17,10 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore/color-mode`          | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config              |
 | `@sycamore/web3-forms`          | `web3-forms`          | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                  |
 | `@sycamore/singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                          |
+| `@sycamore/page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page           |
 | `@sycamore/eslint-config`       | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                                           |
 
-`handyman` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms` and `singleton-loader`. Those five are template-agnostic: they know nothing about `handyman` or each other, and can be used by any Astro site.
+`handyman` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader` and `page-layout`. Those six are template-agnostic: they know nothing about `handyman` or each other, and can be used by any Astro site.
 
 ## Getting started
 
@@ -78,7 +79,6 @@ packages/
         schemas.ts           the collections' data shapes and field docs
         packs/               the library's wording per language (en, es)
         queries.ts           getters over the collections: getCopy, getUi, listServices, listReviews, …
-        pages.ts             unpackPageLayoutProps, for a layout to read its page's wording
         company-values.ts    companyValues, the company facts for MDX page wording
         content.ts, server.ts   the folder's barrels, one per entry
       styles/
@@ -91,6 +91,7 @@ packages/
   color-mode/                template-agnostic
   web3-forms/                template-agnostic
   singleton-loader/          template-agnostic
+  page-layout/               template-agnostic
   eslint-config/             shared ESLint config
 nx.json                      task caching and dependencies
 project.json                 the root's own check and fix
@@ -112,14 +113,15 @@ An Astro package has no root `index.ts` export. It has up to five entries, one p
 
 Which package has which:
 
-| Package               | `/integration`                | `/content`                       | `/server`                                                                            | `/client`                                                           | `/styles` |
-| --------------------- | ----------------------------- | -------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | --------- |
-| `handyman`            | `handyman()`                  | `collections`, schemas           | Components, `catalog`, `defaults`, queries, `unpackPageLayoutProps`, `companyValues` | Only its children's                                                 | Yes       |
-| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile` | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths         | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
-| `component-variation` | `variantSwitcher()`           |                                  | `defineVariants`, `VariantSwitch`                                                    |                                                                     |           |
-| `color-mode`          | `colorModeConfig()`           |                                  | `ColorModeScript`, `colorMode`                                                       | `toggleColorMode`                                                   |           |
-| `singleton-loader`    |                               | `singleton()`                    |                                                                                      |                                                                     |           |
-| `web3-forms`          | `web3Forms()`                 |                                  | `Web3FormsKeyInput`, `web3FormsKey`                                                  | `web3FormsKey`                                                      |           |
+| Package               | `/integration`                | `/content`                       | `/server`                                                                    | `/client`                                                           | `/styles` |
+| --------------------- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
+| `handyman`            | `handyman()`                  | `collections`, schemas           | Components, `catalog`, `defaults`, queries, `companyValues`                  | Only its children's                                                 | Yes       |
+| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile` | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
+| `component-variation` | `variantSwitcher()`           |                                  | `defineVariants`, `VariantSwitch`                                            |                                                                     |           |
+| `color-mode`          | `colorModeConfig()`           |                                  | `ColorModeScript`, `colorMode`                                               | `toggleColorMode`                                                   |           |
+| `singleton-loader`    |                               | `singleton()`                    |                                                                              |                                                                     |           |
+| `page-layout`         |                               |                                  | `unpackPageLayoutProps`, `PageLayoutProps`                                   |                                                                     |           |
+| `web3-forms`          | `web3Forms()`                 |                                  | `Web3FormsKeyInput`, `web3FormsKey`                                          | `web3FormsKey`                                                      |           |
 
 `eslint-config` is the exception: it is not an Astro package, and exports `astroConfig()` from its root.
 
