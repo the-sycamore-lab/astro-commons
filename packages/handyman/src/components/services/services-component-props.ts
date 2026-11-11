@@ -1,4 +1,4 @@
-import type { ServicesQuery } from "../../content/queries";
+import type { ServicesQuery } from "../../content/server";
 
 export type ServicesComponentProps = ServicesQuery & {
   title?: string;

@@ -10,7 +10,7 @@
  */
 import { z } from "astro/zod";
 
-import { en } from "./packs/en";
+import { en } from "./packs";
 
 const address = z.object({
   street: z.string().optional(),
