@@ -9,4 +9,5 @@ export * from "./paths";
 export * from "@sycamore/color-mode/server";
 export * from "@sycamore/component-variation/server";
 export * from "@sycamore/i18n/server";
+export * from "@sycamore/page-layout/server";
 export * from "@sycamore/web3-forms/server";
