@@ -79,7 +79,6 @@ packages/
         schemas.ts           the collections' data shapes and field docs
         packs/               the library's wording per language (en, es)
         queries.ts           getters over the collections: getCopy, getUi, listServices, listReviews, …
-        company-values.ts    companyValues, the company facts for MDX page wording
         content.ts, server.ts   the folder's barrels, one per entry
       styles/
         index.css            "@sycamore/handyman/styles": Tailwind, daisyUI, base styles
@@ -115,7 +114,7 @@ Which package has which:
 
 | Package               | `/integration`                | `/content`                       | `/server`                                                                    | `/client`                                                           | `/styles` |
 | --------------------- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
-| `handyman`            | `handyman()`                  | `collections`, schemas           | Components, `catalog`, `defaults`, queries, `companyValues`                  | Only its children's                                                 | Yes       |
+| `handyman`            | `handyman()`                  | `collections`, schemas           | Components, `catalog`, `defaults`, queries                                   | Only its children's                                                 | Yes       |
 | `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile` | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
 | `component-variation` | `variantSwitcher()`           |                                  | `defineVariants`, `VariantSwitch`                                            |                                                                     |           |
 | `color-mode`          | `colorModeConfig()`           |                                  | `ColorModeScript`, `colorMode`                                               | `toggleColorMode`                                                   |           |
@@ -205,16 +204,19 @@ intro: Repairs, replacements and new installs for homes across the region.
 A page whose wording uses company facts or other values is an [MDX page](https://docs.astro.build/en/guides/integrations-guide/mdx/) that renders the same layout itself and passes the wording as props:
 
 ```mdx
-import { companyValues } from "@sycamore/handyman/server";
+import { getCompanyYearsInBusiness } from "@sycamore/handyman/server";
+import { getLocalizedEntry } from "@sycamore/handyman/server";
 
 import AboutLayout from "../layouts/about-layout.astro";
 
-export const company = await companyValues("en");
+export const entry = await getLocalizedEntry("en", "company", "company");
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("en");
 
 <AboutLayout
   title="About us"
   heading={`Family-owned since ${company.founded}`}
-  intro={`${company.years} years, ${company.technicians} plumbers, still answering the phone ourselves.`}
+  intro={`${years} years, ${company.stats.technicians} plumbers, still answering the phone ourselves.`}
 >
 
 Walt Brenner started {company.name} in {company.founded} with a single van…
@@ -248,7 +250,7 @@ const text = unpackPageLayoutProps(Astro.props);
 </Layout>
 ```
 
-- **Company facts.** `companyValues(locale)` gives `name`, `legalName`, `city`, `region`, `phone`, `email`, `founded`, `years`, `technicians`, `rating` and `reviewCount` from `company.yaml`, so numbers stay current. Reading a misspelled name, or a fact `company.yaml` leaves out, fails the build.
+- **Company facts.** Read the `company.yaml` entry with `getLocalizedEntry(locale, "company", "company")`, so numbers stay current: `company.name`, `company.contact.phone`, `company.stats.rating`, … Derived facts come from queries such as `getCompanyYearsInBusiness(locale)`. Nothing checks these names in MDX: a misspelled one, or a fact `company.yaml` leaves out, shows as `undefined` or fails the build.
 - **Types.** Nothing checks a page's frontmatter or props against `PageLayoutProps<…>`, so a missing field shows as empty.
 - **`[slug]` pages.** A service or service-area page is an MDX file, as only MDX pages can export `getStaticPaths`: `src/pages/services/[slug].mdx` exports `getStaticPaths = () => getServicePageStaticPaths("en")` (`getAreaPageStaticPaths` for areas). A service-area page gets its area as `props.area` (`props.area.name`, `props.area.county`, …) for its wording. The layouts read the entry themselves with `getLocalizedEntry(locale, "services", Astro.params.slug!)` (`"areas"` for areas).
 - **Imports in MDX pages.** Keep each `import` and `export` before the layout on one line: when one wraps, Astro adds a second `<meta charset>` in front of the page's `<html>`.

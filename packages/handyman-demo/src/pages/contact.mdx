@@ -1,12 +1,13 @@
-import { companyValues } from "@sycamore/handyman/server";
+import { getLocalizedEntry } from "@sycamore/handyman/server";
 
 import ContactLayout from "../layouts/contact-layout.astro";
 
-export const company = await companyValues("en");
+export const entry = await getLocalizedEntry("en", "company", "company");
+export const company = entry.data;
 
 <ContactLayout
   title="Contact & book service"
   heading="Book a plumber"
   intro="Call for the fastest response. Or send the form and dispatch will call you back to confirm a time."
-  description={`Call ${company.phone} or request a plumber online.`}
+  description={`Call ${company.contact.phone} or request a plumber online.`}
 />

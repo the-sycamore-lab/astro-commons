@@ -1,8 +1,9 @@
-import { companyValues } from "@sycamore/handyman/server";
+import { getLocalizedEntry } from "@sycamore/handyman/server";
 
 import FaqLayout from "../layouts/faq-layout.astro";
 
-export const company = await companyValues("en");
+export const entry = await getLocalizedEntry("en", "company", "company");
+export const company = entry.data;
 
 <FaqLayout
   title="Frequently asked questions"

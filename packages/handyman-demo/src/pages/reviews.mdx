@@ -1,12 +1,13 @@
-import { companyValues } from "@sycamore/handyman/server";
+import { getLocalizedEntry } from "@sycamore/handyman/server";
 
 import ReviewsLayout from "../layouts/reviews-layout.astro";
 
-export const company = await companyValues("en");
+export const entry = await getLocalizedEntry("en", "company", "company");
+export const company = entry.data;
 
 <ReviewsLayout
   title="Customer reviews"
-  description={`${company.rating}-star average from ${company.reviewCount} reviews.`}
-  intro={`${company.rating} stars from ${company.reviewCount} reviews. Here are some recent ones, unedited.`}
+  description={`${company.stats.rating.toLocaleString("en")}-star average from ${company.stats.reviewCount.toLocaleString("en")} reviews.`}
+  intro={`${company.stats.rating.toLocaleString("en")} stars from ${company.stats.reviewCount.toLocaleString("en")} reviews. Here are some recent ones, unedited.`}
   sectionTitle="Recent reviews"
 />

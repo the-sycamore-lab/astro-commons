@@ -1,16 +1,19 @@
-import { companyValues } from "@sycamore/handyman/server";
+import { getCompanyYearsInBusiness } from "@sycamore/handyman/server";
+import { getLocalizedEntry } from "@sycamore/handyman/server";
 import { getAreaPageStaticPaths } from "@sycamore/handyman/server";
 
 import ServiceAreaLayout from "../../layouts/service-area-layout.astro";
 
 export const getStaticPaths = () => getAreaPageStaticPaths("en");
 
-export const company = await companyValues("en");
+export const entry = await getLocalizedEntry("en", "company", "company");
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("en");
 
 <ServiceAreaLayout
-  title={`Plumber in ${props.area.name}, ${company.region}`}
+  title={`Plumber in ${props.area.name}, ${company.contact.address.region}`}
   heading={`Plumber in ${props.area.name}`}
-  intro={`${company.name} has served ${props.area.name} homeowners for ${company.years} years. Same-day appointments, flat-rate pricing and a licensed plumber on every call.`}
+  intro={`${company.name} has served ${props.area.name} homeowners for ${years} years. Same-day appointments, flat-rate pricing and a licensed plumber on every call.`}
   description={`Licensed plumbers serving ${props.area.name}, ${props.area.county} County.`}
   servicesTitle={`Plumbing services in ${props.area.name}`}
 />
