@@ -13,7 +13,6 @@ import {
 } from "@sycamore/i18n/server";
 import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import pupa from "pupa";
 
 import { getUi } from "../../content/server";
 
@@ -41,13 +40,17 @@ const action = web3FormsKey
   ? "https://api.web3forms.com/submit"
   : `mailto:${company.contact.email}`;
 const enctype = web3FormsKey ? undefined : "text/plain";
-const subject = pupa(emailUi.formEmailSubject, { name: company.name });
-const fromName = pupa(emailUi.formEmailFrom, { name: company.name });
+const subject = emailUi.formEmailSubject;
+const fromName = emailUi.formEmailFrom;
 // Web3Forms needs an absolute, same-domain URL; without `site` it shows its own page.
 const thanksUrl =
   Astro.site &&
   new URL(getRelativeLocaleUrl(locale, "/thanks"), Astro.site).href;
-const [callbackBefore, callbackAfter] = ui.formCallback.split("{phone}");
+// The phone number in the wording becomes a link. Wording from ui.yaml may leave it out.
+const [callbackBefore, callbackAfter] = ui.formCallback.split(
+  company.contact.phone,
+);
+const callbackHasPhone = callbackAfter !== undefined;
 const serviceSpan = compact ? "" : "sm:col-span-2";
 const detailsRows = compact ? 2 : 4;
 ---
@@ -195,9 +198,11 @@ const detailsRows = compact ? 2 : 4;
   </button>
   <p class="text-sm text-base-content/70">
     {callbackBefore}
-    <a class="link" href={company.contact.phoneHref}>
-      {company.contact.phone}
-    </a>
+    {callbackHasPhone && (
+      <a class="link" href={company.contact.phoneHref}>
+        {company.contact.phone}
+      </a>
+    )}
     {callbackAfter}
   </p>
 </form>

@@ -305,7 +305,7 @@ Requests then go straight to that inbox, and the visitor is sent to the client's
 
 ### Trade wording
 
-Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/en/copy.yaml`, which has trade-neutral defaults. `{city}` and `{name}` in it are filled in from `company.yaml`. Page-specific wording is in each page's Markdown or MDX file in `src/pages/`, and any section's `title` or `intro` prop overrides its default.
+Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/en/copy.yaml`, which has trade-neutral defaults. Its wording is used as written, so the company name or city is spelled out; the defaults fill them in from `company.yaml`. Page-specific wording is in each page's Markdown or MDX file in `src/pages/`, and any section's `title` or `intro` prop overrides its default.
 
 ### Switching variants
 

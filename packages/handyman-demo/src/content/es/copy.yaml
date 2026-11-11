@@ -1,18 +1,17 @@
 # yaml-language-server: $schema=../../../.astro/collections/copy.schema.json
 #
 # Spanish trade wording. Keys left out use the library's Spanish wording, not
-# ../en/copy.yaml. {city} and {name} come from company.yaml.
+# ../en/copy.yaml. The wording is used as written.
 heroFormTitle: Plomería bien hecha, con precio por adelantado, terminada hoy.
 heroFormRequestTitle: Solicite un plomero
 heroLiveryTitle: ¿Fuga, tapón o sin agua caliente? Un plomero con licencia puede llegar hoy mismo.
 heroPickerTitle: Díganos qué pasa. Le enviamos al plomero indicado.
-heroPickerPhotoAlt: Plomero de {name} en la puerta de un cliente
+heroPickerPhotoAlt: Plomero de Fairwater Plumbing en la puerta de un cliente
 ctaEmergencyTitle: ¿Agua donde no debe? Llame ahora.
 ctaSplitEmergencyBody: Tubería reventada, aguas negras que regresan o sin agua en absoluto.
 ctaSplitBookBody: Elija el horario que le convenga. Le confirmamos por mensaje y le enviamos una foto de su plomero antes de que llegue.
 staff: plomeros con licencia
-areasTitle: Plomeros en {city} y sus alrededores
-areasTitleNoCity: Plomeros en toda la zona
+areasTitle: Plomeros en Columbus y sus alrededores
 guaranteesIntro: Cada trabajo, cada plomero. Si no cumplimos una de estas promesas, avísenos y lo arreglamos.
 guaranteesPhotoAlt: Plomero colocando una lona protectora antes de empezar
 guaranteesPhotoBrief: Plomero con cubrezapatos colocando una lona protectora en una cocina

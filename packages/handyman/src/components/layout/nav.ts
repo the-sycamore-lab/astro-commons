@@ -24,7 +24,10 @@ export type NavItem = {
   path: string;
 };
 
-const standardPages: { label: keyof Ui; path: string }[] = [
+const standardPages: {
+  label: Extract<keyof Ui, `nav${string}`>;
+  path: string;
+}[] = [
   { label: "navServices", path: "/services" },
   { label: "navSpecials", path: "/specials" },
   { label: "navServiceAreas", path: "/service-areas" },

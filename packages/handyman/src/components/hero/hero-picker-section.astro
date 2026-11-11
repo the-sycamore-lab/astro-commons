@@ -10,7 +10,7 @@ import {
 } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { fill, getCopy, getUi } from "../../content/server";
+import { getCopy, getUi } from "../../content/server";
 import { Icon, Photo } from "../ui";
 
 interface Props {
@@ -26,7 +26,7 @@ const { title = copy.heroPickerTitle, image } = Astro.props;
 const services = (await getLocalizedCollection(locale, "services")).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const photoAlt = fill(copy.heroPickerPhotoAlt, company);
+const photoAlt = copy.heroPickerPhotoAlt;
 const contactHref = getRelativeLocaleUrl(locale, "/contact");
 ---
 

@@ -1,6 +1,6 @@
 import { astroConfig } from "@sycamore/eslint-config";
 
-export default astroConfig({
+const config = astroConfig({
   tsconfigRootDir: import.meta.dirname,
   tailwind: {
     cssConfigPath: "./src/styles/index.css",
@@ -20,3 +20,17 @@ export default astroConfig({
     ],
   },
 });
+
+export default [
+  ...config,
+  {
+    // A locale pack is one function holding a table of wording, so it's
+    // as long as the table and branches once per optional company fact.
+    name: "handyman/locale-packs",
+    files: ["src/content/packs/*.ts"],
+    rules: {
+      complexity: "off",
+      "max-lines-per-function": "off",
+    },
+  },
+];

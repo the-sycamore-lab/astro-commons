@@ -2,7 +2,6 @@
 /** Maintenance plan promo (e.g. "Care Club"). Toggle with membership.enabled in company.yaml, or leave membership out. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import pupa from "pupa";
 
 import { getCopy, getUi } from "../../content/server";
 import { Icon } from "../ui";
@@ -12,8 +11,7 @@ const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const membership = company.membership?.enabled ? company.membership : undefined;
-const joinLabel =
-  membership && pupa(ui.membershipJoin, { name: membership.name });
+const joinLabel = membership && ui.membershipJoin;
 const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
 ---
 

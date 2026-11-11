@@ -4,7 +4,6 @@
  * lettering on the side of a service van. Best when calls are the main goal.
  */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
-import pupa from "pupa";
 
 import {
   getCompanyYearsInBusiness,
@@ -26,23 +25,15 @@ const { title = copy.heroLiveryTitle } = Astro.props;
 const { rating, reviewCount } = company.stats ?? {};
 const city = company.contact.address?.city;
 const years = yearsInBusiness;
-const tenure = years
-  ? city
-    ? pupa(ui.yearsInCity, { years, city })
-    : pupa(ui.yearsInBusiness, { years })
-  : undefined;
+const tenure = years ? (city ? ui.yearsInCity : ui.yearsInBusiness) : undefined;
 const availability = company.emergency?.enabled
   ? ui.open247
   : ui.sameDayService;
-const callLabel = pupa(ui.callPhone, { phone: company.contact.phone });
+const callLabel = ui.callPhone;
 const showRating = rating != null;
 const ratingText =
   rating != null
-    ? [
-        rating.toLocaleString(locale),
-        reviewCount != null &&
-          pupa(ui.fromReviews, { count: reviewCount.toLocaleString(locale) }),
-      ]
+    ? [rating.toLocaleString(locale), reviewCount != null && ui.fromReviews]
         .filter(Boolean)
         .join(" ")
     : undefined;

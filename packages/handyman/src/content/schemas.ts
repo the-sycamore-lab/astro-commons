@@ -10,7 +10,8 @@
  */
 import { z } from "astro/zod";
 
-import { en } from "./packs";
+import type { LocalePack } from "./packs";
+import { en, samplePackContent } from "./packs";
 
 const address = z.object({
   street: z.string().optional(),
@@ -93,8 +94,8 @@ const step = z.object({ title: z.string(), body: z.string() });
  * Wording that depends on the trade. Lives in src/content/copy.yaml (and
  * src/content/<locale>/copy.yaml per extra locale). Every key can be left out:
  * the trade-neutral wording in the library's locale packs (./packs/) fills it
- * in. `{city}` and `{name}` are filled in from company.yaml. Keys ending in
- * `NoCity` are used when no city is set.
+ * in. The wording is used as written: company facts such as the name or city
+ * are spelled out.
  */
 export const copySchema = z.object({
   heroFormTitle: z.string().optional(),
@@ -114,7 +115,6 @@ export const copySchema = z.object({
   /** Plural noun phrase for the people on staff, e.g. "licensed plumbers". */
   staff: z.string().optional(),
   areasTitle: z.string().optional(),
-  areasTitleNoCity: z.string().optional(),
   guaranteesIntro: z.string().optional(),
   guaranteesPhotoAlt: z.string().optional(),
   guaranteesPhotoBrief: z.string().optional(),
@@ -126,16 +126,23 @@ export const copySchema = z.object({
 /**
  * Interface wording (labels, headings, button text) the library's components
  * use. Lives in src/content/ui.yaml (and src/content/<locale>/ui.yaml); most
- * sites leave it out. Each key's description shows its English wording.
- * Placeholders such as `{phone}` are filled in by the component.
+ * sites leave it out. Each key's description shows its English wording for a
+ * sample company. The wording is used as written, so company facts such as the
+ * phone number are spelled out. Wording built around a single service, review
+ * or team member can't be changed here.
  */
 export const uiSchema = z.object(
   Object.fromEntries(
-    Object.entries(en.ui).map(([key, wording]) => [
-      key,
-      z.string().optional().describe(wording),
-    ]),
-  ) as Record<keyof typeof en.ui, z.ZodOptional<z.ZodString>>,
+    Object.entries(en(samplePackContent).ui)
+      .filter(([, wording]) => typeof wording === "string")
+      .map(([key, wording]) => [
+        key,
+        z
+          .string()
+          .optional()
+          .describe(wording as string),
+      ]),
+  ) as Record<UiWordingKey, z.ZodOptional<z.ZodString>>,
 );
 
 /** Display order of service categories. Lives in src/content/services/categories.yaml. */
@@ -208,3 +215,10 @@ export type ReviewData = z.output<typeof reviewSchema>;
 export type FaqData = z.output<typeof faqSchema>;
 export type TeamData = z.output<typeof teamSchema>;
 export type SpecialData = z.output<typeof specialSchema>;
+
+type UiWordingKey = {
+  [Key in keyof LocalePack["ui"]]: LocalePack["ui"][Key] extends
+    string | undefined
+    ? Key
+    : never;
+}[keyof LocalePack["ui"]];

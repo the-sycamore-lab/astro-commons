@@ -4,7 +4,6 @@
  * Best when the client wants form leads (Gene Johnson pattern).
  */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
-import pupa from "pupa";
 
 import {
   getCompanyYearsInBusiness,
@@ -29,12 +28,9 @@ const showRating = rating != null;
 const ratingText =
   rating != null
     ? [
-        pupa(ui.ratedValue, { rating: rating.toLocaleString(locale) }),
-        reviewCount != null &&
-          pupa(ui.byNeighbors, {
-            count: reviewCount.toLocaleString(locale),
-          }),
-        reviewSource && pupa(ui.onSource, { source: reviewSource }),
+        ui.ratedValue,
+        reviewCount != null && ui.byNeighbors,
+        reviewSource && ui.onSource,
       ]
         .filter(Boolean)
         .join(" ")
@@ -42,10 +38,7 @@ const ratingText =
 const city = company.contact.address?.city;
 const years = yearsInBusiness;
 const points = [
-  years &&
-    (city
-      ? pupa(ui.yearsServingCity, { years, city })
-      : pupa(ui.yearsInBusiness, { years })),
+  years && (city ? ui.yearsServingCity : ui.yearsInBusiness),
   ui.licensedEmployees,
   company.guarantees?.[1]?.title,
 ].filter(Boolean);

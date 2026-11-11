@@ -9,7 +9,6 @@ import {
   getLocalizedEntry,
 } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import pupa from "pupa";
 
 import {
   getCompanyAddressLines,
@@ -49,9 +48,8 @@ const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
 const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const technicians = company.stats?.technicians;
 const facts = [
-  yearsInBusiness && pupa(ui.footerYears, { years: yearsInBusiness }),
-  technicians &&
-    pupa(ui.footerStaff, { count: technicians, staff: copy.staff }),
+  yearsInBusiness && ui.footerYears,
+  technicians && ui.footerStaff(copy.staff),
 ].filter(Boolean);
 const credentials = [
   company.credentials?.license,
@@ -60,9 +58,7 @@ const credentials = [
 const hours = company.hours ?? [];
 const taglineText = company.tagline ? `${company.tagline}. ` : undefined;
 const factsText =
-  facts.length > 0
-    ? pupa(ui.footerFacts, { facts: facts.join(", ") })
-    : undefined;
+  facts.length > 0 ? ui.footerFacts(facts.join(", ")) : undefined;
 const showIntro = Boolean(company.tagline) || facts.length > 0;
 const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;

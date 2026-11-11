@@ -1,7 +1,6 @@
 ---
 /** Small-screen menu. Uses <details> so it works without JavaScript. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
-import pupa from "pupa";
 
 import { getUi } from "../../content/server";
 import { Icon } from "../ui";
@@ -13,7 +12,7 @@ const {
 } = await getLocalizedEntry(locale, "company", "company");
 const ui = await getUi(locale);
 const nav = await getNav(locale);
-const callLabel = pupa(ui.callPhone, { phone: contact.phone });
+const callLabel = ui.callPhone;
 ---
 
 <details class="mobile-nav xl:hidden">
