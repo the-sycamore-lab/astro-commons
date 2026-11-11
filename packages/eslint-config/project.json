@@ -11,6 +11,10 @@
         "parallel": true,
         "commands": [
           {
+            "prefix": "types",
+            "command": "tsc --noEmit"
+          },
+          {
             "prefix": "lint",
             "command": "eslint ."
           },
