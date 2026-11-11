@@ -1,26 +1,23 @@
 ---
+import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
-  getFilledProps,
   getUi,
   PageHeader,
   ProseSection,
+  unpackPageLayoutProps,
 } from "@sycamore/handyman/server";
-import type { MarkdownLayoutProps } from "astro";
 
 import Layout from "./layout.astro";
 
-type Props = MarkdownLayoutProps<{ title: string }>;
+type Props = PageLayoutProps<{ title: string }>;
 const locale = Astro.currentLocale;
-const { frontmatter: text, compiledContent } = await getFilledProps(
-  Astro.props,
-  locale,
-);
+const props = unpackPageLayoutProps(Astro.props);
 const ui = await getUi(locale);
 ---
 
-<Layout title={text.title}>
-  <PageHeader title={text.title} crumbs={[{ label: ui.footerPrivacy }]} />
+<Layout title={props.title}>
+  <PageHeader title={props.title} crumbs={[{ label: ui.footerPrivacy }]} />
   <ProseSection>
-    <Fragment set:html={await compiledContent()} />
+    <slot />
   </ProseSection>
 </Layout>

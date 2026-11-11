@@ -1,0 +1,13 @@
+import { companyValues } from "@sycamore/handyman/server";
+
+import ServiceAreasLayout from "../../../layouts/service-areas-layout.astro";
+
+export const company = await companyValues("es");
+
+<ServiceAreasLayout
+  title="Zonas de servicio"
+  heading="Dónde trabajamos"
+  intro={`Nuestras camionetas salen de ${company.city} y recorren los condados vecinos todos los días.`}
+  description={`Ciudades y vecindarios que atiende ${company.name}.`}
+  sectionTitle="Ciudades que atendemos"
+/>

@@ -1,0 +1,12 @@
+import { companyValues } from "@sycamore/handyman/server";
+
+import ReviewsLayout from "../layouts/reviews-layout.astro";
+
+export const company = await companyValues("en");
+
+<ReviewsLayout
+  title="Customer reviews"
+  description={`${company.rating}-star average from ${company.reviewCount} reviews.`}
+  intro={`${company.rating} stars from ${company.reviewCount} reviews. Here are some recent ones, unedited.`}
+  sectionTitle="Recent reviews"
+/>

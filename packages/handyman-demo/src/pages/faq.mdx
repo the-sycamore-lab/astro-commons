@@ -1,0 +1,11 @@
+import { companyValues } from "@sycamore/handyman/server";
+
+import FaqLayout from "../layouts/faq-layout.astro";
+
+export const company = await companyValues("en");
+
+<FaqLayout
+  title="Frequently asked questions"
+  description={`Pricing, scheduling and warranty questions answered by ${company.name}.`}
+  sectionTitle="Pricing, scheduling and warranties"
+/>

@@ -1,0 +1,11 @@
+import { companyValues } from "@sycamore/handyman/server";
+
+import SpecialsLayout from "../layouts/specials-layout.astro";
+
+export const company = await companyValues("en");
+
+<SpecialsLayout
+  title="Specials & coupons"
+  intro="Mention the offer when you call or book online. One coupon per visit, not valid with other offers."
+  description={`Current plumbing coupons and offers from ${company.name}.`}
+/>

@@ -1,12 +1,16 @@
----
-layout: ../../../layouts/service-area-layout.astro
-title: Plomero en {area}, {region}
-heading: Plomero en {area}
-intro: "{name} atiende a los hogares de {area} desde hace {years} años. Citas el mismo día, precios fijos y un plomero con licencia en cada visita."
-description: "Plomeros con licencia en {area}, condado de {county}. {intro}"
-servicesTitle: Servicios de plomería en {area}
----
-
+import { companyValues } from "@sycamore/handyman/server";
 import { getAreaPageStaticPaths } from "@sycamore/handyman/server";
 
+import ServiceAreaLayout from "../../../layouts/service-area-layout.astro";
+
 export const getStaticPaths = () => getAreaPageStaticPaths("es");
+
+export const company = await companyValues("es");
+
+<ServiceAreaLayout
+  title={`Plomero en ${props.area.name}, ${company.region}`}
+  heading={`Plomero en ${props.area.name}`}
+  intro={`${company.name} atiende a los hogares de ${props.area.name} desde hace ${company.years} años. Citas el mismo día, precios fijos y un plomero con licencia en cada visita.`}
+  description={`Plomeros con licencia en ${props.area.name}, condado de ${props.area.county}.`}
+  servicesTitle={`Servicios de plomería en ${props.area.name}`}
+/>

@@ -1,0 +1,12 @@
+import { companyValues } from "@sycamore/handyman/server";
+
+import ServicesLayout from "../../layouts/services-layout.astro";
+
+export const company = await companyValues("en");
+
+<ServicesLayout
+  title="Plumbing services"
+  intro="Repairs, replacements and installs for homes across the area. Flat-rate prices, approved by you before we start."
+  description={`Every plumbing service ${company.name} offers, with starting prices.`}
+  sectionTitle="Everything we do"
+/>

@@ -1,17 +1,18 @@
 ---
-/** For each locale's service-areas/[slug].mdx: one page per area in areas.yaml. */
+/**
+ * For each locale's service-areas/[slug].mdx: one page per area in areas.yaml.
+ * An area's blurb replaces the page's intro, and either one ends the description.
+ */
+import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
-  getFilledProps,
   getLocalizedEntry,
   getUi,
   GuaranteesSection,
-  metaValues,
   PageHeader,
+  unpackPageLayoutProps,
   ZipCodesSection,
 } from "@sycamore/handyman/server";
-import type { MDXLayoutProps } from "astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import pupa from "pupa";
 
 import {
   CtaSection,
@@ -20,7 +21,7 @@ import {
 } from "../config/variants";
 import Layout from "./layout.astro";
 
-type Props = MDXLayoutProps<{
+type Props = PageLayoutProps<{
   title: string;
   heading: string;
   intro: string;
@@ -29,30 +30,21 @@ type Props = MDXLayoutProps<{
 }>;
 const locale = Astro.currentLocale!;
 const area = await getLocalizedEntry(locale, "areas", Astro.params.slug!);
-const { name, county, zips, blurb } = area.data;
-const values = { area: name, county };
-const intro =
-  blurb ??
-  pupa(Astro.props.frontmatter.intro, {
-    ...(await metaValues(locale)),
-    ...values,
-  });
-const { frontmatter: text } = await getFilledProps(Astro.props, locale, {
-  ...values,
-  intro,
-});
+const { name, zips, blurb } = area.data;
+const props = unpackPageLayoutProps(Astro.props);
+const intro = blurb ?? props.intro;
 const ui = await getUi(locale);
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 ---
 
-<Layout title={text.title} description={text.description}>
+<Layout title={props.title} description={`${props.description} ${intro}`}>
   <PageHeader
-    title={text.heading}
+    title={props.heading}
     intro={intro}
     crumbs={[{ label: ui.navServiceAreas, href: areasHref }, { label: name }]}
   />
   <ZipCodesSection zips={zips} />
-  <ServicesSection title={text.servicesTitle} featuredOnly />
+  <ServicesSection title={props.servicesTitle} featuredOnly />
   <ReviewsSection />
   <GuaranteesSection />
   <CtaSection />

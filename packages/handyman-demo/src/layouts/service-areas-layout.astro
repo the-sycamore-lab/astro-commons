@@ -1,29 +1,26 @@
 ---
+import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
   AreasListSection,
-  getFilledProps,
   PageHeader,
+  unpackPageLayoutProps,
 } from "@sycamore/handyman/server";
-import type { MarkdownLayoutProps } from "astro";
 
 import { CtaSection } from "../config/variants";
 import Layout from "./layout.astro";
 
-type Props = MarkdownLayoutProps<{
+type Props = PageLayoutProps<{
   title: string;
   heading: string;
   intro: string;
   description: string;
   sectionTitle: string;
 }>;
-const { frontmatter: text } = await getFilledProps(
-  Astro.props,
-  Astro.currentLocale,
-);
+const props = unpackPageLayoutProps(Astro.props);
 ---
 
-<Layout title={text.title} description={text.description}>
-  <PageHeader title={text.heading} intro={text.intro} />
-  <AreasListSection title={text.sectionTitle} />
+<Layout title={props.title} description={props.description}>
+  <PageHeader title={props.heading} intro={props.intro} />
+  <AreasListSection title={props.sectionTitle} />
   <CtaSection />
 </Layout>

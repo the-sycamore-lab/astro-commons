@@ -13,12 +13,15 @@ export async function getServicePageStaticPaths(
   );
 }
 
+/** Each page gets its area (name, county, blurb, …) as the `area` prop. */
 export async function getAreaPageStaticPaths(
   locale: string = defaultLocale,
 ): Promise<GetStaticPathsResult> {
-  return getStaticPathFromEntries(
-    await getLocalizedCollection(locale, "areas"),
-  );
+  const areas = await getLocalizedCollection(locale, "areas");
+  return areas.map((area) => ({
+    params: { slug: destructureLocalizedId(area.id).id },
+    props: { area: area.data },
+  }));
 }
 
 function getStaticPathFromEntries(
