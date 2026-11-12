@@ -81,6 +81,7 @@ packages/
         singleton-entry-ids.ts   singletonEntryIds: the entry id of each one-file collection
         collections.ts       every collection, with its loader and schema
         schemas.ts           the collections' data shapes and field docs
+        copy-schema.ts, ui-schema.ts   the shapes of copy.yaml and ui.yaml, grouped by area
         packs/               the library's wording per language (en, es)
         queries.ts           getters over the collections: getCopy, getUi, listServices, listReviews, …
         content.ts, server.ts   the folder's barrels, one per entry
@@ -193,7 +194,7 @@ A client project owns only these files:
 | `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                                    |
 | `public/`                                 | `favicon.svg`, and client photos in `images/`                                                                                 |
 
-Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts` and `es.ts`). Field docs live in `packages/handyman/src/content/schemas.ts`. To move `src/content`, pass `handyman({ i18n: { contentDir } })`.
+Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts` and `es.ts`). Field docs live in `packages/handyman/src/content/schemas.ts`, and in `copy-schema.ts` and `ui-schema.ts` beside it for the wording, whose keys are grouped by area (`hero.form.title`, `nav.links.services`): overriding one key keeps the defaults for the rest of its group. To move `src/content`, pass `handyman({ i18n: { contentDir } })`.
 
 ### Pages and layouts
 

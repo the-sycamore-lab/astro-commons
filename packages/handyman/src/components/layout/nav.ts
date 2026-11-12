@@ -1,7 +1,6 @@
 import { defaultLocale } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import type { Ui } from "../../content/content";
 import { getUi } from "../../content/server";
 
 /** Main navigation: the standard pages. */
@@ -10,7 +9,7 @@ export async function getNav(
 ): Promise<NavItem[]> {
   const ui = await getUi(locale);
   return standardPages.map((page) => ({
-    label: ui[page.label],
+    label: ui.nav.links[page.label],
     href: getRelativeLocaleUrl(locale, page.path),
     path: page.path,
   }));
@@ -25,14 +24,14 @@ export type NavItem = {
 };
 
 const standardPages: {
-  label: keyof Ui;
+  label: keyof Awaited<ReturnType<typeof getUi>>["nav"]["links"];
   path: string;
 }[] = [
-  { label: "navServices", path: "/services" },
-  { label: "navSpecials", path: "/specials" },
-  { label: "navServiceAreas", path: "/service-areas" },
-  { label: "navReviews", path: "/reviews" },
-  { label: "navAbout", path: "/about" },
-  { label: "navFaq", path: "/faq" },
-  { label: "navContact", path: "/contact" },
+  { label: "services", path: "/services" },
+  { label: "specials", path: "/specials" },
+  { label: "serviceAreas", path: "/service-areas" },
+  { label: "reviews", path: "/reviews" },
+  { label: "about", path: "/about" },
+  { label: "faq", path: "/faq" },
+  { label: "contact", path: "/contact" },
 ];

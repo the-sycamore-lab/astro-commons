@@ -15,11 +15,11 @@ const homeHref = getRelativeLocaleUrl(locale, "/");
 
 <nav
   class="breadcrumbs text-sm text-base-content/70"
-  aria-label={ui.navBreadcrumb}
+  aria-label={ui.nav.breadcrumb}
 >
   <ul>
     <li>
-      <a href={homeHref}>{ui.breadcrumbHome}</a>
+      <a href={homeHref}>{ui.nav.links.home}</a>
     </li>
     {items.map((item) => (
       <li>

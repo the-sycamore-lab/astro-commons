@@ -28,7 +28,7 @@ const { data: company } = await getLocalizedEntry(
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
-const { title = copy.heroFormTitle } = Astro.props;
+const { title = copy.hero.form.title } = Astro.props;
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const showRating = rating != null;
 const ratingText =
@@ -77,7 +77,11 @@ const emergency = company.emergency?.enabled ? company.emergency : undefined;
       </div>
     </div>
     <div class="rounded-box border border-base-300 bg-base-100 p-6 shadow-sm sm:p-8">
-      <QuoteForm compact id="hero-request" title={copy.heroFormRequestTitle} />
+      <QuoteForm
+        compact
+        id="hero-request"
+        title={copy.hero.form.requestTitle}
+      />
     </div>
   </div>
 </section>

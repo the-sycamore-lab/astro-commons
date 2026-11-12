@@ -26,7 +26,7 @@ const {
   collectionIds.serviceCategories,
   singletonEntryIds.serviceCategories,
 );
-const { title = copy.servicesCategoriesTitle, intro, ...query } = Astro.props;
+const { title = copy.services.categoriesTitle, intro, ...query } = Astro.props;
 const services = await listServices(query, locale);
 const servicesByCategory = new Map<
   string,

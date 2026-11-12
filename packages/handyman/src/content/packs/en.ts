@@ -20,85 +20,125 @@ export async function en(locale: string): Promise<LocalePack> {
   } = await getCompanyFacts(locale);
   return {
     copy: {
-      heroFormTitle: "Done right, priced up front, finished today.",
-      heroFormRequestTitle: "Request a visit",
-      heroLiveryTitle:
-        "Something broken? A licensed pro can be at your door today.",
-      heroPickerTitle: "Tell us what’s wrong. We’ll send the right person.",
-      heroPickerPhotoAlt: `${name} technician at a customer’s front door`,
-      heroPickerPhotoBrief:
-        "Technician in uniform at a customer's front door, van behind",
-      ctaEmergencyTitle: "Something urgent? Call now.",
-      ctaReadyTitle: "Ready when you are.",
-      ctaReadyBody: "Same-day appointments, Monday to Saturday.",
-      ctaSplitEmergencyBody: "Something broken that can’t wait until tomorrow.",
-      ctaSplitBookBody:
-        "Pick a time that suits you. We’ll confirm by text and send a photo of your technician before they arrive.",
+      hero: {
+        form: {
+          title: "Done right, priced up front, finished today.",
+          requestTitle: "Request a visit",
+        },
+        livery: {
+          title: "Something broken? A licensed pro can be at your door today.",
+        },
+        picker: {
+          title: "Tell us what’s wrong. We’ll send the right person.",
+          photoAlt: `${name} technician at a customer’s front door`,
+          photoBrief:
+            "Technician in uniform at a customer's front door, van behind",
+        },
+      },
+      cta: {
+        emergency: {
+          title: "Something urgent? Call now.",
+          readyTitle: "Ready when you are.",
+          readyBody: "Same-day appointments, Monday to Saturday.",
+        },
+        split: {
+          emergencyBody: "Something broken that can’t wait until tomorrow.",
+          bookBody:
+            "Pick a time that suits you. We’ll confirm by text and send a photo of your technician before they arrive.",
+        },
+      },
       staff: "licensed technicians",
-      areasTitle: city
-        ? `Serving ${city} and nearby`
-        : "Serving the whole area",
-      guaranteesIntro:
-        "Every job, every technician. If we don’t keep one of these, tell us and we’ll make it right.",
-      guaranteesPhotoAlt: "Technician laying a drop cloth before starting work",
-      guaranteesPhotoBrief:
-        "Technician in shoe covers laying a drop cloth indoors",
-      membershipBody:
-        "Catch small problems before they turn into big repairs. One yearly visit, and you skip the line whenever something goes wrong.",
-      processSteps: [
-        {
-          title: "Call or book online",
-          body: "A real person answers. We give you a two-hour arrival window.",
-        },
-        {
-          title: "We text when we’re on the way",
-          body: "With your technician’s name and photo, so you know who’s at the door.",
-        },
-        {
-          title: "You approve the price",
-          body: "Your technician diagnoses the problem and shows you options with flat-rate prices.",
-        },
-        {
-          title: "Fixed, cleaned up, guaranteed",
-          body: "We test the work, clean up, and back it with a written warranty.",
-        },
-      ],
-      servicesCategoriesTitle: "Our services",
+      areas: {
+        title: city ? `Serving ${city} and nearby` : "Serving the whole area",
+      },
+      guarantees: {
+        intro:
+          "Every job, every technician. If we don’t keep one of these, tell us and we’ll make it right.",
+        photoAlt: "Technician laying a drop cloth before starting work",
+        photoBrief: "Technician in shoe covers laying a drop cloth indoors",
+      },
+      membership: {
+        body: "Catch small problems before they turn into big repairs. One yearly visit, and you skip the line whenever something goes wrong.",
+      },
+      process: {
+        steps: [
+          {
+            title: "Call or book online",
+            body: "A real person answers. We give you a two-hour arrival window.",
+          },
+          {
+            title: "We text when we’re on the way",
+            body: "With your technician’s name and photo, so you know who’s at the door.",
+          },
+          {
+            title: "You approve the price",
+            body: "Your technician diagnoses the problem and shows you options with flat-rate prices.",
+          },
+          {
+            title: "Fixed, cleaned up, guaranteed",
+            body: "We test the work, clean up, and back it with a written warranty.",
+          },
+        ],
+      },
+      services: {
+        categoriesTitle: "Our services",
+      },
     },
     ui: {
-      navServices: "Services",
-      navSpecials: "Specials",
-      navServiceAreas: "Service areas",
-      navReviews: "Reviews",
-      navAbout: "About",
-      navFaq: "FAQ",
-      navContact: "Contact",
-      navMain: "Main",
-      navFooter: "Footer",
-      navBreadcrumb: "Breadcrumb",
-      navLanguage: "Language",
-      breadcrumbHome: "Home",
+      nav: {
+        links: {
+          services: "Services",
+          specials: "Specials",
+          serviceAreas: "Service areas",
+          reviews: "Reviews",
+          about: "About",
+          faq: "FAQ",
+          contact: "Contact",
+          home: "Home",
+        },
+        main: "Main",
+        footer: "Footer",
+        breadcrumb: "Breadcrumb",
+        language: "Language",
+      },
       skipToContent: "Skip to content",
       menu: "Menu",
       logoHome: `${name} home`,
       callPhone: `Call ${phone}`,
       bookOnline: "Book online",
       requestService: "Request service",
-      leaveReview: "Leave us a review",
+      reviews: {
+        leave: "Leave us a review",
+        grid: {
+          title: "What neighbors say",
+        },
+        spotlight: {
+          title: "Rated by the people we’ve worked for",
+        },
+        readMore: "Read more reviews",
+        readOn: `Read them on ${reviewSource || "Google"}`,
+        date: "on",
+      },
       switchToDark: "Switch to dark mode",
       switchToLight: "Switch to light mode",
       photoPlaceholder: "Photo:",
       starsLabel: "out of 5 stars",
-      seeAllSpecials: "See all specials",
-
-      footerYears: `${years} years`,
-      footerFacts: "one phone number.",
-      footerAllAreas: "All areas",
-      footerGetInTouch: "Get in touch",
-      footerRights: "All rights reserved.",
-      footerPrivacy: "Privacy",
-      footerSitemap: "Sitemap",
-
+      specials: {
+        seeAll: "See all specials",
+        title: "Current specials",
+        intro: "Mention the offer when you call or book. One per visit.",
+        expires: "Expires",
+        claim: "Claim by phone",
+      },
+      footer: {
+        years: `${years} years`,
+        facts: "one phone number.",
+        allAreas: "All areas",
+        getInTouch: "Get in touch",
+        rights: "All rights reserved.",
+        privacy: "Privacy",
+        sitemap: "Sitemap",
+      },
       ratedValue: `Rated ${rating}`,
       ratingAverage: `${rating} average`,
       byNeighbors: `by ${reviewCount} neighbors`,
@@ -112,90 +152,110 @@ export async function en(locale: string): Promise<LocalePack> {
       open247: "Open 24/7",
       sameDayService: "Same-day service",
       priceAgreed: "Price agreed before work starts",
-      pickerQuestion: "What do you need help with?",
-      pickerZip: "ZIP",
-      pickerNext: "Next",
-      pickerRatherTalk: "Rather talk?",
-
-      trustCredentials: "Credentials",
-      trustSince: `Since ${founded}, ${years} years`,
-      trustStars: `${rating} stars`,
-      ledgerFacts: "Company facts",
-      ledgerFounded: "Year founded",
-      ledgerJobs: "Jobs completed",
-      ledgerStaff: "on staff",
-      ledgerAverageOf: `Average of ${reviewCount} reviews`,
-      ledgerAverage: "Average rating",
-      ledgerMemberOf: `Member of ${affiliations}.`,
-      ledgerFamilyOwned: `Family-owned for ${years} years.`,
-
-      ctaEmergencyTitle: "It’s an emergency",
-      ctaWaitTitle: "It can wait a day or two",
-
-      servicesTitle: "What we fix",
-      servicesIndexTitle: "Services",
-      servicesSeeAll: "See all services",
-      priceFrom: "From",
-      priceStartingAt: "Starting at",
-      freeEstimate: "Free estimate",
-      serviceSigns: "Signs you need this",
-      serviceRelated: "Related services",
-      serviceAvailable247: "Available 24/7",
-      serviceBook: "Book this service",
-      servicePhotoBrief: "in progress",
-
-      areasIntro:
-        "Don’t see your town? Call us. If we can reach you within the hour, we’ll come.",
-      areasMapTitle: `Map of the ${name} service area`,
-      zipCodesCovered: "ZIP codes covered:",
-
-      contactCallOrText: "Call or text",
-      contactSendText: "Send a text",
-      contactHours: "Office hours",
-      contactShop: "Shop",
-      contactMapTitle: `Map to ${name}`,
-
-      specialsTitle: "Current specials",
-      specialsIntro: "Mention the offer when you call or book. One per visit.",
-      specialsExpires: "Expires",
-      specialsClaim: "Claim by phone",
-
-      faqTitle: "Questions we hear a lot",
-      faqAll: "All questions",
-      financingAsk: "Ask about financing",
-      guaranteesTitle: "Our promises, in writing",
-      membershipCancel: "Cancel any time.",
-      membershipJoin: `Join the ${membershipName}`,
-      processTitle: "How a service call works",
-      teamTitle: "The people you’ll talk to",
-      teamPortrait: "Portrait of",
-      teamSince: "since",
-
-      reviewsGridTitle: "What neighbors say",
-      reviewsSpotlightTitle: "Rated by the people we’ve worked for",
-      reviewsReadMore: "Read more reviews",
-      reviewsReadOn: `Read them on ${reviewSource || "Google"}`,
-      reviewDate: "on",
-
-      formName: "Full name",
-      formPhone: "Phone",
-      formEmail: "Email",
-      formAddress: "Street address",
-      formZip: "ZIP code",
-      formService: "What do you need?",
-      formSomethingElse: "Something else",
-      formDate: "Preferred date",
-      formWindow: "Time window",
-      formWindowAny: "Any time",
-      formWindowMorning: "Morning (8–12)",
-      formWindowAfternoon: "Afternoon (12–4)",
-      formWindowEvening: "Evening (4–7)",
-      formDetails: "Tell us what's going on",
-      formSmsConsent:
-        "Text me appointment updates and the technician's arrival time.",
-      formCallback: `We call back within 15 minutes during business hours. In an emergency, call ${phone}.`,
-      formEmailSubject: `New service request – ${name} website`,
-      formEmailFrom: `${name} website`,
+      hero: {
+        picker: {
+          question: "What do you need help with?",
+          zip: "ZIP",
+          next: "Next",
+          ratherTalk: "Rather talk?",
+        },
+      },
+      trust: {
+        credentials: "Credentials",
+        since: `Since ${founded}, ${years} years`,
+        stars: `${rating} stars`,
+      },
+      ledger: {
+        facts: "Company facts",
+        founded: "Year founded",
+        jobs: "Jobs completed",
+        staff: "on staff",
+        averageOf: `Average of ${reviewCount} reviews`,
+        average: "Average rating",
+        memberOf: `Member of ${affiliations}.`,
+        familyOwned: `Family-owned for ${years} years.`,
+      },
+      cta: {
+        split: {
+          emergencyTitle: "It’s an emergency",
+          waitTitle: "It can wait a day or two",
+        },
+      },
+      services: {
+        title: "What we fix",
+        indexTitle: "Services",
+        seeAll: "See all services",
+        priceFrom: "From",
+        priceStartingAt: "Starting at",
+        freeEstimate: "Free estimate",
+        detail: {
+          signs: "Signs you need this",
+          related: "Related services",
+          available247: "Available 24/7",
+          book: "Book this service",
+          photoBrief: "in progress",
+        },
+      },
+      areas: {
+        intro:
+          "Don’t see your town? Call us. If we can reach you within the hour, we’ll come.",
+        mapTitle: `Map of the ${name} service area`,
+        zipCodesCovered: "ZIP codes covered:",
+      },
+      contact: {
+        callOrText: "Call or text",
+        sendText: "Send a text",
+        hours: "Office hours",
+        shop: "Shop",
+        mapTitle: `Map to ${name}`,
+      },
+      faq: {
+        title: "Questions we hear a lot",
+        all: "All questions",
+      },
+      financing: {
+        ask: "Ask about financing",
+      },
+      guarantees: {
+        title: "Our promises, in writing",
+      },
+      membership: {
+        cancel: "Cancel any time.",
+        join: `Join the ${membershipName}`,
+      },
+      process: {
+        title: "How a service call works",
+      },
+      team: {
+        title: "The people you’ll talk to",
+        portrait: "Portrait of",
+        since: "since",
+      },
+      form: {
+        name: "Full name",
+        phone: "Phone",
+        email: "Email",
+        address: "Street address",
+        zip: "ZIP code",
+        service: "What do you need?",
+        somethingElse: "Something else",
+        date: "Preferred date",
+        window: {
+          label: "Time window",
+          any: "Any time",
+          morning: "Morning (8–12)",
+          afternoon: "Afternoon (12–4)",
+          evening: "Evening (4–7)",
+        },
+        details: "Tell us what's going on",
+        smsConsent:
+          "Text me appointment updates and the technician's arrival time.",
+        callback: `We call back within 15 minutes during business hours. In an emergency, call ${phone}.`,
+        notification: {
+          subject: `New service request – ${name} website`,
+          from: `${name} website`,
+        },
+      },
     },
   };
 }

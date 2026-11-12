@@ -19,11 +19,11 @@ const items = [
   insured && { icon: "check", text: insured },
   company.founded && {
     icon: "clock",
-    text: ui.trustSince,
+    text: ui.trust.since,
   },
   rating && {
     icon: "star",
-    text: [ui.trustStars, reviewCount && ui.reviewCount]
+    text: [ui.trust.stars, reviewCount && ui.reviewCount]
       .filter(Boolean)
       .join(", "),
   },
@@ -36,7 +36,7 @@ const hasAffiliations = affiliations.length > 0;
 {(hasItems || hasAffiliations) && (
   <section
     class="border-b border-base-300 bg-base-100"
-    aria-label={ui.trustCredentials}
+    aria-label={ui.trust.credentials}
   >
     {hasItems && (
       <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">

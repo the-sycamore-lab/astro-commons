@@ -10,7 +10,7 @@ interface Props {
 }
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
-const { class: className = "btn-outline", label = ui.leaveReview } =
+const { class: className = "btn-outline", label = ui.reviews.leave } =
   Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,

@@ -39,7 +39,7 @@ const financing = company.financing?.enabled ? company.financing : undefined;
         <p class="text-base-content/75">{financing.body}</p>
       </div>
       <a href={requestHref} class="btn btn-outline">
-        {ui.financingAsk}
+        {ui.financing.ask}
       </a>
     </div>
   </section>
@@ -102,7 +102,7 @@ Per-item values are added where the list is read:
 ---
 const team = (await getLocalizedCollection(locale, collectionIds.team)).map((member) => ({
   ...member.data,
-  roleSince: pupa(ui.teamSince, {
+  roleSince: pupa(ui.team.since, {
     role: member.data.role,
     year: member.data.since,
   }),
@@ -131,7 +131,7 @@ Common shapes: `hasX` / `showX` for conditions, `xHref` for links, `xLabel` for 
 
   ```ts
   const ui = await getUi(locale);
-  const { title = ui.faqTitle, homeOnly = false } = Astro.props;
+  const { title = ui.faq.title, homeOnly = false } = Astro.props;
   ```
 
 - **`title` and `intro`** are the props that override a section's default wording. Give a section them rather
@@ -193,7 +193,7 @@ Optional data that is missing removes the element, never leaves an empty shell.
   `{membership && (<section>…</section>)}`.
 - A list section checks its list: `const hasGuarantees = guarantees.length > 0;`.
 - A wrapping label goes with its value: build the whole string in frontmatter
-  (`const expiry = special.expires && pupa(ui.specialsExpires, { date: special.expires });`) and render
+  (`const expiry = special.expires && pupa(ui.specials.expires, { date: special.expires });`) and render
   `{expiry && <p>{expiry}</p>}`.
 - Say so in the doc comment ("Renders nothing when there are no specials"), because the caller places the
   component unconditionally.
@@ -244,7 +244,7 @@ When a script is needed:
 
 ## Accessibility
 
-- Every `<nav>` has an `aria-label` from the wording (`ui.navMain`, `ui.navFooter`); the current link has
+- Every `<nav>` has an `aria-label` from the wording (`ui.nav.main`, `ui.nav.footer`); the current link has
   `aria-current="page"`.
 - An icon-only control has an `aria-label` built from wording: `pupa(ui.callPhone, { phone })`. Decorative
   elements have `aria-hidden="true"`; `Icon` does this itself unless given a `label`.

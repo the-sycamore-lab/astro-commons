@@ -27,7 +27,7 @@ const { data: company } = await getLocalizedEntry(
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
-const { title = copy.heroLiveryTitle } = Astro.props;
+const { title = copy.hero.livery.title } = Astro.props;
 const { rating, reviewCount } = company.stats ?? {};
 const city = company.contact.address?.city;
 const years = yearsInBusiness;

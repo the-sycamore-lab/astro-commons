@@ -10,7 +10,7 @@ import type { ServicesComponentProps } from "./services-component-props";
 type Props = ServicesComponentProps;
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
-const { title = ui.servicesIndexTitle, intro, ...query } = Astro.props;
+const { title = ui.services.indexTitle, intro, ...query } = Astro.props;
 const services = (await listServices(query, locale)).map((service) => ({
   ...service.data,
   href: getRelativeLocaleUrl(
@@ -18,8 +18,8 @@ const services = (await listServices(query, locale)).map((service) => ({
     `/services/${destructureLocalizedId(service.id).id}`,
   ),
   priceLabel: service.data.priceFrom
-    ? `${ui.priceFrom} ${service.data.priceFrom}`
-    : ui.freeEstimate,
+    ? `${ui.services.priceFrom} ${service.data.priceFrom}`
+    : ui.services.freeEstimate,
 }));
 ---
 
