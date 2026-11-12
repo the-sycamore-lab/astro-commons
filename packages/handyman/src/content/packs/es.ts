@@ -1,19 +1,21 @@
-import type { LocalePack, PackContent } from "./index";
+import { getCompanyFacts } from "./company-facts";
+import type { LocalePack } from "./locale-pack";
 
 /** Spanish wording, addressing the visitor as "usted". */
-export function es({
-  name,
-  city,
-  phone,
-  years,
-  founded,
-  technicians,
-  rating,
-  reviewCount,
-  reviewSource,
-  affiliations,
-  membershipName,
-}: PackContent): LocalePack {
+export async function es(locale: string): Promise<LocalePack> {
+  const {
+    name,
+    city,
+    phone,
+    years,
+    founded,
+    technicians,
+    rating,
+    reviewCount,
+    reviewSource,
+    affiliations,
+    membershipName,
+  } = await getCompanyFacts(locale);
   return {
     copy: {
       heroFormTitle: "Bien hecho, con precio por adelantado, terminado hoy.",

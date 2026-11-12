@@ -1,25 +1,24 @@
-import type { PackContent } from "./index";
+import { getCompanyFacts } from "./company-facts";
+import type { LocalePack } from "./locale-pack";
 
 /**
- * English wording: the reference pack. Its `ui` wording that isn't a function
- * defines what src/content/<locale>/ui.yaml accepts, and every other pack must
- * have the same keys.
+ * English wording, for the company in the given locale: also the fallback for
+ * languages the library doesn't ship.
  */
-// The wording below is what defines LocalePack.
-// eslint-disable-next-line @typescript-eslint/explicit-function-return-type
-export function en({
-  name,
-  city,
-  phone,
-  years,
-  founded,
-  technicians,
-  rating,
-  reviewCount,
-  reviewSource,
-  affiliations,
-  membershipName,
-}: PackContent) {
+export async function en(locale: string): Promise<LocalePack> {
+  const {
+    name,
+    city,
+    phone,
+    years,
+    founded,
+    technicians,
+    rating,
+    reviewCount,
+    reviewSource,
+    affiliations,
+    membershipName,
+  } = await getCompanyFacts(locale);
   return {
     copy: {
       heroFormTitle: "Done right, priced up front, finished today.",

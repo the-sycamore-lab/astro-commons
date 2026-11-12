@@ -13,14 +13,14 @@ import {
 } from "@sycamore/i18n/server";
 import type { CollectionEntry } from "astro:content";
 
-import type { LocalePack, PackContent } from "./packs";
+import type { LocalePack } from "./packs";
 import { getPack } from "./packs";
 
 /** Trade wording: the locale's copy.yaml over the library's pack for that locale. */
 export async function getCopy(
   locale: string = defaultLocale,
 ): Promise<LocalePack["copy"]> {
-  const pack = getPack(locale, await getPackContent(locale));
+  const pack = await getPack(locale);
   const overrides = (await getLocalizedEntry(locale, "copy", "copy"))?.data;
   return { ...pack.copy, ...overrides };
 }
@@ -29,7 +29,7 @@ export async function getCopy(
 export async function getUi(
   locale: string = defaultLocale,
 ): Promise<LocalePack["ui"]> {
-  const pack = getPack(locale, await getPackContent(locale));
+  const pack = await getPack(locale);
   const overrides = (await getLocalizedEntry(locale, "ui", "ui"))?.data;
   return { ...pack.ui, ...overrides };
 }
@@ -90,27 +90,3 @@ export type ReviewsQuery = {
   limit?: number;
   featuredOnly?: boolean;
 };
-
-async function getPackContent(locale: string): Promise<PackContent> {
-  const { data: company } = await getLocalizedEntry(
-    locale,
-    "company",
-    "company",
-  );
-  const years = await getCompanyYearsInBusiness(locale);
-  const { rating, reviewCount, reviewSource, technicians } =
-    company.stats ?? {};
-  return {
-    name: company.name,
-    city: company.contact.address?.city,
-    phone: company.contact.phone,
-    years: years?.toString(),
-    founded: company.founded?.toString(),
-    technicians: technicians?.toString(),
-    rating: rating?.toLocaleString(locale),
-    reviewCount: reviewCount?.toLocaleString(locale),
-    reviewSource,
-    affiliations: company.affiliations?.join(", "),
-    membershipName: company.membership?.name,
-  };
-}

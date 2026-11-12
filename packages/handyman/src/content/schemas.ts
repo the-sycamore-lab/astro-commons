@@ -2,16 +2,13 @@
  * Data shapes for every collection the library reads. A child layer (e.g. a
  * plumbing library) or a client can `.extend()` these, and can change a
  * default with `.default()` so clients no longer have to fill a field in.
- * Copy and UI wording is the exception: its defaults live in the locale packs
- * in ./packs/, so they can differ per language.
+ * Copy and UI wording is the exception: its shapes are in ./wording-schemas.ts
+ * and its defaults in the locale packs in ./packs/, so they can differ per language.
  *
  * Optional fields (`.optional()`) can be left out; every element that shows
  * them is then left out too, along with any label or sentence built around them.
  */
 import { z } from "astro/zod";
-
-import type { LocalePack } from "./packs";
-import { en, samplePackContent } from "./packs";
 
 const address = z.object({
   street: z.string().optional(),
@@ -88,63 +85,6 @@ export const companySchema = z.object({
     .optional(),
 });
 
-const step = z.object({ title: z.string(), body: z.string() });
-
-/**
- * Wording that depends on the trade. Lives in src/content/copy.yaml (and
- * src/content/<locale>/copy.yaml per extra locale). Every key can be left out:
- * the trade-neutral wording in the library's locale packs (./packs/) fills it
- * in. The wording is used as written: company facts such as the name or city
- * are spelled out.
- */
-export const copySchema = z.object({
-  heroFormTitle: z.string().optional(),
-  heroFormRequestTitle: z.string().optional(),
-  heroLiveryTitle: z.string().optional(),
-  heroPickerTitle: z.string().optional(),
-  heroPickerPhotoAlt: z.string().optional(),
-  /** Describes the shot for the hero photo placeholder until a photo is set. */
-  heroPickerPhotoBrief: z.string().optional(),
-  ctaEmergencyTitle: z.string().optional(),
-  /** CtaEmergencySection's title when emergency service is off. */
-  ctaReadyTitle: z.string().optional(),
-  /** CtaEmergencySection's text when emergency service is off. */
-  ctaReadyBody: z.string().optional(),
-  ctaSplitEmergencyBody: z.string().optional(),
-  ctaSplitBookBody: z.string().optional(),
-  /** Plural noun phrase for the people on staff, e.g. "licensed plumbers". */
-  staff: z.string().optional(),
-  areasTitle: z.string().optional(),
-  guaranteesIntro: z.string().optional(),
-  guaranteesPhotoAlt: z.string().optional(),
-  guaranteesPhotoBrief: z.string().optional(),
-  membershipBody: z.string().optional(),
-  processSteps: z.array(step).optional(),
-  servicesCategoriesTitle: z.string().optional(),
-});
-
-/**
- * Interface wording (labels, headings, button text) the library's components
- * use. Lives in src/content/ui.yaml (and src/content/<locale>/ui.yaml); most
- * sites leave it out. Each key's description shows its English wording for a
- * sample company. The wording is used as written, so company facts such as the
- * phone number are spelled out. Wording built around a single service, review
- * or team member can't be changed here.
- */
-export const uiSchema = z.object(
-  Object.fromEntries(
-    Object.entries(en(samplePackContent).ui)
-      .filter(([, wording]) => typeof wording === "string")
-      .map(([key, wording]) => [
-        key,
-        z
-          .string()
-          .optional()
-          .describe(wording as string),
-      ]),
-  ) as Record<UiWordingKey, z.ZodOptional<z.ZodString>>,
-);
-
 /** Display order of service categories. Lives in src/content/services/categories.yaml. */
 export const serviceCategoriesSchema = z.object({
   /** Categories not listed sort last. */
@@ -206,8 +146,6 @@ export const specialSchema = z.object({
 });
 
 export type Company = z.output<typeof companySchema>;
-export type Copy = z.output<typeof copySchema>;
-export type Ui = z.output<typeof uiSchema>;
 export type ServiceCategories = z.output<typeof serviceCategoriesSchema>;
 export type ServiceData = z.output<typeof serviceSchema>;
 export type AreaData = z.output<typeof areaSchema>;
@@ -215,10 +153,3 @@ export type ReviewData = z.output<typeof reviewSchema>;
 export type FaqData = z.output<typeof faqSchema>;
 export type TeamData = z.output<typeof teamSchema>;
 export type SpecialData = z.output<typeof specialSchema>;
-
-type UiWordingKey = {
-  [Key in keyof LocalePack["ui"]]: LocalePack["ui"][Key] extends
-    string | undefined
-    ? Key
-    : never;
-}[keyof LocalePack["ui"]];
