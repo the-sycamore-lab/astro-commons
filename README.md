@@ -96,7 +96,7 @@ packages/
 nx.json                      task caching and dependencies
 project.json                 the root's own check and fix
 cspell.json                  spell-check dictionary (English and Spanish)
-.claude/rules/               conventions for .astro files
+.claude/skills/astro-conventions/   conventions for the Astro packages and client projects
 ```
 
 ### Package entries
