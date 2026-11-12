@@ -6,9 +6,8 @@ import {
   getLocalizedEntry,
 } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import pupa from "pupa";
 
-import { fill, getCopy, getUi } from "../../content/server";
+import { getCopy, getUi } from "../../content/server";
 import { Icon, SectionHeading } from "../ui";
 
 interface Props {
@@ -20,15 +19,9 @@ const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
-const city = company.contact.address?.city;
-const {
-  title = city
-    ? fill(copy.areasTitle, company)
-    : fill(copy.areasTitleNoCity, company),
-  showMap: showMapProp = true,
-} = Astro.props;
+const { title = copy.areasTitle, showMap: showMapProp = true } = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
-const mapTitle = pupa(ui.areasMapTitle, { name: company.name });
+const mapTitle = ui.areasMapTitle;
 const areas = (await getLocalizedCollection(locale, "areas")).map((area) => ({
   name: area.data.name,
   href: getRelativeLocaleUrl(

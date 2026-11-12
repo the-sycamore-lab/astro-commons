@@ -1,6 +1,4 @@
 ---
-import pupa from "pupa";
-
 import { getUi } from "../../content/server";
 
 interface Props {
@@ -11,7 +9,7 @@ const { rating, class: className = "" } = Astro.props;
 const locale = Astro.currentLocale;
 const ui = await getUi(locale);
 const filledStarCount = Math.round(rating);
-const label = pupa(ui.starsLabel, { rating: rating.toLocaleString(locale) });
+const label = `${rating.toLocaleString(locale)} ${ui.starsLabel}`;
 const starFills = [1, 2, 3, 4, 5].map((position) =>
   position <= filledStarCount ? "currentColor" : "none",
 );

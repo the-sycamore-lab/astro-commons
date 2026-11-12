@@ -4,7 +4,6 @@ import {
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore/i18n/server";
-import pupa from "pupa";
 
 import { getUi } from "../../content/server";
 import { SectionHeading } from "../ui";
@@ -24,8 +23,7 @@ const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
   (special) => ({
     ...special.data,
     expiry:
-      special.data.expires &&
-      pupa(ui.specialsExpires, { date: special.data.expires }),
+      special.data.expires && `${ui.specialsExpires} ${special.data.expires}`,
   }),
 );
 ---

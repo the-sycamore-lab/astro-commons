@@ -1,19 +1,18 @@
 # yaml-language-server: $schema=../../../.astro/collections/copy.schema.json
 #
 # Wording that depends on the trade. Every key has a trade-neutral default and
-# can be left out. {city} and {name} come from company.yaml. Field docs:
+# can be left out. The wording is used as written. Field docs:
 # src/content/schemas.ts in @sycamore/handyman.
 heroFormTitle: Plumbing done right, priced up front, finished today.
 heroFormRequestTitle: Request a plumber
 heroLiveryTitle: Leak, clog or no hot water? A licensed plumber can be at your door today.
 heroPickerTitle: Tell us what’s wrong. We’ll send the right plumber.
-heroPickerPhotoAlt: "{name} plumber at a customer’s front door"
+heroPickerPhotoAlt: Fairwater Plumbing plumber at a customer’s front door
 ctaEmergencyTitle: Water where it shouldn’t be? Call now.
 ctaSplitEmergencyBody: Burst pipe, sewage backup or no water at all.
 ctaSplitBookBody: Pick a time that suits you. We’ll confirm by text and send a photo of your plumber before they arrive.
 staff: licensed plumbers
-areasTitle: Plumbers across {city} and nearby
-areasTitleNoCity: Plumbers across the area
+areasTitle: Plumbers across Columbus and nearby
 guaranteesIntro: Every job, every plumber. If we don’t keep one of these, tell us and we’ll make it right.
 guaranteesPhotoAlt: Plumber laying a drop cloth before starting work
 guaranteesPhotoBrief: Plumber in shoe covers laying a drop cloth in a kitchen

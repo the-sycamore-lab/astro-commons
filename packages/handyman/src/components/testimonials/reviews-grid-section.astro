@@ -2,7 +2,6 @@
 /** Reviews variant: masonry-style wall of review cards with source and service. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import pupa from "pupa";
 
 import { getUi, listReviews } from "../../content/server";
 import { SectionHeading, Stars } from "../ui";
@@ -18,30 +17,23 @@ const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const reviews = (await listReviews(query, locale)).map((review) => ({
   ...review.data,
   servicePrefix: review.data.service && `${review.data.service}, `,
-  dateLine: pupa(ui.reviewDate, {
-    date: review.data.date.toLocaleDateString(locale, {
-      month: "long",
-      year: "numeric",
-    }),
-    source: review.data.source,
-  }),
+  dateLine: `${review.data.date.toLocaleDateString(locale, {
+    month: "long",
+    year: "numeric",
+  })} ${ui.reviewDate} ${review.data.source}`,
 }));
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const intro =
-  rating != null
-    ? summarizeRating(rating, reviewCount, reviewSource)
-    : undefined;
+  rating != null ? summarizeRating(reviewCount, reviewSource) : undefined;
 
 function summarizeRating(
-  rating: number,
   reviewCount: number | undefined,
   reviewSource: string | undefined,
 ): string {
   const parts = [
-    pupa(ui.ratingAverage, { rating: rating.toLocaleString(locale) }),
-    reviewCount != null &&
-      pupa(ui.fromReviews, { count: reviewCount.toLocaleString(locale) }),
-    reviewSource && pupa(ui.onSource, { source: reviewSource }),
+    ui.ratingAverage,
+    reviewCount != null && ui.fromReviews,
+    reviewSource && ui.onSource,
   ];
   return `${parts.filter(Boolean).join(" ")}.`;
 }

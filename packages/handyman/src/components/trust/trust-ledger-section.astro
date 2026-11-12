@@ -1,7 +1,6 @@
 ---
 /** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
-import pupa from "pupa";
 
 import {
   getCompanyYearsInBusiness,
@@ -25,23 +24,18 @@ const figures = [
   jobsCompleted && { value: jobsCompleted, label: ui.ledgerJobs },
   technicians && {
     value: String(technicians),
-    label: capitalize(pupa(ui.ledgerStaff, { staff: copy.staff })),
+    label: capitalize(`${copy.staff} ${ui.ledgerStaff}`),
   },
   rating && {
     value: `${rating.toLocaleString(locale)}/5`,
-    label: reviewCount
-      ? pupa(ui.ledgerAverageOf, {
-          count: reviewCount.toLocaleString(locale),
-        })
-      : ui.ledgerAverage,
+    label: reviewCount ? ui.ledgerAverageOf : ui.ledgerAverage,
   },
 ].filter(Boolean) as { value: string; label: string }[];
 const facts = [
   license && `${license}.`,
   insured && `${insured}.`,
-  affiliations.length > 0 &&
-    pupa(ui.ledgerMemberOf, { affiliations: affiliations.join(", ") }),
-  yearsInBusiness && pupa(ui.ledgerFamilyOwned, { years: yearsInBusiness }),
+  affiliations.length > 0 && ui.ledgerMemberOf,
+  yearsInBusiness && ui.ledgerFamilyOwned,
 ].filter(Boolean);
 const hasFigures = figures.length > 0;
 const hasFacts = facts.length > 0;

@@ -34,7 +34,6 @@
     "@sycamore/web3-forms": "^0.1.0",
     "@tailwindcss/vite": "^4.3.3",
     "daisyui": "^5.7.50",
-    "pupa": "^3.3.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {

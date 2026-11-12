@@ -4,7 +4,6 @@
  * Common on established multi-truck plumbers (e.g. Len The Plumber, Lewis MacLean).
  */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
-import pupa from "pupa";
 
 import { getUi } from "../../content/server";
 import { BookButton, Icon, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
@@ -16,7 +15,7 @@ const {
   data: { contact },
 } = await getLocalizedEntry(locale, "company", "company");
 const ui = await getUi(locale);
-const callLabel = pupa(ui.callPhone, { phone: contact.phone });
+const callLabel = ui.callPhone;
 ---
 
 <header class="relative z-30 bg-base-100">

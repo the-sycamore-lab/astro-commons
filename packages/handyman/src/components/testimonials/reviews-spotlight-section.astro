@@ -1,7 +1,6 @@
 ---
 /** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
-import pupa from "pupa";
 
 import { getUi, listReviews } from "../../content/server";
 import { Stars } from "../ui";
@@ -21,16 +20,13 @@ const showRating = rating != null;
 const ratingLabel = rating != null ? rating.toLocaleString(locale) : undefined;
 const showReviewCount = reviewCount != null;
 const reviewCountLabel = [
-  reviewCount != null &&
-    pupa(ui.reviewCount, { count: reviewCount.toLocaleString(locale) }),
-  reviewSource && pupa(ui.onSource, { source: reviewSource }),
+  reviewCount != null && ui.reviewCount,
+  reviewSource && ui.onSource,
 ]
   .filter(Boolean)
   .join(" ");
 const googleUrl = company.social?.google;
-const readOnLabel = pupa(ui.reviewsReadOn, {
-  source: reviewSource ?? "Google",
-});
+const readOnLabel = ui.reviewsReadOn;
 ---
 
 <section class="section">

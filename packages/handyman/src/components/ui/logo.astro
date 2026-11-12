@@ -1,7 +1,6 @@
 ---
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import pupa from "pupa";
 
 import { getUi } from "../../content/server";
 interface Props {
@@ -12,7 +11,7 @@ const { class: className = "", inverse = false } = Astro.props;
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(locale, "company", "company");
 const ui = await getUi(locale);
-const homeLabel = pupa(ui.logoHome, { name: company.name });
+const homeLabel = ui.logoHome;
 const homeHref = getRelativeLocaleUrl(locale, "/");
 const markColors = inverse
   ? "bg-secondary text-secondary-content"

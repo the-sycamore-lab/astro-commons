@@ -16,15 +16,14 @@ import { defineCollection } from "astro:content";
 import {
   areaSchema,
   companySchema,
-  copySchema,
   faqSchema,
   reviewSchema,
   serviceCategoriesSchema,
   serviceSchema,
   specialSchema,
   teamSchema,
-  uiSchema,
 } from "./schemas";
+import { copySchema, uiSchema } from "./wording-schemas";
 
 export const collections = {
   company: defineCollection({

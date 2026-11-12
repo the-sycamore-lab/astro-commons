@@ -12,25 +12,26 @@ import {
   getLocalizedEntry,
 } from "@sycamore/i18n/server";
 import type { CollectionEntry } from "astro:content";
-import pupa from "pupa";
 
+import type { LocalePack } from "./packs";
 import { getPack } from "./packs";
-import type { Company, Copy, Ui } from "./schemas";
 
 /** Trade wording: the locale's copy.yaml over the library's pack for that locale. */
 export async function getCopy(
   locale: string = defaultLocale,
-): Promise<Required<Copy>> {
+): Promise<LocalePack["copy"]> {
+  const pack = await getPack(locale);
   const overrides = (await getLocalizedEntry(locale, "copy", "copy"))?.data;
-  return { ...getPack(locale).copy, ...overrides };
+  return { ...pack.copy, ...overrides };
 }
 
 /** Interface wording: the locale's ui.yaml over the library's pack for that locale. */
 export async function getUi(
   locale: string = defaultLocale,
-): Promise<Required<Ui>> {
+): Promise<LocalePack["ui"]> {
+  const pack = await getPack(locale);
   const overrides = (await getLocalizedEntry(locale, "ui", "ui"))?.data;
-  return { ...getPack(locale).ui, ...overrides };
+  return { ...pack.ui, ...overrides };
 }
 
 export async function getCompanyYearsInBusiness(
@@ -56,14 +57,6 @@ export async function getCompanyAddressLines(
       .filter(Boolean)
       .join(", "),
   ].filter(Boolean) as string[];
-}
-
-/** Fills `{city}` and `{name}` in a copy string from company.yaml. */
-export function fill(template: string, company: Company): string {
-  return pupa(template, {
-    city: company.contact.address?.city ?? "",
-    name: company.name,
-  });
 }
 
 export async function listServices(

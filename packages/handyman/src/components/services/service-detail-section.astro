@@ -8,7 +8,6 @@ import {
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import pupa from "pupa";
 
 import { getUi } from "../../content/server";
 import { QuoteForm } from "../forms";
@@ -35,7 +34,7 @@ const related = (await getLocalizedCollection(locale, "services"))
     ),
     title: other.data.title,
   }));
-const photoBrief = pupa(ui.servicePhotoBrief, { title: details.title });
+const photoBrief = `${details.title} ${ui.servicePhotoBrief}`;
 const hasSigns = details.signs.length > 0;
 const hasRelated = related.length > 0;
 const showEmergency = details.emergency && company.emergency?.enabled;
