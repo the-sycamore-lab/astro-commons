@@ -4,12 +4,24 @@
   "sourceRoot": "packages/eslint-config/src",
   "projectType": "library",
   "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/dist"],
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "tsc --project tsconfig.build.json"
+      }
+    },
     "check": {
       "executor": "nx:run-commands",
       "options": {
         "cwd": "{projectRoot}",
         "parallel": true,
         "commands": [
+          {
+            "prefix": "types",
+            "command": "tsc --noEmit"
+          },
           {
             "prefix": "lint",
             "command": "eslint ."

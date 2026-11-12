@@ -8,6 +8,9 @@
     "check": {
       "dependsOn": ["setup", "^build"],
       "cache": true
+    },
+    "fix": {
+      "dependsOn": ["^build"]
     }
   },
   "analytics": false

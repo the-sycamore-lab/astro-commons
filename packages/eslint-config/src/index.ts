@@ -1,22 +1,22 @@
 import path from "node:path";
 
+import type { Linter } from "eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
 import sycamore from "eslint-config-sycamore";
 import { configs as astroConfigs } from "eslint-plugin-astro";
+import type { PluginSettings } from "eslint-plugin-tailwindcss";
 import tailwind from "eslint-plugin-tailwindcss";
 import globals from "globals";
 
 /**
  * The ESLint config for a package or client project built with Astro.
  *
- * @param {object} options
- * @param {string} options.tsconfigRootDir The project's directory, `import.meta.dirname` in its eslint.config.js.
- * @param {object} [options.tailwind] For projects with Tailwind classes.
- * @param {string} options.tailwind.cssConfigPath The stylesheet that imports Tailwind, relative to the project.
- * @param {string[]} [options.tailwind.customClassnames] Classes the plugin can't see.
- * @returns {import("eslint").Linter.Config[]} The flat config to default-export.
+ * @returns The flat config to default-export.
  */
-export function astroConfig({ tsconfigRootDir, tailwind: tailwindOptions }) {
+export function astroConfig({
+  tsconfigRootDir,
+  tailwind: tailwindOptions,
+}: AstroConfigOptions): Linter.Config[] {
   return defineConfig(
     globalIgnores([
       "**/dist/",
@@ -50,7 +50,21 @@ export function astroConfig({ tsconfigRootDir, tailwind: tailwindOptions }) {
   );
 }
 
-const astroFiles = {
+export type AstroConfigOptions = {
+  /** The project's directory, `import.meta.dirname` in its eslint.config.ts. */
+  readonly tsconfigRootDir: string;
+  /** For projects with Tailwind classes. */
+  readonly tailwind?: TailwindOptions;
+};
+
+export type TailwindOptions = {
+  /** The stylesheet that imports Tailwind, relative to the project. */
+  readonly cssConfigPath: string;
+  /** Classes the plugin can't see. */
+  readonly customClassnames?: readonly string[];
+};
+
+const astroFiles: Linter.Config = {
   name: "project/astro-files",
   files: ["**/*.astro"],
   languageOptions: {
@@ -66,11 +80,7 @@ const barrelNames = ["index", "integration", "content", "server", "client"];
 // Files that can't be re-exported through a barrel.
 const assetExtensions = ["css", "svg", "png", "jpg", "jpeg", "webp", "avif"];
 
-/**
- * @param {string} tsconfigRootDir
- * @returns {import("eslint").Linter.Config} The import rules Astro projects need changed.
- */
-function astroConventions(tsconfigRootDir) {
+function astroConventions(tsconfigRootDir: string): Linter.Config {
   return {
     name: "project/astro-conventions",
     rules: {
@@ -102,11 +112,10 @@ function astroConventions(tsconfigRootDir) {
  * resolve packages from. Each one spells out the path to its folder, since a
  * leading `**` doesn't cross dot folders, as in a checkout under `.claude`.
  *
- * @param {string} projectDir
- * @returns {string[]} The globs, nearest folder first.
+ * @returns The globs, nearest folder first.
  */
-function installedPackagePatterns(projectDir) {
-  const patterns = [];
+function installedPackagePatterns(projectDir: string): string[] {
+  const patterns: string[] = [];
   let dir = path.resolve(projectDir);
   for (;;) {
     const nodeModules = path
@@ -121,7 +130,7 @@ function installedPackagePatterns(projectDir) {
   }
 }
 
-const configFiles = {
+const configFiles: Linter.Config = {
   name: "project/config-files",
   files: ["**/*.config.{js,mjs,cjs,ts,mts,cts}"],
   rules: {
@@ -130,27 +139,24 @@ const configFiles = {
   },
 };
 
-/**
- * @param {object} options
- * @param {string} options.cssConfigPath
- * @param {string[]} [options.customClassnames]
- * @returns {import("eslint").Linter.Config} The Tailwind block of the config.
- */
-function tailwindConfig({ cssConfigPath, customClassnames = [] }) {
+function tailwindConfig({
+  cssConfigPath,
+  customClassnames = [],
+}: TailwindOptions): Linter.Config {
+  const settings: PluginSettings = {
+    cssConfigPath,
+    attributes: ["class", "class:list", "@apply"],
+  };
+  // The plugin types its config with typescript-eslint's flat config type,
+  // as one config or an array of them; it is one that ESLint accepts.
+  const recommended = tailwind.configs.recommended as Linter.Config;
   return {
-    ...tailwind.configs.recommended,
+    ...recommended,
     name: "project/tailwind",
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,astro}"],
-    settings: {
-      tailwindcss:
-        /** @type {import("eslint-plugin-tailwindcss").PluginSettings} */
-        ({
-          cssConfigPath,
-          attributes: ["class", "class:list", "@apply"],
-        }),
-    },
+    settings: { tailwindcss: settings },
     rules: {
-      ...tailwind.configs.recommended.rules,
+      ...recommended.rules,
       // prettier-plugin-tailwindcss already sorts classes.
       "tailwindcss/classnames-order": "off",
       "tailwindcss/no-custom-classname": [

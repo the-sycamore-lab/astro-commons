@@ -49,10 +49,11 @@ npx nx lighthouse handyman-demo  # mobile and desktop Lighthouse audits, reports
 | `fix`        | All, and the root       | `eslint --fix` and `prettier --write`, in parallel                          |
 | `run`        | `handyman-demo`         | `astro dev --host`                                                          |
 | `build`      | `handyman-demo`         | `astro build`                                                               |
+| `build`      | `eslint-config`         | `tsc`, to compile the config to JavaScript and type declarations in `dist/` |
 | `preview`    | `handyman-demo`         | `astro preview --host`                                                      |
 | `lighthouse` | `handyman-demo`         | Builds, audits with Lighthouse CI for mobile then desktop, prints a summary |
 
-`check` and `build` run `setup` first, and Nx caches them, skipping them when their inputs haven't changed (`nx.json`). The root is itself an Nx project (`astro-commons`, in the root `project.json`) whose `check` and `fix` cover the files outside `packages/`. `eslint-config` has no Astro code, so its `check` skips `astro check`.
+`check` and `build` run `setup` first, and Nx caches them, skipping them when their inputs haven't changed (`nx.json`). The root is itself an Nx project (`astro-commons`, in the root `project.json`) whose `check` and `fix` cover the files outside `packages/`. `eslint-config` has no Astro code, so its `check` runs `tsc` instead of `astro check`.
 
 CI (`.github/workflows/verify-pr.yml`) runs `nx affected --target=check` against the pull request's base branch, inside the dev container.
 
@@ -122,7 +123,7 @@ Which package has which:
 | `page-layout`         |                               |                                  | `unpackPageLayoutProps`, `PageLayoutProps`                                   |                                                                     |           |
 | `web3-forms`          | `web3Forms()`                 |                                  | `Web3FormsKeyInput`, `web3FormsKey`                                          | `web3FormsKey`                                                      |           |
 
-`eslint-config` is the exception: it is not an Astro package, and exports `astroConfig()` from its root.
+`eslint-config` is the exception: it is not an Astro package, and exports `astroConfig()` from its root. Unlike the Astro packages, it is built: `build` compiles `src/` to JavaScript and type declarations in `dist/`, which is what it publishes. `check` and `fix` build it first in every package, since each one's `eslint.config.ts` imports it.
 
 A parent package re-exports each child's entry from its own entry of the same name (`@sycamore/handyman/server` re-exports `@sycamore/i18n/server`, …), so a client project only imports `@sycamore/handyman`. It takes each child integration's options under the child's name (`handyman({ i18n: { contentDir }, colorMode: { toggle } })`). A helper that works in several places, such as the entry id functions, is exported from every entry whose code needs it.
 
