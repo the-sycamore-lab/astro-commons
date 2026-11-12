@@ -35,8 +35,7 @@
             "command": "cspell --no-progress --unique ."
           }
         ]
-      },
-      "dependsOn": ["build"]
+      }
     },
     "fix": {
       "executor": "nx:run-commands",
@@ -53,8 +52,7 @@
             "command": "prettier --write --ignore-path ../../.prettierignore ."
           }
         ]
-      },
-      "dependsOn": ["build"]
+      }
     }
   }
 }
