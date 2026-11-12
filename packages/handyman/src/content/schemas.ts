@@ -8,15 +8,12 @@
  * Optional fields (`.optional()`) can be left out; every element that shows
  * them is then left out too, along with any label or sentence built around them.
  */
+import {
+  contactSchema,
+  hoursSchema,
+  socialSchema,
+} from "@sycamore/business-schemas/content";
 import { z } from "astro/zod";
-
-const address = z.object({
-  street: z.string().optional(),
-  city: z.string().optional(),
-  region: z.string().optional(),
-  postalCode: z.string().optional(),
-  country: z.string().optional(),
-});
 
 /** What is true about the business. Lives in src/content/company.yaml. */
 export const companySchema = z.object({
@@ -28,16 +25,8 @@ export const companySchema = z.object({
   /** schema.org LocalBusiness subtype, e.g. "Plumber", "Electrician", "RoofingContractor". */
   businessType: z.string().default("HomeAndConstructionBusiness"),
   logo: z.object({ text: z.string(), mark: z.string() }),
-  contact: z.object({
-    phone: z.string(),
-    phoneHref: z.string(),
-    email: z.string(),
-    sms: z.string().optional(),
-    whatsapp: z.string().optional(),
-    address: address.optional(),
-    mapEmbed: z.string().optional(),
-  }),
-  hours: z.array(z.object({ days: z.string(), time: z.string() })).optional(),
+  contact: contactSchema,
+  hours: hoursSchema.optional(),
   emergency: z
     .object({ enabled: z.boolean(), label: z.string(), note: z.string() })
     .optional(),
@@ -74,15 +63,7 @@ export const companySchema = z.object({
     .optional(),
   /** External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set it to show "Book online" buttons. */
   booking: z.object({ url: z.string().optional() }).prefault({}),
-  social: z
-    .object({
-      facebook: z.string().optional(),
-      instagram: z.string().optional(),
-      google: z.string().optional(),
-      yelp: z.string().optional(),
-      nextdoor: z.string().optional(),
-    })
-    .optional(),
+  social: socialSchema.optional(),
 });
 
 /** Display order of service categories. Lives in src/content/services/categories.yaml. */
