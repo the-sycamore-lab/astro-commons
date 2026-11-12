@@ -1,8 +1,12 @@
-import { getLocalizedEntry } from "@sycamore/handyman/server";
+import { collectionIds, getLocalizedEntry } from "@sycamore/handyman/server";
 
 import ServiceAreasLayout from "../../../layouts/service-areas-layout.astro";
 
-export const entry = await getLocalizedEntry("es", "company", "company");
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  "company",
+);
 export const company = entry.data;
 
 <ServiceAreasLayout

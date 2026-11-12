@@ -49,11 +49,11 @@ intro: Repairs, replacements and new installs for homes across the region.
 A page whose wording uses values from content is MDX, which renders the same layout itself:
 
 ```mdx
-import { getLocalizedEntry } from "<template>/server";
+import { collectionIds, getLocalizedEntry } from "<template>/server";
 
 import PrivacyLayout from "../layouts/privacy-layout.astro";
 
-export const entry = await getLocalizedEntry("en", "company", "company");
+export const entry = await getLocalizedEntry("en", collectionIds.company, "company");
 export const company = entry.data;
 
 <PrivacyLayout title="Privacy policy">
@@ -111,7 +111,7 @@ const props = unpackPageLayoutProps(Astro.props);
 - Common wording props: `title` (the `<title>`), `heading` (the `<h1>`), `intro`, `description` (meta).
 - Slot variants come from `../config`; single-style sections and UI blocks from the library.
 - A layout is shared by every locale: it holds no wording, and gets labels from the wording getter.
-- A `[slug]` layout reads its entry itself: `getLocalizedEntry(locale, "services", Astro.params.slug!)`.
+- A `[slug]` layout reads its entry itself: `getLocalizedEntry(locale, collectionIds.services, Astro.params.slug!)`.
 - A layout's body is a flat stack of sections. Markup beyond that belongs in a section.
 - A layout serving one kind of page says which in a doc comment
   (`/** For each locale's services/[slug].mdx: one page per service in services/. */`).

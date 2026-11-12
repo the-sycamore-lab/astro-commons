@@ -1,8 +1,12 @@
-import { getLocalizedEntry } from "@sycamore/handyman/server";
+import { collectionIds, getLocalizedEntry } from "@sycamore/handyman/server";
 
 import ContactLayout from "../../layouts/contact-layout.astro";
 
-export const entry = await getLocalizedEntry("es", "company", "company");
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  "company",
+);
 export const company = entry.data;
 
 <ContactLayout

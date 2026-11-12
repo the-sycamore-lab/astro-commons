@@ -3,7 +3,7 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getUi, listReviews } from "../../content/server";
+import { collectionIds, getUi, listReviews } from "../../content/server";
 import { SectionHeading, Stars } from "../ui";
 import type { ReviewsComponentProps } from "./reviews-component-props";
 
@@ -12,7 +12,11 @@ type Props = ReviewsComponentProps;
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.reviewsGridTitle, ...query } = Astro.props;
-const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  "company",
+);
 const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const reviews = (await listReviews(query, locale)).map((review) => ({
   ...review.data,

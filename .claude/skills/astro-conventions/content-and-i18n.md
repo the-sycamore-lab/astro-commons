@@ -31,8 +31,12 @@ All collections are defined in one module. In a template library that module is 
 | Entries with a body     | `services/*.md`                 | `localizedGlob({ base: "services", pattern: "**/*.md" })` |
 
 - Collection keys are camelCase plurals (`services`, `serviceCategories`). A one-file collection's entry id is
-  the file name, read as `getLocalizedEntry(locale, "company", "company")`. Without locales, load a one-thing
+  the file name, read as `getLocalizedEntry(locale, collectionIds.company, "company")`. Without locales, load a one-thing
   file with `singleton("src/content/company.yaml", "company")`.
+- Collection ids are constants. The module that defines the collections has a `collectionIds` object
+  (`collection-ids.ts`, exported from the content and server barrels) with one member per collection; the
+  collections are keyed by it (`[collectionIds.services]: defineCollection(…)`) and every read passes a member
+  (`collectionIds.services`), never the string `"services"`. A new collection adds its id there first.
 - Content is YAML and Markdown. A YAML file starts with its editor schema and a pointer to the field docs:
 
   ```yaml

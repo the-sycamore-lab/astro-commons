@@ -7,7 +7,7 @@ import {
 } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getCopy, getUi } from "../../content/server";
+import { collectionIds, getCopy, getUi } from "../../content/server";
 import { Icon, SectionHeading } from "../ui";
 
 interface Props {
@@ -16,19 +16,25 @@ interface Props {
 }
 
 const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  "company",
+);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 const { title = copy.areasTitle, showMap: showMapProp = true } = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
 const mapTitle = ui.areasMapTitle;
-const areas = (await getLocalizedCollection(locale, "areas")).map((area) => ({
-  name: area.data.name,
-  href: getRelativeLocaleUrl(
-    locale,
-    `/service-areas/${destructureLocalizedId(area.id).id}`,
-  ),
-}));
+const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
+  (area) => ({
+    name: area.data.name,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/service-areas/${destructureLocalizedId(area.id).id}`,
+    ),
+  }),
+);
 ---
 
 <section class="section">

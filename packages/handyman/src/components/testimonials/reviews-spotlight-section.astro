@@ -2,7 +2,7 @@
 /** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { getUi, listReviews } from "../../content/server";
+import { collectionIds, getUi, listReviews } from "../../content/server";
 import { Stars } from "../ui";
 import type { ReviewsComponentProps } from "./reviews-component-props";
 
@@ -11,7 +11,11 @@ type Props = ReviewsComponentProps;
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.reviewsSpotlightTitle, ...query } = Astro.props;
-const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  "company",
+);
 const reviews = await listReviews({ featuredOnly: true, ...query }, locale);
 const [leadReview, ...otherReviews] = reviews;
 const secondaryReviews = otherReviews.slice(0, 2);

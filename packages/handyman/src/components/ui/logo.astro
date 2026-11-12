@@ -2,14 +2,18 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getUi } from "../../content/server";
+import { collectionIds, getUi } from "../../content/server";
 interface Props {
   class?: string;
   inverse?: boolean;
 }
 const { class: className = "", inverse = false } = Astro.props;
 const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  "company",
+);
 const ui = await getUi(locale);
 const homeLabel = ui.logoHome;
 const homeHref = getRelativeLocaleUrl(locale, "/");

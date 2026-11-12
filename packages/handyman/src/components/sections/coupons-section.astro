@@ -5,7 +5,7 @@ import {
   getLocalizedEntry,
 } from "@sycamore/i18n/server";
 
-import { getUi } from "../../content/server";
+import { collectionIds, getUi } from "../../content/server";
 import { SectionHeading } from "../ui";
 
 interface Props {
@@ -17,8 +17,15 @@ interface Props {
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
 const { title = ui.specialsTitle, limit, showHeading = true } = Astro.props;
-const { data: company } = await getLocalizedEntry(locale, "company", "company");
-const allSpecials = await getLocalizedCollection(locale, "specials");
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  "company",
+);
+const allSpecials = await getLocalizedCollection(
+  locale,
+  collectionIds.specials,
+);
 const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
   (special) => ({
     ...special.data,

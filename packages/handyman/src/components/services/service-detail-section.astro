@@ -9,7 +9,7 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getUi } from "../../content/server";
+import { collectionIds, getUi } from "../../content/server";
 import { QuoteForm } from "../forms";
 import { Icon, Photo } from "../ui";
 
@@ -18,11 +18,15 @@ interface Props {
 }
 const { service } = Astro.props;
 const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  "company",
+);
 const ui = await getUi(locale);
 const { Content } = await render(service);
 const details = service.data;
-const related = (await getLocalizedCollection(locale, "services"))
+const related = (await getLocalizedCollection(locale, collectionIds.services))
   .filter(
     (other) =>
       other.data.category === details.category && other.id !== service.id,

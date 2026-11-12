@@ -6,6 +6,7 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
 import {
+  collectionIds,
   getCompanyYearsInBusiness,
   getCopy,
   getUi,
@@ -17,7 +18,11 @@ interface Props {
 }
 
 const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  "company",
+);
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
