@@ -77,6 +77,8 @@ packages/
         ui/                  building blocks: Icon, Photo, CallButton, SectionHeading, …
         variant-catalog.ts   the library's variant catalog and defaults
       content/
+        collection-ids.ts    collectionIds: every collection's id, to use instead of a string
+        singleton-entry-ids.ts   singletonEntryIds: the entry id of each one-file collection
         collections.ts       every collection, with its loader and schema
         schemas.ts           the collections' data shapes and field docs
         packs/               the library's wording per language (en, es)
@@ -115,16 +117,16 @@ An Astro package has no root `index.ts` export. It has up to five entries, one p
 
 Which package has which:
 
-| Package               | `/integration`                | `/content`                                                      | `/server`                                                                    | `/client`                                                           | `/styles` |
-| --------------------- | ----------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
-| `handyman`            | `handyman()`                  | `collections`, schemas                                          | Components, `catalog`, `defaults`, queries                                   | Only its children's                                                 | Yes       |
-| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile`                                | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
-| `component-variation` | `variantSwitcher()`           |                                                                 | `defineVariants`, `VariantSwitch`                                            |                                                                     |           |
-| `color-mode`          | `colorModeConfig()`           |                                                                 | `ColorModeScript`, `colorMode`                                               | `toggleColorMode`                                                   |           |
-| `singleton-loader`    |                               | `singleton()`                                                   |                                                                              |                                                                     |           |
-| `page-layout`         |                               |                                                                 | `unpackPageLayoutProps`, `PageLayoutProps`                                   |                                                                     |           |
-| `business-schemas`    |                               | `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |                                                                              |                                                                     |           |
-| `web3-forms`          | `web3Forms()`                 |                                                                 | `Web3FormsKeyInput`, `web3FormsKey`                                          | `web3FormsKey`                                                      |           |
+| Package               | `/integration`                | `/content`                                                      | `/server`                                                                        | `/client`                                                           | `/styles` |
+| --------------------- | ----------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
+| `handyman`            | `handyman()`                  | `collections`, `collectionIds`, `singletonEntryIds`, schemas    | Components, `catalog`, `defaults`, queries, `collectionIds`, `singletonEntryIds` | Only its children's                                                 | Yes       |
+| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile`                                | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths     | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
+| `component-variation` | `variantSwitcher()`           |                                                                 | `defineVariants`, `VariantSwitch`                                                |                                                                     |           |
+| `color-mode`          | `colorModeConfig()`           |                                                                 | `ColorModeScript`, `colorMode`                                                   | `toggleColorMode`                                                   |           |
+| `singleton-loader`    |                               | `singleton()`                                                   |                                                                                  |                                                                     |           |
+| `page-layout`         |                               |                                                                 | `unpackPageLayoutProps`, `PageLayoutProps`                                       |                                                                     |           |
+| `business-schemas`    |                               | `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |                                                                                  |                                                                     |           |
+| `web3-forms`          | `web3Forms()`                 |                                                                 | `Web3FormsKeyInput`, `web3FormsKey`                                              | `web3FormsKey`                                                      |           |
 
 `eslint-config` is the exception: it is not an Astro package, and exports `astroConfig()` from its root. Unlike the Astro packages, it is built: `build` compiles `src/` to JavaScript and type declarations in `dist/`, which is what it publishes. `check` and `fix` build it first in every package, since each one's `eslint.config.ts` imports it.
 
@@ -209,11 +211,19 @@ A page whose wording uses company facts or other values is an [MDX page](https:/
 
 ```mdx
 import { getCompanyYearsInBusiness } from "@sycamore/handyman/server";
-import { getLocalizedEntry } from "@sycamore/handyman/server";
+import {
+  collectionIds,
+  getLocalizedEntry,
+  singletonEntryIds,
+} from "@sycamore/handyman/server";
 
 import AboutLayout from "../layouts/about-layout.astro";
 
-export const entry = await getLocalizedEntry("en", "company", "company");
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("en");
 
@@ -254,9 +264,9 @@ const text = unpackPageLayoutProps(Astro.props);
 </Layout>
 ```
 
-- **Company facts.** Read the `company.yaml` entry with `getLocalizedEntry(locale, "company", "company")`, so numbers stay current: `company.name`, `company.contact.phone`, `company.stats.rating`, … Derived facts come from queries such as `getCompanyYearsInBusiness(locale)`. Nothing checks these names in MDX: a misspelled one, or a fact `company.yaml` leaves out, shows as `undefined` or fails the build.
+- **Company facts.** Read the `company.yaml` entry with `getLocalizedEntry(locale, collectionIds.company, singletonEntryIds.company)`, so numbers stay current: `company.name`, `company.contact.phone`, `company.stats.rating`, … Derived facts come from queries such as `getCompanyYearsInBusiness(locale)`. Nothing checks these names in MDX: a misspelled one, or a fact `company.yaml` leaves out, shows as `undefined` or fails the build.
 - **Types.** Nothing checks a page's frontmatter or props against `PageLayoutProps<…>`, so a missing field shows as empty.
-- **`[slug]` pages.** A service or service-area page is an MDX file, as only MDX pages can export `getStaticPaths`: `src/pages/services/[slug].mdx` exports `getStaticPaths = () => getServicePageStaticPaths("en")` (`getAreaPageStaticPaths` for areas). A service-area page gets its area as `props.area` (`props.area.name`, `props.area.county`, …) for its wording. The layouts read the entry themselves with `getLocalizedEntry(locale, "services", Astro.params.slug!)` (`"areas"` for areas).
+- **`[slug]` pages.** A service or service-area page is an MDX file, as only MDX pages can export `getStaticPaths`: `src/pages/services/[slug].mdx` exports `getStaticPaths = () => getServicePageStaticPaths("en")` (`getAreaPageStaticPaths` for areas). A service-area page gets its area as `props.area` (`props.area.name`, `props.area.county`, …) for its wording. The layouts read the entry themselves with `getLocalizedEntry(locale, collectionIds.services, Astro.params.slug!)` (`collectionIds.areas` for areas).
 - **Imports in MDX pages.** Keep each `import` and `export` before the layout on one line: when one wraps, Astro adds a second `<meta charset>` in front of the page's `<html>`.
 - **Deleting a page.** The nav, footer, "see all" links and promo bar always link to the standard pages (`/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq`, `/contact`), so deleting one leaves links that 404: remove or replace those sections too.
 - **No Tailwind in page files.** Wording that belongs to one page goes into the slot of a section that lays it out: `AboutUsSection` (with `AboutUsSectionHeader`) for the company story, `ProseSection` for long-form text such as the privacy policy, and `MessageSection` for the 404 and thanks pages. Links inside these slots are styled by the section. Keep classes in a client project for its own one-off components.
@@ -290,7 +300,7 @@ i18n: { defaultLocale: "en", locales: ["en", "es"] },
 
 - **Pages.** Each page has a file per language: `src/pages/about.md` for English at the site root, `src/pages/es/about.md` for Spanish under `/es/`. Layouts are shared by every language. Set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well, and move its files to `src/pages/en/`. The build fails if a page is missing from a language (the dev server only warns). `404.md` is English only, because Astro serves one 404 page for the whole site.
 - **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and each folder is complete: a language only shows the entries and fields in its own files. Nothing falls back to English, so `es/company.yaml` repeats the phone number, and an entry missing from `es/` doesn't exist in Spanish.
-- **Reading content.** Entry ids are `<locale>/<id>`. Read one with `getLocalizedEntry(locale, "services", "fixtures")`, read a collection with `getLocalizedCollection(locale, "services")`, use `destructureLocalizedId(entry.id).id` for an id in a URL, and get a page's locale from `Astro.currentLocale`.
+- **Reading content.** Entry ids are `<locale>/<id>`. Read one with `getLocalizedEntry(locale, collectionIds.services, "fixtures")`, read a collection with `getLocalizedCollection(locale, collectionIds.services)`, use `destructureLocalizedId(entry.id).id` for an id in a URL, and get a page's locale from `Astro.currentLocale`.
 - **Wording.** `copy.yaml` and `ui.yaml` are the one exception to complete folders: they fall back to the library's pack for that language (`getCopy(locale)`, `getUi(locale)`). The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman/src/content/packs/` or the client writes their own `ui.yaml` and `copy.yaml`.
 - **Links.** Use Astro's `getRelativeLocaleUrl(locale, "/services")` from `astro:i18n`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers link to the current page in the other languages (`LanguageSwitcher`). Both skip the 404 page.

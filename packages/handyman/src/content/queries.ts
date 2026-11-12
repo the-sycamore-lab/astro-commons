@@ -13,15 +13,19 @@ import {
 } from "@sycamore/i18n/server";
 import type { CollectionEntry } from "astro:content";
 
+import { collectionIds } from "./collection-ids";
 import type { LocalePack } from "./packs";
 import { getPack } from "./packs";
+import { singletonEntryIds } from "./singleton-entry-ids";
 
 /** Trade wording: the locale's copy.yaml over the library's pack for that locale. */
 export async function getCopy(
   locale: string = defaultLocale,
 ): Promise<LocalePack["copy"]> {
   const pack = await getPack(locale);
-  const overrides = (await getLocalizedEntry(locale, "copy", "copy"))?.data;
+  const overrides = (
+    await getLocalizedEntry(locale, collectionIds.copy, singletonEntryIds.copy)
+  )?.data;
   return { ...pack.copy, ...overrides };
 }
 
@@ -30,14 +34,22 @@ export async function getUi(
   locale: string = defaultLocale,
 ): Promise<LocalePack["ui"]> {
   const pack = await getPack(locale);
-  const overrides = (await getLocalizedEntry(locale, "ui", "ui"))?.data;
+  const overrides = (
+    await getLocalizedEntry(locale, collectionIds.ui, singletonEntryIds.ui)
+  )?.data;
   return { ...pack.ui, ...overrides };
 }
 
 export async function getCompanyYearsInBusiness(
   locale: string = defaultLocale,
 ): Promise<number | undefined> {
-  const company = (await getLocalizedEntry(locale, "company", "company"))?.data;
+  const company = (
+    await getLocalizedEntry(
+      locale,
+      collectionIds.company,
+      singletonEntryIds.company,
+    )
+  )?.data;
   return company?.founded
     ? new Date().getFullYear() - company.founded
     : undefined;
@@ -46,7 +58,13 @@ export async function getCompanyYearsInBusiness(
 export async function getCompanyAddressLines(
   locale: string = defaultLocale,
 ): Promise<string[]> {
-  const company = (await getLocalizedEntry(locale, "company", "company"))?.data;
+  const company = (
+    await getLocalizedEntry(
+      locale,
+      collectionIds.company,
+      singletonEntryIds.company,
+    )
+  )?.data;
   const address = company.contact.address ?? {};
   return [
     address.street,
@@ -62,10 +80,10 @@ export async function getCompanyAddressLines(
 export async function listServices(
   { featuredOnly = false, limit }: ServicesQuery = {},
   locale: string = defaultLocale,
-): Promise<CollectionEntry<"services">[]> {
-  let list = (await getLocalizedCollection(locale, "services")).sort(
-    (a, b) => a.data.order - b.data.order,
-  );
+): Promise<CollectionEntry<typeof collectionIds.services>[]> {
+  let list = (
+    await getLocalizedCollection(locale, collectionIds.services)
+  ).sort((a, b) => a.data.order - b.data.order);
   if (featuredOnly) list = list.filter((service) => service.data.featured);
   return limit ? list.slice(0, limit) : list;
 }
@@ -78,8 +96,8 @@ export type ServicesQuery = {
 export async function listReviews(
   { limit, featuredOnly = false }: ReviewsQuery = {},
   locale: string = defaultLocale,
-): Promise<CollectionEntry<"reviews">[]> {
-  let list = (await getLocalizedCollection(locale, "reviews")).sort(
+): Promise<CollectionEntry<typeof collectionIds.reviews>[]> {
+  let list = (await getLocalizedCollection(locale, collectionIds.reviews)).sort(
     (a, b) => +b.data.date - +a.data.date,
   );
   if (featuredOnly) list = list.filter((review) => review.data.featured);

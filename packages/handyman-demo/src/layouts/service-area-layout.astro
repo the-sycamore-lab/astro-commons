@@ -5,6 +5,7 @@
  */
 import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
+  collectionIds,
   getLocalizedEntry,
   getUi,
   GuaranteesSection,
@@ -25,7 +26,11 @@ type Props = PageLayoutProps<{
   servicesTitle: string;
 }>;
 const locale = Astro.currentLocale!;
-const area = await getLocalizedEntry(locale, "areas", Astro.params.slug!);
+const area = await getLocalizedEntry(
+  locale,
+  collectionIds.areas,
+  Astro.params.slug!,
+);
 const { name, zips, blurb } = area.data;
 const props = unpackPageLayoutProps(Astro.props);
 const intro = blurb ?? props.intro;

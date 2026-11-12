@@ -1,9 +1,17 @@
-import { getCompanyYearsInBusiness } from "@sycamore/handyman/server";
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore/handyman/server";
 import { getLocalizedEntry } from "@sycamore/handyman/server";
 
 import AboutLayout from "../../layouts/about-layout.astro";
 
-export const entry = await getLocalizedEntry("es", "company", "company");
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("es");
 

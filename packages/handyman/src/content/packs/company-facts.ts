@@ -1,5 +1,7 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
+import { collectionIds } from "../collection-ids";
+import { singletonEntryIds } from "../singleton-entry-ids";
 /**
  * A locale's company.yaml as it reads in a sentence, numbers already
  * formatted for the locale. A fact the company leaves out is "".
@@ -7,8 +9,8 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
   const { data: company } = await getLocalizedEntry(
     locale,
-    "company",
-    "company",
+    collectionIds.company,
+    singletonEntryIds.company,
   );
   const { rating, reviewCount, reviewSource } = company.stats ?? {};
   return {

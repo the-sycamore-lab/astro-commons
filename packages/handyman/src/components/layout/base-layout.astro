@@ -12,7 +12,7 @@ import { colorMode, ColorModeScript } from "@sycamore/color-mode/server";
 import { getLocalizedEntry, HreflangLinks } from "@sycamore/i18n/server";
 import { Font } from "astro:assets";
 
-import { getUi } from "../../content/server";
+import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
 
 interface Props {
   title?: string;
@@ -21,7 +21,11 @@ interface Props {
   bare?: boolean;
 }
 const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
 const ui = await getUi(locale);
 const { title, description = company.description, bare = false } = Astro.props;
 const fullTitle = title

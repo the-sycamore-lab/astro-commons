@@ -13,6 +13,7 @@
 import { localizedFile, localizedGlob } from "@sycamore/i18n/content";
 import { defineCollection } from "astro:content";
 
+import { collectionIds } from "./collection-ids";
 import {
   areaSchema,
   companySchema,
@@ -26,44 +27,44 @@ import {
 import { copySchema, uiSchema } from "./wording-schemas";
 
 export const collections = {
-  company: defineCollection({
+  [collectionIds.company]: defineCollection({
     loader: localizedGlob({ pattern: "company.yaml" }),
     schema: companySchema,
   }),
   // Wording falls back to the library's pack for the same locale.
-  copy: defineCollection({
+  [collectionIds.copy]: defineCollection({
     loader: localizedGlob({ pattern: "copy.yaml" }),
     schema: copySchema,
   }),
-  ui: defineCollection({
+  [collectionIds.ui]: defineCollection({
     loader: localizedGlob({ pattern: "ui.yaml" }),
     schema: uiSchema,
   }),
-  serviceCategories: defineCollection({
+  [collectionIds.serviceCategories]: defineCollection({
     loader: localizedGlob({ base: "services", pattern: "categories.yaml" }),
     schema: serviceCategoriesSchema,
   }),
-  services: defineCollection({
+  [collectionIds.services]: defineCollection({
     loader: localizedGlob({ base: "services", pattern: "**/*.md" }),
     schema: serviceSchema,
   }),
-  areas: defineCollection({
+  [collectionIds.areas]: defineCollection({
     loader: localizedFile("areas.yaml"),
     schema: areaSchema,
   }),
-  reviews: defineCollection({
+  [collectionIds.reviews]: defineCollection({
     loader: localizedFile("reviews.yaml"),
     schema: reviewSchema,
   }),
-  faqs: defineCollection({
+  [collectionIds.faqs]: defineCollection({
     loader: localizedFile("faqs.yaml"),
     schema: faqSchema,
   }),
-  team: defineCollection({
+  [collectionIds.team]: defineCollection({
     loader: localizedFile("team.yaml"),
     schema: teamSchema,
   }),
-  specials: defineCollection({
+  [collectionIds.specials]: defineCollection({
     loader: localizedFile("specials.yaml"),
     schema: specialSchema,
   }),

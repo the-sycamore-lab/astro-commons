@@ -5,11 +5,12 @@ import {
 } from "@sycamore/i18n/server";
 import type { GetStaticPathsResult } from "astro";
 
+import { collectionIds } from "./content/server";
 export async function getServicePageStaticPaths(
   locale: string = defaultLocale,
 ): Promise<GetStaticPathsResult> {
   return getStaticPathFromEntries(
-    await getLocalizedCollection(locale, "services"),
+    await getLocalizedCollection(locale, collectionIds.services),
   );
 }
 
@@ -17,7 +18,7 @@ export async function getServicePageStaticPaths(
 export async function getAreaPageStaticPaths(
   locale: string = defaultLocale,
 ): Promise<GetStaticPathsResult> {
-  const areas = await getLocalizedCollection(locale, "areas");
+  const areas = await getLocalizedCollection(locale, collectionIds.areas);
   return areas.map((area) => ({
     params: { slug: destructureLocalizedId(area.id).id },
     props: { area: area.data },

@@ -2,11 +2,20 @@
 /** Footer variant: one band with phone, nav and legal. For smaller outfits with few pages. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { getCompanyAddressLines, getUi } from "../../content/server";
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getUi,
+  singletonEntryIds,
+} from "../../content/server";
 import { Logo } from "../ui";
 import { getNav } from "./nav";
 const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(locale, "company", "company");
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
 const addressLines = await getCompanyAddressLines(locale);
 const ui = await getUi(locale);
 const nav = await getNav(locale);
