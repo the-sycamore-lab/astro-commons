@@ -1,7 +1,3 @@
-// An import can't load ambient types, and projects that type-check this
-// file from source don't include the declaration themselves.
-// eslint-disable-next-line @typescript-eslint/triple-slash-reference
-/// <reference path="./eslint-config-sycamore.d.ts" />
 import path from "node:path";
 
 import type { Linter } from "eslint";

@@ -1,5 +1,4 @@
-// eslint-config-sycamore ships no types. The reference to this file in
-// index.ts carries them into the projects that type-check it from source.
+// eslint-config-sycamore ships no types.
 declare module "eslint-config-sycamore" {
   import type { Linter } from "eslint";
 
