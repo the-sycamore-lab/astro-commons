@@ -10,7 +10,12 @@ import {
 } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getCopy, getUi } from "../../content/server";
+import {
+  collectionIds,
+  getCopy,
+  getUi,
+  singletonEntryIds,
+} from "../../content/server";
 import { Icon, Photo } from "../ui";
 
 interface Props {
@@ -22,7 +27,7 @@ const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
-  "company",
+  singletonEntryIds.company,
 );
 const copy = await getCopy(locale);
 const ui = await getUi(locale);

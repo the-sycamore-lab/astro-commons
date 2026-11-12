@@ -6,6 +6,7 @@ import {
   collectionIds,
   getCompanyAddressLines,
   getUi,
+  singletonEntryIds,
 } from "../../content/server";
 import { Logo } from "../ui";
 import { getNav } from "./nav";
@@ -13,7 +14,7 @@ const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
-  "company",
+  singletonEntryIds.company,
 );
 const addressLines = await getCompanyAddressLines(locale);
 const ui = await getUi(locale);

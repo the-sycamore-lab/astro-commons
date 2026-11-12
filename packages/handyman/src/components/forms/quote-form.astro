@@ -14,7 +14,7 @@ import {
 import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getUi } from "../../content/server";
+import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
 
 interface Props {
   compact?: boolean;
@@ -32,7 +32,7 @@ const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
-  "company",
+  singletonEntryIds.company,
 );
 const ui = await getUi(locale);
 // Request emails go to the business, so they're worded in its own language.

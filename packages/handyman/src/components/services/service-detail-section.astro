@@ -9,19 +9,19 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getUi } from "../../content/server";
+import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
 import { QuoteForm } from "../forms";
 import { Icon, Photo } from "../ui";
 
 interface Props {
-  service: CollectionEntry<"services">;
+  service: CollectionEntry<typeof collectionIds.services>;
 }
 const { service } = Astro.props;
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
-  "company",
+  singletonEntryIds.company,
 );
 const ui = await getUi(locale);
 const { Content } = await render(service);

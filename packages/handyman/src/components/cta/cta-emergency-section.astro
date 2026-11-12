@@ -2,7 +2,11 @@
 /** CTA variant: full-width emergency band with call and book buttons. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { collectionIds, getCopy } from "../../content/server";
+import {
+  collectionIds,
+  getCopy,
+  singletonEntryIds,
+} from "../../content/server";
 import { BookButton, CallButton } from "../ui";
 
 interface Props {
@@ -14,7 +18,7 @@ const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
-  "company",
+  singletonEntryIds.company,
 );
 const copy = await getCopy(locale);
 const emergency = company.emergency?.enabled ? company.emergency : undefined;

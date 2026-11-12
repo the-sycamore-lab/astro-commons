@@ -2,14 +2,18 @@
 /** Small-screen menu. Uses <details> so it works without JavaScript. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi } from "../../content/server";
+import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
 import { Icon } from "../ui";
 import { getNav } from "./nav";
 
 const locale = Astro.currentLocale!;
 const {
   data: { contact },
-} = await getLocalizedEntry(locale, collectionIds.company, "company");
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
 const ui = await getUi(locale);
 const nav = await getNav(locale);
 const callLabel = ui.callPhone;

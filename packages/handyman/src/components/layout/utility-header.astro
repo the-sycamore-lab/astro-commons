@@ -5,7 +5,7 @@
  */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi } from "../../content/server";
+import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
 import { BookButton, Icon, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
@@ -13,7 +13,11 @@ import NavLinks from "./nav-links.astro";
 const locale = Astro.currentLocale!;
 const {
   data: { contact },
-} = await getLocalizedEntry(locale, collectionIds.company, "company");
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
 const ui = await getUi(locale);
 const callLabel = ui.callPhone;
 ---

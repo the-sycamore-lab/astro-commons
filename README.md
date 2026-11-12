@@ -78,6 +78,7 @@ packages/
         variant-catalog.ts   the library's variant catalog and defaults
       content/
         collection-ids.ts    collectionIds: every collection's id, to use instead of a string
+        singleton-entry-ids.ts   singletonEntryIds: the entry id of each one-file collection
         collections.ts       every collection, with its loader and schema
         schemas.ts           the collections' data shapes and field docs
         packs/               the library's wording per language (en, es)
@@ -116,16 +117,16 @@ An Astro package has no root `index.ts` export. It has up to five entries, one p
 
 Which package has which:
 
-| Package               | `/integration`                | `/content`                                                      | `/server`                                                                    | `/client`                                                           | `/styles` |
-| --------------------- | ----------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
-| `handyman`            | `handyman()`                  | `collections`, `collectionIds`, schemas                         | Components, `catalog`, `defaults`, queries, `collectionIds`                  | Only its children's                                                 | Yes       |
-| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile`                                | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
-| `component-variation` | `variantSwitcher()`           |                                                                 | `defineVariants`, `VariantSwitch`                                            |                                                                     |           |
-| `color-mode`          | `colorModeConfig()`           |                                                                 | `ColorModeScript`, `colorMode`                                               | `toggleColorMode`                                                   |           |
-| `singleton-loader`    |                               | `singleton()`                                                   |                                                                              |                                                                     |           |
-| `page-layout`         |                               |                                                                 | `unpackPageLayoutProps`, `PageLayoutProps`                                   |                                                                     |           |
-| `business-schemas`    |                               | `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |                                                                              |                                                                     |           |
-| `web3-forms`          | `web3Forms()`                 |                                                                 | `Web3FormsKeyInput`, `web3FormsKey`                                          | `web3FormsKey`                                                      |           |
+| Package               | `/integration`                | `/content`                                                      | `/server`                                                                        | `/client`                                                           | `/styles` |
+| --------------------- | ----------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
+| `handyman`            | `handyman()`                  | `collections`, `collectionIds`, `singletonEntryIds`, schemas    | Components, `catalog`, `defaults`, queries, `collectionIds`, `singletonEntryIds` | Only its children's                                                 | Yes       |
+| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile`                                | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths     | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
+| `component-variation` | `variantSwitcher()`           |                                                                 | `defineVariants`, `VariantSwitch`                                                |                                                                     |           |
+| `color-mode`          | `colorModeConfig()`           |                                                                 | `ColorModeScript`, `colorMode`                                                   | `toggleColorMode`                                                   |           |
+| `singleton-loader`    |                               | `singleton()`                                                   |                                                                                  |                                                                     |           |
+| `page-layout`         |                               |                                                                 | `unpackPageLayoutProps`, `PageLayoutProps`                                       |                                                                     |           |
+| `business-schemas`    |                               | `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |                                                                                  |                                                                     |           |
+| `web3-forms`          | `web3Forms()`                 |                                                                 | `Web3FormsKeyInput`, `web3FormsKey`                                              | `web3FormsKey`                                                      |           |
 
 `eslint-config` is the exception: it is not an Astro package, and exports `astroConfig()` from its root. Unlike the Astro packages, it is built: `build` compiles `src/` to JavaScript and type declarations in `dist/`, which is what it publishes. `check` and `fix` build it first in every package, since each one's `eslint.config.ts` imports it.
 
@@ -210,14 +211,18 @@ A page whose wording uses company facts or other values is an [MDX page](https:/
 
 ```mdx
 import { getCompanyYearsInBusiness } from "@sycamore/handyman/server";
-import { collectionIds, getLocalizedEntry } from "@sycamore/handyman/server";
+import {
+  collectionIds,
+  getLocalizedEntry,
+  singletonEntryIds,
+} from "@sycamore/handyman/server";
 
 import AboutLayout from "../layouts/about-layout.astro";
 
 export const entry = await getLocalizedEntry(
   "en",
   collectionIds.company,
-  "company",
+  singletonEntryIds.company,
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("en");
@@ -259,7 +264,7 @@ const text = unpackPageLayoutProps(Astro.props);
 </Layout>
 ```
 
-- **Company facts.** Read the `company.yaml` entry with `getLocalizedEntry(locale, collectionIds.company, "company")`, so numbers stay current: `company.name`, `company.contact.phone`, `company.stats.rating`, … Derived facts come from queries such as `getCompanyYearsInBusiness(locale)`. Nothing checks these names in MDX: a misspelled one, or a fact `company.yaml` leaves out, shows as `undefined` or fails the build.
+- **Company facts.** Read the `company.yaml` entry with `getLocalizedEntry(locale, collectionIds.company, singletonEntryIds.company)`, so numbers stay current: `company.name`, `company.contact.phone`, `company.stats.rating`, … Derived facts come from queries such as `getCompanyYearsInBusiness(locale)`. Nothing checks these names in MDX: a misspelled one, or a fact `company.yaml` leaves out, shows as `undefined` or fails the build.
 - **Types.** Nothing checks a page's frontmatter or props against `PageLayoutProps<…>`, so a missing field shows as empty.
 - **`[slug]` pages.** A service or service-area page is an MDX file, as only MDX pages can export `getStaticPaths`: `src/pages/services/[slug].mdx` exports `getStaticPaths = () => getServicePageStaticPaths("en")` (`getAreaPageStaticPaths` for areas). A service-area page gets its area as `props.area` (`props.area.name`, `props.area.county`, …) for its wording. The layouts read the entry themselves with `getLocalizedEntry(locale, collectionIds.services, Astro.params.slug!)` (`collectionIds.areas` for areas).
 - **Imports in MDX pages.** Keep each `import` and `export` before the layout on one line: when one wraps, Astro adds a second `<meta charset>` in front of the page's `<html>`.

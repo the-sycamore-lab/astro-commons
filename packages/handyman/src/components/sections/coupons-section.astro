@@ -5,7 +5,7 @@ import {
   getLocalizedEntry,
 } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi } from "../../content/server";
+import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
 import { SectionHeading } from "../ui";
 
 interface Props {
@@ -20,7 +20,7 @@ const { title = ui.specialsTitle, limit, showHeading = true } = Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
-  "company",
+  singletonEntryIds.company,
 );
 const allSpecials = await getLocalizedCollection(
   locale,

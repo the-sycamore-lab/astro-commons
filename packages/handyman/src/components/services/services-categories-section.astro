@@ -7,7 +7,12 @@ import {
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getCopy, listServices } from "../../content/server";
+import {
+  collectionIds,
+  getCopy,
+  listServices,
+  singletonEntryIds,
+} from "../../content/server";
 import { Icon, SectionHeading } from "../ui";
 import type { ServicesComponentProps } from "./services-component-props";
 
@@ -19,11 +24,14 @@ const {
 } = await getLocalizedEntry(
   locale,
   collectionIds.serviceCategories,
-  "categories",
+  singletonEntryIds.serviceCategories,
 );
 const { title = copy.servicesCategoriesTitle, intro, ...query } = Astro.props;
 const services = await listServices(query, locale);
-const servicesByCategory = new Map<string, CollectionEntry<"services">[]>();
+const servicesByCategory = new Map<
+  string,
+  CollectionEntry<typeof collectionIds.services>[]
+>();
 for (const service of services)
   servicesByCategory.set(service.data.category, [
     ...(servicesByCategory.get(service.data.category) ?? []),

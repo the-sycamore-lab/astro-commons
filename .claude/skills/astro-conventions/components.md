@@ -20,11 +20,11 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getUi } from "../../content/server";
+import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
 import { Icon } from "../ui";
 
 const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(locale, collectionIds.company, "company");
+const { data: company } = await getLocalizedEntry(locale, collectionIds.company, singletonEntryIds.company);
 const ui = await getUi(locale);
 const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
 const financing = company.financing?.enabled ? company.financing : undefined;
@@ -170,7 +170,7 @@ A shared component reads what it shows; callers don't pass site-wide entries or 
 
 ```ts
 const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(locale, collectionIds.company, "company");
+const { data: company } = await getLocalizedEntry(locale, collectionIds.company, singletonEntryIds.company);
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
 ```

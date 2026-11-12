@@ -49,11 +49,11 @@ intro: Repairs, replacements and new installs for homes across the region.
 A page whose wording uses values from content is MDX, which renders the same layout itself:
 
 ```mdx
-import { collectionIds, getLocalizedEntry } from "<template>/server";
+import { collectionIds, getLocalizedEntry, singletonEntryIds } from "<template>/server";
 
 import PrivacyLayout from "../layouts/privacy-layout.astro";
 
-export const entry = await getLocalizedEntry("en", collectionIds.company, "company");
+export const entry = await getLocalizedEntry("en", collectionIds.company, singletonEntryIds.company);
 export const company = entry.data;
 
 <PrivacyLayout title="Privacy policy">

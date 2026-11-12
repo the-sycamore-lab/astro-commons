@@ -1,5 +1,6 @@
 import {
   collectionIds,
+  singletonEntryIds,
   getCompanyYearsInBusiness,
 } from "@sycamore/handyman/server";
 import { getLocalizedEntry } from "@sycamore/handyman/server";
@@ -12,7 +13,7 @@ export const getStaticPaths = () => getAreaPageStaticPaths("es");
 export const entry = await getLocalizedEntry(
   "es",
   collectionIds.company,
-  "company",
+  singletonEntryIds.company,
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("es");
