@@ -18,9 +18,10 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore/web3-forms`          | `web3-forms`          | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                  |
 | `@sycamore/singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                          |
 | `@sycamore/page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page           |
+| `@sycamore/business-schemas`    | `business-schemas`    | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |
 | `@sycamore/eslint-config`       | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                                           |
 
-`handyman` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader` and `page-layout`. Those six are template-agnostic: they know nothing about `handyman` or each other, and can be used by any Astro site.
+`handyman` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about `handyman` or each other, and can be used by any Astro site.
 
 ## Getting started
 
@@ -92,6 +93,7 @@ packages/
   web3-forms/                template-agnostic
   singleton-loader/          template-agnostic
   page-layout/               template-agnostic
+  business-schemas/          template-agnostic
   eslint-config/             shared ESLint config
 nx.json                      task caching and dependencies
 project.json                 the root's own check and fix
@@ -113,15 +115,16 @@ An Astro package has no root `index.ts` export. It has up to five entries, one p
 
 Which package has which:
 
-| Package               | `/integration`                | `/content`                       | `/server`                                                                    | `/client`                                                           | `/styles` |
-| --------------------- | ----------------------------- | -------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
-| `handyman`            | `handyman()`                  | `collections`, schemas           | Components, `catalog`, `defaults`, queries                                   | Only its children's                                                 | Yes       |
-| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile` | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
-| `component-variation` | `variantSwitcher()`           |                                  | `defineVariants`, `VariantSwitch`                                            |                                                                     |           |
-| `color-mode`          | `colorModeConfig()`           |                                  | `ColorModeScript`, `colorMode`                                               | `toggleColorMode`                                                   |           |
-| `singleton-loader`    |                               | `singleton()`                    |                                                                              |                                                                     |           |
-| `page-layout`         |                               |                                  | `unpackPageLayoutProps`, `PageLayoutProps`                                   |                                                                     |           |
-| `web3-forms`          | `web3Forms()`                 |                                  | `Web3FormsKeyInput`, `web3FormsKey`                                          | `web3FormsKey`                                                      |           |
+| Package               | `/integration`                | `/content`                                                      | `/server`                                                                    | `/client`                                                           | `/styles` |
+| --------------------- | ----------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
+| `handyman`            | `handyman()`                  | `collections`, schemas                                          | Components, `catalog`, `defaults`, queries                                   | Only its children's                                                 | Yes       |
+| `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile`                                | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
+| `component-variation` | `variantSwitcher()`           |                                                                 | `defineVariants`, `VariantSwitch`                                            |                                                                     |           |
+| `color-mode`          | `colorModeConfig()`           |                                                                 | `ColorModeScript`, `colorMode`                                               | `toggleColorMode`                                                   |           |
+| `singleton-loader`    |                               | `singleton()`                                                   |                                                                              |                                                                     |           |
+| `page-layout`         |                               |                                                                 | `unpackPageLayoutProps`, `PageLayoutProps`                                   |                                                                     |           |
+| `business-schemas`    |                               | `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |                                                                              |                                                                     |           |
+| `web3-forms`          | `web3Forms()`                 |                                                                 | `Web3FormsKeyInput`, `web3FormsKey`                                          | `web3FormsKey`                                                      |           |
 
 `eslint-config` is the exception: it is not an Astro package, and exports `astroConfig()` from its root. Unlike the Astro packages, it is built: `build` compiles `src/` to JavaScript and type declarations in `dist/`, which is what it publishes. `check` and `fix` build it first in every package, since each one's `eslint.config.ts` imports it.
 
