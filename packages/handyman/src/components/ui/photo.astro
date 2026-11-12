@@ -15,7 +15,7 @@ interface Props {
 }
 const { src, alt, class: className = "", brief } = Astro.props;
 const ui = await getUi(Astro.currentLocale);
-const caption = ui.photoPlaceholder(brief ?? alt);
+const caption = `${ui.photoPlaceholder} ${brief ?? alt}`;
 ---
 
 {src ? (

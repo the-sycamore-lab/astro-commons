@@ -17,13 +17,10 @@ const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const reviews = (await listReviews(query, locale)).map((review) => ({
   ...review.data,
   servicePrefix: review.data.service && `${review.data.service}, `,
-  dateLine: ui.reviewDate(
-    review.data.date.toLocaleDateString(locale, {
-      month: "long",
-      year: "numeric",
-    }),
-    review.data.source,
-  ),
+  dateLine: `${review.data.date.toLocaleDateString(locale, {
+    month: "long",
+    year: "numeric",
+  })} ${ui.reviewDate} ${review.data.source}`,
 }));
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const intro =

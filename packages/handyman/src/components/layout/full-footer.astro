@@ -49,7 +49,7 @@ const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const technicians = company.stats?.technicians;
 const facts = [
   yearsInBusiness && ui.footerYears,
-  technicians && ui.footerStaff(copy.staff),
+  technicians && `${technicians} ${copy.staff}`,
 ].filter(Boolean);
 const credentials = [
   company.credentials?.license,
@@ -58,7 +58,7 @@ const credentials = [
 const hours = company.hours ?? [];
 const taglineText = company.tagline ? `${company.tagline}. ` : undefined;
 const factsText =
-  facts.length > 0 ? ui.footerFacts(facts.join(", ")) : undefined;
+  facts.length > 0 ? `${facts.join(", ")}, ${ui.footerFacts}` : undefined;
 const showIntro = Boolean(company.tagline) || facts.length > 0;
 const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;

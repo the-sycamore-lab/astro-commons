@@ -9,7 +9,7 @@ interface Props {
 const { zips } = Astro.props;
 const ui = await getUi(Astro.currentLocale);
 const hasZips = zips.length > 0;
-const coverage = ui.zipCodesCovered(zips.join(", "));
+const coverage = `${ui.zipCodesCovered} ${zips.join(", ")}`;
 ---
 
 {hasZips && <p class="wrap pt-8 text-base-content/70">{coverage}</p>}

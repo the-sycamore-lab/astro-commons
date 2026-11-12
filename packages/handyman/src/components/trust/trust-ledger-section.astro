@@ -24,7 +24,7 @@ const figures = [
   jobsCompleted && { value: jobsCompleted, label: ui.ledgerJobs },
   technicians && {
     value: String(technicians),
-    label: capitalize(ui.ledgerStaff(copy.staff)),
+    label: capitalize(`${copy.staff} ${ui.ledgerStaff}`),
   },
   rating && {
     value: `${rating.toLocaleString(locale)}/5`,

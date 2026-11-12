@@ -34,7 +34,7 @@ const related = (await getLocalizedCollection(locale, "services"))
     ),
     title: other.data.title,
   }));
-const photoBrief = ui.servicePhotoBrief(details.title);
+const photoBrief = `${details.title} ${ui.servicePhotoBrief}`;
 const hasSigns = details.signs.length > 0;
 const hasRelated = related.length > 0;
 const showEmergency = details.emergency && company.emergency?.enabled;

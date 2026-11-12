@@ -25,7 +25,7 @@ export type NavItem = {
 };
 
 const standardPages: {
-  label: Extract<keyof Ui, `nav${string}`>;
+  label: keyof Ui;
   path: string;
 }[] = [
   { label: "navServices", path: "/services" },

@@ -22,7 +22,8 @@ const allSpecials = await getLocalizedCollection(locale, "specials");
 const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
   (special) => ({
     ...special.data,
-    expiry: special.data.expires && ui.specialsExpires(special.data.expires),
+    expiry:
+      special.data.expires && `${ui.specialsExpires} ${special.data.expires}`,
   }),
 );
 ---

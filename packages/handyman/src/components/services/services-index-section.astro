@@ -18,7 +18,7 @@ const services = (await listServices(query, locale)).map((service) => ({
     `/services/${destructureLocalizedId(service.id).id}`,
   ),
   priceLabel: service.data.priceFrom
-    ? ui.priceFrom(service.data.priceFrom)
+    ? `${ui.priceFrom} ${service.data.priceFrom}`
     : ui.freeEstimate,
 }));
 ---

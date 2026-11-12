@@ -17,7 +17,8 @@ const services = (await listServices(query, locale)).map((service) => ({
     locale,
     `/services/${destructureLocalizedId(service.id).id}`,
   ),
-  priceLabel: service.data.priceFrom && ui.priceFrom(service.data.priceFrom),
+  priceLabel:
+    service.data.priceFrom && `${ui.priceFrom} ${service.data.priceFrom}`,
 }));
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---

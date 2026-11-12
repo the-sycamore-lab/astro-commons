@@ -40,8 +40,8 @@ export const copySchema = z.object({
  * use. Lives in src/content/ui.yaml (and src/content/<locale>/ui.yaml); most
  * sites leave it out, and the library's locale packs (./packs/) fill in every
  * key. The wording is used as written, so company facts such as the phone
- * number are spelled out. Wording built around a single service, review or
- * team member can't be changed here.
+ * number are spelled out. Some keys are a label the component puts beside a
+ * value, such as `priceFrom` before a service's price.
  */
 export const uiSchema = z.object({
   navServices: z.string().optional(),
@@ -65,9 +65,12 @@ export const uiSchema = z.object({
   leaveReview: z.string().optional(),
   switchToDark: z.string().optional(),
   switchToLight: z.string().optional(),
+  photoPlaceholder: z.string().optional(),
+  starsLabel: z.string().optional(),
   seeAllSpecials: z.string().optional(),
 
   footerYears: z.string().optional(),
+  footerFacts: z.string().optional(),
   footerAllAreas: z.string().optional(),
   footerGetInTouch: z.string().optional(),
   footerRights: z.string().optional(),
@@ -98,6 +101,7 @@ export const uiSchema = z.object({
   ledgerFacts: z.string().optional(),
   ledgerFounded: z.string().optional(),
   ledgerJobs: z.string().optional(),
+  ledgerStaff: z.string().optional(),
   ledgerAverageOf: z.string().optional(),
   ledgerAverage: z.string().optional(),
   ledgerMemberOf: z.string().optional(),
@@ -109,15 +113,18 @@ export const uiSchema = z.object({
   servicesTitle: z.string().optional(),
   servicesIndexTitle: z.string().optional(),
   servicesSeeAll: z.string().optional(),
+  priceFrom: z.string().optional(),
   priceStartingAt: z.string().optional(),
   freeEstimate: z.string().optional(),
   serviceSigns: z.string().optional(),
   serviceRelated: z.string().optional(),
   serviceAvailable247: z.string().optional(),
   serviceBook: z.string().optional(),
+  servicePhotoBrief: z.string().optional(),
 
   areasIntro: z.string().optional(),
   areasMapTitle: z.string().optional(),
+  zipCodesCovered: z.string().optional(),
 
   contactCallOrText: z.string().optional(),
   contactSendText: z.string().optional(),
@@ -127,6 +134,7 @@ export const uiSchema = z.object({
 
   specialsTitle: z.string().optional(),
   specialsIntro: z.string().optional(),
+  specialsExpires: z.string().optional(),
   specialsClaim: z.string().optional(),
 
   faqTitle: z.string().optional(),
@@ -137,11 +145,14 @@ export const uiSchema = z.object({
   membershipJoin: z.string().optional(),
   processTitle: z.string().optional(),
   teamTitle: z.string().optional(),
+  teamPortrait: z.string().optional(),
+  teamSince: z.string().optional(),
 
   reviewsGridTitle: z.string().optional(),
   reviewsSpotlightTitle: z.string().optional(),
   reviewsReadMore: z.string().optional(),
   reviewsReadOn: z.string().optional(),
+  reviewDate: z.string().optional(),
 
   formName: z.string().optional(),
   formPhone: z.string().optional(),
