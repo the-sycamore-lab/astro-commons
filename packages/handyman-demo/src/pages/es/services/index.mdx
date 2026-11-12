@@ -1,8 +1,9 @@
-import { companyValues } from "@sycamore/handyman/server";
+import { getLocalizedEntry } from "@sycamore/handyman/server";
 
 import ServicesLayout from "../../../layouts/services-layout.astro";
 
-export const company = await companyValues("es");
+export const entry = await getLocalizedEntry("es", "company", "company");
+export const company = entry.data;
 
 <ServicesLayout
   title="Servicios de plomería"

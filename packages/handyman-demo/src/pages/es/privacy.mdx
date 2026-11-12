@@ -1,8 +1,9 @@
-import { companyValues } from "@sycamore/handyman/server";
+import { getLocalizedEntry } from "@sycamore/handyman/server";
 
 import PrivacyLayout from "../../layouts/privacy-layout.astro";
 
-export const company = await companyValues("es");
+export const entry = await getLocalizedEntry("es", "company", "company");
+export const company = entry.data;
 
 <PrivacyLayout
   title="Política de privacidad"
@@ -10,7 +11,7 @@ export const company = await companyValues("es");
 
 {company.legalName} recopila los datos que nos envía por nuestros formularios (nombre, teléfono, correo, dirección y una descripción del trabajo) solo para programar y realizar el servicio. No los vendemos ni compartimos con terceros, salvo con los proveedores de pagos y agenda que usamos para operar el negocio.
 
-Para saber qué datos tenemos sobre usted o pedir que los borremos, escriba a <a href={`mailto:${company.email}`}>{company.email}</a>.
+Para saber qué datos tenemos sobre usted o pedir que los borremos, escriba a <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
 
 Reemplace esta página con la política del cliente antes de publicar.
 
