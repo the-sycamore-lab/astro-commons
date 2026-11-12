@@ -1,43 +1,49 @@
 # Content, wording and locales
 
-All paths are in `packages/handyman/src/content/` unless they start with `src/content/<locale>/`, which is the
-client project's content folder.
+Where these files live depends on the project: in a site, under `src/`; in a template library, in the library
+(`src/content/collections.ts`, `schemas.ts`, `queries.ts`, `packs/`), with each site holding only the content
+files. Find the project's existing files before adding new ones.
+
+The localized helpers named here (`getLocalizedEntry`, `getLocalizedCollection`, `destructureLocalizedId`,
+`localizedGlob`, `localizedFile`, `defaultLocale`) come from `@sycamore/i18n`, and `singleton()` from
+`@sycamore/singleton-loader`. In a single-language project that doesn't use them, the sections on collections,
+schemas, queries and wording still apply, with Astro's `getEntry`, `getCollection`, `glob()` and `file()`.
 
 ## Contents
 
 - Collections
 - Schemas
 - Queries
-- Wording: `ui` and `copy`
+- Wording
 - Adding a wording key
 - Locales
 - Links and ids
 
 ## Collections
 
-`collections.ts` defines every collection; a client's `src/content.config.ts` only re-exports it.
+All collections are defined in one module. In a template library that module is exported, and a site's
+`src/content.config.ts` only re-exports it, or spreads it to swap a schema or loader.
 
-| Kind of data                  | File in `src/content/<locale>/` | Loader                                                    |
-| ----------------------------- | ------------------------------- | --------------------------------------------------------- |
-| One thing (company, copy, ui) | `company.yaml`                  | `localizedGlob({ pattern: "company.yaml" })`              |
-| A list of small entries       | `faqs.yaml`, each with an `id`  | `localizedFile("faqs.yaml")`                              |
-| Entries with a body           | `services/*.md`                 | `localizedGlob({ base: "services", pattern: "**/*.md" })` |
+| Kind of data            | File in `src/content/<locale>/` | Loader                                                    |
+| ----------------------- | ------------------------------- | --------------------------------------------------------- |
+| One thing (the company) | `company.yaml`                  | `localizedGlob({ pattern: "company.yaml" })`              |
+| A list of small entries | `faqs.yaml`, each with an `id`  | `localizedFile("faqs.yaml")`                              |
+| Entries with a body     | `services/*.md`                 | `localizedGlob({ base: "services", pattern: "**/*.md" })` |
 
-- Collection keys are camelCase plurals (`services`, `serviceCategories`); a one-file collection's entry id is the
-  file name, read as `getLocalizedEntry(locale, "company", "company")`.
-- Content is YAML and Markdown, edited by the developer. A YAML file starts with its editor schema and a pointer
-  to the field docs:
+- Collection keys are camelCase plurals (`services`, `serviceCategories`). A one-file collection's entry id is
+  the file name, read as `getLocalizedEntry(locale, "company", "company")`. Without locales, load a one-thing
+  file with `singleton("src/content/company.yaml", "company")`.
+- Content is YAML and Markdown. A YAML file starts with its editor schema and a pointer to the field docs:
 
   ```yaml
   # yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
   #
-  # Frequently asked questions. Every entry needs a unique `id`. Field docs:
-  # src/content/schemas.ts in @sycamore/handyman.
+  # Frequently asked questions. Every entry needs a unique `id`. Field docs: <where the schema is>.
   ```
 
 ## Schemas
 
-`schemas.ts` holds every data shape, with zod from `astro/zod`.
+Every data shape is in one module, with zod from `astro/zod`.
 
 ```ts
 export const serviceSchema = z.object({
@@ -57,19 +63,19 @@ export type ServiceData = z.output<typeof serviceSchema>;
 ```
 
 - Export `<name>Schema`, and its type at the bottom of the file with `z.output`: `<Name>Data` for an entry of a
-  list, the bare noun for a singleton (`Company`, `Copy`, `Ui`).
+  list, the bare noun for a singleton (`Company`).
 - Required only when a site can't work without it (`name`, `contact.phone`). Everything else is `.optional()`,
   and every component that shows it must leave it out when unset.
 - `.default()` for flags, ordering and empty lists, so components don't repeat the fallback.
-- An optional feature with several fields is an optional object with `enabled: z.boolean()` (`emergency`,
-  `financing`, `membership`), so a client can switch it off without deleting it.
-- A field whose name doesn't explain it gets a `/** … */` line; these are the field docs clients read.
-- Wording defaults never go in a schema: they differ per language and live in the packs.
-- Keep shapes extendable: a trade-specific layer `.extend()`s these and changes `.default()`s.
+- An optional feature with several fields is an optional object with `enabled: z.boolean()` (`financing`,
+  `membership`), so a site can switch it off without deleting it.
+- A field whose name doesn't explain it gets a `/** … */` line; these are the field docs content editors read.
+- Wording defaults never go in a schema: they differ per language and live with the wording.
+- In a library, keep shapes extendable: a layer on top `.extend()`s them and changes `.default()`s.
 
 ## Queries
 
-`queries.ts` holds what the library adds on top of `astro:content`: defaults, sorting, derived facts.
+A queries module holds what the project adds on top of `astro:content`: defaults, sorting, derived facts.
 
 ```ts
 export async function listServices(
@@ -85,53 +91,57 @@ export async function listServices(
 - Don't wrap a plain read. Components call `getLocalizedEntry` and `getLocalizedCollection` themselves; a query
   earns its place by adding something.
 
-## Wording: `ui` and `copy`
+## Wording
 
-Library components contain no visible text and never name a trade.
+A component that more than one site or locale uses contains no visible text. Its wording is data: a typed
+object per language (a "pack") in the library, which a site's own content file can override key by key.
 
-| Collection | Holds                                                        | Read with         |
-| ---------- | ------------------------------------------------------------ | ----------------- |
-| `ui`       | Interface wording: labels, buttons, headings, `aria-label`s  | `getUi(locale)`   |
-| `copy`     | Wording that depends on the trade: hero titles, staff, steps | `getCopy(locale)` |
+| Kind                | Holds                                                          | Example getter    |
+| ------------------- | -------------------------------------------------------------- | ----------------- |
+| Interface wording   | Labels, buttons, headings, `aria-label`s: the same everywhere  | `getUi(locale)`   |
+| Site-flavoured copy | What each site words differently: hero titles, taglines, steps | `getCopy(locale)` |
 
-Both return every key filled: the client's `ui.yaml` / `copy.yaml` over the library's pack for that language
-(`packs/en.ts`, `packs/es.ts`), falling back to English for a language with no pack.
+A getter returns every key filled: the site's overrides (`ui.yaml`, `copy.yaml`) over the pack for that
+language (`packs/en.ts`, `packs/es.ts`), falling back to the reference language when there is no pack. A project
+with one kind of wording has one getter.
 
 - Keys are camelCase, prefixed by where they are used: `navServices`, `formPhone`, `heroLiveryTitle`,
-  `ctaSplitBookBody`, `contactHours`. A section's default heading is `<section>Title` and lives in `ui`
+  `ctaSplitBookBody`, `contactHours`. A section's default heading is `<section>Title` in the interface wording
   (`faqTitle`, `guaranteesTitle`); its intro is `<section>Intro`.
-- A value with a variable part has a `{placeholder}`, filled in the frontmatter with `pupa`:
+- A value with a variable part has a `{placeholder}`, filled in the frontmatter (with `pupa`):
   `pupa(ui.callPhone, { phone: contact.phone })`. Don't concatenate around a value; word order differs between
   languages.
-- `copy` strings may use `{city}` and `{name}`, filled from the company with `fill(copy.areasTitle, company)`.
-  When a sentence can't work without the value, add a second key ending in what is missing (`areasTitleNoCity`)
-  and choose in the frontmatter.
+- When a sentence can't work without an optional value, add a second key ending in what is missing
+  (`areasTitle` / `areasTitleNoCity`) and choose in the frontmatter.
 - To put markup in the middle of a sentence, split on the placeholder:
   `const [callbackBefore, callbackAfter] = ui.formCallback.split("{phone}");`.
-- Wording sent to the business rather than the visitor (the request email's subject) uses
-  `getUi(defaultLocale)`.
-- Default wording is trade-neutral ("licensed technicians"); a client's `copy.yaml` makes it "licensed plumbers".
+- Wording sent to the site's owner rather than the visitor (a notification email's subject) uses the default
+  locale: `getUi(defaultLocale)`.
+- A library's default wording is neutral, so it suits any site that hasn't overridden it.
+- Text that belongs to one page of one site isn't a wording key: it is that page's content or props.
 
 ## Adding a wording key
 
-1. Decide `ui` (same for every trade) or `copy` (a plumber and an electrician would word it differently).
-2. Add the key and its English wording under `ui` or `copy` in `packs/en.ts`, beside the keys of the same area,
-   and the translation at the same spot in `packs/es.ts`. Every pack has the same keys.
-3. For `copy` only, add `key: z.string().optional()` to `copySchema`. `uiSchema` is derived from `en.ui`.
+1. Pick the kind: interface wording, or copy each site would word differently.
+2. Add the key and its wording to the reference pack, beside the keys of the same area, and the translation at
+   the same spot in every other pack. All packs have the same keys.
+3. Add the key to the override schema if it isn't derived from the reference pack.
 4. Read it in the component's frontmatter.
 
 ## Locales
 
-- Every locale has a complete folder, `src/content/<locale>/`, the default locale included. Nothing falls back to
-  another locale except `ui` and `copy`: an entry missing from `es/` doesn't exist in Spanish.
+- Every locale has a complete content folder, `src/content/<locale>/`, the default locale included. Nothing falls
+  back to another locale except wording: an entry missing from `es/` doesn't exist in Spanish.
 - Entry ids are `<locale>/<id>`. Read with `getLocalizedEntry(locale, collection, id)` and
   `getLocalizedCollection(locale, collection)`, never `getEntry` / `getCollection` with a hand-built id.
 - A component's locale is `Astro.currentLocale`. Don't parse it from the URL or pass it as a prop.
-- A single-language site still has `i18n` (the integration gives it one English locale), so the same code runs.
+- Code written for locales also runs on a single-language site: give the site one locale in its `i18n` config
+  (a template's integration can do this) instead of branching in components.
 - A language pack is matched exactly (`es-MX`) and then by language (`es`).
-- Changing a page or a content file in one locale means changing it in every locale. The build fails on a page
-  missing from a language; nothing checks content files.
-- 404 and 500 pages belong to no locale (`localeNeutralRoutes`): no hreflang links, no language switcher.
+- Each page is a file per locale (`src/pages/about.md`, `src/pages/es/about.md`). Changing a page or a content
+  file in one locale means changing it in every locale; `@sycamore/i18n`'s integration fails the build on a
+  page missing from a language, but nothing checks content files.
+- 404 and 500 pages belong to no locale: no hreflang links, no language switcher.
 
 ## Links and ids
 
@@ -149,4 +159,4 @@ const href = getRelativeLocaleUrl(
 - An entry's id in a URL, a form value or `getStaticPaths` params is `destructureLocalizedId(entry.id).id`.
 - Absolute URLs (canonical, redirect, hreflang) are built from `Astro.site`:
   `new URL(getRelativeLocaleUrl(locale, "/thanks"), Astro.site).href`. Handle `Astro.site` being unset.
-- The standard pages and their nav labels are listed once, in `components/layout/nav.ts`.
+- The site's standard pages and their nav labels are listed once, in one module, not per header and footer.

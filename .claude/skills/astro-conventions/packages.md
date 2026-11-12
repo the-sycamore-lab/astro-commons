@@ -1,5 +1,8 @@
 # Packages
 
+An Astro package is a library other Astro projects install: components, integrations, loaders, helpers. This
+applies to a package in a monorepo's `packages/` and to one in a repository of its own.
+
 ## Contents
 
 - Shape of a package
@@ -14,12 +17,9 @@
 
 ## Shape of a package
 
-Every Astro package in `packages/` looks the same. Copy a small one (`color-mode`, `page-layout`) to start.
-
 ```
-packages/<name>/
-  package.json       "@sycamore/<name>"
-  project.json       Nx targets: setup (astro sync), check, fix
+<name>/
+  package.json       "@scope/<name>"
   tsconfig.json      { "extends": "astro/tsconfigs/strict", "include": ["src", "*.ts"], "exclude": ["dist"] }
   eslint.config.ts   export default astroConfig({ tsconfigRootDir: import.meta.dirname });
   src/               flat until a kind of file needs a folder
@@ -46,15 +46,18 @@ packages/<name>/
 }
 ```
 
-- Packages publish **raw source**: `exports` point at `.ts` files in `src/`, and the consumer's Astro build
-  compiles them. There is no build step and no `dist/`. (`eslint-config` is the one exception: it isn't an
-  Astro package, is compiled with `tsc`, and exports from its root.)
-- `astro` is a peer dependency. What the package imports at runtime is a `dependency`.
-- A package with Tailwind classes passes `tailwind: { cssConfigPath }` to `astroConfig()` and has its own
-  `.prettierrc.json` with `tailwindStylesheet`.
+- Packages publish **raw source**: `exports` point at `.ts` files in `src/`, `files` is `["src"]`, and the
+  consumer's Astro build compiles them. There is no build step and no `dist/`. A package that isn't consumed by
+  an Astro build (a shared ESLint config) is compiled instead and exports from its root.
+- `astro` is a peer dependency, at the range the rest of the project uses. What the package imports at runtime
+  is a `dependency`.
+- `eslint.config.ts` uses `astroConfig()` from `@sycamore/eslint-config`. A package with Tailwind classes passes
+  it `tailwind: { cssConfigPath }` and sets `tailwindStylesheet` in its Prettier config.
 - A package with its own collections needs an `astro.config.mjs` and `src/content.config.ts` so `astro check` can
-  type them (see `handyman`); say so in a comment there, since nothing else uses them.
-- Tasks are Nx targets in `project.json`, never `package.json` scripts.
+  type them; say so in a comment there, since nothing else uses them.
+- In a monorepo, a package's tasks are defined the way its siblings define theirs (Nx targets in `project.json`,
+  with `astro sync` before `astro check`). When the repository has a package already, copy the smallest one to
+  start.
 
 ## Entries
 
@@ -72,8 +75,8 @@ there:
 - Add an entry only when the package has something for that place.
 - Put each export in the entry where its code runs. The type-check doesn't catch a mistake here: it surfaces
   when Astro runs, say, an `/integration` entry that pulls in a module importing `astro:content`.
-- A helper that runs in several places is exported from each entry that needs it (`entry-id.ts` is in `i18n`'s
-  `/content` and `/server`; `paths.ts` in `/server` and `/client`).
+- A helper that runs in several places is exported from each entry that needs it (an id helper in both
+  `/content` and `/server`; a path helper in both `/server` and `/client`).
 
 ## Barrels and imports
 
@@ -86,12 +89,13 @@ export { default as VariantSwitch } from "./variant-switch.astro";
 ```
 
 - `.ts` modules: `export * from "./module";`. `.astro` components: `export { default as Name } from "./name.astro";`.
-  One per line, alphabetical by path, the package's own files before the `@sycamore/*` re-exports.
+  One per line, alphabetical by path, the package's own files before re-exports of other packages.
 - A folder whose code all runs in one place has an `index.ts` barrel (`components/hero/index.ts`).
 - A folder that mixes places has a barrel per entry, named after it (`content/content.ts`, `content/server.ts`),
   which the package's entry of the same name re-exports.
 
-Imports follow the barrels (`import-x/no-internal-modules`):
+Imports follow the barrels. `@sycamore/eslint-config` enforces this with `import-x/no-internal-modules`; follow
+it in a project without that rule too.
 
 | From                          | Import                                                          |
 | ----------------------------- | --------------------------------------------------------------- |
@@ -100,23 +104,24 @@ Imports follow the barrels (`import-x/no-internal-modules`):
 | Another package               | Its entry: `@sycamore/i18n/server`                              |
 | An asset (`.css`, images)     | The file                                                        |
 
-Inside `handyman`, components import wording and queries from `../../content/server`, and `@sycamore/i18n/server`
-directly for what i18n owns. A client project imports only `@sycamore/handyman/*`.
+The same holds in a site: a folder of the site's own code (`src/config/`) gets an `index.ts`, and other folders
+import through it.
 
 ## Parent and child packages
 
-`handyman` is a parent of the six template-agnostic packages. The pattern, for any parent:
+A parent package bundles general-purpose child packages into one install, as a template library does with
+i18n, color mode and forms packages.
 
 - Each of the parent's entries re-exports its children's entry of the same name
   (`export * from "@sycamore/i18n/server";`), so a consumer installs and imports one package.
 - The parent's integration installs the children's integrations and takes each one's options under the child's
-  name: `handyman({ i18n: { contentDir }, colorMode: { toggle } })`.
+  name: `template({ i18n: { contentDir }, colorMode: { toggle } })`.
 - Children know nothing about the parent or each other. Before adding to a child, check the code would make
-  sense in an Astro site that has never heard of `handyman`; trade wording, the company entry and daisyUI classes
-  don't belong there.
+  sense in an Astro site that has never heard of the parent; the parent's wording, content entries and CSS
+  classes don't belong there.
 
-When something template-agnostic grows inside `handyman`, extract it into its own package rather than letting
-other code depend on `handyman` for it.
+When something general-purpose grows inside a parent, extract it into its own package rather than letting other
+code depend on the parent for it.
 
 ## Integrations
 
@@ -154,7 +159,8 @@ export function web3Forms(): AstroIntegration {
 
 ## Handing options to runtime code
 
-Integration options exist only in `astro.config.mjs`. Components and loaders get them through a virtual module:
+Integration options exist only in `astro.config.mjs`. Components and loaders get them through a virtual module
+named `virtual:<scope>-<package>/config`:
 
 ```ts
 // integration.ts
@@ -218,11 +224,11 @@ that uses them.
 
 ## Adding a package
 
-1. Copy the closest existing package; rename in `package.json`, `project.json` (`name`, `sourceRoot`) and the
-   integration's `name`.
+1. Start from the closest existing package when there is one, renaming it in `package.json`, the task config
+   and the integration's `name`; otherwise from the shape above.
 2. Keep only the entries it needs in `exports` and `src/`.
 3. If a parent should carry it: add the dependency, re-export each entry from the parent's entry of the same
    name, install its integration in the parent's with its options under its name, and add its options to the
    parent's options interface.
-4. `npm install` at the root to link the workspace, then `npx nx check <name>`.
-5. Add it to the README: the packages table, the entries table and the repository layout.
+4. Install at the repository root to link the workspace, then run the package's check task.
+5. Add it wherever the README lists packages and their entries.

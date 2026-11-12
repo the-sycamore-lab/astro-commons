@@ -1,14 +1,25 @@
 ---
 name: astro-conventions
-description: Use when creating, editing or reviewing anything in an Astro project of this repository - .astro components and layouts (frontmatter, template, <script>, <style>), package entries and barrels, integrations, content collections and schemas, wording and i18n, Markdown/MDX pages - or when adding a package, section, variant, prop or wording key.
+description: Sycamore Astro coding conventions. Always use when creating, updating or reviewing code in an Astro project - .astro components, layouts and pages (frontmatter, template, <script>, <style>), Markdown/MDX pages, Astro packages (entries, barrels, integrations), content collections and schemas, wording and i18n - or when adding a package, section, variant, prop or wording key.
 ---
 
 # Astro conventions
 
-How Astro code is written in this monorepo (`packages/*`): the template library `@sycamore/handyman`, the
-template-agnostic packages it builds on, and client projects such as `handyman-demo`.
+How Sycamore writes Astro code: sites, the packages of components and integrations they are built from, and
+template libraries that many sites share.
 
-The README describes what exists and how a site is put together. This skill is how to write code that fits.
+## Scope
+
+Apply each rule where the project has what it is about. A rule about locales says how to write localized code
+in a project that has locales; it is not a reason to add locales, Tailwind, a wording pack or a package split
+to a project without them.
+
+Examples come from a library of sections for home-service business sites (`HeroFormSection`, `company.yaml`,
+`getUi`). Their names are illustrations; use the project's own.
+
+Several rules name helpers from the `@sycamore/*` Astro packages (`i18n`, `color-mode`, `component-variation`,
+`page-layout`, `singleton-loader`, and template libraries built on them). When the project doesn't install the
+package, follow the same rule with the project's own helper or Astro's API.
 
 ## Before writing
 
@@ -21,27 +32,31 @@ The README describes what exists and how a site is put together. This skill is h
 | --------------------------------------------------------------------------- | ------------------------------------------ |
 | Any `.astro` file                                                           | [components.md](components.md)             |
 | A package's entries, barrels, `package.json`, an integration, a new package | [packages.md](packages.md)                 |
-| Collections, schemas, queries, wording (`ui`, `copy`), locales, links       | [content-and-i18n.md](content-and-i18n.md) |
-| A client project: pages, layouts, `variants.ts`, `global.css`               | [client-projects.md](client-projects.md)   |
+| Collections, schemas, queries, wording, locales, links                      | [content-and-i18n.md](content-and-i18n.md) |
+| A site built on a template library: pages, layouts, variant picks, theme    | [template-sites.md](template-sites.md)     |
 
-3. For Astro's own APIs, ask the `astro-docs` MCP server instead of relying on memory; the repo is on Astro 7.
+3. Read the project's README and a neighbouring file of the kind you are writing, for its names, folders and
+   tasks.
+4. For Astro's own APIs, check current documentation (an Astro docs MCP server if the session has one) against
+   the Astro version in `package.json`, instead of relying on memory.
 
 ## The rules that are broken most easily
 
 - **Templates only reference values.** Ternaries, fallbacks, string building and data shaping go in the
   frontmatter, under a name that says what the value means.
-- **No visible text in a library component.** Interface wording comes from `getUi(locale)`, trade wording from
-  `getCopy(locale)`, placeholders are filled with `pupa`. A new string is a new key in every language pack.
+- **No visible text in a shared component.** A component that several sites or locales reuse takes its wording
+  from the project's wording source (`getUi(locale)`, `getCopy(locale)`), with placeholders filled in the
+  frontmatter. A new string is a new key in every language.
 - **Import through barrels.** Reach into another folder or package only through its `index`, `integration`,
-  `content`, `server` or `client` file. ESLint enforces it (`import-x/no-internal-modules`).
+  `content`, `server` or `client` file.
 - **Each package entry runs in one place.** `/integration`, `/content`, `/server` and `/client` can each import
   only what exists where they run. The type-check doesn't catch an export in the wrong entry.
-- **Theme colors only.** daisyUI semantic colors (`bg-base-200`, `text-primary`), never a hex value or a Tailwind
+- **Theme colors only.** Semantic colors from the theme (`bg-base-200`, `text-primary`), never a hex value or a
   palette color in a component.
 - **Missing data leaves the element out.** An optional field that is unset removes whatever shows it, label and
   wrapper included; a section with nothing to show renders nothing.
-- **Links and ids are localized.** `getRelativeLocaleUrl(locale, "/contact")` for hrefs,
-  `destructureLocalizedId(entry.id).id` for an id in a URL.
+- **Links and ids are localized.** In a project with locales, `getRelativeLocaleUrl(locale, "/contact")` for
+  hrefs, and the entry's id without its locale in a URL.
 
 ## Naming
 
@@ -50,30 +65,26 @@ The README describes what exists and how a site is put together. This skill is h
 | Files and folders       | kebab-case; the file name is the component or primary export (`call-button.astro`)     |
 | Components              | PascalCase, ending in their type: `…Section`, `…Header`, `…Footer`, `…Button`, `…Form` |
 | Slot variants           | `<Slot kind><Style>Section`: `HeroFormSection`, `ReviewsGridSection`                   |
-| Page layouts (client)   | `<page>-layout.astro`, wrapping `layout.astro`                                         |
-| Schemas and their types | `serviceSchema` → `ServiceData`; singletons `companySchema` → `Company`                |
+| Page layouts            | `<page>-layout.astro`, wrapping the site's `layout.astro`                              |
+| Schemas and their types | `serviceSchema` → `ServiceData`; a singleton's `companySchema` → `Company`             |
 | Queries                 | `getX` for one value, `listX` for a sorted, filterable list                            |
-| Integrations            | `handyman()`, `variantSwitcher()`; `xConfig()` when it only hands options to runtime   |
+| Integrations            | A noun, `variantSwitcher()`; `xConfig()` when it only hands options to runtime code    |
 | Integration options     | `ColorModeOptions`, an exported `interface` with a doc comment per field               |
-| Virtual modules         | `virtual:sycamore-<package>/config`                                                    |
-| Packages                | folder `packages/<name>`, published as `@sycamore/<name>`                              |
+| Virtual modules         | `virtual:<scope>-<package>/config`                                                     |
+| Packages                | The folder is the package name without its scope: `packages/i18n` → `@scope/i18n`      |
 
 ## Finishing
 
-Run from the repository root, never from a package, for every project you changed (`npm ci` first if Nx reports
-its modules missing, as in a fresh worktree):
+Run the project's own fix and check tasks for everything you changed: `package.json` scripts in a single
+project, the task runner's targets in a monorepo (`npx nx fix <project>`, `npx nx check <project>`). Between
+them they should cover `astro check`, ESLint, Prettier and, where set up, spell-checking. Fix what they report
+instead of formatting by hand; import order, barrel rules and class order are theirs to decide.
 
-```sh
-npx nx fix <project>     # eslint --fix and prettier --write
-npx nx check <project>   # astro check, eslint, prettier --check, cspell
-```
-
-`<project>` is the folder name (`handyman`, `i18n`, `handyman-demo`). `check` covers types, import order, barrel
-rules, Tailwind class names and spelling, so fix what it reports instead of formatting by hand.
-
-- cspell flags an unknown word: add real words to `words` in the root `cspell.json` (a demo-only name or Spanish
-  word goes in `packages/handyman-demo/cspell.json`), keeping the list sorted.
-- ESLint flags a class as unknown: it is a hook for a `<style>` block; add it to `customClassnames` in that
-  package's `eslint.config.ts`.
-- The README lists every package, entry, export, slot variant and single-style section. Update the table or list
-  your change touches.
+- A spell-checker flags a real word: add it to the project's dictionary (`cspell.json`), keeping the list
+  sorted.
+- ESLint flags a class as unknown: it is a hook for a `<style>` block; add it to the allowed class names in
+  `eslint.config.*` (`customClassnames` with `@sycamore/eslint-config`).
+- A README that lists packages, entries, exports, sections or variants is part of the change: update the table
+  or list yours touches.
+- A component nothing has rendered isn't finished: look at it in the dev server, in each color mode and with its
+  optional data removed.

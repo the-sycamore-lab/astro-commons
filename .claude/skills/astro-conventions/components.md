@@ -53,7 +53,7 @@ Frontmatter order:
    (`Hero variant: …`, `Footer variant: …`) and says when to pick it. Skip it when the name says it all
    (`Stars`, `SectionHeading`).
 2. **Imports.** Packages and `astro:*` modules first, relative imports after a blank line; `import type` as its
-   own statement. `nx fix` sorts them. A stylesheet import (`import "../styles/global.css";`) goes first.
+   own statement. The project's lint fix sorts them. A stylesheet import (`import "../styles/global.css";`) goes first.
 3. **`Props`.**
 4. **Values**, in dependency order: `locale`, wording and entries, then the values the template reads.
    `Astro.props` is destructured right after `Props`, or after `ui` / `copy` when a default is wording.
@@ -155,8 +155,8 @@ Common shapes: `hasX` / `showX` for conditions, `xHref` for links, `xLabel` for 
 - **Polymorphic tag**: `as?: "h1" | "h2"`, destructured as `as: Tag = "h2"`.
 - **Boolean props** default to `false` and read as flags at the call site: `<FaqSection homeOnly />`,
   `<ServicesSection featuredOnly />`.
-- **Photos** take `image`, plus `imageAlt` / `imageBrief` when the wording isn't the component's own. Render them
-  with `<Photo src alt brief />`, which shows a placeholder describing the shot until `src` is set.
+- **Photos** take `image`, plus `imageAlt` when the alt text isn't the component's own wording. Render them
+  through the project's image component (`Photo`) rather than a bare `<img>`.
 - **Variants of one slot take the same props.** Their shared type lives beside them in
   `<kind>-component-props.ts` (`ServicesComponentProps = ServicesQuery & { title?: string; intro?: string }`) and
   each variant declares `type Props = ServicesComponentProps;`. A prop one variant needs is added to all of them.
@@ -166,7 +166,7 @@ Common shapes: `hasX` / `showX` for conditions, `xHref` for links, `xLabel` for 
 
 ## Reading data
 
-A library component reads what it shows; callers don't pass the company or the wording down.
+A shared component reads what it shows; callers don't pass site-wide entries or the wording down.
 
 ```ts
 const locale = Astro.currentLocale!;
@@ -175,12 +175,12 @@ const copy = await getCopy(locale);
 const ui = await getUi(locale);
 ```
 
-- `Astro.currentLocale!` when a `string` is required (`getLocalizedEntry`, `getRelativeLocaleUrl`). The
-  `handyman()` integration always configures `i18n`, so it is set. Getters with a default locale (`getUi`,
-  `getCopy`, `getNav`) take `Astro.currentLocale` as it is.
+- `Astro.currentLocale!` when a `string` is required (`getLocalizedEntry`, `getRelativeLocaleUrl`), in a project
+  whose config always sets `i18n`, so it is defined. Getters with a default locale (`getUi`, `getCopy`) take
+  `Astro.currentLocale` as it is.
 - Destructure only what is used: `const { data: { contact } } = await getLocalizedEntry(…)`.
-- Use a query (`listServices`, `listReviews`, `getCompanyAddressLines`) when one covers the need; add one to
-  `content/queries.ts` when two components would otherwise repeat the same sorting or derivation.
+- Use one of the project's queries (`listServices`, `listReviews`) when one covers the need; add one when two
+  components would otherwise repeat the same sorting or derivation.
 - Format numbers for the reader: `rating.toLocaleString(locale)`.
 - See [content-and-i18n.md](content-and-i18n.md) for wording, links and ids.
 
@@ -201,32 +201,34 @@ Optional data that is missing removes the element, never leaves an empty shell.
 ## Markup and styling
 
 - **A section** is `<section class="section"><div class="wrap">…</div></section>`. `section` is the vertical
-  rhythm, `wrap` the page width and gutters; both are utilities from `styles/index.css`. Bands with their own
-  padding (`PageHeader`, CTAs) use `wrap` with `py-*`.
+  rhythm, `wrap` the page width and gutters; both are utilities defined once in the project's stylesheet
+  (`@utility section { … }`), so spacing changes in one place. Bands with their own padding (`PageHeader`, CTAs)
+  use `wrap` with `py-*`.
 - **Headings**: one `<h1>` per page, from the hero or `PageHeader`. A section's title is an `<h2>` (use
-  `SectionHeading` for title plus intro), items inside it are `<h3>`. Headlines use `font-display`, which follows
-  the theme's headline voice.
-- **Classes**: Tailwind utilities, with daisyUI classes for controls (`btn btn-primary`, `input`, `select`,
+  `SectionHeading` for title plus intro), items inside it are `<h3>`. Headlines use the project's display
+  utility (`font-display`), so they follow the theme.
+- **Classes** (Tailwind with daisyUI): utilities, with daisyUI classes for controls (`btn btn-primary`, `input`, `select`,
   `link`, `floating-label`, `breadcrumbs`) and its radii (`rounded-box` for panels, `rounded-field` for small
   marks). Mobile first, widening with `sm:` / `lg:`.
-- **Colors** are daisyUI's semantic ones so every theme and dark mode work: `bg-base-100/200/300`,
+- **Colors** are the theme's semantic ones so every theme and dark mode work. With daisyUI: `bg-base-100/200/300`,
   `text-base-content`, `primary`, `secondary`, `accent`, `neutral` with their `-content` pairs. Mute text with
   opacity (`text-base-content/75`), not another color. Custom CSS uses the variables (`var(--color-primary)`).
-- **Building blocks** come from `components/ui` (`Icon`, `Photo`, `CallButton`, `BookButton`, `SectionHeading`,
-  `Stars`, `Logo`); use them instead of repeating their markup. An icon is a path added to `icon.astro`.
+- **Building blocks** live in the project's UI folder (`components/ui`: `Icon`, `Photo`, `CallButton`,
+  `SectionHeading`…); read their props and use them instead of repeating their markup.
 - **`<style>` blocks** are for what utilities can't express (keyframes, `clamp()` sizes, pseudo-elements). They
   are scoped; reach the theme with `:global([data-theme="dark"]) .hero-livery`. A class used only as a hook for
-  one must be listed in `customClassnames` in the package's `eslint.config.ts`. Wrap motion in
+  one must be allowed in the ESLint config when it checks class names (see Finishing in SKILL.md). Wrap motion in
   `@media (prefers-reduced-motion: no-preference)`.
 - **Raw markup** goes through `set:html`, as in structured data:
   `<script type="application/ld+json" set:html={JSON.stringify(schema)} />`.
-- **Dev-only components** style themselves inline: Tailwind only scans the library's `components/`, and a dev
-  tool must add nothing to the production CSS.
-- **Client pages hold no classes.** See [client-projects.md](client-projects.md).
+- **Dev-only components** style themselves inline: a dev tool must add nothing to the production CSS.
+- **A shared library's stylesheet** lists its own components with `@source`, since Tailwind skips
+  `node_modules`.
+- **Pages of a template site hold no classes.** See [template-sites.md](template-sites.md).
 
 ## Client-side behaviour
 
-Pages are static, so prefer no JavaScript: `<details>` for menus and accordions, plain form posts.
+Prefer no JavaScript on a static page: `<details>` for menus and accordions, plain form posts.
 
 When a script is needed:
 
@@ -242,7 +244,7 @@ When a script is needed:
 
 ## Accessibility
 
-- Every `<nav>` has an `aria-label` from `ui` (`ui.navMain`, `ui.navFooter`); the current link has
+- Every `<nav>` has an `aria-label` from the wording (`ui.navMain`, `ui.navFooter`); the current link has
   `aria-current="page"`.
 - An icon-only control has an `aria-label` built from wording: `pupa(ui.callPhone, { phone })`. Decorative
   elements have `aria-hidden="true"`; `Icon` does this itself unless given a `label`.
