@@ -16,7 +16,7 @@ interface Props {
 
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
-const { title = ui.specialsTitle, limit, showHeading = true } = Astro.props;
+const { title = ui.specials.title, limit, showHeading = true } = Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
@@ -30,14 +30,14 @@ const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
   (special) => ({
     ...special.data,
     expiry:
-      special.data.expires && `${ui.specialsExpires} ${special.data.expires}`,
+      special.data.expires && `${ui.specials.expires} ${special.data.expires}`,
   }),
 );
 ---
 
 <section class="section">
   <div class="wrap">
-    {showHeading && <SectionHeading title={title} intro={ui.specialsIntro} />}
+    {showHeading && <SectionHeading title={title} intro={ui.specials.intro} />}
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {specials.map((special) => (
         <li class="flex flex-col rounded-box border-2 border-dashed border-base-content/40 bg-base-100 p-6">
@@ -53,7 +53,7 @@ const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
             href={company.contact.phoneHref}
             class="btn btn-sm btn-primary mt-4"
           >
-            {ui.specialsClaim}
+            {ui.specials.claim}
           </a>
         </li>
       ))}

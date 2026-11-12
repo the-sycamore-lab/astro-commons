@@ -42,7 +42,10 @@ const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
   <PageHeader
     title={props.heading}
     intro={intro}
-    crumbs={[{ label: ui.navServiceAreas, href: areasHref }, { label: name }]}
+    crumbs={[
+      { label: ui.nav.links.serviceAreas, href: areasHref },
+      { label: name },
+    ]}
   />
   <ZipCodesSection zips={zips} />
   <ServicesSection title={props.servicesTitle} featuredOnly />

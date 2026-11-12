@@ -12,7 +12,7 @@ interface Props {
 }
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
-const { title = ui.faqTitle, homeOnly = false } = Astro.props;
+const { title = ui.faq.title, homeOnly = false } = Astro.props;
 const allFaqs = await getLocalizedCollection(locale, collectionIds.faqs);
 const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;
 const faqHref = getRelativeLocaleUrl(locale, "/faq");
@@ -49,7 +49,7 @@ const schema = {
     {homeOnly && (
       <p class="mt-6">
         <a href={faqHref} class="link font-semibold">
-          {ui.faqAll}
+          {ui.faq.all}
         </a>
       </p>
     )}

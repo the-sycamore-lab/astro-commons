@@ -23,8 +23,8 @@ const { data: company } = await getLocalizedEntry(
 const copy = await getCopy(locale);
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const {
-  title = emergency ? copy.ctaEmergencyTitle : copy.ctaReadyTitle,
-  body = emergency ? emergency.note : copy.ctaReadyBody,
+  title = emergency ? copy.cta.emergency.title : copy.cta.emergency.readyTitle,
+  body = emergency ? emergency.note : copy.cta.emergency.readyBody,
 } = Astro.props;
 ---
 

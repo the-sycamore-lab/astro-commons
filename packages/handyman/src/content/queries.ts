@@ -26,7 +26,7 @@ export async function getCopy(
   const overrides = (
     await getLocalizedEntry(locale, collectionIds.copy, singletonEntryIds.copy)
   )?.data;
-  return { ...pack.copy, ...overrides };
+  return layerWording(pack.copy, overrides);
 }
 
 /** Interface wording: the locale's ui.yaml over the library's pack for that locale. */
@@ -37,7 +37,7 @@ export async function getUi(
   const overrides = (
     await getLocalizedEntry(locale, collectionIds.ui, singletonEntryIds.ui)
   )?.data;
-  return { ...pack.ui, ...overrides };
+  return layerWording(pack.ui, overrides);
 }
 
 export async function getCompanyYearsInBusiness(
@@ -108,3 +108,23 @@ export type ReviewsQuery = {
   limit?: number;
   featuredOnly?: boolean;
 };
+
+/**
+ * The pack with a site's overrides over it, group by group: overriding one key
+ * keeps the rest of its group. A list such as `process.steps` is replaced whole.
+ */
+function layerWording<T>(pack: T, overrides: unknown): T {
+  if (!isGroup(pack) || !isGroup(overrides)) {
+    return (overrides ?? pack) as T;
+  }
+  return Object.fromEntries(
+    Object.entries(pack).map(([key, wording]) => [
+      key,
+      layerWording(wording, overrides[key]),
+    ]),
+  ) as T;
+}
+
+function isGroup(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}

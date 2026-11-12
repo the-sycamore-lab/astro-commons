@@ -14,6 +14,7 @@ import { localizedFile, localizedGlob } from "@sycamore/i18n/content";
 import { defineCollection } from "astro:content";
 
 import { collectionIds } from "./collection-ids";
+import { copySchema } from "./copy-schema";
 import {
   areaSchema,
   companySchema,
@@ -24,7 +25,7 @@ import {
   specialSchema,
   teamSchema,
 } from "./schemas";
-import { copySchema, uiSchema } from "./wording-schemas";
+import { uiSchema } from "./ui-schema";
 
 export const collections = {
   [collectionIds.company]: defineCollection({

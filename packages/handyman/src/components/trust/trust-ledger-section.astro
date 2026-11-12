@@ -25,23 +25,23 @@ const affiliations = company.affiliations ?? [];
 const figures = [
   company.founded && {
     value: String(company.founded),
-    label: ui.ledgerFounded,
+    label: ui.ledger.founded,
   },
-  jobsCompleted && { value: jobsCompleted, label: ui.ledgerJobs },
+  jobsCompleted && { value: jobsCompleted, label: ui.ledger.jobs },
   technicians && {
     value: String(technicians),
-    label: capitalize(`${copy.staff} ${ui.ledgerStaff}`),
+    label: capitalize(`${copy.staff} ${ui.ledger.staff}`),
   },
   rating && {
     value: `${rating.toLocaleString(locale)}/5`,
-    label: reviewCount ? ui.ledgerAverageOf : ui.ledgerAverage,
+    label: reviewCount ? ui.ledger.averageOf : ui.ledger.average,
   },
 ].filter(Boolean) as { value: string; label: string }[];
 const facts = [
   license && `${license}.`,
   insured && `${insured}.`,
-  affiliations.length > 0 && ui.ledgerMemberOf,
-  yearsInBusiness && ui.ledgerFamilyOwned,
+  affiliations.length > 0 && ui.ledger.memberOf,
+  yearsInBusiness && ui.ledger.familyOwned,
 ].filter(Boolean);
 const hasFigures = figures.length > 0;
 const hasFacts = facts.length > 0;
@@ -53,7 +53,7 @@ function capitalize(text: string): string {
 ---
 
 {(hasFigures || hasFacts) && (
-  <section class="bg-neutral text-neutral-content" aria-label={ui.ledgerFacts}>
+  <section class="bg-neutral text-neutral-content" aria-label={ui.ledger.facts}>
     <div class="wrap py-10">
       {hasFigures && (
         <dl class="grid grid-cols-2 gap-y-8 lg:grid-cols-4">

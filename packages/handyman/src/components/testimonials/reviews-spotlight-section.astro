@@ -15,7 +15,7 @@ type Props = ReviewsComponentProps;
 
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
-const { title = ui.reviewsSpotlightTitle, ...query } = Astro.props;
+const { title = ui.reviews.spotlight.title, ...query } = Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
@@ -35,7 +35,7 @@ const reviewCountLabel = [
   .filter(Boolean)
   .join(" ");
 const googleUrl = company.social?.google;
-const readOnLabel = ui.reviewsReadOn;
+const readOnLabel = ui.reviews.readOn;
 ---
 
 <section class="section">

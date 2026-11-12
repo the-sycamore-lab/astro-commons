@@ -10,15 +10,15 @@ const ui = await getUi(locale);
 const team = (await getLocalizedCollection(locale, collectionIds.team)).map(
   (member) => ({
     ...member.data,
-    brief: `${ui.teamPortrait} ${member.data.name}`,
-    roleSince: `${member.data.role}, ${ui.teamSince} ${member.data.since}`,
+    brief: `${ui.team.portrait} ${member.data.name}`,
+    roleSince: `${member.data.role}, ${ui.team.since} ${member.data.since}`,
   }),
 );
 ---
 
 <section class="section bg-base-200">
   <div class="wrap">
-    <SectionHeading title={ui.teamTitle} />
+    <SectionHeading title={ui.team.title} />
     <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {team.map((member) => (
         <li>

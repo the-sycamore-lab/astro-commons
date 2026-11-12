@@ -30,7 +30,10 @@ const servicesHref = getRelativeLocaleUrl(locale, "/services");
   <PageHeader
     title={title}
     intro={summary}
-    crumbs={[{ label: ui.navServices, href: servicesHref }, { label: title }]}
+    crumbs={[
+      { label: ui.nav.links.services, href: servicesHref },
+      { label: title },
+    ]}
   >
     <BookButton />
   </PageHeader>

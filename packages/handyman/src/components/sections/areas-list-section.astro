@@ -28,9 +28,9 @@ const { data: company } = await getLocalizedEntry(
 );
 const copy = await getCopy(locale);
 const ui = await getUi(locale);
-const { title = copy.areasTitle, showMap: showMapProp = true } = Astro.props;
+const { title = copy.areas.title, showMap: showMapProp = true } = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
-const mapTitle = ui.areasMapTitle;
+const mapTitle = ui.areas.mapTitle;
 const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
   (area) => ({
     name: area.data.name,
@@ -45,7 +45,7 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
 <section class="section">
   <div class:list={["wrap grid gap-10", showMap && "lg:grid-cols-2"]}>
     <div>
-      <SectionHeading title={title} intro={ui.areasIntro} />
+      <SectionHeading title={title} intro={ui.areas.intro} />
       <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
         {areas.map((area) => (
           <li>

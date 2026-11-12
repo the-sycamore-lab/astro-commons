@@ -44,14 +44,14 @@ const action = web3FormsKey
   ? "https://api.web3forms.com/submit"
   : `mailto:${company.contact.email}`;
 const enctype = web3FormsKey ? undefined : "text/plain";
-const subject = emailUi.formEmailSubject;
-const fromName = emailUi.formEmailFrom;
+const subject = emailUi.form.notification.subject;
+const fromName = emailUi.form.notification.from;
 // Web3Forms needs an absolute, same-domain URL; without `site` it shows its own page.
 const thanksUrl =
   Astro.site &&
   new URL(getRelativeLocaleUrl(locale, "/thanks"), Astro.site).href;
 // The phone number in the wording becomes a link. Wording from ui.yaml may leave it out.
-const [callbackBefore, callbackAfter] = ui.formCallback.split(
+const [callbackBefore, callbackAfter] = ui.form.callback.split(
   company.contact.phone,
 );
 const callbackHasPhone = callbackAfter !== undefined;
@@ -69,105 +69,105 @@ const detailsRows = compact ? 2 : 4;
   {title && <h2 class="font-display text-3xl">{title}</h2>}
   <div class="grid gap-4 sm:grid-cols-2">
     <label class="floating-label">
-      <span>{ui.formName}</span>
+      <span>{ui.form.name}</span>
       <input
         class="input w-full"
         name="name"
         autocomplete="name"
-        placeholder={ui.formName}
+        placeholder={ui.form.name}
         required
       />
     </label>
     <label class="floating-label">
-      <span>{ui.formPhone}</span>
+      <span>{ui.form.phone}</span>
       <input
         class="input w-full"
         name="phone"
         type="tel"
         autocomplete="tel"
-        placeholder={ui.formPhone}
+        placeholder={ui.form.phone}
         required
       />
     </label>
     {!compact && (
       <label class="floating-label sm:col-span-2">
-        <span>{ui.formEmail}</span>
+        <span>{ui.form.email}</span>
         <input
           class="input w-full"
           name="email"
           type="email"
           autocomplete="email"
-          placeholder={ui.formEmail}
+          placeholder={ui.form.email}
         />
       </label>
     )}
     {!compact && (
       <label class="floating-label">
-        <span>{ui.formAddress}</span>
+        <span>{ui.form.address}</span>
         <input
           class="input w-full"
           name="address"
           autocomplete="street-address"
-          placeholder={ui.formAddress}
+          placeholder={ui.form.address}
         />
       </label>
     )}
     <label class="floating-label">
-      <span>{ui.formZip}</span>
+      <span>{ui.form.zip}</span>
       <input
         class="input w-full"
         name="zip"
         inputmode="numeric"
         autocomplete="postal-code"
-        placeholder={ui.formZip}
+        placeholder={ui.form.zip}
         required
       />
     </label>
     <label class:list={["floating-label", serviceSpan]}>
-      <span>{ui.formService}</span>
+      <span>{ui.form.service}</span>
       <select class="select w-full" name="service" required>
         <option value="" disabled selected>
-          {ui.formService}
+          {ui.form.service}
         </option>
         {services.map((s) => (
           <option value={destructureLocalizedId(s.id).id}>
             {s.data.title}
           </option>
         ))}
-        <option value="estimate">{ui.freeEstimate}</option>
-        <option value="other">{ui.formSomethingElse}</option>
+        <option value="estimate">{ui.services.freeEstimate}</option>
+        <option value="other">{ui.form.somethingElse}</option>
       </select>
     </label>
     {!compact && (
       <>
         <label class="floating-label">
-          <span>{ui.formDate}</span>
+          <span>{ui.form.date}</span>
           <input
             class="input w-full"
             name="date"
             type="date"
-            placeholder={ui.formDate}
+            placeholder={ui.form.date}
           />
         </label>
         <label class="floating-label">
-          <span>{ui.formWindow}</span>
+          <span>{ui.form.window.label}</span>
           <select class="select w-full" name="window">
-            <option>{ui.formWindowAny}</option>
-            <option>{ui.formWindowMorning}</option>
-            <option>{ui.formWindowAfternoon}</option>
-            <option>{ui.formWindowEvening}</option>
+            <option>{ui.form.window.any}</option>
+            <option>{ui.form.window.morning}</option>
+            <option>{ui.form.window.afternoon}</option>
+            <option>{ui.form.window.evening}</option>
           </select>
         </label>
       </>
     )}
   </div>
   <label class="floating-label">
-    <span>{ui.formDetails}</span>
+    <span>{ui.form.details}</span>
     <textarea
       class="textarea w-full"
       name="details"
       rows={detailsRows}
-      placeholder={ui.formDetails}
+      placeholder={ui.form.details}
     ></textarea>
   </label>
   {!compact && (
@@ -178,7 +178,7 @@ const detailsRows = compact ? 2 : 4;
         class="checkbox checkbox-sm mt-0.5"
         checked
       />
-      <span>{ui.formSmsConsent}</span>
+      <span>{ui.form.smsConsent}</span>
     </label>
   )}
   {web3FormsKey && (

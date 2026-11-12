@@ -17,86 +17,129 @@ export async function es(locale: string): Promise<LocalePack> {
   } = await getCompanyFacts(locale);
   return {
     copy: {
-      heroFormTitle: "Bien hecho, con precio por adelantado, terminado hoy.",
-      heroFormRequestTitle: "Solicite una visita",
-      heroLiveryTitle:
-        "¿Algo se descompuso? Un profesional con licencia puede llegar hoy mismo.",
-      heroPickerTitle: "Díganos qué pasa. Le enviamos a la persona indicada.",
-      heroPickerPhotoAlt: `Técnico de ${name} en la puerta de un cliente`,
-      heroPickerPhotoBrief:
-        "Técnico uniformado en la puerta de un cliente, con la camioneta detrás",
-      ctaEmergencyTitle: "¿Es urgente? Llame ahora.",
-      ctaReadyTitle: "Listos cuando usted lo esté.",
-      ctaReadyBody: "Citas el mismo día, de lunes a sábado.",
-      ctaSplitEmergencyBody: "Algo se descompuso y no puede esperar a mañana.",
-      ctaSplitBookBody:
-        "Elija el horario que le convenga. Le confirmamos por mensaje y le enviamos una foto de su técnico antes de que llegue.",
+      hero: {
+        form: {
+          title: "Bien hecho, con precio por adelantado, terminado hoy.",
+          requestTitle: "Solicite una visita",
+        },
+        livery: {
+          title:
+            "¿Algo se descompuso? Un profesional con licencia puede llegar hoy mismo.",
+        },
+        picker: {
+          title: "Díganos qué pasa. Le enviamos a la persona indicada.",
+          photoAlt: `Técnico de ${name} en la puerta de un cliente`,
+          photoBrief:
+            "Técnico uniformado en la puerta de un cliente, con la camioneta detrás",
+        },
+      },
+      cta: {
+        emergency: {
+          title: "¿Es urgente? Llame ahora.",
+          readyTitle: "Listos cuando usted lo esté.",
+          readyBody: "Citas el mismo día, de lunes a sábado.",
+        },
+        split: {
+          emergencyBody: "Algo se descompuso y no puede esperar a mañana.",
+          bookBody:
+            "Elija el horario que le convenga. Le confirmamos por mensaje y le enviamos una foto de su técnico antes de que llegue.",
+        },
+      },
       staff: "técnicos con licencia",
-      areasTitle: city
-        ? `Servimos a ${city} y sus alrededores`
-        : "Servimos a toda la zona",
-      guaranteesIntro:
-        "Cada trabajo, cada técnico. Si no cumplimos una de estas promesas, avísenos y lo arreglamos.",
-      guaranteesPhotoAlt:
-        "Técnico colocando una lona protectora antes de empezar",
-      guaranteesPhotoBrief:
-        "Técnico con cubrezapatos colocando una lona protectora en una casa",
-      membershipBody:
-        "Detecte los problemas pequeños antes de que se vuelvan reparaciones grandes. Una visita al año, y tiene prioridad cuando algo falla.",
-      processSteps: [
-        {
-          title: "Llame o reserve en línea",
-          body: "Le atiende una persona real. Le damos una ventana de llegada de dos horas.",
-        },
-        {
-          title: "Le avisamos cuando vamos en camino",
-          body: "Con el nombre y la foto de su técnico, para que sepa quién toca a la puerta.",
-        },
-        {
-          title: "Usted aprueba el precio",
-          body: "Su técnico diagnostica el problema y le muestra opciones con precios fijos.",
-        },
-        {
-          title: "Reparado, limpio y garantizado",
-          body: "Probamos el trabajo, limpiamos y lo respaldamos con una garantía por escrito.",
-        },
-      ],
-      servicesCategoriesTitle: "Nuestros servicios",
+      areas: {
+        title: city
+          ? `Servimos a ${city} y sus alrededores`
+          : "Servimos a toda la zona",
+      },
+      guarantees: {
+        intro:
+          "Cada trabajo, cada técnico. Si no cumplimos una de estas promesas, avísenos y lo arreglamos.",
+        photoAlt: "Técnico colocando una lona protectora antes de empezar",
+        photoBrief:
+          "Técnico con cubrezapatos colocando una lona protectora en una casa",
+      },
+      membership: {
+        body: "Detecte los problemas pequeños antes de que se vuelvan reparaciones grandes. Una visita al año, y tiene prioridad cuando algo falla.",
+      },
+      process: {
+        steps: [
+          {
+            title: "Llame o reserve en línea",
+            body: "Le atiende una persona real. Le damos una ventana de llegada de dos horas.",
+          },
+          {
+            title: "Le avisamos cuando vamos en camino",
+            body: "Con el nombre y la foto de su técnico, para que sepa quién toca a la puerta.",
+          },
+          {
+            title: "Usted aprueba el precio",
+            body: "Su técnico diagnostica el problema y le muestra opciones con precios fijos.",
+          },
+          {
+            title: "Reparado, limpio y garantizado",
+            body: "Probamos el trabajo, limpiamos y lo respaldamos con una garantía por escrito.",
+          },
+        ],
+      },
+      services: {
+        categoriesTitle: "Nuestros servicios",
+      },
     },
     ui: {
-      navServices: "Servicios",
-      navSpecials: "Ofertas",
-      navServiceAreas: "Zonas de servicio",
-      navReviews: "Reseñas",
-      navAbout: "Nosotros",
-      navFaq: "Preguntas",
-      navContact: "Contacto",
-      navMain: "Principal",
-      navFooter: "Pie de página",
-      navBreadcrumb: "Ruta de navegación",
-      navLanguage: "Idioma",
-      breadcrumbHome: "Inicio",
+      nav: {
+        links: {
+          services: "Servicios",
+          specials: "Ofertas",
+          serviceAreas: "Zonas de servicio",
+          reviews: "Reseñas",
+          about: "Nosotros",
+          faq: "Preguntas",
+          contact: "Contacto",
+          home: "Inicio",
+        },
+        main: "Principal",
+        footer: "Pie de página",
+        breadcrumb: "Ruta de navegación",
+        language: "Idioma",
+      },
       skipToContent: "Saltar al contenido",
       menu: "Menú",
       logoHome: `Inicio de ${name}`,
       callPhone: `Llamar al ${phone}`,
       bookOnline: "Reservar en línea",
       requestService: "Solicitar servicio",
-      leaveReview: "Déjenos una reseña",
+      reviews: {
+        leave: "Déjenos una reseña",
+        grid: {
+          title: "Lo que dicen los vecinos",
+        },
+        spotlight: {
+          title: "Calificados por las personas a quienes servimos",
+        },
+        readMore: "Leer más reseñas",
+        readOn: `Léalas en ${reviewSource || "Google"}`,
+        date: "en",
+      },
       switchToDark: "Cambiar a modo oscuro",
       switchToLight: "Cambiar a modo claro",
       photoPlaceholder: "Foto:",
       starsLabel: "de 5 estrellas",
-      seeAllSpecials: "Ver todas las ofertas",
-
-      footerYears: `${years} años`,
-      footerFacts: "un solo número de teléfono.",
-      footerAllAreas: "Todas las zonas",
-      footerGetInTouch: "Contáctenos",
-      footerRights: "Todos los derechos reservados.",
-      footerPrivacy: "Privacidad",
-      footerSitemap: "Mapa del sitio",
-
+      specials: {
+        seeAll: "Ver todas las ofertas",
+        title: "Ofertas actuales",
+        intro: "Mencione la oferta al llamar o reservar. Una por visita.",
+        expires: "Vence el",
+        claim: "Aprovechar por teléfono",
+      },
+      footer: {
+        years: `${years} años`,
+        facts: "un solo número de teléfono.",
+        allAreas: "Todas las zonas",
+        getInTouch: "Contáctenos",
+        rights: "Todos los derechos reservados.",
+        privacy: "Privacidad",
+        sitemap: "Mapa del sitio",
+      },
       ratedValue: `Calificación de ${rating}`,
       ratingAverage: `${rating} de promedio`,
       byNeighbors: `de ${reviewCount} vecinos`,
@@ -110,90 +153,110 @@ export async function es(locale: string): Promise<LocalePack> {
       open247: "Abierto 24/7",
       sameDayService: "Servicio el mismo día",
       priceAgreed: "Precio acordado antes de empezar",
-      pickerQuestion: "¿Con qué necesita ayuda?",
-      pickerZip: "Código postal",
-      pickerNext: "Siguiente",
-      pickerRatherTalk: "¿Prefiere hablar?",
-
-      trustCredentials: "Credenciales",
-      trustSince: `Desde ${founded}, ${years} años`,
-      trustStars: `${rating} estrellas`,
-      ledgerFacts: "Datos de la empresa",
-      ledgerFounded: "Año de fundación",
-      ledgerJobs: "Trabajos realizados",
-      ledgerStaff: "en plantilla",
-      ledgerAverageOf: `Promedio de ${reviewCount} reseñas`,
-      ledgerAverage: "Calificación promedio",
-      ledgerMemberOf: `Miembro de ${affiliations}.`,
-      ledgerFamilyOwned: `Empresa familiar desde hace ${years} años.`,
-
-      ctaEmergencyTitle: "Es una emergencia",
-      ctaWaitTitle: "Puede esperar un par de días",
-
-      servicesTitle: "Lo que reparamos",
-      servicesIndexTitle: "Servicios",
-      servicesSeeAll: "Ver todos los servicios",
-      priceFrom: "Desde",
-      priceStartingAt: "Desde",
-      freeEstimate: "Presupuesto gratis",
-      serviceSigns: "Señales de que lo necesita",
-      serviceRelated: "Servicios relacionados",
-      serviceAvailable247: "Disponible 24/7",
-      serviceBook: "Reservar este servicio",
-      servicePhotoBrief: "en curso",
-
-      areasIntro:
-        "¿No ve su localidad? Llámenos. Si podemos llegar en menos de una hora, vamos.",
-      areasMapTitle: `Mapa de la zona de servicio de ${name}`,
-      zipCodesCovered: "Códigos postales cubiertos:",
-
-      contactCallOrText: "Llame o escriba",
-      contactSendText: "Enviar un mensaje",
-      contactHours: "Horario de atención",
-      contactShop: "Taller",
-      contactMapTitle: `Mapa para llegar a ${name}`,
-
-      specialsTitle: "Ofertas actuales",
-      specialsIntro: "Mencione la oferta al llamar o reservar. Una por visita.",
-      specialsExpires: "Vence el",
-      specialsClaim: "Aprovechar por teléfono",
-
-      faqTitle: "Preguntas frecuentes",
-      faqAll: "Todas las preguntas",
-      financingAsk: "Pregunte por el financiamiento",
-      guaranteesTitle: "Nuestras promesas, por escrito",
-      membershipCancel: "Cancele cuando quiera.",
-      membershipJoin: `Únase a ${membershipName}`,
-      processTitle: "Cómo funciona una visita",
-      teamTitle: "Las personas con quienes hablará",
-      teamPortrait: "Retrato de",
-      teamSince: "desde",
-
-      reviewsGridTitle: "Lo que dicen los vecinos",
-      reviewsSpotlightTitle: "Calificados por las personas a quienes servimos",
-      reviewsReadMore: "Leer más reseñas",
-      reviewsReadOn: `Léalas en ${reviewSource || "Google"}`,
-      reviewDate: "en",
-
-      formName: "Nombre completo",
-      formPhone: "Teléfono",
-      formEmail: "Correo electrónico",
-      formAddress: "Dirección",
-      formZip: "Código postal",
-      formService: "¿Qué necesita?",
-      formSomethingElse: "Otra cosa",
-      formDate: "Fecha preferida",
-      formWindow: "Horario",
-      formWindowAny: "Cualquier hora",
-      formWindowMorning: "Mañana (8–12)",
-      formWindowAfternoon: "Tarde (12–4)",
-      formWindowEvening: "Noche (4–7)",
-      formDetails: "Cuéntenos qué pasa",
-      formSmsConsent:
-        "Envíenme por mensaje los avisos de la cita y la hora de llegada del técnico.",
-      formCallback: `Le devolvemos la llamada en menos de 15 minutos en horario de atención. En una emergencia, llame al ${phone}.`,
-      formEmailSubject: `Nueva solicitud de servicio – sitio web de ${name}`,
-      formEmailFrom: `Sitio web de ${name}`,
+      hero: {
+        picker: {
+          question: "¿Con qué necesita ayuda?",
+          zip: "Código postal",
+          next: "Siguiente",
+          ratherTalk: "¿Prefiere hablar?",
+        },
+      },
+      trust: {
+        credentials: "Credenciales",
+        since: `Desde ${founded}, ${years} años`,
+        stars: `${rating} estrellas`,
+      },
+      ledger: {
+        facts: "Datos de la empresa",
+        founded: "Año de fundación",
+        jobs: "Trabajos realizados",
+        staff: "en plantilla",
+        averageOf: `Promedio de ${reviewCount} reseñas`,
+        average: "Calificación promedio",
+        memberOf: `Miembro de ${affiliations}.`,
+        familyOwned: `Empresa familiar desde hace ${years} años.`,
+      },
+      cta: {
+        split: {
+          emergencyTitle: "Es una emergencia",
+          waitTitle: "Puede esperar un par de días",
+        },
+      },
+      services: {
+        title: "Lo que reparamos",
+        indexTitle: "Servicios",
+        seeAll: "Ver todos los servicios",
+        priceFrom: "Desde",
+        priceStartingAt: "Desde",
+        freeEstimate: "Presupuesto gratis",
+        detail: {
+          signs: "Señales de que lo necesita",
+          related: "Servicios relacionados",
+          available247: "Disponible 24/7",
+          book: "Reservar este servicio",
+          photoBrief: "en curso",
+        },
+      },
+      areas: {
+        intro:
+          "¿No ve su localidad? Llámenos. Si podemos llegar en menos de una hora, vamos.",
+        mapTitle: `Mapa de la zona de servicio de ${name}`,
+        zipCodesCovered: "Códigos postales cubiertos:",
+      },
+      contact: {
+        callOrText: "Llame o escriba",
+        sendText: "Enviar un mensaje",
+        hours: "Horario de atención",
+        shop: "Taller",
+        mapTitle: `Mapa para llegar a ${name}`,
+      },
+      faq: {
+        title: "Preguntas frecuentes",
+        all: "Todas las preguntas",
+      },
+      financing: {
+        ask: "Pregunte por el financiamiento",
+      },
+      guarantees: {
+        title: "Nuestras promesas, por escrito",
+      },
+      membership: {
+        cancel: "Cancele cuando quiera.",
+        join: `Únase a ${membershipName}`,
+      },
+      process: {
+        title: "Cómo funciona una visita",
+      },
+      team: {
+        title: "Las personas con quienes hablará",
+        portrait: "Retrato de",
+        since: "desde",
+      },
+      form: {
+        name: "Nombre completo",
+        phone: "Teléfono",
+        email: "Correo electrónico",
+        address: "Dirección",
+        zip: "Código postal",
+        service: "¿Qué necesita?",
+        somethingElse: "Otra cosa",
+        date: "Fecha preferida",
+        window: {
+          label: "Horario",
+          any: "Cualquier hora",
+          morning: "Mañana (8–12)",
+          afternoon: "Tarde (12–4)",
+          evening: "Noche (4–7)",
+        },
+        details: "Cuéntenos qué pasa",
+        smsConsent:
+          "Envíenme por mensaje los avisos de la cita y la hora de llegada del técnico.",
+        callback: `Le devolvemos la llamada en menos de 15 minutos en horario de atención. En una emergencia, llame al ${phone}.`,
+        notification: {
+          subject: `Nueva solicitud de servicio – sitio web de ${name}`,
+          from: `Sitio web de ${name}`,
+        },
+      },
     },
   };
 }

@@ -16,7 +16,7 @@ type Props = ReviewsComponentProps;
 
 const locale = Astro.currentLocale!;
 const ui = await getUi(locale);
-const { title = ui.reviewsGridTitle, ...query } = Astro.props;
+const { title = ui.reviews.grid.title, ...query } = Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
@@ -29,7 +29,7 @@ const reviews = (await listReviews(query, locale)).map((review) => ({
   dateLine: `${review.data.date.toLocaleDateString(locale, {
     month: "long",
     year: "numeric",
-  })} ${ui.reviewDate} ${review.data.source}`,
+  })} ${ui.reviews.date} ${review.data.source}`,
 }));
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const intro =
@@ -70,7 +70,7 @@ function summarizeRating(
     </div>
     <p>
       <a href={reviewsHref} class="link font-semibold">
-        {ui.reviewsReadMore}
+        {ui.reviews.readMore}
       </a>
     </p>
   </div>
