@@ -2,6 +2,14 @@
   "name": "@sycamore/color-mode",
   "version": "0.1.0",
   "description": "Light and dark mode for Astro sites, with no flash of the wrong mode on load.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",
+    "directory": "packages/color-mode"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

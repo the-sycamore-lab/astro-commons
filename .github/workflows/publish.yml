@@ -1,0 +1,78 @@
+name: Publish
+on:
+  push:
+    tags:
+      - '*@*.*.*'
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      - name: Login to github container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify code correctness
+        uses: devcontainers/ci@v0.2
+        with:
+          imageName: ghcr.io/the-sycamore-lab/astro-commons-dev-container
+          cacheFrom: ghcr.io/the-sycamore-lab/astro-commons-dev-container
+          push: always
+          runCmd: nx run-many --target=check
+  publish:
+    name: Publish
+    needs: [verify]
+    runs-on: ubuntu-latest
+    environment: main
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      - name: Login to github container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish packages
+        uses: devcontainers/ci@v0.2
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true
+        with:
+          imageName: ghcr.io/the-sycamore-lab/astro-commons-dev-container
+          cacheFrom: ghcr.io/the-sycamore-lab/astro-commons-dev-container
+          push: never
+          env: |
+            NODE_AUTH_TOKEN
+            NPM_CONFIG_PROVENANCE
+            GITHUB_ACTIONS
+            ACTIONS_ID_TOKEN_REQUEST_URL
+            ACTIONS_ID_TOKEN_REQUEST_TOKEN
+            GITHUB_SERVER_URL
+            GITHUB_REPOSITORY
+            GITHUB_REPOSITORY_ID
+            GITHUB_REPOSITORY_OWNER_ID
+            GITHUB_WORKFLOW_REF
+            GITHUB_REF
+            GITHUB_SHA
+            GITHUB_EVENT_NAME
+            GITHUB_RUN_ID
+            GITHUB_RUN_ATTEMPT
+            RUNNER_ENVIRONMENT
+          runCmd: |
+            echo '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > ~/.npmrc
+            nx release publish

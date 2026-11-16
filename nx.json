@@ -11,6 +11,16 @@
     },
     "fix": {
       "dependsOn": ["^build"]
+    },
+    "nx-release-publish": {
+      "dependsOn": ["build"]
+    }
+  },
+  "release": {
+    "projects": ["packages/*", "!*demo*"],
+    "projectsRelationship": "independent",
+    "version": {
+      "preVersionCommand": "npx nx run-many -t check"
     }
   },
   "analytics": false

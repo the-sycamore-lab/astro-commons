@@ -2,6 +2,14 @@
   "name": "@sycamore/web3-forms",
   "version": "0.1.0",
   "description": "The Web3Forms access key for Astro forms: its env variable and hidden input.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",
+    "directory": "packages/web3-forms"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
