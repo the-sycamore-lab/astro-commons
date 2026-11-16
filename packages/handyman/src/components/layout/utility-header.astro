@@ -5,7 +5,11 @@
  */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getWording,
+  singletonEntryIds,
+} from "../../content/server";
 import { BookButton, Icon, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
@@ -18,8 +22,8 @@ const {
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
-const callLabel = ui.callPhone;
+const wording = await getWording(locale);
+const callLabel = wording.callPhone;
 ---
 
 <header class="relative z-30 bg-base-100">

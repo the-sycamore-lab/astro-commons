@@ -2,7 +2,11 @@
 /** Small-screen menu. Uses <details> so it works without JavaScript. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getWording,
+  singletonEntryIds,
+} from "../../content/server";
 import { Icon } from "../ui";
 import { getNav } from "./nav";
 
@@ -14,13 +18,13 @@ const {
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 const nav = await getNav(locale);
-const callLabel = ui.callPhone;
+const callLabel = wording.callPhone;
 ---
 
 <details class="mobile-nav xl:hidden">
-  <summary class="btn btn-ghost btn-square list-none" aria-label={ui.menu}>
+  <summary class="btn btn-ghost btn-square list-none" aria-label={wording.menu}>
     <Icon name="menu" />
   </summary>
   <div class="absolute inset-x-0 top-full z-40 border-t border-base-300 bg-base-100 shadow-lg">

@@ -102,41 +102,35 @@ export async function listServices(
 A component that more than one site or locale uses contains no visible text. Its wording is data: a typed
 object per language (a "pack") in the library, which a site's own content file can override key by key.
 
-| Kind                | Holds                                                          | Example getter    |
-| ------------------- | -------------------------------------------------------------- | ----------------- |
-| Interface wording   | Labels, buttons, headings, `aria-label`s: the same everywhere  | `getUi(locale)`   |
-| Site-flavoured copy | What each site words differently: hero titles, taglines, steps | `getCopy(locale)` |
-
-A getter returns every key filled: the site's overrides (`ui.yaml`, `copy.yaml`) over the pack for that
-language (`packs/en.ts`, `packs/es.ts`), falling back to the reference language when there is no pack. A project
-with one kind of wording has one getter.
+A getter (`getWording(locale)`) returns every key filled: the site's overrides (`wording.yaml`) over the pack for
+that language (`packs/en.ts`, `packs/es.ts`), falling back to the reference language when there is no pack. One
+object holds all of it: interface wording (labels, buttons, headings, `aria-label`s) and the copy each site
+words differently (hero titles, taglines, steps).
 
 - Keys are camelCase, grouped by where they are used: `nav.links.services`, `form.phone`, `hero.livery.title`,
   `cta.split.bookBody`, `contact.hours`. A group nests again for a variant or a cluster of related keys
   (`hero.picker.*`, `form.window.*`); a key with no area of its own stays at the top level (`callPhone`, `menu`).
-  The same area has the same group name in each kind of wording.
-- A section's default heading is `<section>.title` in the interface wording (`faq.title`, `guarantees.title`);
+- A section's default heading is `<section>.title` (`faq.title`, `guarantees.title`);
   its intro is `<section>.intro`.
 - Overrides are layered over the pack group by group, so a site overriding one key keeps the rest of its group.
 - A value with a variable part has a `{placeholder}`, filled in the frontmatter (with `pupa`):
-  `pupa(ui.callPhone, { phone: contact.phone })`. Don't concatenate around a value; word order differs between
+  `pupa(wording.callPhone, { phone: contact.phone })`. Don't concatenate around a value; word order differs between
   languages.
 - When a sentence can't work without an optional value, add a second key ending in what is missing
   (`areas.title` / `areas.titleNoCity`) and choose in the frontmatter.
 - To put markup in the middle of a sentence, split on the placeholder:
-  `const [callbackBefore, callbackAfter] = ui.form.callback.split("{phone}");`.
+  `const [callbackBefore, callbackAfter] = wording.form.callback.split("{phone}");`.
 - Wording sent to the site's owner rather than the visitor (a notification email's subject) uses the default
-  locale: `getUi(defaultLocale)`.
+  locale: `getWording(defaultLocale)`.
 - A library's default wording is neutral, so it suits any site that hasn't overridden it.
 - Text that belongs to one page of one site isn't a wording key: it is that page's content or props.
 
 ## Adding a wording key
 
-1. Pick the kind: interface wording, or copy each site would word differently.
-2. Add the key and its wording to the reference pack, in its area's group, and the translation at
+1. Add the key and its wording to the reference pack, in its area's group, and the translation at
    the same spot in every other pack. All packs have the same keys.
-3. Add the key to the override schema if it isn't derived from the reference pack.
-4. Read it in the component's frontmatter.
+2. Add the key to the override schema if it isn't derived from the reference pack.
+3. Read it in the component's frontmatter.
 
 ## Locales
 

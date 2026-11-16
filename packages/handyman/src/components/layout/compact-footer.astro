@@ -5,7 +5,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 import {
   collectionIds,
   getCompanyAddressLines,
-  getUi,
+  getWording,
   singletonEntryIds,
 } from "../../content/server";
 import { Logo } from "../ui";
@@ -17,7 +17,7 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const addressLines = await getCompanyAddressLines(locale);
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 const nav = await getNav(locale);
 const details = [addressLines.join(", "), company.credentials?.license].filter(
   Boolean,
@@ -42,7 +42,7 @@ const legalName = company.legalName ?? company.name;
         </p>
       )}
     </div>
-    <nav aria-label={ui.nav.footer}>
+    <nav aria-label={wording.nav.footer}>
       <ul class="flex flex-wrap gap-x-5 gap-y-2">
         {nav.map((n) => (
           <li>

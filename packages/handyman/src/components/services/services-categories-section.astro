@@ -9,7 +9,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
-  getCopy,
+  getWording,
   listServices,
   singletonEntryIds,
 } from "../../content/server";
@@ -18,7 +18,7 @@ import type { ServicesComponentProps } from "./services-component-props";
 
 type Props = ServicesComponentProps;
 const locale = Astro.currentLocale!;
-const copy = await getCopy(locale);
+const wording = await getWording(locale);
 const {
   data: { order: categoryOrder },
 } = await getLocalizedEntry(
@@ -26,7 +26,11 @@ const {
   collectionIds.serviceCategories,
   singletonEntryIds.serviceCategories,
 );
-const { title = copy.services.categoriesTitle, intro, ...query } = Astro.props;
+const {
+  title = wording.services.categoriesTitle,
+  intro,
+  ...query
+} = Astro.props;
 const services = await listServices(query, locale);
 const servicesByCategory = new Map<
   string,

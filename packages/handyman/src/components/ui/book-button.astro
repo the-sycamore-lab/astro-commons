@@ -2,7 +2,11 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getWording,
+  singletonEntryIds,
+} from "../../content/server";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -16,10 +20,11 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 const href =
   company.booking.url || getRelativeLocaleUrl(locale, "/contact") + "#request";
-const text = label ?? (company.booking.url ? ui.bookOnline : ui.requestService);
+const text =
+  label ?? (company.booking.url ? wording.bookOnline : wording.requestService);
 ---
 
 <a href={href} class:list={["btn", className]}>

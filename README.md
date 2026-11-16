@@ -66,7 +66,7 @@ packages/
     src/
       integration.ts         "@sycamore/handyman/integration", for astro.config.mjs: handyman()
       content.ts             "@sycamore/handyman/content", for src/content.config.ts: collections, schemas, singleton() and the i18n loaders
-      server.ts              "@sycamore/handyman/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getCopy, unpackPageLayoutProps, …)
+      server.ts              "@sycamore/handyman/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getWording, unpackPageLayoutProps, …)
       paths.ts               getServicePageStaticPaths and getAreaPageStaticPaths, for [slug] pages
       client.ts              "@sycamore/handyman/client", for <script> blocks: toggleColorMode, locale paths, web3FormsKey
       components/            one folder per kind, each with an index.ts barrel
@@ -81,9 +81,9 @@ packages/
         singleton-entry-ids.ts   singletonEntryIds: the entry id of each one-file collection
         collections.ts       every collection, with its loader and schema
         schemas.ts           the collections' data shapes and field docs
-        copy-schema.ts, ui-schema.ts   the shapes of copy.yaml and ui.yaml, grouped by area
+        wording-schema.ts    the shape of wording.yaml, grouped by area
         packs/               the library's wording per language (en, es)
-        queries.ts           getters over the collections: getCopy, getUi, listServices, listReviews, …
+        queries.ts           getters over the collections: getWording, listServices, listReviews, …
         content.ts, server.ts   the folder's barrels, one per entry
       styles/
         index.css            "@sycamore/handyman/styles": Tailwind, daisyUI, base styles
@@ -170,7 +170,7 @@ What the library covers:
 
 1. Copy `packages/handyman-demo/` into a new repository.
 2. Delete its `project.json`, which only Nx reads, and add the commands you need to `package.json` as scripts (`astro dev --host`, `astro build`, `astro check`).
-3. Fill in `src/content/en/company.yaml` and `src/content/en/copy.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Set `site` and the `handyman()` options in `astro.config.mjs`. Pick a theme in `src/styles/global.css`.
+3. Fill in `src/content/en/company.yaml` and `src/content/en/wording.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Set `site` and the `handyman()` options in `astro.config.mjs`. Pick a theme in `src/styles/global.css`.
 4. Edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
 
 A client project owns only these files:
@@ -181,8 +181,7 @@ A client project owns only these files:
 | `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                     |
 | `src/content.config.ts`                   | `export { collections } from "@sycamore/handyman/content";`                                                                   |
 | `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, credentials, stats, guarantees, financing, membership, booking, social |
-| `src/content/en/copy.yaml`                | Trade wording                                                                                                                 |
-| `src/content/en/ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                                                            |
+| `src/content/en/wording.yaml`             | Trade wording, and any change to interface wording (labels, buttons, headings)                                                |
 | `src/content/en/*.yaml`                   | Lists: `areas`, `reviews`, `faqs`, `team`, `specials` (one entry per item, each with a unique `id`)                           |
 | `src/content/en/services/*.md`            | One Markdown file per service                                                                                                 |
 | `src/content/en/services/categories.yaml` | Display order of service categories                                                                                           |
@@ -194,7 +193,7 @@ A client project owns only these files:
 | `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                                    |
 | `public/`                                 | `favicon.svg`, and client photos in `images/`                                                                                 |
 
-Everything in `copy.yaml`, `ui.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts` and `es.ts`). Field docs live in `packages/handyman/src/content/schemas.ts`, and in `copy-schema.ts` and `ui-schema.ts` beside it for the wording, whose keys are grouped by area (`hero.form.title`, `nav.links.services`): overriding one key keeps the defaults for the rest of its group. To move `src/content`, pass `handyman({ i18n: { contentDir } })`.
+Everything in `wording.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts` and `es.ts`). Field docs live in `packages/handyman/src/content/schemas.ts`, and in `wording-schema.ts` beside it for the wording, whose keys are grouped by area (`hero.form.title`, `nav.links.services`): overriding one key keeps the defaults for the rest of its group. To move `src/content`, pass `handyman({ i18n: { contentDir } })`.
 
 ### Pages and layouts
 
@@ -302,7 +301,7 @@ i18n: { defaultLocale: "en", locales: ["en", "es"] },
 - **Pages.** Each page has a file per language: `src/pages/about.md` for English at the site root, `src/pages/es/about.md` for Spanish under `/es/`. Layouts are shared by every language. Set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well, and move its files to `src/pages/en/`. The build fails if a page is missing from a language (the dev server only warns). `404.md` is English only, because Astro serves one 404 page for the whole site.
 - **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and each folder is complete: a language only shows the entries and fields in its own files. Nothing falls back to English, so `es/company.yaml` repeats the phone number, and an entry missing from `es/` doesn't exist in Spanish.
 - **Reading content.** Entry ids are `<locale>/<id>`. Read one with `getLocalizedEntry(locale, collectionIds.services, "fixtures")`, read a collection with `getLocalizedCollection(locale, collectionIds.services)`, use `destructureLocalizedId(entry.id).id` for an id in a URL, and get a page's locale from `Astro.currentLocale`.
-- **Wording.** `copy.yaml` and `ui.yaml` are the one exception to complete folders: they fall back to the library's pack for that language (`getCopy(locale)`, `getUi(locale)`). The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman/src/content/packs/` or the client writes their own `ui.yaml` and `copy.yaml`.
+- **Wording.** `wording.yaml` is the one exception to complete folders: it falls back to the library's pack for that language (`getWording(locale)`). The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman/src/content/packs/` or the client writes their own `wording.yaml`.
 - **Links.** Use Astro's `getRelativeLocaleUrl(locale, "/services")` from `astro:i18n`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers link to the current page in the other languages (`LanguageSwitcher`). Both skip the 404 page.
 
@@ -319,7 +318,7 @@ Requests then go straight to that inbox, and the visitor is sent to the client's
 
 ### Trade wording
 
-Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/en/copy.yaml`, which has trade-neutral defaults. Its wording is used as written, so the company name or city is spelled out; the defaults fill them in from `company.yaml`. Page-specific wording is in each page's Markdown or MDX file in `src/pages/`, and any section's `title` or `intro` prop overrides its default.
+Library components never name a trade. Wording that does, such as "Request a plumber" or "licensed plumbers on staff", comes from `src/content/en/wording.yaml`, which has trade-neutral defaults. Its wording is used as written, so the company name or city is spelled out; the defaults fill them in from `company.yaml`. Page-specific wording is in each page's Markdown or MDX file in `src/pages/`, and any section's `title` or `intro` prop overrides its default.
 
 ### Switching variants
 

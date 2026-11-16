@@ -20,12 +20,12 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import { collectionIds, getWording, singletonEntryIds } from "../../content/server";
 import { Icon } from "../ui";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(locale, collectionIds.company, singletonEntryIds.company);
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
 const financing = company.financing?.enabled ? company.financing : undefined;
 ---
@@ -39,7 +39,7 @@ const financing = company.financing?.enabled ? company.financing : undefined;
         <p class="text-base-content/75">{financing.body}</p>
       </div>
       <a href={requestHref} class="btn btn-outline">
-        {ui.financing.ask}
+        {wording.financing.ask}
       </a>
     </div>
   </section>
@@ -56,7 +56,7 @@ Frontmatter order:
    own statement. The project's lint fix sorts them. A stylesheet import (`import "../styles/global.css";`) goes first.
 3. **`Props`.**
 4. **Values**, in dependency order: `locale`, wording and entries, then the values the template reads.
-   `Astro.props` is destructured right after `Props`, or after `ui` / `copy` when a default is wording.
+   `Astro.props` is destructured right after `Props`, or after `wording` when a default is wording.
 5. **Helper functions**, as declarations at the bottom.
 
 ## TypeScript conventions in Astro files
@@ -102,7 +102,7 @@ Per-item values are added where the list is read:
 ---
 const team = (await getLocalizedCollection(locale, collectionIds.team)).map((member) => ({
   ...member.data,
-  roleSince: pupa(ui.team.since, {
+  roleSince: pupa(wording.team.since, {
     role: member.data.role,
     year: member.data.since,
   }),
@@ -130,8 +130,8 @@ Common shapes: `hasX` / `showX` for conditions, `xHref` for links, `xLabel` for 
 - **A default that is wording** is destructured after the wording is loaded:
 
   ```ts
-  const ui = await getUi(locale);
-  const { title = ui.faq.title, homeOnly = false } = Astro.props;
+  const wording = await getWording(locale);
+  const { title = wording.faq.title, homeOnly = false } = Astro.props;
   ```
 
 - **`title` and `intro`** are the props that override a section's default wording. Give a section them rather
@@ -171,12 +171,11 @@ A shared component reads what it shows; callers don't pass site-wide entries or 
 ```ts
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(locale, collectionIds.company, singletonEntryIds.company);
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 ```
 
 - `Astro.currentLocale!` when a `string` is required (`getLocalizedEntry`, `getRelativeLocaleUrl`), in a project
-  whose config always sets `i18n`, so it is defined. Getters with a default locale (`getUi`, `getCopy`) take
+  whose config always sets `i18n`, so it is defined. Getters with a default locale (`getWording`) take
   `Astro.currentLocale` as it is.
 - Destructure only what is used: `const { data: { contact } } = await getLocalizedEntry(…)`.
 - Use one of the project's queries (`listServices`, `listReviews`) when one covers the need; add one when two
@@ -193,7 +192,7 @@ Optional data that is missing removes the element, never leaves an empty shell.
   `{membership && (<section>…</section>)}`.
 - A list section checks its list: `const hasGuarantees = guarantees.length > 0;`.
 - A wrapping label goes with its value: build the whole string in frontmatter
-  (`const expiry = special.expires && pupa(ui.specials.expires, { date: special.expires });`) and render
+  (`const expiry = special.expires && pupa(wording.specials.expires, { date: special.expires });`) and render
   `{expiry && <p>{expiry}</p>}`.
 - Say so in the doc comment ("Renders nothing when there are no specials"), because the caller places the
   component unconditionally.
@@ -236,7 +235,7 @@ When a script is needed:
   on the page, so select every instance: `document.querySelectorAll<HTMLElement>(".theme-toggle").forEach(…)`.
 - Import browser helpers from a package's `/client` entry:
   `import { toggleColorMode } from "@sycamore/color-mode/client";`.
-- Hand server values to it through `data-*` attributes (`data-label-dark={ui.switchToDark}`), read with
+- Hand server values to it through `data-*` attributes (`data-label-dark={wording.switchToDark}`), read with
   `element.dataset`.
 - `<script is:inline>` only when the code must run before first paint (`ColorModeScript`) or the component is
   dev-only. It is plain JavaScript, repeated per instance; pass values with `define:vars`.
@@ -244,9 +243,9 @@ When a script is needed:
 
 ## Accessibility
 
-- Every `<nav>` has an `aria-label` from the wording (`ui.nav.main`, `ui.nav.footer`); the current link has
+- Every `<nav>` has an `aria-label` from the wording (`wording.nav.main`, `wording.nav.footer`); the current link has
   `aria-current="page"`.
-- An icon-only control has an `aria-label` built from wording: `pupa(ui.callPhone, { phone })`. Decorative
+- An icon-only control has an `aria-label` built from wording: `pupa(wording.callPhone, { phone })`. Decorative
   elements have `aria-hidden="true"`; `Icon` does this itself unless given a `label`.
 - A form field is a `<label>` wrapping its control, with `autocomplete` and the right `type` / `inputmode`.
 - External links to a review or booking site carry `rel="noopener"`.

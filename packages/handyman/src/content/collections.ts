@@ -14,7 +14,6 @@ import { localizedFile, localizedGlob } from "@sycamore/i18n/content";
 import { defineCollection } from "astro:content";
 
 import { collectionIds } from "./collection-ids";
-import { copySchema } from "./copy-schema";
 import {
   areaSchema,
   companySchema,
@@ -25,7 +24,7 @@ import {
   specialSchema,
   teamSchema,
 } from "./schemas";
-import { uiSchema } from "./ui-schema";
+import { wordingSchema } from "./wording-schema";
 
 export const collections = {
   [collectionIds.company]: defineCollection({
@@ -33,13 +32,9 @@ export const collections = {
     schema: companySchema,
   }),
   // Wording falls back to the library's pack for the same locale.
-  [collectionIds.copy]: defineCollection({
-    loader: localizedGlob({ pattern: "copy.yaml" }),
-    schema: copySchema,
-  }),
-  [collectionIds.ui]: defineCollection({
-    loader: localizedGlob({ pattern: "ui.yaml" }),
-    schema: uiSchema,
+  [collectionIds.wording]: defineCollection({
+    loader: localizedGlob({ pattern: "wording.yaml" }),
+    schema: wordingSchema,
   }),
   [collectionIds.serviceCategories]: defineCollection({
     loader: localizedGlob({ base: "services", pattern: "categories.yaml" }),

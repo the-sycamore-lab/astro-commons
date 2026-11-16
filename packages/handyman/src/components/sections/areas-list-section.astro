@@ -9,8 +9,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
-  getCopy,
-  getUi,
+  getWording,
   singletonEntryIds,
 } from "../../content/server";
 import { Icon, SectionHeading } from "../ui";
@@ -26,11 +25,11 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
-const { title = copy.areas.title, showMap: showMapProp = true } = Astro.props;
+const wording = await getWording(locale);
+const { title = wording.areas.title, showMap: showMapProp = true } =
+  Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
-const mapTitle = ui.areas.mapTitle;
+const mapTitle = wording.areas.mapTitle;
 const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
   (area) => ({
     name: area.data.name,
@@ -45,7 +44,7 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
 <section class="section">
   <div class:list={["wrap grid gap-10", showMap && "lg:grid-cols-2"]}>
     <div>
-      <SectionHeading title={title} intro={ui.areas.intro} />
+      <SectionHeading title={title} intro={wording.areas.intro} />
       <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
         {areas.map((area) => (
           <li>

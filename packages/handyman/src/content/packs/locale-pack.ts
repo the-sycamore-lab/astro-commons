@@ -1,15 +1,11 @@
-import type { Copy } from "../copy-schema";
-import type { Ui } from "../ui-schema";
+import type { Wording } from "../wording-schema";
 
 /** One language's wording, with the company's facts filled in. */
-export type LocalePack = {
-  copy: Wording<Copy>;
-  ui: Wording<Ui>;
-};
+export type LocalePack = Filled<Wording>;
 
 /** An override shape with every group and key filled. */
-type Wording<T> = T extends readonly unknown[]
+type Filled<T> = T extends readonly unknown[]
   ? T
   : T extends object
-    ? { [K in keyof T]-?: Wording<NonNullable<T[K]>> }
+    ? { [K in keyof T]-?: Filled<NonNullable<T[K]>> }
     : T;

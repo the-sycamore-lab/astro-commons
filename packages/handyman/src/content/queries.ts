@@ -18,26 +18,19 @@ import type { LocalePack } from "./packs";
 import { getPack } from "./packs";
 import { singletonEntryIds } from "./singleton-entry-ids";
 
-/** Trade wording: the locale's copy.yaml over the library's pack for that locale. */
-export async function getCopy(
+/** The locale's wording.yaml over the library's pack for that locale. */
+export async function getWording(
   locale: string = defaultLocale,
-): Promise<LocalePack["copy"]> {
+): Promise<LocalePack> {
   const pack = await getPack(locale);
   const overrides = (
-    await getLocalizedEntry(locale, collectionIds.copy, singletonEntryIds.copy)
+    await getLocalizedEntry(
+      locale,
+      collectionIds.wording,
+      singletonEntryIds.wording,
+    )
   )?.data;
-  return layerWording(pack.copy, overrides);
-}
-
-/** Interface wording: the locale's ui.yaml over the library's pack for that locale. */
-export async function getUi(
-  locale: string = defaultLocale,
-): Promise<LocalePack["ui"]> {
-  const pack = await getPack(locale);
-  const overrides = (
-    await getLocalizedEntry(locale, collectionIds.ui, singletonEntryIds.ui)
-  )?.data;
-  return layerWording(pack.ui, overrides);
+  return layerWording(pack, overrides);
 }
 
 export async function getCompanyYearsInBusiness(

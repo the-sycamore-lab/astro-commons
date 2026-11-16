@@ -3,7 +3,11 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getWording,
+  singletonEntryIds,
+} from "../../content/server";
 import { Icon } from "../ui";
 
 const locale = Astro.currentLocale!;
@@ -12,7 +16,7 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
 const financing = company.financing?.enabled ? company.financing : undefined;
 ---
@@ -26,7 +30,7 @@ const financing = company.financing?.enabled ? company.financing : undefined;
         <p class="text-base-content/75">{financing.body}</p>
       </div>
       <a href={requestHref} class="btn btn-outline">
-        {ui.financing.ask}
+        {wording.financing.ask}
       </a>
     </div>
   </section>

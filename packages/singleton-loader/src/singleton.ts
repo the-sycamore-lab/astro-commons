@@ -5,7 +5,7 @@ import { parse } from "yaml";
 /**
  * Loads one YAML file as a single collection entry with the given `id`.
  * Astro's own `file()` loader expects a list of entries keyed by id, which is
- * awkward for a file that describes one thing (the company, the copy).
+ * awkward for a file that describes one thing (the company, the wording).
  *
  * The loader is renamed because Astro recognizes `file()` by name and writes
  * an editor JSON schema for a list of entries, which flags every top-level key

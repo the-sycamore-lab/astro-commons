@@ -8,10 +8,10 @@
 import { getLocalizedCollection } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getUi } from "../../content/server";
+import { collectionIds, getWording } from "../../content/server";
 
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 const [offer] = await getLocalizedCollection(locale, collectionIds.specials);
 const promo =
   offer &&
@@ -23,7 +23,9 @@ const specialsHref = getRelativeLocaleUrl(locale, "/specials");
   <a href={specialsHref} class="block bg-secondary text-secondary-content">
     <p class="wrap py-2 text-center text-sm">
       <strong class="font-semibold">{promo}</strong>{" "}
-      <span class="underline underline-offset-4">{ui.specials.seeAll}</span>
+      <span class="underline underline-offset-4">
+        {wording.specials.seeAll}
+      </span>
     </p>
   </a>
 )}

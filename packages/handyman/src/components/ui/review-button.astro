@@ -2,15 +2,19 @@
 /** Links to the Google review page from social.google in company.yaml; renders nothing without it. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getWording,
+  singletonEntryIds,
+} from "../../content/server";
 
 interface Props {
   class?: string;
   label?: string;
 }
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
-const { class: className = "btn-outline", label = ui.reviews.leave } =
+const wording = await getWording(locale);
+const { class: className = "btn-outline", label = wording.reviews.leave } =
   Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,

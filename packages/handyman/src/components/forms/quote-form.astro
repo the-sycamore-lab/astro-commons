@@ -14,7 +14,11 @@ import {
 import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getWording,
+  singletonEntryIds,
+} from "../../content/server";
 
 interface Props {
   compact?: boolean;
@@ -34,9 +38,9 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 // Request emails go to the business, so they're worded in its own language.
-const emailUi = await getUi(defaultLocale);
+const emailWording = await getWording(defaultLocale);
 const services = (
   await getLocalizedCollection(locale, collectionIds.services)
 ).sort((a, b) => a.data.order - b.data.order);
@@ -44,14 +48,14 @@ const action = web3FormsKey
   ? "https://api.web3forms.com/submit"
   : `mailto:${company.contact.email}`;
 const enctype = web3FormsKey ? undefined : "text/plain";
-const subject = emailUi.form.notification.subject;
-const fromName = emailUi.form.notification.from;
+const subject = emailWording.form.notification.subject;
+const fromName = emailWording.form.notification.from;
 // Web3Forms needs an absolute, same-domain URL; without `site` it shows its own page.
 const thanksUrl =
   Astro.site &&
   new URL(getRelativeLocaleUrl(locale, "/thanks"), Astro.site).href;
-// The phone number in the wording becomes a link. Wording from ui.yaml may leave it out.
-const [callbackBefore, callbackAfter] = ui.form.callback.split(
+// The phone number in the wording becomes a link. Wording from wording.yaml may leave it out.
+const [callbackBefore, callbackAfter] = wording.form.callback.split(
   company.contact.phone,
 );
 const callbackHasPhone = callbackAfter !== undefined;
@@ -69,105 +73,105 @@ const detailsRows = compact ? 2 : 4;
   {title && <h2 class="font-display text-3xl">{title}</h2>}
   <div class="grid gap-4 sm:grid-cols-2">
     <label class="floating-label">
-      <span>{ui.form.name}</span>
+      <span>{wording.form.name}</span>
       <input
         class="input w-full"
         name="name"
         autocomplete="name"
-        placeholder={ui.form.name}
+        placeholder={wording.form.name}
         required
       />
     </label>
     <label class="floating-label">
-      <span>{ui.form.phone}</span>
+      <span>{wording.form.phone}</span>
       <input
         class="input w-full"
         name="phone"
         type="tel"
         autocomplete="tel"
-        placeholder={ui.form.phone}
+        placeholder={wording.form.phone}
         required
       />
     </label>
     {!compact && (
       <label class="floating-label sm:col-span-2">
-        <span>{ui.form.email}</span>
+        <span>{wording.form.email}</span>
         <input
           class="input w-full"
           name="email"
           type="email"
           autocomplete="email"
-          placeholder={ui.form.email}
+          placeholder={wording.form.email}
         />
       </label>
     )}
     {!compact && (
       <label class="floating-label">
-        <span>{ui.form.address}</span>
+        <span>{wording.form.address}</span>
         <input
           class="input w-full"
           name="address"
           autocomplete="street-address"
-          placeholder={ui.form.address}
+          placeholder={wording.form.address}
         />
       </label>
     )}
     <label class="floating-label">
-      <span>{ui.form.zip}</span>
+      <span>{wording.form.zip}</span>
       <input
         class="input w-full"
         name="zip"
         inputmode="numeric"
         autocomplete="postal-code"
-        placeholder={ui.form.zip}
+        placeholder={wording.form.zip}
         required
       />
     </label>
     <label class:list={["floating-label", serviceSpan]}>
-      <span>{ui.form.service}</span>
+      <span>{wording.form.service}</span>
       <select class="select w-full" name="service" required>
         <option value="" disabled selected>
-          {ui.form.service}
+          {wording.form.service}
         </option>
         {services.map((s) => (
           <option value={destructureLocalizedId(s.id).id}>
             {s.data.title}
           </option>
         ))}
-        <option value="estimate">{ui.services.freeEstimate}</option>
-        <option value="other">{ui.form.somethingElse}</option>
+        <option value="estimate">{wording.services.freeEstimate}</option>
+        <option value="other">{wording.form.somethingElse}</option>
       </select>
     </label>
     {!compact && (
       <>
         <label class="floating-label">
-          <span>{ui.form.date}</span>
+          <span>{wording.form.date}</span>
           <input
             class="input w-full"
             name="date"
             type="date"
-            placeholder={ui.form.date}
+            placeholder={wording.form.date}
           />
         </label>
         <label class="floating-label">
-          <span>{ui.form.window.label}</span>
+          <span>{wording.form.window.label}</span>
           <select class="select w-full" name="window">
-            <option>{ui.form.window.any}</option>
-            <option>{ui.form.window.morning}</option>
-            <option>{ui.form.window.afternoon}</option>
-            <option>{ui.form.window.evening}</option>
+            <option>{wording.form.window.any}</option>
+            <option>{wording.form.window.morning}</option>
+            <option>{wording.form.window.afternoon}</option>
+            <option>{wording.form.window.evening}</option>
           </select>
         </label>
       </>
     )}
   </div>
   <label class="floating-label">
-    <span>{ui.form.details}</span>
+    <span>{wording.form.details}</span>
     <textarea
       class="textarea w-full"
       name="details"
       rows={detailsRows}
-      placeholder={ui.form.details}
+      placeholder={wording.form.details}
     ></textarea>
   </label>
   {!compact && (
@@ -178,7 +182,7 @@ const detailsRows = compact ? 2 : 4;
         class="checkbox checkbox-sm mt-0.5"
         checked
       />
-      <span>{ui.form.smsConsent}</span>
+      <span>{wording.form.smsConsent}</span>
     </label>
   )}
   {web3FormsKey && (
@@ -198,7 +202,7 @@ const detailsRows = compact ? 2 : 4;
     aria-hidden="true"
   />
   <button class="btn btn-primary btn-lg" type="submit">
-    {ui.requestService}
+    {wording.requestService}
   </button>
   <p class="text-sm text-base-content/70">
     {callbackBefore}

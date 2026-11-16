@@ -5,8 +5,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 import {
   collectionIds,
   getCompanyYearsInBusiness,
-  getCopy,
-  getUi,
+  getWording,
   singletonEntryIds,
 } from "../../content/server";
 
@@ -17,31 +16,30 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 const { rating, reviewCount, jobsCompleted, technicians } = company.stats ?? {};
 const { license, insured } = company.credentials ?? {};
 const affiliations = company.affiliations ?? [];
 const figures = [
   company.founded && {
     value: String(company.founded),
-    label: ui.ledger.founded,
+    label: wording.ledger.founded,
   },
-  jobsCompleted && { value: jobsCompleted, label: ui.ledger.jobs },
+  jobsCompleted && { value: jobsCompleted, label: wording.ledger.jobs },
   technicians && {
     value: String(technicians),
-    label: capitalize(`${copy.staff} ${ui.ledger.staff}`),
+    label: capitalize(`${wording.staff} ${wording.ledger.staff}`),
   },
   rating && {
     value: `${rating.toLocaleString(locale)}/5`,
-    label: reviewCount ? ui.ledger.averageOf : ui.ledger.average,
+    label: reviewCount ? wording.ledger.averageOf : wording.ledger.average,
   },
 ].filter(Boolean) as { value: string; label: string }[];
 const facts = [
   license && `${license}.`,
   insured && `${insured}.`,
-  affiliations.length > 0 && ui.ledger.memberOf,
-  yearsInBusiness && ui.ledger.familyOwned,
+  affiliations.length > 0 && wording.ledger.memberOf,
+  yearsInBusiness && wording.ledger.familyOwned,
 ].filter(Boolean);
 const hasFigures = figures.length > 0;
 const hasFacts = facts.length > 0;
@@ -53,7 +51,10 @@ function capitalize(text: string): string {
 ---
 
 {(hasFigures || hasFacts) && (
-  <section class="bg-neutral text-neutral-content" aria-label={ui.ledger.facts}>
+  <section
+    class="bg-neutral text-neutral-content"
+    aria-label={wording.ledger.facts}
+  >
     <div class="wrap py-10">
       {hasFigures && (
         <dl class="grid grid-cols-2 gap-y-8 lg:grid-cols-4">

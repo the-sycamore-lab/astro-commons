@@ -4,7 +4,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 
 import {
   collectionIds,
-  getCopy,
+  getWording,
   singletonEntryIds,
 } from "../../content/server";
 import { BookButton, CallButton } from "../ui";
@@ -20,11 +20,13 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const copy = await getCopy(locale);
+const wording = await getWording(locale);
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const {
-  title = emergency ? copy.cta.emergency.title : copy.cta.emergency.readyTitle,
-  body = emergency ? emergency.note : copy.cta.emergency.readyBody,
+  title = emergency
+    ? wording.cta.emergency.title
+    : wording.cta.emergency.readyTitle,
+  body = emergency ? emergency.note : wording.cta.emergency.readyBody,
 } = Astro.props;
 ---
 

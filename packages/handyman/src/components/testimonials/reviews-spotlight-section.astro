@@ -4,7 +4,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 
 import {
   collectionIds,
-  getUi,
+  getWording,
   listReviews,
   singletonEntryIds,
 } from "../../content/server";
@@ -14,8 +14,8 @@ import type { ReviewsComponentProps } from "./reviews-component-props";
 type Props = ReviewsComponentProps;
 
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
-const { title = ui.reviews.spotlight.title, ...query } = Astro.props;
+const wording = await getWording(locale);
+const { title = wording.reviews.spotlight.title, ...query } = Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
@@ -29,13 +29,13 @@ const showRating = rating != null;
 const ratingLabel = rating != null ? rating.toLocaleString(locale) : undefined;
 const showReviewCount = reviewCount != null;
 const reviewCountLabel = [
-  reviewCount != null && ui.reviewCount,
-  reviewSource && ui.onSource,
+  reviewCount != null && wording.reviewCount,
+  reviewSource && wording.onSource,
 ]
   .filter(Boolean)
   .join(" ");
 const googleUrl = company.social?.google;
-const readOnLabel = ui.reviews.readOn;
+const readOnLabel = wording.reviews.readOn;
 ---
 
 <section class="section">

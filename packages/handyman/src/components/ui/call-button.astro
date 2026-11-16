@@ -1,7 +1,11 @@
 ---
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getWording,
+  singletonEntryIds,
+} from "../../content/server";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -18,9 +22,9 @@ const {
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 const iconOnly = label === "";
-const ariaLabel = iconOnly ? ui.callPhone : undefined;
+const ariaLabel = iconOnly ? wording.callPhone : undefined;
 const text = label ?? contact.phone;
 ---
 

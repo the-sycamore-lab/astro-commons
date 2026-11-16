@@ -1,7 +1,7 @@
 ---
 import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
-  getUi,
+  getWording,
   PageHeader,
   ReviewButton,
   ReviewsGridSection,
@@ -19,14 +19,14 @@ type Props = PageLayoutProps<{
 }>;
 const locale = Astro.currentLocale;
 const props = unpackPageLayoutProps(Astro.props);
-const ui = await getUi(locale);
+const wording = await getWording(locale);
 ---
 
 <Layout title={props.title} description={props.description}>
   <PageHeader
     title={props.title}
     intro={props.intro}
-    crumbs={[{ label: ui.nav.links.reviews }]}
+    crumbs={[{ label: wording.nav.links.reviews }]}
   >
     <ReviewButton />
   </PageHeader>
