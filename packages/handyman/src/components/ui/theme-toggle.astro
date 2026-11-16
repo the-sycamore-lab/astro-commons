@@ -1,22 +1,22 @@
 ---
 import { colorMode } from "@sycamore/color-mode/server";
 
-import { getWording } from "../../content/server";
+import { getText } from "../../content/server";
 import Icon from "./icon.astro";
 interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
-const wording = await getWording(Astro.currentLocale);
+const text = await getText(Astro.currentLocale);
 ---
 
 {colorMode.toggle && (
   <button
     type="button"
     class:list={["theme-toggle btn btn-ghost btn-square", className]}
-    aria-label={wording.switchToDark}
-    data-label-dark={wording.switchToDark}
-    data-label-light={wording.switchToLight}
+    aria-label={text.switchToDark}
+    data-label-dark={text.switchToDark}
+    data-label-light={text.switchToLight}
   >
     <Icon name="moon" size={20} class="mode-icon-moon" />
     <Icon name="sun" size={20} class="mode-icon-sun" />

@@ -7,7 +7,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import { BookButton, Icon, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
@@ -22,8 +22,8 @@ const {
   collectionIds.company,
   singletonEntryIds.company,
 );
-const wording = await getWording(locale);
-const callLabel = wording.callPhone;
+const text = await getText(locale);
+const callLabel = text.callPhone;
 ---
 
 <header class="relative z-30 bg-base-100">

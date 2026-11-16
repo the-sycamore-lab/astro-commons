@@ -2,4 +2,4 @@ export * from "./collection-ids";
 export * from "./collections";
 export * from "./schemas";
 export * from "./singleton-entry-ids";
-export * from "./wording-schema";
+export * from "./text-schema";

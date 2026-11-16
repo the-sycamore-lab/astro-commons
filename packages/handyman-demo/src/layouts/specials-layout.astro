@@ -3,7 +3,7 @@ import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
   CouponsSection,
   FinancingSection,
-  getWording,
+  getText,
   MembershipSection,
   PageHeader,
   unpackPageLayoutProps,
@@ -19,14 +19,14 @@ type Props = PageLayoutProps<{
 }>;
 const locale = Astro.currentLocale;
 const props = unpackPageLayoutProps(Astro.props);
-const wording = await getWording(locale);
+const text = await getText(locale);
 ---
 
 <Layout title={props.title} description={props.description}>
   <PageHeader
     title={props.title}
     intro={props.intro}
-    crumbs={[{ label: wording.nav.links.specials }]}
+    crumbs={[{ label: text.nav.links.specials }]}
   />
   <CouponsSection showHeading={false} />
   <FinancingSection />

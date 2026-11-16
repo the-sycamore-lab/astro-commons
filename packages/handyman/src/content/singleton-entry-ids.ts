@@ -4,6 +4,6 @@
  */
 export const singletonEntryIds = {
   company: "company",
-  wording: "wording",
+  text: "text",
   serviceCategories: "categories",
 } as const;

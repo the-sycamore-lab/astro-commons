@@ -8,7 +8,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 import {
   collectionIds,
   getCompanyYearsInBusiness,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import { QuoteForm } from "../forms";
@@ -25,16 +25,16 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
-const wording = await getWording(locale);
-const { title = wording.hero.form.title } = Astro.props;
+const text = await getText(locale);
+const { title = text.hero.form.title } = Astro.props;
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const showRating = rating != null;
 const ratingText =
   rating != null
     ? [
-        wording.ratedValue,
-        reviewCount != null && wording.byNeighbors,
-        reviewSource && wording.onSource,
+        text.ratedValue,
+        reviewCount != null && text.byNeighbors,
+        reviewSource && text.onSource,
       ]
         .filter(Boolean)
         .join(" ")
@@ -42,8 +42,8 @@ const ratingText =
 const city = company.contact.address?.city;
 const years = yearsInBusiness;
 const points = [
-  years && (city ? wording.yearsServingCity : wording.yearsInBusiness),
-  wording.licensedEmployees,
+  years && (city ? text.yearsServingCity : text.yearsInBusiness),
+  text.licensedEmployees,
   company.guarantees?.[1]?.title,
 ].filter(Boolean);
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
@@ -78,7 +78,7 @@ const emergency = company.emergency?.enabled ? company.emergency : undefined;
       <QuoteForm
         compact
         id="hero-request"
-        title={wording.hero.form.requestTitle}
+        title={text.hero.form.requestTitle}
       />
     </div>
   </div>

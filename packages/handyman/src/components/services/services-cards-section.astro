@@ -3,14 +3,14 @@
 import { destructureLocalizedId } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getWording, listServices } from "../../content/server";
+import { getText, listServices } from "../../content/server";
 import { Icon, SectionHeading } from "../ui";
 import type { ServicesComponentProps } from "./services-component-props";
 
 type Props = ServicesComponentProps;
 const locale = Astro.currentLocale!;
-const wording = await getWording(locale);
-const { title = wording.services.title, intro, ...query } = Astro.props;
+const text = await getText(locale);
+const { title = text.services.title, intro, ...query } = Astro.props;
 const services = (await listServices(query, locale)).map((service) => ({
   ...service.data,
   href: getRelativeLocaleUrl(
@@ -19,7 +19,7 @@ const services = (await listServices(query, locale)).map((service) => ({
   ),
   priceLabel:
     service.data.priceFrom &&
-    `${wording.services.priceFrom} ${service.data.priceFrom}`,
+    `${text.services.priceFrom} ${service.data.priceFrom}`,
 }));
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---
@@ -48,7 +48,7 @@ const servicesHref = getRelativeLocaleUrl(locale, "/services");
     </ul>
     <p class="mt-8">
       <a href={servicesHref} class="link font-semibold">
-        {wording.services.seeAll}
+        {text.services.seeAll}
       </a>
     </p>
   </div>

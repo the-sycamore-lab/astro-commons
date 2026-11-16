@@ -14,7 +14,7 @@ import { Font } from "astro:assets";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 
@@ -30,7 +30,7 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const wording = await getWording(locale);
+const text = await getText(locale);
 const { title, description = company.description, bare = false } = Astro.props;
 const fullTitle = title
   ? `${title} | ${company.name}`
@@ -94,7 +94,7 @@ const localBusiness = {
       href="#main"
       class="btn btn-sm fixed top-2 left-2 z-50 -translate-y-20 focus:translate-y-0"
     >
-      {wording.skipToContent}
+      {text.skipToContent}
     </a>
     {!bare && <slot name="header" />}
     <main id="main">

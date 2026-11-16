@@ -4,7 +4,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import Icon from "./icon.astro";
@@ -20,14 +20,14 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const wording = await getWording(locale);
+const text = await getText(locale);
 const href =
   company.booking.url || getRelativeLocaleUrl(locale, "/contact") + "#request";
-const text =
-  label ?? (company.booking.url ? wording.bookOnline : wording.requestService);
+const buttonText =
+  label ?? (company.booking.url ? text.bookOnline : text.requestService);
 ---
 
 <a href={href} class:list={["btn", className]}>
   <Icon name="calendar" size={18} />
-  <span>{text}</span>
+  <span>{buttonText}</span>
 </a>

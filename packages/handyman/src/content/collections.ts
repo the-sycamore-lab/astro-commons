@@ -24,7 +24,7 @@ import {
   specialSchema,
   teamSchema,
 } from "./schemas";
-import { wordingSchema } from "./wording-schema";
+import { textSchema } from "./text-schema";
 
 export const collections = {
   [collectionIds.company]: defineCollection({
@@ -32,9 +32,9 @@ export const collections = {
     schema: companySchema,
   }),
   // Wording falls back to the library's pack for the same locale.
-  [collectionIds.wording]: defineCollection({
-    loader: localizedGlob({ pattern: "wording.yaml" }),
-    schema: wordingSchema,
+  [collectionIds.text]: defineCollection({
+    loader: localizedGlob({ pattern: "text.yaml" }),
+    schema: textSchema,
   }),
   [collectionIds.serviceCategories]: defineCollection({
     loader: localizedGlob({ base: "services", pattern: "categories.yaml" }),

@@ -5,13 +5,13 @@ const step = z.object({ title: z.string(), body: z.string() });
 /**
  * The wording the library's components use: interface labels, headings and
  * button text, and the wording that depends on the trade. Lives in
- * src/content/<locale>/wording.yaml. Every key and group can be left out: the
+ * src/content/<locale>/text.yaml. Every key and group can be left out: the
  * trade-neutral wording in the library's locale packs (./packs/) fills it in.
  * The wording is used as written, so company facts such as the name, city or
  * phone number are spelled out. Some keys are a label the component puts
  * beside a value, such as `services.priceFrom` before a service's price.
  */
-export const wordingSchema = z.object({
+export const textSchema = z.object({
   nav: z
     .object({
       links: z
@@ -270,4 +270,4 @@ export const wordingSchema = z.object({
     .optional(),
 });
 
-export type Wording = z.output<typeof wordingSchema>;
+export type Text = z.output<typeof textSchema>;

@@ -1,7 +1,7 @@
-# yaml-language-server: $schema=../../../.astro/collections/wording.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
 #
 # Spanish wording. Keys left out use the library's Spanish wording, not
-# ../en/wording.yaml. The wording is used as written.
+# ../en/text.yaml. The wording is used as written.
 hero:
   form:
     title: Plomería bien hecha, con precio por adelantado, terminada hoy.

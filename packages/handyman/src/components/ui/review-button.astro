@@ -4,7 +4,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 
@@ -13,8 +13,8 @@ interface Props {
   label?: string;
 }
 const locale = Astro.currentLocale!;
-const wording = await getWording(locale);
-const { class: className = "btn-outline", label = wording.reviews.leave } =
+const text = await getText(locale);
+const { class: className = "btn-outline", label = text.reviews.leave } =
   Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,

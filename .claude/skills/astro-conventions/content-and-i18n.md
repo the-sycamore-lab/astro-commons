@@ -102,7 +102,7 @@ export async function listServices(
 A component that more than one site or locale uses contains no visible text. Its wording is data: a typed
 object per language (a "pack") in the library, which a site's own content file can override key by key.
 
-A getter (`getWording(locale)`) returns every key filled: the site's overrides (`wording.yaml`) over the pack for
+A getter (`getText(locale)`) returns every key filled: the site's overrides (`text.yaml`) over the pack for
 that language (`packs/en.ts`, `packs/es.ts`), falling back to the reference language when there is no pack. One
 object holds all of it: interface wording (labels, buttons, headings, `aria-label`s) and the copy each site
 words differently (hero titles, taglines, steps).
@@ -114,14 +114,14 @@ words differently (hero titles, taglines, steps).
   its intro is `<section>.intro`.
 - Overrides are layered over the pack group by group, so a site overriding one key keeps the rest of its group.
 - A value with a variable part has a `{placeholder}`, filled in the frontmatter (with `pupa`):
-  `pupa(wording.callPhone, { phone: contact.phone })`. Don't concatenate around a value; word order differs between
+  `pupa(text.callPhone, { phone: contact.phone })`. Don't concatenate around a value; word order differs between
   languages.
 - When a sentence can't work without an optional value, add a second key ending in what is missing
   (`areas.title` / `areas.titleNoCity`) and choose in the frontmatter.
 - To put markup in the middle of a sentence, split on the placeholder:
-  `const [callbackBefore, callbackAfter] = wording.form.callback.split("{phone}");`.
+  `const [callbackBefore, callbackAfter] = text.form.callback.split("{phone}");`.
 - Wording sent to the site's owner rather than the visitor (a notification email's subject) uses the default
-  locale: `getWording(defaultLocale)`.
+  locale: `getText(defaultLocale)`.
 - A library's default wording is neutral, so it suits any site that hasn't overridden it.
 - Text that belongs to one page of one site isn't a wording key: it is that page's content or props.
 

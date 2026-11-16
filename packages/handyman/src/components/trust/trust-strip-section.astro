@@ -4,7 +4,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import { Icon } from "../ui";
@@ -15,7 +15,7 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const wording = await getWording(locale);
+const text = await getText(locale);
 const { license, insured } = company.credentials ?? {};
 const { rating, reviewCount } = company.stats ?? {};
 const items = [
@@ -23,11 +23,11 @@ const items = [
   insured && { icon: "check", text: insured },
   company.founded && {
     icon: "clock",
-    text: wording.trust.since,
+    text: text.trust.since,
   },
   rating && {
     icon: "star",
-    text: [wording.trust.stars, reviewCount && wording.reviewCount]
+    text: [text.trust.stars, reviewCount && text.reviewCount]
       .filter(Boolean)
       .join(", "),
   },
@@ -40,7 +40,7 @@ const hasAffiliations = affiliations.length > 0;
 {(hasItems || hasAffiliations) && (
   <section
     class="border-b border-base-300 bg-base-100"
-    aria-label={wording.trust.credentials}
+    aria-label={text.trust.credentials}
   >
     {hasItems && (
       <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">

@@ -1,7 +1,7 @@
 /**
  * The library's wording in each language it ships. Each pack reads the
  * locale's company.yaml and returns the wording with its facts filled in. A
- * client's wording.yaml for a locale is layered over that locale's pack.
+ * client's text.yaml for a locale is layered over that locale's pack.
  */
 import { en } from "./en";
 import { es } from "./es";

@@ -3,14 +3,14 @@
 import { destructureLocalizedId } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getWording, listServices } from "../../content/server";
+import { getText, listServices } from "../../content/server";
 import { SectionHeading } from "../ui";
 import type { ServicesComponentProps } from "./services-component-props";
 
 type Props = ServicesComponentProps;
 const locale = Astro.currentLocale!;
-const wording = await getWording(locale);
-const { title = wording.services.indexTitle, intro, ...query } = Astro.props;
+const text = await getText(locale);
+const { title = text.services.indexTitle, intro, ...query } = Astro.props;
 const services = (await listServices(query, locale)).map((service) => ({
   ...service.data,
   href: getRelativeLocaleUrl(
@@ -18,8 +18,8 @@ const services = (await listServices(query, locale)).map((service) => ({
     `/services/${destructureLocalizedId(service.id).id}`,
   ),
   priceLabel: service.data.priceFrom
-    ? `${wording.services.priceFrom} ${service.data.priceFrom}`
-    : wording.services.freeEstimate,
+    ? `${text.services.priceFrom} ${service.data.priceFrom}`
+    : text.services.freeEstimate,
 }));
 ---
 

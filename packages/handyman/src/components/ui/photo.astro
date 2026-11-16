@@ -4,7 +4,7 @@
  * labelled placeholder shows what kind of shot belongs here.
  */
 
-import { getWording } from "../../content/server";
+import { getText } from "../../content/server";
 
 interface Props {
   src?: string;
@@ -14,8 +14,8 @@ interface Props {
   brief?: string;
 }
 const { src, alt, class: className = "", brief } = Astro.props;
-const wording = await getWording(Astro.currentLocale);
-const caption = `${wording.photoPlaceholder} ${brief ?? alt}`;
+const text = await getText(Astro.currentLocale);
+const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
 ---
 
 {src ? (

@@ -5,7 +5,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import { Icon } from "../ui";
@@ -16,9 +16,9 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const wording = await getWording(locale);
+const text = await getText(locale);
 const membership = company.membership?.enabled ? company.membership : undefined;
-const joinLabel = membership && wording.membership.join;
+const joinLabel = membership && text.membership.join;
 const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
 ---
 
@@ -28,14 +28,12 @@ const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
       <div>
         <h2 class="font-display text-4xl sm:text-5xl">{membership.name}</h2>
         <p class="mt-4 max-w-lg text-lg text-neutral-content/80">
-          {wording.membership.body}
+          {text.membership.body}
         </p>
         <p class="mt-6 font-display text-5xl text-secondary">
           {membership.price}
         </p>
-        <p class="text-sm text-neutral-content/70">
-          {wording.membership.cancel}
-        </p>
+        <p class="text-sm text-neutral-content/70">{text.membership.cancel}</p>
       </div>
       <div class="rounded-box bg-base-100 p-6 text-base-content sm:p-8">
         <ul class="space-y-3">

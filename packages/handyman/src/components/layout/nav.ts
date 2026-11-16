@@ -1,15 +1,15 @@
 import { defaultLocale } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getWording } from "../../content/server";
+import { getText } from "../../content/server";
 
 /** Main navigation: the standard pages. */
 export async function getNav(
   locale: string = defaultLocale,
 ): Promise<NavItem[]> {
-  const wording = await getWording(locale);
+  const text = await getText(locale);
   return standardPages.map((page) => ({
-    label: wording.nav.links[page.label],
+    label: text.nav.links[page.label],
     href: getRelativeLocaleUrl(locale, page.path),
     path: page.path,
   }));
@@ -24,7 +24,7 @@ export type NavItem = {
 };
 
 const standardPages: {
-  label: keyof Awaited<ReturnType<typeof getWording>>["nav"]["links"];
+  label: keyof Awaited<ReturnType<typeof getText>>["nav"]["links"];
   path: string;
 }[] = [
   { label: "services", path: "/services" },

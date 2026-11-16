@@ -18,19 +18,15 @@ import type { LocalePack } from "./packs";
 import { getPack } from "./packs";
 import { singletonEntryIds } from "./singleton-entry-ids";
 
-/** The locale's wording.yaml over the library's pack for that locale. */
-export async function getWording(
+/** The locale's text.yaml over the library's pack for that locale. */
+export async function getText(
   locale: string = defaultLocale,
 ): Promise<LocalePack> {
   const pack = await getPack(locale);
   const overrides = (
-    await getLocalizedEntry(
-      locale,
-      collectionIds.wording,
-      singletonEntryIds.wording,
-    )
+    await getLocalizedEntry(locale, collectionIds.text, singletonEntryIds.text)
   )?.data;
-  return layerWording(pack, overrides);
+  return layerText(pack, overrides);
 }
 
 export async function getCompanyYearsInBusiness(
@@ -106,14 +102,14 @@ export type ReviewsQuery = {
  * The pack with a site's overrides over it, group by group: overriding one key
  * keeps the rest of its group. A list such as `process.steps` is replaced whole.
  */
-function layerWording<T>(pack: T, overrides: unknown): T {
+function layerText<T>(pack: T, overrides: unknown): T {
   if (!isGroup(pack) || !isGroup(overrides)) {
     return (overrides ?? pack) as T;
   }
   return Object.fromEntries(
     Object.entries(pack).map(([key, wording]) => [
       key,
-      layerWording(wording, overrides[key]),
+      layerText(wording, overrides[key]),
     ]),
   ) as T;
 }

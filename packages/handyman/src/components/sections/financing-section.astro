@@ -5,7 +5,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import { Icon } from "../ui";
@@ -16,7 +16,7 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const wording = await getWording(locale);
+const text = await getText(locale);
 const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
 const financing = company.financing?.enabled ? company.financing : undefined;
 ---
@@ -30,7 +30,7 @@ const financing = company.financing?.enabled ? company.financing : undefined;
         <p class="text-base-content/75">{financing.body}</p>
       </div>
       <a href={requestHref} class="btn btn-outline">
-        {wording.financing.ask}
+        {text.financing.ask}
       </a>
     </div>
   </section>

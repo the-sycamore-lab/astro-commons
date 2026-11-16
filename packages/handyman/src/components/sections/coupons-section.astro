@@ -7,7 +7,7 @@ import {
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import { SectionHeading } from "../ui";
@@ -19,12 +19,8 @@ interface Props {
 }
 
 const locale = Astro.currentLocale!;
-const wording = await getWording(locale);
-const {
-  title = wording.specials.title,
-  limit,
-  showHeading = true,
-} = Astro.props;
+const text = await getText(locale);
+const { title = text.specials.title, limit, showHeading = true } = Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
@@ -39,7 +35,7 @@ const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
     ...special.data,
     expiry:
       special.data.expires &&
-      `${wording.specials.expires} ${special.data.expires}`,
+      `${text.specials.expires} ${special.data.expires}`,
   }),
 );
 ---
@@ -47,7 +43,7 @@ const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
 <section class="section">
   <div class="wrap">
     {showHeading && (
-      <SectionHeading title={title} intro={wording.specials.intro} />
+      <SectionHeading title={title} intro={text.specials.intro} />
     )}
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {specials.map((special) => (
@@ -64,7 +60,7 @@ const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
             href={company.contact.phoneHref}
             class="btn btn-sm btn-primary mt-4"
           >
-            {wording.specials.claim}
+            {text.specials.claim}
           </a>
         </li>
       ))}

@@ -3,7 +3,7 @@ import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
   AboutUsSection,
   AboutUsSectionHeader,
-  getWording,
+  getText,
   GuaranteesSection,
   PageHeader,
   TeamSection,
@@ -24,14 +24,14 @@ type Props = PageLayoutProps<{
 }>;
 const locale = Astro.currentLocale;
 const props = unpackPageLayoutProps(Astro.props);
-const wording = await getWording(locale);
+const text = await getText(locale);
 ---
 
 <Layout title={props.title} description={props.description}>
   <PageHeader
     title={props.heading}
     intro={props.intro}
-    crumbs={[{ label: wording.nav.links.about }]}
+    crumbs={[{ label: text.nav.links.about }]}
   />
   <TrustSection />
   <AboutUsSection imageAlt={props.photoAlt} imageBrief={props.photoBrief}>

@@ -4,7 +4,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import { BookButton, CallButton } from "../ui";
@@ -15,7 +15,7 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const wording = await getWording(locale);
+const text = await getText(locale);
 
 const emergencyNote = company.emergency?.note
   ? ` ${company.emergency.note}`
@@ -24,16 +24,16 @@ const emergencyNote = company.emergency?.note
 
 <section class="grid md:grid-cols-2">
   <div class="bg-accent px-6 py-12 text-accent-content sm:px-12">
-    <h2 class="font-display text-4xl">{wording.cta.split.emergencyTitle}</h2>
+    <h2 class="font-display text-4xl">{text.cta.split.emergencyTitle}</h2>
     <p class="mt-3 max-w-md text-lg opacity-90">
-      {wording.cta.split.emergencyBody}
+      {text.cta.split.emergencyBody}
       {emergencyNote}
     </p>
     <CallButton class="btn-lg mt-6 border-0 bg-base-100 text-base-content" />
   </div>
   <div class="bg-primary px-6 py-12 text-primary-content sm:px-12">
-    <h2 class="font-display text-4xl">{wording.cta.split.waitTitle}</h2>
-    <p class="mt-3 max-w-md text-lg opacity-90">{wording.cta.split.bookBody}</p>
+    <h2 class="font-display text-4xl">{text.cta.split.waitTitle}</h2>
+    <p class="mt-3 max-w-md text-lg opacity-90">{text.cta.split.bookBody}</p>
     <BookButton class="btn-secondary btn-lg mt-6" />
   </div>
 </section>

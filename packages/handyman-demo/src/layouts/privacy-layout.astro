@@ -1,7 +1,7 @@
 ---
 import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
-  getWording,
+  getText,
   PageHeader,
   ProseSection,
   unpackPageLayoutProps,
@@ -12,14 +12,11 @@ import Layout from "./layout.astro";
 type Props = PageLayoutProps<{ title: string }>;
 const locale = Astro.currentLocale;
 const props = unpackPageLayoutProps(Astro.props);
-const wording = await getWording(locale);
+const text = await getText(locale);
 ---
 
 <Layout title={props.title}>
-  <PageHeader
-    title={props.title}
-    crumbs={[{ label: wording.footer.privacy }]}
-  />
+  <PageHeader title={props.title} crumbs={[{ label: text.footer.privacy }]} />
   <ProseSection>
     <slot />
   </ProseSection>

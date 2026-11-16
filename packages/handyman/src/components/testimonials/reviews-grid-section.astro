@@ -5,7 +5,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   listReviews,
   singletonEntryIds,
 } from "../../content/server";
@@ -15,8 +15,8 @@ import type { ReviewsComponentProps } from "./reviews-component-props";
 type Props = ReviewsComponentProps;
 
 const locale = Astro.currentLocale!;
-const wording = await getWording(locale);
-const { title = wording.reviews.grid.title, ...query } = Astro.props;
+const text = await getText(locale);
+const { title = text.reviews.grid.title, ...query } = Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
@@ -29,7 +29,7 @@ const reviews = (await listReviews(query, locale)).map((review) => ({
   dateLine: `${review.data.date.toLocaleDateString(locale, {
     month: "long",
     year: "numeric",
-  })} ${wording.reviews.date} ${review.data.source}`,
+  })} ${text.reviews.date} ${review.data.source}`,
 }));
 const { rating, reviewCount, reviewSource } = company.stats ?? {};
 const intro =
@@ -40,9 +40,9 @@ function summarizeRating(
   reviewSource: string | undefined,
 ): string {
   const parts = [
-    wording.ratingAverage,
-    reviewCount != null && wording.fromReviews,
-    reviewSource && wording.onSource,
+    text.ratingAverage,
+    reviewCount != null && text.fromReviews,
+    reviewSource && text.onSource,
   ];
   return `${parts.filter(Boolean).join(" ")}.`;
 }
@@ -70,7 +70,7 @@ function summarizeRating(
     </div>
     <p>
       <a href={reviewsHref} class="link font-semibold">
-        {wording.reviews.readMore}
+        {text.reviews.readMore}
       </a>
     </p>
   </div>

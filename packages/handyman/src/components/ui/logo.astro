@@ -4,7 +4,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
-  getWording,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 interface Props {
@@ -18,8 +18,8 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const wording = await getWording(locale);
-const homeLabel = wording.logoHome;
+const text = await getText(locale);
+const homeLabel = text.logoHome;
 const homeHref = getRelativeLocaleUrl(locale, "/");
 const markColors = inverse
   ? "bg-secondary text-secondary-content"

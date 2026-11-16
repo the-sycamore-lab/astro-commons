@@ -1,9 +1,9 @@
-# yaml-language-server: $schema=../../../.astro/collections/wording.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
 #
 # Wording that depends on the trade, and any change to the interface wording
 # (labels, buttons, headings). Every key has a trade-neutral default and can be
 # left out. The wording is used as written. Field docs:
-# src/content/wording-schema.ts in @sycamore/handyman.
+# src/content/text-schema.ts in @sycamore/handyman.
 hero:
   form:
     title: Plumbing done right, priced up front, finished today.
