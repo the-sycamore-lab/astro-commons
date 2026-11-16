@@ -1,4 +1,4 @@
-# @sycamore/web3-forms
+# @sycamore-lab/web3-forms
 
 The [Web3Forms](https://web3forms.com) access key for forms on [Astro](https://astro.build) sites: its env variable and its hidden input.
 
@@ -7,7 +7,7 @@ Web3Forms emails a form's submissions to you without a backend. Each form posts 
 ## Install
 
 ```sh
-npm install @sycamore/web3-forms
+npm install @sycamore-lab/web3-forms
 ```
 
 Requires Astro 7. The package ships TypeScript and `.astro` source, which your Astro build compiles.
@@ -18,7 +18,7 @@ Add the integration, which declares the env variable:
 
 ```js
 // astro.config.mjs
-import { web3Forms } from "@sycamore/web3-forms/integration";
+import { web3Forms } from "@sycamore-lab/web3-forms/integration";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -36,7 +36,10 @@ Then put the key's input in your form:
 
 ```astro
 ---
-import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms/server";
+import {
+  web3FormsKey,
+  Web3FormsKeyInput,
+} from "@sycamore-lab/web3-forms/server";
 ---
 
 {web3FormsKey ? (

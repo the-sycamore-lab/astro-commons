@@ -1,4 +1,4 @@
-# @sycamore/singleton-loader
+# @sycamore-lab/singleton-loader
 
 An [Astro](https://astro.build) content loader that reads one YAML file as a single collection entry.
 
@@ -7,7 +7,7 @@ Astro's own `file()` loader expects a list of entries keyed by id, which is awkw
 ## Install
 
 ```sh
-npm install @sycamore/singleton-loader
+npm install @sycamore-lab/singleton-loader
 ```
 
 Requires Astro 7. The package ships TypeScript source, which your Astro build compiles.
@@ -22,7 +22,7 @@ founded: 1998
 
 ```ts
 // src/content.config.ts
-import { singleton } from "@sycamore/singleton-loader/content";
+import { singleton } from "@sycamore-lab/singleton-loader/content";
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 

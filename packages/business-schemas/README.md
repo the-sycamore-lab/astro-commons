@@ -1,11 +1,11 @@
-# @sycamore/business-schemas
+# @sycamore-lab/business-schemas
 
 Zod schemas for the facts most business sites hold: contact details, address, opening hours and social profiles. Use them in the schemas of your [Astro](https://astro.build) content collections.
 
 ## Install
 
 ```sh
-npm install @sycamore/business-schemas
+npm install @sycamore-lab/business-schemas
 ```
 
 Requires Astro 7. The package ships TypeScript source, which your Astro build compiles.
@@ -18,7 +18,7 @@ import {
   contactSchema,
   hoursSchema,
   socialSchema,
-} from "@sycamore/business-schemas/content";
+} from "@sycamore-lab/business-schemas/content";
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";

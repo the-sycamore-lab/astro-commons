@@ -1,4 +1,4 @@
-# @sycamore/handyman
+# @sycamore-lab/handyman
 
 [Astro](https://astro.build) sections, layouts and content schemas for the brochure sites of small home-service businesses: handymen, plumbers, electricians and the like. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
 
@@ -16,7 +16,7 @@ A site built with it is a small project that fills in the company's details in Y
 ## Install
 
 ```sh
-npm install @sycamore/handyman astro
+npm install @sycamore-lab/handyman astro
 ```
 
 Requires Astro 7 and Node.js 22.12 or later. The package ships TypeScript, `.astro` and CSS source, which your Astro build compiles. Tailwind, daisyUI, MDX and the sitemap come with it.
@@ -27,7 +27,7 @@ Requires Astro 7 and Node.js 22.12 or later. The package ships TypeScript, `.ast
 
 ```js
 // astro.config.mjs
-import { handyman } from "@sycamore/handyman/integration";
+import { handyman } from "@sycamore-lab/handyman/integration";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -40,15 +40,15 @@ export default defineConfig({
 
 ```ts
 // src/content.config.ts
-export { collections } from "@sycamore/handyman/content";
+export { collections } from "@sycamore-lab/handyman/content";
 ```
 
 **3. Import the styles and a theme.**
 
 ```css
 /* src/styles/global.css */
-@import "@sycamore/handyman/styles";
-@import "@sycamore/handyman/styles/themes/livery.css"; /* or copper.css, clearwater.css */
+@import "@sycamore-lab/handyman/styles";
+@import "@sycamore-lab/handyman/styles/themes/livery.css"; /* or copper.css, clearwater.css */
 ```
 
 **4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
@@ -57,7 +57,7 @@ export { collections } from "@sycamore/handyman/content";
 
 ```ts
 // src/config/variants.ts
-import { catalog, defaults, defineVariants } from "@sycamore/handyman/server";
+import { catalog, defaults, defineVariants } from "@sycamore-lab/handyman/server";
 
 export const {
   Header,
@@ -82,8 +82,8 @@ On the dev server, a button on each of these sections cycles through its variant
 // src/layouts/layout.astro
 import "../styles/global.css";
 
-import type { BaseLayoutProps } from "@sycamore/handyman/server";
-import { BaseLayout, PromoBar } from "@sycamore/handyman/server";
+import type { BaseLayoutProps } from "@sycamore-lab/handyman/server";
+import { BaseLayout, PromoBar } from "@sycamore-lab/handyman/server";
 
 import { Footer, Header } from "../config/variants";
 
@@ -101,7 +101,7 @@ type Props = BaseLayoutProps;
 ```astro
 ---
 // src/pages/index.astro
-import { FaqSection, GuaranteesSection } from "@sycamore/handyman/server";
+import { FaqSection, GuaranteesSection } from "@sycamore-lab/handyman/server";
 
 import {
   CtaSection,
@@ -126,7 +126,7 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style, such as `FaqSection` and `GuaranteesSection` above, are imported straight from `@sycamore/handyman/server`.
+Sections with a single style, such as `FaqSection` and `GuaranteesSection` above, are imported straight from `@sycamore-lab/handyman/server`.
 
 The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
 
@@ -148,7 +148,7 @@ A site is English only until `i18n` is set in `astro.config.mjs`:
 i18n: { defaultLocale: "en", locales: ["en", "es"] },
 ```
 
-Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `copy.yaml` and `ui.yaml`, which falls back to the library's wording for that language. The build fails when a page is missing from a language.
+Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `text.yaml`, which falls back to the library's wording for that language. The build fails when a page is missing from a language.
 
 ## More
 

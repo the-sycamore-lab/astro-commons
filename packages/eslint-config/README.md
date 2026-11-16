@@ -1,11 +1,11 @@
-# @sycamore/eslint-config
+# @sycamore-lab/eslint-config
 
 An [ESLint](https://eslint.org) flat config for packages and projects built with [Astro](https://astro.build).
 
 ## Install
 
 ```sh
-npm install --save-dev @sycamore/eslint-config eslint
+npm install --save-dev @sycamore-lab/eslint-config eslint
 ```
 
 Requires ESLint 10.
@@ -14,7 +14,7 @@ Requires ESLint 10.
 
 ```ts
 // eslint.config.ts
-import { astroConfig } from "@sycamore/eslint-config";
+import { astroConfig } from "@sycamore-lab/eslint-config";
 
 export default astroConfig({
   tsconfigRootDir: import.meta.dirname,

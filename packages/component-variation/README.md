@@ -1,11 +1,11 @@
-# @sycamore/component-variation
+# @sycamore-lab/component-variation
 
 [Astro](https://astro.build) sections that come in more than one style. You pick one variant per slot in a single file, and a dev-only button on each section lets you preview the others in place.
 
 ## Install
 
 ```sh
-npm install @sycamore/component-variation
+npm install @sycamore-lab/component-variation
 ```
 
 Requires Astro 7. The package ships TypeScript and `.astro` source, which your Astro build compiles.
@@ -16,7 +16,7 @@ Group your variants by slot in a catalog, and pick one per slot:
 
 ```ts
 // src/config/variants.ts
-import { defineVariants } from "@sycamore/component-variation/server";
+import { defineVariants } from "@sycamore-lab/component-variation/server";
 
 import HeroForm from "../components/hero-form.astro";
 import HeroPhoto from "../components/hero-photo.astro";
@@ -53,7 +53,7 @@ Add the integration:
 
 ```js
 // astro.config.mjs
-import { variantSwitcher } from "@sycamore/component-variation/integration";
+import { variantSwitcher } from "@sycamore-lab/component-variation/integration";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({

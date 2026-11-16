@@ -1,4 +1,4 @@
-# @sycamore/i18n
+# @sycamore-lab/i18n
 
 Helpers for multi-language [Astro](https://astro.build) sites, on top of [Astro's i18n routing](https://docs.astro.build/en/guides/internationalization/):
 
@@ -10,7 +10,7 @@ Helpers for multi-language [Astro](https://astro.build) sites, on top of [Astro'
 ## Install
 
 ```sh
-npm install @sycamore/i18n
+npm install @sycamore-lab/i18n
 ```
 
 Requires Astro 7. The package ships TypeScript and `.astro` source, which your Astro build compiles.
@@ -21,7 +21,7 @@ Set `i18n` in your Astro config and add the integration:
 
 ```js
 // astro.config.mjs
-import { i18nConfig } from "@sycamore/i18n/integration";
+import { i18nConfig } from "@sycamore-lab/i18n/integration";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -51,7 +51,7 @@ src/content/
 
 ```ts
 // src/content.config.ts
-import { localizedFile, localizedGlob } from "@sycamore/i18n/content";
+import { localizedFile, localizedGlob } from "@sycamore-lab/i18n/content";
 import { defineCollection } from "astro:content";
 
 const services = defineCollection({
@@ -74,7 +74,7 @@ import {
   destructureLocalizedId,
   getLocalizedCollection,
   getLocalizedEntry,
-} from "@sycamore/i18n/server";
+} from "@sycamore-lab/i18n/server";
 
 const locale = Astro.currentLocale ?? "en";
 const services = await getLocalizedCollection(locale, "services");
@@ -91,7 +91,7 @@ Add hreflang links to your layout's `<head>`. They need `site` in your Astro con
 
 ```astro
 ---
-import { HreflangLinks } from "@sycamore/i18n/server";
+import { HreflangLinks } from "@sycamore-lab/i18n/server";
 ---
 
 <head>
@@ -104,7 +104,7 @@ To link to the current page in another locale, such as in a language switcher:
 ```astro
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { locales, removeLocaleFromPath } from "@sycamore/i18n/server";
+import { locales, removeLocaleFromPath } from "@sycamore-lab/i18n/server";
 
 const path = removeLocaleFromPath(Astro.url.pathname); // "/es/about/" → "/about/"
 ---
@@ -118,7 +118,7 @@ With [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/
 
 ```js
 import sitemap from "@astrojs/sitemap";
-import { i18nConfig, sitemapI18n } from "@sycamore/i18n/integration";
+import { i18nConfig, sitemapI18n } from "@sycamore-lab/i18n/integration";
 
 const i18n = { defaultLocale: "en", locales: ["en", "es"] };
 
