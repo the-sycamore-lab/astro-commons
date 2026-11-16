@@ -5,8 +5,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 import {
   collectionIds,
   getCompanyYearsInBusiness,
-  getCopy,
-  getUi,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 
@@ -17,43 +16,45 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
+const text = await getText(locale);
 const { rating, reviewCount, jobsCompleted, technicians } = company.stats ?? {};
 const { license, insured } = company.credentials ?? {};
 const affiliations = company.affiliations ?? [];
 const figures = [
   company.founded && {
     value: String(company.founded),
-    label: ui.ledger.founded,
+    label: text.ledger.founded,
   },
-  jobsCompleted && { value: jobsCompleted, label: ui.ledger.jobs },
+  jobsCompleted && { value: jobsCompleted, label: text.ledger.jobs },
   technicians && {
     value: String(technicians),
-    label: capitalize(`${copy.staff} ${ui.ledger.staff}`),
+    label: capitalize(`${text.staff} ${text.ledger.staff}`),
   },
   rating && {
     value: `${rating.toLocaleString(locale)}/5`,
-    label: reviewCount ? ui.ledger.averageOf : ui.ledger.average,
+    label: reviewCount ? text.ledger.averageOf : text.ledger.average,
   },
 ].filter(Boolean) as { value: string; label: string }[];
 const facts = [
   license && `${license}.`,
   insured && `${insured}.`,
-  affiliations.length > 0 && ui.ledger.memberOf,
-  yearsInBusiness && ui.ledger.familyOwned,
+  affiliations.length > 0 && text.ledger.memberOf,
+  yearsInBusiness && text.ledger.familyOwned,
 ].filter(Boolean);
 const hasFigures = figures.length > 0;
 const hasFacts = facts.length > 0;
 const factsText = facts.join(" ");
 
-function capitalize(text: string): string {
-  return `${text.charAt(0).toLocaleUpperCase(locale)}${text.slice(1)}`;
+function capitalize(value: string): string {
+  return `${value.charAt(0).toLocaleUpperCase(locale)}${value.slice(1)}`;
 }
 ---
 
 {(hasFigures || hasFacts) && (
-  <section class="bg-neutral text-neutral-content" aria-label={ui.ledger.facts}>
+  <section
+    class="bg-neutral text-neutral-content"
+    aria-label={text.ledger.facts}
+  >
     <div class="wrap py-10">
       {hasFigures && (
         <dl class="grid grid-cols-2 gap-y-8 lg:grid-cols-4">

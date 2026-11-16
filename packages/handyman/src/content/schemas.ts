@@ -2,8 +2,7 @@
  * Data shapes for every collection the library reads. A child layer (e.g. a
  * plumbing library) or a client can `.extend()` these, and can change a
  * default with `.default()` so clients no longer have to fill a field in.
- * Copy and UI wording is the exception: its shapes are in ./copy-schema.ts and ./ui-schema.ts
- * and its defaults in the locale packs in ./packs/, so they can differ per language.
+ * Wording is the exception: its shape is in ./text-schema.ts and its defaults in the locale packs in ./packs/, so they can differ per language.
  *
  * Optional fields (`.optional()`) can be left out; every element that shows
  * them is then left out too, along with any label or sentence built around them.

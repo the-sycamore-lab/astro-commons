@@ -2,7 +2,11 @@
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
 interface Props {
   class?: string;
   inverse?: boolean;
@@ -14,8 +18,8 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
-const homeLabel = ui.logoHome;
+const text = await getText(locale);
+const homeLabel = text.logoHome;
 const homeHref = getRelativeLocaleUrl(locale, "/");
 const markColors = inverse
   ? "bg-secondary text-secondary-content"

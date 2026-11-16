@@ -4,7 +4,7 @@ import {
   BookButton,
   collectionIds,
   getLocalizedEntry,
-  getUi,
+  getText,
   PageHeader,
   ServiceDetailSection,
 } from "@sycamore/handyman/server";
@@ -22,7 +22,7 @@ const service = await getLocalizedEntry(
   Astro.params.slug!,
 );
 const { title, summary } = service.data;
-const ui = await getUi(locale);
+const text = await getText(locale);
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---
 
@@ -31,7 +31,7 @@ const servicesHref = getRelativeLocaleUrl(locale, "/services");
     title={title}
     intro={summary}
     crumbs={[
-      { label: ui.nav.links.services, href: servicesHref },
+      { label: text.nav.links.services, href: servicesHref },
       { label: title },
     ]}
   >

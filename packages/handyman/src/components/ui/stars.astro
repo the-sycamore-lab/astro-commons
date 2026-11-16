@@ -1,5 +1,5 @@
 ---
-import { getUi } from "../../content/server";
+import { getText } from "../../content/server";
 
 interface Props {
   rating: number;
@@ -7,9 +7,9 @@ interface Props {
 }
 const { rating, class: className = "" } = Astro.props;
 const locale = Astro.currentLocale;
-const ui = await getUi(locale);
+const text = await getText(locale);
 const filledStarCount = Math.round(rating);
-const label = `${rating.toLocaleString(locale)} ${ui.starsLabel}`;
+const label = `${rating.toLocaleString(locale)} ${text.starsLabel}`;
 const starFills = [1, 2, 3, 4, 5].map((position) =>
   position <= filledStarCount ? "currentColor" : "none",
 );

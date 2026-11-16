@@ -2,7 +2,7 @@
 import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
   ContactSection,
-  getUi,
+  getText,
   PageHeader,
   unpackPageLayoutProps,
 } from "@sycamore/handyman/server";
@@ -17,14 +17,14 @@ type Props = PageLayoutProps<{
 }>;
 const locale = Astro.currentLocale;
 const props = unpackPageLayoutProps(Astro.props);
-const ui = await getUi(locale);
+const text = await getText(locale);
 ---
 
 <Layout title={props.title} description={props.description}>
   <PageHeader
     title={props.heading}
     intro={props.intro}
-    crumbs={[{ label: ui.nav.links.contact }]}
+    crumbs={[{ label: text.nav.links.contact }]}
   />
   <ContactSection />
 </Layout>

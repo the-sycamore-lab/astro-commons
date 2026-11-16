@@ -2,7 +2,11 @@
 /** Trust variant: single band of credentials and affiliations under the hero. */
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
 import { Icon } from "../ui";
 
 const locale = Astro.currentLocale!;
@@ -11,7 +15,7 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
+const text = await getText(locale);
 const { license, insured } = company.credentials ?? {};
 const { rating, reviewCount } = company.stats ?? {};
 const items = [
@@ -19,11 +23,11 @@ const items = [
   insured && { icon: "check", text: insured },
   company.founded && {
     icon: "clock",
-    text: ui.trust.since,
+    text: text.trust.since,
   },
   rating && {
     icon: "star",
-    text: [ui.trust.stars, reviewCount && ui.reviewCount]
+    text: [text.trust.stars, reviewCount && text.reviewCount]
       .filter(Boolean)
       .join(", "),
   },
@@ -36,7 +40,7 @@ const hasAffiliations = affiliations.length > 0;
 {(hasItems || hasAffiliations) && (
   <section
     class="border-b border-base-300 bg-base-100"
-    aria-label={ui.trust.credentials}
+    aria-label={text.trust.credentials}
   >
     {hasItems && (
       <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">

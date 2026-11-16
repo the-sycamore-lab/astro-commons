@@ -1,7 +1,11 @@
 ---
 import { getLocalizedEntry } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -18,10 +22,10 @@ const {
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
+const text = await getText(locale);
 const iconOnly = label === "";
-const ariaLabel = iconOnly ? ui.callPhone : undefined;
-const text = label ?? contact.phone;
+const ariaLabel = iconOnly ? text.callPhone : undefined;
+const buttonText = label ?? contact.phone;
 ---
 
 <a
@@ -30,5 +34,5 @@ const text = label ?? contact.phone;
   aria-label={ariaLabel}
 >
   <Icon name="phone" size={18} />
-  {!iconOnly && <span>{text}</span>}
+  {!iconOnly && <span>{buttonText}</span>}
 </a>
