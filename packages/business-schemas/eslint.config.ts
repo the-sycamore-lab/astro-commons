@@ -1,3 +1,3 @@
-import { astroConfig } from "@sycamore/eslint-config";
+import { astroConfig } from "@sycamore-lab/eslint-config";
 
 export default astroConfig({ tsconfigRootDir: import.meta.dirname });

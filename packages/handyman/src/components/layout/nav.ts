@@ -1,4 +1,4 @@
-import { defaultLocale } from "@sycamore/i18n/server";
+import { defaultLocale } from "@sycamore-lab/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getText } from "../../content/server";

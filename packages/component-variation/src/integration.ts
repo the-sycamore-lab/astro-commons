@@ -12,7 +12,7 @@ import { cookiePrefix } from "./cookie-prefix";
 
 export function variantSwitcher(): AstroIntegration {
   return {
-    name: "@sycamore/variant-switcher",
+    name: "@sycamore-lab/variant-switcher",
     hooks: {
       "astro:server:setup": ({ server }) => {
         server.middlewares.use(variantCookieMiddleware);

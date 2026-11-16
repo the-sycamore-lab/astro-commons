@@ -1,7 +1,15 @@
 {
-  "name": "@sycamore/singleton-loader",
+  "name": "@sycamore-lab/singleton-loader",
   "version": "0.1.0",
   "description": "An Astro content loader that reads one YAML file as a single collection entry.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",
+    "directory": "packages/singleton-loader"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
@@ -22,6 +30,6 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@sycamore/eslint-config": "^0.1.0"
+    "@sycamore-lab/eslint-config": "^0.1.0"
   }
 }

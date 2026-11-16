@@ -6,14 +6,14 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@sycamore/handyman": "^0.1.0",
+    "@sycamore-lab/handyman": "^0.1.0",
     "astro": "^7.3.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@cspell/dict-es-es": "^3.0.9",
     "@lhci/cli": "^0.15.1",
-    "@sycamore/eslint-config": "^0.1.0",
+    "@sycamore-lab/eslint-config": "^0.1.0",
     "cspell": "^10.4.0",
     "eslint": "^10.12.0",
     "prettier": "^3.9.10",
