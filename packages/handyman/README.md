@@ -55,7 +55,11 @@ export { collections } from "@sycamore-lab/handyman/content";
 
 ```ts
 // src/config/variants.ts
-import { catalog, defaults, defineVariants } from "@sycamore-lab/handyman/server";
+import {
+  catalog,
+  defaults,
+  defineVariants,
+} from "@sycamore-lab/handyman/server";
 
 export const {
   Header,
