@@ -36,15 +36,4 @@ const company = defineCollection({
 export const collections = { company };
 ```
 
-## Schemas
-
-| Schema          | Type      | Fields                                                                                                      |
-| --------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
-| `contactSchema` | `Contact` | `phone`, `phoneHref`, `email`, and optionally `sms`, `whatsapp`, `address` (an `addressSchema`), `mapEmbed` |
-| `addressSchema` | `Address` | `street`, `city`, `region`, `postalCode`, `country`, all optional                                           |
-| `hoursSchema`   | `Hours`   | A list of `{ days, time }`, such as `{ days: "Mon–Fri", time: "8am–6pm" }`                                  |
-| `socialSchema`  | `Social`  | `facebook`, `instagram`, `google`, `yelp`, `nextdoor`, all optional                                         |
-
-Every field is a string. `phone` is the number as displayed and `phoneHref` is the one to dial, as in `tel:` links.
-
-Each schema is a plain Zod schema, so you can `.extend()` it with your own fields.
+Each schema is a plain Zod schema, so you can `.extend()` it with your own fields. Their fields are in `src/`.

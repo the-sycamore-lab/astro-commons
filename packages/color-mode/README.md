@@ -26,11 +26,6 @@ export default defineConfig({
 });
 ```
 
-| Option    | Values                    | Default  | What it does                                               |
-| --------- | ------------------------- | -------- | ---------------------------------------------------------- |
-| `default` | `system`, `light`, `dark` | `system` | The mode before the visitor picks one. `system` follows OS |
-| `toggle`  | `true`, `false`           | `true`   | Whether your layout should show a light/dark button        |
-
 Put the script in your layout's `<head>`, and the default mode on `<html>`:
 
 ```astro
@@ -67,14 +62,3 @@ Then style both modes from the `data-theme` attribute:
 ```
 
 [daisyUI](https://daisyui.com) themes named `light` and `dark` work as they are.
-
-## API
-
-| Entry                              | Export              | What it is                                                          |
-| ---------------------------------- | ------------------- | ------------------------------------------------------------------- |
-| `@sycamore/color-mode/integration` | `colorModeConfig()` | The integration. Hands its options to your components               |
-| `@sycamore/color-mode/server`      | `ColorModeScript`   | The inline script for `<head>` that sets `data-theme`               |
-| `@sycamore/color-mode/server`      | `colorMode`         | The options, with defaults filled in: `{ default, toggle }`         |
-| `@sycamore/color-mode/client`      | `toggleColorMode()` | Switches between light and dark, and remembers the visitor's choice |
-
-The package doesn't render a toggle button: `toggle` is only an option your own button reads.

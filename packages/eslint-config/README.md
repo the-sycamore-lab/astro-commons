@@ -32,14 +32,6 @@ export default astroConfig({
 
 `astroConfig()` returns an array of configs, so you can spread it and add your own after it.
 
-## Options
-
-| Option                      | What it is                                                              |
-| --------------------------- | ----------------------------------------------------------------------- |
-| `tsconfigRootDir`           | The project's directory. Required                                       |
-| `tailwind.cssConfigPath`    | The stylesheet that imports Tailwind, relative to the project           |
-| `tailwind.customClassnames` | Classes of your own that the Tailwind plugin would otherwise warn about |
-
 ## What it includes
 
 - The [`eslint-config-sycamore`](https://github.com/the-sycamore-lab/eslint-config-sycamore) rules for TypeScript, with type-aware linting from the project's `tsconfig.json`

@@ -51,22 +51,7 @@ export { collections } from "@sycamore/handyman/content";
 @import "@sycamore/handyman/styles/themes/livery.css"; /* or copper.css, clearwater.css */
 ```
 
-**4. Describe the business** in `src/content/en/`:
-
-| File                       | What it holds                                                                             |
-| -------------------------- | ----------------------------------------------------------------------------------------- |
-| `company.yaml`             | Name, contact, hours, credentials, stats, guarantees, financing, membership, social links |
-| `copy.yaml`                | Optional: wording that names the trade, such as "Request a plumber"                       |
-| `ui.yaml`                  | Optional: changes to interface wording (labels, buttons, headings)                        |
-| `areas.yaml`               | The areas served                                                                          |
-| `reviews.yaml`             | Customer reviews                                                                          |
-| `faqs.yaml`                | Questions and answers                                                                     |
-| `team.yaml`                | Team bios                                                                                 |
-| `specials.yaml`            | Specials and coupons                                                                      |
-| `services/*.md`            | One Markdown file per service                                                             |
-| `services/categories.yaml` | Optional: the display order of service categories                                         |
-
-Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
 
 **5. Pick the variants** of the sections that come in more than one style:
 
@@ -87,16 +72,6 @@ export const {
   HeroSection: catalog.HeroSection.HeroLiverySection,
 });
 ```
-
-| Slot              | Variants (default first)                                                    |
-| ----------------- | --------------------------------------------------------------------------- |
-| `Header`          | `UtilityHeader`, `StickyHeader`                                             |
-| `HeroSection`     | `HeroFormSection`, `HeroLiverySection`, `HeroPickerSection`                 |
-| `TrustSection`    | `TrustStripSection`, `TrustLedgerSection`                                   |
-| `ServicesSection` | `ServicesCardsSection`, `ServicesCategoriesSection`, `ServicesIndexSection` |
-| `ReviewsSection`  | `ReviewsSpotlightSection`, `ReviewsGridSection`                             |
-| `CtaSection`      | `CtaEmergencySection`, `CtaSplitSection`                                    |
-| `Footer`          | `FullFooter`, `CompactFooter`                                               |
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
@@ -151,24 +126,9 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore/handyman/server`: `PageHeader`, `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection`, `ProseSection` and `MessageSection`.
+Sections with a single style, such as `FaqSection` and `GuaranteesSection` above, are imported straight from `@sycamore/handyman/server`.
 
 The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
-
-## Options
-
-```js
-handyman({
-  colorMode: { default: "system", toggle: true },
-  i18n: { contentDir: "src/content" },
-});
-```
-
-| Option              | Default       | What it does                                                                         |
-| ------------------- | ------------- | ------------------------------------------------------------------------------------ |
-| `colorMode.default` | `system`      | The mode before the visitor picks one: `system` (follow their OS), `light` or `dark` |
-| `colorMode.toggle`  | `true`        | Shows a light/dark button in the header, and remembers the visitor's choice          |
-| `i18n.contentDir`   | `src/content` | The folder that holds one content folder per language                                |
 
 ## Quote request emails
 
@@ -190,21 +150,6 @@ i18n: { defaultLocale: "en", locales: ["en", "es"] },
 
 Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `copy.yaml` and `ui.yaml`, which falls back to the library's wording for that language. The build fails when a page is missing from a language.
 
-## Entries
-
-The package has no root export. It has one entry per place Astro runs code:
-
-| Entry                               | Import it in                     | What it has                                                         |
-| ----------------------------------- | -------------------------------- | ------------------------------------------------------------------- |
-| `@sycamore/handyman/integration`    | `astro.config.mjs`               | `handyman()`                                                        |
-| `@sycamore/handyman/content`        | `src/content.config.ts`          | `collections`, their schemas and loaders                            |
-| `@sycamore/handyman/server`         | Frontmatter of pages and layouts | Every component, `catalog`, `defaults`, and helpers to read content |
-| `@sycamore/handyman/client`         | `<script>` blocks                | `toggleColorMode`, locale paths, `web3FormsKey`                     |
-| `@sycamore/handyman/styles`         | CSS `@import`                    | Tailwind, daisyUI and the base styles                               |
-| `@sycamore/handyman/styles/themes/` | CSS `@import`                    | `livery.css`, `copper.css`, `clearwater.css`                        |
-
-Each entry also re-exports the same entry of the packages the library is built on, so a site only imports `@sycamore/handyman`: [`@sycamore/i18n`](https://www.npmjs.com/package/@sycamore/i18n), [`@sycamore/component-variation`](https://www.npmjs.com/package/@sycamore/component-variation), [`@sycamore/color-mode`](https://www.npmjs.com/package/@sycamore/color-mode), [`@sycamore/web3-forms`](https://www.npmjs.com/package/@sycamore/web3-forms), [`@sycamore/singleton-loader`](https://www.npmjs.com/package/@sycamore/singleton-loader), [`@sycamore/page-layout`](https://www.npmjs.com/package/@sycamore/page-layout) and [`@sycamore/business-schemas`](https://www.npmjs.com/package/@sycamore/business-schemas).
-
 ## More
 
-The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-demo`, in English and Spanish. Copying it is the quickest way to start a new site.
+The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-demo`, in English and Spanish. Copying it is the quickest way to start a new site.

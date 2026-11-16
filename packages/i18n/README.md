@@ -127,15 +127,3 @@ export default defineConfig({
   integrations: [i18nConfig(), sitemap({ i18n: sitemapI18n(i18n) })],
 });
 ```
-
-## API
-
-| Entry                        | Exports                                                                              |
-| ---------------------------- | ------------------------------------------------------------------------------------ |
-| `@sycamore/i18n/integration` | `i18nConfig()`, `sitemapI18n()`                                                      |
-| `@sycamore/i18n/content`     | `localizedGlob()`, `localizedFile()`, `getLocalizedId()`, `destructureLocalizedId()` |
-| `@sycamore/i18n/server`      | `getLocalizedEntry()`, `getLocalizedCollection()`, `HreflangLinks`, and all of below |
-| `@sycamore/i18n/client`      | `defaultLocale`, `locales`, `removeLocaleFromPath()`, `hasAlternates()`              |
-
-- `getLocalizedId(locale, id)` builds an entry id (`"es/drains"`), and `destructureLocalizedId(id)` splits one into `{ locale, id }`.
-- `hasAlternates(Astro.routePattern)` tells whether a page exists in other locales: false on single-locale sites and on the 404 and 500 pages.

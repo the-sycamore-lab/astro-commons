@@ -45,12 +45,3 @@ const company = await getEntry("company", "company");
   {company?.data.name}, since {company?.data.founded}
 </p>
 ```
-
-## API
-
-`singleton(fileName, id)`, from `@sycamore/singleton-loader/content`:
-
-- `fileName` is the YAML file's path, relative to the project root.
-- `id` is the id of the collection's one entry.
-
-An empty file loads as an entry with no data.

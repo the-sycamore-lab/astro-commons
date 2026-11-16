@@ -52,12 +52,3 @@ import { web3FormsKey, Web3FormsKeyInput } from "@sycamore/web3-forms/server";
 ```
 
 The variable is optional, so a build with no key doesn't fail: `web3FormsKey` is `undefined`, and `Web3FormsKeyInput` renders nothing. It is also public, as Web3Forms keys are meant to be: the form puts the key in the page anyway.
-
-## API
-
-| Entry                              | Export              | What it is                                                          |
-| ---------------------------------- | ------------------- | ------------------------------------------------------------------- |
-| `@sycamore/web3-forms/integration` | `web3Forms()`       | The integration. Declares `WEB3_FORMS_KEY`                          |
-| `@sycamore/web3-forms/server`      | `Web3FormsKeyInput` | `<input type="hidden" name="access_key">` with the key as its value |
-| `@sycamore/web3-forms/server`      | `web3FormsKey`      | The key, or `undefined` when it isn't set                           |
-| `@sycamore/web3-forms/client`      | `web3FormsKey`      | The same, for `<script>` blocks                                     |

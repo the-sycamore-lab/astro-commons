@@ -59,12 +59,3 @@ Our story…
 ```
 
 Astro doesn't check a Markdown page's frontmatter against the layout's `Props`, so a missing field shows as empty.
-
-## API
-
-Both come from `@sycamore/page-layout/server`:
-
-| Export                         | What it is                                                       |
-| ------------------------------ | ---------------------------------------------------------------- |
-| `unpackPageLayoutProps(props)` | Returns `props.frontmatter` when there is one, `props` otherwise |
-| `PageLayoutProps<T>`           | The `Props` type of such a layout, where `T` is the page's props |

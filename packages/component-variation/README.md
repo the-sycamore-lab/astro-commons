@@ -68,11 +68,3 @@ On the dev server, each section then gets a button at its bottom-right corner:
 - Press Alt+V to hide or show the buttons.
 
 It only previews: copy the name you like into `variants.ts`. None of this is in the production build, where `defineVariants` returns your picks as they are.
-
-## API
-
-| Entry                                       | Export                                      | What it is                                              |
-| ------------------------------------------- | ------------------------------------------- | ------------------------------------------------------- |
-| `@sycamore/component-variation/server`      | `defineVariants(catalog, picks)`            | Checks the picks and returns them, one component a slot |
-| `@sycamore/component-variation/server`      | `VariantCatalog`, `Picks`, `AstroComponent` | The types of a catalog, its picks and a component       |
-| `@sycamore/component-variation/integration` | `variantSwitcher()`                         | The integration that makes the dev buttons work         |
