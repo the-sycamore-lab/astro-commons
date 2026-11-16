@@ -10,8 +10,6 @@ Web3Forms emails a form's submissions to you without a backend. Each form posts 
 npm install @sycamore-lab/web3-forms
 ```
 
-Requires Astro 7. The package ships TypeScript and `.astro` source, which your Astro build compiles.
-
 ## Usage
 
 Add the integration, which declares the env variable:

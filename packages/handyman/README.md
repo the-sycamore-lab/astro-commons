@@ -19,8 +19,6 @@ A site built with it is a small project that fills in the company's details in Y
 npm install @sycamore-lab/handyman astro
 ```
 
-Requires Astro 7 and Node.js 22.12 or later. The package ships TypeScript, `.astro` and CSS source, which your Astro build compiles. Tailwind, daisyUI, MDX and the sitemap come with it.
-
 ## Setup
 
 **1. Add the integration.**

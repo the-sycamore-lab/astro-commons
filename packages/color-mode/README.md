@@ -10,8 +10,6 @@ An inline script sets `<html data-theme="light">` or `<html data-theme="dark">` 
 npm install @sycamore-lab/color-mode
 ```
 
-Requires Astro 7. The package ships TypeScript and `.astro` source, which your Astro build compiles.
-
 ## Usage
 
 Add the integration:

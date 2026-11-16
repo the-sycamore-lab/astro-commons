@@ -10,8 +10,6 @@ Astro's own `file()` loader expects a list of entries keyed by id, which is awkw
 npm install @sycamore-lab/singleton-loader
 ```
 
-Requires Astro 7. The package ships TypeScript source, which your Astro build compiles.
-
 ## Usage
 
 ```yaml

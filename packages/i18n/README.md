@@ -13,8 +13,6 @@ Helpers for multi-language [Astro](https://astro.build) sites, on top of [Astro'
 npm install @sycamore-lab/i18n
 ```
 
-Requires Astro 7. The package ships TypeScript and `.astro` source, which your Astro build compiles.
-
 ## Setup
 
 Set `i18n` in your Astro config and add the integration:

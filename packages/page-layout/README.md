@@ -10,8 +10,6 @@ Astro hands a Markdown page's frontmatter to its layout as `Astro.props.frontmat
 npm install @sycamore-lab/page-layout
 ```
 
-Requires Astro 7. The package ships TypeScript source, which your Astro build compiles.
-
 ## Usage
 
 ```astro

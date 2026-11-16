@@ -8,8 +8,6 @@
 npm install @sycamore-lab/component-variation
 ```
 
-Requires Astro 7. The package ships TypeScript and `.astro` source, which your Astro build compiles.
-
 ## Usage
 
 Group your variants by slot in a catalog, and pick one per slot:

@@ -8,8 +8,6 @@ Zod schemas for the facts most business sites hold: contact details, address, op
 npm install @sycamore-lab/business-schemas
 ```
 
-Requires Astro 7. The package ships TypeScript source, which your Astro build compiles.
-
 ## Usage
 
 ```ts
