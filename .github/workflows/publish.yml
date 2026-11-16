@@ -1,8 +1,12 @@
 name: Publish
 on:
-  push:
-    tags:
-      - '*@*.*.*'
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: 'Run in dry-run mode (no actual publishing)'
+        required: false
+        default: false
+        type: boolean
 jobs:
   verify:
     name: Verify
@@ -75,4 +79,4 @@ jobs:
             RUNNER_ENVIRONMENT
           runCmd: |
             echo '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > ~/.npmrc
-            nx release publish
+            nx release publish ${{ inputs.dry-run && '--dry-run' || '' }}
