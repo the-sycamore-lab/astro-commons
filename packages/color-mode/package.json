@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore/color-mode",
+  "name": "@sycamore-lab/color-mode",
   "version": "0.1.0",
   "description": "Light and dark mode for Astro sites, with no flash of the wrong mode on load.",
   "repository": {
@@ -29,6 +29,6 @@
     "astro": "^7.3.8"
   },
   "devDependencies": {
-    "@sycamore/eslint-config": "^0.1.0"
+    "@sycamore-lab/eslint-config": "^0.1.0"
   }
 }

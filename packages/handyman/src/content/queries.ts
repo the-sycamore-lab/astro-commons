@@ -10,7 +10,7 @@ import {
   defaultLocale,
   getLocalizedCollection,
   getLocalizedEntry,
-} from "@sycamore/i18n/server";
+} from "@sycamore-lab/i18n/server";
 import type { CollectionEntry } from "astro:content";
 
 import { collectionIds } from "./collection-ids";

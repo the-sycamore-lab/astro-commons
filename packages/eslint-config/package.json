@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore/eslint-config",
+  "name": "@sycamore-lab/eslint-config",
   "version": "0.1.0",
   "description": "ESLint config for packages and client projects built with Astro.",
   "repository": {

@@ -86,7 +86,7 @@ function astroConventions(tsconfigRootDir: string): Linter.Config {
     rules: {
       // A module's internals stay private: reach into a folder or a workspace
       // package only through one of its barrels, as in "../components" or
-      // "@sycamore/i18n/server".
+      // "@sycamore-lab/i18n/server".
       "import-x/no-internal-modules": [
         "error",
         {

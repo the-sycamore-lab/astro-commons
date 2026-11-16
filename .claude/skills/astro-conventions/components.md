@@ -17,7 +17,7 @@
 ```astro
 ---
 /** Financing callout. Toggle with financing.enabled in company.yaml, or leave financing out. */
-import { getLocalizedEntry } from "@sycamore/i18n/server";
+import { getLocalizedEntry } from "@sycamore-lab/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { collectionIds, getText, singletonEntryIds } from "../../content/server";
@@ -234,7 +234,7 @@ When a script is needed:
 - Use a processed `<script>` (no attributes). It is TypeScript, bundled once however many times the component is
   on the page, so select every instance: `document.querySelectorAll<HTMLElement>(".theme-toggle").forEach(…)`.
 - Import browser helpers from a package's `/client` entry:
-  `import { toggleColorMode } from "@sycamore/color-mode/client";`.
+  `import { toggleColorMode } from "@sycamore-lab/color-mode/client";`.
 - Hand server values to it through `data-*` attributes (`data-label-dark={text.switchToDark}`), read with
   `element.dataset`.
 - `<script is:inline>` only when the code must run before first paint (`ColorModeScript`) or the component is

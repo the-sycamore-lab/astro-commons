@@ -1,4 +1,4 @@
-import { getLocalizedEntry } from "@sycamore/i18n/server";
+import { getLocalizedEntry } from "@sycamore-lab/i18n/server";
 
 import { collectionIds } from "../collection-ids";
 import { singletonEntryIds } from "../singleton-entry-ids";

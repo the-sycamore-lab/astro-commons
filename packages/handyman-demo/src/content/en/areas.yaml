@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
 #
 # Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
-# src/content/schemas.ts in @sycamore/handyman.
+# src/content/schemas.ts in @sycamore-lab/handyman.
 
 - id: columbus
   name: Columbus

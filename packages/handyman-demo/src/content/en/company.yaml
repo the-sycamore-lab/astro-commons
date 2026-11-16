@@ -2,7 +2,7 @@
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
-# @sycamore/handyman.
+# @sycamore-lab/handyman.
 
 name: Fairwater Plumbing
 legalName: Fairwater Plumbing Co.

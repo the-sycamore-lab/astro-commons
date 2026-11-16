@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore/web3-forms",
+  "name": "@sycamore-lab/web3-forms",
   "version": "0.1.0",
   "description": "The Web3Forms access key for Astro forms: its env variable and hidden input.",
   "repository": {
@@ -29,6 +29,6 @@
     "astro": "^7.3.8"
   },
   "devDependencies": {
-    "@sycamore/eslint-config": "^0.1.0"
+    "@sycamore-lab/eslint-config": "^0.1.0"
   }
 }

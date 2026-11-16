@@ -17,7 +17,7 @@ to a project without them.
 Examples come from a library of sections for home-service business sites (`HeroFormSection`, `company.yaml`,
 `getText`). Their names are illustrations; use the project's own.
 
-Several rules name helpers from the `@sycamore/*` Astro packages (`i18n`, `color-mode`, `component-variation`,
+Several rules name helpers from the `@sycamore-lab/*` Astro packages (`i18n`, `color-mode`, `component-variation`,
 `page-layout`, `singleton-loader`, and template libraries built on them). When the project doesn't install the
 package, follow the same rule with the project's own helper or Astro's API.
 
@@ -83,7 +83,7 @@ instead of formatting by hand; import order, barrel rules and class order are th
 - A spell-checker flags a real word: add it to the project's dictionary (`cspell.json`), keeping the list
   sorted.
 - ESLint flags a class as unknown: it is a hook for a `<style>` block; add it to the allowed class names in
-  `eslint.config.*` (`customClassnames` with `@sycamore/eslint-config`).
+  `eslint.config.*` (`customClassnames` with `@sycamore-lab/eslint-config`).
 - A README that lists packages, entries, exports, sections or variants is part of the change: update the table
   or list yours touches.
 - A component nothing has rendered isn't finished: look at it in the dev server, in each color mode and with its

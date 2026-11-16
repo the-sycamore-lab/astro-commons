@@ -2,7 +2,7 @@ import {
   defaultLocale,
   destructureLocalizedId,
   getLocalizedCollection,
-} from "@sycamore/i18n/server";
+} from "@sycamore-lab/i18n/server";
 import type { GetStaticPathsResult } from "astro";
 
 import { collectionIds } from "./content/server";

@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore/i18n",
+  "name": "@sycamore-lab/i18n",
   "version": "0.1.0",
   "description": "Extract the locale from a path and load content collections by locale in multi-language Astro sites.",
   "repository": {
@@ -30,6 +30,6 @@
     "astro": "^7.3.8"
   },
   "devDependencies": {
-    "@sycamore/eslint-config": "^0.1.0"
+    "@sycamore-lab/eslint-config": "^0.1.0"
   }
 }
