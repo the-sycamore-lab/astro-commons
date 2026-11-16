@@ -4,8 +4,7 @@
  */
 export const collectionIds = {
   company: "company",
-  copy: "copy",
-  ui: "ui",
+  text: "text",
   serviceCategories: "serviceCategories",
   services: "services",
   areas: "areas",

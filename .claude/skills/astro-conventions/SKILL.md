@@ -15,7 +15,7 @@ in a project that has locales; it is not a reason to add locales, Tailwind, a wo
 to a project without them.
 
 Examples come from a library of sections for home-service business sites (`HeroFormSection`, `company.yaml`,
-`getUi`). Their names are illustrations; use the project's own.
+`getText`). Their names are illustrations; use the project's own.
 
 Several rules name helpers from the `@sycamore/*` Astro packages (`i18n`, `color-mode`, `component-variation`,
 `page-layout`, `singleton-loader`, and template libraries built on them). When the project doesn't install the
@@ -45,7 +45,7 @@ package, follow the same rule with the project's own helper or Astro's API.
 - **Templates only reference values.** Ternaries, fallbacks, string building and data shaping go in the
   frontmatter, under a name that says what the value means.
 - **No visible text in a shared component.** A component that several sites or locales reuse takes its wording
-  from the project's wording source (`getUi(locale)`, `getCopy(locale)`), with placeholders filled in the
+  from the project's wording source (`getText(locale)`), with placeholders filled in the
   frontmatter. A new string is a new key in every language.
 - **Import through barrels.** Reach into another folder or package only through its `index`, `integration`,
   `content`, `server` or `client` file.

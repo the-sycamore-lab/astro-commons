@@ -12,8 +12,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
-  getCopy,
-  getUi,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import { Icon, Photo } from "../ui";
@@ -29,13 +28,12 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
-const { title = copy.hero.picker.title, image } = Astro.props;
+const text = await getText(locale);
+const { title = text.hero.picker.title, image } = Astro.props;
 const services = (
   await getLocalizedCollection(locale, collectionIds.services)
 ).sort((a, b) => a.data.order - b.data.order);
-const photoAlt = copy.hero.picker.photoAlt;
+const photoAlt = text.hero.picker.photoAlt;
 const contactHref = getRelativeLocaleUrl(locale, "/contact");
 ---
 
@@ -52,7 +50,7 @@ const contactHref = getRelativeLocaleUrl(locale, "/contact");
         class="mt-8 flex flex-col gap-3 rounded-box bg-neutral p-3 text-neutral-content sm:flex-row"
       >
         <label class="sr-only" for="picker-service">
-          {ui.hero.picker.question}
+          {text.hero.picker.question}
         </label>
         <select
           id="picker-service"
@@ -61,29 +59,31 @@ const contactHref = getRelativeLocaleUrl(locale, "/contact");
           required
         >
           <option value="" disabled selected>
-            {ui.hero.picker.question}
+            {text.hero.picker.question}
           </option>
           {services.map((s) => (
             <option value={destructureLocalizedId(s.id).id}>
               {s.data.title}
             </option>
           ))}
-          <option value="other">{ui.form.somethingElse}</option>
+          <option value="other">{text.form.somethingElse}</option>
         </select>
         <label class="sr-only" for="picker-zip">
-          {ui.form.zip}
+          {text.form.zip}
         </label>
         <input
           id="picker-zip"
           name="zip"
           inputmode="numeric"
-          placeholder={ui.hero.picker.zip}
+          placeholder={text.hero.picker.zip}
           class="input input-lg w-full bg-base-100 text-base-content sm:flex-1"
         />
-        <button class="btn btn-secondary btn-lg">{ui.hero.picker.next}</button>
+        <button class="btn btn-secondary btn-lg">
+          {text.hero.picker.next}
+        </button>
       </form>
       <p class="mt-4 flex items-center gap-2 text-base-content/75">
-        <Icon name="phone" size={18} /> {ui.hero.picker.ratherTalk}{" "}
+        <Icon name="phone" size={18} /> {text.hero.picker.ratherTalk}{" "}
         <a href={company.contact.phoneHref} class="link font-semibold">
           {company.contact.phone}
         </a>
@@ -92,7 +92,7 @@ const contactHref = getRelativeLocaleUrl(locale, "/contact");
     <Photo
       src={image}
       alt={photoAlt}
-      brief={copy.hero.picker.photoBrief}
+      brief={text.hero.picker.photoBrief}
       class="aspect-4/3 w-full rounded-box"
     />
   </div>

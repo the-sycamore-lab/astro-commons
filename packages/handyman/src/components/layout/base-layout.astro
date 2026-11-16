@@ -12,7 +12,11 @@ import { colorMode, ColorModeScript } from "@sycamore/color-mode/server";
 import { getLocalizedEntry, HreflangLinks } from "@sycamore/i18n/server";
 import { Font } from "astro:assets";
 
-import { collectionIds, getUi, singletonEntryIds } from "../../content/server";
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
 
 interface Props {
   title?: string;
@@ -26,7 +30,7 @@ const { data: company } = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-const ui = await getUi(locale);
+const text = await getText(locale);
 const { title, description = company.description, bare = false } = Astro.props;
 const fullTitle = title
   ? `${title} | ${company.name}`
@@ -90,7 +94,7 @@ const localBusiness = {
       href="#main"
       class="btn btn-sm fixed top-2 left-2 z-50 -translate-y-20 focus:translate-y-0"
     >
-      {ui.skipToContent}
+      {text.skipToContent}
     </a>
     {!bare && <slot name="header" />}
     <main id="main">

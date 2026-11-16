@@ -10,14 +10,14 @@ import {
 } from "@sycamore/i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getUi } from "../../content/server";
+import { getText } from "../../content/server";
 
 interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const text = await getText(locale);
 const path = removeLocaleFromPath(Astro.url.pathname);
 const others = hasAlternates(Astro.routePattern)
   ? locales
@@ -40,7 +40,7 @@ function languageName(language: string): string {
 ---
 
 {hasOthers && (
-  <nav aria-label={ui.nav.language} class={className}>
+  <nav aria-label={text.nav.language} class={className}>
     <ul class="flex items-center gap-1">
       {others.map((alternate) => (
         <li>

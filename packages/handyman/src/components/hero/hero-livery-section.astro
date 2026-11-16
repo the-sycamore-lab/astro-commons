@@ -8,8 +8,7 @@ import { getLocalizedEntry } from "@sycamore/i18n/server";
 import {
   collectionIds,
   getCompanyYearsInBusiness,
-  getCopy,
-  getUi,
+  getText,
   singletonEntryIds,
 } from "../../content/server";
 import { BookButton, Stars } from "../ui";
@@ -25,21 +24,24 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
-const copy = await getCopy(locale);
-const ui = await getUi(locale);
-const { title = copy.hero.livery.title } = Astro.props;
+const text = await getText(locale);
+const { title = text.hero.livery.title } = Astro.props;
 const { rating, reviewCount } = company.stats ?? {};
 const city = company.contact.address?.city;
 const years = yearsInBusiness;
-const tenure = years ? (city ? ui.yearsInCity : ui.yearsInBusiness) : undefined;
+const tenure = years
+  ? city
+    ? text.yearsInCity
+    : text.yearsInBusiness
+  : undefined;
 const availability = company.emergency?.enabled
-  ? ui.open247
-  : ui.sameDayService;
-const callLabel = ui.callPhone;
+  ? text.open247
+  : text.sameDayService;
+const callLabel = text.callPhone;
 const showRating = rating != null;
 const ratingText =
   rating != null
-    ? [rating.toLocaleString(locale), reviewCount != null && ui.fromReviews]
+    ? [rating.toLocaleString(locale), reviewCount != null && text.fromReviews]
         .filter(Boolean)
         .join(" ")
     : undefined;
@@ -58,7 +60,7 @@ const ratingText =
     <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg">
         <li>{availability}</li>
-        <li>{ui.priceAgreed}</li>
+        <li>{text.priceAgreed}</li>
         {tenure && <li>{tenure}</li>}
       </ul>
       <div class="flex flex-wrap items-center gap-4">

@@ -22,7 +22,7 @@ wording from markup.
 | The site needs                          | Change                                                                   |
 | --------------------------------------- | ------------------------------------------------------------------------ |
 | Different facts, lists, entries         | `src/content/<locale>/*.yaml` and Markdown entries, in every locale      |
-| Different default wording               | The site's wording overrides (`copy.yaml`, `ui.yaml`), in every locale   |
+| Different default wording               | The site's wording overrides (`text.yaml`), in every locale            |
 | A different title or intro on one page  | That page's file in `src/pages/`                                         |
 | Sections added, removed or reordered    | The page's layout in `src/layouts/`                                      |
 | Another style of hero, header, reviews… | The pick in `src/config/variants.ts`                                     |

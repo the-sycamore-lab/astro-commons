@@ -2,23 +2,23 @@
 /** Team grid from src/content/team.yaml. */
 import { getLocalizedCollection } from "@sycamore/i18n/server";
 
-import { collectionIds, getUi } from "../../content/server";
+import { collectionIds, getText } from "../../content/server";
 import { Photo, SectionHeading } from "../ui";
 
 const locale = Astro.currentLocale!;
-const ui = await getUi(locale);
+const text = await getText(locale);
 const team = (await getLocalizedCollection(locale, collectionIds.team)).map(
   (member) => ({
     ...member.data,
-    brief: `${ui.team.portrait} ${member.data.name}`,
-    roleSince: `${member.data.role}, ${ui.team.since} ${member.data.since}`,
+    brief: `${text.team.portrait} ${member.data.name}`,
+    roleSince: `${member.data.role}, ${text.team.since} ${member.data.since}`,
   }),
 );
 ---
 
 <section class="section bg-base-200">
   <div class="wrap">
-    <SectionHeading title={ui.team.title} />
+    <SectionHeading title={text.team.title} />
     <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {team.map((member) => (
         <li>

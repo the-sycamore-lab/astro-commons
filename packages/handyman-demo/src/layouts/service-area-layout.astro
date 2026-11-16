@@ -7,7 +7,7 @@ import type { PageLayoutProps } from "@sycamore/handyman/server";
 import {
   collectionIds,
   getLocalizedEntry,
-  getUi,
+  getText,
   GuaranteesSection,
   PageHeader,
   unpackPageLayoutProps,
@@ -34,7 +34,7 @@ const area = await getLocalizedEntry(
 const { name, zips, blurb } = area.data;
 const props = unpackPageLayoutProps(Astro.props);
 const intro = blurb ?? props.intro;
-const ui = await getUi(locale);
+const text = await getText(locale);
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 ---
 
@@ -43,7 +43,7 @@ const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
     title={props.heading}
     intro={intro}
     crumbs={[
-      { label: ui.nav.links.serviceAreas, href: areasHref },
+      { label: text.nav.links.serviceAreas, href: areasHref },
       { label: name },
     ]}
   />

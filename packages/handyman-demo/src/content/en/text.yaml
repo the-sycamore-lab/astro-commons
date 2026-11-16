@@ -1,8 +1,9 @@
-# yaml-language-server: $schema=../../../.astro/collections/copy.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
 #
-# Wording that depends on the trade. Every key has a trade-neutral default and
-# can be left out. The wording is used as written. Field docs:
-# src/content/copy-schema.ts in @sycamore/handyman.
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a trade-neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore/handyman.
 hero:
   form:
     title: Plumbing done right, priced up front, finished today.
