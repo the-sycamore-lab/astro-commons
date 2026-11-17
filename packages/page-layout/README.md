@@ -1,4 +1,4 @@
-# @sycamore-lab/page-layout
+# @sycamore-lab/astro-page-layout
 
 Lets an [Astro](https://astro.build) layout take its props the same way from a Markdown page's frontmatter and from an MDX or Astro page that renders it.
 
@@ -7,7 +7,7 @@ Astro hands a Markdown page's frontmatter to its layout as `Astro.props.frontmat
 ## Install
 
 ```sh
-npm install @sycamore-lab/page-layout
+npm install @sycamore-lab/astro-page-layout
 ```
 
 ## Usage
@@ -15,8 +15,8 @@ npm install @sycamore-lab/page-layout
 ```astro
 ---
 // src/layouts/about-layout.astro
-import type { PageLayoutProps } from "@sycamore-lab/page-layout/server";
-import { unpackPageLayoutProps } from "@sycamore-lab/page-layout/server";
+import type { PageLayoutProps } from "@sycamore-lab/astro-page-layout/server";
+import { unpackPageLayoutProps } from "@sycamore-lab/astro-page-layout/server";
 
 type Props = PageLayoutProps<{
   title: string;

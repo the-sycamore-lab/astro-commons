@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore-lab/color-mode",
+  "name": "@sycamore-lab/astrocolor-mode",
   "version": "0.1.0",
   "description": "Light and dark mode for Astro sites, with no flash of the wrong mode on load.",
   "repository": {

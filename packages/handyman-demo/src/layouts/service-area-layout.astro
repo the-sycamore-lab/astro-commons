@@ -3,7 +3,7 @@
  * For each locale's service-areas/[slug].mdx: one page per area in areas.yaml.
  * An area's blurb replaces the page's intro, and either one ends the description.
  */
-import type { PageLayoutProps } from "@sycamore-lab/handyman/server";
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman/server";
 import {
   collectionIds,
   getLocalizedEntry,
@@ -12,7 +12,7 @@ import {
   PageHeader,
   unpackPageLayoutProps,
   ZipCodesSection,
-} from "@sycamore-lab/handyman/server";
+} from "@sycamore-lab/astro-handyman/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { CtaSection, ReviewsSection, ServicesSection } from "../config";

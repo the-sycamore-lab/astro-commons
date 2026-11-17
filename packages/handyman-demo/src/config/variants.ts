@@ -14,7 +14,7 @@ import {
   catalog,
   defaults,
   defineVariants,
-} from "@sycamore-lab/handyman/server";
+} from "@sycamore-lab/astro-handyman/server";
 
 export const {
   Header,

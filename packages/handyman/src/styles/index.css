@@ -2,7 +2,7 @@
 /*
  * The library's own components. Tailwind skips node_modules, so they are listed
  * here; the client project's files are picked up automatically.
- * @sycamore-lab/component-variation stays out: dev-only tools must not add utilities to the production CSS.
+ * @sycamore-lab/astro-component-variation stays out: dev-only tools must not add utilities to the production CSS.
  */
 @source "../components";
 @plugin "daisyui" {

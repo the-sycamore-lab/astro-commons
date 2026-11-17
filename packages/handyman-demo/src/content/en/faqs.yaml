@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
 #
 # Frequently asked questions. Every entry needs a unique `id`. Field docs:
-# src/content/schemas.ts in @sycamore-lab/handyman.
+# src/content/schemas.ts in @sycamore-lab/astro-handyman.
 
 - id: f1
   home: true

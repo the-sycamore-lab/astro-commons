@@ -1,5 +1,5 @@
 // @ts-check
-import { handyman } from "@sycamore-lab/handyman/integration";
+import { handyman } from "@sycamore-lab/astro-handyman/integration";
 import { defineConfig } from "astro/config";
 
 // https://astro.build/config

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../.astro/collections/team.schema.json
 #
 # Team members. Every entry needs a unique `id`. Field docs:
-# src/content/schemas.ts in @sycamore-lab/handyman.
+# src/content/schemas.ts in @sycamore-lab/astro-handyman.
 
 - id: walt
   name: Walt Brenner

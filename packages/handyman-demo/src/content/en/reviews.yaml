@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
 #
 # Customer reviews. Every entry needs a unique `id`. Field docs:
-# src/content/schemas.ts in @sycamore-lab/handyman.
+# src/content/schemas.ts in @sycamore-lab/astro-handyman.
 
 - id: r1
   author: Dana P.

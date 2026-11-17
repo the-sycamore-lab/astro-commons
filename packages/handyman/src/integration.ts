@@ -15,19 +15,19 @@
  */
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import type { ColorModeOptions } from "@sycamore-lab/color-mode/integration";
-import { colorModeConfig } from "@sycamore-lab/color-mode/integration";
-import { variantSwitcher } from "@sycamore-lab/component-variation/integration";
-import type { I18nOptions } from "@sycamore-lab/i18n/integration";
-import { i18nConfig, sitemapI18n } from "@sycamore-lab/i18n/integration";
-import { web3Forms } from "@sycamore-lab/web3-forms/integration";
+import type { ColorModeOptions } from "@sycamore-lab/astrocolor-mode/integration";
+import { colorModeConfig } from "@sycamore-lab/astrocolor-mode/integration";
+import { variantSwitcher } from "@sycamore-lab/astro-component-variation/integration";
+import type { I18nOptions } from "@sycamore-lab/astro-i18n/integration";
+import { i18nConfig, sitemapI18n } from "@sycamore-lab/astro-i18n/integration";
+import { web3Forms } from "@sycamore-lab/astro-web3-forms/integration";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroConfig, AstroIntegration, AstroUserConfig } from "astro";
 import { fontProviders } from "astro/config";
 
 export function handyman(options: HandymanOptions = {}): AstroIntegration {
   return {
-    name: "@sycamore-lab/handyman/server",
+    name: "@sycamore-lab/astro-handyman/server",
     hooks: {
       "astro:config:setup": ({ config, updateConfig }) => {
         updateConfig({
@@ -69,10 +69,10 @@ export interface HandymanOptions {
   i18n?: I18nOptions;
 }
 
-export * from "@sycamore-lab/color-mode/integration";
-export * from "@sycamore-lab/component-variation/integration";
-export * from "@sycamore-lab/i18n/integration";
-export * from "@sycamore-lab/web3-forms/integration";
+export * from "@sycamore-lab/astrocolor-mode/integration";
+export * from "@sycamore-lab/astro-component-variation/integration";
+export * from "@sycamore-lab/astro-i18n/integration";
+export * from "@sycamore-lab/astro-web3-forms/integration";
 
 /**
  * One family, two voices: condensed widths for headlines (van-door lettering),

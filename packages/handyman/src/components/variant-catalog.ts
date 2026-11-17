@@ -1,13 +1,13 @@
 /**
  * The library's swappable sections, grouped by slot, and a sensible pick for
  * each. Every variant in a slot takes the same props, so swaps are safe.
- * Pass both to `defineVariants` (@sycamore-lab/component-variation), or spread them into a client's
+ * Pass both to `defineVariants` (@sycamore-lab/astro-component-variation), or spread them into a client's
  * own catalog and defaults.
  */
 import type {
   Picks,
   VariantCatalog,
-} from "@sycamore-lab/component-variation/server";
+} from "@sycamore-lab/astro-component-variation/server";
 
 import { CtaEmergencySection, CtaSplitSection } from "./cta";
 import { HeroFormSection, HeroLiverySection, HeroPickerSection } from "./hero";

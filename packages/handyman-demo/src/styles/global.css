@@ -4,5 +4,5 @@
  * `@plugin "daisyui/theme"` blocks named "light" and "dark", copied from one
  * of the library's theme files.
  */
-@import "@sycamore-lab/handyman/styles";
-@import "@sycamore-lab/handyman/styles/themes/livery.css";
+@import "@sycamore-lab/astro-handyman/styles";
+@import "@sycamore-lab/astro-handyman/styles/themes/livery.css";

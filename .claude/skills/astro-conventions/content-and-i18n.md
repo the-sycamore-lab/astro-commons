@@ -5,8 +5,8 @@ Where these files live depends on the project: in a site, under `src/`; in a tem
 files. Find the project's existing files before adding new ones.
 
 The localized helpers named here (`getLocalizedEntry`, `getLocalizedCollection`, `destructureLocalizedId`,
-`localizedGlob`, `localizedFile`, `defaultLocale`) come from `@sycamore-lab/i18n`, and `singleton()` from
-`@sycamore-lab/singleton-loader`. In a single-language project that doesn't use them, the sections on collections,
+`localizedGlob`, `localizedFile`, `defaultLocale`) come from `@sycamore-lab/astro-i18n`, and `singleton()` from
+`@sycamore-lab/astro-singleton-loader`. In a single-language project that doesn't use them, the sections on collections,
 schemas, queries and wording still apply, with Astro's `getEntry`, `getCollection`, `glob()` and `file()`.
 
 ## Contents
@@ -143,7 +143,7 @@ words differently (hero titles, taglines, steps).
   (a template's integration can do this) instead of branching in components.
 - A language pack is matched exactly (`es-MX`) and then by language (`es`).
 - Each page is a file per locale (`src/pages/about.md`, `src/pages/es/about.md`). Changing a page or a content
-  file in one locale means changing it in every locale; `@sycamore-lab/i18n`'s integration fails the build on a
+  file in one locale means changing it in every locale; `@sycamore-lab/astro-i18n`'s integration fails the build on a
   page missing from a language, but nothing checks content files.
 - 404 and 500 pages belong to no locale: no hreflang links, no language switcher.
 

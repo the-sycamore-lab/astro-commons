@@ -11,7 +11,7 @@ import {
   contactSchema,
   hoursSchema,
   socialSchema,
-} from "@sycamore-lab/business-schemas/content";
+} from "@sycamore-lab/astro-business-schemas/content";
 import { z } from "astro/zod";
 
 /** What is true about the business. Lives in src/content/company.yaml. */

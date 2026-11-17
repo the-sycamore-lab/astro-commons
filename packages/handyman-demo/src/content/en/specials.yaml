@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
 #
 # Specials and coupons. Every entry needs a unique `id`. Field docs:
-# src/content/schemas.ts in @sycamore-lab/handyman.
+# src/content/schemas.ts in @sycamore-lab/astro-handyman.
 
 - id: s1
   amount: $50 off

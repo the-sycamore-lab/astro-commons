@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore-lab/component-variation",
+  "name": "@sycamore-lab/astro-component-variation",
   "version": "0.1.0",
   "description": "Astro sections that come in more than one style, picked per slot, with a dev-only switcher.",
   "repository": {
@@ -28,8 +28,6 @@
     "astro": "^7.3.8"
   },
   "devDependencies": {
-    "@sycamore-lab/eslint-config": "^0.1.1",
-    "@sycamore-lab/eslint-config-astro": "^0.1.0",
-    "eslint": "^10.12.0"
+    "@sycamore-lab/eslint-config-astro": "^0.1.0"
   }
 }
