@@ -39,19 +39,21 @@ npx nx graph                     # how the packages depend on each other
 npx nx run handyman-demo:run     # dev server, http://localhost:4321
 npx nx build handyman-demo       # production build to packages/handyman-demo/dist/
 npx nx preview handyman-demo     # serve the build locally
+npx nx check:schema handyman-demo  # content YAML files against their collection schemas
 npx nx lighthouse handyman-demo  # mobile and desktop Lighthouse audits, reports in .lighthouse/
 ```
 
-| Target       | Packages          | What it runs                                                                |
-| ------------ | ----------------- | --------------------------------------------------------------------------- |
-| `setup`      | All               | `astro sync`, to generate the types `check` and `build` need                |
-| `check`      | All, and the root | `astro check`, `eslint`, `prettier --check` and `cspell`, in parallel       |
-| `check`      | `i18n`            | Also `vitest run`, for the `*.spec.ts` files beside the sources             |
-| `fix`        | All, and the root | `eslint --fix` and `prettier --write`, in parallel                          |
-| `run`        | `handyman-demo`   | `astro dev --host`                                                          |
-| `build`      | `handyman-demo`   | `astro build`                                                               |
-| `preview`    | `handyman-demo`   | `astro preview --host`                                                      |
-| `lighthouse` | `handyman-demo`   | Builds, audits with Lighthouse CI for mobile then desktop, prints a summary |
+| Target         | Packages          | What it runs                                                                                     |
+| -------------- | ----------------- | ------------------------------------------------------------------------------------------------ |
+| `setup`        | All               | `astro sync`, to generate the types `check` and `build` need                                     |
+| `check`        | All, and the root | `astro check`, `eslint`, `prettier --check` and `cspell`, in parallel                            |
+| `check`        | `i18n`            | Also `vitest run`, for the `*.spec.ts` files beside the sources                                  |
+| `check:schema` | `handyman-demo`   | Each content YAML file against the JSON schema its `$schema` comment names; also part of `check` |
+| `fix`          | All, and the root | `eslint --fix` and `prettier --write`, in parallel                                               |
+| `run`          | `handyman-demo`   | `astro dev --host`                                                                               |
+| `build`        | `handyman-demo`   | `astro build`                                                                                    |
+| `preview`      | `handyman-demo`   | `astro preview --host`                                                                           |
+| `lighthouse`   | `handyman-demo`   | Builds, audits with Lighthouse CI for mobile then desktop, prints a summary                      |
 
 `check` and `build` run `setup` first, and Nx caches them, skipping them when their inputs haven't changed (`nx.json`). The root is itself an Nx project (`astro-commons`, in the root `project.json`) whose `check` and `fix` cover the files outside `packages/`.
 

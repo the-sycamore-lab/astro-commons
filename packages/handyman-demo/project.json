@@ -55,8 +55,20 @@
           {
             "prefix": "spelling",
             "command": "cspell --no-progress --unique ."
+          },
+          {
+            "prefix": "schema",
+            "command": "node --experimental-strip-types scripts/check-schema.ts"
           }
         ]
+      }
+    },
+    "check:schema": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["setup"],
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "node --experimental-strip-types scripts/check-schema.ts"
       }
     },
     "fix": {
