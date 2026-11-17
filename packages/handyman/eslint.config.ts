@@ -1,4 +1,4 @@
-import { astroConfig } from "@sycamore-lab/eslint-config";
+import { astroConfig } from "@sycamore-lab/eslint-config-astro";
 
 const config = astroConfig({
   tsconfigRootDir: import.meta.dirname,

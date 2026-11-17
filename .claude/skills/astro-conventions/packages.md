@@ -42,7 +42,7 @@ applies to a package in a monorepo's `packages/` and to one in a repository of i
   "files": ["src"],
   "keywords": ["astro-component"],
   "peerDependencies": { "astro": "^7.3.8" },
-  "devDependencies": { "@sycamore-lab/eslint-config": "^0.1.0" }
+  "devDependencies": { "@sycamore-lab/eslint-config-astro": "^0.1.0" }
 }
 ```
 
@@ -51,7 +51,7 @@ applies to a package in a monorepo's `packages/` and to one in a repository of i
   an Astro build (a shared ESLint config) is compiled instead and exports from its root.
 - `astro` is a peer dependency, at the range the rest of the project uses. What the package imports at runtime
   is a `dependency`.
-- `eslint.config.ts` uses `astroConfig()` from `@sycamore-lab/eslint-config`. A package with Tailwind classes passes
+- `eslint.config.ts` uses `astroConfig()` from `@sycamore-lab/eslint-config-astro`. A package with Tailwind classes passes
   it `tailwind: { cssConfigPath }` and sets `tailwindStylesheet` in its Prettier config.
 - A package with its own collections needs an `astro.config.mjs` and `src/content.config.ts` so `astro check` can
   type them; say so in a comment there, since nothing else uses them.
@@ -94,7 +94,7 @@ export { default as VariantSwitch } from "./variant-switch.astro";
 - A folder that mixes places has a barrel per entry, named after it (`content/content.ts`, `content/server.ts`),
   which the package's entry of the same name re-exports.
 
-Imports follow the barrels. `@sycamore-lab/eslint-config` enforces this with `import-x/no-internal-modules`; follow
+Imports follow the barrels. `@sycamore-lab/eslint-config-astro` enforces this with `import-x/no-internal-modules`; follow
 it in a project without that rule too.
 
 | From                          | Import                                                          |

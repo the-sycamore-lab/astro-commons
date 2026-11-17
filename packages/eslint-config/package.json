@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore-lab/eslint-config",
+  "name": "@sycamore-lab/eslint-config-astro",
   "version": "0.1.0",
   "description": "ESLint config for packages and client projects built with Astro.",
   "repository": {
@@ -27,7 +27,7 @@
     "eslint": "^10.12.0"
   },
   "dependencies": {
-    "eslint-config-sycamore": "github:the-sycamore-lab/eslint-config-sycamore#2.0.0",
+    "@sycamore-lab/eslint-config": "0.1.0",
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-tailwindcss": "^4.4.0",
     "globals": "^17.13.0"

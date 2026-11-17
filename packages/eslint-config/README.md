@@ -1,11 +1,11 @@
-# @sycamore-lab/eslint-config
+# @sycamore-lab/eslint-config-astro
 
 An [ESLint](https://eslint.org) flat config for packages and projects built with [Astro](https://astro.build).
 
 ## Install
 
 ```sh
-npm install --save-dev @sycamore-lab/eslint-config eslint
+npm install --save-dev @sycamore-lab/eslint-config-astro eslint
 ```
 
 Requires ESLint 10.
@@ -14,7 +14,7 @@ Requires ESLint 10.
 
 ```ts
 // eslint.config.ts
-import { astroConfig } from "@sycamore-lab/eslint-config";
+import { astroConfig } from "@sycamore-lab/eslint-config-astro";
 
 export default astroConfig({
   tsconfigRootDir: import.meta.dirname,
@@ -34,7 +34,7 @@ export default astroConfig({
 
 ## What it includes
 
-- The [`eslint-config-sycamore`](https://github.com/the-sycamore-lab/eslint-config-sycamore) rules for TypeScript, with type-aware linting from the project's `tsconfig.json`
+- The [`@sycamore-lab/eslint-config`](https://github.com/the-sycamore-lab/eslint) rules for TypeScript, with type-aware linting from the project's `tsconfig.json`
 - [`eslint-plugin-astro`](https://github.com/ota-meshi/eslint-plugin-astro)'s recommended rules for `.astro` files
 - [`eslint-plugin-tailwindcss`](https://github.com/francoismassart/eslint-plugin-tailwindcss)'s recommended rules, when `tailwind` is set. Class order is left to `prettier-plugin-tailwindcss`
 - Browser and Node.js globals
