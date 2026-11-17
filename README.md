@@ -46,6 +46,7 @@ npx nx lighthouse handyman-demo  # mobile and desktop Lighthouse audits, reports
 | ------------ | ----------------- | --------------------------------------------------------------------------- |
 | `setup`      | All               | `astro sync`, to generate the types `check` and `build` need                |
 | `check`      | All, and the root | `astro check`, `eslint`, `prettier --check` and `cspell`, in parallel       |
+| `check`      | `i18n`            | Also `vitest run`, for the `*.spec.ts` files beside the sources             |
 | `fix`        | All, and the root | `eslint --fix` and `prettier --write`, in parallel                          |
 | `run`        | `handyman-demo`   | `astro dev --host`                                                          |
 | `build`      | `handyman-demo`   | `astro build`                                                               |
