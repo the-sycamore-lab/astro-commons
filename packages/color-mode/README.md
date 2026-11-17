@@ -28,7 +28,10 @@ Put the script in your layout's `<head>`, and the default mode on `<html>`:
 
 ```astro
 ---
-import { colorMode, ColorModeScript } from "@sycamore-lab/astrocolor-mode/server";
+import {
+  colorMode,
+  ColorModeScript,
+} from "@sycamore-lab/astrocolor-mode/server";
 ---
 
 <html data-mode-default={colorMode.default}>

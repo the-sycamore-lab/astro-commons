@@ -9,10 +9,13 @@
  * `--font-brand` (the handyman() integration does this).
  */
 import {
+  getLocalizedEntry,
+  HreflangLinks,
+} from "@sycamore-lab/astro-i18n/server";
+import {
   colorMode,
   ColorModeScript,
 } from "@sycamore-lab/astrocolor-mode/server";
-import { getLocalizedEntry, HreflangLinks } from "@sycamore-lab/astro-i18n/server";
 import { Font } from "astro:assets";
 
 import {

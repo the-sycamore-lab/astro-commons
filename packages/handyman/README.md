@@ -103,7 +103,10 @@ type Props = BaseLayoutProps;
 ```astro
 ---
 // src/pages/index.astro
-import { FaqSection, GuaranteesSection } from "@sycamore-lab/astro-handyman/server";
+import {
+  FaqSection,
+  GuaranteesSection,
+} from "@sycamore-lab/astro-handyman/server";
 
 import {
   CtaSection,

@@ -8,13 +8,13 @@ Each client gets their own small project that installs the library, fills in the
 
 This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everything lives in `packages/`:
 
-| Package                             | Folder                | What it is                                                                                                          |
-| ----------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Package                                   | Folder                | What it is                                                                                                          |
+| ----------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `@sycamore-lab/astro-handyman`            | `handyman`            | The template library: sections, layouts, content schemas, wording packs, themes and the `handyman()` integration    |
-| `handyman-demo`                     | `handyman-demo`       | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it      |
+| `handyman-demo`                           | `handyman-demo`       | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it      |
 | `@sycamore-lab/astro-i18n`                | `i18n`                | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale |
 | `@sycamore-lab/astro-component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                                                  |
-| `@sycamore-lab/astrocolor-mode`          | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config              |
+| `@sycamore-lab/astrocolor-mode`           | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config              |
 | `@sycamore-lab/astro-web3-forms`          | `web3-forms`          | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                  |
 | `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                          |
 | `@sycamore-lab/astro-page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page           |
@@ -176,7 +176,7 @@ A client project owns only these files:
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handyman({ colorMode, i18n })]`                                |
 | `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                     |
-| `src/content.config.ts`                   | `export { collections } from "@sycamore-lab/astro-handyman/content";`                                                               |
+| `src/content.config.ts`                   | `export { collections } from "@sycamore-lab/astro-handyman/content";`                                                         |
 | `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, credentials, stats, guarantees, financing, membership, booking, social |
 | `src/content/en/text.yaml`                | Trade wording, and any change to interface wording (labels, buttons, headings)                                                |
 | `src/content/en/*.yaml`                   | Lists: `areas`, `reviews`, `faqs`, `team`, `specials` (one entry per item, each with a unique `id`)                           |
