@@ -30,4 +30,4 @@ jobs:
           imageName: ghcr.io/the-sycamore-lab/astro-commons-dev-container
           cacheFrom: ghcr.io/the-sycamore-lab/astro-commons-dev-container
           push: always
-          runCmd: nx affected --target=check --base=origin/${{ github.base_ref }}
+          runCmd: nx affected --target=check,test --base=origin/${{ github.base_ref }}

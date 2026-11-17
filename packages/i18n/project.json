@@ -26,10 +26,6 @@
             "command": "eslint ."
           },
           {
-            "prefix": "test",
-            "command": "vitest run"
-          },
-          {
             "prefix": "format",
             "command": "prettier --check --ignore-path ../../.prettierignore ."
           },
@@ -38,6 +34,13 @@
             "command": "cspell --no-progress --unique ."
           }
         ]
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "vitest run"
       }
     },
     "fix": {

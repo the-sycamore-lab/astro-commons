@@ -34,7 +34,7 @@ jobs:
           imageName: ghcr.io/the-sycamore-lab/astro-commons-dev-container
           cacheFrom: ghcr.io/the-sycamore-lab/astro-commons-dev-container
           push: always
-          runCmd: nx run-many --target=check
+          runCmd: nx run-many --target=check,test
   publish:
     name: Publish
     needs: [verify]

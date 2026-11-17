@@ -1,12 +1,16 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "targetDefaults": {
-    "build": {
+    "check": {
       "dependsOn": ["setup", "^build"],
       "cache": true
     },
-    "check": {
-      "dependsOn": ["setup"],
+    "test": {
+      "dependsOn": ["setup", "^build"],
+      "cache": true
+    },
+    "build": {
+      "dependsOn": ["setup", "^build"],
       "cache": true
     },
     "nx-release-publish": {
