@@ -21,7 +21,8 @@
     "./client": "./src/client.ts"
   },
   "files": [
-    "src"
+    "src",
+    "!src/**/*.spec.ts"
   ],
   "keywords": [
     "astro-component"
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@sycamore-lab/eslint-config": "^0.1.1",
     "@sycamore-lab/eslint-config-astro": "^0.1.0",
-    "eslint": "^10.12.0"
+    "eslint": "^10.12.0",
+    "vitest": "^5.1.0"
   }
 }

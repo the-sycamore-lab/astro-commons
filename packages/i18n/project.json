@@ -26,6 +26,10 @@
             "command": "eslint ."
           },
           {
+            "prefix": "test",
+            "command": "vitest run"
+          },
+          {
             "prefix": "format",
             "command": "prettier --check --ignore-path ../../.prettierignore ."
           },
