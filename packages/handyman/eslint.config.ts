@@ -14,8 +14,6 @@ export default defineConfig([
       tailwindcss: { cssConfigPath: "./src/styles/index.css" },
     },
     rules: {
-      // prettier-plugin-tailwindcss already sorts classes.
-      "tailwindcss/classnames-order": "off",
       "tailwindcss/no-custom-classname": [
         "warn",
         {

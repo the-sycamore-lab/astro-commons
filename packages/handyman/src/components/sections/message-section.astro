@@ -21,7 +21,7 @@ const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
   <div class="mt-4 max-w-xl text-lg text-base-content/75 [&_a]:link">
     <slot />
   </div>
-  <CallButton class="btn-primary btn-lg mt-8" />
+  <CallButton class="mt-8 btn-lg btn-primary" />
   {homeLinkLabel && (
     <p class="mt-6">
       <a href={homeHref} class="link">
