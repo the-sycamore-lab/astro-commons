@@ -10,4 +10,4 @@ export * from "@sycamore-lab/astro-component-variation/server";
 export * from "@sycamore-lab/astro-i18n/server";
 export * from "@sycamore-lab/astro-page-layout/server";
 export * from "@sycamore-lab/astro-web3-forms/server";
-export * from "@sycamore-lab/astrocolor-mode/server";
+export * from "@sycamore-lab/astro-color-mode/server";

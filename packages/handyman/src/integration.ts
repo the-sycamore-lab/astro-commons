@@ -19,8 +19,8 @@ import { variantSwitcher } from "@sycamore-lab/astro-component-variation/integra
 import type { I18nOptions } from "@sycamore-lab/astro-i18n/integration";
 import { i18nConfig, sitemapI18n } from "@sycamore-lab/astro-i18n/integration";
 import { web3Forms } from "@sycamore-lab/astro-web3-forms/integration";
-import type { ColorModeOptions } from "@sycamore-lab/astrocolor-mode/integration";
-import { colorModeConfig } from "@sycamore-lab/astrocolor-mode/integration";
+import type { ColorModeOptions } from "@sycamore-lab/astro-color-mode/integration";
+import { colorModeConfig } from "@sycamore-lab/astro-color-mode/integration";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroConfig, AstroIntegration, AstroUserConfig } from "astro";
 import { fontProviders } from "astro/config";
@@ -72,7 +72,7 @@ export interface HandymanOptions {
 export * from "@sycamore-lab/astro-component-variation/integration";
 export * from "@sycamore-lab/astro-i18n/integration";
 export * from "@sycamore-lab/astro-web3-forms/integration";
-export * from "@sycamore-lab/astrocolor-mode/integration";
+export * from "@sycamore-lab/astro-color-mode/integration";
 
 /**
  * One family, two voices: condensed widths for headlines (van-door lettering),

@@ -1,4 +1,4 @@
-# @sycamore-lab/astrocolor-mode
+# @sycamore-lab/astro-color-mode
 
 Light and dark mode for [Astro](https://astro.build) sites, with no flash of the wrong mode on load.
 
@@ -7,7 +7,7 @@ An inline script sets `<html data-theme="light">` or `<html data-theme="dark">` 
 ## Install
 
 ```sh
-npm install @sycamore-lab/astrocolor-mode
+npm install @sycamore-lab/astro-color-mode
 ```
 
 ## Usage
@@ -16,7 +16,7 @@ Add the integration:
 
 ```js
 // astro.config.mjs
-import { colorModeConfig } from "@sycamore-lab/astrocolor-mode/integration";
+import { colorModeConfig } from "@sycamore-lab/astro-color-mode/integration";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -31,7 +31,7 @@ Put the script in your layout's `<head>`, and the default mode on `<html>`:
 import {
   colorMode,
   ColorModeScript,
-} from "@sycamore-lab/astrocolor-mode/server";
+} from "@sycamore-lab/astro-color-mode/server";
 ---
 
 <html data-mode-default={colorMode.default}>
@@ -45,7 +45,7 @@ import {
 </html>
 
 <script>
-  import { toggleColorMode } from "@sycamore-lab/astrocolor-mode/client";
+  import { toggleColorMode } from "@sycamore-lab/astro-color-mode/client";
 
   document
     .querySelector("#color-mode-toggle")

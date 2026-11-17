@@ -29,7 +29,7 @@ applies to a package in a monorepo's `packages/` and to one in a repository of i
 
 ```json
 {
-  "name": "@sycamore-lab/astrocolor-mode",
+  "name": "@sycamore-lab/astro-color-mode",
   "version": "0.1.0",
   "description": "Light and dark mode for Astro sites, with no flash of the wrong mode on load.",
   "type": "module",
