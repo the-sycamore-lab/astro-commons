@@ -21,7 +21,7 @@ applies to a package in a monorepo's `packages/` and to one in a repository of i
 <name>/
   package.json       "@scope/<name>"
   tsconfig.json      { "extends": "astro/tsconfigs/strict", "include": ["src", "*.ts"], "exclude": ["dist"] }
-  eslint.config.ts   export default astroConfig({ tsconfigRootDir: import.meta.dirname });
+  eslint.config.ts   export default defineConfig([sycamore, astro]);
   src/               flat until a kind of file needs a folder
 ```
 
@@ -42,17 +42,20 @@ applies to a package in a monorepo's `packages/` and to one in a repository of i
   "files": ["src"],
   "keywords": ["astro-component"],
   "peerDependencies": { "astro": "^7.3.8" },
-  "devDependencies": { "@sycamore-lab/eslint-config-astro": "^0.1.0" }
+  "devDependencies": {
+    "@sycamore-lab/eslint-config": "^0.1.1",
+    "@sycamore-lab/eslint-config-astro": "^0.1.0"
+  }
 }
 ```
 
 - Packages publish **raw source**: `exports` point at `.ts` files in `src/`, `files` is `["src"]`, and the
-  consumer's Astro build compiles them. There is no build step and no `dist/`. A package that isn't consumed by
-  an Astro build (a shared ESLint config) is compiled instead and exports from its root.
+  consumer's Astro build compiles them. There is no build step and no `dist/`.
 - `astro` is a peer dependency, at the range the rest of the project uses. What the package imports at runtime
   is a `dependency`.
-- `eslint.config.ts` uses `astroConfig()` from `@sycamore-lab/eslint-config-astro`. A package with Tailwind classes passes
-  it `tailwind: { cssConfigPath }` and sets `tailwindStylesheet` in its Prettier config.
+- `eslint.config.ts` lists the default exports of `@sycamore-lab/eslint-config` and `@sycamore-lab/eslint-config-astro`,
+  in that order. A package with Tailwind classes adds `@sycamore-lab/eslint-config-astro-tailwind` after them, names
+  its stylesheet in `settings.tailwindcss.cssConfigPath`, and sets `tailwindStylesheet` in its Prettier config.
 - A package with its own collections needs an `astro.config.mjs` and `src/content.config.ts` so `astro check` can
   type them; say so in a comment there, since nothing else uses them.
 - In a monorepo, a package's tasks are defined the way its siblings define theirs (Nx targets in `project.json`,

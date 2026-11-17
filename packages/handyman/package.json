@@ -46,6 +46,9 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "@sycamore-lab/eslint-config-astro": "^0.1.0"
+    "@sycamore-lab/eslint-config": "^0.1.1",
+    "@sycamore-lab/eslint-config-astro": "^0.1.0",
+    "@sycamore-lab/eslint-config-astro-tailwind": "^0.1.0",
+    "eslint": "^10.12.0"
   }
 }

@@ -6,11 +6,8 @@
       "cache": true
     },
     "check": {
-      "dependsOn": ["setup", "^build"],
+      "dependsOn": ["setup"],
       "cache": true
-    },
-    "fix": {
-      "dependsOn": ["^build"]
     },
     "nx-release-publish": {
       "dependsOn": ["build"]
