@@ -29,7 +29,7 @@ applies to a package in a monorepo's `packages/` and to one in a repository of i
 
 ```json
 {
-  "name": "@sycamore-lab/color-mode",
+  "name": "@sycamore-lab/astro-color-mode",
   "version": "0.1.0",
   "description": "Light and dark mode for Astro sites, with no flash of the wrong mode on load.",
   "type": "module",
@@ -104,7 +104,7 @@ it in a project without that rule too.
 | ----------------------------- | --------------------------------------------------------------- |
 | A file in the same folder     | The file: `./icon.astro`, `./nav`, `./services-component-props` |
 | Another folder in the package | Its barrel: `../ui`, `../../content/server`                     |
-| Another package               | Its entry: `@sycamore-lab/i18n/server`                              |
+| Another package               | Its entry: `@sycamore-lab/astro-i18n/server`                              |
 | An asset (`.css`, images)     | The file                                                        |
 
 The same holds in a site: a folder of the site's own code (`src/config/`) gets an `index.ts`, and other folders
@@ -116,7 +116,7 @@ A parent package bundles general-purpose child packages into one install, as a t
 i18n, color mode and forms packages.
 
 - Each of the parent's entries re-exports its children's entry of the same name
-  (`export * from "@sycamore-lab/i18n/server";`), so a consumer installs and imports one package.
+  (`export * from "@sycamore-lab/astro-i18n/server";`), so a consumer installs and imports one package.
 - The parent's integration installs the children's integrations and takes each one's options under the child's
   name: `template({ i18n: { contentDir }, colorMode: { toggle } })`.
 - Children know nothing about the parent or each other. Before adding to a child, check the code would make
@@ -139,7 +139,7 @@ import { envField } from "astro/config";
 
 export function web3Forms(): AstroIntegration {
   return {
-    name: "@sycamore-lab/web3-forms",
+    name: "@sycamore-lab/astro-web3-forms",
     hooks: {
       "astro:config:setup": ({ updateConfig }) => {
         updateConfig({ env: { schema: { WEB3_FORMS_KEY: envField.string({ … }) } } });

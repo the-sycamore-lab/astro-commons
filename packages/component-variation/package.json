@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore-lab/component-variation",
+  "name": "@sycamore-lab/astro-component-variation",
   "version": "0.1.0",
   "description": "Astro sections that come in more than one style, picked per slot, with a dev-only switcher.",
   "repository": {

@@ -1,6 +1,6 @@
 # Sites built on a template library
 
-A template library (such as `@sycamore-lab/handyman`) ships the sections, layouts' building blocks, content schemas
+A template library (such as `@sycamore-lab/astro-handyman`) ships the sections, layouts' building blocks, content schemas
 and default wording; each site installs it and owns only wording, picks and page composition. This file is for
 working in such a site, and for adding to the library it is built on. The library is written `<template>`
 below.
@@ -105,7 +105,7 @@ const props = unpackPageLayoutProps(Astro.props);
 </Layout>
 ```
 
-- `PageLayoutProps<{…}>` with `unpackPageLayoutProps(Astro.props)` (from `@sycamore-lab/page-layout`) lets one
+- `PageLayoutProps<{…}>` with `unpackPageLayoutProps(Astro.props)` (from `@sycamore-lab/astro-page-layout`) lets one
   layout serve both a Markdown page (props in `frontmatter`) and an MDX page (props passed directly). Name the
   result `props`.
 - Common wording props: `title` (the `<title>`), `heading` (the `<h1>`), `intro`, `description` (meta).
@@ -119,7 +119,7 @@ const props = unpackPageLayoutProps(Astro.props);
 ## Variants
 
 A slot is a place on a page that comes in several styles; a variant is one style. With
-`@sycamore-lab/component-variation`, `src/config/variants.ts` is the one place a site picks them, and
+`@sycamore-lab/astro-component-variation`, `src/config/variants.ts` is the one place a site picks them, and
 `src/config/index.ts` is its barrel.
 
 ```ts

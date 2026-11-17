@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore-lab/page-layout",
+  "name": "@sycamore-lab/astro-page-layout",
   "version": "0.1.0",
   "description": "Let an Astro layout take its props from a Markdown page's frontmatter or from an MDX page that renders it.",
   "repository": {

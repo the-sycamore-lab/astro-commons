@@ -1,11 +1,11 @@
-# @sycamore-lab/business-schemas
+# @sycamore-lab/astro-business-schemas
 
 Zod schemas for the facts most business sites hold: contact details, address, opening hours and social profiles. Use them in the schemas of your [Astro](https://astro.build) content collections.
 
 ## Install
 
 ```sh
-npm install @sycamore-lab/business-schemas
+npm install @sycamore-lab/astro-business-schemas
 ```
 
 ## Usage
@@ -16,7 +16,7 @@ import {
   contactSchema,
   hoursSchema,
   socialSchema,
-} from "@sycamore-lab/business-schemas/content";
+} from "@sycamore-lab/astro-business-schemas/content";
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";

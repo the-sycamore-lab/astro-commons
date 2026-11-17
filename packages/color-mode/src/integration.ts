@@ -12,7 +12,7 @@ export function colorModeConfig(options?: ColorModeOptions): AstroIntegration {
     ...options,
   };
   return {
-    name: "@sycamore-lab/color-mode",
+    name: "@sycamore-lab/astro-color-mode",
     hooks: {
       "astro:config:setup": ({ updateConfig }) => {
         updateConfig({ vite: { plugins: [configModule(colorMode)] } });

@@ -4,7 +4,7 @@ import { normalizeTheLocale, toPaths } from "astro:i18n";
 import { localeNeutralRoutes } from "./locale-pages";
 
 if (!i18n)
-  throw new Error("@sycamore-lab/i18n needs `i18n` in astro.config.mjs.");
+  throw new Error("@sycamore-lab/astro-i18n needs `i18n` in astro.config.mjs.");
 
 export const { defaultLocale } = i18n;
 export const locales = toPaths(i18n.locales);

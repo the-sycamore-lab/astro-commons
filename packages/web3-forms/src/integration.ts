@@ -8,7 +8,7 @@ import { envField } from "astro/config";
 
 export function web3Forms(): AstroIntegration {
   return {
-    name: "@sycamore-lab/web3-forms",
+    name: "@sycamore-lab/astro-web3-forms",
     hooks: {
       "astro:config:setup": ({ updateConfig }) => {
         updateConfig({

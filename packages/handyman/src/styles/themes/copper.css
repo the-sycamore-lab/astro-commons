@@ -1,6 +1,6 @@
 /*
  * Copper: old-trade workshop. Verdigris green, copper, square corners, wide-set headlines.
- * Import after the library's styles (@sycamore-lab/handyman/styles). The color-mode script switches
+ * Import after the library's styles (@sycamore-lab/astro-handyman/styles). The color-mode script switches
  * <html data-theme> between "light" and "dark".
  */
 @plugin "daisyui/theme" {

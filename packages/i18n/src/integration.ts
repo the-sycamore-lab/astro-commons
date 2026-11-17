@@ -16,7 +16,7 @@ export function i18nConfig({
   let isBuild = false;
   let i18n: AstroConfig["i18n"];
   return {
-    name: "@sycamore-lab/i18n",
+    name: "@sycamore-lab/astro-i18n",
     hooks: {
       "astro:config:setup": ({ command, updateConfig }) => {
         isBuild = command === "build";

@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore-lab/business-schemas",
+  "name": "@sycamore-lab/astro-business-schemas",
   "version": "0.1.0",
   "description": "Zod schemas for the facts most business sites hold: contact details, address, opening hours and social profiles.",
   "repository": {

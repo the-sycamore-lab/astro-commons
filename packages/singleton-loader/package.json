@@ -1,5 +1,5 @@
 {
-  "name": "@sycamore-lab/singleton-loader",
+  "name": "@sycamore-lab/astro-singleton-loader",
   "version": "0.1.0",
   "description": "An Astro content loader that reads one YAML file as a single collection entry.",
   "repository": {

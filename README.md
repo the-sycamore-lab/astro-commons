@@ -1,6 +1,6 @@
 # Astro Commons
 
-Shared [Astro](https://astro.build) packages for building client websites, and the first template built on them: `@sycamore-lab/handyman`, a library of sections, layouts and content schemas for brochure sites of small home-service businesses (handymen, plumbers, electricians…), styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+Shared [Astro](https://astro.build) packages for building client websites, and the first template built on them: `@sycamore-lab/astro-handyman`, a library of sections, layouts and content schemas for brochure sites of small home-service businesses (handymen, plumbers, electricians…), styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
 
 Each client gets their own small project that installs the library, fills in the company's details, and keeps short page files and layouts that stack library sections.
 
@@ -8,17 +8,17 @@ Each client gets their own small project that installs the library, fills in the
 
 This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everything lives in `packages/`:
 
-| Package                             | Folder                | What it is                                                                                                          |
-| ----------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `@sycamore-lab/handyman`            | `handyman`            | The template library: sections, layouts, content schemas, wording packs, themes and the `handyman()` integration    |
-| `handyman-demo`                     | `handyman-demo`       | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it      |
-| `@sycamore-lab/i18n`                | `i18n`                | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale |
-| `@sycamore-lab/component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                                                  |
-| `@sycamore-lab/color-mode`          | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config              |
-| `@sycamore-lab/web3-forms`          | `web3-forms`          | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                  |
-| `@sycamore-lab/singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                          |
-| `@sycamore-lab/page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page           |
-| `@sycamore-lab/business-schemas`    | `business-schemas`    | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |
+| Package                                   | Folder                | What it is                                                                                                          |
+| ----------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `@sycamore-lab/astro-handyman`            | `handyman`            | The template library: sections, layouts, content schemas, wording packs, themes and the `handyman()` integration    |
+| `handyman-demo`                           | `handyman-demo`       | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it      |
+| `@sycamore-lab/astro-i18n`                | `i18n`                | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale |
+| `@sycamore-lab/astro-component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                                                  |
+| `@sycamore-lab/astro-color-mode`          | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config              |
+| `@sycamore-lab/astro-web3-forms`          | `web3-forms`          | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                  |
+| `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                          |
+| `@sycamore-lab/astro-page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page           |
+| `@sycamore-lab/astro-business-schemas`    | `business-schemas`    | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |
 
 `handyman` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about `handyman` or each other, and can be used by any Astro site.
 
@@ -61,13 +61,13 @@ CI (`.github/workflows/verify-pr.yml`) runs `nx affected --target=check` against
 
 ```
 packages/
-  handyman/                  the library (@sycamore-lab/handyman), published as raw source
+  handyman/                  the library (@sycamore-lab/astro-handyman), published as raw source
     src/
-      integration.ts         "@sycamore-lab/handyman/integration", for astro.config.mjs: handyman()
-      content.ts             "@sycamore-lab/handyman/content", for src/content.config.ts: collections, schemas, singleton() and the i18n loaders
-      server.ts              "@sycamore-lab/handyman/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getText, unpackPageLayoutProps, …)
+      integration.ts         "@sycamore-lab/astro-handyman/integration", for astro.config.mjs: handyman()
+      content.ts             "@sycamore-lab/astro-handyman/content", for src/content.config.ts: collections, schemas, singleton() and the i18n loaders
+      server.ts              "@sycamore-lab/astro-handyman/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getText, unpackPageLayoutProps, …)
       paths.ts               getServicePageStaticPaths and getAreaPageStaticPaths, for [slug] pages
-      client.ts              "@sycamore-lab/handyman/client", for <script> blocks: toggleColorMode, locale paths, web3FormsKey
+      client.ts              "@sycamore-lab/astro-handyman/client", for <script> blocks: toggleColorMode, locale paths, web3FormsKey
       components/            one folder per kind, each with an index.ts barrel
         cta/ hero/ services/ testimonials/ trust/   the swappable section variants
         layout/              BaseLayout, headers, footers, PromoBar, navigation (nav.ts: the standard pages)
@@ -85,8 +85,8 @@ packages/
         queries.ts           getters over the collections: getText, listServices, listReviews, …
         content.ts, server.ts   the folder's barrels, one per entry
       styles/
-        index.css            "@sycamore-lab/handyman/styles": Tailwind, daisyUI, base styles
-        themes/              "@sycamore-lab/handyman/styles/themes/*.css": livery, copper, clearwater
+        index.css            "@sycamore-lab/astro-handyman/styles": Tailwind, daisyUI, base styles
+        themes/              "@sycamore-lab/astro-handyman/styles/themes/*.css": livery, copper, clearwater
     astro.config.mjs, src/content.config.ts   only so `astro check` can type this package's own collections
   handyman-demo/             example client project
   i18n/                      template-agnostic
@@ -129,7 +129,7 @@ Which package has which:
 
 Every package is linted with the shared configs from [the-sycamore-lab/eslint](https://github.com/the-sycamore-lab/eslint): its `eslint.config.ts` lists `@sycamore-lab/eslint-config`, then `@sycamore-lab/eslint-config-astro`, then, where it has Tailwind classes (`handyman`, `handyman-demo`), `@sycamore-lab/eslint-config-astro-tailwind`.
 
-A parent package re-exports each child's entry from its own entry of the same name (`@sycamore-lab/handyman/server` re-exports `@sycamore-lab/i18n/server`, …), so a client project only imports `@sycamore-lab/handyman`. It takes each child integration's options under the child's name (`handyman({ i18n: { contentDir }, colorMode: { toggle } })`). A helper that works in several places, such as the entry id functions, is exported from every entry whose code needs it.
+A parent package re-exports each child's entry from its own entry of the same name (`@sycamore-lab/astro-handyman/server` re-exports `@sycamore-lab/astro-i18n/server`, …), so a client project only imports `@sycamore-lab/astro-handyman`. It takes each child integration's options under the child's name (`handyman({ i18n: { contentDir }, colorMode: { toggle } })`). A helper that works in several places, such as the entry id functions, is exported from every entry whose code needs it.
 
 Inside a package, a folder whose code all runs in one place has an `index.ts` barrel (`components/hero/index.ts`); a folder that mixes them has one barrel per entry instead (`content/content.ts`, `content/server.ts`).
 
@@ -177,7 +177,7 @@ A client project owns only these files:
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handyman({ colorMode, i18n })]`                                |
 | `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                     |
-| `src/content.config.ts`                   | `export { collections } from "@sycamore-lab/handyman/content";`                                                               |
+| `src/content.config.ts`                   | `export { collections } from "@sycamore-lab/astro-handyman/content";`                                                         |
 | `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, credentials, stats, guarantees, financing, membership, booking, social |
 | `src/content/en/text.yaml`                | Trade wording, and any change to interface wording (labels, buttons, headings)                                                |
 | `src/content/en/*.yaml`                   | Lists: `areas`, `reviews`, `faqs`, `team`, `specials` (one entry per item, each with a unique `id`)                           |
@@ -208,12 +208,12 @@ intro: Repairs, replacements and new installs for homes across the region.
 A page whose wording uses company facts or other values is an [MDX page](https://docs.astro.build/en/guides/integrations-guide/mdx/) that renders the same layout itself and passes the wording as props:
 
 ```mdx
-import { getCompanyYearsInBusiness } from "@sycamore-lab/handyman/server";
+import { getCompanyYearsInBusiness } from "@sycamore-lab/astro-handyman/server";
 import {
   collectionIds,
   getLocalizedEntry,
   singletonEntryIds,
-} from "@sycamore-lab/handyman/server";
+} from "@sycamore-lab/astro-handyman/server";
 
 import AboutLayout from "../layouts/about-layout.astro";
 
@@ -240,11 +240,11 @@ The layout takes its wording either way and stacks sections:
 
 ```astro
 ---
-import type { PageLayoutProps } from "@sycamore-lab/handyman/server";
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman/server";
 import {
   unpackPageLayoutProps,
   PageHeader,
-} from "@sycamore-lab/handyman/server";
+} from "@sycamore-lab/astro-handyman/server";
 
 import { CtaSection, TrustSection } from "../config/variants";
 import Layout from "./layout.astro";
@@ -277,8 +277,8 @@ const text = unpackPageLayoutProps(Astro.props);
 `src/styles/global.css` imports the library's styles and one theme file:
 
 ```css
-@import "@sycamore-lab/handyman/styles";
-@import "@sycamore-lab/handyman/styles/themes/livery.css"; /* or copper.css, clearwater.css */
+@import "@sycamore-lab/astro-handyman/styles";
+@import "@sycamore-lab/astro-handyman/styles/themes/livery.css"; /* or copper.css, clearwater.css */
 ```
 
 Each theme file defines two daisyUI themes, `light` and `dark`, plus the headline voice (`--display-*`). For a client-only theme, replace the theme import with your own `light` and `dark` blocks, copied from one of the library's theme files. The font is always Archivo: a theme changes its headline width, weight and tracking, not the family.
@@ -330,7 +330,7 @@ import {
   catalog,
   defaults,
   defineVariants,
-} from "@sycamore-lab/handyman/server";
+} from "@sycamore-lab/astro-handyman/server";
 
 export const { Header, Footer, HeroSection /* … */ } = defineVariants(catalog, {
   ...defaults,
@@ -371,7 +371,7 @@ To compare variants in place, run the dev server: each switchable section gets a
 
 `PromoBar` is not a header variant: it is a strip pushing the top special that sits above whichever header you pick. Add `<PromoBar slot="header" />` before the header in `src/layouts/layout.astro`, or remove it there to drop it. It renders nothing when there are no specials.
 
-Single-style sections are imported straight from `@sycamore-lab/handyman/server`: `PageHeader`, `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection`, `ProseSection` and `MessageSection`.
+Single-style sections are imported straight from `@sycamore-lab/astro-handyman/server`: `PageHeader`, `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection`, `ProseSection` and `MessageSection`.
 
 ### Photos
 

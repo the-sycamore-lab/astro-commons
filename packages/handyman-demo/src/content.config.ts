@@ -1,1 +1,1 @@
-export { collections } from "@sycamore-lab/handyman/content";
+export { collections } from "@sycamore-lab/astro-handyman/content";
