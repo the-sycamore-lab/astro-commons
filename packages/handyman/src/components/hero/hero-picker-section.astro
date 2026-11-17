@@ -55,7 +55,7 @@ const contactHref = getRelativeLocaleUrl(locale, "/contact");
         <select
           id="picker-service"
           name="service"
-          class="select select-lg w-full bg-base-100 text-base-content sm:flex-2"
+          class="select w-full bg-base-100 text-base-content select-lg sm:flex-2"
           required
         >
           <option value="" disabled selected>
@@ -76,9 +76,9 @@ const contactHref = getRelativeLocaleUrl(locale, "/contact");
           name="zip"
           inputmode="numeric"
           placeholder={text.hero.picker.zip}
-          class="input input-lg w-full bg-base-100 text-base-content sm:flex-1"
+          class="input w-full bg-base-100 text-base-content input-lg sm:flex-1"
         />
-        <button class="btn btn-secondary btn-lg">
+        <button class="btn btn-lg btn-secondary">
           {text.hero.picker.next}
         </button>
       </form>

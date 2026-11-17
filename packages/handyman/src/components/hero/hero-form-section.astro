@@ -68,7 +68,7 @@ const emergency = company.emergency?.enabled ? company.emergency : undefined;
         ))}
       </ul>
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <CallButton class="btn-primary btn-lg" />
+        <CallButton class="btn-lg btn-primary" />
         {emergency && (
           <span class="text-base-content/70">{emergency.note}</span>
         )}

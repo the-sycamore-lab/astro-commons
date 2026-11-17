@@ -1,28 +1,40 @@
-import { astroConfig } from "@sycamore-lab/eslint-config-astro";
+import sycamore from "@sycamore-lab/eslint-config";
+import astro from "@sycamore-lab/eslint-config-astro";
+import astroTailwind from "@sycamore-lab/eslint-config-astro-tailwind";
+import { defineConfig } from "eslint/config";
 
-const config = astroConfig({
-  tsconfigRootDir: import.meta.dirname,
-  tailwind: {
-    cssConfigPath: "./src/styles/index.css",
-    // Hooks for component <style> blocks and the prose-trade base styles,
-    // which the plugin can't see.
-    customClassnames: [
-      "hero-livery",
-      "livery-number",
-      "livery-stripes",
-      "mobile-nav",
-      "mode-icon-moon",
-      "mode-icon-sun",
-      "photo-slot",
-      "prose-trade",
-      "quote-form",
-      "theme-toggle",
-    ],
+export default defineConfig([
+  sycamore,
+  astro,
+  astroTailwind,
+  {
+    name: "handyman/tailwind",
+    files: ["**/*.{js,mjs,cjs,ts,mts,cts,astro}"],
+    settings: {
+      tailwindcss: { cssConfigPath: "./src/styles/index.css" },
+    },
+    rules: {
+      "tailwindcss/no-custom-classname": [
+        "warn",
+        {
+          // Hooks for component <style> blocks and the prose-trade base
+          // styles, which the plugin can't see.
+          whitelist: [
+            "hero-livery",
+            "livery-number",
+            "livery-stripes",
+            "mobile-nav",
+            "mode-icon-moon",
+            "mode-icon-sun",
+            "photo-slot",
+            "prose-trade",
+            "quote-form",
+            "theme-toggle",
+          ],
+        },
+      ],
+    },
   },
-});
-
-export default [
-  ...config,
   {
     // A locale pack is one function holding a table of wording, so it's
     // as long as the table.
@@ -32,4 +44,4 @@ export default [
       "max-lines-per-function": "off",
     },
   },
-];
+]);

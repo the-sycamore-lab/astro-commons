@@ -19,7 +19,6 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore-lab/singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                          |
 | `@sycamore-lab/page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page           |
 | `@sycamore-lab/business-schemas`    | `business-schemas`    | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |
-| `@sycamore-lab/eslint-config-astro` | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                                           |
 
 `handyman` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about `handyman` or each other, and can be used by any Astro site.
 
@@ -43,18 +42,17 @@ npx nx preview handyman-demo     # serve the build locally
 npx nx lighthouse handyman-demo  # mobile and desktop Lighthouse audits, reports in .lighthouse/
 ```
 
-| Target       | Packages                | What it runs                                                                |
-| ------------ | ----------------------- | --------------------------------------------------------------------------- |
-| `setup`      | All but `eslint-config` | `astro sync`, to generate the types `check` and `build` need                |
-| `check`      | All, and the root       | `astro check`, `eslint`, `prettier --check` and `cspell`, in parallel       |
-| `fix`        | All, and the root       | `eslint --fix` and `prettier --write`, in parallel                          |
-| `run`        | `handyman-demo`         | `astro dev --host`                                                          |
-| `build`      | `handyman-demo`         | `astro build`                                                               |
-| `build`      | `eslint-config`         | `tsc`, to compile the config to JavaScript and type declarations in `dist/` |
-| `preview`    | `handyman-demo`         | `astro preview --host`                                                      |
-| `lighthouse` | `handyman-demo`         | Builds, audits with Lighthouse CI for mobile then desktop, prints a summary |
+| Target       | Packages          | What it runs                                                                |
+| ------------ | ----------------- | --------------------------------------------------------------------------- |
+| `setup`      | All               | `astro sync`, to generate the types `check` and `build` need                |
+| `check`      | All, and the root | `astro check`, `eslint`, `prettier --check` and `cspell`, in parallel       |
+| `fix`        | All, and the root | `eslint --fix` and `prettier --write`, in parallel                          |
+| `run`        | `handyman-demo`   | `astro dev --host`                                                          |
+| `build`      | `handyman-demo`   | `astro build`                                                               |
+| `preview`    | `handyman-demo`   | `astro preview --host`                                                      |
+| `lighthouse` | `handyman-demo`   | Builds, audits with Lighthouse CI for mobile then desktop, prints a summary |
 
-`check` and `build` run `setup` first, and Nx caches them, skipping them when their inputs haven't changed (`nx.json`). The root is itself an Nx project (`astro-commons`, in the root `project.json`) whose `check` and `fix` cover the files outside `packages/`. `eslint-config` has no Astro code, so its `check` runs `tsc` instead of `astro check`.
+`check` and `build` run `setup` first, and Nx caches them, skipping them when their inputs haven't changed (`nx.json`). The root is itself an Nx project (`astro-commons`, in the root `project.json`) whose `check` and `fix` cover the files outside `packages/`.
 
 CI (`.github/workflows/verify-pr.yml`) runs `nx affected --target=check` against the pull request's base branch, inside the dev container.
 
@@ -97,7 +95,6 @@ packages/
   singleton-loader/          template-agnostic
   page-layout/               template-agnostic
   business-schemas/          template-agnostic
-  eslint-config/             shared ESLint config
 nx.json                      task caching and dependencies
 project.json                 the root's own check and fix
 cspell.json                  spell-check dictionary (English and Spanish)
@@ -129,7 +126,7 @@ Which package has which:
 | `business-schemas`    |                               | `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |                                                                                  |                                                                     |           |
 | `web3-forms`          | `web3Forms()`                 |                                                                 | `Web3FormsKeyInput`, `web3FormsKey`                                              | `web3FormsKey`                                                      |           |
 
-`eslint-config` is the exception: it is not an Astro package, and exports `astroConfig()` from its root. Unlike the Astro packages, it is built: `build` compiles `src/` to JavaScript and type declarations in `dist/`, which is what it publishes. `check` and `fix` build it first in every package, since each one's `eslint.config.ts` imports it.
+Every package is linted with the shared configs from [the-sycamore-lab/eslint](https://github.com/the-sycamore-lab/eslint): its `eslint.config.ts` lists `@sycamore-lab/eslint-config`, then `@sycamore-lab/eslint-config-astro`, then, where it has Tailwind classes (`handyman`, `handyman-demo`), `@sycamore-lab/eslint-config-astro-tailwind`.
 
 A parent package re-exports each child's entry from its own entry of the same name (`@sycamore-lab/handyman/server` re-exports `@sycamore-lab/i18n/server`, …), so a client project only imports `@sycamore-lab/handyman`. It takes each child integration's options under the child's name (`handyman({ i18n: { contentDir }, colorMode: { toggle } })`). A helper that works in several places, such as the entry id functions, is exported from every entry whose code needs it.
 
