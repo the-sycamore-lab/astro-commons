@@ -29,6 +29,6 @@
     "astro": "^7.3.8"
   },
   "devDependencies": {
-    "@sycamore-lab/eslint-config": "^0.1.0"
+    "@sycamore-lab/eslint-config-astro": "^0.1.0"
   }
 }

@@ -83,7 +83,7 @@ instead of formatting by hand; import order, barrel rules and class order are th
 - A spell-checker flags a real word: add it to the project's dictionary (`cspell.json`), keeping the list
   sorted.
 - ESLint flags a class as unknown: it is a hook for a `<style>` block; add it to the allowed class names in
-  `eslint.config.*` (`customClassnames` with `@sycamore-lab/eslint-config`).
+  `eslint.config.*` (`customClassnames` with `@sycamore-lab/eslint-config-astro`).
 - A README that lists packages, entries, exports, sections or variants is part of the change: update the table
   or list yours touches.
 - A component nothing has rendered isn't finished: look at it in the dev server, in each color mode and with its

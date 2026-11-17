@@ -1,8 +1,8 @@
 import path from "node:path";
 
+import sycamore from "@sycamore-lab/eslint-config";
 import type { Linter } from "eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
-import sycamore from "eslint-config-sycamore";
 import { configs as astroConfigs } from "eslint-plugin-astro";
 import type { PluginSettings } from "eslint-plugin-tailwindcss";
 import tailwind from "eslint-plugin-tailwindcss";

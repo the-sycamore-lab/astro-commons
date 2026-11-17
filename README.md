@@ -19,7 +19,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore-lab/singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                          |
 | `@sycamore-lab/page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page           |
 | `@sycamore-lab/business-schemas`    | `business-schemas`    | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |
-| `@sycamore-lab/eslint-config`       | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                                           |
+| `@sycamore-lab/eslint-config-astro` | `eslint-config`       | The shared ESLint config, `astroConfig()`                                                                           |
 
 `handyman` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about `handyman` or each other, and can be used by any Astro site.
 
