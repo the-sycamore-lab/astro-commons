@@ -14,7 +14,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `handyman-demo`                           | `handyman-demo`       | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it      |
 | `@sycamore-lab/astro-i18n`                | `i18n`                | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale |
 | `@sycamore-lab/astro-component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                                                  |
-| `@sycamore-lab/astro-color-mode`           | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config              |
+| `@sycamore-lab/astro-color-mode`          | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config              |
 | `@sycamore-lab/astro-web3-forms`          | `web3-forms`          | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                  |
 | `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                          |
 | `@sycamore-lab/astro-page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page           |
