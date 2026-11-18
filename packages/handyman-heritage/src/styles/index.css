@@ -10,31 +10,64 @@
 }
 
 /*
- * Colors come from one of ./themes/*.css, imported after this file. Each theme
- * also sets a headline voice (--display-*) for one variable font with a width
- * axis (Archivo by default), registered as `--font-brand` by the handymanHeritage()
- * integration.
+ * Colors come from one of ./themes/*.css, imported after this file. Type is
+ * fixed: Zilla Slab for headlines (`--font-slab`) and Source Sans 3 for text
+ * (`--font-text`), both registered by the handymanHeritage() integration.
  */
 @theme {
-  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-slab), ui-serif, Georgia, serif;
 }
 
+/* Sign-board lettering: the slab, set tight and balanced */
 @utility font-display {
-  font-family: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
-  font-stretch: var(--display-stretch, 100%);
-  font-weight: var(--display-weight, 800);
-  letter-spacing: var(--display-tracking, -0.01em);
-  line-height: var(--display-leading, 1);
+  font-family: var(--font-slab), ui-serif, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.05;
   text-wrap: balance;
+}
+
+/*
+ * Small-caps label, the way a sign painter letters "Est." or "Licensed": real
+ * small caps, tracked a little. Used for labels that name the value beside it.
+ */
+@utility smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+/* A panel with a brass rule inset from its edge: sign boards and certificates */
+@utility framed {
+  outline: 1px solid var(--color-secondary);
+  outline-offset: -0.5rem;
+}
+
+/*
+ * The painted fascia: a band in the brand color with light lettering. In dark
+ * mode the bright primary is tuned for text, so the band is a deep mix of it.
+ */
+@utility fascia {
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
+  [data-theme="dark"] & {
+    background-color: color-mix(
+      in oklab,
+      var(--color-primary) 30%,
+      var(--color-base-100)
+    );
+    color: var(--color-base-content);
+  }
 }
 
 /* Section rhythm: one place to control vertical spacing between page sections */
 @utility section {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
 }
 @utility wrap {
   width: 100%;
-  max-width: 76rem;
+  max-width: 72rem;
   margin-inline: auto;
   padding-inline: 1rem;
   @media (width >= 40rem) {
@@ -45,7 +78,6 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    font-stretch: 100%;
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
   }
@@ -57,34 +89,39 @@
   body {
     background: var(--color-base-100);
     color: var(--color-base-content);
+    font-size: 1.0625rem;
     line-height: 1.6;
   }
+  /* The text color contrasts with whatever band the element sits on */
   :focus-visible {
-    outline: 3px solid var(--color-primary);
-    outline-offset: 2px;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
   .prose-trade h2 {
-    font-family: var(--font-brand);
-    font-stretch: var(--display-stretch);
-    font-weight: var(--display-weight);
-    font-size: 1.5rem;
+    font-family: var(--font-slab);
+    font-weight: 600;
+    font-size: 1.625rem;
     line-height: 1.15;
     margin-top: 2.25rem;
     margin-bottom: 0.75rem;
   }
   .prose-trade p {
     margin-bottom: 1rem;
-    max-width: 68ch;
+    max-width: 66ch;
   }
   .prose-trade ul {
-    list-style: disc;
+    list-style: square;
     padding-left: 1.25rem;
     margin-bottom: 1rem;
   }
   .prose-trade li {
     margin-bottom: 0.35rem;
   }
+  .prose-trade li::marker {
+    color: var(--color-secondary);
+  }
   .prose-trade a {
     text-decoration-line: underline;
+    text-underline-offset: 0.2em;
   }
 }

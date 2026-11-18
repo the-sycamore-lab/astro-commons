@@ -1,0 +1,73 @@
+/*
+ * Bottle green: a shopfront fascia painted bottle green, lettered in cream
+ * and picked out in brass leaf.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-heritage/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f4efe0;
+  --color-base-200: #ebe4cf;
+  --color-base-300: #d8cfb3;
+  --color-base-content: #1c2a21;
+  --color-primary: #1f4a34;
+  --color-primary-content: #f4efe0;
+  --color-secondary: #c7a052;
+  --color-secondary-content: #1c2a21;
+  --color-accent: #8a2e1c;
+  --color-accent-content: #f8f1e3;
+  --color-neutral: #15231b;
+  --color-neutral-content: #ece5cf;
+  --color-info: #2b5a7a;
+  --color-info-content: #f4efe0;
+  --color-success: #2f6b3e;
+  --color-success-content: #f4efe0;
+  --color-warning: #c7a052;
+  --color-warning-content: #1c2a21;
+  --color-error: #8a2e1c;
+  --color-error-content: #f8f1e3;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #111a14;
+  --color-base-200: #17231b;
+  --color-base-300: #273a2d;
+  --color-base-content: #ebe3cb;
+  --color-primary: #8cc4a0;
+  --color-primary-content: #0d1a12;
+  --color-secondary: #d4b064;
+  --color-secondary-content: #17130a;
+  --color-accent: #e58a6d;
+  --color-accent-content: #1f0b05;
+  --color-neutral: #0a110c;
+  --color-neutral-content: #ebe3cb;
+  --color-info: #8ab8d8;
+  --color-info-content: #0b1620;
+  --color-success: #8cc4a0;
+  --color-success-content: #0d1a12;
+  --color-warning: #d4b064;
+  --color-warning-content: #17130a;
+  --color-error: #e58a6d;
+  --color-error-content: #1f0b05;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

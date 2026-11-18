@@ -1,6 +1,6 @@
 ---
-/** Header block for inner pages: breadcrumb, H1, intro, call button. */
-import { Breadcrumbs, CallButton } from "../ui";
+/** Header block for inner pages, centered like a sign: breadcrumb, H1, ornament, intro, call button. */
+import { Breadcrumbs, CallButton, Ornament } from "../ui";
 
 interface Props {
   title: string;
@@ -10,14 +10,15 @@ interface Props {
 const { title, intro, crumbs = [{ label: title }] } = Astro.props;
 ---
 
-<section class="border-b border-base-300 bg-base-200">
-  <div class="wrap py-10 sm:py-14">
+<section class="border-b border-base-content/20 bg-base-200">
+  <div class="wrap flex flex-col items-center py-12 text-center sm:py-16">
     <Breadcrumbs items={crumbs} />
     <h1 class="mt-3 max-w-4xl font-display text-5xl sm:text-6xl">{title}</h1>
+    <Ornament class="mt-5 w-56 text-secondary" />
     {intro && (
-      <p class="mt-4 max-w-2xl text-lg text-base-content/75">{intro}</p>
+      <p class="mt-5 max-w-2xl text-lg text-base-content/80">{intro}</p>
     )}
-    <div class="mt-6 flex flex-wrap gap-3">
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
       <CallButton />
       <slot />
     </div>

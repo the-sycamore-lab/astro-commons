@@ -14,15 +14,27 @@ import {
 } from "@sycamore-lab/astro-business-schemas/content";
 import { z } from "astro/zod";
 
+/** One generation of the family business, for the timeline. */
+export const generationSchema = z.object({
+  /** Who ran it, e.g. "Walter Brandt" or "Nora & Kate Brandt". */
+  name: z.string(),
+  /** Free text, e.g. "1962–1989" or "2016–today". */
+  years: z.string(),
+  /** One or two sentences about their years. */
+  note: z.string().optional(),
+});
+
 /** What is true about the business. Lives in src/content/company.yaml. */
 export const companySchema = z.object({
   name: z.string(),
   legalName: z.string().optional(),
   tagline: z.string().optional(),
   description: z.string(),
+  /** Year the business opened. Shown on the seal ("Est. 1962") and in the header. */
   founded: z.number().optional(),
   /** schema.org LocalBusiness subtype, e.g. "Plumber", "Electrician", "RoofingContractor". */
   businessType: z.string().default("HomeAndConstructionBusiness"),
+  /** `text` is lettered around the seal and beside it; `mark` (initials, e.g. "B&D") sits in its middle. */
   logo: z.object({ text: z.string(), mark: z.string() }),
   contact: contactSchema,
   hours: hoursSchema.optional(),
@@ -49,20 +61,18 @@ export const companySchema = z.object({
     .array(z.object({ title: z.string(), body: z.string() }))
     .optional(),
   affiliations: z.array(z.string()).optional(),
-  financing: z
-    .object({ enabled: z.boolean(), headline: z.string(), body: z.string() })
-    .optional(),
-  membership: z
-    .object({
-      enabled: z.boolean(),
-      name: z.string(),
-      price: z.string(),
-      perks: z.array(z.string()),
-    })
-    .optional(),
   /** External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set it to show "Book online" buttons. */
   booking: z.object({ url: z.string().optional() }).prefault({}),
   social: socialSchema.optional(),
+  /** The family behind the name. Leave it out and the timeline and signature are left out. */
+  story: z
+    .object({
+      /** Oldest first: each generation that ran the business. */
+      generations: z.array(generationSchema).default([]),
+      /** Who signs the workmanship guarantee, e.g. "Nora & Kate Brandt". */
+      signedBy: z.string().optional(),
+    })
+    .optional(),
 });
 
 /** Display order of service categories. Lives in src/content/services/categories.yaml. */
@@ -126,6 +136,7 @@ export const specialSchema = z.object({
 });
 
 export type Company = z.output<typeof companySchema>;
+export type Generation = z.output<typeof generationSchema>;
 export type ServiceCategories = z.output<typeof serviceCategoriesSchema>;
 export type ServiceData = z.output<typeof serviceSchema>;
 export type AreaData = z.output<typeof areaSchema>;

@@ -3,26 +3,38 @@
 # Team members. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-handyman-heritage.
 
-- id: walt
-  name: Walt Brenner
-  role: Founder, master plumber
-  since: 1987
-  bio: Started Fairwater out of one van after twelve years with the local union. Still reviews every sewer quote personally.
-
-- id: jess
-  name: Jess Brenner-Ortiz
-  role: Owner & general manager
+- id: nora
+  name: Nora Brandt
+  role: Master plumber, co-owner
   since: 2004
-  bio: Grew up riding along on service calls. Took over day-to-day running in 2015 and built out our 24/7 dispatch.
+  bio: Walter’s granddaughter. Started sweeping the shop at fourteen and now prices every sewer and repipe job herself.
 
-- id: marcus
-  name: Marcus Hale
-  role: Lead service plumber
+- id: kate
+  name: Kate Brandt
+  role: Master plumber, co-owner
+  since: 2007
+  bio: Runs the heating side and trains the apprentices. The one to ask about a 1920s boiler.
+
+- id: frank
+  name: Frank Brandt
+  role: Second generation, semi-retired
+  since: 1974
+  bio: Still comes in most mornings, still knows which Bay View basements flood first.
+
+- id: luis
+  name: Luis Ortega
+  role: Lead journeyman plumber
   since: 2011
-  bio: Water heater specialist and our trainer for new technicians.
+  bio: Water heaters and lead service lines. Has replaced more Milwaukee laterals than anyone on the crew.
 
-- id: ana
-  name: Ana Ruiz
-  role: Dispatch lead
-  since: 2016
-  bio: The voice you'll most likely hear when you call. Knows the city's traffic better than any map app.
+- id: deb
+  name: Deb Kowalski
+  role: Office manager
+  since: 1998
+  bio: The voice on the phone for twenty-five years. Keeps the schedule and remembers every customer’s house.
+
+- id: sam
+  name: Sam Brandt-Reyes
+  role: Apprentice
+  since: 2024
+  bio: Kate’s son, in his second year of the state apprenticeship. Maybe the fourth generation.

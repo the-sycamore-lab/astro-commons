@@ -1,11 +1,11 @@
 ---
 /**
- * Standalone message page body (404, form confirmation): H1, the client's
- * wording in the slot, a call button and an optional link home.
+ * Standalone message page body (404, form confirmation): the seal, H1, the
+ * client's wording in the slot, a call button and an optional link home.
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { CallButton } from "../ui";
+import { CallButton, Ornament, Seal } from "../ui";
 
 interface Props {
   title: string;
@@ -16,17 +16,21 @@ const { title, homeLinkLabel } = Astro.props;
 const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
 ---
 
-<section class="wrap section">
-  <h1 class="font-display text-6xl">{title}</h1>
-  <div class="mt-4 max-w-xl text-lg text-base-content/75 [&_a]:link">
-    <slot />
+<section class="section">
+  <div class="wrap flex flex-col items-center text-center">
+    <Seal decorative class="size-28 text-primary" />
+    <h1 class="mt-8 font-display text-5xl sm:text-6xl">{title}</h1>
+    <Ornament class="mt-5 w-48 text-secondary" />
+    <div class="mt-5 max-w-xl text-lg text-base-content/80 [&_a]:link">
+      <slot />
+    </div>
+    <CallButton class="mt-8 btn-lg btn-primary" />
+    {homeLinkLabel && (
+      <p class="mt-6">
+        <a href={homeHref} class="link">
+          {homeLinkLabel}
+        </a>
+      </p>
+    )}
   </div>
-  <CallButton class="mt-8 btn-lg btn-primary" />
-  {homeLinkLabel && (
-    <p class="mt-6">
-      <a href={homeHref} class="link">
-        {homeLinkLabel}
-      </a>
-    </p>
-  )}
 </section>

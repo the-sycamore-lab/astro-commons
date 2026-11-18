@@ -8,7 +8,7 @@ import {
   collectionIds,
   getLocalizedEntry,
   getText,
-  GuaranteesSection,
+  GuaranteeSection,
   PageHeader,
   unpackPageLayoutProps,
   ZipCodesSection,
@@ -49,7 +49,7 @@ const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
   />
   <ZipCodesSection zips={zips} />
   <ServicesSection title={props.servicesTitle} featuredOnly />
-  <ReviewsSection />
-  <GuaranteesSection />
+  <ReviewsSection limit={3} />
+  <GuaranteeSection />
   <CtaSection />
 </Layout>

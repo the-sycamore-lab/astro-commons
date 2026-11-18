@@ -25,7 +25,7 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
     reviewCount: reviewCount?.toLocaleString(locale) ?? "",
     reviewSource: reviewSource ?? "",
     affiliations: company.affiliations?.join(", ") ?? "",
-    membershipName: company.membership?.name ?? "",
+    generations: company.story?.generations.length ?? 0,
   };
 }
 
@@ -40,5 +40,6 @@ export interface CompanyFacts {
   reviewSource: string;
   /** Comma-separated. */
   affiliations: string;
-  membershipName: string;
+  /** How many generations `story` lists; 0 without one. */
+  generations: number;
 }

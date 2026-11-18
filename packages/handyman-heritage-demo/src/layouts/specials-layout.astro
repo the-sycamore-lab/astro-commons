@@ -2,9 +2,8 @@
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-heritage/server";
 import {
   CouponsSection,
-  FinancingSection,
+  CredentialsSection,
   getText,
-  MembershipSection,
   PageHeader,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-handyman-heritage/server";
@@ -29,7 +28,6 @@ const text = await getText(locale);
     crumbs={[{ label: text.nav.links.specials }]}
   />
   <CouponsSection showHeading={false} />
-  <FinancingSection />
-  <MembershipSection />
+  <CredentialsSection />
   <CtaSection />
 </Layout>

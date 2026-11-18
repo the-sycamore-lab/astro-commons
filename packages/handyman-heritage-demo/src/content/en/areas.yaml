@@ -3,88 +3,78 @@
 # Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-handyman-heritage.
 
-- id: columbus
-  name: Columbus
-  county: Franklin
+- id: bay-view
+  name: Bay View
+  county: Milwaukee
   primary: true
   zips:
-    - "43201"
-    - "43202"
-    - "43204"
-    - "43206"
-    - "43209"
-    - "43214"
-    - "43215"
-    - "43223"
-  blurb: Our shop is on the west side, so most Columbus calls get a plumber within two hours.
+    - "53207"
+    - "53235"
+  blurb: The shop has been on Kinnickinnic Avenue since 1962. Most Bay View calls get a plumber within the hour.
 
-- id: dublin
-  name: Dublin
-  county: Franklin
+- id: milwaukee
+  name: Milwaukee
+  county: Milwaukee
   zips:
-    - "43016"
-    - "43017"
-  blurb: Plenty of 1990s homes with original water heaters and polybutylene lines; we know them well.
+    - "53202"
+    - "53204"
+    - "53211"
+    - "53212"
+    - "53215"
+    - "53221"
+  blurb: From the East Side duplexes to the bungalows on the south side, we know the city’s houses and their pipes.
 
-- id: westerville
-  name: Westerville
-  county: Franklin
+- id: wauwatosa
+  name: Wauwatosa
+  county: Milwaukee
   zips:
-    - "43081"
-    - "43082"
+    - "53213"
+    - "53226"
+  blurb: Tosa’s 1920s homes keep their original boilers and clay laterals busy, and us with them.
 
-- id: hilliard
-  name: Hilliard
-  county: Franklin
+- id: west-allis
+  name: West Allis
+  county: Milwaukee
   zips:
-    - "43026"
+    - "53214"
+    - "53219"
+    - "53227"
 
-- id: grove-city
-  name: Grove City
-  county: Franklin
+- id: shorewood
+  name: Shorewood
+  county: Milwaukee
   zips:
-    - "43123"
+    - "53211"
+  blurb: Lead service lines and steam radiators are the bulk of our Shorewood work.
 
-- id: upper-arlington
-  name: Upper Arlington
-  county: Franklin
+- id: whitefish-bay
+  name: Whitefish Bay
+  county: Milwaukee
   zips:
-    - "43220"
-    - "43221"
-  blurb: Older homes with clay sewer laterals; we run a camera before quoting any sewer work.
+    - "53217"
 
-- id: worthington
-  name: Worthington
-  county: Franklin
+- id: cudahy
+  name: Cudahy
+  county: Milwaukee
   zips:
-    - "43085"
+    - "53110"
 
-- id: gahanna
-  name: Gahanna
-  county: Franklin
+- id: st-francis
+  name: St. Francis
+  county: Milwaukee
   zips:
-    - "43230"
+    - "53235"
 
-- id: reynoldsburg
-  name: Reynoldsburg
-  county: Licking
+- id: greenfield
+  name: Greenfield
+  county: Milwaukee
   zips:
-    - "43068"
+    - "53220"
+    - "53221"
+    - "53228"
 
-- id: delaware
-  name: Delaware
-  county: Delaware
+- id: south-milwaukee
+  name: South Milwaukee
+  county: Milwaukee
   zips:
-    - "43015"
-
-- id: pickerington
-  name: Pickerington
-  county: Fairfield
-  zips:
-    - "43147"
-
-- id: powell
-  name: Powell
-  county: Delaware
-  zips:
-    - "43065"
+    - "53172"

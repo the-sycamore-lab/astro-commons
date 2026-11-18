@@ -5,38 +5,22 @@
 # left out. The wording is used as written. Field docs:
 # src/content/text-schema.ts in @sycamore-lab/astro-handyman-heritage.
 hero:
-  form:
-    title: Plumbing done right, priced up front, finished today.
-    requestTitle: Request a plumber
-  livery:
-    title: Leak, clog or no hot water? A licensed plumber can be at your door today.
-  picker:
-    title: Tell us what’s wrong. We’ll send the right plumber.
-    photoAlt: Fairwater Plumbing plumber at a customer’s front door
+  seal:
+    title: Our name is on the truck, so the pipes get done right.
+  storefront:
+    title: Milwaukee’s plumbers since 1962. Same family, same phone number.
+    photoAlt: The Brandt & Daughters shop on Kinnickinnic Avenue
+    photoBrief: The Kinnickinnic Avenue shop front with its painted sign and a truck parked out front
 cta:
-  emergency:
-    title: Water where it shouldn’t be? Call now.
-  split:
-    emergencyBody: Burst pipe, sewage backup or no water at all.
-    bookBody: Pick a time that suits you. We’ll confirm by text and send a photo of your plumber before they arrive.
+  signboard:
+    title: Water where it shouldn’t be? Call the shop.
 staff: licensed plumbers
 areas:
-  title: Plumbers across Columbus and nearby
-guarantees:
-  intro: Every job, every plumber. If we don’t keep one of these, tell us and we’ll make it right.
-  photoAlt: Plumber laying a drop cloth before starting work
-  photoBrief: Plumber in shoe covers laying a drop cloth in a kitchen
-membership:
-  body: Catch small problems before they turn into a flooded basement. One yearly visit, and you skip the line whenever something goes wrong.
-process:
-  steps:
-    - title: Call or book online
-      body: A real person answers. We give you a two-hour arrival window.
-    - title: We text when we’re on the way
-      body: With your plumber’s name and photo, so you know who’s at the door.
-    - title: You approve the price
-      body: Your plumber diagnoses the problem and shows you options with flat-rate prices.
-    - title: Fixed, cleaned up, guaranteed
-      body: We test the repair, clean up, and back it with a two-year warranty.
+  title: Plumbers for Milwaukee and the near suburbs
 services:
-  categoriesTitle: Plumbing services
+  title: What we fix, and what it costs
+  ledgerTitle: Plumbing and heating, by trade
+guarantee:
+  intro: Three generations have put the Brandt name on this work. If it doesn’t hold up, call us and we’ll come back and make it right.
+team:
+  title: The Brandts and the crew

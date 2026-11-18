@@ -1,0 +1,69 @@
+---
+/**
+ * Header variant: a painted sign board. A thin strip with the founding year
+ * and the phone, then the seal and name centered, then the nav between double
+ * rules. For firms whose name is the selling point.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { contact, tagline } = company;
+---
+
+<header class="relative z-30 bg-base-100">
+  <div class="fascia">
+    <div class="wrap flex items-center justify-between gap-4 py-1.5 text-sm">
+      <p class="text-base smallcaps">{text.header.since}</p>
+      <div class="flex items-center gap-1">
+        <a
+          href={contact.phoneHref}
+          class="hidden items-center gap-2 px-2 font-semibold hover:underline sm:flex"
+        >
+          <span class="text-base smallcaps opacity-80">
+            {text.header.callUs}
+          </span>
+          {contact.phone}
+        </a>
+        <LanguageSwitcher />
+        <ThemeToggle class="text-current btn-sm" />
+      </div>
+    </div>
+  </div>
+  <div class="wrap flex items-center justify-between gap-4 py-4 lg:flex-col lg:gap-2 lg:py-7">
+    <Logo size="lg" />
+    {tagline && (
+      <p class="hidden text-lg smallcaps text-base-content/75 lg:block">
+        {tagline}
+      </p>
+    )}
+    <div class="flex items-center gap-1 lg:hidden">
+      <a
+        href={contact.phoneHref}
+        class="btn btn-square btn-primary"
+        aria-label={text.callPhone}
+      >
+        <Icon name="phone" size={20} />
+      </a>
+      <MobileNav />
+    </div>
+  </div>
+  <div class="hidden border-y-4 border-double border-base-content/60 lg:block">
+    <NavLinks class="wrap py-1" />
+  </div>
+  <div class="h-px bg-base-content/40 lg:hidden"></div>
+</header>

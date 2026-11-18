@@ -1,4 +1,7 @@
 ---
+/** A section's title and intro. Centered headings get an ornament under the title. */
+import Ornament from "./ornament.astro";
+
 interface Props {
   title: string;
   intro?: string;
@@ -20,6 +23,7 @@ const centered = align === "center";
   class:list={["mb-10 max-w-2xl", centered && "mx-auto text-center", className]}
 >
   <Tag class="font-display text-4xl sm:text-5xl">{title}</Tag>
-  {intro && <p class="mt-4 text-lg text-base-content/75">{intro}</p>}
+  {centered && <Ornament class="mx-auto mt-5 w-48 text-secondary" />}
+  {intro && <p class="mt-4 text-lg opacity-80">{intro}</p>}
   <slot />
 </div>

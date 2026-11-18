@@ -1,4 +1,4 @@
-import type { ReviewsQuery } from "../../server";
+import type { ReviewsQuery } from "../../content/server";
 
 export type ReviewsComponentProps = ReviewsQuery & {
   title?: string;

@@ -1,0 +1,23 @@
+---
+/**
+ * Header variant: one row on a brass-edged plate that stays at the top while
+ * scrolling. Seal and name, nav, phone. For sites where pages run long.
+ */
+import { CallButton, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+---
+
+<header class="sticky top-0 z-30 border-b-4 border-double border-secondary bg-base-100">
+  <div class="wrap flex items-center justify-between gap-3 py-2.5">
+    <Logo />
+    <NavLinks from="xl" class="[&_a]:px-2 [&_a]:text-base" />
+    <div class="flex items-center gap-1">
+      <LanguageSwitcher />
+      <ThemeToggle />
+      <CallButton class="hidden btn-primary sm:inline-flex" />
+      <CallButton class="btn-square btn-primary sm:hidden" label="" />
+      <MobileNav until="xl" />
+    </div>
+  </div>
+</header>

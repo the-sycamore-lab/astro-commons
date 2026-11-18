@@ -1,24 +1,25 @@
 ---
-title: Water heater repair & replacement
-summary: Tank and tankless water heaters repaired, flushed or replaced, usually the same day.
-category: Water heaters
+title: Water heaters
+summary: Repair and replacement of tank and tankless heaters, usually the same day the old one gives out.
+category: Water heaters & heating
 icon: flame
-order: 3
+order: 4
 featured: true
 emergency: true
-priceFrom: "$1,895 installed"
+priceFrom: "$1,450"
 signs:
-  - Hot water runs out faster than it used to
-  - Rumbling or popping from the tank
-  - Rusty or discolored hot water
-  - Water pooling around the base of the tank
+  - Rust-colored hot water
+  - Popping or rumbling from the tank
+  - Water around the base
+  - The heater is past twelve years old
 ---
 
-We stock 40- and 50-gallon gas and electric tanks on our trucks, so most replacements are done the day you call. If you're thinking about going tankless, we'll size it to your household and give you an honest comparison of running costs.
+We carry the common tank sizes on the trucks, so a dead heater found in the morning is usually replaced by supper.
 
-## What's included
+If yours can be repaired, we say so. If you are thinking about tankless, we look at your gas line and venting first and tell you honestly whether it is worth it in your house.
+
+## What’s included
 
 - Removal and disposal of the old heater
-- New expansion tank, shut-off valve and connectors to code
-- Permit and city inspection where required
-- Registration of the manufacturer's warranty
+- New heater installed to code, with expansion tank if needed
+- The permit and a six-year parts warranty

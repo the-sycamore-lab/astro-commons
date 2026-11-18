@@ -1,15 +1,22 @@
 ---
-title: Faucets, toilets & fixtures
-summary: Installation and repair of faucets, toilets, garbage disposals, showers and outdoor spigots.
+title: Fixtures
+summary: Faucets, toilets, clawfoot tubs and shut-off valves, installed or repaired, old and new.
 category: Repairs
 icon: faucet
-order: 6
-featured: true
-priceFrom: "$129"
+order: 8
+featured: false
+emergency: false
+priceFrom: "$125"
 signs:
-  - A toilet that runs or rocks
-  - Dripping faucets
-  - A disposal that hums but doesn't spin
+  - A toilet that runs between flushes
+  - A faucet that drips once you close it
+  - A shut-off valve that won’t turn
 ---
 
-Bring your own fixture or pick one from our stock of contractor-grade brands. Either way we install it to code and haul the old one away.
+We install the fixtures you buy or source them for you, and we are happy to rebuild an old faucet or clawfoot tub drain rather than replace it.
+
+## What’s included
+
+- Installation or repair of the fixture
+- New supply lines and shut-off valves where needed
+- A leak check before we leave

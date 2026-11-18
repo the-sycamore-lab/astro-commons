@@ -1,15 +1,16 @@
 # @sycamore-lab/astro-handyman-heritage
 
-[Astro](https://astro.build) sections, layouts and content schemas for the brochure sites of small home-service businesses: handymen, plumbers, electricians and the like. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+[Astro](https://astro.build) sections, layouts and content schemas for the brochure sites of family-run home-service firms: the plumber, electrician or roofer whose name has been on the truck for two or three generations. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com) in the manner of a sign painter's work: slab-serif lettering, a round "Est." seal, double rules, small-caps labels and ornamental dividers.
 
 A site built with it is a small project that fills in the company's details in YAML, and keeps short page and layout files that stack the library's sections.
 
 ## What it covers
 
 - **Lead capture.** Click-to-call buttons, a quote request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, a text-us link and an embedded map.
-- **Trust.** Reviews, license and insurance credentials, years in business, guarantees, affiliations and team bios.
-- **Offers.** Specials and coupons with a promo bar, a membership plan and financing.
-- **Branding.** Three themes, each with light and dark mode, and seven slots of swappable section variants.
+- **The family.** A timeline of the generations that ran the firm, a workmanship guarantee signed by the current owners, the seal with the founding year, and team bios.
+- **Trust.** Reviews, license, insurance and bond, ratings and memberships.
+- **Offers.** Specials as tear-off tickets, with a promo bar.
+- **Branding.** Two themes, each with light and dark mode, and six slots of swappable section variants. Zilla Slab for headlines and Source Sans 3 for text, loaded by the integration.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
 - **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English and Spanish wording is included.
 
@@ -46,10 +47,34 @@ export { collections } from "@sycamore-lab/astro-handyman-heritage/content";
 ```css
 /* src/styles/global.css */
 @import "@sycamore-lab/astro-handyman-heritage/styles";
-@import "@sycamore-lab/astro-handyman-heritage/styles/themes/livery.css"; /* or copper.css, clearwater.css */
+@import "@sycamore-lab/astro-handyman-heritage/styles/themes/bottle-green.css"; /* or oxblood.css */
 ```
 
+| Theme          | Look                                                                     |
+| -------------- | ------------------------------------------------------------------------ |
+| `bottle-green` | A shopfront fascia: bottle green, cream lettering, brass rules and seal. |
+| `oxblood`      | A work truck in oxblood enamel with bone lettering and old-gold stripes. |
+
+Each file defines daisyUI's `light` and `dark` themes. The fonts are the same in both: a theme changes colors only.
+
 **4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+
+`company.yaml` takes a `story` for the family behind the firm, which `TimelineSection`, `HeroSealSection` and `GuaranteeSection` show. Leave it out and they leave the family out:
+
+```yaml
+founded: 1962 # lettered on the seal: "Est. 1962"
+logo:
+  text: Brandt & Daughters # around the seal
+  mark: B&D # in its middle
+story:
+  signedBy: Nora & Kate Brandt # signs the guarantee
+  generations: # oldest first
+    - name: Walter Brandt
+      years: 1962–1989
+      note: Opened the shop with one truck and his name painted on the door.
+    - name: Nora & Kate Brandt
+      years: 2016–today
+```
 
 **5. Pick the variants** of the sections that come in more than one style:
 
@@ -65,15 +90,23 @@ export const {
   Header,
   Footer,
   HeroSection,
-  TrustSection,
   ServicesSection,
   ReviewsSection,
   CtaSection,
 } = defineVariants(catalog, {
   ...defaults,
-  HeroSection: catalog.HeroSection.HeroLiverySection,
+  HeroSection: catalog.HeroSection.HeroStorefrontSection,
 });
 ```
+
+| Slot              | Variants (default first)                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| `Header`          | `SignboardHeader` (seal and name centered over a double-ruled nav), `PlateHeader` (one sticky row)          |
+| `Footer`          | `SignboardFooter` (dark board, seal and motto over three ruled columns), `ColophonFooter` (centered, short) |
+| `HeroSection`     | `HeroSealSection` (large seal beside the headline and the generations), `HeroStorefrontSection` (fascia)    |
+| `ServicesSection` | `ServicesPriceBoardSection` (dotted leaders to each price), `ServicesLedgerSection` (ruled, by category)    |
+| `ReviewsSection`  | `ReviewsLettersSection` (signed letters on paper), `ReviewsColumnSection` (one large quote over three)      |
+| `CtaSection`      | `CtaSignboardSection` (phone lettered in brass), `CtaCallingCardSection` (the firm's calling card)          |
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
@@ -107,8 +140,10 @@ type Props = BaseLayoutProps;
 ---
 // src/pages/index.astro
 import {
+  CredentialsSection,
   FaqSection,
-  GuaranteesSection,
+  GuaranteeSection,
+  TimelineSection,
 } from "@sycamore-lab/astro-handyman-heritage/server";
 
 import {
@@ -116,17 +151,17 @@ import {
   HeroSection,
   ReviewsSection,
   ServicesSection,
-  TrustSection,
 } from "../config/variants";
 import Layout from "../layouts/layout.astro";
 ---
 
-<Layout title="Fairwater Plumbing">
+<Layout title="Brandt & Daughters Plumbing">
   <HeroSection />
-  <TrustSection />
-  <ServicesSection />
-  <GuaranteesSection />
+  <CredentialsSection />
+  <ServicesSection featuredOnly />
+  <TimelineSection />
   <ReviewsSection />
+  <GuaranteeSection />
   <FaqSection />
   <CtaSection />
 </Layout>
@@ -134,7 +169,7 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style, such as `FaqSection` and `GuaranteesSection` above, are imported straight from `@sycamore-lab/astro-handyman-heritage/server`.
+Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-heritage/server`: `PageHeader`, `CredentialsSection`, `TimelineSection`, `GuaranteeSection`, `TeamSection`, `CouponsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection` (with `AboutUsSectionHeader`, opening on a drop capital), `ProseSection` and `MessageSection`. `PromoBar` goes above the header. The `Seal` and `Ornament` UI blocks are there for a client's own components.
 
 The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
 
@@ -160,4 +195,4 @@ Each language then has its own complete content folder (`src/content/es/`) and i
 
 ## More
 
-The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-heritage-demo`, in English and Spanish. Copying it is the quickest way to start a new site.
+The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-heritage-demo`: Brandt & Daughters Plumbing, a third-generation Milwaukee firm. The library also ships Spanish wording. Copying it is the quickest way to start a new site.

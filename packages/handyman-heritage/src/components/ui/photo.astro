@@ -1,7 +1,8 @@
 ---
 /**
- * Client photo slot. Pass `src` once the client supplies a photo; until then a
- * labelled placeholder shows what kind of shot belongs here.
+ * Client photo slot, in a thin frame like a print on a mat. Pass `src` once
+ * the client supplies a photo; until then a hatched placeholder says what kind
+ * of shot belongs here.
  */
 
 import { getText } from "../../content/server";
@@ -10,7 +11,7 @@ interface Props {
   src?: string;
   alt: string;
   class?: string;
-  /** Describes the shot for the placeholder, e.g. "Technician at a customer's door" */
+  /** Describes the shot for the placeholder, e.g. "The shop front with its painted sign" */
   brief?: string;
 }
 const { src, alt, class: className = "", brief } = Astro.props;
@@ -22,7 +23,7 @@ const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
   <img
     src={src}
     alt={alt}
-    class:list={["object-cover", className]}
+    class:list={["border border-base-content/20 object-cover p-1.5", className]}
     loading="lazy"
     decoding="async"
   />
@@ -31,31 +32,23 @@ const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
     role="img"
     aria-label={alt}
     class:list={[
-      "photo-slot relative flex items-end overflow-hidden bg-base-300 text-base-content/60",
+      "photo-slot relative flex items-end overflow-hidden border border-base-content/25 bg-base-200 p-1.5 text-base-content/70",
       className,
     ]}
   >
-    <svg class="absolute inset-0 size-full opacity-40" aria-hidden="true">
-      <defs>
-        <pattern
-          id="pipe-grid"
-          width="48"
-          height="48"
-          patternUnits="userSpaceOnUse"
-        >
-          <path
-            d="M0 24h48M24 0v48"
-            stroke="currentColor"
-            stroke-width="1"
-            fill="none"
-          />
-          <circle cx="24" cy="24" r="4" fill="none" stroke="currentColor" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#pipe-grid)" />
-    </svg>
-    <span class="relative m-3 rounded-field bg-base-100/85 px-2.5 py-1 text-xs">
+    <div class="photo-hatch absolute inset-1.5 border border-base-content/15"></div>
+    <span class="relative m-3 border border-base-content/25 bg-base-100 px-2.5 py-1 text-sm">
       {caption}
     </span>
   </div>
 )}
+
+<style>
+  .photo-hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 9px,
+      color-mix(in oklab, currentColor 14%, transparent) 9px 10px
+    );
+  }
+</style>

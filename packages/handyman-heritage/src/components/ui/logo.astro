@@ -1,4 +1,5 @@
 ---
+/** The seal and the firm's name side by side, linking home. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -7,11 +8,14 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
+import Seal from "./seal.astro";
+
 interface Props {
   class?: string;
-  inverse?: boolean;
+  /** "lg" for the sign board, "md" for single-row headers and footers. */
+  size?: "md" | "lg";
 }
-const { class: className = "", inverse = false } = Astro.props;
+const { class: className = "", size = "md" } = Astro.props;
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
   locale,
@@ -19,26 +23,19 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const homeLabel = text.logoHome;
 const homeHref = getRelativeLocaleUrl(locale, "/");
-const markColors = inverse
-  ? "bg-secondary text-secondary-content"
-  : "bg-primary text-primary-content";
+const large = size === "lg";
+const sealSize = large ? "size-12 sm:size-16" : "size-11";
+const nameSize = large ? "text-2xl sm:text-4xl" : "text-2xl";
 ---
 
 <a
   href={homeHref}
-  class:list={["inline-flex items-center gap-2.5", className]}
-  aria-label={homeLabel}
+  class:list={["inline-flex items-center gap-3", className]}
+  aria-label={text.logoHome}
 >
-  <span
-    class:list={[
-      "grid size-10 place-items-center rounded-field font-display text-lg",
-      markColors,
-    ]}
-    aria-hidden="true"
-  >
-    {company.logo.mark}
+  <Seal decorative class:list={["shrink-0", sealSize]} />
+  <span class:list={["font-display leading-none font-bold", nameSize]}>
+    {company.logo.text}
   </span>
-  <span class="font-display text-2xl leading-none">{company.logo.text}</span>
 </a>

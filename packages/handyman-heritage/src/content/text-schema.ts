@@ -1,7 +1,5 @@
 import { z } from "astro/zod";
 
-const step = z.object({ title: z.string(), body: z.string() });
-
 /**
  * The wording the library's components use: interface labels, headings and
  * button text, and the wording that depends on the trade. Lives in
@@ -38,81 +36,38 @@ export const textSchema = z.object({
   callPhone: z.string().optional(),
   bookOnline: z.string().optional(),
   requestService: z.string().optional(),
-  reviews: z
-    .object({
-      leave: z.string().optional(),
-      grid: z
-        .object({
-          title: z.string().optional(),
-        })
-        .optional(),
-      spotlight: z
-        .object({
-          title: z.string().optional(),
-        })
-        .optional(),
-      readMore: z.string().optional(),
-      readOn: z.string().optional(),
-      date: z.string().optional(),
-    })
-    .optional(),
   switchToDark: z.string().optional(),
   switchToLight: z.string().optional(),
   photoPlaceholder: z.string().optional(),
   starsLabel: z.string().optional(),
-  specials: z
+  seal: z
     .object({
-      seeAll: z.string().optional(),
-      title: z.string().optional(),
-      intro: z.string().optional(),
-      expires: z.string().optional(),
-      claim: z.string().optional(),
+      /** Lettered along the bottom of the seal, e.g. "Est. 1962". */
+      established: z.string().optional(),
+      /** What a screen reader hears for the seal. */
+      label: z.string().optional(),
     })
     .optional(),
-  footer: z
+  header: z
     .object({
-      years: z.string().optional(),
-      facts: z.string().optional(),
-      allAreas: z.string().optional(),
-      getInTouch: z.string().optional(),
-      rights: z.string().optional(),
-      privacy: z.string().optional(),
-      sitemap: z.string().optional(),
+      /** The strip above the sign board, e.g. "Family-run since 1962". */
+      since: z.string().optional(),
+      callUs: z.string().optional(),
     })
     .optional(),
-  ratedValue: z.string().optional(),
-  ratingAverage: z.string().optional(),
-  byNeighbors: z.string().optional(),
-  fromReviews: z.string().optional(),
-  reviewCount: z.string().optional(),
-  onSource: z.string().optional(),
-  yearsServingCity: z.string().optional(),
-  yearsInCity: z.string().optional(),
-  yearsInBusiness: z.string().optional(),
-  licensedEmployees: z.string().optional(),
-  open247: z.string().optional(),
-  sameDayService: z.string().optional(),
-  priceAgreed: z.string().optional(),
   hero: z
     .object({
-      form: z
+      seal: z
         .object({
-          title: z.string().optional(),
-          requestTitle: z.string().optional(),
-        })
-        .optional(),
-      livery: z
-        .object({
+          /** Line above the headline, e.g. "Milwaukee, third generation". */
+          kicker: z.string().optional(),
           title: z.string().optional(),
         })
         .optional(),
-      picker: z
+      storefront: z
         .object({
           title: z.string().optional(),
-          question: z.string().optional(),
-          zip: z.string().optional(),
-          next: z.string().optional(),
-          ratherTalk: z.string().optional(),
+          visit: z.string().optional(),
           photoAlt: z.string().optional(),
           /** Describes the shot for the hero photo placeholder until a photo is set. */
           photoBrief: z.string().optional(),
@@ -120,50 +75,30 @@ export const textSchema = z.object({
         .optional(),
     })
     .optional(),
-  trust: z
+  credentials: z
     .object({
-      credentials: z.string().optional(),
-      since: z.string().optional(),
-      stars: z.string().optional(),
-    })
-    .optional(),
-  ledger: z
-    .object({
-      facts: z.string().optional(),
-      founded: z.string().optional(),
-      jobs: z.string().optional(),
-      staff: z.string().optional(),
-      averageOf: z.string().optional(),
-      average: z.string().optional(),
+      title: z.string().optional(),
+      license: z.string().optional(),
+      insured: z.string().optional(),
+      bonded: z.string().optional(),
+      bondedValue: z.string().optional(),
+      rating: z.string().optional(),
+      ratingValue: z.string().optional(),
       memberOf: z.string().optional(),
-      familyOwned: z.string().optional(),
     })
     .optional(),
-  cta: z
+  timeline: z
     .object({
-      emergency: z
-        .object({
-          title: z.string().optional(),
-          /** CtaEmergencySection's title when emergency service is off. */
-          readyTitle: z.string().optional(),
-          /** CtaEmergencySection's text when emergency service is off. */
-          readyBody: z.string().optional(),
-        })
-        .optional(),
-      split: z
-        .object({
-          emergencyTitle: z.string().optional(),
-          waitTitle: z.string().optional(),
-          emergencyBody: z.string().optional(),
-          bookBody: z.string().optional(),
-        })
-        .optional(),
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      /** Labels for each generation in order, e.g. "First generation". */
+      ordinals: z.array(z.string()).optional(),
     })
     .optional(),
   services: z
     .object({
       title: z.string().optional(),
-      indexTitle: z.string().optional(),
+      ledgerTitle: z.string().optional(),
       seeAll: z.string().optional(),
       priceFrom: z.string().optional(),
       priceStartingAt: z.string().optional(),
@@ -177,15 +112,74 @@ export const textSchema = z.object({
           photoBrief: z.string().optional(),
         })
         .optional(),
-      categoriesTitle: z.string().optional(),
     })
     .optional(),
   /** Plural noun phrase for the people on staff, e.g. "licensed plumbers". */
   staff: z.string().optional(),
+  reviews: z
+    .object({
+      title: z.string().optional(),
+      columnTitle: z.string().optional(),
+      leave: z.string().optional(),
+      readMore: z.string().optional(),
+      readOn: z.string().optional(),
+      /** Joins a review's date and source, e.g. "on". */
+      date: z.string().optional(),
+      average: z.string().optional(),
+      fromReviews: z.string().optional(),
+      onSource: z.string().optional(),
+    })
+    .optional(),
+  guarantee: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      /** Label before the `story.signedBy` signature. */
+      signed: z.string().optional(),
+    })
+    .optional(),
+  specials: z
+    .object({
+      seeAll: z.string().optional(),
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      expires: z.string().optional(),
+      claim: z.string().optional(),
+    })
+    .optional(),
+  cta: z
+    .object({
+      signboard: z
+        .object({
+          title: z.string().optional(),
+          /** The text under the title when emergency service is off. */
+          body: z.string().optional(),
+        })
+        .optional(),
+      card: z
+        .object({
+          title: z.string().optional(),
+          intro: z.string().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  footer: z
+    .object({
+      motto: z.string().optional(),
+      visit: z.string().optional(),
+      allAreas: z.string().optional(),
+      rights: z.string().optional(),
+      privacy: z.string().optional(),
+      sitemap: z.string().optional(),
+    })
+    .optional(),
   areas: z
     .object({
       title: z.string().optional(),
       intro: z.string().optional(),
+      /** Label beside the area marked `primary`. */
+      home: z.string().optional(),
       mapTitle: z.string().optional(),
       zipCodesCovered: z.string().optional(),
     })
@@ -203,32 +197,6 @@ export const textSchema = z.object({
     .object({
       title: z.string().optional(),
       all: z.string().optional(),
-    })
-    .optional(),
-  financing: z
-    .object({
-      ask: z.string().optional(),
-    })
-    .optional(),
-  guarantees: z
-    .object({
-      title: z.string().optional(),
-      intro: z.string().optional(),
-      photoAlt: z.string().optional(),
-      photoBrief: z.string().optional(),
-    })
-    .optional(),
-  membership: z
-    .object({
-      cancel: z.string().optional(),
-      join: z.string().optional(),
-      body: z.string().optional(),
-    })
-    .optional(),
-  process: z
-    .object({
-      title: z.string().optional(),
-      steps: z.array(step).optional(),
     })
     .optional(),
   team: z

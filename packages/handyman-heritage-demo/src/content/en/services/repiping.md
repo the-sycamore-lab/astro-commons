@@ -1,15 +1,25 @@
 ---
-title: Whole-home repiping
-summary: Replace failing galvanized or polybutylene pipes with PEX or copper, usually in two to four days.
-category: Installations
-icon: wrench
-order: 5
-priceFrom: "Free estimate"
+title: Repiping
+summary: Rusted galvanized and worn-out supply lines replaced in occupied homes, with the water back on each evening.
+category: Old-house work
+icon: pipe
+order: 7
+featured: false
+emergency: false
+priceFrom: "$4,800"
 signs:
-  - Low water pressure throughout the house
-  - Brown water after the tap has been off
-  - Frequent pinhole leaks
-  - Grey polybutylene pipe in the basement
+  - Weak pressure on the upper floor
+  - Rusty water after the taps sit overnight
+  - Galvanized pipe in the basement ceiling
+  - Pinhole leaks in more than one place
 ---
 
-Repiping sounds disruptive. Done well, it isn't. We protect floors and furniture, cut small access holes, and have running water back on at the end of each day.
+Galvanized steel rusts shut from the inside. By the time pressure drops, the pipe has been narrowing for years.
+
+We plan the route with you, open as few walls as we can, and leave the patches ready to paint.
+
+## What’s included
+
+- A walk-through and written price
+- New supply lines, valves and connections
+- Drywall patches left ready to paint

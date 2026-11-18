@@ -1,0 +1,105 @@
+---
+/**
+ * The workmanship guarantee as a framed certificate: the promises from
+ * guarantees in company.yaml, signed with story.signedBy beside the seal.
+ * Renders nothing without guarantees; the signature is left out without
+ * signedBy.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Ornament, Seal } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.guarantee.title, intro = text.guarantee.intro } =
+  Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const guarantees = company.guarantees ?? [];
+const signedBy = company.story?.signedBy;
+const hasGuarantees = guarantees.length > 0;
+---
+
+{hasGuarantees && (
+  <section class="section">
+    <div class="wrap">
+      <div class="certificate mx-auto max-w-4xl border-4 border-double border-base-content/60 bg-base-200 px-6 py-12 sm:px-14 sm:py-16">
+        <div class="text-center">
+          <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+          <Ornament class="mx-auto mt-5 w-48 text-secondary" />
+          <p class="mx-auto mt-5 max-w-2xl text-lg text-base-content/80">
+            {intro}
+          </p>
+        </div>
+        <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {guarantees.map((guarantee) => (
+            <div class="border-t border-base-content/25 pt-4">
+              <dt class="font-display text-2xl">{guarantee.title}</dt>
+              <dd class="mt-1 text-base-content/80">{guarantee.body}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-12 flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
+          {signedBy && (
+            <p class="text-center sm:text-left">
+              <span class="block text-base smallcaps text-base-content/75">
+                {text.guarantee.signed}
+              </span>
+              <span class="mt-1 block border-b border-base-content/50 pb-1 font-display text-3xl italic">
+                {signedBy}
+              </span>
+            </p>
+          )}
+          <Seal class="size-28 text-primary sm:ml-auto" />
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  /* Brass corner pieces, like the mitred corners of a framed certificate */
+  .certificate {
+    background-image:
+      linear-gradient(var(--color-secondary), var(--color-secondary)),
+      linear-gradient(var(--color-secondary), var(--color-secondary)),
+      linear-gradient(var(--color-secondary), var(--color-secondary)),
+      linear-gradient(var(--color-secondary), var(--color-secondary)),
+      linear-gradient(var(--color-secondary), var(--color-secondary)),
+      linear-gradient(var(--color-secondary), var(--color-secondary)),
+      linear-gradient(var(--color-secondary), var(--color-secondary)),
+      linear-gradient(var(--color-secondary), var(--color-secondary));
+    background-repeat: no-repeat;
+    background-size:
+      2rem 3px,
+      3px 2rem,
+      2rem 3px,
+      3px 2rem,
+      2rem 3px,
+      3px 2rem,
+      2rem 3px,
+      3px 2rem;
+    background-position:
+      0.75rem 0.75rem,
+      0.75rem 0.75rem,
+      calc(100% - 0.75rem) 0.75rem,
+      calc(100% - 0.75rem) 0.75rem,
+      0.75rem calc(100% - 0.75rem),
+      0.75rem calc(100% - 0.75rem),
+      calc(100% - 0.75rem) calc(100% - 0.75rem),
+      calc(100% - 0.75rem) calc(100% - 0.75rem);
+  }
+</style>

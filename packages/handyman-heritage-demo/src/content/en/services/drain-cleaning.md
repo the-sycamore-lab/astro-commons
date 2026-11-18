@@ -1,25 +1,25 @@
 ---
 title: Drain cleaning
-summary: Slow sinks, backed-up showers and gurgling toilets cleared with cable machines or hydro-jetting.
+summary: Slow sinks, backed-up floor drains and the tub that won’t empty, cleared by cable or water jet.
 category: Drains & sewer
 icon: drain
 order: 2
 featured: true
 emergency: true
-priceFrom: "$149"
+priceFrom: "$165"
 signs:
-  - Water pools in the tub while you shower
-  - Gurgling from drains when the toilet flushes
-  - More than one fixture backing up at once
-  - Sewage smell near floor drains
+  - Water stands in the tub while you shower
+  - The floor drain gurgles when the washer empties
+  - More than one fixture is slow at once
+  - A sewer smell in the basement
 ---
 
-A single slow drain is usually a local clog. Several slow drains at once usually means a problem in the main line. We figure out which before we pick the tool.
+A single slow drain is usually a local clog. Several at once, especially in the basement, usually means the main line, and in older Milwaukee homes that often means roots in a clay lateral.
 
-For grease, scale and roots we use hydro-jetting, which scours the pipe wall back to its full diameter instead of punching a hole through the clog.
+We clear it, then offer a camera look so you know whether it will come back.
 
-## What's included
+## What’s included
 
-- Clearing of the blocked line
-- Camera check of the line on request
-- Advice on what caused it and how to keep it clear
+- Clearing the blocked line by cable or jet
+- A camera inspection on request
+- A plain answer on what caused it

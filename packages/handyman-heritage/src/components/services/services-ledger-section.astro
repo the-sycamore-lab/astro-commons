@@ -1,5 +1,9 @@
 ---
-/** Services variant: one column per category, each listing linked services (Len The Plumber pattern). */
+/**
+ * Services variant: a ruled ledger, one column per category in the order of
+ * services/categories.yaml, each service with its price and summary. Best for
+ * firms with several trades.
+ */
 import {
   destructureLocalizedId,
   getLocalizedEntry,
@@ -13,7 +17,7 @@ import {
   listServices,
   singletonEntryIds,
 } from "../../content/server";
-import { Icon, SectionHeading } from "../ui";
+import { SectionHeading } from "../ui";
 import type { ServicesComponentProps } from "./services-component-props";
 
 type Props = ServicesComponentProps;
@@ -26,7 +30,7 @@ const {
   collectionIds.serviceCategories,
   singletonEntryIds.serviceCategories,
 );
-const { title = text.services.categoriesTitle, intro, ...query } = Astro.props;
+const { title = text.services.ledgerTitle, intro, ...query } = Astro.props;
 const services = await listServices(query, locale);
 const servicesByCategory = new Map<
   string,
@@ -41,9 +45,11 @@ const categories = [...servicesByCategory]
   .sort(([a], [b]) => categoryRank(a) - categoryRank(b))
   .map(([name, items]) => ({
     name,
-    icon: items[0].data.icon,
     services: items.map((service) => ({
-      title: service.data.title,
+      ...service.data,
+      priceLabel: service.data.priceFrom
+        ? `${text.services.priceFrom} ${service.data.priceFrom}`
+        : text.services.freeEstimate,
       href: getRelativeLocaleUrl(
         locale,
         `/services/${destructureLocalizedId(service.id).id}`,
@@ -60,25 +66,33 @@ function categoryRank(name: string): number {
 <section class="bg-base-200 section">
   <div class="wrap">
     <SectionHeading title={title} intro={intro} />
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-12 lg:grid-cols-2">
       {categories.map((category) => (
-        <article class="rounded-box border-t-4 border-primary bg-base-100 p-6">
-          <Icon name={category.icon} size={32} class="text-primary" />
-          <h3 class="mt-4 font-display text-2xl">{category.name}</h3>
-          <ul class="mt-4 divide-y divide-base-300">
+        <div>
+          <h3 class="border-b-4 border-double border-base-content/60 pb-1 text-2xl smallcaps">
+            {category.name}
+          </h3>
+          <ul>
             {category.services.map((service) => (
-              <li>
+              <li class="border-b border-base-content/20 py-4">
                 <a
                   href={service.href}
-                  class="flex items-center justify-between gap-3 py-2.5 hover:text-primary"
+                  class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6"
                 >
-                  <span>{service.title}</span>
-                  <Icon name="chevron" size={18} class="shrink-0 opacity-60" />
+                  <span class="font-display text-2xl group-hover:underline">
+                    {service.title}
+                  </span>
+                  <span class="font-display text-lg whitespace-nowrap text-primary">
+                    {service.priceLabel}
+                  </span>
+                  <span class="col-span-2 mt-1 text-base-content/80">
+                    {service.summary}
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
-        </article>
+        </div>
       ))}
     </div>
   </div>

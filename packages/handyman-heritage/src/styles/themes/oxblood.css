@@ -1,0 +1,73 @@
+/*
+ * Oxblood: a work truck in oxblood enamel, bone lettering and old gold
+ * pinstripes.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-heritage/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f2ece2;
+  --color-base-200: #e8dfd0;
+  --color-base-300: #d5c7b0;
+  --color-base-content: #2b1a17;
+  --color-primary: #6b1d22;
+  --color-primary-content: #f6efe4;
+  --color-secondary: #c9a14e;
+  --color-secondary-content: #2b1a17;
+  --color-accent: #24395a;
+  --color-accent-content: #f6efe4;
+  --color-neutral: #24161a;
+  --color-neutral-content: #efe6d8;
+  --color-info: #24395a;
+  --color-info-content: #f6efe4;
+  --color-success: #3d6b45;
+  --color-success-content: #f6efe4;
+  --color-warning: #c9a14e;
+  --color-warning-content: #2b1a17;
+  --color-error: #9b2a1f;
+  --color-error-content: #f6efe4;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #1a1213;
+  --color-base-200: #231819;
+  --color-base-300: #3b2a2a;
+  --color-base-content: #efe5d6;
+  --color-primary: #e7958d;
+  --color-primary-content: #2a0b0d;
+  --color-secondary: #d8b062;
+  --color-secondary-content: #1c1408;
+  --color-accent: #9bb6dc;
+  --color-accent-content: #0d1626;
+  --color-neutral: #0f0a0b;
+  --color-neutral-content: #efe5d6;
+  --color-info: #9bb6dc;
+  --color-info-content: #0d1626;
+  --color-success: #95c79d;
+  --color-success-content: #0e1d10;
+  --color-warning: #d8b062;
+  --color-warning-content: #1c1408;
+  --color-error: #ef8a7c;
+  --color-error-content: #2a0b0d;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

@@ -4,7 +4,7 @@
  *   integrations: [handymanHeritage()]
  *
  * It adds Tailwind, MDX (for the src/pages/ files of [slug] routes), the sitemap
- * (without the quote form's /thanks page) and the brand font. It also installs
+ * (without the quote form's /thanks page) and the two brand fonts. It also installs
  * the color mode config, the dev variant switcher and the Web3Forms env
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
@@ -37,7 +37,7 @@ export function handymanHeritage(
           // would repeat every locale.
           ...(config.i18n ? {} : { i18n: englishOnly }),
           vite: { plugins: [tailwindcss()] },
-          fonts: [brandFont],
+          fonts: [slabFont, textFont],
           integrations: [
             mdx(),
             sitemap({
@@ -76,21 +76,31 @@ export * from "@sycamore-lab/astro-component-variation/integration";
 export * from "@sycamore-lab/astro-i18n/integration";
 export * from "@sycamore-lab/astro-web3-forms/integration";
 
-/**
- * One family, two voices: condensed widths for headlines (van-door lettering),
- * normal width for body copy.
- */
-const brandFont: NonNullable<
+type FontFamily = NonNullable<
   AstroUserConfig<
     never,
     never,
     [ReturnType<typeof fontProviders.google>]
   >["fonts"]
->[0] = {
+>[0];
+
+/**
+ * Headlines, prices and the seal: a slab serif with the weight of hand-cut
+ * sign lettering. Registered as `--font-slab`.
+ */
+const slabFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Archivo",
-  weights: ["100 900"],
+  name: "Zilla Slab",
+  weights: [500, 600, 700],
   styles: ["normal", "italic"],
-  options: { experimental: { variableAxis: { wdth: [["62", "125"]] } } },
-  cssVariable: "--font-brand",
+  cssVariable: "--font-slab",
+};
+
+/** Body copy, labels and forms: a plain humanist sans with true small caps. */
+const textFont: FontFamily = {
+  provider: fontProviders.google(),
+  name: "Source Sans 3",
+  weights: ["300 800"],
+  styles: ["normal", "italic"],
+  cssVariable: "--font-text",
 };

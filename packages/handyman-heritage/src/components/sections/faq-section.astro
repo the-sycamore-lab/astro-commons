@@ -1,5 +1,5 @@
 ---
-/** FAQ accordion with FAQPage structured data. */
+/** FAQ as a ruled list of questions that open in place, with FAQPage structured data. */
 import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -15,6 +15,7 @@ const text = await getText(locale);
 const { title = text.faq.title, homeOnly = false } = Astro.props;
 const allFaqs = await getLocalizedCollection(locale, collectionIds.faqs);
 const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;
+const hasFaqs = faqs.length > 0;
 const faqHref = getRelativeLocaleUrl(locale, "/faq");
 const schema = {
   "@context": "https://schema.org",
@@ -27,32 +28,32 @@ const schema = {
 };
 ---
 
-<section class="section">
-  <div class="wrap max-w-3xl">
-    <SectionHeading title={title} />
-    <div class="divide-y divide-base-300 border-y border-base-300">
-      {faqs.map((faq) => (
-        <details class="group py-1">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold">
-            {faq.data.question}
-            <span
-              class="text-2xl leading-none text-primary transition-transform group-open:rotate-45"
-              aria-hidden="true"
-            >
-              +
-            </span>
-          </summary>
-          <p class="pb-5 text-base-content/80">{faq.data.answer}</p>
-        </details>
-      ))}
+{hasFaqs && (
+  <section class="section">
+    <div class="wrap max-w-3xl">
+      <SectionHeading title={title} align="center" />
+      <div class="divide-y divide-base-content/20 border-y-4 border-double border-base-content/50">
+        {faqs.map((faq) => (
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-5 font-display text-xl sm:text-2xl">
+              {faq.data.question}
+              <span
+                class="size-3 shrink-0 rotate-45 border-2 border-secondary transition-colors group-open:bg-secondary"
+                aria-hidden="true"
+              ></span>
+            </summary>
+            <p class="pb-6 text-lg text-base-content/80">{faq.data.answer}</p>
+          </details>
+        ))}
+      </div>
+      {homeOnly && (
+        <p class="mt-8 text-center">
+          <a href={faqHref} class="link text-lg smallcaps">
+            {text.faq.all}
+          </a>
+        </p>
+      )}
     </div>
-    {homeOnly && (
-      <p class="mt-6">
-        <a href={faqHref} class="link font-semibold">
-          {text.faq.all}
-        </a>
-      </p>
-    )}
-  </div>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-</section>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </section>
+)}

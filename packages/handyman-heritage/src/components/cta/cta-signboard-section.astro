@@ -1,0 +1,50 @@
+---
+/**
+ * CTA variant: a painted sign board with the phone number lettered large in
+ * brass. With emergency service on, the emergency note is its text.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookButton, Seal } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
+const emergencyBody = emergency && `${emergency.label}. ${emergency.note}`;
+const {
+  title = text.cta.signboard.title,
+  body = emergencyBody ?? text.cta.signboard.body,
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="fascia px-6 py-12 text-center framed sm:py-16">
+      <Seal decorative class="mx-auto size-20 text-secondary" />
+      <h2 class="mt-6 font-display text-4xl sm:text-5xl">{title}</h2>
+      <p class="mx-auto mt-3 max-w-xl text-lg opacity-90">{body}</p>
+      <a
+        href={company.contact.phoneHref}
+        class="mt-6 inline-block font-display text-5xl font-bold text-secondary hover:underline sm:text-7xl"
+      >
+        {company.contact.phone}
+      </a>
+      <div class="mt-8">
+        <BookButton class="border-current btn-outline text-current" />
+      </div>
+    </div>
+  </div>
+</section>

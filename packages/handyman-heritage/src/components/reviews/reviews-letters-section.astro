@@ -1,0 +1,90 @@
+---
+/**
+ * Reviews variant: reviews as letters on paper, each signed with the
+ * customer's name and neighborhood. The rating summary sits under the title.
+ * Best with several reviews of a few sentences each.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  listReviews,
+  singletonEntryIds,
+} from "../../content/server";
+import { ReviewButton, SectionHeading, Stars } from "../ui";
+import type { ReviewsComponentProps } from "./reviews-component-props";
+
+type Props = ReviewsComponentProps;
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.reviews.title, limit = 6, ...query } = Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
+const reviews = (await listReviews({ limit, ...query }, locale)).map(
+  (review) => ({
+    ...review.data,
+    dateLine: [
+      review.data.service,
+      `${review.data.date.toLocaleDateString(locale, {
+        month: "long",
+        year: "numeric",
+      })} ${text.reviews.date} ${review.data.source}`,
+    ]
+      .filter(Boolean)
+      .join(", "),
+  }),
+);
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
+const summary =
+  rating != null
+    ? [
+        text.reviews.average,
+        reviewCount != null && text.reviews.fromReviews,
+        reviewSource && text.reviews.onSource,
+      ]
+        .filter(Boolean)
+        .join(" ")
+    : undefined;
+const hasReviews = reviews.length > 0;
+---
+
+{hasReviews && (
+  <section class="bg-base-200 section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={summary} align="center" />
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {reviews.map((review) => (
+          <li class="flex">
+            <figure class="flex w-full flex-col border border-base-content/25 bg-base-100 p-7">
+              <Stars rating={review.rating} />
+              <blockquote class="mt-4 flex-1 font-serif text-lg leading-relaxed">
+                {review.body}
+              </blockquote>
+              <figcaption class="mt-6 border-t border-base-content/25 pt-4">
+                <span class="block font-display text-xl italic">
+                  {review.author}, {review.location}
+                </span>
+                <span class="mt-1 block text-sm text-base-content/75">
+                  {review.dateLine}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a href={reviewsHref} class="btn btn-outline">
+          {text.reviews.readMore}
+        </a>
+        <ReviewButton class="btn-ghost" />
+      </div>
+    </div>
+  </section>
+)}

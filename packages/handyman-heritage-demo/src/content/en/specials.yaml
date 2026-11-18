@@ -3,25 +3,19 @@
 # Specials and coupons. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-handyman-heritage.
 
-- id: s1
-  amount: $50 off
-  title: Any repair over $300
-  details: One coupon per visit. Mention when you book.
-  expires: Dec 31, 2026
+- id: boiler-tuneup
+  amount: $129
+  title: Fall boiler tune-up
+  details: Cleaning, safety check and bleeding every radiator before the cold sets in.
+  expires: Dec 15, 2026
 
-- id: s2
-  amount: $200 off
+- id: water-heater
+  amount: $150 off
   title: Water heater replacement
-  details: Tank or tankless, installed by Fairwater.
+  details: Tank or tankless, installed by our own plumbers, old tank hauled away.
   expires: Dec 31, 2026
 
-- id: s3
-  amount: $99
-  title: Main drain cleaning
-  details: One accessible clean-out. Camera inspection add-on available.
-  expires: Nov 30, 2026
-
-- id: s4
+- id: neighbors
   amount: 10% off
-  title: Seniors, military & first responders
-  details: Every day, on any service. Can't be combined with other offers.
+  title: Seniors and veterans
+  details: Every day, on any repair. Just mention it when you call.

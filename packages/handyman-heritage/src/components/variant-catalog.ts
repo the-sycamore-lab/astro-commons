@@ -9,46 +9,35 @@ import type {
   VariantCatalog,
 } from "@sycamore-lab/astro-component-variation/server";
 
-import { CtaEmergencySection, CtaSplitSection } from "./cta";
-import { HeroFormSection, HeroLiverySection, HeroPickerSection } from "./hero";
+import { CtaCallingCardSection, CtaSignboardSection } from "./cta";
+import { HeroSealSection, HeroStorefrontSection } from "./hero";
 import {
-  CompactFooter,
-  FullFooter,
-  StickyHeader,
-  UtilityHeader,
+  ColophonFooter,
+  PlateHeader,
+  SignboardFooter,
+  SignboardHeader,
 } from "./layout";
-import {
-  ServicesCardsSection,
-  ServicesCategoriesSection,
-  ServicesIndexSection,
-} from "./services";
-import { ReviewsGridSection, ReviewsSpotlightSection } from "./testimonials";
-import { TrustLedgerSection, TrustStripSection } from "./trust";
+import { ReviewsColumnSection, ReviewsLettersSection } from "./reviews";
+import { ServicesLedgerSection, ServicesPriceBoardSection } from "./services";
 
 /** The library's variants, grouped by slot. */
 export const catalog = {
-  Header: { UtilityHeader, StickyHeader },
-  Footer: { FullFooter, CompactFooter },
-  HeroSection: { HeroLiverySection, HeroFormSection, HeroPickerSection },
-  TrustSection: { TrustStripSection, TrustLedgerSection },
-  ServicesSection: {
-    ServicesCardsSection,
-    ServicesCategoriesSection,
-    ServicesIndexSection,
-  },
-  ReviewsSection: { ReviewsSpotlightSection, ReviewsGridSection },
-  CtaSection: { CtaEmergencySection, CtaSplitSection },
+  Header: { SignboardHeader, PlateHeader },
+  Footer: { SignboardFooter, ColophonFooter },
+  HeroSection: { HeroSealSection, HeroStorefrontSection },
+  ServicesSection: { ServicesPriceBoardSection, ServicesLedgerSection },
+  ReviewsSection: { ReviewsLettersSection, ReviewsColumnSection },
+  CtaSection: { CtaSignboardSection, CtaCallingCardSection },
 } satisfies VariantCatalog;
 
 /** Sensible picks for `catalog`, to spread under a client's own picks. */
 export const defaults: Picks<Catalog> = {
-  Header: UtilityHeader,
-  Footer: FullFooter,
-  HeroSection: HeroFormSection,
-  TrustSection: TrustStripSection,
-  ServicesSection: ServicesCardsSection,
-  ReviewsSection: ReviewsSpotlightSection,
-  CtaSection: CtaEmergencySection,
+  Header: SignboardHeader,
+  Footer: SignboardFooter,
+  HeroSection: HeroSealSection,
+  ServicesSection: ServicesPriceBoardSection,
+  ReviewsSection: ReviewsLettersSection,
+  CtaSection: CtaSignboardSection,
 };
 
 export type Catalog = typeof catalog;

@@ -5,7 +5,7 @@ interface Props {
   rating: number;
   class?: string;
 }
-const { rating, class: className = "" } = Astro.props;
+const { rating, class: className = "text-primary" } = Astro.props;
 const locale = Astro.currentLocale;
 const text = await getText(locale);
 const filledStarCount = Math.round(rating);
@@ -16,7 +16,7 @@ const starFills = [1, 2, 3, 4, 5].map((position) =>
 ---
 
 <span
-  class:list={["inline-flex gap-0.5 text-secondary", className]}
+  class:list={["inline-flex gap-0.5", className]}
   role="img"
   aria-label={label}
 >

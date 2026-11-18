@@ -1,0 +1,99 @@
+---
+/**
+ * Hero variant: the shop front. The firm's name lettered large on a fascia
+ * board, then a photo of the shop beside the headline, address and hours.
+ * Best for firms with a shop customers can walk into.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookButton, CallButton, Photo } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const { title = text.hero.storefront.title, image } = Astro.props;
+const hours = company.hours ?? [];
+const hasAddress = addressLines.length > 0;
+const hasHours = hours.length > 0;
+const showDetails = hasAddress || hasHours;
+---
+
+<section>
+  <div class="wrap pt-6 sm:pt-10">
+    <div class="fascia px-6 py-10 text-center framed sm:py-14">
+      <p class="text-xl smallcaps opacity-85">{text.seal.established}</p>
+      <p class="mt-1 font-display text-5xl leading-none font-bold sm:text-7xl lg:text-8xl">
+        {company.name}
+      </p>
+      {company.tagline && (
+        <p class="mt-4 text-xl smallcaps opacity-85">{company.tagline}</p>
+      )}
+    </div>
+  </div>
+  <div class="wrap grid items-start gap-10 py-10 lg:grid-cols-[1fr_1.1fr] lg:py-14">
+    <Photo
+      src={image}
+      alt={text.hero.storefront.photoAlt}
+      brief={text.hero.storefront.photoBrief}
+      class="aspect-4/3 w-full"
+    />
+    <div>
+      <h1 class="font-display text-4xl sm:text-5xl">{title}</h1>
+      <p class="mt-5 max-w-xl text-lg text-base-content/80">
+        {company.description}
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <CallButton class="btn-lg btn-primary" />
+        <BookButton class="btn-outline btn-lg" />
+      </div>
+      {showDetails && (
+        <div class="mt-9 grid gap-6 border-t-4 border-double border-base-content/40 pt-5 sm:grid-cols-2">
+          {hasAddress && (
+            <div>
+              <p class="text-lg smallcaps text-base-content/75">
+                {text.hero.storefront.visit}
+              </p>
+              <address class="mt-1 not-italic">
+                {addressLines.map((line, index) => (
+                  <>
+                    {index > 0 && <br />}
+                    {line}
+                  </>
+                ))}
+              </address>
+            </div>
+          )}
+          {hasHours && (
+            <div>
+              <p class="text-lg smallcaps text-base-content/75">
+                {text.contact.hours}
+              </p>
+              <dl class="mt-1 grid grid-cols-[auto_1fr] gap-x-4">
+                {hours.map((entry) => (
+                  <>
+                    <dt class="font-semibold">{entry.days}</dt>
+                    <dd>{entry.time}</dd>
+                  </>
+                ))}
+              </dl>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

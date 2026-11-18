@@ -1,5 +1,5 @@
 ---
-/** Contact page body: full request form beside phone, hours, address and map. */
+/** Contact page body: the full request form in a ruled frame beside phone, hours, the shop's address and a map. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -31,20 +31,22 @@ const mapTitle = text.contact.mapTitle;
 ---
 
 <div class="wrap grid gap-12 py-14 lg:grid-cols-[1.4fr_1fr]">
-  <div class="rounded-box border border-base-300 p-6 sm:p-8">
+  <div class="self-start border-4 border-double border-base-content/50 p-6 sm:p-10">
     <QuoteForm title={text.requestService} />
   </div>
-  <aside class="space-y-8">
-    <div>
-      <h2 class="font-display text-2xl">{text.contact.callOrText}</h2>
+  <aside class="divide-y divide-base-content/20">
+    <div class="pb-6">
+      <h2 class="text-xl smallcaps text-base-content/75">
+        {text.contact.callOrText}
+      </h2>
       <a
         href={contact.phoneHref}
-        class="mt-2 block font-display text-4xl text-primary"
+        class="mt-1 block font-display text-4xl font-bold text-primary hover:underline"
       >
         {contact.phone}
       </a>
       {emergencyNote && (
-        <p class="mt-1 text-base-content/75">{emergencyNote}</p>
+        <p class="mt-1 text-base-content/80">{emergencyNote}</p>
       )}
       {showTextUs && (
         <a href={contact.sms} class="btn mt-3 btn-outline btn-sm">
@@ -53,22 +55,26 @@ const mapTitle = text.contact.mapTitle;
       )}
     </div>
     {hasHours && (
-      <div>
-        <h2 class="font-display text-2xl">{text.contact.hours}</h2>
+      <div class="py-6">
+        <h2 class="text-xl smallcaps text-base-content/75">
+          {text.contact.hours}
+        </h2>
         <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
           {hours.map((entry) => (
             <>
-              <dt class="font-medium">{entry.days}</dt>
+              <dt class="font-semibold">{entry.days}</dt>
               <dd>{entry.time}</dd>
             </>
           ))}
         </dl>
       </div>
     )}
-    <div>
-      <h2 class="font-display text-2xl">{text.contact.shop}</h2>
+    <div class="py-6">
+      <h2 class="text-xl smallcaps text-base-content/75">
+        {text.contact.shop}
+      </h2>
       {hasAddress && (
-        <address class="mt-2 not-italic">
+        <address class="mt-2 font-display text-xl not-italic">
           {addressLines.map((line, index) => (
             <>
               {index > 0 && <br />}
@@ -77,14 +83,14 @@ const mapTitle = text.contact.mapTitle;
           ))}
         </address>
       )}
-      <a href={emailHref} class="mt-2 block link">
+      <a href={emailHref} class="mt-2 block link break-all">
         {contact.email}
       </a>
     </div>
     {contact.mapEmbed && <iframe
       title={mapTitle}
       src={contact.mapEmbed}
-      class="h-64 w-full rounded-box border border-base-300"
+      class="h-64 w-full border-4 border-double border-base-content/50"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
     ></iframe>}

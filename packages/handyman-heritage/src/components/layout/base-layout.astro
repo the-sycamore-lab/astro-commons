@@ -5,8 +5,8 @@
  * `footer` slots with the variants picked in src/config/variants.ts.
  *
  * Expects the client's layout to import its global.css (which imports the
- * library's styles and a theme), and the brand font registered as
- * `--font-brand` (the handymanHeritage() integration does this).
+ * library's styles and a theme), and the brand fonts registered as
+ * `--font-slab` and `--font-text` (the handymanHeritage() integration does this).
  */
 import {
   colorMode,
@@ -46,6 +46,10 @@ const fullTitle = title
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const address = company.contact.address;
 const { rating, reviewCount } = company.stats ?? {};
+
+// The weights above the fold; the rest load when a rule uses them.
+const textPreload = [{ weight: 400, style: "normal", subset: "latin" }];
+const slabPreload = [{ weight: 600, style: "normal", subset: "latin" }];
 
 const localBusiness = {
   "@context": "https://schema.org",
@@ -88,7 +92,8 @@ const localBusiness = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="generator" content={Astro.generator} />
-    <Font cssVariable="--font-brand" preload />
+    <Font cssVariable="--font-text" preload={textPreload} />
+    <Font cssVariable="--font-slab" preload={slabPreload} />
     <script
       type="application/ld+json"
       set:html={JSON.stringify(localBusiness)}

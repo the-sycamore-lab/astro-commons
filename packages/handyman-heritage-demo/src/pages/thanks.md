@@ -5,4 +5,4 @@ heading: Thanks, your request is in
 homeLink: Back to the home page
 ---
 
-We call back within 15 minutes during business hours to confirm a time. If water is coming through the ceiling, don’t wait for us: call now.
+Deb or one of the Brandts will call you back the same working day to set a time. If water is coming through the ceiling, don’t wait for us: call now.
