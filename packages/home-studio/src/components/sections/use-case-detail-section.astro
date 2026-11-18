@@ -1,0 +1,82 @@
+---
+/**
+ * Body of a use case page: what the studio sets up for this kind of business
+ * beside the write-up, a link to the service it is part of, and the two ways
+ * to start.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText } from "../../content/server";
+import { BookButton, EnquireButton, Icon } from "../ui";
+
+interface Props {
+  useCase: CollectionEntry<typeof collectionIds.useCases>;
+}
+const { useCase } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { Content } = await render(useCase);
+const { features, service: serviceId } = useCase.data;
+const service = serviceId
+  ? await getLocalizedEntry(locale, collectionIds.services, serviceId)
+  : undefined;
+const serviceLink = service && {
+  title: service.data.title,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+};
+const hasFeatures = features.length > 0;
+---
+
+<div class="wrap pb-8">
+  <div class="grid gap-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-20">
+    <div class="prose-studio max-w-2xl text-lg">
+      <Content />
+    </div>
+    <aside class="self-start rounded-box border hairline p-7 lg:sticky lg:top-8">
+      {hasFeatures && (
+        <div class="border-b hairline pb-6">
+          <h2 class="label-mono text-base-content/55">
+            {text.useCases.detail.features}
+          </h2>
+          <ul class="mt-4 space-y-2.5">
+            {features.map((feature) => (
+              <li class="flex gap-3">
+                <Icon name="check" size={18} class="mt-0.5 shrink-0" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {serviceLink && (
+        <p class="border-b hairline py-6">
+          <span class="block label-mono text-base-content/55">
+            {text.useCases.detail.service}
+          </span>
+          <a href={serviceLink.href} class="mt-2 inline-block link text-lg">
+            {serviceLink.title}
+          </a>
+        </p>
+      )}
+      <div class="pt-6">
+        <h2 class="font-display text-2xl">{text.useCases.detail.askTitle}</h2>
+        <p class="mt-2 text-sm text-base-content/70">
+          {text.useCases.detail.askBody}
+        </p>
+        <div class="mt-6 grid gap-2">
+          <BookButton class="btn-primary" />
+          <EnquireButton class="btn-outline" service={serviceId} />
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

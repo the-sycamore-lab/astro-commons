@@ -1,0 +1,14 @@
+export { default as AppointmentSection } from "./appointment-section.astro";
+export { default as ClientsSection } from "./clients-section.astro";
+export { default as EnquirySection } from "./enquiry-section.astro";
+export { default as FaqSection } from "./faq-section.astro";
+export { default as GuideArticleSection } from "./guide-article-section.astro";
+export { default as GuidesSection } from "./guides-section.astro";
+export { default as MessageSection } from "./message-section.astro";
+export { default as PageHeader } from "./page-header.astro";
+export { default as PrinciplesSection } from "./principles-section.astro";
+export { default as ProcessSection } from "./process-section.astro";
+export { default as ProseSection } from "./prose-section.astro";
+export { default as TestimonialsSection } from "./testimonials-section.astro";
+export { default as UseCaseDetailSection } from "./use-case-detail-section.astro";
+export { default as UseCasesSection } from "./use-cases-section.astro";

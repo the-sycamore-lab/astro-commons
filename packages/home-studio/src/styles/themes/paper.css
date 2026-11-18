@@ -1,0 +1,81 @@
+/*
+ * Paper: warm off-white stock and soft black ink, still without a hue.
+ * Instrument Serif headlines and square corners, for a more editorial studio.
+ * Import after the library's styles (@sycamore-lab/astro-home-studio/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f4f2ed;
+  --color-base-200: #ebe8e1;
+  --color-base-300: #dcd8cf;
+  --color-base-content: #1a1917;
+  --color-primary: #1a1917;
+  --color-primary-content: #f4f2ed;
+  --color-secondary: #e4e1d9;
+  --color-secondary-content: #1a1917;
+  --color-accent: #1a1917;
+  --color-accent-content: #f4f2ed;
+  --color-neutral: #1a1917;
+  --color-neutral-content: #f4f2ed;
+  --color-info: #4a4843;
+  --color-info-content: #f4f2ed;
+  --color-success: #2e2d2a;
+  --color-success-content: #f4f2ed;
+  --color-warning: #5c5a55;
+  --color-warning-content: #f4f2ed;
+  --color-error: #1a1917;
+  --color-error-content: #f4f2ed;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #161614;
+  --color-base-200: #1e1e1b;
+  --color-base-300: #2e2d29;
+  --color-base-content: #ece9e2;
+  --color-primary: #ece9e2;
+  --color-primary-content: #161614;
+  --color-secondary: #262522;
+  --color-secondary-content: #ece9e2;
+  --color-accent: #ece9e2;
+  --color-accent-content: #161614;
+  --color-neutral: #ece9e2;
+  --color-neutral-content: #161614;
+  --color-info: #c9c5bc;
+  --color-info-content: #161614;
+  --color-success: #dedad2;
+  --color-success-content: #161614;
+  --color-warning: #a19d94;
+  --color-warning-content: #161614;
+  --color-error: #ece9e2;
+  --color-error-content: #161614;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark */
+:root {
+  --display-family: var(--font-brand-serif);
+  --display-weight: 400;
+  --display-tracking: -0.015em;
+  --display-leading: 1.02;
+}

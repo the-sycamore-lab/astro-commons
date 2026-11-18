@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the studio. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-home-studio.
+
+name: Halden Studio
+legalName: Halden Studio LLC
+tagline: Web design and digital consulting, Portland
+description: Halden Studio is a small Portland studio that designs websites, sets up online stores and booking systems, and helps local businesses get found. Plain language, fixed prices.
+founded: 2019
+businessType: ProfessionalService
+logo:
+  text: Halden Studio
+  # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
+  svg: /logo.svg
+  ratio: 1
+
+contact:
+  phone: (503) 555-0182
+  phoneHref: tel:+15035550182
+  email: hello@example-haldenstudio.com
+  address:
+    street: 2045 SE Division St, Suite 3
+    city: Portland
+    region: OR
+    postalCode: "97202"
+    country: US
+
+hours:
+  - days: Mon–Thu
+    time: 9am – 5pm
+  - days: Fri
+    time: 9am – 1pm
+
+principles:
+  - title: Professional
+    body: A written scope, a fixed price and dates we keep. You always know what happens next and who is doing it.
+  - title: Innovative
+    body: We use current tools where they save you time or money, like online booking, payments and automation, and skip them where they don’t.
+  - title: Down to earth
+    body: No jargon, no lock-in. You own your domain, your site and your data, and we explain every choice in plain words.
+
+clients:
+  - Ferro & Vine
+  - Lantern Physio
+  - Oak Street Bakery
+  - Northpaw Grooming
+  - Marrow Kitchen
+
+booking:
+  # A scheduler's booking page. Set `embed` instead (or as well) to show the scheduler in the page.
+  url: https://cal.com/example-halden/intro
+  duration: 30 minutes
+
+enquiry:
+  budgets:
+    - Under $3,000
+    - $3,000 – $8,000
+    - $8,000 – $20,000
+    - Over $20,000
+  timelines:
+    - As soon as possible
+    - In the next 3 months
+    - Later this year
+    - Just exploring
+
+social:
+  - label: LinkedIn
+    url: https://www.linkedin.com/company/example-halden-studio
+  - label: Instagram
+    url: https://www.instagram.com/example.haldenstudio
+  - label: GitHub
+    url: https://github.com/example-halden-studio

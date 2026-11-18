@@ -1,0 +1,99 @@
+---
+/**
+ * The /book page's body: what to expect from the call beside the scheduler.
+ * With booking.embed in company.yaml the scheduler is embedded in the page;
+ * with only booking.url it is a button to the scheduler's own page; with
+ * neither, a sentence asks visitors to email times instead.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { booking },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const steps = text.book.expect.map((step, index) => ({
+  ...step,
+  number: String(index + 1).padStart(2, "0"),
+}));
+const hasSteps = steps.length > 0;
+const embed = booking.embed;
+const linkOnly = !embed && booking.url;
+const noScheduler = !embed && !booking.url;
+---
+
+<section class="wrap pb-24">
+  <div class="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20">
+    <div>
+      {booking.duration && (
+        <p class="flex items-center gap-3 border-y hairline py-4">
+          <Icon name="clock" size={20} />
+          <span class="label-mono text-base-content/55">
+            {text.book.duration}
+          </span>
+          <span class="font-medium">{booking.duration}</span>
+        </p>
+      )}
+      {hasSteps && (
+        <>
+          <h2 class="mt-10 font-display text-3xl">{text.book.expectTitle}</h2>
+          <ol class="mt-6 space-y-6">
+            {steps.map((step) => (
+              <li class="grid grid-cols-[2.5rem_1fr] gap-2">
+                <span class="pt-1 label-mono text-base-content/50">
+                  {step.number}
+                </span>
+                <div>
+                  <h3 class="font-semibold">{step.title}</h3>
+                  <p class="mt-1 text-base-content/70">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </div>
+    <div>
+      {embed && <iframe
+        src={embed}
+        title={text.book.schedulerTitle}
+        loading="lazy"
+        class="h-176 w-full rounded-box border hairline bg-base-100"
+      ></iframe>}
+      {linkOnly && (
+        <div class="flex h-full flex-col items-start justify-center rounded-box border hairline p-10 sm:p-14">
+          <Icon name="calendar" size={36} />
+          <p class="mt-8 max-w-md text-lg text-base-content/70">
+            {text.book.chooseBody}
+          </p>
+          <a
+            href={booking.url}
+            rel="noopener"
+            target="_blank"
+            class="btn mt-8 btn-lg btn-primary"
+          >
+            {text.book.choose}
+            <Icon name="external" size={18} />
+          </a>
+        </div>
+      )}
+      {noScheduler && (
+        <div class="rounded-box bg-base-200 p-10 sm:p-14">
+          <Icon name="mail" size={36} />
+          <p class="mt-8 max-w-md text-lg">{text.book.noScheduler}</p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

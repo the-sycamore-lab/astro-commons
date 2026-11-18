@@ -1,0 +1,155 @@
+/**
+ * The collections in ./collections.ts with what the library adds to them: company
+ * facts, wording packs, sorting. For anything else, use astro:content directly.
+ *
+ * Every getter takes the page's locale and returns that locale's entries, or
+ * the default locale's without one. Entry ids keep their locale: use
+ * `destructureLocalizedId` for the id in a URL.
+ */
+import {
+  defaultLocale,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import type { CollectionEntry } from "astro:content";
+
+import { collectionIds } from "./collection-ids";
+import type { LocalePack } from "./packs";
+import { getPack } from "./packs";
+import { singletonEntryIds } from "./singleton-entry-ids";
+
+/** The locale's text.yaml over the library's pack for that locale. */
+export async function getText(
+  locale: string = defaultLocale,
+): Promise<LocalePack> {
+  const pack = await getPack(locale);
+  const overrides = (
+    await getLocalizedEntry(locale, collectionIds.text, singletonEntryIds.text)
+  )?.data;
+  return layerText(pack, overrides);
+}
+
+export async function getCompanyYearsInBusiness(
+  locale: string = defaultLocale,
+): Promise<number | undefined> {
+  const company = (
+    await getLocalizedEntry(
+      locale,
+      collectionIds.company,
+      singletonEntryIds.company,
+    )
+  )?.data;
+  return company?.founded
+    ? new Date().getFullYear() - company.founded
+    : undefined;
+}
+
+export async function getCompanyAddressLines(
+  locale: string = defaultLocale,
+): Promise<string[]> {
+  const company = (
+    await getLocalizedEntry(
+      locale,
+      collectionIds.company,
+      singletonEntryIds.company,
+    )
+  )?.data;
+  const address = company.contact.address ?? {};
+  return [
+    address.street,
+    [
+      address.city,
+      [address.region, address.postalCode].filter(Boolean).join(" "),
+    ]
+      .filter(Boolean)
+      .join(", "),
+  ].filter(Boolean) as string[];
+}
+
+export async function listServices(
+  { featuredOnly = false, limit }: ServicesQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.services>[]> {
+  const list = (
+    await getLocalizedCollection(locale, collectionIds.services)
+  ).sort((a, b) => a.data.order - b.data.order);
+  return pick(list, featuredOnly, limit);
+}
+
+export type ServicesQuery = {
+  featuredOnly?: boolean;
+  limit?: number;
+};
+
+export async function listUseCases(
+  { featuredOnly = false, limit }: UseCasesQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.useCases>[]> {
+  const list = (
+    await getLocalizedCollection(locale, collectionIds.useCases)
+  ).sort((a, b) => a.data.order - b.data.order);
+  return pick(list, featuredOnly, limit);
+}
+
+export type UseCasesQuery = {
+  featuredOnly?: boolean;
+  limit?: number;
+};
+
+export async function listGuides(
+  { limit }: GuidesQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.guides>[]> {
+  const list = (
+    await getLocalizedCollection(locale, collectionIds.guides)
+  ).sort((a, b) => a.data.order - b.data.order);
+  return limit ? list.slice(0, limit) : list;
+}
+
+export type GuidesQuery = {
+  limit?: number;
+};
+
+export async function listTestimonials(
+  { featuredOnly = false, limit }: TestimonialsQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.testimonials>[]> {
+  const list = await getLocalizedCollection(locale, collectionIds.testimonials);
+  return pick(list, featuredOnly, limit);
+}
+
+export type TestimonialsQuery = {
+  featuredOnly?: boolean;
+  limit?: number;
+};
+
+function pick<T extends { data: { featured: boolean } }>(
+  list: T[],
+  featuredOnly: boolean,
+  limit: number | undefined,
+): T[] {
+  const kept = featuredOnly
+    ? list.filter((entry) => entry.data.featured)
+    : list;
+  return limit ? kept.slice(0, limit) : kept;
+}
+
+/**
+ * The pack with a site's overrides over it, group by group: overriding one key
+ * keeps the rest of its group. A list such as `process.steps` is replaced whole.
+ */
+function layerText<T>(pack: T, overrides: unknown): T {
+  if (!isGroup(pack) || !isGroup(overrides)) {
+    return (overrides ?? pack) as T;
+  }
+  return Object.fromEntries(
+    Object.entries(pack).map(([key, wording]) => [
+      key,
+      layerText(wording, overrides[key]),
+    ]),
+  ) as T;
+}
+
+function isGroup(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}

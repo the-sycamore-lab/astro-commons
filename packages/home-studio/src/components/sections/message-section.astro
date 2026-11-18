@@ -1,0 +1,35 @@
+---
+/**
+ * Standalone message page body (404, form confirmation): H1, the client's
+ * wording in the slot, the two ways to start and an optional link home.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { BookButton, EnquireButton } from "../ui";
+
+interface Props {
+  title: string;
+  /** Shows a link back to the home page with this label */
+  homeLinkLabel?: string;
+}
+const { title, homeLinkLabel } = Astro.props;
+const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
+---
+
+<section class="wrap section">
+  <h1 class="max-w-3xl font-display text-5xl sm:text-7xl">{title}</h1>
+  <div class="prose-studio mt-8 max-w-2xl text-xl text-base-content/75">
+    <slot />
+  </div>
+  <div class="mt-10 flex flex-wrap gap-3">
+    <EnquireButton class="btn-lg btn-primary" />
+    <BookButton class="btn-ghost btn-lg" />
+  </div>
+  {homeLinkLabel && (
+    <p class="mt-10">
+      <a href={homeHref} class="link link-hover">
+        {homeLinkLabel}
+      </a>
+    </p>
+  )}
+</section>

@@ -1,0 +1,41 @@
+---
+/** For each locale's use-cases/[slug].mdx: one page per use case in use-cases/. */
+import {
+  collectionIds,
+  getLocalizedEntry,
+  getText,
+  PageHeader,
+  TestimonialsSection,
+  UseCaseDetailSection,
+} from "@sycamore-lab/astro-home-studio/server";
+import type { MDXLayoutProps } from "astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = MDXLayoutProps<Record<string, never>>;
+const locale = Astro.currentLocale!;
+const useCase = await getLocalizedEntry(
+  locale,
+  collectionIds.useCases,
+  Astro.params.slug!,
+);
+const { title, summary } = useCase.data;
+const text = await getText(locale);
+const useCasesHref = getRelativeLocaleUrl(locale, "/use-cases");
+---
+
+<Layout title={title} description={summary}>
+  <PageHeader
+    title={title}
+    intro={summary}
+    crumbs={[
+      { label: text.nav.links.useCases, href: useCasesHref },
+      { label: title },
+    ]}
+  />
+  <UseCaseDetailSection useCase={useCase} />
+  <TestimonialsSection featuredOnly limit={1} />
+  <CtaSection />
+</Layout>

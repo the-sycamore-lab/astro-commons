@@ -1,0 +1,25 @@
+---
+/** Leads to the enquiry form on /contact. */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  label?: string;
+  /** Preselect this service id in the form. */
+  service?: string;
+}
+const { class: className = "btn-primary", label, service } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const query = service ? `?service=${encodeURIComponent(service)}` : "";
+const href = `${getRelativeLocaleUrl(locale, "/contact")}${query}#enquiry`;
+const buttonText = label ?? text.startProject;
+---
+
+<a href={href} class:list={["btn", className]}>
+  <span>{buttonText}</span>
+  <Icon name="arrow" size={18} />
+</a>

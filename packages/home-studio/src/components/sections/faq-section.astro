@@ -1,0 +1,61 @@
+---
+/** FAQ as an accordion, with FAQPage structured data. Renders nothing without questions. */
+import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  homeOnly?: boolean;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.faq.title, intro, homeOnly = false } = Astro.props;
+const allFaqs = await getLocalizedCollection(locale, collectionIds.faqs);
+const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;
+const faqHref = getRelativeLocaleUrl(locale, "/faq");
+const hasFaqs = faqs.length > 0;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.data.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.data.answer },
+  })),
+};
+---
+
+{hasFaqs && (
+  <section class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20">
+      <div>
+        <SectionHeading title={title} intro={intro} class="lg:block" />
+        {homeOnly && (
+          <a href={faqHref} class="link font-medium link-hover">
+            {text.faq.all} <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+      <div class="border-t hairline">
+        {faqs.map((faq) => (
+          <details class="group border-b hairline">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-medium">
+              {faq.data.question}
+              <Icon
+                name="plus"
+                size={20}
+                class="shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none"
+              />
+            </summary>
+            <p class="max-w-2xl pb-7 text-base-content/70">{faq.data.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </section>
+)}

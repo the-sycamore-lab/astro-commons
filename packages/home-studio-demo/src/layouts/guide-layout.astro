@@ -1,0 +1,37 @@
+---
+/** For each locale's guides/[slug].mdx: one page per guide in guides/. */
+import {
+  collectionIds,
+  getLocalizedEntry,
+  getText,
+  GuideArticleSection,
+  PageHeader,
+} from "@sycamore-lab/astro-home-studio/server";
+import type { MDXLayoutProps } from "astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import Layout from "./layout.astro";
+
+type Props = MDXLayoutProps<Record<string, never>>;
+const locale = Astro.currentLocale!;
+const guide = await getLocalizedEntry(
+  locale,
+  collectionIds.guides,
+  Astro.params.slug!,
+);
+const { title, summary } = guide.data;
+const text = await getText(locale);
+const guidesHref = getRelativeLocaleUrl(locale, "/guides");
+---
+
+<Layout title={title} description={summary}>
+  <PageHeader
+    title={title}
+    intro={summary}
+    crumbs={[
+      { label: text.nav.links.guides, href: guidesHref },
+      { label: title },
+    ]}
+  />
+  <GuideArticleSection guide={guide} />
+</Layout>

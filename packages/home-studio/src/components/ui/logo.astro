@@ -1,0 +1,44 @@
+---
+/**
+ * The header's logo, linking home: the SVG from company.yaml with the
+ * studio's name set beside it (unless logo.wordmark says the SVG spells it),
+ * or the name alone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import LogoMark from "./logo-mark.astro";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { logo },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const homeHref = getRelativeLocaleUrl(locale, "/");
+const showMark = Boolean(logo.svg);
+const showName = !logo.svg || !logo.wordmark;
+---
+
+<a
+  href={homeHref}
+  class:list={["inline-flex items-center gap-2.5", className]}
+  aria-label={text.logoHome}
+>
+  {showMark && <LogoMark class="h-7" decorative />}
+  {showName && (
+    <span class="text-lg font-semibold tracking-tight">{logo.text}</span>
+  )}
+</a>

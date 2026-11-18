@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "import": ["../../cspell.json"],
+  "ignorePaths": ["package-lock.json", ".lighthouse/"],
+  "words": [
+    "autodiscover",
+    "businessconnect",
+    "Fresha",
+    "haldenstudio",
+    "lanternphysio",
+    "lhci",
+    "Namecheap",
+    "Northpaw",
+    "oakstreetbakery",
+    "Okafor",
+    "Porkbun",
+    "portland",
+    "Resy",
+    "WCAG",
+    "yourbusiness"
+  ]
+}
