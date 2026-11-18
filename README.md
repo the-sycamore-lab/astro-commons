@@ -1,6 +1,6 @@
 # Astro Commons
 
-Shared [Astro](https://astro.build) packages for building client websites, and the first template built on them: `@sycamore-lab/astro-handyman`, a library of sections, layouts and content schemas for brochure sites of small home-service businesses (handymen, plumbers, electricians…), styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+Shared [Astro](https://astro.build) packages for building client websites, and the first template built on them: `@sycamore-lab/astro-handyman-corp`, a library of sections, layouts and content schemas for brochure sites of small home-service businesses (handymen, plumbers, electricians…), styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
 
 Each client gets their own small project that installs the library, fills in the company's details, and keeps short page files and layouts that stack library sections.
 
@@ -8,19 +8,19 @@ Each client gets their own small project that installs the library, fills in the
 
 This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everything lives in `packages/`:
 
-| Package                                   | Folder                | What it is                                                                                                          |
-| ----------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `@sycamore-lab/astro-handyman`            | `handyman`            | The template library: sections, layouts, content schemas, wording packs, themes and the `handyman()` integration    |
-| `handyman-demo`                           | `handyman-demo`       | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it      |
-| `@sycamore-lab/astro-i18n`                | `i18n`                | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale |
-| `@sycamore-lab/astro-component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                                                  |
-| `@sycamore-lab/astro-color-mode`          | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config              |
-| `@sycamore-lab/astro-web3-forms`          | `web3-forms`          | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                  |
-| `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                          |
-| `@sycamore-lab/astro-page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page           |
-| `@sycamore-lab/astro-business-schemas`    | `business-schemas`    | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |
+| Package                                   | Folder                | What it is                                                                                                           |
+| ----------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `@sycamore-lab/astro-handyman-corp`       | `handyman-corp`       | The template library: sections, layouts, content schemas, wording packs, themes and the `handymanCorp()` integration |
+| `handyman-corp-demo`                      | `handyman-corp-demo`  | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it       |
+| `@sycamore-lab/astro-i18n`                | `i18n`                | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale  |
+| `@sycamore-lab/astro-component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                                                   |
+| `@sycamore-lab/astro-color-mode`          | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config               |
+| `@sycamore-lab/astro-web3-forms`          | `web3-forms`          | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                   |
+| `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                           |
+| `@sycamore-lab/astro-page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page            |
+| `@sycamore-lab/astro-business-schemas`    | `business-schemas`    | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`  |
 
-`handyman` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about `handyman` or each other, and can be used by any Astro site.
+`handyman-corp` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about `handyman-corp` or each other, and can be used by any Astro site.
 
 ## Getting started
 
@@ -36,22 +36,22 @@ npx nx check i18n                # one task of one package
 npx nx graph                     # how the packages depend on each other
 
 # Demo only
-npx nx run handyman-demo:run     # dev server, http://localhost:4321
-npx nx build handyman-demo       # production build to packages/handyman-demo/dist/
-npx nx preview handyman-demo     # serve the build locally
-npx nx lighthouse handyman-demo  # mobile and desktop Lighthouse audits, reports in .lighthouse/
+npx nx run handyman-corp-demo:run     # dev server, http://localhost:4321
+npx nx build handyman-corp-demo       # production build to packages/handyman-corp-demo/dist/
+npx nx preview handyman-corp-demo     # serve the build locally
+npx nx lighthouse handyman-corp-demo  # mobile and desktop Lighthouse audits, reports in .lighthouse/
 ```
 
-| Target       | Packages          | What it runs                                                                |
-| ------------ | ----------------- | --------------------------------------------------------------------------- |
-| `setup`      | All               | `astro sync`, to generate the types `check` and `build` need                |
-| `check`      | All, and the root | `astro check`, `eslint`, `prettier --check` and `cspell`, in parallel       |
-| `check`      | `i18n`            | Also `vitest run`, for the `*.spec.ts` files beside the sources             |
-| `fix`        | All, and the root | `eslint --fix` and `prettier --write`, in parallel                          |
-| `run`        | `handyman-demo`   | `astro dev --host`                                                          |
-| `build`      | `handyman-demo`   | `astro build`                                                               |
-| `preview`    | `handyman-demo`   | `astro preview --host`                                                      |
-| `lighthouse` | `handyman-demo`   | Builds, audits with Lighthouse CI for mobile then desktop, prints a summary |
+| Target       | Packages             | What it runs                                                                |
+| ------------ | -------------------- | --------------------------------------------------------------------------- |
+| `setup`      | All                  | `astro sync`, to generate the types `check` and `build` need                |
+| `check`      | All, and the root    | `astro check`, `eslint`, `prettier --check` and `cspell`, in parallel       |
+| `check`      | `i18n`               | Also `vitest run`, for the `*.spec.ts` files beside the sources             |
+| `fix`        | All, and the root    | `eslint --fix` and `prettier --write`, in parallel                          |
+| `run`        | `handyman-corp-demo` | `astro dev --host`                                                          |
+| `build`      | `handyman-corp-demo` | `astro build`                                                               |
+| `preview`    | `handyman-corp-demo` | `astro preview --host`                                                      |
+| `lighthouse` | `handyman-corp-demo` | Builds, audits with Lighthouse CI for mobile then desktop, prints a summary |
 
 `check` and `build` run `setup` first, and Nx caches them, skipping them when their inputs haven't changed (`nx.json`). The root is itself an Nx project (`astro-commons`, in the root `project.json`) whose `check` and `fix` cover the files outside `packages/`.
 
@@ -61,13 +61,13 @@ CI (`.github/workflows/verify-pr.yml`) runs `nx affected --target=check` against
 
 ```
 packages/
-  handyman/                  the library (@sycamore-lab/astro-handyman), published as raw source
+  handyman/                  the library (@sycamore-lab/astro-handyman-corp), published as raw source
     src/
-      integration.ts         "@sycamore-lab/astro-handyman/integration", for astro.config.mjs: handyman()
-      content.ts             "@sycamore-lab/astro-handyman/content", for src/content.config.ts: collections, schemas, singleton() and the i18n loaders
-      server.ts              "@sycamore-lab/astro-handyman/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getText, unpackPageLayoutProps, …)
+      integration.ts         "@sycamore-lab/astro-handyman-corp/integration", for astro.config.mjs: handymanCorp()
+      content.ts             "@sycamore-lab/astro-handyman-corp/content", for src/content.config.ts: collections, schemas, singleton() and the i18n loaders
+      server.ts              "@sycamore-lab/astro-handyman-corp/server", for layouts and frontmatter: every component, catalog, defaults, read-time helpers (getText, unpackPageLayoutProps, …)
       paths.ts               getServicePageStaticPaths and getAreaPageStaticPaths, for [slug] pages
-      client.ts              "@sycamore-lab/astro-handyman/client", for <script> blocks: toggleColorMode, locale paths, web3FormsKey
+      client.ts              "@sycamore-lab/astro-handyman-corp/client", for <script> blocks: toggleColorMode, locale paths, web3FormsKey
       components/            one folder per kind, each with an index.ts barrel
         cta/ hero/ services/ testimonials/ trust/   the swappable section variants
         layout/              BaseLayout, headers, footers, PromoBar, navigation (nav.ts: the standard pages)
@@ -85,10 +85,10 @@ packages/
         queries.ts           getters over the collections: getText, listServices, listReviews, …
         content.ts, server.ts   the folder's barrels, one per entry
       styles/
-        index.css            "@sycamore-lab/astro-handyman/styles": Tailwind, daisyUI, base styles
-        themes/              "@sycamore-lab/astro-handyman/styles/themes/*.css": livery, copper, clearwater
+        index.css            "@sycamore-lab/astro-handyman-corp/styles": Tailwind, daisyUI, base styles
+        themes/              "@sycamore-lab/astro-handyman-corp/styles/themes/*.css": livery, copper, clearwater
     astro.config.mjs, src/content.config.ts   only so `astro check` can type this package's own collections
-  handyman-demo/             example client project
+  handyman-corp-demo/             example client project
   i18n/                      template-agnostic
   component-variation/       template-agnostic
   color-mode/                template-agnostic
@@ -118,7 +118,7 @@ Which package has which:
 
 | Package               | `/integration`                | `/content`                                                      | `/server`                                                                        | `/client`                                                           | `/styles` |
 | --------------------- | ----------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------- |
-| `handyman`            | `handyman()`                  | `collections`, `collectionIds`, `singletonEntryIds`, schemas    | Components, `catalog`, `defaults`, queries, `collectionIds`, `singletonEntryIds` | Only its children's                                                 | Yes       |
+| `handyman-corp`       | `handymanCorp()`              | `collections`, `collectionIds`, `singletonEntryIds`, schemas    | Components, `catalog`, `defaults`, queries, `collectionIds`, `singletonEntryIds` | Only its children's                                                 | Yes       |
 | `i18n`                | `i18nConfig()`, `sitemapI18n` | `localizedGlob`, `localizedFile`                                | `getLocalizedEntry`, `getLocalizedCollection`, `HreflangLinks`, locale paths     | `defaultLocale`, `locales`, `removeLocaleFromPath`, `hasAlternates` |           |
 | `component-variation` | `variantSwitcher()`           |                                                                 | `defineVariants`, `VariantSwitch`                                                |                                                                     |           |
 | `color-mode`          | `colorModeConfig()`           |                                                                 | `ColorModeScript`, `colorMode`                                                   | `toggleColorMode`                                                   |           |
@@ -127,15 +127,15 @@ Which package has which:
 | `business-schemas`    |                               | `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema` |                                                                                  |                                                                     |           |
 | `web3-forms`          | `web3Forms()`                 |                                                                 | `Web3FormsKeyInput`, `web3FormsKey`                                              | `web3FormsKey`                                                      |           |
 
-Every package is linted with the shared configs from [the-sycamore-lab/eslint](https://github.com/the-sycamore-lab/eslint): its `eslint.config.ts` lists `@sycamore-lab/eslint-config`, then `@sycamore-lab/eslint-config-astro`, then, where it has Tailwind classes (`handyman`, `handyman-demo`), `@sycamore-lab/eslint-config-astro-tailwind`.
+Every package is linted with the shared configs from [the-sycamore-lab/eslint](https://github.com/the-sycamore-lab/eslint): its `eslint.config.ts` lists `@sycamore-lab/eslint-config`, then `@sycamore-lab/eslint-config-astro`, then, where it has Tailwind classes (`handyman-corp`, `handyman-corp-demo`), `@sycamore-lab/eslint-config-astro-tailwind`.
 
-A parent package re-exports each child's entry from its own entry of the same name (`@sycamore-lab/astro-handyman/server` re-exports `@sycamore-lab/astro-i18n/server`, …), so a client project only imports `@sycamore-lab/astro-handyman`. It takes each child integration's options under the child's name (`handyman({ i18n: { contentDir }, colorMode: { toggle } })`). A helper that works in several places, such as the entry id functions, is exported from every entry whose code needs it.
+A parent package re-exports each child's entry from its own entry of the same name (`@sycamore-lab/astro-handyman-corp/server` re-exports `@sycamore-lab/astro-i18n/server`, …), so a client project only imports `@sycamore-lab/astro-handyman-corp`. It takes each child integration's options under the child's name (`handymanCorp({ i18n: { contentDir }, colorMode: { toggle } })`). A helper that works in several places, such as the entry id functions, is exported from every entry whose code needs it.
 
 Inside a package, a folder whose code all runs in one place has an `index.ts` barrel (`components/hero/index.ts`); a folder that mixes them has one barrel per entry instead (`content/content.ts`, `content/server.ts`).
 
-### What `handyman()` sets up
+### What `handymanCorp()` sets up
 
-`integrations: [handyman()]` is all a client's `astro.config.mjs` needs. It adds:
+`integrations: [handymanCorp()]` is all a client's `astro.config.mjs` needs. It adds:
 
 - Tailwind, MDX (for `[slug]` pages) and the sitemap, which leaves out the quote form's `/thanks` page
 - The brand font, Archivo, as `--font-brand`
@@ -166,18 +166,18 @@ What the library covers:
 
 ## Starting a client project
 
-1. Copy `packages/handyman-demo/` into a new repository.
+1. Copy `packages/handyman-corp-demo/` into a new repository.
 2. Delete its `project.json`, which only Nx reads, and add the commands you need to `package.json` as scripts (`astro dev --host`, `astro build`, `astro check`).
-3. Fill in `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Set `site` and the `handyman()` options in `astro.config.mjs`. Pick a theme in `src/styles/global.css`.
+3. Fill in `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Set `site` and the `handymanCorp()` options in `astro.config.mjs`. Pick a theme in `src/styles/global.css`.
 4. Edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
 
 A client project owns only these files:
 
 | File                                      | What it holds                                                                                                                 |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handyman({ colorMode, i18n })]`                                |
+| `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handymanCorp({ colorMode, i18n })]`                            |
 | `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                     |
-| `src/content.config.ts`                   | `export { collections } from "@sycamore-lab/astro-handyman/content";`                                                         |
+| `src/content.config.ts`                   | `export { collections } from "@sycamore-lab/astro-handyman-corp/content";`                                                    |
 | `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, credentials, stats, guarantees, financing, membership, booking, social |
 | `src/content/en/text.yaml`                | Trade wording, and any change to interface wording (labels, buttons, headings)                                                |
 | `src/content/en/*.yaml`                   | Lists: `areas`, `reviews`, `faqs`, `team`, `specials` (one entry per item, each with a unique `id`)                           |
@@ -191,7 +191,7 @@ A client project owns only these files:
 | `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                                    |
 | `public/`                                 | `favicon.svg`, and client photos in `images/`                                                                                 |
 
-Everything in `text.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman/src/content/packs/en.ts` and `es.ts`). Field docs live in `packages/handyman/src/content/schemas.ts`, and in `text-schema.ts` beside it for the wording, whose keys are grouped by area (`hero.form.title`, `nav.links.services`): overriding one key keeps the defaults for the rest of its group. To move `src/content`, pass `handyman({ i18n: { contentDir } })`.
+Everything in `text.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman-corp/src/content/packs/en.ts` and `es.ts`). Field docs live in `packages/handyman-corp/src/content/schemas.ts`, and in `text-schema.ts` beside it for the wording, whose keys are grouped by area (`hero.form.title`, `nav.links.services`): overriding one key keeps the defaults for the rest of its group. To move `src/content`, pass `handymanCorp({ i18n: { contentDir } })`.
 
 ### Pages and layouts
 
@@ -208,12 +208,12 @@ intro: Repairs, replacements and new installs for homes across the region.
 A page whose wording uses company facts or other values is an [MDX page](https://docs.astro.build/en/guides/integrations-guide/mdx/) that renders the same layout itself and passes the wording as props:
 
 ```mdx
-import { getCompanyYearsInBusiness } from "@sycamore-lab/astro-handyman/server";
+import { getCompanyYearsInBusiness } from "@sycamore-lab/astro-handyman-corp/server";
 import {
   collectionIds,
   getLocalizedEntry,
   singletonEntryIds,
-} from "@sycamore-lab/astro-handyman/server";
+} from "@sycamore-lab/astro-handyman-corp/server";
 
 import AboutLayout from "../layouts/about-layout.astro";
 
@@ -240,11 +240,11 @@ The layout takes its wording either way and stacks sections:
 
 ```astro
 ---
-import type { PageLayoutProps } from "@sycamore-lab/astro-handyman/server";
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-corp/server";
 import {
   unpackPageLayoutProps,
   PageHeader,
-} from "@sycamore-lab/astro-handyman/server";
+} from "@sycamore-lab/astro-handyman-corp/server";
 
 import { CtaSection, TrustSection } from "../config/variants";
 import Layout from "./layout.astro";
@@ -277,8 +277,8 @@ const text = unpackPageLayoutProps(Astro.props);
 `src/styles/global.css` imports the library's styles and one theme file:
 
 ```css
-@import "@sycamore-lab/astro-handyman/styles";
-@import "@sycamore-lab/astro-handyman/styles/themes/livery.css"; /* or copper.css, clearwater.css */
+@import "@sycamore-lab/astro-handyman-corp/styles";
+@import "@sycamore-lab/astro-handyman-corp/styles/themes/livery.css"; /* or copper.css, clearwater.css */
 ```
 
 Each theme file defines two daisyUI themes, `light` and `dark`, plus the headline voice (`--display-*`). For a client-only theme, replace the theme import with your own `light` and `dark` blocks, copied from one of the library's theme files. The font is always Archivo: a theme changes its headline width, weight and tracking, not the family.
@@ -286,7 +286,7 @@ Each theme file defines two daisyUI themes, `light` and `dark`, plus the headlin
 Dark mode is set in `astro.config.mjs`:
 
 ```js
-integrations: [handyman({ colorMode: { default: "system", toggle: true } })],
+integrations: [handymanCorp({ colorMode: { default: "system", toggle: true } })],
 ```
 
 `default` is `system` (follow the visitor's OS), `light` or `dark`; `toggle` shows a light/dark button in the header and remembers the visitor's choice. Both can be left out, and default to the values above.
@@ -302,7 +302,7 @@ i18n: { defaultLocale: "en", locales: ["en", "es"] },
 - **Pages.** Each page has a file per language: `src/pages/about.md` for English at the site root, `src/pages/es/about.md` for Spanish under `/es/`. Layouts are shared by every language. Set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well, and move its files to `src/pages/en/`. The build fails if a page is missing from a language (the dev server only warns). `404.md` is English only, because Astro serves one 404 page for the whole site.
 - **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and each folder is complete: a language only shows the entries and fields in its own files. Nothing falls back to English, so `es/company.yaml` repeats the phone number, and an entry missing from `es/` doesn't exist in Spanish.
 - **Reading content.** Entry ids are `<locale>/<id>`. Read one with `getLocalizedEntry(locale, collectionIds.services, "fixtures")`, read a collection with `getLocalizedCollection(locale, collectionIds.services)`, use `destructureLocalizedId(entry.id).id` for an id in a URL, and get a page's locale from `Astro.currentLocale`.
-- **Wording.** `text.yaml` is the one exception to complete folders: it falls back to the library's pack for that language (`getText(locale)`). The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman/src/content/packs/` or the client writes their own `text.yaml`.
+- **Wording.** `text.yaml` is the one exception to complete folders: it falls back to the library's pack for that language (`getText(locale)`). The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman-corp/src/content/packs/` or the client writes their own `text.yaml`.
 - **Links.** Use Astro's `getRelativeLocaleUrl(locale, "/services")` from `astro:i18n`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers link to the current page in the other languages (`LanguageSwitcher`). Both skip the 404 page.
 
@@ -330,7 +330,7 @@ import {
   catalog,
   defaults,
   defineVariants,
-} from "@sycamore-lab/astro-handyman/server";
+} from "@sycamore-lab/astro-handyman-corp/server";
 
 export const { Header, Footer, HeroSection /* … */ } = defineVariants(catalog, {
   ...defaults,
@@ -371,7 +371,7 @@ To compare variants in place, run the dev server: each switchable section gets a
 
 `PromoBar` is not a header variant: it is a strip pushing the top special that sits above whichever header you pick. Add `<PromoBar slot="header" />` before the header in `src/layouts/layout.astro`, or remove it there to drop it. It renders nothing when there are no specials.
 
-Single-style sections are imported straight from `@sycamore-lab/astro-handyman/server`: `PageHeader`, `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection`, `ProseSection` and `MessageSection`.
+Single-style sections are imported straight from `@sycamore-lab/astro-handyman-corp/server`: `PageHeader`, `GuaranteesSection`, `ProcessSection`, `CouponsSection`, `MembershipSection`, `FinancingSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection`, `ProseSection` and `MessageSection`.
 
 ### Photos
 
@@ -383,7 +383,7 @@ Add it to the library as a new variant or prop, so every client gets it. For a t
 
 ### Layering
 
-The library is built so a trade-specific layer (for example a plumbing library on top of this one) can be added later without changing clients: such a layer `.extend()`s the schemas in `packages/handyman/src/content/schemas.ts` with its own `.default()`s, spreads `collections` to swap a schema or loader, spreads `catalog` and `defaults` to add variants and change picks, and re-exports each entry the way `handyman` re-exports its children. Values a layer provides are defaults; clients can still override them.
+The library is built so a trade-specific layer (for example a plumbing library on top of this one) can be added later without changing clients: such a layer `.extend()`s the schemas in `packages/handyman-corp/src/content/schemas.ts` with its own `.default()`s, spreads `collections` to swap a schema or loader, spreads `catalog` and `defaults` to add variants and change picks, and re-exports each entry the way `handyman-corp` re-exports its children. Values a layer provides are defaults; clients can still override them.
 
 ## Releasing
 

@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-corp/server";
+
+import SpecialsLayout from "../../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="Ofertas y cupones"
+  intro="Mencione la oferta al llamar o reservar en línea. Un cupón por visita, no válido con otras ofertas."
+  description={`Cupones y ofertas de plomería vigentes de ${company.name}.`}
+/>

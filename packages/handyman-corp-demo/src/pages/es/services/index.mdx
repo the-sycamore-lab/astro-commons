@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-corp/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="Servicios de plomería"
+  intro="Reparaciones, cambios e instalaciones para hogares de toda la zona. Precios fijos, aprobados por usted antes de empezar."
+  description={`Todos los servicios de plomería de ${company.name}, con precios de referencia.`}
+  sectionTitle="Todo lo que hacemos"
+/>
