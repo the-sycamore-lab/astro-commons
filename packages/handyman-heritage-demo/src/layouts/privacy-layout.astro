@@ -1,0 +1,23 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-heritage/server";
+import {
+  getText,
+  PageHeader,
+  ProseSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{ title: string }>;
+const locale = Astro.currentLocale;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(locale);
+---
+
+<Layout title={props.title}>
+  <PageHeader title={props.title} crumbs={[{ label: text.footer.privacy }]} />
+  <ProseSection>
+    <slot />
+  </ProseSection>
+</Layout>

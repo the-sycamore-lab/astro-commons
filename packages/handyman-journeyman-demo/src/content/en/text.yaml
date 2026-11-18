@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a trade-neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-journeyman.
+hero:
+  form:
+    title: Plumbing done right, priced up front, finished today.
+    requestTitle: Request a plumber
+  livery:
+    title: Leak, clog or no hot water? A licensed plumber can be at your door today.
+  picker:
+    title: Tell us what’s wrong. We’ll send the right plumber.
+    photoAlt: Fairwater Plumbing plumber at a customer’s front door
+cta:
+  emergency:
+    title: Water where it shouldn’t be? Call now.
+  split:
+    emergencyBody: Burst pipe, sewage backup or no water at all.
+    bookBody: Pick a time that suits you. We’ll confirm by text and send a photo of your plumber before they arrive.
+staff: licensed plumbers
+areas:
+  title: Plumbers across Columbus and nearby
+guarantees:
+  intro: Every job, every plumber. If we don’t keep one of these, tell us and we’ll make it right.
+  photoAlt: Plumber laying a drop cloth before starting work
+  photoBrief: Plumber in shoe covers laying a drop cloth in a kitchen
+membership:
+  body: Catch small problems before they turn into a flooded basement. One yearly visit, and you skip the line whenever something goes wrong.
+process:
+  steps:
+    - title: Call or book online
+      body: A real person answers. We give you a two-hour arrival window.
+    - title: We text when we’re on the way
+      body: With your plumber’s name and photo, so you know who’s at the door.
+    - title: You approve the price
+      body: Your plumber diagnoses the problem and shows you options with flat-rate prices.
+    - title: Fixed, cleaned up, guaranteed
+      body: We test the repair, clean up, and back it with a two-year warranty.
+services:
+  categoriesTitle: Plumbing services

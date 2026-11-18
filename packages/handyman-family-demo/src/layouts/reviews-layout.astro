@@ -1,0 +1,35 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-family/server";
+import {
+  getText,
+  PageHeader,
+  ReviewButton,
+  ReviewsGridSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  description: string;
+  intro: string;
+  sectionTitle: string;
+}>;
+const locale = Astro.currentLocale;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(locale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.title}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.reviews }]}
+  >
+    <ReviewButton />
+  </PageHeader>
+  <ReviewsGridSection title={props.sectionTitle} />
+  <CtaSection />
+</Layout>

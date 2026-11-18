@@ -1,0 +1,80 @@
+/*
+ * Clearwater: friendly and modern. Bright water blue, soft corners, wide headlines.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-fleet/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #edf7fa;
+  --color-base-300: #cfe7ef;
+  --color-base-content: #082f49;
+  --color-primary: #0369a1;
+  --color-primary-content: #ffffff;
+  --color-secondary: #5eead4;
+  --color-secondary-content: #082f49;
+  --color-accent: #e11d48;
+  --color-accent-content: #ffffff;
+  --color-neutral: #082f49;
+  --color-neutral-content: #edf7fa;
+  --color-info: #0369a1;
+  --color-info-content: #ffffff;
+  --color-success: #059669;
+  --color-success-content: #ffffff;
+  --color-warning: #f59e0b;
+  --color-warning-content: #082f49;
+  --color-error: #e11d48;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #071e30;
+  --color-base-200: #0b2940;
+  --color-base-300: #173c59;
+  --color-base-content: #e2f2f8;
+  --color-primary: #38bdf8;
+  --color-primary-content: #04202f;
+  --color-secondary: #5eead4;
+  --color-secondary-content: #04202f;
+  --color-accent: #fb7185;
+  --color-accent-content: #2a0610;
+  --color-neutral: #031420;
+  --color-neutral-content: #e2f2f8;
+  --color-info: #38bdf8;
+  --color-info-content: #04202f;
+  --color-success: #34d399;
+  --color-success-content: #022c1e;
+  --color-warning: #fbbf24;
+  --color-warning-content: #2a1c02;
+  --color-error: #fb7185;
+  --color-error-content: #2a0610;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark */
+:root {
+  --display-stretch: 100%;
+  --display-weight: 720;
+  --display-tracking: -0.025em;
+  --display-leading: 1.04;
+}

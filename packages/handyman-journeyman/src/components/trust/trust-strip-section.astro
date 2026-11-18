@@ -1,0 +1,62 @@
+---
+/** Trust variant: single band of credentials and affiliations under the hero. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { license, insured } = company.credentials ?? {};
+const { rating, reviewCount } = company.stats ?? {};
+const items = [
+  license && { icon: "shield", text: license },
+  insured && { icon: "check", text: insured },
+  company.founded && {
+    icon: "clock",
+    text: text.trust.since,
+  },
+  rating && {
+    icon: "star",
+    text: [text.trust.stars, reviewCount && text.reviewCount]
+      .filter(Boolean)
+      .join(", "),
+  },
+].filter(Boolean) as { icon: string; text: string }[];
+const affiliations = company.affiliations ?? [];
+const hasItems = items.length > 0;
+const hasAffiliations = affiliations.length > 0;
+---
+
+{(hasItems || hasAffiliations) && (
+  <section
+    class="border-b border-base-300 bg-base-100"
+    aria-label={text.trust.credentials}
+  >
+    {hasItems && (
+      <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((item) => (
+          <li class="flex items-center gap-3 font-medium">
+            <Icon name={item.icon} class="shrink-0 text-primary" /> {item.text}
+          </li>
+        ))}
+      </ul>
+    )}
+    {hasAffiliations && (
+      <ul class:list={["wrap flex flex-wrap gap-2 pb-6", !hasItems && "pt-6"]}>
+        {affiliations.map((affiliation) => (
+          <li class="badge badge-outline badge-lg">{affiliation}</li>
+        ))}
+      </ul>
+    )}
+  </section>
+)}

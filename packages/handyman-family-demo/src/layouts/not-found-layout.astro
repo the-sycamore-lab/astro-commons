@@ -1,0 +1,19 @@
+---
+/** Astro serves one 404 page for the whole site, so it is in the default locale. */
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-family/server";
+import {
+  MessageSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{ title: string; heading: string }>;
+const props = unpackPageLayoutProps(Astro.props);
+---
+
+<Layout title={props.title}>
+  <MessageSection title={props.heading}>
+    <slot />
+  </MessageSection>
+</Layout>

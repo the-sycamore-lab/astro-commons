@@ -1,0 +1,111 @@
+---
+/**
+ * Page shell: <head> (SEO, structured data, font, color mode) and body chrome.
+ * The client's src/layouts/layout.astro wraps this and fills the `header` and
+ * `footer` slots with the variants picked in src/config/variants.ts.
+ *
+ * Expects the client's layout to import its global.css (which imports the
+ * library's styles and a theme), and the brand font registered as
+ * `--font-brand` (the handymanHeritage() integration does this).
+ */
+import {
+  colorMode,
+  ColorModeScript,
+} from "@sycamore-lab/astro-color-mode/server";
+import {
+  getLocalizedEntry,
+  HreflangLinks,
+} from "@sycamore-lab/astro-i18n/server";
+import { Font } from "astro:assets";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Hide header/footer chrome (used by /variants). */
+  bare?: boolean;
+}
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title, description = company.description, bare = false } = Astro.props;
+const fullTitle = title
+  ? `${title} | ${company.name}`
+  : company.tagline
+    ? `${company.name} | ${company.tagline}`
+    : company.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const address = company.contact.address;
+const { rating, reviewCount } = company.stats ?? {};
+
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": company.businessType,
+  name: company.legalName ?? company.name,
+  url: Astro.site?.toString(),
+  telephone: company.contact.phone,
+  email: company.contact.email,
+  foundingDate: company.founded ? String(company.founded) : undefined,
+  address: address && {
+    "@type": "PostalAddress",
+    streetAddress: address.street,
+    addressLocality: address.city,
+    addressRegion: address.region,
+    postalCode: address.postalCode,
+    addressCountry: address.country,
+  },
+  aggregateRating:
+    rating && reviewCount
+      ? { "@type": "AggregateRating", ratingValue: rating, reviewCount }
+      : undefined,
+  openingHours: company.emergency?.enabled ? "Mo-Su 00:00-23:59" : undefined,
+  sameAs: Object.values(company.social ?? {}).filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang={locale} data-mode-default={colorMode.default}>
+  <head>
+    <meta charset="utf-8" />
+    <ColorModeScript />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <HreflangLinks />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="generator" content={Astro.generator} />
+    <Font cssVariable="--font-brand" preload />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(localBusiness)}
+    />
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen">
+    <a
+      href="#main"
+      class="btn fixed top-2 left-2 z-50 -translate-y-20 btn-sm focus:translate-y-0"
+    >
+      {text.skipToContent}
+    </a>
+    {!bare && <slot name="header" />}
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && <slot name="footer" />}
+  </body>
+</html>

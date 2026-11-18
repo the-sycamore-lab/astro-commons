@@ -1,0 +1,77 @@
+---
+/** Reviews variant: masonry-style wall of review cards with source and service. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  listReviews,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading, Stars } from "../ui";
+import type { ReviewsComponentProps } from "./reviews-component-props";
+
+type Props = ReviewsComponentProps;
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.reviews.grid.title, ...query } = Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
+const reviews = (await listReviews(query, locale)).map((review) => ({
+  ...review.data,
+  servicePrefix: review.data.service && `${review.data.service}, `,
+  dateLine: `${review.data.date.toLocaleDateString(locale, {
+    month: "long",
+    year: "numeric",
+  })} ${text.reviews.date} ${review.data.source}`,
+}));
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
+const intro =
+  rating != null ? summarizeRating(reviewCount, reviewSource) : undefined;
+
+function summarizeRating(
+  reviewCount: number | undefined,
+  reviewSource: string | undefined,
+): string {
+  const parts = [
+    text.ratingAverage,
+    reviewCount != null && text.fromReviews,
+    reviewSource && text.onSource,
+  ];
+  return `${parts.filter(Boolean).join(" ")}.`;
+}
+---
+
+<section class="bg-base-200 section">
+  <div class="wrap">
+    <SectionHeading title={title} intro={intro} />
+    <div class="columns-1 gap-6 sm:columns-2 lg:columns-3">
+      {reviews.map((review) => (
+        <figure class="mb-6 break-inside-avoid rounded-box bg-base-100 p-6">
+          <Stars rating={review.rating} />
+          <blockquote class="mt-3 text-lg leading-relaxed">
+            {review.body}
+          </blockquote>
+          <figcaption class="mt-4 text-sm text-base-content/70">
+            <strong class="text-base-content">{review.author}</strong>,{" "}
+            {review.location}
+            <br />
+            {review.servicePrefix}
+            {review.dateLine}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p>
+      <a href={reviewsHref} class="link font-semibold">
+        {text.reviews.readMore}
+      </a>
+    </p>
+  </div>
+</section>

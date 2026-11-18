@@ -1,0 +1,85 @@
+---
+/**
+ * Hero variant: headline + full request form side by side.
+ * Best when the client wants form leads (Gene Johnson pattern).
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyYearsInBusiness,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { QuoteForm } from "../forms";
+import { CallButton, Icon, Stars } from "../ui";
+
+interface Props {
+  title?: string;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
+const text = await getText(locale);
+const { title = text.hero.form.title } = Astro.props;
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
+const showRating = rating != null;
+const ratingText =
+  rating != null
+    ? [
+        text.ratedValue,
+        reviewCount != null && text.byNeighbors,
+        reviewSource && text.onSource,
+      ]
+        .filter(Boolean)
+        .join(" ")
+    : undefined;
+const city = company.contact.address?.city;
+const years = yearsInBusiness;
+const points = [
+  years && (city ? text.yearsServingCity : text.yearsInBusiness),
+  text.licensedEmployees,
+  company.guarantees?.[1]?.title,
+].filter(Boolean);
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
+---
+
+<section class="bg-base-200">
+  <div class="wrap grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+    <div>
+      {showRating && (
+        <p class="flex items-center gap-2 text-sm">
+          <Stars rating={rating} /> {ratingText}
+        </p>
+      )}
+      <h1 class="mt-4 font-display text-5xl sm:text-6xl lg:text-7xl">
+        {title}
+      </h1>
+      <ul class="mt-8 space-y-3 text-lg">
+        {points.map((p) => (
+          <li class="flex gap-3">
+            <Icon name="check" class="mt-1 shrink-0 text-primary" /> {p}
+          </li>
+        ))}
+      </ul>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <CallButton class="btn-lg btn-primary" />
+        {emergency && (
+          <span class="text-base-content/70">{emergency.note}</span>
+        )}
+      </div>
+    </div>
+    <div class="rounded-box border border-base-300 bg-base-100 p-6 shadow-sm sm:p-8">
+      <QuoteForm
+        compact
+        id="hero-request"
+        title={text.hero.form.requestTitle}
+      />
+    </div>
+  </div>
+</section>

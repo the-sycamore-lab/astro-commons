@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import SpecialsLayout from "../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="Specials & coupons"
+  intro="Mention the offer when you call or book online. One coupon per visit, not valid with other offers."
+  description={`Current plumbing coupons and offers from ${company.name}.`}
+/>

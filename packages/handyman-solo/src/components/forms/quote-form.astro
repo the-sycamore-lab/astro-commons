@@ -1,0 +1,234 @@
+---
+/**
+ * Service request form. Fields follow what the researched sites ask for.
+ * `compact` drops address, scheduling and consent fields for hero/sidebar use.
+ * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails the request
+ * and redirects to the client's /thanks page. Falls back to mailto.
+ */
+import {
+  defaultLocale,
+  destructureLocalizedId,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import {
+  web3FormsKey,
+  Web3FormsKeyInput,
+} from "@sycamore-lab/astro-web3-forms/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  compact?: boolean;
+  id?: string;
+  title?: string;
+  class?: string;
+}
+const {
+  compact = false,
+  id = "request",
+  title,
+  class: className = "",
+} = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+// Request emails go to the business, so they're worded in its own language.
+const emailText = await getText(defaultLocale);
+const services = (
+  await getLocalizedCollection(locale, collectionIds.services)
+).sort((a, b) => a.data.order - b.data.order);
+const action = web3FormsKey
+  ? "https://api.web3forms.com/submit"
+  : `mailto:${company.contact.email}`;
+const enctype = web3FormsKey ? undefined : "text/plain";
+const subject = emailText.form.notification.subject;
+const fromName = emailText.form.notification.from;
+// Web3Forms needs an absolute, same-domain URL; without `site` it shows its own page.
+const thanksUrl =
+  Astro.site &&
+  new URL(getRelativeLocaleUrl(locale, "/thanks"), Astro.site).href;
+// The phone number in the wording becomes a link. Wording from text.yaml may leave it out.
+const [callbackBefore, callbackAfter] = text.form.callback.split(
+  company.contact.phone,
+);
+const callbackHasPhone = callbackAfter !== undefined;
+const serviceSpan = compact ? "" : "sm:col-span-2";
+const detailsRows = compact ? 2 : 4;
+---
+
+<form
+  id={id}
+  action={action}
+  method="post"
+  enctype={enctype}
+  class:list={["quote-form grid gap-4", className]}
+>
+  {title && <h2 class="font-display text-3xl">{title}</h2>}
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="floating-label">
+      <span>{text.form.name}</span>
+      <input
+        class="input w-full"
+        name="name"
+        autocomplete="name"
+        placeholder={text.form.name}
+        required
+      />
+    </label>
+    <label class="floating-label">
+      <span>{text.form.phone}</span>
+      <input
+        class="input w-full"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        placeholder={text.form.phone}
+        required
+      />
+    </label>
+    {!compact && (
+      <label class="floating-label sm:col-span-2">
+        <span>{text.form.email}</span>
+        <input
+          class="input w-full"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder={text.form.email}
+        />
+      </label>
+    )}
+    {!compact && (
+      <label class="floating-label">
+        <span>{text.form.address}</span>
+        <input
+          class="input w-full"
+          name="address"
+          autocomplete="street-address"
+          placeholder={text.form.address}
+        />
+      </label>
+    )}
+    <label class="floating-label">
+      <span>{text.form.zip}</span>
+      <input
+        class="input w-full"
+        name="zip"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        placeholder={text.form.zip}
+        required
+      />
+    </label>
+    <label class:list={["floating-label", serviceSpan]}>
+      <span>{text.form.service}</span>
+      <select class="select w-full" name="service" required>
+        <option value="" disabled selected>
+          {text.form.service}
+        </option>
+        {services.map((s) => (
+          <option value={destructureLocalizedId(s.id).id}>
+            {s.data.title}
+          </option>
+        ))}
+        <option value="estimate">{text.services.freeEstimate}</option>
+        <option value="other">{text.form.somethingElse}</option>
+      </select>
+    </label>
+    {!compact && (
+      <>
+        <label class="floating-label">
+          <span>{text.form.date}</span>
+          <input
+            class="input w-full"
+            name="date"
+            type="date"
+            placeholder={text.form.date}
+          />
+        </label>
+        <label class="floating-label">
+          <span>{text.form.window.label}</span>
+          <select class="select w-full" name="window">
+            <option>{text.form.window.any}</option>
+            <option>{text.form.window.morning}</option>
+            <option>{text.form.window.afternoon}</option>
+            <option>{text.form.window.evening}</option>
+          </select>
+        </label>
+      </>
+    )}
+  </div>
+  <label class="floating-label">
+    <span>{text.form.details}</span>
+    <textarea
+      class="textarea w-full"
+      name="details"
+      rows={detailsRows}
+      placeholder={text.form.details}
+    ></textarea>
+  </label>
+  {!compact && (
+    <label class="flex items-start gap-3 text-sm text-base-content/75">
+      <input
+        type="checkbox"
+        name="sms_ok"
+        class="checkbox mt-0.5 checkbox-sm"
+        checked
+      />
+      <span>{text.form.smsConsent}</span>
+    </label>
+  )}
+  {web3FormsKey && (
+    <>
+      <Web3FormsKeyInput />
+      <input type="hidden" name="subject" value={subject} />
+      <input type="hidden" name="from_name" value={fromName} />
+      {thanksUrl && <input type="hidden" name="redirect" value={thanksUrl} />}
+    </>
+  )}
+  <input
+    type="checkbox"
+    name="botcheck"
+    class="hidden"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+  <button class="btn btn-lg btn-primary" type="submit">
+    {text.requestService}
+  </button>
+  <p class="text-sm text-base-content/70">
+    {callbackBefore}
+    {callbackHasPhone && (
+      <a class="link" href={company.contact.phoneHref}>
+        {company.contact.phone}
+      </a>
+    )}
+    {callbackAfter}
+  </p>
+</form>
+
+<script>
+  // Prefill from query string, e.g. /contact?service=drain-cleaning&zip=43215 (sent by HeroPickerSection)
+  const params = new URLSearchParams(location.search);
+  document
+    .querySelectorAll<HTMLFormElement>("form.quote-form")
+    .forEach((form) => {
+      for (const key of ["service", "zip"]) {
+        const value = params.get(key);
+        const field = form.elements.namedItem(key) as
+          HTMLInputElement | HTMLSelectElement | null;
+        if (value && field) field.value = value;
+      }
+    });
+</script>

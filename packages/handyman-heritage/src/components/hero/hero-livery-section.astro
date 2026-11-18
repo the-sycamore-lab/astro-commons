@@ -1,0 +1,134 @@
+---
+/**
+ * Hero variant: "Livery". The phone number is the headline, set like the
+ * lettering on the side of a service van. Best when calls are the main goal.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyYearsInBusiness,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookButton, Stars } from "../ui";
+
+interface Props {
+  title?: string;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
+const text = await getText(locale);
+const { title = text.hero.livery.title } = Astro.props;
+const { rating, reviewCount } = company.stats ?? {};
+const city = company.contact.address?.city;
+const years = yearsInBusiness;
+const tenure = years
+  ? city
+    ? text.yearsInCity
+    : text.yearsInBusiness
+  : undefined;
+const availability = company.emergency?.enabled
+  ? text.open247
+  : text.sameDayService;
+const callLabel = text.callPhone;
+const showRating = rating != null;
+const ratingText =
+  rating != null
+    ? [rating.toLocaleString(locale), reviewCount != null && text.fromReviews]
+        .filter(Boolean)
+        .join(" ")
+    : undefined;
+---
+
+<section class="hero-livery relative overflow-hidden bg-primary text-primary-content">
+  <div class="relative z-10 wrap pt-14 pb-24 sm:pt-20 sm:pb-32">
+    <h1 class="max-w-3xl text-xl font-medium sm:text-2xl">{title}</h1>
+    <a
+      href={company.contact.phoneHref}
+      class="livery-number mt-4 block font-display whitespace-nowrap hover:text-secondary focus-visible:text-secondary"
+      aria-label={callLabel}
+    >
+      {company.contact.phone}
+    </a>
+    <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg">
+        <li>{availability}</li>
+        <li>{text.priceAgreed}</li>
+        {tenure && <li>{tenure}</li>}
+      </ul>
+      <div class="flex flex-wrap items-center gap-4">
+        {showRating && (
+          <span class="flex flex-wrap items-center gap-2 text-sm">
+            <Stars rating={rating} /> {ratingText}
+          </span>
+        )}
+        <BookButton class="btn-secondary" />
+      </div>
+    </div>
+  </div>
+  <div class="livery-stripes" aria-hidden="true">
+    <span></span>
+    <span></span>
+  </div>
+</section>
+
+<style>
+  .livery-number {
+    font-size: clamp(3.2rem, 14.5vw, 12rem);
+    line-height: 0.85;
+    /* Livery lettering stays condensed whatever the theme's headline width */
+    font-stretch: 70%;
+    transition: color 0.15s;
+  }
+  /* Dark mode: the bright primary is tuned for text on dark; deepen it for a large surface */
+  :global([data-theme="dark"]) .hero-livery {
+    background: color-mix(
+      in oklab,
+      var(--color-primary) 38%,
+      var(--color-base-100)
+    );
+    color: var(--color-base-content);
+  }
+  .livery-stripes {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3.5rem;
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    gap: 0.4rem;
+    transform: skewY(-2deg);
+    transform-origin: left;
+    margin-bottom: -1.75rem;
+  }
+  .livery-stripes span:first-child {
+    background: var(--color-secondary);
+  }
+  .livery-stripes span:last-child {
+    background: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .livery-stripes span {
+      animation: livery-in 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+      transform-origin: left;
+    }
+    .livery-stripes span:last-child {
+      animation-delay: 0.12s;
+    }
+  }
+  @keyframes livery-in {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# Team members. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: walt
+  name: Walt Brenner
+  role: Founder, master plumber
+  since: 1987
+  bio: Started Fairwater out of one van after twelve years with the local union. Still reviews every sewer quote personally.
+
+- id: jess
+  name: Jess Brenner-Ortiz
+  role: Owner & general manager
+  since: 2004
+  bio: Grew up riding along on service calls. Took over day-to-day running in 2015 and built out our 24/7 dispatch.
+
+- id: marcus
+  name: Marcus Hale
+  role: Lead service plumber
+  since: 2011
+  bio: Water heater specialist and our trainer for new technicians.
+
+- id: ana
+  name: Ana Ruiz
+  role: Dispatch lead
+  since: 2016
+  bio: The voice you'll most likely hear when you call. Knows the city's traffic better than any map app.

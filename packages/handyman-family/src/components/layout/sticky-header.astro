@@ -1,0 +1,23 @@
+---
+/**
+ * Header variant: a single row that sticks to the top on scroll.
+ * Pairs well with PromoBar above it on offer-driven sites.
+ */
+import { CallButton, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+---
+
+<header class="sticky top-0 z-30 border-b border-base-300 bg-base-100/95 backdrop-blur">
+  <div class="wrap flex items-center justify-between gap-4 py-3">
+    <Logo />
+    <NavLinks />
+    <div class="flex items-center gap-2">
+      <LanguageSwitcher />
+      <ThemeToggle />
+      <CallButton class="hidden btn-primary sm:inline-flex" />
+      <CallButton class="btn-square btn-primary sm:hidden" label="" />
+      <MobileNav />
+    </div>
+  </div>
+</header>

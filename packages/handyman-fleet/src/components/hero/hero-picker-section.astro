@@ -1,0 +1,99 @@
+---
+/**
+ * Hero variant: one question ("What do you need?") + ZIP, then on to the full
+ * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, Photo } from "../ui";
+
+interface Props {
+  title?: string;
+  image?: string;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.hero.picker.title, image } = Astro.props;
+const services = (
+  await getLocalizedCollection(locale, collectionIds.services)
+).sort((a, b) => a.data.order - b.data.order);
+const photoAlt = text.hero.picker.photoAlt;
+const contactHref = getRelativeLocaleUrl(locale, "/contact");
+---
+
+<section class="relative">
+  <div class="wrap grid gap-10 py-12 lg:grid-cols-2 lg:items-center lg:py-20">
+    <div>
+      <h1 class="font-display text-5xl sm:text-6xl">{title}</h1>
+      <p class="mt-5 max-w-xl text-lg text-base-content/75">
+        {company.description}
+      </p>
+      <form
+        action={contactHref}
+        method="get"
+        class="mt-8 flex flex-col gap-3 rounded-box bg-neutral p-3 text-neutral-content sm:flex-row"
+      >
+        <label class="sr-only" for="picker-service">
+          {text.hero.picker.question}
+        </label>
+        <select
+          id="picker-service"
+          name="service"
+          class="select w-full bg-base-100 text-base-content select-lg sm:flex-2"
+          required
+        >
+          <option value="" disabled selected>
+            {text.hero.picker.question}
+          </option>
+          {services.map((s) => (
+            <option value={destructureLocalizedId(s.id).id}>
+              {s.data.title}
+            </option>
+          ))}
+          <option value="other">{text.form.somethingElse}</option>
+        </select>
+        <label class="sr-only" for="picker-zip">
+          {text.form.zip}
+        </label>
+        <input
+          id="picker-zip"
+          name="zip"
+          inputmode="numeric"
+          placeholder={text.hero.picker.zip}
+          class="input w-full bg-base-100 text-base-content input-lg sm:flex-1"
+        />
+        <button class="btn btn-lg btn-secondary">
+          {text.hero.picker.next}
+        </button>
+      </form>
+      <p class="mt-4 flex items-center gap-2 text-base-content/75">
+        <Icon name="phone" size={18} /> {text.hero.picker.ratherTalk}{" "}
+        <a href={company.contact.phoneHref} class="link font-semibold">
+          {company.contact.phone}
+        </a>
+      </p>
+    </div>
+    <Photo
+      src={image}
+      alt={photoAlt}
+      brief={text.hero.picker.photoBrief}
+      class="aspect-4/3 w-full rounded-box"
+    />
+  </div>
+</section>

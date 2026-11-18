@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-heritage.
+
+- id: r1
+  author: Dana P.
+  location: Clintonville
+  rating: 5
+  source: Google
+  date: 2026-08-14
+  service: Water heater
+  featured: true
+  body: Our water heater died on a Sunday morning. Marcus was here by noon with a new tank on the truck and we had hot water by three. He showed us the price on his tablet before touching anything.
+
+- id: r2
+  author: Ray & Elena S.
+  location: Dublin
+  rating: 5
+  source: Google
+  date: 2026-07-02
+  service: Repipe
+  featured: true
+  body: We dreaded the repipe. The crew covered every floor, cut fewer holes than I expected, and had the water back on every evening. Drywall patches were done before they left.
+
+- id: r3
+  author: Theo M.
+  location: Hilliard
+  rating: 5
+  source: Yelp
+  date: 2026-06-21
+  service: Drain cleaning
+  body: Kitchen sink backed up the night before Thanksgiving prep. They came same day, jetted the line, and showed me the camera footage of the grease they cleared.
+
+- id: r4
+  author: Priya K.
+  location: Westerville
+  rating: 5
+  source: Google
+  date: 2026-05-30
+  service: Leak repair
+  body: Found a slab leak another company said would need a jackhammer. Fairwater located it to within a foot and rerouted the line through the attic instead.
+
+- id: r5
+  author: Gloria H.
+  location: Upper Arlington
+  rating: 5
+  source: Angi
+  date: 2026-04-11
+  service: Sewer line
+  featured: true
+  body: They ran a camera, let me watch the footage, and said the line could be lined instead of dug up. Saved us thousands and the yard.
+
+- id: r6
+  author: Ben O.
+  location: Grove City
+  rating: 4
+  source: Google
+  date: 2026-03-08
+  service: Toilet repair
+  body: Arrived at the end of the window rather than the start, but called ahead and the repair was quick and fairly priced.

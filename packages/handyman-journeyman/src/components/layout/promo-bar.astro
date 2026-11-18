@@ -1,0 +1,29 @@
+---
+/**
+ * Promo bar: a strip that pushes the top offer (first entry in
+ * src/content/specials.yaml). Renders nothing when there are no specials.
+ * Place it above the header in the client's layout.
+ * Seen on offer-driven sites (e.g. Gene Johnson, Fallon).
+ */
+import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const [offer] = await getLocalizedCollection(locale, collectionIds.specials);
+const promo =
+  offer &&
+  `${offer.data.amount} ${offer.data.title.toLocaleLowerCase(locale)}.`;
+const specialsHref = getRelativeLocaleUrl(locale, "/specials");
+---
+
+{promo && (
+  <a href={specialsHref} class="block bg-secondary text-secondary-content">
+    <p class="wrap py-2 text-center text-sm">
+      <strong class="font-semibold">{promo}</strong>{" "}
+      <span class="underline underline-offset-4">{text.specials.seeAll}</span>
+    </p>
+  </a>
+)}

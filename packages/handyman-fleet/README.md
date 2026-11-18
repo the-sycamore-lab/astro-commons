@@ -1,0 +1,163 @@
+# @sycamore-lab/astro-handyman-fleet
+
+[Astro](https://astro.build) sections, layouts and content schemas for the brochure sites of small home-service businesses: handymen, plumbers, electricians and the like. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+
+A site built with it is a small project that fills in the company's details in YAML, and keeps short page and layout files that stack the library's sections.
+
+## What it covers
+
+- **Lead capture.** Click-to-call buttons, a quote request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, a text-us link and an embedded map.
+- **Trust.** Reviews, license and insurance credentials, years in business, guarantees, affiliations and team bios.
+- **Offers.** Specials and coupons with a promo bar, a membership plan and financing.
+- **Branding.** Three themes, each with light and dark mode, and seven slots of swappable section variants.
+- **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
+- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English and Spanish wording is included.
+
+## Install
+
+```sh
+npm install @sycamore-lab/astro-handyman-fleet astro
+```
+
+## Setup
+
+**1. Add the integration.**
+
+```js
+// astro.config.mjs
+import { handymanFleet } from "@sycamore-lab/astro-handyman-fleet/integration";
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  site: "https://example-plumbing.com",
+  integrations: [handymanFleet()],
+});
+```
+
+**2. Use the library's content collections.**
+
+```ts
+// src/content.config.ts
+export { collections } from "@sycamore-lab/astro-handyman-fleet/content";
+```
+
+**3. Import the styles and a theme.**
+
+```css
+/* src/styles/global.css */
+@import "@sycamore-lab/astro-handyman-fleet/styles";
+@import "@sycamore-lab/astro-handyman-fleet/styles/themes/livery.css"; /* or copper.css, clearwater.css */
+```
+
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+
+**5. Pick the variants** of the sections that come in more than one style:
+
+```ts
+// src/config/variants.ts
+import {
+  catalog,
+  defaults,
+  defineVariants,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+export const {
+  Header,
+  Footer,
+  HeroSection,
+  TrustSection,
+  ServicesSection,
+  ReviewsSection,
+  CtaSection,
+} = defineVariants(catalog, {
+  ...defaults,
+  HeroSection: catalog.HeroSection.HeroLiverySection,
+});
+```
+
+On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
+
+**6. Stack sections into pages.**
+
+```astro
+---
+// src/layouts/layout.astro
+import "../styles/global.css";
+
+import type { BaseLayoutProps } from "@sycamore-lab/astro-handyman-fleet/server";
+import {
+  BaseLayout,
+  PromoBar,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import { Footer, Header } from "../config/variants";
+
+type Props = BaseLayoutProps;
+---
+
+<BaseLayout {...Astro.props}>
+  <PromoBar slot="header" />
+  <Header slot="header" />
+  <slot />
+  <Footer slot="footer" />
+</BaseLayout>
+```
+
+```astro
+---
+// src/pages/index.astro
+import {
+  FaqSection,
+  GuaranteesSection,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import {
+  CtaSection,
+  HeroSection,
+  ReviewsSection,
+  ServicesSection,
+  TrustSection,
+} from "../config/variants";
+import Layout from "../layouts/layout.astro";
+---
+
+<Layout title="Fairwater Plumbing">
+  <HeroSection />
+  <TrustSection />
+  <ServicesSection />
+  <GuaranteesSection />
+  <ReviewsSection />
+  <FaqSection />
+  <CtaSection />
+</Layout>
+```
+
+The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
+
+Sections with a single style, such as `FaqSection` and `GuaranteesSection` above, are imported straight from `@sycamore-lab/astro-handyman-fleet/server`.
+
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
+
+## Quote request emails
+
+The quote form emails the business through Web3Forms. Get an access key on [web3forms.com](https://web3forms.com) and set it in `.env`, or in your host's build settings:
+
+```sh
+WEB3_FORMS_KEY=your-access-key
+```
+
+After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead.
+
+## Languages
+
+A site is English only until `i18n` is set in `astro.config.mjs`:
+
+```js
+i18n: { defaultLocale: "en", locales: ["en", "es"] },
+```
+
+Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `text.yaml`, which falls back to the library's wording for that language. The build fails when a page is missing from a language.
+
+## More
+
+The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-fleet-demo`, in English and Spanish. Copying it is the quickest way to start a new site.

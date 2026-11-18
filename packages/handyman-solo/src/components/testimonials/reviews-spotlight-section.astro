@@ -1,0 +1,86 @@
+---
+/** Reviews variant: aggregate score beside one large featured quote, with two smaller quotes. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  listReviews,
+  singletonEntryIds,
+} from "../../content/server";
+import { Stars } from "../ui";
+import type { ReviewsComponentProps } from "./reviews-component-props";
+
+type Props = ReviewsComponentProps;
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.reviews.spotlight.title, ...query } = Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const reviews = await listReviews({ featuredOnly: true, ...query }, locale);
+const [leadReview, ...otherReviews] = reviews;
+const secondaryReviews = otherReviews.slice(0, 2);
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
+const showRating = rating != null;
+const ratingLabel = rating != null ? rating.toLocaleString(locale) : undefined;
+const showReviewCount = reviewCount != null;
+const reviewCountLabel = [
+  reviewCount != null && text.reviewCount,
+  reviewSource && text.onSource,
+]
+  .filter(Boolean)
+  .join(" ");
+const googleUrl = company.social?.google;
+const readOnLabel = text.reviews.readOn;
+---
+
+<section class="section">
+  <div class="wrap grid gap-12 lg:grid-cols-[1fr_2fr]">
+    <div>
+      <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+      {showRating && (
+        <>
+          <p class="mt-6 font-display text-7xl text-primary">{ratingLabel}</p>
+          <Stars rating={rating} class="mt-2" />
+        </>
+      )}
+      {showReviewCount && (
+        <p class="mt-2 text-base-content/75">{reviewCountLabel}</p>
+      )}
+      {googleUrl && (
+        <a href={googleUrl} class="btn mt-6 btn-outline" rel="noopener">
+          {readOnLabel}
+        </a>
+      )}
+    </div>
+    <div>
+      {leadReview && (
+        <figure class="border-l-4 border-secondary pl-6">
+          <blockquote class="font-display text-2xl leading-snug sm:text-3xl">
+            “{leadReview.data.body}”
+          </blockquote>
+          <figcaption class="mt-4 text-base-content/70">
+            <strong class="text-base-content">{leadReview.data.author}</strong>,{" "}
+            {leadReview.data.location}, {leadReview.data.service}
+          </figcaption>
+        </figure>
+      )}
+      <div class="mt-10 grid gap-8 sm:grid-cols-2">
+        {secondaryReviews.map((review) => (
+          <figure>
+            <Stars rating={review.data.rating} />
+            <blockquote class="mt-2">{review.data.body}</blockquote>
+            <figcaption class="mt-3 text-sm text-base-content/70">
+              <strong class="text-base-content">{review.data.author}</strong>,{" "}
+              {review.data.location}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

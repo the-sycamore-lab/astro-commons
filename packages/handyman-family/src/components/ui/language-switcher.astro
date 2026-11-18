@@ -1,0 +1,59 @@
+---
+/**
+ * Links to the current page in the site's other locales, each named in its
+ * own language. Renders nothing on 404 and 500 pages or a single-locale site.
+ */
+import {
+  hasAlternates,
+  locales,
+  removeLocaleFromPath,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const path = removeLocaleFromPath(Astro.url.pathname);
+const others = hasAlternates(Astro.routePattern)
+  ? locales
+      .filter((other) => other !== locale)
+      .map((other) => ({
+        locale: other,
+        href: getRelativeLocaleUrl(other, path),
+        label: languageName(other),
+      }))
+  : [];
+const hasOthers = others.length > 0;
+
+function languageName(language: string): string {
+  const name = new Intl.DisplayNames([language], { type: "language" }).of(
+    language,
+  );
+  if (!name) return language;
+  return `${name.charAt(0).toLocaleUpperCase(language)}${name.slice(1)}`;
+}
+---
+
+{hasOthers && (
+  <nav aria-label={text.nav.language} class={className}>
+    <ul class="flex items-center gap-1">
+      {others.map((alternate) => (
+        <li>
+          <a
+            href={alternate.href}
+            hreflang={alternate.locale}
+            lang={alternate.locale}
+            class="btn btn-ghost btn-sm"
+          >
+            {alternate.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

@@ -1,0 +1,27 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-family/server";
+import {
+  FaqSection,
+  getText,
+  PageHeader,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  description: string;
+  sectionTitle: string;
+}>;
+const locale = Astro.currentLocale;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(locale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader title={props.title} crumbs={[{ label: text.nav.links.faq }]} />
+  <FaqSection title={props.sectionTitle} />
+  <CtaSection />
+</Layout>

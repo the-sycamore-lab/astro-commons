@@ -1,0 +1,49 @@
+---
+/**
+ * Header variant: logo, nav and a book button, with a call icon on small screens.
+ * Common on established multi-truck plumbers (e.g. Len The Plumber, Lewis MacLean).
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookButton, Icon, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const callLabel = text.callPhone;
+---
+
+<header class="relative z-30 bg-base-100">
+  <div class="border-b border-base-300">
+    <div class="wrap flex items-center justify-between gap-4 py-3">
+      <Logo />
+      <NavLinks />
+      <div class="flex items-center gap-2">
+        <LanguageSwitcher />
+        <ThemeToggle />
+        <BookButton class="hidden btn-secondary md:inline-flex" />
+        <a
+          href={contact.phoneHref}
+          class="btn btn-square btn-primary sm:hidden"
+          aria-label={callLabel}
+        >
+          <Icon name="phone" size={20} />
+        </a>
+        <MobileNav />
+      </div>
+    </div>
+  </div>
+</header>

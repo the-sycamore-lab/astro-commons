@@ -1,0 +1,48 @@
+---
+/** Services variant: large typographic list, one row per service with its warning signs. */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServices } from "../../content/server";
+import { SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
+
+type Props = ServicesComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.services.indexTitle, intro, ...query } = Astro.props;
+const services = (await listServices(query, locale)).map((service) => ({
+  ...service.data,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+  priceLabel: service.data.priceFrom
+    ? `${text.services.priceFrom} ${service.data.priceFrom}`
+    : text.services.freeEstimate,
+}));
+---
+
+<section class="section">
+  <div class="wrap">
+    <SectionHeading title={title} intro={intro} />
+    <ul class="border-t-2 border-base-content">
+      {services.map((service) => (
+        <li class="border-b border-base-300">
+          <a
+            href={service.href}
+            class="group grid gap-2 py-6 md:grid-cols-[1fr_1.2fr_auto] md:items-baseline md:gap-8"
+          >
+            <h3 class="font-display text-3xl group-hover:text-primary sm:text-4xl">
+              {service.title}
+            </h3>
+            <p class="text-base-content/75">{service.summary}</p>
+            <span class="text-sm font-semibold whitespace-nowrap">
+              {service.priceLabel}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

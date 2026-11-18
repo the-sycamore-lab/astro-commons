@@ -1,0 +1,29 @@
+---
+/** How a service call works. Real sequence, so steps are numbered. */
+import { getText } from "../../content/server";
+import { SectionHeading } from "../ui";
+
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const steps = text.process.steps.map((step, index) => ({
+  ...step,
+  number: index + 1,
+}));
+---
+
+<section class="bg-base-200 section">
+  <div class="wrap">
+    <SectionHeading title={text.process.title} />
+    <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step) => (
+        <li class="relative border-t-2 border-base-content pt-5">
+          <span class="font-display text-5xl text-primary" aria-hidden="true">
+            {step.number}
+          </span>
+          <h3 class="mt-2 text-xl font-semibold">{step.title}</h3>
+          <p class="mt-2 text-base-content/75">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

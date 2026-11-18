@@ -1,0 +1,80 @@
+---
+/** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyYearsInBusiness,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
+const text = await getText(locale);
+const { rating, reviewCount, jobsCompleted, technicians } = company.stats ?? {};
+const { license, insured } = company.credentials ?? {};
+const affiliations = company.affiliations ?? [];
+const figures = [
+  company.founded && {
+    value: String(company.founded),
+    label: text.ledger.founded,
+  },
+  jobsCompleted && { value: jobsCompleted, label: text.ledger.jobs },
+  technicians && {
+    value: String(technicians),
+    label: capitalize(`${text.staff} ${text.ledger.staff}`),
+  },
+  rating && {
+    value: `${rating.toLocaleString(locale)}/5`,
+    label: reviewCount ? text.ledger.averageOf : text.ledger.average,
+  },
+].filter(Boolean) as { value: string; label: string }[];
+const facts = [
+  license && `${license}.`,
+  insured && `${insured}.`,
+  affiliations.length > 0 && text.ledger.memberOf,
+  yearsInBusiness && text.ledger.familyOwned,
+].filter(Boolean);
+const hasFigures = figures.length > 0;
+const hasFacts = facts.length > 0;
+const factsText = facts.join(" ");
+
+function capitalize(value: string): string {
+  return `${value.charAt(0).toLocaleUpperCase(locale)}${value.slice(1)}`;
+}
+---
+
+{(hasFigures || hasFacts) && (
+  <section
+    class="bg-neutral text-neutral-content"
+    aria-label={text.ledger.facts}
+  >
+    <div class="wrap py-10">
+      {hasFigures && (
+        <dl class="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
+          {figures.map((figure) => (
+            <div class="flex flex-col border-l border-neutral-content/25 pl-4">
+              <dt class="text-sm text-neutral-content/70">{figure.label}</dt>
+              <dd class="order-first font-display text-4xl sm:text-5xl">
+                {figure.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {hasFacts && (
+        <p
+          class:list={["text-sm text-neutral-content/70", hasFigures && "mt-8"]}
+        >
+          {factsText}
+        </p>
+      )}
+    </div>
+  </section>
+)}

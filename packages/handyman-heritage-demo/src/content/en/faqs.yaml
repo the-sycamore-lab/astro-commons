@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-heritage.
+
+- id: f1
+  home: true
+  topic: Pricing
+  question: Do you charge by the hour?
+  answer: No. After diagnosing the problem, your plumber gives you a written flat-rate price. You approve it before any work starts, and that's the price you pay even if the job takes longer than expected.
+
+- id: f2
+  home: true
+  topic: Scheduling
+  question: Can you come today?
+  answer: Usually, yes. Call before noon and we can almost always get a plumber to you the same day. For leaks and no-heat emergencies we dispatch around the clock.
+
+- id: f3
+  home: true
+  topic: Pricing
+  question: Is there a fee to come out?
+  answer: There's a $79 diagnostic fee, which we waive if you go ahead with the repair. Care Club members never pay it.
+
+- id: f4
+  home: true
+  topic: Warranty
+  question: What if the repair fails?
+  answer: All our workmanship carries a two-year warranty. If something we fixed fails, we come back and make it right at no charge.
+
+- id: f5
+  topic: Emergencies
+  question: What should I do while I wait for an emergency plumber?
+  answer: Turn off the main water shut-off, usually where the water line enters the house near the meter. If water is near outlets or appliances, switch off power to that area at the breaker panel.
+
+- id: f6
+  topic: Payment
+  question: Do you offer financing?
+  answer: Yes. Larger jobs like water heaters, repipes and sewer lines can be financed over 12 to 60 months, with 0% APR options for qualified buyers.
+
+- id: f7
+  topic: General
+  question: Are your plumbers employees or subcontractors?
+  answer: Every plumber is a licensed, background-checked Fairwater employee. We don't subcontract service calls.

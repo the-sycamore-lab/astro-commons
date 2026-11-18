@@ -1,0 +1,18 @@
+---
+import "../styles/global.css";
+
+import type { BaseLayoutProps } from "@sycamore-lab/astro-handyman-solo/server";
+import { BaseLayout, PromoBar } from "@sycamore-lab/astro-handyman-solo/server";
+
+import { Footer, Header } from "../config";
+
+type Props = BaseLayoutProps;
+---
+
+<BaseLayout {...Astro.props}>
+  <slot name="head" slot="head" />
+  <PromoBar slot="header" />
+  <Header slot="header" />
+  <slot />
+  <Footer slot="footer" />
+</BaseLayout>

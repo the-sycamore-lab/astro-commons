@@ -1,0 +1,42 @@
+---
+/** CTA variant: full-width emergency band with call and book buttons. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookButton, CallButton } from "../ui";
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
+const {
+  title = emergency ? text.cta.emergency.title : text.cta.emergency.readyTitle,
+  body = emergency ? emergency.note : text.cta.emergency.readyBody,
+} = Astro.props;
+---
+
+<section class="bg-accent text-accent-content">
+  <div class="wrap flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
+    <div>
+      <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+      <p class="mt-2 text-lg opacity-90">{body}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <CallButton class="border-0 bg-base-100 text-base-content btn-lg" />
+      <BookButton class="border-current btn-outline text-accent-content btn-lg" />
+    </div>
+  </div>
+</section>
