@@ -1,0 +1,24 @@
+---
+/**
+ * Header variant: logo on the left, quiet links and a "Book a call" button on
+ * the right, over a hairline. The default.
+ */
+import { BookButton, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+---
+
+<header class="relative z-30 border-b hairline bg-base-100">
+  <div class="wrap flex h-16 items-center justify-between gap-6 sm:h-20">
+    <Logo />
+    <div class="flex items-center gap-2 lg:gap-8">
+      <NavLinks />
+      <div class="flex items-center gap-1">
+        <LanguageSwitcher />
+        <ThemeToggle />
+      </div>
+      <BookButton class="hidden btn-primary btn-sm sm:inline-flex" />
+      <MobileNav />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,51 @@
+---
+/** What the studio stands for (`principles` in company.yaml), in a numbered list. Renders nothing without principles. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const {
+  data: { principles },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.principles.title, intro = text.principles.intro } =
+  Astro.props;
+const items = principles.map((principle, index) => ({
+  ...principle,
+  number: String(index + 1).padStart(2, "0"),
+}));
+const hasPrinciples = items.length > 0;
+---
+
+{hasPrinciples && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <dl class="border-t hairline">
+        {items.map((item) => (
+          <div class="grid gap-3 border-b hairline py-8 sm:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.3fr)] sm:gap-8">
+            <span class="label-mono text-base-content/50" aria-hidden="true">
+              {item.number}
+            </span>
+            <dt class="font-display text-3xl">{item.title}</dt>
+            <dd class="text-lg text-base-content/70">{item.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+)}

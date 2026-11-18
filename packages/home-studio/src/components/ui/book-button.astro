@@ -1,0 +1,22 @@
+---
+/** Leads to /book, where visitors schedule a call. */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = "btn-outline", label } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const href = getRelativeLocaleUrl(locale, "/book");
+const buttonText = label ?? text.bookCall;
+---
+
+<a href={href} class:list={["btn", className]}>
+  <Icon name="calendar" size={18} />
+  <span>{buttonText}</span>
+</a>

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Client quotes. Every entry needs a unique `id`. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-home-studio.
+- id: ferro-vine
+  quote: Antes nuestras reservas eran una agenda de papel y un teléfono que no dejaba de sonar. Ahora la mitad de las mesas se reservan en línea durante la noche, y por fin el sitio se parece al restaurante.
+  author: Marta Ferro
+  role: Dueña
+  company: Ferro & Vine
+  featured: true
+- id: lantern-physio
+  quote: Me explicaron cada paso sin hacerme sentir lento. Ahora aparecemos cuando buscan “fisioterapia cerca de mí” en nuestro barrio, y los pacientes nuevos lo mencionan.
+  author: Sam Okafor
+  role: Gerente de la clínica
+  company: Lantern Physio
+  featured: true
+- id: oak-street
+  quote: Presupuesto pequeño, plan claro y terminado en la fecha que dijeron. Los pedidos anticipados en línea pagaron el proyecto en dos meses.
+  author: Lea Brandt
+  company: Oak Street Bakery

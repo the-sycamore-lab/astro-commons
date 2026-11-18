@@ -1,0 +1,24 @@
+---
+/**
+ * Header variant: the logo centered on its own line and the links in a row
+ * beneath it, with no button. For a studio whose logo should lead.
+ */
+import { LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+---
+
+<header class="relative z-30 bg-base-100">
+  <div class="wrap grid grid-cols-[1fr_auto_1fr] items-center gap-4 pt-6 pb-4 sm:pt-8">
+    <span aria-hidden="true"></span>
+    <Logo class="justify-self-center" />
+    <div class="flex items-center gap-1 justify-self-end">
+      <LanguageSwitcher />
+      <ThemeToggle />
+      <MobileNav />
+    </div>
+  </div>
+  <div class="wrap hidden justify-center border-b hairline pb-4 lg:flex">
+    <NavLinks />
+  </div>
+</header>

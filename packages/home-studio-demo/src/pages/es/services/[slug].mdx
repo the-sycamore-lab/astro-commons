@@ -1,0 +1,7 @@
+---
+layout: ../../../layouts/service-layout.astro
+---
+
+import { getServicePageStaticPaths } from "@sycamore-lab/astro-home-studio/server";
+
+export const getStaticPaths = () => getServicePageStaticPaths("es");

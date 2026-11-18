@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-home-studio.
+- id: cost
+  question: How much does a website cost?
+  answer: Most small-business sites land between $4,500 and $9,000, depending on the number of pages and what it needs to do. You get a fixed price in writing before we start.
+  home: true
+- id: timeline
+  question: How long does a project take?
+  answer: A typical site takes four to six weeks from the first call to launch. An online store or booking setup adds two to three weeks.
+  home: true
+- id: own
+  question: Will I own my website?
+  answer: Yes. The domain, the hosting account and the content are in your name. If you ever leave us, you take everything with you.
+  home: true
+- id: edit
+  question: Can I update the site myself?
+  answer: Yes. We set up simple editing for the things that change, like opening hours, menus and prices, and show you how in a short session.
+- id: existing
+  question: We already have a website. Can you improve it instead?
+  answer: Often, yes. We start with a short review and tell you honestly whether to fix what you have or start fresh.
+- id: support
+  question: What happens after launch?
+  answer: Every project includes 30 days of fixes. After that, an optional care plan covers updates, backups and small changes for a flat monthly fee.

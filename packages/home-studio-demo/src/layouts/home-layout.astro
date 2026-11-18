@@ -1,0 +1,38 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-home-studio/server";
+import {
+  ClientsSection,
+  FaqSection,
+  GuidesSection,
+  ProcessSection,
+  TestimonialsSection,
+  unpackPageLayoutProps,
+  UseCasesSection,
+} from "@sycamore-lab/astro-home-studio/server";
+
+import { CtaSection, HeroSection, ServicesSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  servicesTitle: string;
+  servicesIntro: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+---
+
+<Layout>
+  <HeroSection />
+  <ClientsSection />
+  <ServicesSection
+    featuredOnly
+    seeAll
+    title={props.servicesTitle}
+    intro={props.servicesIntro}
+  />
+  <UseCasesSection featuredOnly seeAll />
+  <ProcessSection />
+  <TestimonialsSection featuredOnly limit={2} />
+  <GuidesSection limit={3} seeAll />
+  <FaqSection homeOnly />
+  <CtaSection />
+</Layout>

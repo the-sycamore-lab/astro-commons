@@ -1,0 +1,22 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-home-studio/server";
+import {
+  getText,
+  PageHeader,
+  ProseSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-home-studio/server";
+
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{ title: string }>;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(Astro.currentLocale);
+---
+
+<Layout title={props.title}>
+  <PageHeader title={props.title} crumbs={[{ label: text.footer.privacy }]} />
+  <ProseSection>
+    <slot />
+  </ProseSection>
+</Layout>

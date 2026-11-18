@@ -1,0 +1,83 @@
+---
+/**
+ * Guides for the studio's clients, as a list of rows with each guide's
+ * summary and reading time. Renders nothing without guides.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { GuidesQuery } from "../../content/server";
+import { getText, listGuides } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+
+type Props = GuidesQuery & {
+  title?: string;
+  intro?: string;
+  /** Show a link to /guides under the list. */
+  seeAll?: boolean;
+};
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.guides.title,
+  intro = text.guides.intro,
+  seeAll = false,
+  ...query
+} = Astro.props;
+const guides = (await listGuides(query, locale)).map((guide) => ({
+  ...guide.data,
+  icon: guide.data.icon ?? "spark",
+  href: getRelativeLocaleUrl(
+    locale,
+    `/guides/${destructureLocalizedId(guide.id).id}`,
+  ),
+}));
+const hasGuides = guides.length > 0;
+const guidesHref = getRelativeLocaleUrl(locale, "/guides");
+---
+
+{hasGuides && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="border-t hairline">
+        {guides.map((guide) => (
+          <li class="border-b hairline">
+            <a
+              href={guide.href}
+              class="group grid gap-3 py-7 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-center sm:gap-8"
+            >
+              <span class="hidden sm:block" aria-hidden="true">
+                <Icon name={guide.icon} size={26} />
+              </span>
+              <span>
+                <span class="block text-xl font-medium sm:text-2xl">
+                  {guide.title}
+                </span>
+                <span class="mt-1.5 block max-w-2xl text-base-content/65">
+                  {guide.summary}
+                </span>
+              </span>
+              <span class="flex items-center gap-6 label-mono text-base-content/55">
+                {guide.readingTime && <span>{guide.readingTime}</span>}
+                <span
+                  class="text-lg text-base-content transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={guidesHref} class="link font-medium link-hover">
+            {text.guides.seeAll} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

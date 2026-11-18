@@ -1,0 +1,67 @@
+---
+/**
+ * The kinds of business the studio knows well, as cards linking to each use
+ * case's page. Renders nothing without use cases.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { UseCasesQuery } from "../../content/server";
+import { getText, listUseCases } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+
+type Props = UseCasesQuery & {
+  title?: string;
+  intro?: string;
+  /** Show a link to /use-cases under the cards. */
+  seeAll?: boolean;
+};
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.useCases.title,
+  intro = text.useCases.intro,
+  seeAll = false,
+  ...query
+} = Astro.props;
+const useCases = (await listUseCases(query, locale)).map((useCase) => ({
+  ...useCase.data,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/use-cases/${destructureLocalizedId(useCase.id).id}`,
+  ),
+}));
+const hasUseCases = useCases.length > 0;
+const useCasesHref = getRelativeLocaleUrl(locale, "/use-cases");
+---
+
+{hasUseCases && (
+  <section class="bg-base-200 section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-4 md:grid-cols-2">
+        {useCases.map((useCase) => (
+          <li class="relative flex flex-col rounded-box border hairline bg-base-100 p-8 transition-colors hover:border-base-content sm:p-10">
+            {useCase.icon && <Icon name={useCase.icon} size={28} />}
+            <h3 class="mt-10 font-display text-3xl sm:text-4xl">
+              <a href={useCase.href} class="after:absolute after:inset-0">
+                {useCase.title}
+              </a>
+            </h3>
+            <p class="mt-3 max-w-md text-base-content/70">{useCase.summary}</p>
+            <span class="mt-auto pt-8 font-medium" aria-hidden="true">
+              {text.readMore} →
+            </span>
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={useCasesHref} class="link font-medium link-hover">
+            {text.useCases.seeAll} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

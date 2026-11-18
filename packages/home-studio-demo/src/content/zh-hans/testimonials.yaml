@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Client quotes. Every entry needs a unique `id`. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-home-studio.
+- id: ferro-vine
+  quote: 以前我们的订位靠一本纸质登记簿和一部响个不停的电话。现在一半的桌位是客人晚上在网上订好的，网站也终于和餐厅本身一样有样子了。
+  author: Marta Ferro
+  role: 店主
+  company: Ferro & Vine
+  featured: true
+- id: lantern-physio
+  quote: 每一步他们都解释得很清楚，从来不让我觉得自己笨。现在在我们这一带搜“附近的理疗”，我们排在前面，新病人也会提到这一点。
+  author: Sam Okafor
+  role: 诊所经理
+  company: Lantern Physio
+  featured: true
+- id: oak-street
+  quote: 预算不多，计划清楚，按说好的日期完成。光是线上预订，两个月就把项目费用赚回来了。
+  author: Lea Brandt
+  company: Oak Street Bakery

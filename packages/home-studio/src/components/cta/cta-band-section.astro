@@ -1,0 +1,29 @@
+---
+/**
+ * CTA variant: a full-width band in inverted ink with a headline and the two
+ * ways to start. The default; the strongest contrast on the page.
+ */
+import { getText } from "../../content/server";
+import { BookButton, EnquireButton } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.band.title, intro = text.cta.band.intro } =
+  Astro.props;
+---
+
+<section class="wrap section">
+  <div class="rounded-box bg-neutral px-7 py-14 text-neutral-content sm:px-14 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_auto] lg:items-end">
+      <div>
+        <h2 class="font-display text-4xl sm:text-6xl">{title}</h2>
+        <p class="mt-5 max-w-xl text-lg text-neutral-content/70">{intro}</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <EnquireButton class="border-neutral-content bg-neutral-content text-neutral btn-lg hover:bg-neutral-content/85" />
+        <BookButton class="border-neutral-content/40 btn-outline text-neutral-content btn-lg hover:border-neutral-content hover:bg-neutral-content hover:text-neutral" />
+      </div>
+    </div>
+  </div>
+</section>

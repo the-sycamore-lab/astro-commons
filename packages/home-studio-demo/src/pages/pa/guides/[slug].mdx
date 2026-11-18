@@ -1,0 +1,7 @@
+---
+layout: ../../../layouts/guide-layout.astro
+---
+
+import { getGuidePageStaticPaths } from "@sycamore-lab/astro-home-studio/server";
+
+export const getStaticPaths = () => getGuidePageStaticPaths("pa");

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Copy this studio words differently, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-home-studio.
+hero:
+  title: Sitios web y herramientas que ayudan a crecer a los negocios locales.
+form:
+  reply: Respondemos en un día hábil, normalmente antes. Tus datos solo se usan para responderte.

@@ -1,0 +1,109 @@
+---
+/**
+ * Body of a guide page: when it was updated and how long it takes to read,
+ * the guide itself, an offer to do it for the client (linking the guide's
+ * service when it names one), and the other guides.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText, listGuides } from "../../content/server";
+import { BookButton, EnquireButton } from "../ui";
+
+interface Props {
+  guide: CollectionEntry<typeof collectionIds.guides>;
+}
+const { guide } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { Content } = await render(guide);
+const { readingTime, updated, service: serviceId } = guide.data;
+const updatedLine =
+  updated &&
+  `${text.guides.updated} ${updated.toLocaleDateString(locale, { dateStyle: "long" })}`;
+const updatedIso = updated?.toISOString().slice(0, 10);
+const hasMeta = Boolean(readingTime || updatedLine);
+const service = serviceId
+  ? await getLocalizedEntry(locale, collectionIds.services, serviceId)
+  : undefined;
+const serviceLink = service && {
+  title: service.data.title,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+};
+// The service's name in the wording becomes a link.
+const [askBefore, askAfter] = text.guides.detail.askBody.split("{service}");
+const askLink = askAfter !== undefined ? serviceLink : undefined;
+const askNoService = text.guides.detail.askBodyNoService;
+const others = (await listGuides({}, locale))
+  .filter((other) => other.id !== guide.id)
+  .map((other) => ({
+    title: other.data.title,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/guides/${destructureLocalizedId(other.id).id}`,
+    ),
+  }));
+const hasOthers = others.length > 0;
+---
+
+<div class="wrap pb-8">
+  <div class="max-w-2xl">
+    {hasMeta && (
+      <p class="flex flex-wrap gap-x-6 gap-y-1 border-y hairline py-4 label-mono text-base-content/55">
+        {readingTime && <span>{readingTime}</span>}
+        {updatedLine && <time datetime={updatedIso}>{updatedLine}</time>}
+      </p>
+    )}
+    <article class="prose-studio mt-12 text-lg">
+      <Content />
+    </article>
+    <aside class="mt-16 rounded-box bg-base-200 p-7 sm:p-10">
+      <h2 class="font-display text-3xl">{text.guides.detail.askTitle}</h2>
+      <p class="mt-3 text-base-content/75">
+        {askLink ? (
+          <>
+            {askBefore}
+            <a href={askLink.href} class="link">
+              {askLink.title}
+            </a>
+            {askAfter}
+          </>
+        ) : (
+          askNoService
+        )}
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <EnquireButton service={serviceId} />
+        <BookButton />
+      </div>
+    </aside>
+    {hasOthers && (
+      <section class="mt-16">
+        <h2 class="label-mono text-base-content/55">
+          {text.guides.detail.more}
+        </h2>
+        <ul class="mt-4 border-t hairline">
+          {others.map((other) => (
+            <li class="border-b hairline">
+              <a
+                href={other.href}
+                class="flex items-center justify-between gap-6 py-4 text-lg hover:underline"
+              >
+                {other.title}
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</div>

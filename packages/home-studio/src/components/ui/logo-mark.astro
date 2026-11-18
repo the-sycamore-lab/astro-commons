@@ -1,0 +1,61 @@
+---
+/**
+ * The studio's SVG logo (logo.svg in company.yaml) at the height the caller's
+ * class gives it; its width follows from logo.ratio. A monochrome logo is
+ * painted in the current text color, so it follows the theme and color mode.
+ * Renders nothing without logo.svg.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+interface Props {
+  class?: string;
+  /** Hide it from assistive technology, when the name is said next to it. */
+  decorative?: boolean;
+}
+const { class: className = "h-8", decorative = false } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { logo },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const maskStyle = logo.svg
+  ? `--logo-src: url("${logo.svg}"); aspect-ratio: ${logo.ratio};`
+  : undefined;
+const role = decorative ? undefined : "img";
+const label = decorative ? undefined : logo.text;
+const ariaHidden = decorative ? "true" : undefined;
+const alt = decorative ? "" : logo.text;
+const showMask = Boolean(logo.svg) && logo.monochrome;
+const showImage = Boolean(logo.svg) && !logo.monochrome;
+---
+
+{showMask && (
+  <span
+    class:list={[
+      "logo-mask inline-block max-w-full shrink-0 bg-current align-middle",
+      className,
+    ]}
+    style={maskStyle}
+    role={role}
+    aria-label={label}
+    aria-hidden={ariaHidden}
+  ></span>
+)}
+{showImage && (
+  <img
+    src={logo.svg}
+    alt={alt}
+    class:list={["inline-block w-auto max-w-full align-middle", className]}
+  />
+)}
+
+<style>
+  .logo-mask {
+    mask: var(--logo-src) center / contain no-repeat;
+  }
+</style>

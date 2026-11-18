@@ -1,0 +1,82 @@
+---
+/**
+ * Services variant: a numbered index, one row per service with its summary,
+ * timeline and price, each linking to its page. The default. Renders nothing
+ * without services.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServices } from "../../content/server";
+import { SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
+
+type Props = ServicesComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.services.title,
+  intro = text.services.intro,
+  seeAll = false,
+  ...query
+} = Astro.props;
+const services = (await listServices(query, locale)).map((service, index) => ({
+  ...service.data,
+  number: String(index + 1).padStart(2, "0"),
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+  facts: [service.data.timeline, service.data.price].filter(Boolean),
+}));
+const hasServices = services.length > 0;
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
+---
+
+{hasServices && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ol class="border-t hairline">
+        {services.map((service) => (
+          <li class="border-b hairline">
+            <a
+              href={service.href}
+              class="group grid gap-3 py-8 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8 sm:py-10"
+            >
+              <span class="label-mono text-base-content/50">
+                {service.number}
+              </span>
+              <span>
+                <span class="block font-display text-3xl sm:text-4xl">
+                  {service.title}
+                </span>
+                <span class="mt-3 block max-w-2xl text-base-content/70">
+                  {service.summary}
+                </span>
+              </span>
+              <span class="flex items-center gap-6 label-mono text-base-content/60">
+                {service.facts.map((fact) => (
+                  <span>{fact}</span>
+                ))}
+                <span
+                  class="text-lg text-base-content transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={servicesHref} class="link font-medium link-hover">
+            {text.services.seeAll} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

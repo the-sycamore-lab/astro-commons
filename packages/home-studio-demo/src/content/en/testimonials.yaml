@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Client quotes. Every entry needs a unique `id`. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-home-studio.
+- id: ferro-vine
+  quote: Our booking system used to be a paper diary and a phone that never stopped. Now half our tables are booked online overnight, and the site finally looks like the restaurant.
+  author: Marta Ferro
+  role: Owner
+  company: Ferro & Vine
+  featured: true
+- id: lantern-physio
+  quote: They explained every step without making me feel slow. We rank for “physio near me” in our neighborhood now, and new patients mention it.
+  author: Sam Okafor
+  role: Clinic manager
+  company: Lantern Physio
+  featured: true
+- id: oak-street
+  quote: Small budget, clear plan, done on the date they said. The online pre-order paid for the project in two months.
+  author: Lea Brandt
+  company: Oak Street Bakery

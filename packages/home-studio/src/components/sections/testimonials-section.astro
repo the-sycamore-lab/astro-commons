@@ -1,0 +1,43 @@
+---
+/** Client quotes, large and set in the display face. Renders nothing without testimonials. */
+import type { TestimonialsQuery } from "../../content/server";
+import { getText, listTestimonials } from "../../content/server";
+
+type Props = TestimonialsQuery & { title?: string };
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.testimonials.title, ...query } = Astro.props;
+const testimonials = (await listTestimonials(query, locale)).map(
+  (testimonial) => ({
+    ...testimonial.data,
+    byline: [testimonial.data.role, testimonial.data.company]
+      .filter(Boolean)
+      .join(", "),
+  }),
+);
+const hasTestimonials = testimonials.length > 0;
+const columns = testimonials.length > 1 ? "lg:grid-cols-2" : "";
+---
+
+{hasTestimonials && (
+  <section class="border-t hairline section">
+    <div class="wrap">
+      <h2 class="label-mono text-base-content/55">{title}</h2>
+      <div class:list={["mt-10 grid gap-14 lg:gap-20", columns]}>
+        {testimonials.map((testimonial) => (
+          <figure>
+            <blockquote class="font-display text-3xl sm:text-4xl">
+              <q>{testimonial.quote}</q>
+            </blockquote>
+            <figcaption class="mt-8 flex flex-wrap gap-x-3 text-base-content/70">
+              <span class="font-medium text-base-content">
+                {testimonial.author}
+              </span>
+              {testimonial.byline && <span>{testimonial.byline}</span>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

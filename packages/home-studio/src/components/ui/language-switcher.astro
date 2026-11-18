@@ -1,0 +1,88 @@
+---
+/**
+ * Links to the current page in the site's other locales, each named in its
+ * own language. With one other locale the link sits inline; with more, they
+ * fold into a dropdown named after the current language, so the header still
+ * fits a phone. Uses <details>, so it works without JavaScript. Renders
+ * nothing on 404 and 500 pages or a single-locale site.
+ */
+import {
+  hasAlternates,
+  locales,
+  removeLocaleFromPath,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const path = removeLocaleFromPath(Astro.url.pathname);
+const others = hasAlternates(Astro.routePattern)
+  ? locales
+      .filter((other) => other !== locale)
+      .map((other) => ({
+        locale: other,
+        href: getRelativeLocaleUrl(other, path),
+        label: languageName(other),
+      }))
+  : [];
+const hasOthers = others.length > 0;
+const isDropdown = others.length > 1;
+const currentName = languageName(locale);
+
+function languageName(language: string): string {
+  const name = new Intl.DisplayNames([language], { type: "language" }).of(
+    language,
+  );
+  if (!name) return language;
+  return `${name.charAt(0).toLocaleUpperCase(language)}${name.slice(1)}`;
+}
+---
+
+{hasOthers && !isDropdown && (
+  <nav aria-label={text.nav.language} class={className}>
+    <ul class="flex items-center gap-1">
+      {others.map((alternate) => (
+        <li>
+          <a
+            href={alternate.href}
+            hreflang={alternate.locale}
+            lang={alternate.locale}
+            class="btn btn-ghost font-normal btn-sm"
+          >
+            {alternate.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+{isDropdown && (
+  <nav aria-label={text.nav.language} class={className}>
+    <details class="dropdown dropdown-end">
+      <summary class="btn list-none btn-ghost font-normal whitespace-nowrap btn-sm [&::-webkit-details-marker]:hidden">
+        {currentName}
+        <Icon name="chevron" size={14} class="rotate-90" />
+      </summary>
+      <ul class="menu dropdown-content z-50 mt-1 w-max rounded-box border border-base-300 bg-base-100 p-1">
+        {others.map((alternate) => (
+          <li>
+            <a
+              href={alternate.href}
+              hreflang={alternate.locale}
+              lang={alternate.locale}
+            >
+              {alternate.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  </nav>
+)}

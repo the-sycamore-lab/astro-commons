@@ -1,0 +1,164 @@
+@import "tailwindcss";
+/*
+ * The library's own components. Tailwind skips node_modules, so they are listed
+ * here; the client project's files are picked up automatically.
+ * @sycamore-lab/astro-component-variation stays out: dev-only tools must not add utilities to the production CSS.
+ */
+@source "../components";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/*
+ * Colors come from one of ./themes/*.css, imported after this file. Both
+ * themes are monochrome: ink on paper, with no accent hue. Each also sets a
+ * headline voice (--display-*): which face, weight and tracking. The homeStudio()
+ * integration registers the faces: Geist (`--font-brand`), Geist Mono
+ * (`--font-brand-mono`) and Instrument Serif (`--font-brand-serif`).
+ */
+@theme {
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-brand-mono), ui-monospace, monospace;
+}
+
+@utility font-display {
+  font-family:
+    var(--display-family, var(--font-brand)), ui-sans-serif, system-ui,
+    sans-serif;
+  font-weight: var(--display-weight, 500);
+  letter-spacing: var(--display-tracking, -0.035em);
+  line-height: var(--display-leading, 1.04);
+  text-wrap: balance;
+}
+
+/*
+ * The headline voice is set tight for Latin letters. Gurmukhi's vowel signs
+ * sit above and below the letters, so its lines need more room, and neither
+ * Gurmukhi nor Chinese takes negative tracking. Outside any layer, so it wins
+ * over the utility.
+ */
+.font-display:lang(pa) {
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+.font-display:lang(zh) {
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+
+/* Small uppercase label set in the mono face: eyebrows, numbers, metadata. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Section rhythm: one place to control vertical spacing between page sections. */
+@utility section {
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+/* Page width and gutters. */
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* A hairline in the ink color, for rules between rows. */
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-base-content) 14%, transparent);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-base-content);
+    color: var(--color-base-100);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-base-content);
+    outline-offset: 3px;
+  }
+  .prose-studio h2 {
+    font-family: var(--display-family, var(--font-brand));
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    font-size: 1.75rem;
+    line-height: 1.15;
+    margin-top: 3rem;
+    margin-bottom: 0.85rem;
+  }
+  .prose-studio h3 {
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-studio > :first-child {
+    margin-top: 0;
+  }
+  .prose-studio p {
+    margin-bottom: 1.15rem;
+  }
+  .prose-studio ul,
+  .prose-studio ol {
+    padding-left: 1.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .prose-studio ul {
+    list-style: square;
+  }
+  .prose-studio ol {
+    list-style: decimal;
+  }
+  .prose-studio li {
+    margin-bottom: 0.4rem;
+    padding-left: 0.25rem;
+  }
+  .prose-studio a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .prose-studio a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .prose-studio strong {
+    font-weight: 600;
+  }
+  .prose-studio code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-field);
+    background: var(--color-base-200);
+  }
+  .prose-studio blockquote {
+    border-left: 2px solid var(--color-base-content);
+    padding-left: 1.25rem;
+    margin-block: 1.5rem;
+    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+  }
+}

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-home-studio.
+- id: cost
+  question: ¿Cuánto cuesta un sitio web?
+  answer: La mayoría de los sitios para pequeños negocios cuestan entre $4,500 y $9,000, según la cantidad de páginas y lo que necesiten hacer. Recibes un precio fijo por escrito antes de empezar.
+  home: true
+- id: timeline
+  question: ¿Cuánto tarda un proyecto?
+  answer: Un sitio típico toma de cuatro a seis semanas desde la primera llamada hasta el lanzamiento. Una tienda en línea o un sistema de reservas suma de dos a tres semanas.
+  home: true
+- id: own
+  question: ¿El sitio web será mío?
+  answer: Sí. El dominio, la cuenta de hosting y el contenido están a tu nombre. Si algún día dejas de trabajar con nosotros, te llevas todo.
+  home: true
+- id: edit
+  question: ¿Puedo actualizar el sitio yo mismo?
+  answer: Sí. Configuramos una edición sencilla para lo que cambia, como el horario, los menús y los precios, y te enseñamos cómo hacerlo en una sesión corta.
+- id: existing
+  question: Ya tenemos un sitio web. ¿Pueden mejorarlo en lugar de hacer uno nuevo?
+  answer: Muchas veces, sí. Empezamos con una revisión corta y te decimos con honestidad si conviene arreglar lo que tienes o empezar de cero.
+- id: support
+  question: ¿Qué pasa después del lanzamiento?
+  answer: Todos los proyectos incluyen 30 días de correcciones. Después, un plan de mantenimiento opcional cubre actualizaciones, respaldos y cambios pequeños por una cuota mensual fija.

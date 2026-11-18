@@ -1,0 +1,219 @@
+import { z } from "astro/zod";
+
+const step = z.object({ title: z.string(), body: z.string() });
+
+/**
+ * The wording the library's components use: interface labels, headings and
+ * button text, and the copy each studio words differently. Lives in
+ * src/content/<locale>/text.yaml. Every key and group can be left out: the
+ * library's locale packs (./packs/) fill it in, in the studio's voice ("we").
+ * The wording is used as written, so company facts such as the studio's name
+ * or the length of a call are spelled out. Some keys are a label the component
+ * puts beside a value, such as `services.timeline` before a service's timeline.
+ */
+export const textSchema = z.object({
+  nav: z
+    .object({
+      links: z
+        .object({
+          services: z.string().optional(),
+          useCases: z.string().optional(),
+          guides: z.string().optional(),
+          about: z.string().optional(),
+          faq: z.string().optional(),
+          contact: z.string().optional(),
+          book: z.string().optional(),
+          home: z.string().optional(),
+        })
+        .optional(),
+      main: z.string().optional(),
+      footer: z.string().optional(),
+      breadcrumb: z.string().optional(),
+      language: z.string().optional(),
+    })
+    .optional(),
+  skipToContent: z.string().optional(),
+  menu: z.string().optional(),
+  logoHome: z.string().optional(),
+  /** The button that leads to the enquiry form. */
+  startProject: z.string().optional(),
+  /** The button that leads to /book. */
+  bookCall: z.string().optional(),
+  switchToDark: z.string().optional(),
+  switchToLight: z.string().optional(),
+  /** Link from a card to its page. */
+  readMore: z.string().optional(),
+  hero: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      /** Spoken label of the list of services under the hero. */
+      servicesLabel: z.string().optional(),
+    })
+    .optional(),
+  services: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      seeAll: z.string().optional(),
+      /** Label before a service's price. */
+      price: z.string().optional(),
+      /** Label before a service's timeline. */
+      timeline: z.string().optional(),
+      detail: z
+        .object({
+          deliverables: z.string().optional(),
+          related: z.string().optional(),
+          askTitle: z.string().optional(),
+          askBody: z.string().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  useCases: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      seeAll: z.string().optional(),
+      detail: z
+        .object({
+          features: z.string().optional(),
+          /** Label before the link to the use case's service. */
+          service: z.string().optional(),
+          askTitle: z.string().optional(),
+          askBody: z.string().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  guides: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      seeAll: z.string().optional(),
+      /** Label before a guide's updated date. */
+      updated: z.string().optional(),
+      detail: z
+        .object({
+          more: z.string().optional(),
+          askTitle: z.string().optional(),
+          /** `{service}` becomes a link to the guide's service. */
+          askBody: z.string().optional(),
+          /** The guide's ask without a service to link to. */
+          askBodyNoService: z.string().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  process: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      steps: z.array(step).optional(),
+    })
+    .optional(),
+  principles: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+    })
+    .optional(),
+  clients: z
+    .object({
+      title: z.string().optional(),
+    })
+    .optional(),
+  testimonials: z
+    .object({
+      title: z.string().optional(),
+    })
+    .optional(),
+  cta: z
+    .object({
+      band: z
+        .object({
+          title: z.string().optional(),
+          intro: z.string().optional(),
+        })
+        .optional(),
+      split: z
+        .object({
+          title: z.string().optional(),
+          enquireTitle: z.string().optional(),
+          enquireBody: z.string().optional(),
+          bookTitle: z.string().optional(),
+          bookBody: z.string().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  faq: z
+    .object({
+      title: z.string().optional(),
+      all: z.string().optional(),
+    })
+    .optional(),
+  contact: z
+    .object({
+      formTitle: z.string().optional(),
+      formIntro: z.string().optional(),
+      emailTitle: z.string().optional(),
+      phoneTitle: z.string().optional(),
+      /** Heading over the address. */
+      studioTitle: z.string().optional(),
+      hoursTitle: z.string().optional(),
+      bookTitle: z.string().optional(),
+      bookBody: z.string().optional(),
+    })
+    .optional(),
+  book: z
+    .object({
+      expectTitle: z.string().optional(),
+      expect: z.array(step).optional(),
+      /** Label before company.booking.duration. */
+      duration: z.string().optional(),
+      /** Beside the button to the scheduler, when it isn't embedded. */
+      chooseBody: z.string().optional(),
+      /** The button to the scheduler's booking page. */
+      choose: z.string().optional(),
+      /** Spoken title of the embedded scheduler. */
+      schedulerTitle: z.string().optional(),
+      /** Shown when company.yaml has no scheduler. */
+      noScheduler: z.string().optional(),
+    })
+    .optional(),
+  footer: z
+    .object({
+      statement: z.string().optional(),
+      studio: z.string().optional(),
+      pages: z.string().optional(),
+      guides: z.string().optional(),
+      social: z.string().optional(),
+      privacy: z.string().optional(),
+    })
+    .optional(),
+  form: z
+    .object({
+      name: z.string().optional(),
+      email: z.string().optional(),
+      company: z.string().optional(),
+      website: z.string().optional(),
+      service: z.string().optional(),
+      notSure: z.string().optional(),
+      budget: z.string().optional(),
+      timeline: z.string().optional(),
+      message: z.string().optional(),
+      submit: z.string().optional(),
+      /** Under the form. */
+      reply: z.string().optional(),
+      notification: z
+        .object({
+          subject: z.string().optional(),
+          from: z.string().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+});
+
+export type Text = z.output<typeof textSchema>;

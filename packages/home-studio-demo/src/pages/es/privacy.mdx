@@ -1,0 +1,24 @@
+import { collectionIds } from "@sycamore-lab/astro-home-studio/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-home-studio/server";
+import { singletonEntryIds } from "@sycamore-lab/astro-home-studio/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout title="Política de privacidad">
+
+{company.legalName} usa los datos que nos envías por el formulario de consulta o por correo (tu nombre, tu correo, tu negocio y una descripción de tu proyecto) solo para responderte y, si trabajamos juntos, para llevar el proyecto. No los vendemos ni los compartimos.
+
+El sitio no usa cookies de publicidad ni de seguimiento.
+
+Para saber qué datos tenemos sobre ti o pedir que se borren, escribe a <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+
+Reemplaza esta página con la política del cliente antes del lanzamiento.
+
+</PrivacyLayout>

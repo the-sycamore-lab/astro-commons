@@ -1,0 +1,24 @@
+import { collectionIds } from "@sycamore-lab/astro-home-studio/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-home-studio/server";
+import { singletonEntryIds } from "@sycamore-lab/astro-home-studio/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout title="ਨਿੱਜਤਾ ਨੀਤੀ">
+
+{company.legalName} ਪੁੱਛਗਿੱਛ ਫ਼ਾਰਮ ਜਾਂ ਈਮੇਲ ਰਾਹੀਂ ਭੇਜੀ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ (ਤੁਹਾਡਾ ਨਾਮ, ਈਮੇਲ, ਕਾਰੋਬਾਰ ਅਤੇ ਤੁਹਾਡੇ ਪ੍ਰੋਜੈਕਟ ਦਾ ਵੇਰਵਾ) ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਜਵਾਬ ਦੇਣ ਲਈ ਅਤੇ, ਜੇ ਅਸੀਂ ਮਿਲ ਕੇ ਕੰਮ ਕਰੀਏ, ਤਾਂ ਪ੍ਰੋਜੈਕਟ ਚਲਾਉਣ ਲਈ ਵਰਤਦਾ ਹੈ। ਅਸੀਂ ਇਸ ਨੂੰ ਨਾ ਵੇਚਦੇ ਹਾਂ ਨਾ ਸਾਂਝਾ ਕਰਦੇ ਹਾਂ।
+
+ਇਹ ਸਾਈਟ ਇਸ਼ਤਿਹਾਰਾਂ ਜਾਂ ਟ੍ਰੈਕਿੰਗ ਵਾਲੀਆਂ ਕੂਕੀਜ਼ ਨਹੀਂ ਵਰਤਦੀ।
+
+ਇਹ ਪੁੱਛਣ ਲਈ ਕਿ ਸਾਡੇ ਕੋਲ ਤੁਹਾਡੀ ਕਿਹੜੀ ਜਾਣਕਾਰੀ ਹੈ, ਜਾਂ ਇਸ ਨੂੰ ਮਿਟਵਾਉਣ ਲਈ, <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a> ’ਤੇ ਈਮੇਲ ਕਰੋ।
+
+ਲਾਂਚ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਪੰਨੇ ਦੀ ਥਾਂ ਗਾਹਕ ਦੀ ਆਪਣੀ ਨੀਤੀ ਲਾਓ।
+
+</PrivacyLayout>

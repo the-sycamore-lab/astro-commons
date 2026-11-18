@@ -1,6 +1,6 @@
 # Astro Commons
 
-Shared [Astro](https://astro.build) packages for building client websites, and a family of template libraries built on them for brochure sites of home-service businesses (handymen, plumbers, electricians…), styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com). Each template library holds the sections, layouts and content schemas for one kind of business (see [Themes](#themes)); `@sycamore-lab/astro-handyman-corp` is the first and the one the rest of this README describes in detail.
+Shared [Astro](https://astro.build) packages for building client websites, and a family of template libraries built on them for brochure sites of home-service businesses (handymen, plumbers, electricians…) and service studios (web agencies, consultancies), styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com). Each template library holds the sections, layouts and content schemas for one kind of business (see [Themes](#themes)); `@sycamore-lab/astro-handyman-corp` is the first and the one the rest of this README describes in detail.
 
 Each client gets their own small project that installs the library, fills in the company's details, and keeps short page files and layouts that stack library sections.
 
@@ -14,6 +14,8 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `handyman-corp-demo`                      | `handyman-corp-demo`   | A complete client project (Fairwater Plumbing, in five languages). New client projects start as a copy of it                        |
 | `@sycamore-lab/astro-handyman-<name>`     | `handyman-<name>`      | The other template libraries (`fleet`, `family`, `heritage`, `solo`, `journeyman`), same entries, own design; see [Themes](#themes) |
 | `handyman-<name>-demo`                    | `handyman-<name>-demo` | A complete client project for each of them, in the same five languages                                                              |
+| `@sycamore-lab/astro-home-studio`         | `home-studio`          | A template library for service studios (web agencies, consultancies): services, use cases, client guides, enquiries and bookings    |
+| `home-studio-demo`                        | `home-studio-demo`     | A complete client project for it (Halden Studio, a web studio in Portland), in the same five languages                              |
 | `@sycamore-lab/astro-i18n`                | `i18n`                 | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale                 |
 | `@sycamore-lab/astro-component-variation` | `component-variation`  | `defineVariants` and the dev-only variant switcher                                                                                  |
 | `@sycamore-lab/astro-color-mode`          | `color-mode`           | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config                              |
@@ -22,7 +24,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore-lab/astro-page-layout`         | `page-layout`          | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page                           |
 | `@sycamore-lab/astro-business-schemas`    | `business-schemas`     | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`                 |
 
-Every `handyman-*` library depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about the template libraries or each other, and can be used by any Astro site.
+Every `handyman-*` library, and `home-studio`, depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about the template libraries or each other, and can be used by any Astro site.
 
 ## Themes
 
@@ -36,6 +38,8 @@ Every template library targets handyman and plumbing businesses and has the same
 | Family practice               | `handyman-heritage`   | Sign-painter craft: seal, price board, generations timeline, signed guarantee | `bottle-green`, `oxblood`        | Brandt & Daughters Plumbing, Milwaukee     |
 | Solo practice                 | `handyman-solo`       | First person: portrait intro, price ranges, text-me call to action            | `ocotillo`, `porchlight`         | Dana Reyes Plumbing, Tucson                |
 | Solo practice                 | `handyman-journeyman` | Work order: job-ticket form, rate card, punch-list reviews, what I don't do   | `carbon`, `blueprint`            | Mike Kowalski Home Repair, Pittsburgh      |
+
+`home-studio` has the same technical shape for a different kind of business: a small service studio, such as a web agency or a marketing or business consultancy. Its `homeStudio()` integration and collections cover services, use cases (restaurants, booking systems), client guides (buying a domain, getting listed on maps), testimonials, a project enquiry form and a `/book` page for a scheduler. Its look is monochrome, with a landing page built around the studio's SVG logo, in two themes: `graphite` (default) and `paper`. Like the handyman libraries, it ships the five wording packs, and its demo, Halden Studio, Portland, is in all five languages. See [its README](packages/home-studio/README.md).
 
 Each demo has the same Nx targets as `handyman-corp-demo` below: `npx nx run handyman-solo-demo:run`, `npx nx build handyman-fleet-demo`, and so on. A new client project starts as a copy of the demo of the library it uses.
 

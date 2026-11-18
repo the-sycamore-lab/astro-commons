@@ -1,0 +1,109 @@
+---
+/**
+ * Body of a service page: the write-up beside a card with the price,
+ * timeline and deliverables and the two ways to start (the enquiry form opens
+ * with this service chosen), then the other services.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { collectionIds } from "../../content/server";
+import { getText, listServices } from "../../content/server";
+import { BookButton, EnquireButton, Icon } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { Content } = await render(service);
+const details = service.data;
+const serviceId = destructureLocalizedId(service.id).id;
+const facts = [
+  { label: text.services.price, value: details.price },
+  { label: text.services.timeline, value: details.timeline },
+].filter((fact) => fact.value);
+const hasFacts = facts.length > 0;
+const hasDeliverables = details.deliverables.length > 0;
+const related = (await listServices({}, locale))
+  .filter((other) => other.id !== service.id)
+  .map((other) => ({
+    title: other.data.title,
+    summary: other.data.summary,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(other.id).id}`,
+    ),
+  }));
+const hasRelated = related.length > 0;
+---
+
+<div class="wrap pb-8">
+  <div class="grid gap-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-20">
+    <div class="prose-studio max-w-2xl text-lg">
+      <Content />
+    </div>
+    <aside class="self-start rounded-box border hairline p-7 lg:sticky lg:top-8">
+      {hasFacts && (
+        <dl class="grid grid-cols-2 gap-6 border-b hairline pb-6">
+          {facts.map((fact) => (
+            <div>
+              <dt class="label-mono text-base-content/55">{fact.label}</dt>
+              <dd class="mt-2 text-lg font-medium">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {hasDeliverables && (
+        <div class="border-b hairline py-6">
+          <h2 class="label-mono text-base-content/55">
+            {text.services.detail.deliverables}
+          </h2>
+          <ul class="mt-4 space-y-2.5">
+            {details.deliverables.map((item) => (
+              <li class="flex gap-3">
+                <Icon name="check" size={18} class="mt-0.5 shrink-0" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div class="pt-6">
+        <h2 class="font-display text-2xl">{text.services.detail.askTitle}</h2>
+        <p class="mt-2 text-sm text-base-content/70">
+          {text.services.detail.askBody}
+        </p>
+        <div class="mt-6 grid gap-2">
+          <EnquireButton service={serviceId} />
+          <BookButton />
+        </div>
+      </div>
+    </aside>
+  </div>
+  {hasRelated && (
+    <section class="mt-24 border-t hairline pt-12">
+      <h2 class="label-mono text-base-content/55">
+        {text.services.detail.related}
+      </h2>
+      <ul class="mt-6 grid gap-px overflow-hidden rounded-box border hairline bg-base-300 sm:grid-cols-3">
+        {related.map((other) => (
+          <li class="bg-base-100">
+            <a
+              href={other.href}
+              class="block h-full p-6 transition-colors hover:bg-base-200"
+            >
+              <span class="block text-lg font-medium">{other.title}</span>
+              <span class="mt-2 block text-sm text-base-content/65">
+                {other.summary}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</div>
