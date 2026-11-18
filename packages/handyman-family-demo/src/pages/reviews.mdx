@@ -14,8 +14,8 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 
 <ReviewsLayout
-  title="Customer reviews"
-  description={`${company.stats.rating.toLocaleString("en")}-star average from ${company.stats.reviewCount.toLocaleString("en")} reviews.`}
-  intro={`${company.stats.rating.toLocaleString("en")} stars from ${company.stats.reviewCount.toLocaleString("en")} reviews. Here are some recent ones, unedited.`}
-  sectionTitle="Recent reviews"
+  title="Neighbors say"
+  description={`${company.stats.rating.toLocaleString("en")}-star average from ${company.stats.reviewCount.toLocaleString("en")} neighbors.`}
+  intro={`${company.stats.rating.toLocaleString("en")} stars from ${company.stats.reviewCount.toLocaleString("en")} neighbors. Here are some of the most recent, just as they wrote them.`}
+  sectionTitle="Recent notes"
 />

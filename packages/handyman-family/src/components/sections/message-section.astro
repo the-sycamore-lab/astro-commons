@@ -1,11 +1,12 @@
 ---
 /**
- * Standalone message page body (404, form confirmation): H1, the client's
- * wording in the slot, a call button and an optional link home.
+ * Standalone message page body (404, form confirmation): H1 with a hand-drawn
+ * underline, the client's wording in the slot, a call button and an optional
+ * link home.
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { CallButton } from "../ui";
+import { CallButton, Squiggle } from "../ui";
 
 interface Props {
   title: string;
@@ -16,17 +17,20 @@ const { title, homeLinkLabel } = Astro.props;
 const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
 ---
 
-<section class="wrap section">
-  <h1 class="font-display text-6xl">{title}</h1>
-  <div class="mt-4 max-w-xl text-lg text-base-content/75 [&_a]:link">
-    <slot />
+<section class="section">
+  <div class="wrap max-w-3xl text-center">
+    <h1 class="font-display text-5xl sm:text-6xl">{title}</h1>
+    <Squiggle class="mx-auto mt-4 text-primary" />
+    <div class="mx-auto mt-6 max-w-xl text-lg text-base-content/85 [&_a]:underline [&_a]:decoration-primary [&_a]:decoration-wavy">
+      <slot />
+    </div>
+    <CallButton class="mt-8 btn-lg btn-primary" />
+    {homeLinkLabel && (
+      <p class="mt-6">
+        <a href={homeHref} class="font-bold underline underline-offset-4">
+          {homeLinkLabel}
+        </a>
+      </p>
+    )}
   </div>
-  <CallButton class="mt-8 btn-lg btn-primary" />
-  {homeLinkLabel && (
-    <p class="mt-6">
-      <a href={homeHref} class="link">
-        {homeLinkLabel}
-      </a>
-    </p>
-  )}
 </section>

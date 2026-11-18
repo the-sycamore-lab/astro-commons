@@ -1,10 +1,10 @@
 ---
-/** FAQ accordion with FAQPage structured data. */
+/** Questions and answers as soft, rounded cards that open in place, with FAQPage structured data. */
 import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { collectionIds, getText } from "../../content/server";
-import { SectionHeading } from "../ui";
+import { Icon, SectionHeading } from "../ui";
 
 interface Props {
   title?: string;
@@ -16,6 +16,7 @@ const { title = text.faq.title, homeOnly = false } = Astro.props;
 const allFaqs = await getLocalizedCollection(locale, collectionIds.faqs);
 const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;
 const faqHref = getRelativeLocaleUrl(locale, "/faq");
+const hasFaqs = faqs.length > 0;
 const schema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -27,32 +28,34 @@ const schema = {
 };
 ---
 
-<section class="section">
-  <div class="wrap max-w-3xl">
-    <SectionHeading title={title} />
-    <div class="divide-y divide-base-300 border-y border-base-300">
-      {faqs.map((faq) => (
-        <details class="group py-1">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold">
-            {faq.data.question}
-            <span
-              class="text-2xl leading-none text-primary transition-transform group-open:rotate-45"
-              aria-hidden="true"
-            >
-              +
-            </span>
-          </summary>
-          <p class="pb-5 text-base-content/80">{faq.data.answer}</p>
-        </details>
-      ))}
+{hasFaqs && (
+  <section class="section">
+    <div class="wrap max-w-3xl">
+      <SectionHeading title={title} />
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <details class="group paper px-5 sm:px-7">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold">
+              {faq.data.question}
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-base-200 text-primary transition-transform group-open:rotate-45">
+                <Icon name="plus" size={18} />
+              </span>
+            </summary>
+            <p class="pb-6 text-base-content/85">{faq.data.answer}</p>
+          </details>
+        ))}
+      </div>
+      {homeOnly && (
+        <p class="mt-8">
+          <a
+            href={faqHref}
+            class="font-bold underline decoration-primary decoration-wavy underline-offset-4"
+          >
+            {text.faq.all}
+          </a>
+        </p>
+      )}
     </div>
-    {homeOnly && (
-      <p class="mt-6">
-        <a href={faqHref} class="link font-semibold">
-          {text.faq.all}
-        </a>
-      </p>
-    )}
-  </div>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-</section>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </section>
+)}

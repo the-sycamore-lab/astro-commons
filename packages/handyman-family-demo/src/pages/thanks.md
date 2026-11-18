@@ -1,8 +1,8 @@
 ---
 layout: ../layouts/thanks-layout.astro
 title: Request received
-heading: Thanks, your request is in
+heading: Thank you, we got your note
 homeLink: Back to the home page
 ---
 
-We call back within 15 minutes during business hours to confirm a time. If water is coming through the ceiling, don’t wait for us: call now.
+Ruth will call you back today during office hours to find a time. If water is coming through the ceiling, don’t wait for us: call now.

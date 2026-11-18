@@ -1,2 +1,2 @@
-export { default as CtaEmergencySection } from "./cta-emergency-section.astro";
-export { default as CtaSplitSection } from "./cta-split-section.astro";
+export { default as CtaBandSection } from "./cta-band-section.astro";
+export { default as CtaCardSection } from "./cta-card-section.astro";

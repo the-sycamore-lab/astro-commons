@@ -17,18 +17,32 @@ export default defineConfig([
       "tailwindcss/no-custom-classname": [
         "warn",
         {
-          // Hooks for component <style> blocks and the prose-trade base
+          // Hooks for component <style> blocks and the prose-family base
           // styles, which the plugin can't see.
           whitelist: [
-            "hero-livery",
-            "livery-number",
-            "livery-stripes",
+            "album-page",
+            "album-snapshot",
+            "album-story",
+            "community-mark",
+            "cta-blob",
+            "cta-card",
+            "family-portrait",
+            "hero-blob",
+            "hero-snapshot",
+            "hero-tape",
+            "letter-sheet",
+            "letter-snapshot",
+            "logo-mark",
             "mobile-nav",
             "mode-icon-moon",
             "mode-icon-sun",
             "photo-slot",
-            "prose-trade",
+            "prose-family",
             "quote-form",
+            "review-note",
+            "service-pebble",
+            "story-body",
+            "story-timeline",
             "theme-toggle",
           ],
         },

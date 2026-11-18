@@ -1,0 +1,61 @@
+---
+/**
+ * Where the family turns up off the clock, from `community` in company.yaml:
+ * teams sponsored, drives, volunteer days. Renders nothing without it.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.community.title, intro = text.community.intro } =
+  Astro.props;
+const items = company.community ?? [];
+const hasItems = items.length > 0;
+---
+
+{hasItems && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => (
+          <li class="flex gap-4">
+            <span class="community-mark grid size-12 shrink-0 place-items-center bg-accent text-accent-content">
+              <Icon name="heart" size={22} />
+            </span>
+            <div>
+              <h3 class="font-display text-2xl">{item.title}</h3>
+              {item.when && (
+                <p class="font-hand text-lg text-primary">{item.when}</p>
+              )}
+              <p class="mt-2 text-base-content/80">{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .community-mark {
+    border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+  }
+</style>

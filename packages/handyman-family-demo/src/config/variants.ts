@@ -20,17 +20,17 @@ export const {
   Header,
   Footer,
   HeroSection,
-  TrustSection,
+  FamilySection,
   ServicesSection,
   ReviewsSection,
   CtaSection,
 } = defineVariants(catalog, {
   ...defaults,
-  Header: catalog.Header.UtilityHeader, // UtilityHeader | StickyHeader
-  Footer: catalog.Footer.FullFooter, // FullFooter | CompactFooter
-  HeroSection: catalog.HeroSection.HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
-  TrustSection: catalog.TrustSection.TrustStripSection, // TrustStripSection | TrustLedgerSection
-  ServicesSection: catalog.ServicesSection.ServicesCardsSection, // ServicesCardsSection | ServicesCategoriesSection | ServicesIndexSection
-  ReviewsSection: catalog.ReviewsSection.ReviewsSpotlightSection, // ReviewsSpotlightSection | ReviewsGridSection
-  CtaSection: catalog.CtaSection.CtaEmergencySection, // CtaEmergencySection | CtaSplitSection
+  Header: catalog.Header.PorchHeader, // PorchHeader | PillHeader
+  Footer: catalog.Footer.LetterFooter, // LetterFooter | SimpleFooter
+  HeroSection: catalog.HeroSection.HeroPhotoSection, // HeroPhotoSection | HeroLetterSection
+  FamilySection: catalog.FamilySection.FamilyPortraitsSection, // FamilyPortraitsSection | FamilyAlbumSection
+  ServicesSection: catalog.ServicesSection.ServicesCardsSection, // ServicesCardsSection | ServicesListSection
+  ReviewsSection: catalog.ReviewsSection.ReviewsNotesSection, // ReviewsNotesSection | ReviewsQuoteSection
+  CtaSection: catalog.CtaSection.CtaCardSection, // CtaCardSection | CtaBandSection
 });

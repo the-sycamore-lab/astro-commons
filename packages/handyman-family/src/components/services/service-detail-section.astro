@@ -1,5 +1,5 @@
 ---
-/** Body of a service page: photo, warning signs, write-up, related services, and a sticky booking card. */
+/** Body of a service page: photo, things you might notice, write-up, related services, and a price-and-request card beside them. */
 import {
   destructureLocalizedId,
   getLocalizedCollection,
@@ -45,11 +45,14 @@ const related = (await getLocalizedCollection(locale, collectionIds.services))
 const photoBrief = `${details.title} ${text.services.detail.photoBrief}`;
 const hasSigns = details.signs.length > 0;
 const hasRelated = related.length > 0;
-const showEmergency = details.emergency && company.emergency?.enabled;
+const emergency =
+  details.emergency && company.emergency?.enabled
+    ? company.emergency
+    : undefined;
 ---
 
-<div class="wrap grid gap-12 py-14 lg:grid-cols-[1.5fr_1fr]">
-  <article>
+<div class="wrap grid gap-12 pt-4 pb-16 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+  <article class="min-w-0">
     <Photo
       src={details.image}
       alt={details.title}
@@ -57,23 +60,21 @@ const showEmergency = details.emergency && company.emergency?.enabled;
       class="mb-10 aspect-video w-full rounded-box"
     />
     {hasSigns && (
-      <section class="mb-10 rounded-box border-l-4 border-accent bg-base-200 p-6">
+      <section class="mb-10 rounded-box bg-secondary/25 p-6 sm:p-8">
         <h2 class="font-display text-2xl">{text.services.detail.signs}</h2>
-        <ul class="mt-4 space-y-2">
+        <ul class="mt-4 space-y-2.5">
           {details.signs.map((sign) => (
             <li class="flex gap-3">
-              <Icon
-                name="alert"
-                size={20}
-                class="mt-0.5 shrink-0 text-accent"
-              />
+              <span class="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-secondary text-secondary-content">
+                <Icon name="check" size={14} />
+              </span>
               {sign}
             </li>
           ))}
         </ul>
       </section>
     )}
-    <div class="prose-trade text-lg">
+    <div class="prose-family text-lg">
       <Content />
     </div>
     {hasRelated && (
@@ -92,21 +93,26 @@ const showEmergency = details.emergency && company.emergency?.enabled;
     )}
   </article>
   <aside class="lg:sticky lg:top-24 lg:self-start">
-    <div class="rounded-box border border-base-300 p-6">
+    <div class="paper p-6 sm:p-8">
       {details.priceFrom && (
-        <p class="text-base-content/70">
-          {text.services.priceStartingAt}{" "}
-          <strong class="block font-display text-4xl text-base-content">
+        <p class="text-base-content/80">
+          {text.services.priceFrom}
+          <strong class="block font-display text-5xl text-base-content">
             {details.priceFrom}
           </strong>
         </p>
       )}
-      {showEmergency && (
-        <p class="mt-3 flex items-center gap-2 font-semibold text-accent">
-          <Icon name="clock" size={18} /> {text.services.detail.available247}
+      {details.priceFrom && (
+        <p class="mt-2 text-sm text-base-content/75">
+          {text.services.detail.priceNote}
         </p>
       )}
-      <div class="divider"></div>
+      {emergency && (
+        <p class="mt-4 flex items-center gap-2 font-bold text-primary">
+          <Icon name="clock" size={18} /> {emergency.label}
+        </p>
+      )}
+      <div class="my-6 border-t-2 border-dashed border-base-300"></div>
       <QuoteForm
         compact
         id="service-request"

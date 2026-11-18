@@ -23,8 +23,11 @@ export const companySchema = z.object({
   founded: z.number().optional(),
   /** schema.org LocalBusiness subtype, e.g. "Plumber", "Electrician", "RoofingContractor". */
   businessType: z.string().default("HomeAndConstructionBusiness"),
+  /** `mark` is one or two letters for the round badge beside `text`. */
   logo: z.object({ text: z.string(), mark: z.string() }),
   contact: contactSchema,
+  /** First name of whoever usually picks up the phone, e.g. "Ruth". Shown beside the number. */
+  answeredBy: z.string().optional(),
   hours: hoursSchema.optional(),
   emergency: z
     .object({ enabled: z.boolean(), label: z.string(), note: z.string() })
@@ -41,26 +44,56 @@ export const companySchema = z.object({
       rating: z.number().optional(),
       reviewCount: z.number().optional(),
       reviewSource: z.string().optional(),
-      jobsCompleted: z.string().optional(),
-      technicians: z.number().optional(),
     })
     .optional(),
   guarantees: z
     .array(z.object({ title: z.string(), body: z.string() }))
     .optional(),
   affiliations: z.array(z.string()).optional(),
-  financing: z
-    .object({ enabled: z.boolean(), headline: z.string(), body: z.string() })
-    .optional(),
-  membership: z
+  /** How the business started, told by the family, with the years since. Shown by StorySection. */
+  story: z
     .object({
-      enabled: z.boolean(),
-      name: z.string(),
-      price: z.string(),
-      perks: z.array(z.string()),
+      title: z.string().optional(),
+      /** One string per paragraph. */
+      body: z.array(z.string()).default([]),
+      milestones: z
+        .array(
+          z.object({
+            year: z.number(),
+            title: z.string(),
+            body: z.string().optional(),
+          }),
+        )
+        .default([]),
     })
     .optional(),
-  /** External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set it to show "Book online" buttons. */
+  /** Teams, causes and events the family turns up for. Shown by CommunitySection. */
+  community: z
+    .array(
+      z.object({
+        title: z.string(),
+        body: z.string(),
+        /** When it happens, e.g. "Every October". */
+        when: z.string().optional(),
+      }),
+    )
+    .optional(),
+  /** Plain prices for the common charges (trip fee, hourly rate…). Shown by PricingSection. */
+  pricing: z
+    .object({
+      enabled: z.boolean(),
+      items: z.array(
+        z.object({
+          label: z.string(),
+          price: z.string(),
+          note: z.string().optional(),
+        }),
+      ),
+      /** A closing line under the list, e.g. what is never charged. */
+      note: z.string().optional(),
+    })
+    .optional(),
+  /** External scheduler (Housecall Pro, Jobber…). Set it to show "Book online" buttons. */
   booking: z.object({ url: z.string().optional() }).prefault({}),
   social: socialSchema.optional(),
 });
@@ -112,10 +145,15 @@ export const faqSchema = z.object({
 
 export const teamSchema = z.object({
   name: z.string(),
+  /** How they fit in the family, e.g. "Dale’s son" or "Mom". */
+  relation: z.string().optional(),
   role: z.string(),
   since: z.number(),
   bio: z.string(),
+  /** Something to ask them about, e.g. "old farmhouse wells". */
+  askAbout: z.string().optional(),
   photo: z.string().optional(),
+  order: z.number().default(100),
 });
 
 export const specialSchema = z.object({

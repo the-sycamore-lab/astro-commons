@@ -1,6 +1,8 @@
 ---
+/** The standard pages as a row of links; the current one gets a wavy underline. */
 import { getText } from "../../content/server";
 import { getNav } from "./nav";
+
 interface Props {
   class?: string;
 }
@@ -16,16 +18,15 @@ const links = nav.map((item) => {
 ---
 
 <nav aria-label={text.nav.main} class:list={["hidden xl:block", className]}>
-  <ul class="flex items-center gap-1">
+  <ul class="flex items-center gap-0.5">
     {links.map((item) => (
       <li>
         <a
           href={item.href}
           aria-current={item.current}
           class:list={[
-            "rounded-field px-3 py-2 font-medium whitespace-nowrap hover:bg-base-200",
-            item.active &&
-              "text-primary underline decoration-2 underline-offset-8",
+            "rounded-full px-2.5 py-2 font-semibold whitespace-nowrap decoration-primary decoration-wavy decoration-2 underline-offset-[0.4em] hover:underline",
+            item.active && "underline",
           ]}
         >
           {item.label}

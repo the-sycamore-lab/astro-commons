@@ -1,5 +1,5 @@
 ---
-/** One-line list of the ZIP codes a service area covers. */
+/** One-line list of the ZIP codes a service area covers. Renders nothing without ZIP codes. */
 
 import { getText } from "../../content/server";
 
@@ -12,4 +12,6 @@ const hasZips = zips.length > 0;
 const coverage = `${text.areas.zipCodesCovered} ${zips.join(", ")}`;
 ---
 
-{hasZips && <p class="wrap pt-8 text-base-content/70">{coverage}</p>}
+{hasZips && (
+  <p class="wrap font-hand text-xl text-base-content/80">{coverage}</p>
+)}

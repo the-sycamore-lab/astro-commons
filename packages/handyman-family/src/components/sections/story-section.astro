@@ -1,0 +1,101 @@
+---
+/**
+ * How the business started, from `story` in company.yaml: the family's own
+ * paragraphs beside a hand-drawn timeline of its milestones. Renders nothing
+ * without `story`; the timeline is left out when there are no milestones.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const story = company.story;
+const { title = story?.title ?? text.story.title } = Astro.props;
+const paragraphs = story?.body ?? [];
+const milestones = story?.milestones ?? [];
+const hasMilestones = milestones.length > 0;
+const showStory = paragraphs.length > 0 || hasMilestones;
+---
+
+{showStory && (
+  <section class="section">
+    <div
+      class:list={[
+        "wrap grid gap-14",
+        hasMilestones && "lg:grid-cols-[1.15fr_1fr] lg:gap-20",
+      ]}
+    >
+      <div>
+        <SectionHeading title={title} class="mb-8!" />
+        <div class="story-body space-y-5 text-lg text-base-content/90">
+          {paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+      {hasMilestones && (
+        <div>
+          <h3 class="font-hand text-3xl text-primary">
+            {text.story.milestones}
+          </h3>
+          <ol class="story-timeline relative mt-6 space-y-8 pl-10">
+            {milestones.map((milestone) => (
+              <li class="relative">
+                <span
+                  class="absolute top-1.5 left-[-2.05rem] size-4 rounded-full border-4 border-base-100 bg-secondary ring-2 ring-secondary"
+                  aria-hidden="true"
+                ></span>
+                <p class="font-display text-3xl leading-none text-primary">
+                  {milestone.year}
+                </p>
+                <p class="mt-1 text-lg font-bold">{milestone.title}</p>
+                {milestone.body && (
+                  <p class="text-base-content/80">{milestone.body}</p>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  /* A drawn-on line rather than a ruled one: dashed and soft. */
+  .story-timeline::before {
+    content: "";
+    position: absolute;
+    left: 0.7rem;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    border-left: 3px dashed
+      color-mix(in oklab, var(--color-secondary) 80%, transparent);
+  }
+  .story-body > p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-serif);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1;
+    font-size: 3.6em;
+    line-height: 0.85;
+    padding: 0.08em 0.12em 0 0;
+    color: var(--color-primary);
+  }
+</style>

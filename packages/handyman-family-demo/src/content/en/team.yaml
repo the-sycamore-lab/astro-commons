@@ -1,28 +1,49 @@
 # yaml-language-server: $schema=../../../.astro/collections/team.schema.json
 #
-# Team members. Every entry needs a unique `id`. Field docs:
-# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+# The family, in the order they stand in the photo. Every entry needs a unique
+# `id`. Field docs: src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
 
-- id: walt
-  name: Walt Brenner
+- id: dale
+  order: 1
+  name: Dale Hollis
+  relation: Dad
   role: Founder, master plumber
-  since: 1987
-  bio: Started Fairwater out of one van after twelve years with the local union. Still reviews every sewer quote personally.
+  since: 1998
+  bio: Started the business with one pickup and a toolbox. Still takes the well pump calls, because he likes the drive up into the hills.
+  askAbout: old farmhouse wells
 
-- id: jess
-  name: Jess Brenner-Ortiz
-  role: Owner & general manager
+- id: ruth
+  order: 2
+  name: Ruth Hollis
+  relation: Mom
+  role: Office and scheduling
   since: 2004
-  bio: Grew up riding along on service calls. Took over day-to-day running in 2015 and built out our 24/7 dispatch.
+  bio: The voice on the phone and the one who keeps us on time. She’ll remember your name and your dog’s.
+  askAbout: her tomato garden
 
-- id: marcus
-  name: Marcus Hale
-  role: Lead service plumber
-  since: 2011
-  bio: Water heater specialist and our trainer for new technicians.
+- id: sam
+  order: 3
+  name: Sam Hollis
+  relation: Dale & Ruth’s son
+  role: Licensed plumber
+  since: 2012
+  bio: Handles water heaters and repipes. Grew up on Saturday jobs with his dad and got his license at 24.
+  askAbout: tankless water heaters
 
-- id: ana
-  name: Ana Ruiz
-  role: Dispatch lead
-  since: 2016
-  bio: The voice you'll most likely hear when you call. Knows the city's traffic better than any map app.
+- id: megan
+  order: 4
+  name: Megan Hollis Pike
+  relation: Dale & Ruth’s daughter
+  role: Repairs, tile and carpentry
+  since: 2017
+  bio: Fixes the things that aren’t pipes. Doors that stick, stairs that squeak, tile that’s cracked, and the drywall after a leak.
+  askAbout: squeaky stairs
+
+- id: jordan
+  order: 5
+  name: Jordan Pike
+  relation: Son-in-law
+  role: Handyman, safer bathrooms
+  since: 2021
+  bio: Spent ten years as a paramedic before he married Megan. Now he makes bathrooms safer for the people he used to drive to the hospital.
+  askAbout: grab bars that don’t look clinical

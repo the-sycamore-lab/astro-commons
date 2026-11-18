@@ -98,6 +98,26 @@ export type ReviewsQuery = {
   featuredOnly?: boolean;
 };
 
+export async function listTeam(
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.team>[]> {
+  return (await getLocalizedCollection(locale, collectionIds.team)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+}
+
+/** The team's first names in order, joined for a sentence ("Dale, Ruth and Sam"). */
+export async function getFamilyNames(
+  locale: string = defaultLocale,
+): Promise<string | undefined> {
+  const firstNames = (await listTeam(locale)).map(
+    (member) => member.data.name.split(" ")[0],
+  );
+  return firstNames.length > 0
+    ? new Intl.ListFormat(locale, { type: "conjunction" }).format(firstNames)
+    : undefined;
+}
+
 /**
  * The pack with a site's overrides over it, group by group: overriding one key
  * keeps the rest of its group. A list such as `process.steps` is replaced whole.

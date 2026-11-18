@@ -1,16 +1,15 @@
 ---
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-family/server";
 import {
-  AboutUsSection,
-  AboutUsSectionHeader,
+  CommunitySection,
   getText,
-  GuaranteesSection,
   PageHeader,
-  TeamSection,
+  PromisesSection,
+  StorySection,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-handyman-family/server";
 
-import { CtaSection, TrustSection } from "../config";
+import { CtaSection, FamilySection } from "../config";
 import Layout from "./layout.astro";
 
 type Props = PageLayoutProps<{
@@ -18,9 +17,6 @@ type Props = PageLayoutProps<{
   heading: string;
   intro: string;
   description: string;
-  photoAlt: string;
-  photoBrief: string;
-  storyTitle: string;
 }>;
 const locale = Astro.currentLocale;
 const props = unpackPageLayoutProps(Astro.props);
@@ -33,12 +29,9 @@ const text = await getText(locale);
     intro={props.intro}
     crumbs={[{ label: text.nav.links.about }]}
   />
-  <TrustSection />
-  <AboutUsSection imageAlt={props.photoAlt} imageBrief={props.photoBrief}>
-    <AboutUsSectionHeader>{props.storyTitle}</AboutUsSectionHeader>
-    <slot />
-  </AboutUsSection>
-  <TeamSection />
-  <GuaranteesSection />
+  <StorySection />
+  <FamilySection />
+  <CommunitySection />
+  <PromisesSection />
   <CtaSection />
 </Layout>

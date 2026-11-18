@@ -1,0 +1,64 @@
+---
+/**
+ * Plain prices for the common charges, from `pricing` in company.yaml, set
+ * like a price list chalked up by the door: label, dotted leader, price.
+ * Toggle with pricing.enabled, or leave pricing out.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.pricing.title, intro = text.pricing.intro } = Astro.props;
+const pricing = company.pricing?.enabled ? company.pricing : undefined;
+---
+
+{pricing && (
+  <section class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-start lg:gap-16">
+      <SectionHeading title={title} intro={intro} class="mb-0!" />
+      <div class="paper p-6 sm:p-10">
+        <dl class="space-y-5">
+          {pricing.items.map((item) => (
+            <div>
+              <div class="flex items-baseline gap-3">
+                <dt class="text-lg font-bold">{item.label}</dt>
+                <span
+                  class="min-w-6 flex-1 border-b-2 border-dotted border-base-content/30"
+                  aria-hidden="true"
+                ></span>
+                <dd class="font-display text-2xl whitespace-nowrap text-primary sm:text-3xl">
+                  {item.price}
+                </dd>
+              </div>
+              {item.note && (
+                <dd class="mt-0.5 text-base-content/75">{item.note}</dd>
+              )}
+            </div>
+          ))}
+        </dl>
+        {pricing.note && (
+          <p class="mt-8 border-t-2 border-dashed border-base-300 pt-6 font-hand text-xl">
+            {pricing.note}
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+)}

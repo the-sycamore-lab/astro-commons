@@ -8,8 +8,8 @@ import {
   collectionIds,
   getLocalizedEntry,
   getText,
-  GuaranteesSection,
   PageHeader,
+  PromisesSection,
   unpackPageLayoutProps,
   ZipCodesSection,
 } from "@sycamore-lab/astro-handyman-family/server";
@@ -50,6 +50,6 @@ const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
   <ZipCodesSection zips={zips} />
   <ServicesSection title={props.servicesTitle} featuredOnly />
   <ReviewsSection />
-  <GuaranteesSection />
+  <PromisesSection />
   <CtaSection />
 </Layout>

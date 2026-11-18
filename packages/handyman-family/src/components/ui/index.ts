@@ -7,5 +7,6 @@ export { default as Logo } from "./logo.astro";
 export { default as Photo } from "./photo.astro";
 export { default as ReviewButton } from "./review-button.astro";
 export { default as SectionHeading } from "./section-heading.astro";
+export { default as Squiggle } from "./squiggle.astro";
 export { default as Stars } from "./stars.astro";
 export { default as ThemeToggle } from "./theme-toggle.astro";

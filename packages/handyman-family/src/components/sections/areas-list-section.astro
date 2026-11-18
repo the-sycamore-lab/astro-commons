@@ -1,5 +1,5 @@
 ---
-/** Service-area list with optional map. */
+/** The towns and neighborhoods served, as rounded chips, with an optional map. */
 import {
   destructureLocalizedId,
   getLocalizedCollection,
@@ -16,6 +16,7 @@ import { Icon, SectionHeading } from "../ui";
 
 interface Props {
   title?: string;
+  intro?: string;
   showMap?: boolean;
 }
 
@@ -26,12 +27,19 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const { title = text.areas.title, showMap: showMapProp = true } = Astro.props;
+const {
+  title = text.areas.title,
+  intro = text.areas.intro,
+  showMap: showMapProp = true,
+} = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
 const mapTitle = text.areas.mapTitle;
 const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
   (area) => ({
     name: area.data.name,
+    chipColors: area.data.primary
+      ? "border-primary bg-primary text-primary-content hover:bg-primary/90"
+      : "border-base-300 bg-base-100 hover:border-primary",
     href: getRelativeLocaleUrl(
       locale,
       `/service-areas/${destructureLocalizedId(area.id).id}`,
@@ -41,17 +49,25 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
 ---
 
 <section class="section">
-  <div class:list={["wrap grid gap-10", showMap && "lg:grid-cols-2"]}>
+  <div
+    class:list={[
+      "wrap grid gap-12",
+      showMap && "lg:grid-cols-[1.1fr_1fr] lg:items-start",
+    ]}
+  >
     <div>
-      <SectionHeading title={title} intro={text.areas.intro} />
-      <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="flex flex-wrap gap-2.5">
         {areas.map((area) => (
           <li>
             <a
               href={area.href}
-              class="flex items-center gap-2 hover:text-primary hover:underline"
+              class:list={[
+                "inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 font-semibold transition-colors",
+                area.chipColors,
+              ]}
             >
-              <Icon name="pin" size={18} class="shrink-0 text-primary" />
+              <Icon name="pin" size={17} class="shrink-0" />
               {area.name}
             </a>
           </li>
@@ -61,7 +77,7 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
     {showMap && <iframe
       title={mapTitle}
       src={company.contact.mapEmbed}
-      class="min-h-80 w-full rounded-box border border-base-300"
+      class="min-h-80 w-full rounded-box border-8 border-base-200"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
     ></iframe>}

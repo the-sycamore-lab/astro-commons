@@ -1,4 +1,5 @@
 ---
+/** The company's round badge and name, linking home. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -7,6 +8,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
+
 interface Props {
   class?: string;
   inverse?: boolean;
@@ -22,23 +24,37 @@ const text = await getText(locale);
 const homeLabel = text.logoHome;
 const homeHref = getRelativeLocaleUrl(locale, "/");
 const markColors = inverse
-  ? "bg-secondary text-secondary-content"
+  ? "bg-accent text-accent-content"
   : "bg-primary text-primary-content";
 ---
 
 <a
   href={homeHref}
-  class:list={["inline-flex items-center gap-2.5", className]}
+  class:list={["group inline-flex items-center gap-3", className]}
   aria-label={homeLabel}
 >
   <span
     class:list={[
-      "grid size-10 place-items-center rounded-field font-display text-lg",
+      "logo-mark grid size-11 shrink-0 place-items-center font-display text-lg transition-transform group-hover:-rotate-6",
       markColors,
     ]}
     aria-hidden="true"
   >
     {company.logo.mark}
   </span>
-  <span class="font-display text-2xl leading-none">{company.logo.text}</span>
+  <span class="font-display text-[1.6rem] leading-none">
+    {company.logo.text}
+  </span>
 </a>
+
+<style>
+  /* A pebble, not a circle: hand-cut rather than stamped. */
+  .logo-mark {
+    border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-mark {
+      transition: none;
+    }
+  }
+</style>

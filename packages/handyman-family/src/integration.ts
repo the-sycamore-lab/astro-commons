@@ -4,7 +4,7 @@
  *   integrations: [handymanFamily()]
  *
  * It adds Tailwind, MDX (for the src/pages/ files of [slug] routes), the sitemap
- * (without the quote form's /thanks page) and the brand font. It also installs
+ * (without the quote form's /thanks page) and the two brand fonts. It also installs
  * the color mode config, the dev variant switcher and the Web3Forms env
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
@@ -37,7 +37,7 @@ export function handymanFamily(
           // would repeat every locale.
           ...(config.i18n ? {} : { i18n: englishOnly }),
           vite: { plugins: [tailwindcss()] },
-          fonts: [brandFont],
+          fonts: [displayFont, bodyFont],
           integrations: [
             mdx(),
             sitemap({
@@ -76,21 +76,41 @@ export * from "@sycamore-lab/astro-component-variation/integration";
 export * from "@sycamore-lab/astro-i18n/integration";
 export * from "@sycamore-lab/astro-web3-forms/integration";
 
-/**
- * One family, two voices: condensed widths for headlines (van-door lettering),
- * normal width for body copy.
- */
-const brandFont: NonNullable<
+type FontFamily = NonNullable<
   AstroUserConfig<
     never,
     never,
     [ReturnType<typeof fontProviders.google>]
   >["fonts"]
->[0] = {
+>[0];
+
+/**
+ * Headlines: Fraunces with its soft and "wonky" axes, so the letters read
+ * rounded and a little hand-made. Each theme sets how far (--display-soft,
+ * --display-wonk).
+ */
+const displayFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Archivo",
-  weights: ["100 900"],
+  name: "Fraunces",
+  weights: ["300 800"],
   styles: ["normal", "italic"],
-  options: { experimental: { variableAxis: { wdth: [["62", "125"]] } } },
-  cssVariable: "--font-brand",
+  options: {
+    experimental: {
+      variableAxis: {
+        opsz: [["9", "144"]],
+        SOFT: [["0", "100"]],
+        WONK: [["0", "1"]],
+      },
+    },
+  },
+  cssVariable: "--font-brand-display",
+};
+
+/** Body copy: Nunito Sans, rounded terminals to match the headlines. */
+const bodyFont: FontFamily = {
+  provider: fontProviders.google(),
+  name: "Nunito Sans",
+  weights: ["300 900"],
+  styles: ["normal", "italic"],
+  cssVariable: "--font-brand-body",
 };

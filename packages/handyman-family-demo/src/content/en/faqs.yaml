@@ -6,38 +6,38 @@
 - id: f1
   home: true
   topic: Pricing
-  question: Do you charge by the hour?
-  answer: No. After diagnosing the problem, your plumber gives you a written flat-rate price. You approve it before any work starts, and that's the price you pay even if the job takes longer than expected.
+  question: How do you charge?
+  answer: A $65 trip fee, waived if we do the work, then $95 an hour. For common jobs like a water heater flush we have a set price. Either way, we tell you the total before we start.
 
 - id: f2
   home: true
   topic: Scheduling
-  question: Can you come today?
-  answer: Usually, yes. Call before noon and we can almost always get a plumber to you the same day. For leaks and no-heat emergencies we dispatch around the clock.
+  question: How soon can you come?
+  answer: Most weeks we can get to you within a day or two. If water is coming through the ceiling or your well has quit, call and we’ll come the same day, evenings included.
 
 - id: f3
   home: true
-  topic: Pricing
-  question: Is there a fee to come out?
-  answer: There's a $79 diagnostic fee, which we waive if you go ahead with the repair. Care Club members never pay it.
+  topic: The family
+  question: Who will actually show up?
+  answer: One of us. We don’t use subcontractors. Ruth will tell you who’s coming when she books the visit.
 
 - id: f4
   home: true
-  topic: Warranty
-  question: What if the repair fails?
-  answer: All our workmanship carries a two-year warranty. If something we fixed fails, we come back and make it right at no charge.
+  topic: Services
+  question: Do you do jobs that aren’t plumbing?
+  answer: Yes. Megan and Jordan handle doors, drywall, tile, grab bars and the other small repairs that pile up. If it’s more than a few days’ work, we’ll point you to a contractor we trust.
 
 - id: f5
-  topic: Emergencies
-  question: What should I do while I wait for an emergency plumber?
-  answer: Turn off the main water shut-off, usually where the water line enters the house near the meter. If water is near outlets or appliances, switch off power to that area at the breaker panel.
+  topic: Mountain homes
+  question: Do you work on wells and cabins up the mountain?
+  answer: We do, as far as Leicester, Fairview and Black Mountain. Tell us about the driveway when you call, so we bring the right truck.
 
 - id: f6
-  topic: Payment
-  question: Do you offer financing?
-  answer: Yes. Larger jobs like water heaters, repipes and sewer lines can be financed over 12 to 60 months, with 0% APR options for qualified buyers.
+  topic: Warranty
+  question: What if the repair fails?
+  answer: Our work is guaranteed for a year. Call us and we’ll come back and fix it at no charge.
 
 - id: f7
-  topic: General
-  question: Are your plumbers employees or subcontractors?
-  answer: Every plumber is a licensed, background-checked Fairwater employee. We don't subcontract service calls.
+  topic: Payment
+  question: How can I pay?
+  answer: Cash, check or card, when the job is done. We don’t ask for money up front except for special-order parts.

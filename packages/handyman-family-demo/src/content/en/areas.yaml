@@ -1,90 +1,78 @@
 # yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
 #
-# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# Service areas, one entry per town or neighborhood. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
 
-- id: columbus
-  name: Columbus
-  county: Franklin
+- id: west-asheville
+  name: West Asheville
+  county: Buncombe
   primary: true
   zips:
-    - "43201"
-    - "43202"
-    - "43204"
-    - "43206"
-    - "43209"
-    - "43214"
-    - "43215"
-    - "43223"
-  blurb: Our shop is on the west side, so most Columbus calls get a plumber within two hours.
+    - "28806"
+  blurb: Our shop is on Haywood Road, so West Asheville calls usually get one of us within the hour.
 
-- id: dublin
-  name: Dublin
-  county: Franklin
+- id: asheville
+  name: Asheville
+  county: Buncombe
   zips:
-    - "43016"
-    - "43017"
-  blurb: Plenty of 1990s homes with original water heaters and polybutylene lines; we know them well.
+    - "28801"
+    - "28803"
+    - "28804"
+    - "28805"
+  blurb: From Montford bungalows to Kenilworth ranch houses, we know the old galvanized lines under these streets.
 
-- id: westerville
-  name: Westerville
-  county: Franklin
+- id: weaverville
+  name: Weaverville
+  county: Buncombe
   zips:
-    - "43081"
-    - "43082"
+    - "28787"
 
-- id: hilliard
-  name: Hilliard
-  county: Franklin
+- id: woodfin
+  name: Woodfin
+  county: Buncombe
   zips:
-    - "43026"
+    - "28804"
 
-- id: grove-city
-  name: Grove City
-  county: Franklin
+- id: candler
+  name: Candler
+  county: Buncombe
   zips:
-    - "43123"
+    - "28715"
+  blurb: Lots of wells out this way. Dale has been up most of these driveways at least once.
 
-- id: upper-arlington
-  name: Upper Arlington
-  county: Franklin
+- id: leicester
+  name: Leicester
+  county: Buncombe
   zips:
-    - "43220"
-    - "43221"
-  blurb: Older homes with clay sewer laterals; we run a camera before quoting any sewer work.
+    - "28748"
 
-- id: worthington
-  name: Worthington
-  county: Franklin
+- id: black-mountain
+  name: Black Mountain
+  county: Buncombe
   zips:
-    - "43085"
+    - "28711"
+  blurb: Cabins and second homes that sit empty in winter. We’ll winterize yours and check on it after a hard freeze.
 
-- id: gahanna
-  name: Gahanna
-  county: Franklin
+- id: swannanoa
+  name: Swannanoa
+  county: Buncombe
   zips:
-    - "43230"
+    - "28778"
 
-- id: reynoldsburg
-  name: Reynoldsburg
-  county: Licking
+- id: fairview
+  name: Fairview
+  county: Buncombe
   zips:
-    - "43068"
+    - "28730"
 
-- id: delaware
-  name: Delaware
-  county: Delaware
+- id: arden
+  name: Arden
+  county: Buncombe
   zips:
-    - "43015"
+    - "28704"
 
-- id: pickerington
-  name: Pickerington
-  county: Fairfield
+- id: fletcher
+  name: Fletcher
+  county: Henderson
   zips:
-    - "43147"
-
-- id: powell
-  name: Powell
-  county: Delaware
-  zips:
-    - "43065"
+    - "28732"

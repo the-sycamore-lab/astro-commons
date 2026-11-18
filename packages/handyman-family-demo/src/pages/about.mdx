@@ -16,19 +16,8 @@ export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("en");
 
 <AboutLayout
-  title="About us"
-  heading={`Family-owned since ${company.founded}`}
-  intro={`${years} years, ${company.stats.technicians} plumbers, still answering the phone ourselves.`}
-  description={`${company.legalName}: family-owned since ${company.founded}.`}
-  photoAlt="The first Fairwater van, 1987"
-  photoBrief="Archive photo of the original van, or the current fleet lined up"
-  storyTitle="One van, one phone number"
->
-
-Walt Brenner started {company.name} in {company.founded} with a single van and a promise he still repeats to every new hire: tell people the price before you pick up a wrench.
-
-Today we run {company.stats.technicians} trucks across the region, but the phone number on the side hasn’t changed. Every plumber is a licensed employee, trained in our own shop, and we still review every large quote as a family before it goes out.
-
-We sponsor two apprentices a year through the local trade school and donate a water heater install each winter to a family nominated by our customers.
-
-</AboutLayout>
+  title="Our family"
+  heading="We’re the Hollises"
+  intro={`Five of us, two trucks and a shop on Haywood Road. We’ve been fixing things around ${company.contact.address.city} for ${years} years.`}
+  description={`${company.legalName}: a family plumbing and repair business in ${company.contact.address.city} since ${company.founded}.`}
+/>

@@ -1,0 +1,63 @@
+---
+/** Footer variant: "Simple". One centered block with the logo, links, phone and legal line, for small sites. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Logo, Squiggle } from "../ui";
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const nav = await getNav(locale);
+const details = [addressLines.join(", "), company.credentials?.license].filter(
+  Boolean,
+);
+const hasDetails = details.length > 0;
+const year = new Date().getFullYear();
+const legalName = company.legalName ?? company.name;
+---
+
+<footer class="mt-8 bg-base-200 pb-20 band-top sm:pb-0">
+  <div class="wrap flex flex-col items-center gap-6 pt-16 pb-10 text-center">
+    <Logo />
+    <a
+      href={company.contact.phoneHref}
+      class="font-display text-4xl text-primary"
+    >
+      {company.contact.phone}
+    </a>
+    <Squiggle class="text-secondary" />
+    <nav aria-label={text.nav.footer}>
+      <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} class="font-semibold hover:underline">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {hasDetails && (
+      <ul class="text-sm text-base-content/75">
+        {details.map((detail) => (
+          <li>{detail}</li>
+        ))}
+      </ul>
+    )}
+    <p class="text-sm text-base-content/70">
+      © {year} {legalName}. {text.footer.rights}
+    </p>
+  </div>
+</footer>

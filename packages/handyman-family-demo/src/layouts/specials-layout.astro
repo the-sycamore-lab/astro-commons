@@ -1,11 +1,10 @@
 ---
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-family/server";
 import {
-  CouponsSection,
-  FinancingSection,
   getText,
-  MembershipSection,
   PageHeader,
+  PricingSection,
+  SpecialsSection,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-handyman-family/server";
 
@@ -28,8 +27,7 @@ const text = await getText(locale);
     intro={props.intro}
     crumbs={[{ label: text.nav.links.specials }]}
   />
-  <CouponsSection showHeading={false} />
-  <FinancingSection />
-  <MembershipSection />
+  <SpecialsSection showHeading={false} />
+  <PricingSection />
   <CtaSection />
 </Layout>
