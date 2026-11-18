@@ -1,6 +1,6 @@
 # Astro Commons
 
-Shared [Astro](https://astro.build) packages for building client websites, and the first template built on them: `@sycamore-lab/astro-handyman-corp`, a library of sections, layouts and content schemas for brochure sites of small home-service businesses (handymen, plumbers, electricians…), styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+Shared [Astro](https://astro.build) packages for building client websites, and a family of template libraries built on them for brochure sites of home-service businesses (handymen, plumbers, electricians…), styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com). Each template library holds the sections, layouts and content schemas for one kind of business (see [Themes](#themes)); `@sycamore-lab/astro-handyman-corp` is the first and the one the rest of this README describes in detail.
 
 Each client gets their own small project that installs the library, fills in the company's details, and keeps short page files and layouts that stack library sections.
 
@@ -8,19 +8,36 @@ Each client gets their own small project that installs the library, fills in the
 
 This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everything lives in `packages/`:
 
-| Package                                   | Folder                | What it is                                                                                                           |
-| ----------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `@sycamore-lab/astro-handyman-corp`       | `handyman-corp`       | The template library: sections, layouts, content schemas, wording packs, themes and the `handymanCorp()` integration |
-| `handyman-corp-demo`                      | `handyman-corp-demo`  | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it       |
-| `@sycamore-lab/astro-i18n`                | `i18n`                | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale  |
-| `@sycamore-lab/astro-component-variation` | `component-variation` | `defineVariants` and the dev-only variant switcher                                                                   |
-| `@sycamore-lab/astro-color-mode`          | `color-mode`          | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config               |
-| `@sycamore-lab/astro-web3-forms`          | `web3-forms`          | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                   |
-| `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`    | `singleton()`, a content loader that reads one YAML file as a single entry                                           |
-| `@sycamore-lab/astro-page-layout`         | `page-layout`         | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page            |
-| `@sycamore-lab/astro-business-schemas`    | `business-schemas`    | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`  |
+| Package                                   | Folder                 | What it is                                                                                                                          |
+| ----------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `@sycamore-lab/astro-handyman-corp`       | `handyman-corp`        | The template library: sections, layouts, content schemas, wording packs, themes and the `handymanCorp()` integration                |
+| `handyman-corp-demo`                      | `handyman-corp-demo`   | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it                      |
+| `@sycamore-lab/astro-handyman-<name>`     | `handyman-<name>`      | The other template libraries (`fleet`, `family`, `heritage`, `solo`, `journeyman`), same entries, own design; see [Themes](#themes) |
+| `handyman-<name>-demo`                    | `handyman-<name>-demo` | A complete English-only client project for each of them                                                                             |
+| `@sycamore-lab/astro-i18n`                | `i18n`                 | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale                 |
+| `@sycamore-lab/astro-component-variation` | `component-variation`  | `defineVariants` and the dev-only variant switcher                                                                                  |
+| `@sycamore-lab/astro-color-mode`          | `color-mode`           | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config                              |
+| `@sycamore-lab/astro-web3-forms`          | `web3-forms`           | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                                  |
+| `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`     | `singleton()`, a content loader that reads one YAML file as a single entry                                                          |
+| `@sycamore-lab/astro-page-layout`         | `page-layout`          | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page                           |
+| `@sycamore-lab/astro-business-schemas`    | `business-schemas`     | Zod schemas for the facts most business sites hold: `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`                 |
 
-`handyman-corp` depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about `handyman-corp` or each other, and can be used by any Astro site.
+Every `handyman-*` library depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about the template libraries or each other, and can be used by any Astro site.
+
+## Themes
+
+Every template library targets handyman and plumbing businesses and has the same technical shape: the `./integration`, `./content`, `./server`, `./client` and `./styles` entries, a `handyman<Name>()` integration that registers its fonts, collections and schemas, `en` and `es` wording packs, a variant `catalog` with `defaults`, and color themes, each a `light` and `dark` daisyUI pair. What differs is the design, the catalog's slots and sections, and the optional schema fields a kind of business needs. Each library's README lists its catalog.
+
+| Business                      | Library               | Look                                                                          | Color themes, default first      | Demo                                               |
+| ----------------------------- | --------------------- | ----------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------------- |
+| Medium, professional plumbers | `handyman-corp`       | Van-door lettering, form-led hero, trust strip, memberships and financing     | `livery`, `copper`, `clearwater` | Fairwater Plumbing, Columbus (English and Spanish) |
+| Medium, professional plumbers | `handyman-fleet`      | Dispatch desk: booking-first hero, live stats, residential/commercial lines   | `dispatch`, `switchboard`        | Northgate Plumbing & Drain, Denver                 |
+| Family practice               | `handyman-family`     | Warm and neighborly: family photo, meet-the-family, community, plain prices   | `hearth`, `porch`                | Hollis Family Plumbing & Repair, Asheville         |
+| Family practice               | `handyman-heritage`   | Sign-painter craft: seal, price board, generations timeline, signed guarantee | `bottle-green`, `oxblood`        | Brandt & Daughters Plumbing, Milwaukee             |
+| Solo practice                 | `handyman-solo`       | First person: portrait intro, price ranges, text-me call to action            | `ocotillo`, `porchlight`         | Dana Reyes Plumbing, Tucson                        |
+| Solo practice                 | `handyman-journeyman` | Work order: job-ticket form, rate card, punch-list reviews, what I don't do   | `carbon`, `blueprint`            | Mike Kowalski Home Repair, Pittsburgh              |
+
+Each demo has the same Nx targets as `handyman-corp-demo` below: `npx nx run handyman-solo-demo:run`, `npx nx build handyman-fleet-demo`, and so on. A new client project starts as a copy of the demo of the library it uses.
 
 ## Getting started
 
@@ -42,16 +59,16 @@ npx nx preview handyman-corp-demo     # serve the build locally
 npx nx lighthouse handyman-corp-demo  # mobile and desktop Lighthouse audits, reports in .lighthouse/
 ```
 
-| Target       | Packages             | What it runs                                                                |
-| ------------ | -------------------- | --------------------------------------------------------------------------- |
-| `setup`      | All                  | `astro sync`, to generate the types `check` and `build` need                |
-| `check`      | All, and the root    | `astro check`, `eslint`, `prettier --check` and `cspell`, in parallel       |
-| `check`      | `i18n`               | Also `vitest run`, for the `*.spec.ts` files beside the sources             |
-| `fix`        | All, and the root    | `eslint --fix` and `prettier --write`, in parallel                          |
-| `run`        | `handyman-corp-demo` | `astro dev --host`                                                          |
-| `build`      | `handyman-corp-demo` | `astro build`                                                               |
-| `preview`    | `handyman-corp-demo` | `astro preview --host`                                                      |
-| `lighthouse` | `handyman-corp-demo` | Builds, audits with Lighthouse CI for mobile then desktop, prints a summary |
+| Target       | Packages          | What it runs                                                                |
+| ------------ | ----------------- | --------------------------------------------------------------------------- |
+| `setup`      | All               | `astro sync`, to generate the types `check` and `build` need                |
+| `check`      | All, and the root | `astro check`, `eslint`, `prettier --check` and `cspell`, in parallel       |
+| `check`      | `i18n`            | Also `vitest run`, for the `*.spec.ts` files beside the sources             |
+| `fix`        | All, and the root | `eslint --fix` and `prettier --write`, in parallel                          |
+| `run`        | Every `*-demo`    | `astro dev --host`                                                          |
+| `build`      | Every `*-demo`    | `astro build`                                                               |
+| `preview`    | Every `*-demo`    | `astro preview --host`                                                      |
+| `lighthouse` | Every `*-demo`    | Builds, audits with Lighthouse CI for mobile then desktop, prints a summary |
 
 `check` and `build` run `setup` first, and Nx caches them, skipping them when their inputs haven't changed (`nx.json`). The root is itself an Nx project (`astro-commons`, in the root `project.json`) whose `check` and `fix` cover the files outside `packages/`.
 
