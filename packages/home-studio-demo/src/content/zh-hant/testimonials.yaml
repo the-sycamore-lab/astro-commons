@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Client quotes. Every entry needs a unique `id`. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-home-studio.
+- id: ferro-vine
+  quote: 以前我們的訂位靠一本紙本訂位簿，加上一支響個不停的電話。現在有一半的桌位，是客人在我們打烊後上網訂好的，網站也終於有我們餐廳的樣子了。
+  author: Marta Ferro
+  role: 老闆
+  company: Ferro & Vine
+  featured: true
+- id: lantern-physio
+  quote: 他們把每一步都解釋得很清楚，從來不讓我覺得自己跟不上。現在在我們這一區搜尋「附近的物理治療」，我們都排得上，新病患也會提到這件事。
+  author: Sam Okafor
+  role: 診所經理
+  company: Lantern Physio
+  featured: true
+- id: oak-street
+  quote: 預算不多，計畫清楚，而且在說好的日期完成。光是線上預購，兩個月就把專案費用賺回來了。
+  author: Lea Brandt
+  company: Oak Street Bakery

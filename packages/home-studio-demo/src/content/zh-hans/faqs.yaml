@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-home-studio.
+- id: cost
+  question: 做一个网站要多少钱？
+  answer: 大多数小企业网站在 $4,500 到 $9,000 之间，取决于页面数量和需要实现的功能。开工之前，您会拿到一份书面的固定报价。
+  home: true
+- id: timeline
+  question: 一个项目需要多长时间？
+  answer: 一个普通网站从第一次通话到上线通常需要四到六周。如果加上网店或预约系统，再多两到三周。
+  home: true
+- id: own
+  question: 网站归我所有吗？
+  answer: 是的。域名、主机账户和内容都登记在您名下。如果哪天您不再和我们合作，所有东西都可以带走。
+  home: true
+- id: edit
+  question: 我能自己更新网站吗？
+  answer: 可以。营业时间、菜单、价格这类经常变动的内容，我们会设置成简单易改的形式，并用一次简短的讲解教会您。
+- id: existing
+  question: 我们已经有网站了，能在原来的基础上改进吗？
+  answer: 很多时候可以。我们会先做一次简短的评估，如实告诉您是修改现有网站更好，还是重新做更好。
+- id: support
+  question: 上线之后怎么办？
+  answer: 每个项目都包含上线后 30 天的问题修复。之后您可以选择维护套餐，按月固定收费，包括更新、备份和小改动。

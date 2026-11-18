@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Client quotes. Every entry needs a unique `id`. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-home-studio.
+- id: ferro-vine
+  quote: ਸਾਡਾ ਬੁਕਿੰਗ ਸਿਸਟਮ ਪਹਿਲਾਂ ਇੱਕ ਕਾਗਜ਼ੀ ਡਾਇਰੀ ਅਤੇ ਕਦੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਫ਼ੋਨ ਸੀ। ਹੁਣ ਸਾਡੇ ਅੱਧੇ ਟੇਬਲ ਰਾਤੋ-ਰਾਤ ਔਨਲਾਈਨ ਬੁੱਕ ਹੋ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਸਾਈਟ ਆਖ਼ਰਕਾਰ ਰੈਸਟੋਰੈਂਟ ਵਰਗੀ ਲੱਗਦੀ ਹੈ।
+  author: Marta Ferro
+  role: ਮਾਲਕ
+  company: Ferro & Vine
+  featured: true
+- id: lantern-physio
+  quote: ਉਹਨਾਂ ਨੇ ਹਰ ਕਦਮ ਇਸ ਤਰ੍ਹਾਂ ਸਮਝਾਇਆ ਕਿ ਮੈਨੂੰ ਕਦੇ ਆਪਣੇ ਆਪ ਨੂੰ ਪਿੱਛੇ ਮਹਿਸੂਸ ਨਹੀਂ ਹੋਇਆ। ਹੁਣ ਸਾਡੇ ਇਲਾਕੇ ਵਿੱਚ “physio near me” ਖੋਜਣ ’ਤੇ ਅਸੀਂ ਉੱਪਰ ਆਉਂਦੇ ਹਾਂ, ਅਤੇ ਨਵੇਂ ਮਰੀਜ਼ ਇਸ ਦਾ ਜ਼ਿਕਰ ਕਰਦੇ ਹਨ।
+  author: Sam Okafor
+  role: ਕਲੀਨਿਕ ਮੈਨੇਜਰ
+  company: Lantern Physio
+  featured: true
+- id: oak-street
+  quote: ਛੋਟਾ ਬਜਟ, ਸਾਫ਼ ਯੋਜਨਾ, ਅਤੇ ਕੰਮ ਉਸੇ ਤਾਰੀਖ਼ ’ਤੇ ਪੂਰਾ ਜੋ ਉਹਨਾਂ ਨੇ ਦੱਸੀ ਸੀ। ਔਨਲਾਈਨ ਪ੍ਰੀ-ਆਰਡਰ ਨੇ ਦੋ ਮਹੀਨਿਆਂ ਵਿੱਚ ਪ੍ਰੋਜੈਕਟ ਦਾ ਖ਼ਰਚਾ ਪੂਰਾ ਕਰ ਦਿੱਤਾ।
+  author: Lea Brandt
+  company: Oak Street Bakery

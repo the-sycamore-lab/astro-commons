@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-home-studio.
+- id: cost
+  question: 做一個網站要多少錢？
+  answer: 大多數小型企業網站落在 $4,500 到 $9,000 之間，視頁數和需要的功能而定。開始之前，您會先拿到一份書面的固定報價。
+  home: true
+- id: timeline
+  question: 一個專案要做多久？
+  answer: 一般網站從第一次通話到上線，大約需要四到六週。如果加上網路商店或預約系統，再多兩到三週。
+  home: true
+- id: own
+  question: 網站會屬於我嗎？
+  answer: 會。網域、主機帳號和內容都登記在您的名下。如果哪天您不再與我們合作，所有東西都可以帶走。
+  home: true
+- id: edit
+  question: 我可以自己更新網站嗎？
+  answer: 可以。營業時間、菜單和價格這類常變動的內容，我們會設定成簡單就能編輯，並用一小段時間教您怎麼操作。
+- id: existing
+  question: 我們已經有網站了，可以幫忙改善嗎？
+  answer: 通常可以。我們會先做簡短的評估，老實告訴您是修改現有的網站比較好，還是重新做比較好。
+- id: support
+  question: 上線之後呢？
+  answer: 每個專案都包含上線後 30 天的修正。之後您可以選擇加入維護方案，以固定月費涵蓋更新、備份和小幅修改。

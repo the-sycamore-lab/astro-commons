@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the studio. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-home-studio.
+
+name: Halden Studio
+legalName: Halden Studio LLC
+tagline: ਵੈੱਬ ਡਿਜ਼ਾਈਨ ਅਤੇ ਡਿਜੀਟਲ ਸਲਾਹ, Portland
+description: Halden Studio, Portland ਦਾ ਇੱਕ ਛੋਟਾ ਸਟੂਡੀਓ ਹੈ ਜੋ ਵੈੱਬਸਾਈਟਾਂ ਡਿਜ਼ਾਈਨ ਕਰਦਾ ਹੈ, ਔਨਲਾਈਨ ਸਟੋਰ ਅਤੇ ਬੁਕਿੰਗ ਸਿਸਟਮ ਸੈੱਟ ਕਰਦਾ ਹੈ, ਅਤੇ ਸਥਾਨਕ ਕਾਰੋਬਾਰਾਂ ਨੂੰ ਲੱਭੇ ਜਾਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ। ਸਾਦੀ ਭਾਸ਼ਾ, ਪੱਕੀਆਂ ਕੀਮਤਾਂ।
+founded: 2019
+businessType: ProfessionalService
+logo:
+  text: Halden Studio
+  # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
+  svg: /logo.svg
+  ratio: 1
+
+contact:
+  phone: (503) 555-0182
+  phoneHref: tel:+15035550182
+  email: hello@example-haldenstudio.com
+  address:
+    street: 2045 SE Division St, Suite 3
+    city: Portland
+    region: OR
+    postalCode: "97202"
+    country: US
+
+hours:
+  - days: ਸੋਮ–ਵੀਰ
+    time: ਸਵੇਰੇ 9 – ਸ਼ਾਮ 5
+  - days: ਸ਼ੁੱਕਰ
+    time: ਸਵੇਰੇ 9 – ਦੁਪਹਿਰ 1
+
+principles:
+  - title: ਪੇਸ਼ੇਵਰ
+    body: ਲਿਖਤੀ ਕੰਮ ਦਾ ਦਾਇਰਾ, ਪੱਕੀ ਕੀਮਤ ਅਤੇ ਤਾਰੀਖ਼ਾਂ ਜਿਨ੍ਹਾਂ ’ਤੇ ਅਸੀਂ ਕਾਇਮ ਰਹਿੰਦੇ ਹਾਂ। ਤੁਹਾਨੂੰ ਹਮੇਸ਼ਾ ਪਤਾ ਹੁੰਦਾ ਹੈ ਕਿ ਅੱਗੇ ਕੀ ਹੋਵੇਗਾ ਅਤੇ ਕੌਣ ਕਰ ਰਿਹਾ ਹੈ।
+  - title: ਨਵੀਨ
+    body: ਜਿੱਥੇ ਨਵੇਂ ਟੂਲ ਤੁਹਾਡਾ ਸਮਾਂ ਜਾਂ ਪੈਸਾ ਬਚਾਉਂਦੇ ਹਨ, ਜਿਵੇਂ ਔਨਲਾਈਨ ਬੁਕਿੰਗ, ਭੁਗਤਾਨ ਅਤੇ ਆਟੋਮੇਸ਼ਨ, ਉੱਥੇ ਅਸੀਂ ਉਹਨਾਂ ਨੂੰ ਵਰਤਦੇ ਹਾਂ, ਅਤੇ ਜਿੱਥੇ ਨਹੀਂ ਬਚਾਉਂਦੇ, ਉੱਥੇ ਛੱਡ ਦਿੰਦੇ ਹਾਂ।
+  - title: ਜ਼ਮੀਨ ਨਾਲ ਜੁੜੇ
+    body: ਨਾ ਔਖੇ ਸ਼ਬਦ, ਨਾ ਕੋਈ ਬੰਧਨ। ਤੁਹਾਡਾ ਡੋਮੇਨ, ਤੁਹਾਡੀ ਸਾਈਟ ਅਤੇ ਤੁਹਾਡਾ ਡਾਟਾ ਤੁਹਾਡੇ ਆਪਣੇ ਹਨ, ਅਤੇ ਅਸੀਂ ਹਰ ਫ਼ੈਸਲਾ ਸਾਦੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਸਮਝਾਉਂਦੇ ਹਾਂ।
+
+clients:
+  - Ferro & Vine
+  - Lantern Physio
+  - Oak Street Bakery
+  - Northpaw Grooming
+  - Marrow Kitchen
+
+booking:
+  # A scheduler's booking page. Set `embed` instead (or as well) to show the scheduler in the page.
+  url: https://cal.com/example-halden/intro
+  duration: 30 ਮਿੰਟ
+
+enquiry:
+  budgets:
+    - $3,000 ਤੋਂ ਘੱਟ
+    - $3,000 – $8,000
+    - $8,000 – $20,000
+    - $20,000 ਤੋਂ ਵੱਧ
+  timelines:
+    - ਜਿੰਨੀ ਜਲਦੀ ਹੋ ਸਕੇ
+    - ਅਗਲੇ 3 ਮਹੀਨਿਆਂ ਵਿੱਚ
+    - ਇਸ ਸਾਲ ਦੇ ਅਖ਼ੀਰ ਵਿੱਚ
+    - ਸਿਰਫ਼ ਜਾਣਕਾਰੀ ਲੈ ਰਹੇ ਹਾਂ
+
+social:
+  - label: LinkedIn
+    url: https://www.linkedin.com/company/example-halden-studio
+  - label: Instagram
+    url: https://www.instagram.com/example.haldenstudio
+  - label: GitHub
+    url: https://github.com/example-halden-studio

@@ -1,0 +1,24 @@
+import { collectionIds } from "@sycamore-lab/astro-home-studio/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-home-studio/server";
+import { singletonEntryIds } from "@sycamore-lab/astro-home-studio/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout title="隱私權政策">
+
+{company.legalName} 只會把您透過詢問表單或電子郵件提供的資料（您的姓名、電子郵件、公司名稱和專案說明）用來回覆您，以及在雙方合作時用來執行專案。我們不會出售或分享這些資料。
+
+本網站不使用廣告或追蹤 Cookie。
+
+如果想知道我們保存了您哪些資料，或要求刪除，請寄信到 <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>。
+
+正式上線前，請把這一頁換成客戶自己的隱私權政策。
+
+</PrivacyLayout>

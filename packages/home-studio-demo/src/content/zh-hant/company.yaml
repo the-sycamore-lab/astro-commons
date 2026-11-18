@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the studio. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-home-studio.
+
+name: Halden Studio
+legalName: Halden Studio LLC
+tagline: Portland 的網站設計與數位顧問工作室
+description: Halden Studio 是 Portland 的一間小型工作室，為在地店家設計網站、架設網路商店與預約系統，並幫助更多人找到他們。說話直白，價格固定。
+founded: 2019
+businessType: ProfessionalService
+logo:
+  text: Halden Studio
+  # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
+  svg: /logo.svg
+  ratio: 1
+
+contact:
+  phone: (503) 555-0182
+  phoneHref: tel:+15035550182
+  email: hello@example-haldenstudio.com
+  address:
+    street: 2045 SE Division St, Suite 3
+    city: Portland
+    region: OR
+    postalCode: "97202"
+    country: US
+
+hours:
+  - days: 週一至週四
+    time: 上午 9 點至下午 5 點
+  - days: 週五
+    time: 上午 9 點至下午 1 點
+
+principles:
+  - title: 專業
+    body: 書面的工作範圍、固定的價格，以及說到做到的時程。您永遠知道下一步是什麼、由誰負責。
+  - title: 創新
+    body: 線上預約、付款與自動化這類新工具，能幫您省時間或省錢的我們就用，用不到的就不用。
+  - title: 實在
+    body: 不講術語，也不綁約。網域、網站和資料都屬於您，每個決定我們都用白話跟您解釋。
+
+clients:
+  - Ferro & Vine
+  - Lantern Physio
+  - Oak Street Bakery
+  - Northpaw Grooming
+  - Marrow Kitchen
+
+booking:
+  # A scheduler's booking page. Set `embed` instead (or as well) to show the scheduler in the page.
+  url: https://cal.com/example-halden/intro
+  duration: 30 分鐘
+
+enquiry:
+  budgets:
+    - $3,000 以下
+    - $3,000 – $8,000
+    - $8,000 – $20,000
+    - $20,000 以上
+  timelines:
+    - 越快越好
+    - 未來 3 個月內
+    - 今年稍晚
+    - 只是先了解看看
+
+social:
+  - label: LinkedIn
+    url: https://www.linkedin.com/company/example-halden-studio
+  - label: Instagram
+    url: https://www.instagram.com/example.haldenstudio
+  - label: GitHub
+    url: https://github.com/example-halden-studio

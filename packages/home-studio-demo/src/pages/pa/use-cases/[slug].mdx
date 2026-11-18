@@ -1,0 +1,7 @@
+---
+layout: ../../../layouts/use-case-layout.astro
+---
+
+import { getUseCasePageStaticPaths } from "@sycamore-lab/astro-home-studio/server";
+
+export const getStaticPaths = () => getUseCasePageStaticPaths("pa");
