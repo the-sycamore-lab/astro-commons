@@ -1,0 +1,101 @@
+---
+/**
+ * Coverage: the service areas as a ruled grid, each with its county and how
+ * many ZIP codes it covers, the primary area marked as home base; with the map
+ * from contact.mapEmbed beside it unless `showMap` is false.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  showMap?: boolean;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const {
+  title = text.areas.title,
+  intro = text.areas.intro,
+  showMap: showMapProp = true,
+} = Astro.props;
+const showMap = showMapProp && Boolean(company.contact.mapEmbed);
+const areas = (await getLocalizedCollection(locale, collectionIds.areas))
+  .sort((a, b) => Number(b.data.primary) - Number(a.data.primary))
+  .map((area) => ({
+    name: area.data.name,
+    primary: area.data.primary,
+    county: `${area.data.county} ${text.areas.county}`,
+    zipCount:
+      area.data.zips.length > 0
+        ? `${area.data.zips.length} ${text.areas.zipCount}`
+        : undefined,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/service-areas/${destructureLocalizedId(area.id).id}`,
+    ),
+  }));
+const hasAreas = areas.length > 0;
+const gridColumns = showMap
+  ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-2"
+  : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5";
+---
+
+{hasAreas && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <div class:list={["grid gap-8", showMap && "lg:grid-cols-[1.1fr_1fr]"]}>
+        <ul class:list={["board self-start", gridColumns]}>
+          {areas.map((area) => (
+            <li>
+              <a
+                href={area.href}
+                class="flex h-full flex-col gap-1 p-4 hover:bg-base-200"
+              >
+                <span class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-display text-xl">{area.name}</span>
+                  {area.primary && (
+                    <span class="badge badge-sm badge-primary">
+                      {text.areas.homeBase}
+                    </span>
+                  )}
+                </span>
+                <span class="text-sm text-base-content/75">{area.county}</span>
+                {area.zipCount && (
+                  <span class="text-sm text-base-content/75">
+                    {area.zipCount}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {showMap && <iframe
+          title={text.areas.mapTitle}
+          src={company.contact.mapEmbed}
+          class="min-h-96 w-full rounded-box border border-base-300"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>}
+      </div>
+    </div>
+  </section>
+)}

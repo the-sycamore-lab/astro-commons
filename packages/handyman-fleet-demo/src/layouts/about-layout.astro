@@ -10,7 +10,7 @@ import {
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-handyman-fleet/server";
 
-import { CtaSection, TrustSection } from "../config";
+import { CtaSection, StatsSection } from "../config";
 import Layout from "./layout.astro";
 
 type Props = PageLayoutProps<{
@@ -33,7 +33,7 @@ const text = await getText(locale);
     intro={props.intro}
     crumbs={[{ label: text.nav.links.about }]}
   />
-  <TrustSection />
+  <StatsSection />
   <AboutUsSection imageAlt={props.photoAlt} imageBrief={props.photoBrief}>
     <AboutUsSectionHeader>{props.storyTitle}</AboutUsSectionHeader>
     <slot />

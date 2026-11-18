@@ -1,5 +1,9 @@
 ---
-/** Financing callout. Toggle with financing.enabled in company.yaml, or leave financing out. */
+/**
+ * Financing: the headline and terms beside a table of the plans in
+ * financing.terms. Renders nothing unless financing.enabled is set in
+ * company.yaml; without terms it is a single row.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -17,21 +21,55 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const requestHref = getRelativeLocaleUrl(locale, "/contact") + "#request";
+const bookHref = getRelativeLocaleUrl(locale, "/contact") + "#book";
 const financing = company.financing?.enabled ? company.financing : undefined;
+const hasTerms = (financing?.terms.length ?? 0) > 0;
 ---
 
 {financing && (
   <section class="border-y border-base-300 bg-base-100">
-    <div class="wrap flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:gap-8">
-      <Icon name="dollar" size={44} class="shrink-0 text-primary" />
-      <div class="flex-1">
-        <h2 class="font-display text-2xl">{financing.headline}</h2>
-        <p class="text-base-content/75">{financing.body}</p>
+    <div
+      class:list={[
+        "wrap grid gap-8 py-10 lg:py-14",
+        hasTerms && "lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-14",
+      ]}
+    >
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <Icon name="dollar" size={40} class="shrink-0 text-secondary" />
+        <div>
+          <h2 class="font-display text-3xl sm:text-4xl">
+            {financing.headline}
+          </h2>
+          <p class="mt-2 max-w-xl text-base-content/80">{financing.body}</p>
+          <a href={bookHref} class="btn mt-5 btn-outline">
+            {text.financing.ask}
+          </a>
+        </div>
       </div>
-      <a href={requestHref} class="btn btn-outline">
-        {text.financing.ask}
-      </a>
+      {hasTerms && (
+        <div class="overflow-x-auto rounded-box border border-base-300">
+          <table class="table">
+            <thead>
+              <tr class="bg-base-200 font-label text-sm text-base-content">
+                <th scope="col">{text.financing.term}</th>
+                <th scope="col">{text.financing.rate}</th>
+                <th scope="col">{text.financing.note}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {financing.terms.map((term) => (
+                <tr>
+                  <th scope="row" class="text-base font-semibold">
+                    {term.term}
+                  </th>
+                  <td class="font-figure text-2xl">{term.rate}</td>
+                  <td class="text-base-content/75">{term.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   </section>
 )}

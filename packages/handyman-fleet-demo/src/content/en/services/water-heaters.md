@@ -1,24 +1,27 @@
 ---
 title: Water heater repair & replacement
-summary: Tank and tankless water heaters repaired, flushed or replaced, usually the same day.
+summary: Same-day repair or replacement of gas and electric tank water heaters, hauled away and permitted.
 category: Water heaters
 icon: flame
-order: 3
+order: 4
 featured: true
 emergency: true
-priceFrom: "$1,895 installed"
+lines:
+  - residential
+priceFrom: "$1,650"
 signs:
-  - Hot water runs out faster than it used to
-  - Rumbling or popping from the tank
-  - Rusty or discolored hot water
-  - Water pooling around the base of the tank
+  - No hot water, or it runs out fast
+  - Rusty or rumbling water from the tap
+  - Water around the base of the tank
+  - The tank is more than 10 years old
 ---
 
-We stock 40- and 50-gallon gas and electric tanks on our trucks, so most replacements are done the day you call. If you're thinking about going tankless, we'll size it to your household and give you an honest comparison of running costs.
+Our trucks carry 40- and 50-gallon gas and electric tanks, so most replacements happen the same day as the call.
+
+If a repair makes sense, a new thermocouple, gas valve or element, your technician will say so and price it before replacing anything.
 
 ## What's included
 
-- Removal and disposal of the old heater
-- New expansion tank, shut-off valve and connectors to code
-- Permit and city inspection where required
-- Registration of the manufacturer's warranty
+- Removal and disposal of the old tank
+- New expansion tank, venting and seismic strapping to code
+- The Denver permit and inspection

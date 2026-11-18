@@ -1,0 +1,83 @@
+/*
+ * Dispatch: navy and safety orange, the colors of a fleet's trucks and hi-vis
+ * vests. Orange is kept for actions and live status; navy carries the
+ * operational surfaces (booking console, commercial band, footer). Condensed
+ * headlines.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-fleet/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f6f8fb;
+  --color-base-200: #e9eef5;
+  --color-base-300: #cdd6e3;
+  --color-base-content: #0d1d36;
+  --color-primary: #f26a1b;
+  --color-primary-content: #0d1d36;
+  --color-secondary: #1d4f91;
+  --color-secondary-content: #ffffff;
+  --color-accent: #c8281c;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0d1d36;
+  --color-neutral-content: #e9eef5;
+  --color-info: #1d4f91;
+  --color-info-content: #ffffff;
+  --color-success: #17824a;
+  --color-success-content: #ffffff;
+  --color-warning: #f2b01b;
+  --color-warning-content: #0d1d36;
+  --color-error: #c8281c;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.1875rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0a1526;
+  --color-base-200: #0f1d33;
+  --color-base-300: #213452;
+  --color-base-content: #e4eaf3;
+  --color-primary: #ff7b2e;
+  --color-primary-content: #0a1526;
+  --color-secondary: #8db8ff;
+  --color-secondary-content: #0a1526;
+  --color-accent: #ff6a5e;
+  --color-accent-content: #1c0603;
+  --color-neutral: #050d1a;
+  --color-neutral-content: #e4eaf3;
+  --color-info: #8db8ff;
+  --color-info-content: #0a1526;
+  --color-success: #4fd18b;
+  --color-success-content: #04230f;
+  --color-warning: #ffc44d;
+  --color-warning-content: #0a1526;
+  --color-error: #ff6a5e;
+  --color-error-content: #1c0603;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.1875rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark */
+:root {
+  --display-family: var(--font-condensed);
+  --display-weight: 700;
+  --display-tracking: -0.005em;
+  --display-leading: 0.95;
+}

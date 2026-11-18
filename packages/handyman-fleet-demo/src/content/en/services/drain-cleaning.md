@@ -1,25 +1,28 @@
 ---
 title: Drain cleaning
-summary: Slow sinks, backed-up showers and gurgling toilets cleared with cable machines or hydro-jetting.
+summary: Slow sinks, backed-up showers and floor drains cleared with cable machines, sized to the line.
 category: Drains & sewer
 icon: drain
-order: 2
+order: 1
 featured: true
 emergency: true
-priceFrom: "$149"
+lines:
+  - residential
+  - commercial
+priceFrom: "$129"
 signs:
-  - Water pools in the tub while you shower
-  - Gurgling from drains when the toilet flushes
+  - Water pools around your feet in the shower
+  - Gurgling from a drain when the toilet flushes
   - More than one fixture backing up at once
-  - Sewage smell near floor drains
+  - A sewer smell near the basement floor drain
 ---
 
-A single slow drain is usually a local clog. Several slow drains at once usually means a problem in the main line. We figure out which before we pick the tool.
+A single slow drain is usually a local clog. Several at once usually means the main line, and that changes the tool and the price. Your technician finds out which before quoting.
 
-For grease, scale and roots we use hydro-jetting, which scours the pipe wall back to its full diameter instead of punching a hole through the clog.
+Every truck carries cable machines for 1¼" to 4" lines and a camera, so most drains are cleared on the first visit.
 
 ## What's included
 
-- Clearing of the blocked line
-- Camera check of the line on request
-- Advice on what caused it and how to keep it clear
+- Clearing the blocked line from the nearest access point
+- A camera look on request, recorded for you
+- What caused it, and how to keep it from coming back

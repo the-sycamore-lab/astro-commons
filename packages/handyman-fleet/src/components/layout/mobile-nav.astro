@@ -1,5 +1,5 @@
 ---
-/** Small-screen menu. Uses <details> so it works without JavaScript. */
+/** Small-screen menu: the standard pages, the dispatch status and a call button. Uses <details> so it works without JavaScript. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -7,7 +7,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { Icon } from "../ui";
+import { BookButton, DispatchStatus, Icon } from "../ui";
 import { getNav } from "./nav";
 
 const locale = Astro.currentLocale!;
@@ -20,28 +20,32 @@ const {
 );
 const text = await getText(locale);
 const nav = await getNav(locale);
-const callLabel = text.callPhone;
 ---
 
 <details class="mobile-nav xl:hidden">
   <summary class="btn btn-square list-none btn-ghost" aria-label={text.menu}>
     <Icon name="menu" />
   </summary>
-  <div class="absolute inset-x-0 top-full z-40 border-t border-base-300 bg-base-100 shadow-lg">
-    <ul class="wrap flex flex-col py-3">
-      {nav.map((item) => (
-        <li>
-          <a href={item.href} class="block py-3 text-lg font-medium">
-            {item.label}
-          </a>
-        </li>
-      ))}
-      <li class="py-3">
-        <a href={contact.phoneHref} class="btn w-full btn-primary">
-          <Icon name="phone" size={18} /> {callLabel}
+  <div class="absolute inset-x-0 top-full z-40 border-y border-base-300 bg-base-100 shadow-lg">
+    <div class="wrap py-4">
+      <DispatchStatus class="mb-3 text-sm" />
+      <ul class="grid border-t border-base-300 sm:grid-cols-2 sm:gap-x-6">
+        {nav.map((item) => (
+          <li class="border-b border-base-300">
+            <a href={item.href} class="block py-3 text-lg font-medium">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-4 grid gap-2 sm:grid-cols-2">
+        <BookButton class="btn-primary" />
+        <a href={contact.phoneHref} class="btn btn-outline">
+          <Icon name="phone" size={18} />
+          {text.callPhone}
         </a>
-      </li>
-    </ul>
+      </div>
+    </div>
   </div>
 </details>
 

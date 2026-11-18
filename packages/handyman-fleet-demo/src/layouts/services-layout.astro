@@ -1,7 +1,9 @@
 ---
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-fleet/server";
 import {
+  CommercialSection,
   FinancingSection,
+  getText,
   PageHeader,
   ProcessSection,
   unpackPageLayoutProps,
@@ -16,13 +18,20 @@ type Props = PageLayoutProps<{
   intro: string;
   sectionTitle: string;
 }>;
+const locale = Astro.currentLocale;
 const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(locale);
 ---
 
 <Layout title={props.title} description={props.description}>
-  <PageHeader title={props.title} intro={props.intro} />
+  <PageHeader
+    title={props.title}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.services }]}
+  />
   <ServicesSection title={props.sectionTitle} />
-  <FinancingSection />
+  <CommercialSection />
   <ProcessSection />
+  <FinancingSection />
   <CtaSection />
 </Layout>

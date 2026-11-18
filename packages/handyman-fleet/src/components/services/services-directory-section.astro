@@ -1,0 +1,70 @@
+---
+/**
+ * Services variant: a directory. One ruled row per category, its services
+ * listed beside it with their starting prices. Denser than the tabs; suits a
+ * services page that should show everything at once.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServiceCategories } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
+
+type Props = ServicesComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.services.title, intro, ...query } = Astro.props;
+const categories = (await listServiceCategories(query, locale)).map(
+  (category) => ({
+    name: category.name,
+    icon: category.services[0].data.icon,
+    services: category.services.map((service) => ({
+      title: service.data.title,
+      href: getRelativeLocaleUrl(
+        locale,
+        `/services/${destructureLocalizedId(service.id).id}`,
+      ),
+      priceLabel: service.data.priceFrom
+        ? `${text.services.priceFrom} ${service.data.priceFrom}`
+        : text.services.freeEstimate,
+    })),
+  }),
+);
+const hasCategories = categories.length > 0;
+---
+
+{hasCategories && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <div class="board">
+        {categories.map((category) => (
+          <div class="grid bg-base-100 md:grid-cols-[16rem_1fr]">
+            <h3 class="flex items-center gap-3 border-b border-base-300 bg-base-200 p-5 font-display text-2xl md:border-r md:border-b-0">
+              <Icon name={category.icon} size={26} class="text-secondary" />
+              {category.name}
+            </h3>
+            <ul class="-mb-px grid sm:grid-cols-2">
+              {category.services.map((service) => (
+                <li class="border-b border-base-300 sm:odd:border-r">
+                  <a
+                    href={service.href}
+                    class="group flex items-baseline justify-between gap-4 px-5 py-4 hover:bg-base-200"
+                  >
+                    <span class="text-lg font-semibold group-hover:underline">
+                      {service.title}
+                    </span>
+                    <span class="font-figure text-xl whitespace-nowrap">
+                      {service.priceLabel}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

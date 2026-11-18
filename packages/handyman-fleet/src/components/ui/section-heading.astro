@@ -1,25 +1,30 @@
 ---
+/**
+ * A section's title row: the title on the left, the intro beside it on wide
+ * screens, over a rule that runs the width of the section. Content in the slot
+ * (a "see all" link) sits under the intro.
+ */
 interface Props {
   title: string;
   intro?: string;
-  align?: "start" | "center";
   class?: string;
   as?: "h1" | "h2";
 }
-const {
-  title,
-  intro,
-  align = "start",
-  class: className = "",
-  as: Tag = "h2",
-} = Astro.props;
-const centered = align === "center";
+const { title, intro, class: className = "", as: Tag = "h2" } = Astro.props;
+const hasAside = Boolean(intro) || Astro.slots.has("default");
 ---
 
 <div
-  class:list={["mb-10 max-w-2xl", centered && "mx-auto text-center", className]}
+  class:list={[
+    "mb-8 grid gap-4 border-b border-base-300 pb-6 lg:mb-10 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-12",
+    className,
+  ]}
 >
   <Tag class="font-display text-4xl sm:text-5xl">{title}</Tag>
-  {intro && <p class="mt-4 text-lg text-base-content/75">{intro}</p>}
-  <slot />
+  {hasAside && (
+    <div class="max-w-xl text-base-content/75 lg:justify-self-end lg:text-lg">
+      {intro && <p>{intro}</p>}
+      <slot />
+    </div>
+  )}
 </div>

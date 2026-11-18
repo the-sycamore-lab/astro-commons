@@ -1,0 +1,64 @@
+---
+/**
+ * The booking form as a section of its own (anchor #book): the full,
+ * three-step form beside a dark panel with the dispatch number and the text-us
+ * link. Book buttons link here when company.yaml has no booking.url.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookingForm } from "../forms";
+import { DispatchStatus, Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.booking.title, intro = text.booking.intro } = Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const { contact } = company;
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
+---
+
+<section class="section" id="book">
+  <div class="wrap">
+    <SectionHeading title={title} intro={intro} />
+    <div class="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
+      <div class="rounded-box border border-base-300 bg-base-100 p-5 sm:p-8">
+        <BookingForm id="book-form" />
+      </div>
+      <aside
+        data-theme="dark"
+        class="self-start rounded-box bg-neutral p-6 text-neutral-content sm:p-8 lg:sticky lg:top-6"
+      >
+        <DispatchStatus class="text-sm" />
+        <h3 class="mt-5 font-display text-3xl">{text.booking.phoneTitle}</h3>
+        <p class="mt-2 opacity-85">{text.booking.phoneBody}</p>
+        <a
+          href={contact.phoneHref}
+          class="mt-4 block font-figure text-5xl text-primary hover:underline"
+        >
+          {contact.phone}
+        </a>
+        {emergency && <p class="mt-2 text-sm opacity-80">{emergency.note}</p>}
+        {contact.sms && (
+          <a href={contact.sms} class="btn mt-5 btn-outline btn-sm">
+            <Icon name="message" size={16} />
+            {text.contact.sendText}
+          </a>
+        )}
+      </aside>
+    </div>
+  </div>
+</section>

@@ -5,39 +5,44 @@
 
 - id: f1
   home: true
-  topic: Pricing
-  question: Do you charge by the hour?
-  answer: No. After diagnosing the problem, your plumber gives you a written flat-rate price. You approve it before any work starts, and that's the price you pay even if the job takes longer than expected.
+  topic: Scheduling
+  question: How do arrival windows work?
+  answer: You pick a two- to four-hour window when you book. Dispatch confirms it within 15 minutes, and you get a text with your technician’s name, photo and a live arrival estimate when they head your way.
 
 - id: f2
   home: true
-  topic: Scheduling
-  question: Can you come today?
-  answer: Usually, yes. Call before noon and we can almost always get a plumber to you the same day. For leaks and no-heat emergencies we dispatch around the clock.
+  topic: Pricing
+  question: Do you charge by the hour?
+  answer: No. After the diagnosis your technician gives you written, flat-rate options on a tablet. You approve one before work starts, and that’s the price even if the job runs long.
 
 - id: f3
   home: true
   topic: Pricing
-  question: Is there a fee to come out?
-  answer: There's a $79 diagnostic fee, which we waive if you go ahead with the repair. Care Club members never pay it.
+  question: Is there a fee to send a truck?
+  answer: The dispatch fee is $89, waived if you go ahead with the repair. Priority Plan members never pay it.
 
 - id: f4
   home: true
-  topic: Warranty
-  question: What if the repair fails?
-  answer: All our workmanship carries a two-year warranty. If something we fixed fails, we come back and make it right at no charge.
+  topic: Commercial
+  question: Can you work after hours at our business?
+  answer: Yes. Commercial accounts can book overnight and weekend work at the same rates for scheduled jobs, so you don’t have to close. Emergency calls go to the on-call crew around the clock.
 
 - id: f5
-  topic: Emergencies
-  question: What should I do while I wait for an emergency plumber?
-  answer: Turn off the main water shut-off, usually where the water line enters the house near the meter. If water is near outlets or appliances, switch off power to that area at the breaker panel.
+  topic: Scheduling
+  question: What if you’re late?
+  answer: If we arrive after your window without a heads-up text, $75 comes off the bill. It doesn’t happen often.
 
 - id: f6
-  topic: Payment
-  question: Do you offer financing?
-  answer: Yes. Larger jobs like water heaters, repipes and sewer lines can be financed over 12 to 60 months, with 0% APR options for qualified buyers.
+  topic: Warranty
+  question: What warranty do you give?
+  answer: Three years on our workmanship, on top of the manufacturer’s warranty on parts and equipment. If a repair of ours fails, we fix it free.
 
 - id: f7
-  topic: General
-  question: Are your plumbers employees or subcontractors?
-  answer: Every plumber is a licensed, background-checked Fairwater employee. We don't subcontract service calls.
+  topic: Commercial
+  question: Do you offer net terms?
+  answer: Approved commercial accounts get net-30 billing, with PO numbers, photos and notes on every invoice.
+
+- id: f8
+  topic: Pricing
+  question: Do you offer financing?
+  answer: Yes, for larger jobs such as water heaters, sewer lines and repipes. Plans run from 12 months at 0% APR to 60 months, on approved credit.

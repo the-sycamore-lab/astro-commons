@@ -1,31 +1,35 @@
 ---
+/** The standard pages as one row of links, for wide screens. */
 import { getText } from "../../content/server";
 import { getNav } from "./nav";
 interface Props {
   class?: string;
+  /** Leave out the services link, when a ServiceLinesMenu stands in for it. */
+  skipServices?: boolean;
 }
-const { class: className = "" } = Astro.props;
+const { class: className = "", skipServices = false } = Astro.props;
 const locale = Astro.currentLocale;
 const text = await getText(locale);
 const nav = await getNav(locale);
 const path = Astro.url.pathname;
-const links = nav.map((item) => {
-  const active = path.startsWith(item.href);
-  return { ...item, active, current: active ? ("page" as const) : undefined };
-});
+const links = nav
+  .filter((item) => !(skipServices && item.path === "/services"))
+  .map((item) => {
+    const active = path.startsWith(item.href);
+    return { ...item, active, current: active ? ("page" as const) : undefined };
+  });
 ---
 
 <nav aria-label={text.nav.main} class:list={["hidden xl:block", className]}>
-  <ul class="flex items-center gap-1">
+  <ul class="flex items-center">
     {links.map((item) => (
       <li>
         <a
           href={item.href}
           aria-current={item.current}
           class:list={[
-            "rounded-field px-3 py-2 font-medium whitespace-nowrap hover:bg-base-200",
-            item.active &&
-              "text-primary underline decoration-2 underline-offset-8",
+            "block border-b-2 px-3 py-2 font-medium whitespace-nowrap hover:border-base-content/40",
+            item.active ? "border-primary" : "border-transparent",
           ]}
         >
           {item.label}

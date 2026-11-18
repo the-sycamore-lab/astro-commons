@@ -1,5 +1,5 @@
 ---
-/** Why-choose-us block built from guarantees in company.yaml. */
+/** Service standards: the guarantees in company.yaml as a ruled grid of promises. Renders nothing without guarantees. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -7,16 +7,17 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { Icon, Photo, SectionHeading } from "../ui";
+import { Icon, SectionHeading } from "../ui";
 
 interface Props {
   title?: string;
-  image?: string;
+  intro?: string;
 }
 
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
-const { title = text.guarantees.title, image } = Astro.props;
+const { title = text.guarantees.title, intro = text.guarantees.intro } =
+  Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
@@ -28,28 +29,16 @@ const hasGuarantees = guarantees.length > 0;
 
 {hasGuarantees && (
   <section class="section">
-    <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
-      <div>
-        <SectionHeading title={title} intro={text.guarantees.intro} />
-        <Photo
-          src={image}
-          alt={text.guarantees.photoAlt}
-          brief={text.guarantees.photoBrief}
-          class="hidden aspect-4/3 w-full rounded-box lg:flex"
-        />
-      </div>
-      <dl class="grid gap-10 sm:grid-cols-2">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <dl class="board sm:grid-cols-2 lg:grid-cols-4">
         {guarantees.map((guarantee) => (
-          <div>
-            <dt class="flex items-start gap-3 font-display text-2xl">
-              <Icon
-                name="shield"
-                size={28}
-                class="mt-0.5 shrink-0 text-primary"
-              />
+          <div class="bg-base-100 p-5 sm:p-6">
+            <dt class="flex flex-col gap-4 font-display text-2xl">
+              <Icon name="shield" size={30} class="text-secondary" />
               {guarantee.title}
             </dt>
-            <dd class="mt-2 pl-10 text-base-content/75">{guarantee.body}</dd>
+            <dd class="mt-2 text-base-content/75">{guarantee.body}</dd>
           </div>
         ))}
       </dl>

@@ -20,17 +20,17 @@ export const {
   Header,
   Footer,
   HeroSection,
-  TrustSection,
+  StatsSection,
   ServicesSection,
   ReviewsSection,
   CtaSection,
 } = defineVariants(catalog, {
   ...defaults,
-  Header: catalog.Header.UtilityHeader, // UtilityHeader | StickyHeader
-  Footer: catalog.Footer.FullFooter, // FullFooter | CompactFooter
-  HeroSection: catalog.HeroSection.HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
-  TrustSection: catalog.TrustSection.TrustStripSection, // TrustStripSection | TrustLedgerSection
-  ServicesSection: catalog.ServicesSection.ServicesCardsSection, // ServicesCardsSection | ServicesCategoriesSection | ServicesIndexSection
-  ReviewsSection: catalog.ReviewsSection.ReviewsSpotlightSection, // ReviewsSpotlightSection | ReviewsGridSection
-  CtaSection: catalog.CtaSection.CtaEmergencySection, // CtaEmergencySection | CtaSplitSection
+  Header: catalog.Header.DispatchHeader, // DispatchHeader | MegaMenuHeader
+  Footer: catalog.Footer.DirectoryFooter, // DirectoryFooter | SlimFooter
+  HeroSection: catalog.HeroSection.HeroBookingSection, // HeroBookingSection | HeroBoardSection
+  StatsSection: catalog.StatsSection.StatsBandSection, // StatsBandSection | StatsLedgerSection
+  ServicesSection: catalog.ServicesSection.ServicesTabsSection, // ServicesTabsSection | ServicesDirectorySection
+  ReviewsSection: catalog.ReviewsSection.ReviewsBoardSection, // ReviewsBoardSection | ReviewsStripSection
+  CtaSection: catalog.CtaSection.CtaDispatchSection, // CtaDispatchSection | CtaLinesSection
 });

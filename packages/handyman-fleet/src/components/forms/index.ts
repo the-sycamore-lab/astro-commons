@@ -1,1 +1,1 @@
-export { default as QuoteForm } from "./quote-form.astro";
+export { default as BookingForm } from "./booking-form.astro";

@@ -17,15 +17,11 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
     name: company.name,
     city: company.contact.address?.city ?? "",
     phone: company.contact.phone,
-    years: company.founded
-      ? (new Date().getFullYear() - company.founded).toString()
-      : "",
-    founded: company.founded?.toString() ?? "",
     rating: rating?.toLocaleString(locale) ?? "",
     reviewCount: reviewCount?.toLocaleString(locale) ?? "",
     reviewSource: reviewSource ?? "",
-    affiliations: company.affiliations?.join(", ") ?? "",
     membershipName: company.membership?.name ?? "",
+    techsOnRoad: company.dispatch?.techsOnRoad?.toLocaleString(locale) ?? "",
   };
 }
 
@@ -33,12 +29,9 @@ export interface CompanyFacts {
   name: string;
   city: string;
   phone: string;
-  years: string;
-  founded: string;
   rating: string;
   reviewCount: string;
   reviewSource: string;
-  /** Comma-separated. */
-  affiliations: string;
   membershipName: string;
+  techsOnRoad: string;
 }

@@ -1,0 +1,60 @@
+---
+/**
+ * The booking form's arrival windows, as radio cards named `window`: "first
+ * available", then dispatch.windows from company.yaml, or the wording's
+ * morning, afternoon and evening without them.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const dispatchWindows = company.dispatch?.enabled
+  ? company.dispatch.windows
+  : [];
+const windows = [
+  { value: text.form.window.any, label: text.form.window.any, time: "" },
+  ...(dispatchWindows.length > 0
+    ? dispatchWindows.map((window) => ({
+        value: `${window.label} ${window.time}`,
+        label: window.label,
+        time: window.time,
+      }))
+    : [
+        text.form.window.morning,
+        text.form.window.afternoon,
+        text.form.window.evening,
+      ].map((label) => ({ value: label, label, time: "" }))),
+].map((window, index) => ({ ...window, checked: index === 0 }));
+const columns = compact ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3";
+---
+
+<div class:list={["grid gap-2", columns]}>
+  {windows.map((window) => (
+    <label class="flex cursor-pointer flex-col rounded-field border border-base-300 px-3 py-2.5 leading-tight hover:border-base-content/50 has-checked:border-primary has-checked:bg-primary has-checked:text-primary-content has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary">
+      <input
+        type="radio"
+        name="window"
+        value={window.value}
+        checked={window.checked}
+        class="sr-only"
+      />
+      <span class="font-semibold">{window.label}</span>
+      {window.time && <span class="font-figure text-xl">{window.time}</span>}
+    </label>
+  ))}
+</div>

@@ -1,15 +1,26 @@
 ---
 title: Whole-home repiping
-summary: Replace failing galvanized or polybutylene pipes with PEX or copper, usually in two to four days.
-category: Installations
+summary: Galvanized and polybutylene lines replaced with PEX, room by room, water back on every night.
+category: Leaks & pipes
 icon: wrench
-order: 5
-priceFrom: "Free estimate"
+order: 8
+featured: false
+emergency: false
+lines:
+  - residential
 signs:
-  - Low water pressure throughout the house
-  - Brown water after the tap has been off
-  - Frequent pinhole leaks
-  - Grey polybutylene pipe in the basement
+  - Low pressure at every tap
+  - Brown water after a few days away
+  - Polybutylene (gray plastic) supply lines
+  - Repeated pinhole leaks in older supply lines
 ---
 
-Repiping sounds disruptive. Done well, it isn't. We protect floors and furniture, cut small access holes, and have running water back on at the end of each day.
+A repipe takes two to four days for most Denver homes. We cover floors, open small access holes, and have the water back on every evening.
+
+Drywall patching is done by our own crew before we leave.
+
+## What's included
+
+- New supply lines and shut-offs to every fixture
+- Drywall patching of access holes
+- Permit and city inspection

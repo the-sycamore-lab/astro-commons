@@ -1,5 +1,9 @@
 ---
-/** Body of a service page: photo, warning signs, write-up, related services, and a sticky booking card. */
+/**
+ * Body of a service page: photo, warning signs, write-up and related services,
+ * beside a sticky dark console with the starting price, the service lines and
+ * the compact booking form.
+ */
 import {
   destructureLocalizedId,
   getLocalizedCollection,
@@ -14,7 +18,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { QuoteForm } from "../forms";
+import { BookingForm } from "../forms";
 import { Icon, Photo } from "../ui";
 
 interface Props {
@@ -35,21 +39,25 @@ const related = (await getLocalizedCollection(locale, collectionIds.services))
     (other) =>
       other.data.category === details.category && other.id !== service.id,
   )
+  .sort((a, b) => a.data.order - b.data.order)
   .map((other) => ({
     href: getRelativeLocaleUrl(
       locale,
       `/services/${destructureLocalizedId(other.id).id}`,
     ),
     title: other.data.title,
+    icon: other.data.icon,
   }));
 const photoBrief = `${details.title} ${text.services.detail.photoBrief}`;
+const lineLabels = details.lines.map((line) => text.lines[line]).join(", ");
+const offeredFor = `${text.services.detail.offeredFor}: ${lineLabels}`;
 const hasSigns = details.signs.length > 0;
 const hasRelated = related.length > 0;
 const showEmergency = details.emergency && company.emergency?.enabled;
 ---
 
-<div class="wrap grid gap-12 py-14 lg:grid-cols-[1.5fr_1fr]">
-  <article>
+<div class="wrap grid gap-10 py-12 lg:grid-cols-[1.55fr_1fr] lg:gap-14">
+  <article class="min-w-0">
     <Photo
       src={details.image}
       alt={details.title}
@@ -57,11 +65,11 @@ const showEmergency = details.emergency && company.emergency?.enabled;
       class="mb-10 aspect-video w-full rounded-box"
     />
     {hasSigns && (
-      <section class="mb-10 rounded-box border-l-4 border-accent bg-base-200 p-6">
-        <h2 class="font-display text-2xl">{text.services.detail.signs}</h2>
-        <ul class="mt-4 space-y-2">
+      <section class="mb-10">
+        <h2 class="font-display text-3xl">{text.services.detail.signs}</h2>
+        <ul class="mt-4 board sm:grid-cols-2">
           {details.signs.map((sign) => (
-            <li class="flex gap-3">
+            <li class="flex gap-3 bg-base-100 p-4">
               <Icon
                 name="alert"
                 size={20}
@@ -73,16 +81,24 @@ const showEmergency = details.emergency && company.emergency?.enabled;
         </ul>
       </section>
     )}
-    <div class="prose-trade text-lg">
+    <div class="prose-dispatch text-lg">
       <Content />
     </div>
     {hasRelated && (
       <section class="mt-12">
-        <h2 class="font-display text-2xl">{text.services.detail.related}</h2>
-        <ul class="mt-4 flex flex-wrap gap-2">
+        <h2 class="font-display text-3xl">{text.services.detail.related}</h2>
+        <ul class="mt-4 board sm:grid-cols-2">
           {related.map((relatedService) => (
             <li>
-              <a href={relatedService.href} class="btn btn-outline btn-sm">
+              <a
+                href={relatedService.href}
+                class="flex items-center gap-3 p-4 font-semibold hover:bg-base-200"
+              >
+                <Icon
+                  name={relatedService.icon}
+                  size={22}
+                  class="text-secondary"
+                />
                 {relatedService.title}
               </a>
             </li>
@@ -91,26 +107,37 @@ const showEmergency = details.emergency && company.emergency?.enabled;
       </section>
     )}
   </article>
-  <aside class="lg:sticky lg:top-24 lg:self-start">
-    <div class="rounded-box border border-base-300 p-6">
-      {details.priceFrom && (
-        <p class="text-base-content/70">
-          {text.services.priceStartingAt}{" "}
-          <strong class="block font-display text-4xl text-base-content">
-            {details.priceFrom}
-          </strong>
-        </p>
-      )}
-      {showEmergency && (
-        <p class="mt-3 flex items-center gap-2 font-semibold text-accent">
-          <Icon name="clock" size={18} /> {text.services.detail.available247}
-        </p>
-      )}
-      <div class="divider"></div>
-      <QuoteForm
+  <aside class="lg:sticky lg:top-6 lg:self-start">
+    <div
+      data-theme="dark"
+      class="rounded-box bg-neutral p-5 text-neutral-content sm:p-7"
+    >
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-base-300 pb-5">
+        {details.priceFrom && (
+          <p class="flex flex-col">
+            <span class="font-label opacity-80">
+              {text.services.detail.priceStartingAt}
+            </span>
+            <strong class="font-figure text-6xl text-primary">
+              {details.priceFrom}
+            </strong>
+          </p>
+        )}
+        <div class="text-sm">
+          {showEmergency && (
+            <p class="flex items-center gap-2 font-semibold">
+              <Icon name="clock" size={16} />
+              {text.services.detail.available247}
+            </p>
+          )}
+          <p class="opacity-80">{offeredFor}</p>
+        </div>
+      </div>
+      <BookingForm
         compact
-        id="service-request"
+        id="service-book"
         title={text.services.detail.book}
+        class="mt-5"
       />
     </div>
   </aside>

@@ -16,6 +16,7 @@ import type { CollectionEntry } from "astro:content";
 import { collectionIds } from "./collection-ids";
 import type { LocalePack } from "./packs";
 import { getPack } from "./packs";
+import type { ServiceLine } from "./schemas";
 import { singletonEntryIds } from "./singleton-entry-ids";
 
 /** The locale's text.yaml over the library's pack for that locale. */
@@ -67,19 +68,56 @@ export async function getCompanyAddressLines(
 }
 
 export async function listServices(
-  { featuredOnly = false, limit }: ServicesQuery = {},
+  { featuredOnly = false, line, limit }: ServicesQuery = {},
   locale: string = defaultLocale,
 ): Promise<CollectionEntry<typeof collectionIds.services>[]> {
   let list = (
     await getLocalizedCollection(locale, collectionIds.services)
   ).sort((a, b) => a.data.order - b.data.order);
   if (featuredOnly) list = list.filter((service) => service.data.featured);
+  if (line) list = list.filter((service) => service.data.lines.includes(line));
   return limit ? list.slice(0, limit) : list;
 }
 
 export type ServicesQuery = {
   featuredOnly?: boolean;
+  /** Only the services sold under this line. */
+  line?: ServiceLine;
   limit?: number;
+};
+
+/**
+ * The services of `listServices(query)` grouped by `category`, the groups in
+ * the order of services/categories.yaml. Categories it doesn't list sort last.
+ */
+export async function listServiceCategories(
+  query: ServicesQuery = {},
+  locale: string = defaultLocale,
+): Promise<ServiceCategory[]> {
+  const order =
+    (
+      await getLocalizedEntry(
+        locale,
+        collectionIds.serviceCategories,
+        singletonEntryIds.serviceCategories,
+      )
+    )?.data.order ?? [];
+  const byCategory = new Map<
+    string,
+    CollectionEntry<typeof collectionIds.services>[]
+  >();
+  for (const service of await listServices(query, locale)) {
+    const { category } = service.data;
+    byCategory.set(category, [...(byCategory.get(category) ?? []), service]);
+  }
+  return [...byCategory]
+    .map(([name, services]) => ({ name, services }))
+    .sort((a, b) => rank(order, a.name) - rank(order, b.name));
+}
+
+export type ServiceCategory = {
+  name: string;
+  services: CollectionEntry<typeof collectionIds.services>[];
 };
 
 export async function listReviews(
@@ -112,6 +150,11 @@ function layerText<T>(pack: T, overrides: unknown): T {
       layerText(wording, overrides[key]),
     ]),
   ) as T;
+}
+
+function rank(order: string[], name: string): number {
+  const index = order.indexOf(name);
+  return index === -1 ? Infinity : index;
 }
 
 function isGroup(value: unknown): value is Record<string, unknown> {

@@ -1,0 +1,282 @@
+---
+/**
+ * The booking form: service line, the job, an arrival window and contact
+ * details. Arrival windows come from dispatch.windows in company.yaml, or the
+ * wording's morning, afternoon and evening without them. The line choice shows
+ * only when some service is sold under the commercial line.
+ * `compact` keeps the line, service, ZIP, window, name and phone, for heroes
+ * and sidebars; the full form groups its fields in three numbered steps.
+ * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails
+ * the request and redirects to the client's /thanks page. Falls back to mailto.
+ */
+import {
+  defaultLocale,
+  destructureLocalizedId,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import {
+  web3FormsKey,
+  Web3FormsKeyInput,
+} from "@sycamore-lab/astro-web3-forms/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  listServices,
+  singletonEntryIds,
+} from "../../content/server";
+import ArrivalWindows from "./arrival-windows.astro";
+import ServiceLineChoice from "./service-line-choice.astro";
+import StepLegend from "./step-legend.astro";
+
+interface Props {
+  compact?: boolean;
+  id?: string;
+  title?: string;
+  class?: string;
+}
+const {
+  compact = false,
+  id = "book",
+  title,
+  class: className = "",
+} = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+// Request emails go to the business, so they're worded in its own language.
+const emailText = await getText(defaultLocale);
+const services = (await listServices({}, locale)).map((service) => ({
+  value: destructureLocalizedId(service.id).id,
+  title: service.data.title,
+}));
+const action = web3FormsKey
+  ? "https://api.web3forms.com/submit"
+  : `mailto:${company.contact.email}`;
+const enctype = web3FormsKey ? undefined : "text/plain";
+const subject = emailText.form.notification.subject;
+const fromName = emailText.form.notification.from;
+// Web3Forms needs an absolute, same-domain URL; without `site` it shows its own page.
+const thanksUrl =
+  Astro.site &&
+  new URL(getRelativeLocaleUrl(locale, "/thanks"), Astro.site).href;
+// The phone number in the wording becomes a link. Wording from text.yaml may leave it out.
+const [callbackBefore, callbackAfter] = text.form.callback.split(
+  company.contact.phone,
+);
+const callbackHasPhone = callbackAfter !== undefined;
+const steps = [
+  text.booking.steps.job,
+  text.booking.steps.when,
+  text.booking.steps.who,
+].map((legend, index) => ({ legend, number: index + 1 }));
+const [jobStep, whenStep, whoStep] = steps;
+---
+
+<form
+  id={id}
+  action={action}
+  method="post"
+  enctype={enctype}
+  class:list={["booking-form grid gap-6", className]}
+>
+  {title && <h2 class="font-display text-3xl">{title}</h2>}
+  <fieldset class="grid gap-4">
+    {!compact && (
+      <StepLegend number={jobStep.number}>{jobStep.legend}</StepLegend>
+    )}
+    <ServiceLineChoice />
+    <div class:list={["grid gap-4", compact && "sm:grid-cols-[1.6fr_1fr]"]}>
+      <label class="floating-label">
+        <span>{text.form.service}</span>
+        <select class="select w-full" name="service" required>
+          <option value="" disabled selected>
+            {text.form.service}
+          </option>
+          {services.map((service) => (
+            <option value={service.value}>{service.title}</option>
+          ))}
+          <option value="estimate">{text.form.freeEstimate}</option>
+          <option value="other">{text.form.somethingElse}</option>
+        </select>
+      </label>
+      {compact && (
+        <label class="floating-label">
+          <span>{text.form.zip}</span>
+          <input
+            class="input w-full"
+            name="zip"
+            inputmode="numeric"
+            autocomplete="postal-code"
+            placeholder={text.form.zip}
+            required
+          />
+        </label>
+      )}
+    </div>
+    {!compact && (
+      <label class="floating-label">
+        <span>{text.form.details}</span>
+        <textarea
+          class="textarea w-full"
+          name="details"
+          rows={3}
+          placeholder={text.form.details}
+        ></textarea>
+      </label>
+    )}
+  </fieldset>
+  <fieldset class="grid gap-3">
+    {compact ? (
+      <legend class="mb-2 font-label text-sm opacity-80">
+        {text.form.window.label}
+      </legend>
+    ) : (
+      <StepLegend number={whenStep.number}>{whenStep.legend}</StepLegend>
+    )}
+    {!compact && (
+      <label class="floating-label sm:max-w-xs">
+        <span>{text.form.date}</span>
+        <input
+          class="input w-full"
+          name="date"
+          type="date"
+          placeholder={text.form.date}
+        />
+      </label>
+    )}
+    <ArrivalWindows compact={compact} />
+  </fieldset>
+  <fieldset class="grid gap-4">
+    {!compact && (
+      <StepLegend number={whoStep.number}>{whoStep.legend}</StepLegend>
+    )}
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="floating-label">
+        <span>{text.form.name}</span>
+        <input
+          class="input w-full"
+          name="name"
+          autocomplete="name"
+          placeholder={text.form.name}
+          required
+        />
+      </label>
+      <label class="floating-label">
+        <span>{text.form.phone}</span>
+        <input
+          class="input w-full"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          placeholder={text.form.phone}
+          required
+        />
+      </label>
+      {!compact && (
+        <>
+          <label class="floating-label sm:col-span-2">
+            <span>{text.form.email}</span>
+            <input
+              class="input w-full"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder={text.form.email}
+            />
+          </label>
+          <label class="floating-label">
+            <span>{text.form.address}</span>
+            <input
+              class="input w-full"
+              name="address"
+              autocomplete="street-address"
+              placeholder={text.form.address}
+            />
+          </label>
+          <label class="floating-label">
+            <span>{text.form.zip}</span>
+            <input
+              class="input w-full"
+              name="zip"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              placeholder={text.form.zip}
+              required
+            />
+          </label>
+        </>
+      )}
+    </div>
+    {!compact && (
+      <label class="flex items-start gap-3 text-sm opacity-85">
+        <input
+          type="checkbox"
+          name="sms_ok"
+          class="checkbox mt-0.5 checkbox-sm"
+          checked
+        />
+        <span>{text.form.smsConsent}</span>
+      </label>
+    )}
+  </fieldset>
+  {web3FormsKey && (
+    <>
+      <Web3FormsKeyInput />
+      <input type="hidden" name="subject" value={subject} />
+      <input type="hidden" name="from_name" value={fromName} />
+      {thanksUrl && <input type="hidden" name="redirect" value={thanksUrl} />}
+    </>
+  )}
+  <input
+    type="checkbox"
+    name="botcheck"
+    class="hidden"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+  <div class="grid gap-3">
+    <button class="btn w-full btn-lg btn-primary" type="submit">
+      {text.form.submit}
+    </button>
+    <p class="text-sm opacity-80">
+      {callbackBefore}
+      {callbackHasPhone && (
+        <a class="link font-semibold" href={company.contact.phoneHref}>
+          {company.contact.phone}
+        </a>
+      )}
+      {callbackAfter}
+    </p>
+  </div>
+</form>
+
+<script>
+  // Prefill from the query string, e.g. /contact?service=drain-cleaning&line=commercial#book
+  const params = new URLSearchParams(location.search);
+  document
+    .querySelectorAll<HTMLFormElement>("form.booking-form")
+    .forEach((form) => {
+      for (const key of ["service", "zip"]) {
+        const value = params.get(key);
+        const field = form.elements.namedItem(key);
+        if (
+          value &&
+          (field instanceof HTMLInputElement ||
+            field instanceof HTMLSelectElement)
+        )
+          field.value = value;
+      }
+      const line = params.get("line");
+      const lineInput = form.querySelector<HTMLInputElement>(
+        `input[name="line"][value="${CSS.escape(line ?? "")}"]`,
+      );
+      if (lineInput) lineInput.checked = true;
+    });
+</script>

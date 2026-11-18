@@ -35,9 +35,9 @@ const servicesHref = getRelativeLocaleUrl(locale, "/services");
       { label: title },
     ]}
   >
-    <BookButton />
+    <BookButton class="btn-primary" />
   </PageHeader>
   <ServiceDetailSection service={service} />
-  <ReviewsSection />
+  <ReviewsSection limit={4} />
   <CtaSection />
 </Layout>

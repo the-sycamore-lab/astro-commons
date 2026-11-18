@@ -2,7 +2,8 @@
  * Data shapes for every collection the library reads. A child layer (e.g. a
  * plumbing library) or a client can `.extend()` these, and can change a
  * default with `.default()` so clients no longer have to fill a field in.
- * Wording is the exception: its shape is in ./text-schema.ts and its defaults in the locale packs in ./packs/, so they can differ per language.
+ * Wording is the exception: its shape is in ./text-schema.ts and its defaults
+ * in the locale packs in ./packs/, so they can differ per language.
  *
  * Optional fields (`.optional()`) can be left out; every element that shows
  * them is then left out too, along with any label or sentence built around them.
@@ -23,7 +24,12 @@ export const companySchema = z.object({
   founded: z.number().optional(),
   /** schema.org LocalBusiness subtype, e.g. "Plumber", "Electrician", "RoofingContractor". */
   businessType: z.string().default("HomeAndConstructionBusiness"),
-  logo: z.object({ text: z.string(), mark: z.string() }),
+  logo: z.object({
+    text: z.string(),
+    mark: z.string(),
+    /** A second, smaller line under the name, e.g. "Plumbing & Drain". */
+    subtext: z.string().optional(),
+  }),
   contact: contactSchema,
   hours: hoursSchema.optional(),
   emergency: z
@@ -50,7 +56,21 @@ export const companySchema = z.object({
     .optional(),
   affiliations: z.array(z.string()).optional(),
   financing: z
-    .object({ enabled: z.boolean(), headline: z.string(), body: z.string() })
+    .object({
+      enabled: z.boolean(),
+      headline: z.string(),
+      body: z.string(),
+      /** Plans to compare in a table, e.g. { term: "12 months", rate: "0% APR", note: "Same as cash" }. */
+      terms: z
+        .array(
+          z.object({
+            term: z.string(),
+            rate: z.string(),
+            note: z.string().optional(),
+          }),
+        )
+        .default([]),
+    })
     .optional(),
   membership: z
     .object({
@@ -58,6 +78,43 @@ export const companySchema = z.object({
       name: z.string(),
       price: z.string(),
       perks: z.array(z.string()),
+    })
+    .optional(),
+  /**
+   * The dispatch desk: the live-looking figures in the header and hero, and
+   * the arrival windows the booking form offers. Update the figures as often
+   * as the client likes; each one is left out when unset.
+   */
+  dispatch: z
+    .object({
+      enabled: z.boolean(),
+      /** Technicians out on a typical weekday, e.g. 38. */
+      techsOnRoad: z.number().optional(),
+      /** Door-to-door average for same-day calls, written as it should read, e.g. "52 min". */
+      averageArrival: z.string().optional(),
+      /** Written as it should read, e.g. "14,200". */
+      jobsThisYear: z.string().optional(),
+      /** Arrival windows offered in the booking form. Without them the form offers morning, afternoon and evening. */
+      windows: z
+        .array(z.object({ label: z.string(), time: z.string() }))
+        .default([]),
+    })
+    .optional(),
+  /** The commercial service line: who it serves and what an account gets. Leave out for a residential-only company. */
+  commercial: z
+    .object({
+      enabled: z.boolean(),
+      headline: z.string(),
+      body: z.string(),
+      /** Kinds of property served, e.g. "Restaurants", "Property managers". */
+      sectors: z.array(z.string()).default([]),
+      /** What a commercial account gets, e.g. { title: "Net-30 billing", body: "…" }. */
+      points: z
+        .array(z.object({ title: z.string(), body: z.string() }))
+        .default([]),
+      /** A separate number for the commercial desk; the main number otherwise. */
+      phone: z.string().optional(),
+      phoneHref: z.string().optional(),
     })
     .optional(),
   /** External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set it to show "Book online" buttons. */
@@ -79,6 +136,10 @@ export const serviceSchema = z.object({
   order: z.number().default(100),
   featured: z.boolean().default(false),
   emergency: z.boolean().default(false),
+  /** Service lines it is sold under; the services tabs and the commercial section group by them. */
+  lines: z
+    .array(z.enum(["residential", "commercial"]))
+    .default(["residential"]),
   priceFrom: z.string().optional(),
   signs: z.array(z.string()).default([]),
   image: z.string().optional(),
@@ -127,6 +188,7 @@ export const specialSchema = z.object({
 
 export type Company = z.output<typeof companySchema>;
 export type ServiceCategories = z.output<typeof serviceCategoriesSchema>;
+export type ServiceLine = ServiceData["lines"][number];
 export type ServiceData = z.output<typeof serviceSchema>;
 export type AreaData = z.output<typeof areaSchema>;
 export type ReviewData = z.output<typeof reviewSchema>;

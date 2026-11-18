@@ -1,15 +1,19 @@
 # @sycamore-lab/astro-handyman-fleet
 
-[Astro](https://astro.build) sections, layouts and content schemas for the brochure sites of small home-service businesses: handymen, plumbers, electricians and the like. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+[Astro](https://astro.build) sections, layouts and content schemas for medium-sized home-service companies run from a dispatch desk: a plumber, electrician or heating firm with 30 to 60 technicians, residential and commercial work, and booking as the main goal. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+
+The design is a dispatch desk: a live status bar, figures set large in condensed type, ruled grids like a dispatch whiteboard, and a booking form with arrival windows as a first-class section.
 
 A site built with it is a small project that fills in the company's details in YAML, and keeps short page and layout files that stack the library's sections.
 
 ## What it covers
 
-- **Lead capture.** Click-to-call buttons, a quote request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, a text-us link and an embedded map.
+- **Booking.** A booking form with arrival windows and a residential / commercial switch, emailed through [Web3Forms](https://web3forms.com), in the hero, on service pages and as its own section; "Book online" buttons for an external scheduler, click-to-call, a text-us link and an embedded map.
+- **Dispatch figures.** Technicians on the road, average arrival time and jobs this year, from `dispatch` in `company.yaml`, in the header, hero and stats sections.
+- **Service lines.** Services tagged residential, commercial or both, shown in category tabs or a directory, a services menu in the header, and a commercial section with sectors, account terms and its own phone desk.
 - **Trust.** Reviews, license and insurance credentials, years in business, guarantees, affiliations and team bios.
-- **Offers.** Specials and coupons with a promo bar, a membership plan and financing.
-- **Branding.** Three themes, each with light and dark mode, and seven slots of swappable section variants.
+- **Offers.** Specials as tear-off tickets with a promo bar, a membership plan compared perk by perk, and financing with a table of terms.
+- **Branding.** Two themes, `dispatch` (navy and safety orange) and `switchboard` (graphite and teal), each with light and dark mode; Barlow and Barlow Condensed; seven slots of swappable section variants.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
 - **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English and Spanish wording is included.
 
@@ -46,7 +50,7 @@ export { collections } from "@sycamore-lab/astro-handyman-fleet/content";
 ```css
 /* src/styles/global.css */
 @import "@sycamore-lab/astro-handyman-fleet/styles";
-@import "@sycamore-lab/astro-handyman-fleet/styles/themes/livery.css"; /* or copper.css, clearwater.css */
+@import "@sycamore-lab/astro-handyman-fleet/styles/themes/dispatch.css"; /* or switchboard.css */
 ```
 
 **4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
@@ -65,17 +69,29 @@ export const {
   Header,
   Footer,
   HeroSection,
-  TrustSection,
+  StatsSection,
   ServicesSection,
   ReviewsSection,
   CtaSection,
 } = defineVariants(catalog, {
   ...defaults,
-  HeroSection: catalog.HeroSection.HeroLiverySection,
+  HeroSection: catalog.HeroSection.HeroBoardSection,
 });
 ```
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
+
+| Slot              | Variants (default first)                          |
+| ----------------- | ------------------------------------------------- |
+| `Header`          | `DispatchHeader`, `MegaMenuHeader`                |
+| `Footer`          | `DirectoryFooter`, `SlimFooter`                   |
+| `HeroSection`     | `HeroBookingSection`, `HeroBoardSection`          |
+| `StatsSection`    | `StatsBandSection`, `StatsLedgerSection`          |
+| `ServicesSection` | `ServicesTabsSection`, `ServicesDirectorySection` |
+| `ReviewsSection`  | `ReviewsBoardSection`, `ReviewsStripSection`      |
+| `CtaSection`      | `CtaDispatchSection`, `CtaLinesSection`           |
+
+Sections with a single style: `BookingSection`, `CommercialSection`, `ProcessSection`, `GuaranteesSection`, `MembershipSection`, `FinancingSection`, `CouponsSection`, `AreasCoverageSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `ZipCodesSection`, `AboutUsSection`, `ProseSection`, `MessageSection`, `PageHeader` and `PromoBar`.
 
 **6. Stack sections into pages.**
 
@@ -107,8 +123,9 @@ type Props = BaseLayoutProps;
 ---
 // src/pages/index.astro
 import {
+  CommercialSection,
   FaqSection,
-  GuaranteesSection,
+  MembershipSection,
 } from "@sycamore-lab/astro-handyman-fleet/server";
 
 import {
@@ -116,17 +133,18 @@ import {
   HeroSection,
   ReviewsSection,
   ServicesSection,
-  TrustSection,
+  StatsSection,
 } from "../config/variants";
 import Layout from "../layouts/layout.astro";
 ---
 
-<Layout title="Fairwater Plumbing">
+<Layout title="Example Plumbing">
   <HeroSection />
-  <TrustSection />
+  <StatsSection />
   <ServicesSection />
-  <GuaranteesSection />
+  <CommercialSection />
   <ReviewsSection />
+  <MembershipSection />
   <FaqSection />
   <CtaSection />
 </Layout>
@@ -134,13 +152,25 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style, such as `FaqSection` and `GuaranteesSection` above, are imported straight from `@sycamore-lab/astro-handyman-fleet/server`.
+Sections with a single style, such as `CommercialSection` and `FaqSection` above, are imported straight from `@sycamore-lab/astro-handyman-fleet/server`.
 
-The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
+### Content this library adds
 
-## Quote request emails
+On top of the usual company, services, areas, reviews, FAQs, team and specials, these optional fields drive the dispatch-desk sections. Each element that shows one is left out when it is unset.
 
-The quote form emails the business through Web3Forms. Get an access key on [web3forms.com](https://web3forms.com) and set it in `.env`, or in your host's build settings:
+- `company.yaml` `dispatch`: `enabled`, `techsOnRoad`, `averageArrival`, `jobsThisYear` and the arrival `windows` the booking form offers (`{ label, time }`; morning, afternoon and evening without them).
+- `company.yaml` `commercial`: `enabled`, `headline`, `body`, `sectors`, `points` (`{ title, body }`) and an optional `phone` / `phoneHref` for the commercial desk.
+- `company.yaml` `financing.terms`: `{ term, rate, note }` rows for the financing table.
+- `company.yaml` `logo.subtext`: a second line under the name.
+- `services/*.md` `lines`: `residential`, `commercial` or both (default `residential`).
+
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact` (with a `BookingSection`, which book buttons link to as `/contact#book`), plus `/thanks` for the booking form.
+
+The `handymanFleet()` integration registers the two fonts, Barlow (`--font-brand`) and Barlow Condensed (`--font-condensed`). A theme picks which one sets headlines.
+
+## Booking request emails
+
+The booking form emails the business through Web3Forms. Get an access key on [web3forms.com](https://web3forms.com) and set it in `.env`, or in your host's build settings:
 
 ```sh
 WEB3_FORMS_KEY=your-access-key
@@ -160,4 +190,4 @@ Each language then has its own complete content folder (`src/content/es/`) and i
 
 ## More
 
-The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-fleet-demo`, in English and Spanish. Copying it is the quickest way to start a new site.
+The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-fleet-demo` (a Denver plumbing company), in English. The library ships English and Spanish wording. Copying it is the quickest way to start a new site.

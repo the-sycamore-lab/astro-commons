@@ -1,0 +1,82 @@
+/*
+ * Switchboard: graphite and teal, for a firm that sells mostly to property
+ * managers and facilities teams. Quieter than dispatch: white paper, one teal
+ * for actions, headlines in the regular-width family at a lighter weight.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-fleet/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f1f3f4;
+  --color-base-300: #d8dde0;
+  --color-base-content: #1f2428;
+  --color-primary: #0f766e;
+  --color-primary-content: #ffffff;
+  --color-secondary: #3a4750;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b4490b;
+  --color-accent-content: #ffffff;
+  --color-neutral: #262c31;
+  --color-neutral-content: #eef1f2;
+  --color-info: #2b6cb0;
+  --color-info-content: #ffffff;
+  --color-success: #0f766e;
+  --color-success-content: #ffffff;
+  --color-warning: #c78a12;
+  --color-warning-content: #1f2428;
+  --color-error: #b42318;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #15191c;
+  --color-base-200: #1c2125;
+  --color-base-300: #30383e;
+  --color-base-content: #e3e7e9;
+  --color-primary: #2cc5b2;
+  --color-primary-content: #052522;
+  --color-secondary: #a9b6bf;
+  --color-secondary-content: #15191c;
+  --color-accent: #f08a4b;
+  --color-accent-content: #2a1204;
+  --color-neutral: #0d1012;
+  --color-neutral-content: #e3e7e9;
+  --color-info: #7cb4f0;
+  --color-info-content: #0d1012;
+  --color-success: #2cc5b2;
+  --color-success-content: #052522;
+  --color-warning: #e8b44a;
+  --color-warning-content: #15191c;
+  --color-error: #f07368;
+  --color-error-content: #2a0603;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark */
+:root {
+  --display-family: var(--font-brand);
+  --display-weight: 600;
+  --display-tracking: -0.015em;
+  --display-leading: 1.05;
+}

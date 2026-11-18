@@ -9,46 +9,38 @@ import type {
   VariantCatalog,
 } from "@sycamore-lab/astro-component-variation/server";
 
-import { CtaEmergencySection, CtaSplitSection } from "./cta";
-import { HeroFormSection, HeroLiverySection, HeroPickerSection } from "./hero";
+import { CtaDispatchSection, CtaLinesSection } from "./cta";
+import { HeroBoardSection, HeroBookingSection } from "./hero";
 import {
-  CompactFooter,
-  FullFooter,
-  StickyHeader,
-  UtilityHeader,
+  DirectoryFooter,
+  DispatchHeader,
+  MegaMenuHeader,
+  SlimFooter,
 } from "./layout";
-import {
-  ServicesCardsSection,
-  ServicesCategoriesSection,
-  ServicesIndexSection,
-} from "./services";
-import { ReviewsGridSection, ReviewsSpotlightSection } from "./testimonials";
-import { TrustLedgerSection, TrustStripSection } from "./trust";
+import { ReviewsBoardSection, ReviewsStripSection } from "./reviews";
+import { ServicesDirectorySection, ServicesTabsSection } from "./services";
+import { StatsBandSection, StatsLedgerSection } from "./stats";
 
 /** The library's variants, grouped by slot. */
 export const catalog = {
-  Header: { UtilityHeader, StickyHeader },
-  Footer: { FullFooter, CompactFooter },
-  HeroSection: { HeroLiverySection, HeroFormSection, HeroPickerSection },
-  TrustSection: { TrustStripSection, TrustLedgerSection },
-  ServicesSection: {
-    ServicesCardsSection,
-    ServicesCategoriesSection,
-    ServicesIndexSection,
-  },
-  ReviewsSection: { ReviewsSpotlightSection, ReviewsGridSection },
-  CtaSection: { CtaEmergencySection, CtaSplitSection },
+  Header: { DispatchHeader, MegaMenuHeader },
+  Footer: { DirectoryFooter, SlimFooter },
+  HeroSection: { HeroBookingSection, HeroBoardSection },
+  StatsSection: { StatsBandSection, StatsLedgerSection },
+  ServicesSection: { ServicesTabsSection, ServicesDirectorySection },
+  ReviewsSection: { ReviewsBoardSection, ReviewsStripSection },
+  CtaSection: { CtaDispatchSection, CtaLinesSection },
 } satisfies VariantCatalog;
 
 /** Sensible picks for `catalog`, to spread under a client's own picks. */
 export const defaults: Picks<Catalog> = {
-  Header: UtilityHeader,
-  Footer: FullFooter,
-  HeroSection: HeroFormSection,
-  TrustSection: TrustStripSection,
-  ServicesSection: ServicesCardsSection,
-  ReviewsSection: ReviewsSpotlightSection,
-  CtaSection: CtaEmergencySection,
+  Header: DispatchHeader,
+  Footer: DirectoryFooter,
+  HeroSection: HeroBookingSection,
+  StatsSection: StatsBandSection,
+  ServicesSection: ServicesTabsSection,
+  ReviewsSection: ReviewsBoardSection,
+  CtaSection: CtaDispatchSection,
 };
 
 export type Catalog = typeof catalog;

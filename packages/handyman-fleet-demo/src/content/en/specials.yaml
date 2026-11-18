@@ -4,24 +4,24 @@
 # src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
 
 - id: s1
-  amount: $50 off
-  title: Any repair over $300
-  details: One coupon per visit. Mention when you book.
+  amount: $75 off
+  title: Any repair over $350
+  details: Mention it when you book. One per visit, not with other offers.
   expires: Dec 31, 2026
 
 - id: s2
-  amount: $200 off
-  title: Water heater replacement
-  details: Tank or tankless, installed by Fairwater.
-  expires: Dec 31, 2026
+  amount: $250 off
+  title: Tank or tankless water heater
+  details: Installed by Northgate, with permit and haul-away.
+  expires: Jan 31, 2027
 
 - id: s3
   amount: $99
-  title: Main drain cleaning
-  details: One accessible clean-out. Camera inspection add-on available.
-  expires: Nov 30, 2026
+  title: Main line drain cleaning
+  details: One accessible clean-out. Camera add-on available.
+  expires: Dec 31, 2026
 
 - id: s4
-  amount: 10% off
-  title: Seniors, military & first responders
-  details: Every day, on any service. Can't be combined with other offers.
+  amount: Free
+  title: Sewer camera with any sewer repair
+  details: Footage and a written report, yours to keep.

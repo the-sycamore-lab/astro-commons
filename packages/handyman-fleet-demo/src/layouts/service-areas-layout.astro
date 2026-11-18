@@ -1,12 +1,13 @@
 ---
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-fleet/server";
 import {
-  AreasListSection,
+  AreasCoverageSection,
+  getText,
   PageHeader,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-handyman-fleet/server";
 
-import { CtaSection } from "../config";
+import { CtaSection, StatsSection } from "../config";
 import Layout from "./layout.astro";
 
 type Props = PageLayoutProps<{
@@ -16,11 +17,18 @@ type Props = PageLayoutProps<{
   description: string;
   sectionTitle: string;
 }>;
+const locale = Astro.currentLocale;
 const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(locale);
 ---
 
 <Layout title={props.title} description={props.description}>
-  <PageHeader title={props.heading} intro={props.intro} />
-  <AreasListSection title={props.sectionTitle} />
+  <PageHeader
+    title={props.heading}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.serviceAreas }]}
+  />
+  <AreasCoverageSection title={props.sectionTitle} />
+  <StatsSection />
   <CtaSection />
 </Layout>

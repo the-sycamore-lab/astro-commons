@@ -15,7 +15,7 @@ interface Props {
 }
 const { src, alt, class: className = "", brief } = Astro.props;
 const text = await getText(Astro.currentLocale);
-const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
+const caption = brief ?? alt;
 ---
 
 {src ? (
@@ -31,31 +31,32 @@ const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
     role="img"
     aria-label={alt}
     class:list={[
-      "photo-slot relative flex items-end overflow-hidden bg-base-300 text-base-content/60",
+      "photo-slot relative flex flex-col justify-end overflow-hidden bg-base-300 text-base-content",
       className,
     ]}
   >
-    <svg class="absolute inset-0 size-full opacity-40" aria-hidden="true">
-      <defs>
-        <pattern
-          id="pipe-grid"
-          width="48"
-          height="48"
-          patternUnits="userSpaceOnUse"
-        >
-          <path
-            d="M0 24h48M24 0v48"
-            stroke="currentColor"
-            stroke-width="1"
-            fill="none"
-          />
-          <circle cx="24" cy="24" r="4" fill="none" stroke="currentColor" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#pipe-grid)" />
-    </svg>
-    <span class="relative m-3 rounded-field bg-base-100/85 px-2.5 py-1 text-xs">
+    <span class="photo-slot-grid absolute inset-0" aria-hidden="true"></span>
+    <span class="relative m-3 flex max-w-[85%] flex-col self-start rounded-field bg-base-100 px-3 py-2 text-sm leading-snug shadow-sm">
+      <span class="font-label text-xs opacity-70">{text.photoPlaceholder}</span>
       {caption}
     </span>
   </div>
 )}
+
+<style>
+  /* Blueprint squares: a placeholder that reads as "to be supplied". */
+  .photo-slot-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, currentColor 12%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, currentColor 12%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 32px 32px;
+  }
+</style>

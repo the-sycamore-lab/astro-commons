@@ -1,4 +1,5 @@
 ---
+/** Links to the external scheduler (booking.url in company.yaml), or to the booking form on /contact without one. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -13,7 +14,7 @@ interface Props {
   class?: string;
   label?: string;
 }
-const { class: className = "btn-secondary", label } = Astro.props;
+const { class: className = "btn-primary", label } = Astro.props;
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
   locale,
@@ -22,9 +23,9 @@ const { data: company } = await getLocalizedEntry(
 );
 const text = await getText(locale);
 const href =
-  company.booking.url || getRelativeLocaleUrl(locale, "/contact") + "#request";
+  company.booking.url || getRelativeLocaleUrl(locale, "/contact") + "#book";
 const buttonText =
-  label ?? (company.booking.url ? text.bookOnline : text.requestService);
+  label ?? (company.booking.url ? text.bookOnline : text.bookVisit);
 ---
 
 <a href={href} class:list={["btn", className]}>

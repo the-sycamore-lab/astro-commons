@@ -1,0 +1,80 @@
+---
+/**
+ * Hero variant: booking first. The headline, company description and first
+ * three guarantees on the left, the compact booking form in a dark console on
+ * the right. The default, for companies that want booked windows more than
+ * calls; follow it with a stats section for the figures.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookingForm } from "../forms";
+import { CallButton, Icon, Stars } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.hero.booking.title } = Astro.props;
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
+const showRating = rating != null;
+const ratingText = [
+  text.ratingAverage,
+  reviewCount != null && text.fromReviews,
+  reviewSource && text.onSource,
+]
+  .filter(Boolean)
+  .join(" ");
+const points = (company.guarantees ?? []).slice(0, 3).map((g) => g.title);
+const hasPoints = points.length > 0;
+---
+
+<section class="border-b border-base-300 bg-base-200">
+  <div class="wrap grid gap-10 py-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-16">
+    <div class="flex flex-col justify-center">
+      <h1 class="font-display text-[clamp(2.75rem,7vw,5.25rem)]">{title}</h1>
+      <p class="mt-5 max-w-xl text-lg text-base-content/80">
+        {company.description}
+      </p>
+      {hasPoints && (
+        <ul class="mt-6 grid gap-2 sm:grid-cols-3 sm:gap-4">
+          {points.map((point) => (
+            <li class="flex gap-2 font-medium">
+              <Icon
+                name="check"
+                size={20}
+                class="mt-0.5 shrink-0 text-secondary"
+              />
+              {point}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-10">
+        <CallButton class="btn-outline" />
+        {showRating && (
+          <p class="flex flex-wrap items-center gap-2 text-sm">
+            <Stars rating={rating} />
+            {ratingText}
+          </p>
+        )}
+      </div>
+    </div>
+    <div
+      data-theme="dark"
+      class="rounded-box bg-neutral p-5 text-neutral-content shadow-xl sm:p-7"
+    >
+      <BookingForm compact id="hero-book" title={text.hero.booking.formTitle} />
+    </div>
+  </div>
+</section>

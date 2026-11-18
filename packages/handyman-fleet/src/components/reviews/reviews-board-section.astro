@@ -1,0 +1,101 @@
+---
+/**
+ * Reviews variant: the score on the left (average, stars, count, a link to the
+ * source), the reviews in a ruled grid on the right, each with its service and
+ * date. The default.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  listReviews,
+  singletonEntryIds,
+} from "../../content/server";
+import { Stars } from "../ui";
+import type { ReviewsComponentProps } from "./reviews-component-props";
+
+type Props = ReviewsComponentProps;
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.reviews.title, ...query } = Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const reviews = (await listReviews(query, locale)).map((review) => ({
+  ...review.data,
+  dateLine: `${review.data.date.toLocaleDateString(locale, {
+    month: "short",
+    year: "numeric",
+  })} ${text.reviews.date} ${review.data.source}`,
+}));
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
+const showRating = rating != null;
+const ratingLabel = rating?.toLocaleString(locale);
+const countLabel = [
+  reviewCount != null && text.reviewCount,
+  reviewSource && text.onSource,
+]
+  .filter(Boolean)
+  .join(" ");
+const googleUrl = company.social?.google;
+const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
+const onReviewsPage = Astro.url.pathname.startsWith(reviewsHref);
+const hasReviews = reviews.length > 0;
+---
+
+{hasReviews && (
+  <section class="section">
+    <div class="wrap grid gap-8 lg:grid-cols-[18rem_1fr] lg:gap-12">
+      <div class="lg:sticky lg:top-6 lg:self-start">
+        <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+        {showRating && (
+          <div class="mt-6 border-t border-base-300 pt-5">
+            <p class="font-figure text-8xl">{ratingLabel}</p>
+            <Stars rating={rating} class="mt-1" />
+            {countLabel && (
+              <p class="mt-2 text-base-content/75">{countLabel}</p>
+            )}
+          </div>
+        )}
+        <div class="mt-6 flex flex-wrap gap-3">
+          {googleUrl && (
+            <a href={googleUrl} class="btn btn-outline btn-sm" rel="noopener">
+              {text.reviews.readOn}
+            </a>
+          )}
+          {!onReviewsPage && (
+            <a href={reviewsHref} class="btn btn-ghost btn-sm">
+              {text.reviews.readMore}
+            </a>
+          )}
+        </div>
+      </div>
+      <ul class="board md:grid-cols-2">
+        {reviews.map((review) => (
+          <li class="flex flex-col gap-3 bg-base-100 p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <Stars rating={review.rating} />
+              {review.service && (
+                <span class="badge badge-ghost">{review.service}</span>
+              )}
+            </div>
+            <blockquote class="flex-1 text-lg leading-relaxed">
+              {review.body}
+            </blockquote>
+            <p class="text-sm text-base-content/75">
+              <strong class="text-base-content">{review.author}</strong>,{" "}
+              {review.location}
+              <br />
+              {review.dateLine}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

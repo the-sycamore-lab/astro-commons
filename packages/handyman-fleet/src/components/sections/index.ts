@@ -1,6 +1,8 @@
 export { default as AboutUsSection } from "./about-us-section.astro";
 export { default as AboutUsSectionHeader } from "./about-us-section-header.astro";
-export { default as AreasListSection } from "./areas-list-section.astro";
+export { default as AreasCoverageSection } from "./areas-coverage-section.astro";
+export { default as BookingSection } from "./booking-section.astro";
+export { default as CommercialSection } from "./commercial-section.astro";
 export { default as ContactSection } from "./contact-section.astro";
 export { default as CouponsSection } from "./coupons-section.astro";
 export { default as FaqSection } from "./faq-section.astro";

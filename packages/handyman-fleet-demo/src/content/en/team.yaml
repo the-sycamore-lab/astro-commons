@@ -3,26 +3,26 @@
 # Team members. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
 
-- id: walt
-  name: Walt Brenner
-  role: Founder, master plumber
-  since: 1987
-  bio: Started Fairwater out of one van after twelve years with the local union. Still reviews every sewer quote personally.
-
-- id: jess
-  name: Jess Brenner-Ortiz
-  role: Owner & general manager
+- id: dana
+  name: Dana Okafor
+  role: Founder and master plumber
   since: 2004
-  bio: Grew up riding along on service calls. Took over day-to-day running in 2015 and built out our 24/7 dispatch.
+  bio: Started Northgate with two trucks and a rented bay in Globeville. Still rides along once a week with a new technician.
 
-- id: marcus
-  name: Marcus Hale
-  role: Lead service plumber
-  since: 2011
-  bio: Water heater specialist and our trainer for new technicians.
+- id: luis
+  name: Luis Archuleta
+  role: Field operations manager
+  since: 2009
+  bio: Runs the fleet, the warehouse and the training program. Knows which truck has which part on board.
 
-- id: ana
-  name: Ana Ruiz
+- id: renee
+  name: Renée Marsh
   role: Dispatch lead
-  since: 2016
-  bio: The voice you'll most likely hear when you call. Knows the city's traffic better than any map app.
+  since: 2014
+  bio: Built our routing board and the text updates customers get. The voice you’ll most likely hear at 2am.
+
+- id: sam
+  name: Sam Whitfield
+  role: Commercial accounts manager
+  since: 2018
+  bio: Looks after restaurants, property managers and HOAs, and keeps every backflow due date on the calendar.

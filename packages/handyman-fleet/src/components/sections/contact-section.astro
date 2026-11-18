@@ -1,5 +1,9 @@
 ---
-/** Contact page body: full request form beside phone, hours, address and map. */
+/**
+ * Contact details as a ruled board: the dispatch number and text link, email,
+ * office address and hours, with the map from contact.mapEmbed underneath.
+ * Pair it with a BookingSection on the contact page.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -8,7 +12,6 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { QuoteForm } from "../forms";
 import { Icon } from "../ui";
 
 const locale = Astro.currentLocale!;
@@ -23,70 +26,73 @@ const { contact } = company;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const emergencyNote = emergency && `${emergency.label}. ${emergency.note}`;
 const hours = company.hours ?? [];
-const showTextUs = Boolean(contact.sms);
 const hasHours = hours.length > 0;
 const hasAddress = addressLines.length > 0;
 const emailHref = `mailto:${contact.email}`;
-const mapTitle = text.contact.mapTitle;
 ---
 
-<div class="wrap grid gap-12 py-14 lg:grid-cols-[1.4fr_1fr]">
-  <div class="rounded-box border border-base-300 p-6 sm:p-8">
-    <QuoteForm title={text.requestService} />
-  </div>
-  <aside class="space-y-8">
-    <div>
-      <h2 class="font-display text-2xl">{text.contact.callOrText}</h2>
-      <a
-        href={contact.phoneHref}
-        class="mt-2 block font-display text-4xl text-primary"
-      >
-        {contact.phone}
-      </a>
-      {emergencyNote && (
-        <p class="mt-1 text-base-content/75">{emergencyNote}</p>
-      )}
-      {showTextUs && (
-        <a href={contact.sms} class="btn mt-3 btn-outline btn-sm">
-          <Icon name="message" size={16} /> {text.contact.sendText}
+<section class="pb-14">
+  <div class="wrap">
+    <div class="board bg-base-100 md:grid-cols-2 xl:grid-cols-4">
+      <div class="p-5 sm:p-6">
+        <h2 class="font-label text-base-content/75">
+          {text.contact.callOrText}
+        </h2>
+        <a
+          href={contact.phoneHref}
+          class="mt-1 block font-figure text-4xl hover:text-secondary"
+        >
+          {contact.phone}
         </a>
-      )}
-    </div>
-    {hasHours && (
-      <div>
-        <h2 class="font-display text-2xl">{text.contact.hours}</h2>
-        <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
-          {hours.map((entry) => (
-            <>
-              <dt class="font-medium">{entry.days}</dt>
-              <dd>{entry.time}</dd>
-            </>
-          ))}
-        </dl>
+        {emergencyNote && (
+          <p class="mt-2 text-sm text-base-content/75">{emergencyNote}</p>
+        )}
+        {contact.sms && (
+          <a href={contact.sms} class="btn mt-3 btn-outline btn-sm">
+            <Icon name="message" size={16} />
+            {text.contact.sendText}
+          </a>
+        )}
       </div>
-    )}
-    <div>
-      <h2 class="font-display text-2xl">{text.contact.shop}</h2>
+      <div class="p-5 sm:p-6">
+        <h2 class="font-label text-base-content/75">{text.contact.email}</h2>
+        <a href={emailHref} class="mt-2 block link text-lg wrap-anywhere">
+          {contact.email}
+        </a>
+      </div>
       {hasAddress && (
-        <address class="mt-2 not-italic">
-          {addressLines.map((line, index) => (
-            <>
-              {index > 0 && <br />}
-              {line}
-            </>
-          ))}
-        </address>
+        <div class="p-5 sm:p-6">
+          <h2 class="font-label text-base-content/75">{text.contact.office}</h2>
+          <address class="mt-2 text-lg not-italic">
+            {addressLines.map((line, index) => (
+              <>
+                {index > 0 && <br />}
+                {line}
+              </>
+            ))}
+          </address>
+        </div>
       )}
-      <a href={emailHref} class="mt-2 block link">
-        {contact.email}
-      </a>
+      {hasHours && (
+        <div class="p-5 sm:p-6">
+          <h2 class="font-label text-base-content/75">{text.contact.hours}</h2>
+          <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+            {hours.map((entry) => (
+              <>
+                <dt class="font-semibold">{entry.days}</dt>
+                <dd>{entry.time}</dd>
+              </>
+            ))}
+          </dl>
+        </div>
+      )}
     </div>
     {contact.mapEmbed && <iframe
-      title={mapTitle}
+      title={text.contact.mapTitle}
       src={contact.mapEmbed}
-      class="h-64 w-full rounded-box border border-base-300"
+      class="mt-6 h-80 w-full rounded-box border border-base-300"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
     ></iframe>}
-  </aside>
-</div>
+  </div>
+</section>
