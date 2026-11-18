@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Ofertas y cupones. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-heritage.
+
+- id: boiler-tuneup
+  amount: $129
+  title: Afinación de caldera de otoño
+  details: Limpieza, revisión de seguridad y purga de cada radiador antes de que llegue el frío.
+  expires: 15 de diciembre de 2026
+
+- id: water-heater
+  amount: $150 de descuento
+  title: Cambio de calentador de agua
+  details: Con tanque o sin tanque, instalado por nuestros propios plomeros, y nos llevamos el tanque viejo.
+  expires: 31 de diciembre de 2026
+
+- id: neighbors
+  amount: 10% de descuento
+  title: Personas mayores y veteranos
+  details: Todos los días, en cualquier reparación. Solo menciónelo al llamar.

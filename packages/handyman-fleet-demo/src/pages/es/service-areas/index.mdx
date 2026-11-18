@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import ServiceAreasLayout from "../../../layouts/service-areas-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServiceAreasLayout
+  title="Zonas de servicio"
+  heading="Dónde trabajamos"
+  intro={`La flota sale de nuestro almacén de ${company.contact.address.city} repartida por cinco condados, así que normalmente ya hay un camión cerca de usted.`}
+  description={`Ciudades y barrios que atiende ${company.name}.`}
+  sectionTitle="Ciudades que atendemos"
+/>

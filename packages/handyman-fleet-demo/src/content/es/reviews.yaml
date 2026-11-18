@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Reseñas de clientes. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-fleet.
+
+- id: r1
+  author: Kendra W.
+  location: Park Hill
+  rating: 5
+  source: Google
+  date: 2026-10-21
+  service: Calentador de agua
+  featured: true
+  body: Reservé la franja de 9 a 12 en línea a las 7am. A las 9:40 recibí un mensaje con la foto de Luis, a las 11 ya habían sacado el tanque viejo y teníamos agua caliente antes del almuerzo. El precio de la tableta fue el precio de la factura.
+
+- id: r2
+  author: Marco D.
+  location: Lakewood
+  rating: 5
+  source: Google
+  date: 2026-09-30
+  service: Línea de alcantarillado
+  featured: true
+  body: Me mostraron el video de la cámara con las raíces, me dieron tres opciones por escrito y metieron una línea nueva con solo dos agujeros pequeños. Una semana después el jardín se veía normal.
+
+- id: r3
+  author: Facilities, Elm & Ash Kitchen
+  location: RiNo
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  service: Limpieza a presión de líneas de grasa
+  featured: true
+  body: Northgate limpia nuestras líneas cada ocho semanas después del cierre. Desde que cambiamos no se nos ha desbordado ningún desagüe de piso durante el servicio. Las facturas vienen con fotos, y a los dueños les encanta.
+
+- id: r4
+  author: Steph L.
+  location: Arvada
+  rating: 5
+  source: Yelp
+  date: 2026-08-18
+  service: Tubería congelada
+  featured: true
+  body: Se partió una tubería en el entrepiso a las 2am. El despachador me guió por teléfono para cerrar la llave y el técnico de guardia llegó en menos de una hora.
+
+- id: r5
+  author: Ron & Gail T.
+  location: Littleton
+  rating: 4
+  source: Google
+  date: 2026-07-29
+  service: Cambio de tubería
+  body: Tardaron tres días en vez de dos, pero nos avisaron el primer día y tuvimos agua todas las noches. Los parches de la pared quedaron limpios. Un precio justo por el trabajo.
+
+- id: r6
+  author: Priya N.
+  location: Aurora
+  rating: 5
+  source: Google
+  date: 2026-07-03
+  service: Limpieza de desagües
+  body: Llegó dentro de la franja, se puso cubrezapatos, destapó la línea principal y me mostró la cámara. Tengo el Priority Plan, así que no pagué tarifa de despacho.
+
+- id: r7
+  author: Jordan H., administrador de propiedades
+  location: Westminster
+  rating: 5
+  source: Google
+  date: 2026-06-14
+  service: Pruebas de reflujo
+  body: Cuarenta y un dispositivos en seis propiedades, todos probados y registrados con Denver Water en dos semanas. Ahora ellos llevan el control de las fechas por nosotros.
+
+- id: r8
+  author: Alicia R.
+  location: Wheat Ridge
+  rating: 5
+  source: Nextdoor
+  date: 2026-05-22
+  service: Detección de fugas
+  body: Encontraron una fuga bajo la losa con una cámara térmica y levantaron una sola baldosa en vez de todo el piso. Explicaron cada paso.

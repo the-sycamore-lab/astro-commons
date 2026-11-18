@@ -1,0 +1,34 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-heritage/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("pa");
+
+<AboutLayout
+  title="ਸਾਡੀ ਕਹਾਣੀ"
+  heading={`${company.founded} ਤੋਂ Brandt ਪਰਿਵਾਰ ਦੀਆਂ ਤਿੰਨ ਪੀੜ੍ਹੀਆਂ`}
+  intro={`Kinnickinnic Avenue ਉੱਤੇ ${years} ਸਾਲ, ${company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ, ਅਤੇ ਹਰ ਟਰੱਕ ’ਤੇ ਉਹੀ ਪਰਿਵਾਰਕ ਨਾਮ।`}
+  description={`${company.legalName}: ${company.founded} ਤੋਂ Milwaukee ਦੀ ਇੱਕ ਪਰਿਵਾਰਕ ਪਲੰਬਿੰਗ ਫ਼ਰਮ।`}
+  photoAlt="1962 ਵਿੱਚ ਪਹਿਲੇ ਟਰੱਕ ਕੋਲ ਖੜ੍ਹੇ Walter Brandt"
+  photoBrief="ਦੁਕਾਨ ਦੇ ਬਾਹਰ Walter Brandt ਅਤੇ ਨਾਮ ਲਿਖੇ ਪਹਿਲੇ ਟਰੱਕ ਦੀ ਪੁਰਾਣੀ ਫ਼ੋਟੋ"
+  storyTitle="ਇੱਕ ਟਰੱਕ, ਦਰਵਾਜ਼ੇ ’ਤੇ ਇੱਕ ਨਾਮ"
+>
+
+Walter Brandt ਨੇ {company.founded} ਵਿੱਚ {company.name} ਨੂੰ Brandt Plumbing ਦੇ ਨਾਮ ਨਾਲ ਖੋਲ੍ਹਿਆ ਸੀ: ਇੱਕ ਟਰੱਕ, Kinnickinnic Avenue ਉੱਤੇ ਇੱਕ ਦੁਕਾਨ, ਅਤੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ਉਨ੍ਹਾਂ ਦਾ ਨਾਮ, ਜੋ ਗਲੀ ਦੇ ਇੱਕ ਸਾਈਨ ਪੇਂਟਰ ਨੇ ਲਿਖਿਆ ਸੀ। ਉਹ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਗਾਹਕ ਨੂੰ ਕੀਮਤ ਦੱਸਦੇ ਸਨ, ਅਤੇ ਫ਼ੋਨ ਆਪ ਚੁੱਕਦੇ ਸਨ, ਦਿਨੇ ਦੁਕਾਨ ’ਤੇ ਅਤੇ ਰਾਤੀਂ ਘਰ।
+
+ਉਨ੍ਹਾਂ ਦੇ ਪੁੱਤਰ Frank ਨੇ 1989 ਵਿੱਚ ਕੰਮ ਸੰਭਾਲਿਆ, ਬੋਇਲਰ ਅਤੇ ਹੀਟਿੰਗ ਦਾ ਕੰਮ ਜੋੜਿਆ, ਅਤੇ ਫ਼ੋਨ ਨੰਬਰ ਉਹੀ ਰੱਖਿਆ। ਜਦੋਂ ਉਨ੍ਹਾਂ ਦੀਆਂ ਧੀਆਂ Nora ਅਤੇ Kate ਦੋਹਾਂ ਨੇ ਮਾਸਟਰ ਪਲੰਬਰ ਦੇ ਲਾਇਸੈਂਸ ਲੈ ਲਏ, ਤਾਂ ਉਨ੍ਹਾਂ ਨੇ ਬੋਰਡ ਮੁੜ ਪੇਂਟ ਕਰਵਾਇਆ: Brandt & Daughters।
+
+ਅੱਜ Nora ਅਤੇ Kate ਦੁਕਾਨ ਚਲਾਉਂਦੀਆਂ ਹਨ, ਨੌਂ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰਾਂ ਨਾਲ, ਅਤੇ Frank ਜ਼ਿਆਦਾਤਰ ਸਵੇਰਾਂ ਨੂੰ ਕੌਫ਼ੀ ਅਤੇ ਆਪਣੀਆਂ ਰਾਵਾਂ ਲੈ ਕੇ ਆਉਂਦੇ ਹਨ। ਬਿੱਲ ਬਣਨ ਤੋਂ ਪਹਿਲਾਂ ਦੋਹਾਂ ਭੈਣਾਂ ਵਿੱਚੋਂ ਇੱਕ ਅਜੇ ਵੀ ਹਰ ਕੰਮ ਦੇਖਦੀ ਹੈ, ਅਤੇ ਰਾਤ ਨੂੰ ਫ਼ੋਨ ਅਜੇ ਵੀ ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਦੇ ਘਰ ਵੱਜਦਾ ਹੈ।
+
+</AboutLayout>

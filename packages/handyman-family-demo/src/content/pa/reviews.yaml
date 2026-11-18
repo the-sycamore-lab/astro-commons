@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: r1
+  author: Linda F.
+  location: West Asheville
+  rating: 5
+  source: Google
+  date: 2026-10-02
+  service: ਵਾਟਰ ਹੀਟਰ
+  featured: true
+  body: Ruth ਨੇ ਦਸ ਮਿੰਟਾਂ ਵਿੱਚ ਵਾਪਸ ਫ਼ੋਨ ਕੀਤਾ ਅਤੇ Sam ਦੁਪਹਿਰ ਦੇ ਖਾਣੇ ਤੋਂ ਬਾਅਦ ਆ ਗਏ। ਉਹਨਾਂ ਨੇ ਮੈਨੂੰ ਪੁਰਾਣੇ ਟੈਂਕ ਦਾ ਜੰਗਾਲ ਲੱਗਾ ਥੱਲਾ ਵਿਖਾਇਆ, ਕੀਮਤ ਦੱਸੀ, ਅਤੇ ਚਾਰ ਵਜੇ ਤੱਕ ਗਰਮ ਪਾਣੀ ਚਾਲੂ ਕਰ ਦਿੱਤਾ। ਪੁਰਾਣਾ ਟੈਂਕ ਵੀ ਨਾਲ ਲੈ ਗਏ।
+
+- id: r2
+  author: Hank D.
+  location: Candler
+  rating: 5
+  source: Google
+  date: 2026-09-14
+  service: ਖੂਹ ਦਾ ਪੰਪ
+  featured: true
+  body: ਸਾਡੇ ਖੂਹ ਦਾ ਪੰਪ ਐਤਵਾਰ ਨੂੰ ਬੰਦ ਹੋ ਗਿਆ। Dale ਹਨੇਰੇ ਵਿੱਚ ਸਾਡੀ ਬਜਰੀ ਵਾਲੀ ਸੜਕ ਉੱਤੇ ਆਏ ਅਤੇ ਸੌਣ ਤੋਂ ਪਹਿਲਾਂ ਪਾਣੀ ਚਾਲੂ ਕਰ ਦਿੱਤਾ। ਬਿਲਕੁਲ ਉੰਨੇ ਹੀ ਪੈਸੇ ਲਏ ਜਿੰਨੇ ਫ਼ੋਨ ’ਤੇ ਦੱਸੇ ਸਨ।
+
+- id: r3
+  author: Aisha R.
+  location: Montford
+  rating: 5
+  source: Nextdoor
+  date: 2026-08-21
+  service: ਗ੍ਰੈਬ ਬਾਰ
+  featured: true
+  body: Jordan ਨੇ ਮੇਰੀ ਮਾਂ ਦੇ ਬਾਥਰੂਮ ਵਿੱਚ ਗ੍ਰੈਬ ਬਾਰ ਲਗਾਏ ਅਤੇ ਉਹ ਸੱਚਮੁੱਚ ਸੋਹਣੇ ਲੱਗਦੇ ਹਨ। ਉਹਨਾਂ ਨੇ ਬੜੇ ਧੀਰਜ ਨਾਲ ਮਾਂ ਨੂੰ ਸਭ ਕੁਝ ਸਮਝਾਇਆ। ਹੁਣ ਮਾਂ ਪੁੱਛਦੀ ਰਹਿੰਦੀ ਹੈ ਕਿ “ਉਹ ਚੰਗਾ ਮੁੰਡਾ” ਫਿਰ ਕਦੋਂ ਆਵੇਗਾ।
+
+- id: r4
+  author: Tom & Bev K.
+  location: Black Mountain
+  rating: 5
+  source: Google
+  date: 2026-03-03
+  service: ਜੰਮੀਆਂ ਪਾਈਪਾਂ
+  body: ਜਦੋਂ ਅਸੀਂ ਬਾਹਰ ਗਏ ਹੋਏ ਸੀ, ਸਾਡੇ ਕੈਬਿਨ ਦੇ ਫ਼ਰਸ਼ ਹੇਠਾਂ ਪਾਈਪਾਂ ਫਟ ਗਈਆਂ। Megan ਅਤੇ Sam ਨੇ ਉਸੇ ਹਫ਼ਤੇ ਪਾਈਪ ਠੀਕ ਕੀਤੀ ਅਤੇ ਕੰਧ ਦੀ ਮੁਰੰਮਤ ਕੀਤੀ। ਇੰਝ ਲੱਗਿਆ ਜਿਵੇਂ ਪਰਿਵਾਰ ਨੇ ਹੀ ਸੰਭਾਲ ਲਿਆ ਹੋਵੇ।
+
+- id: r5
+  author: Priscilla W.
+  location: Weaverville
+  rating: 5
+  source: Google
+  date: 2026-01-19
+  service: ਡਰੇਨ ਦੀ ਸਫ਼ਾਈ
+  body: ਇਮਾਨਦਾਰ ਲੋਕ। Sam ਮੈਨੂੰ ਪੂਰੀ ਨਵੀਂ ਡਰੇਨ ਲਾਈਨ ਵੇਚ ਸਕਦੇ ਸਨ, ਪਰ ਉਹਨਾਂ ਨੇ ਕੈਮਰੇ ਨਾਲ ਵਿਖਾਇਆ ਕਿ ਬੱਸ ਇੱਕ ਥਾਂ ’ਤੇ ਜੜ੍ਹਾਂ ਸਨ।
+
+- id: r6
+  author: Marcus T.
+  location: Kenilworth
+  rating: 4
+  source: Google
+  date: 2025-11-30
+  service: ਘਰ ਦੀਆਂ ਮੁਰੰਮਤਾਂ
+  body: ਉਹਨਾਂ ਕੋਲ ਇੱਕ ਹਫ਼ਤੇ ਤੱਕ ਦੀਆਂ ਬੁਕਿੰਗਾਂ ਸਨ, ਜੋ ਆਪਣੇ ਆਪ ਵਿੱਚ ਬਹੁਤ ਕੁਝ ਦੱਸਦਾ ਹੈ। ਉਡੀਕ ਦੇ ਲਾਇਕ ਸੀ। Megan ਨੇ ਤਿੰਨ ਦਰਵਾਜ਼ੇ ਦੁਬਾਰਾ ਲਗਾਏ ਅਤੇ ਪੌੜੀਆਂ ਦੀ ਉਹ ਚੀਂ-ਚੀਂ ਠੀਕ ਕੀਤੀ ਜਿਸ ਨਾਲ ਮੈਂ ਸਾਲਾਂ ਤੋਂ ਗੁਜ਼ਾਰਾ ਕਰ ਰਿਹਾ ਸੀ।

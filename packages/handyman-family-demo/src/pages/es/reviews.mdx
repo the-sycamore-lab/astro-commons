@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import ReviewsLayout from "../../layouts/reviews-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ReviewsLayout
+  title="Opiniones de los vecinos"
+  description={`Promedio de ${company.stats.rating.toLocaleString("es")} estrellas de ${company.stats.reviewCount.toLocaleString("es")} vecinos.`}
+  intro={`${company.stats.rating.toLocaleString("es")} estrellas de ${company.stats.reviewCount.toLocaleString("es")} vecinos. Estas son algunas de las más recientes, tal como las escribieron.`}
+  sectionTitle="Notas recientes"
+/>

@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="Reservar un plomero"
+  heading="Reserve una franja de llegada"
+  intro="Elija una franja abajo y el despacho la confirma en 15 minutos. Para cualquier urgencia, llame: el camión de guardia sale en menos de una hora."
+  bookingTitle="Su reserva"
+  description={`Reserve un plomero en línea o llame al despacho al ${company.contact.phone}.`}
+/>

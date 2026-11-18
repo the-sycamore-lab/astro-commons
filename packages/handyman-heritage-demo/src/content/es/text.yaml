@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Textos que dependen del oficio, y cualquier cambio a los textos de la interfaz
+# (etiquetas, botones, títulos). Cada clave tiene un valor predeterminado neutro
+# y se puede omitir. El texto se usa tal como está escrito. Documentación de los
+# campos: src/content/text-schema.ts en @sycamore-lab/astro-handyman-heritage.
+hero:
+  seal:
+    title: Nuestro apellido va en la camioneta, así que la plomería se hace bien.
+  storefront:
+    title: Los plomeros de Milwaukee desde 1962. La misma familia, el mismo teléfono.
+    photoAlt: El taller de Brandt & Daughters en Kinnickinnic Avenue
+    photoBrief: La fachada del taller de Kinnickinnic Avenue con su letrero pintado y una camioneta estacionada enfrente
+cta:
+  signboard:
+    title: ¿Agua donde no debería? Llame al taller.
+staff: plomeros con licencia
+areas:
+  title: Plomeros para Milwaukee y los suburbios cercanos
+services:
+  title: Lo que reparamos, y lo que cuesta
+  ledgerTitle: Plomería y calefacción, por oficio
+guarantee:
+  intro: Tres generaciones han puesto el apellido Brandt en este trabajo. Si no resiste, llámenos y volvemos a dejarlo bien.
+team:
+  title: Los Brandt y el equipo

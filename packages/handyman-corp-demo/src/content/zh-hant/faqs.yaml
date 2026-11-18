@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-corp.
+
+- id: f1
+  home: true
+  topic: 價格
+  question: 你們是按小時收費嗎？
+  answer: 不是。師傅診斷問題後，會給您一份書面的固定價格。您確認後才會開工，即使工作時間比預期長，也照這個價格收費。
+
+- id: f2
+  home: true
+  topic: 預約
+  question: 今天能來嗎？
+  answer: 通常可以。中午前來電，我們幾乎都能安排師傅當天到府。漏水和沒有熱水等緊急狀況，我們 24 小時派工。
+
+- id: f3
+  home: true
+  topic: 價格
+  question: 到府要收費嗎？
+  answer: 檢測費為 $79，若您決定進行維修就免收。Care Club 會員一律免付。
+
+- id: f4
+  home: true
+  topic: 保固
+  question: 修好之後又壞了怎麼辦？
+  answer: 我們所有的施工都有兩年保固。我們修過的地方如果出問題，我們會回來免費處理好。
+
+- id: f5
+  topic: 緊急狀況
+  question: 等緊急水電師傅來之前，我該怎麼做？
+  answer: 先關掉總水閥，通常在水管進屋的地方、靠近水錶。如果水靠近插座或電器，請到配電箱把那一區的電源關掉。
+
+- id: f6
+  topic: 付款
+  question: 有提供分期付款嗎？
+  answer: 有。熱水器、全屋換管和污水管等較大的工程，可以分 12 到 60 個月付款，符合資格者還有 0% 年利率方案。
+
+- id: f7
+  topic: 一般問題
+  question: 你們的師傅是正職員工還是外包？
+  answer: 每一位師傅都是持有執照、經過背景查核的 Fairwater 正職員工。我們不把到府服務外包出去。

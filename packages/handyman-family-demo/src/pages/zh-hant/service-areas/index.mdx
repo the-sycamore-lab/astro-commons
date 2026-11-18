@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import ServiceAreasLayout from "../../../layouts/service-areas-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServiceAreasLayout
+  title="服務地區"
+  heading="服務地區"
+  intro={`我們的店在 West ${company.contact.address.city}。服務範圍涵蓋 Buncombe County 和一部分 Henderson County，山路上的人家也去。`}
+  description={`${company.name} 服務的城鎮與社區。`}
+  sectionTitle="城鎮與社區"
+/>

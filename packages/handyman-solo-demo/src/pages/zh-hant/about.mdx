@@ -1,0 +1,35 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-solo/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-solo/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("zh-hant");
+
+<AboutLayout
+  title="關於我"
+  heading="我是 Dana，水電我來做。"
+  intro={`在 ${company.contact.address.city} 獨立接案 ${years} 年，完全沒打算請業務團隊。`}
+  description={`${company.owner.name}，自 ${company.founded} 年起在 ${company.contact.address.city} 獨自接案的持照水電師傅。`}
+>
+
+我在 {company.founded} 年創立 {company.name}，當時只有一台二手車、一台通管機，還有一個對自己的承諾：告訴客人哪裡壞了、要多少錢的，永遠是我本人。
+
+在那之前，我在南區一家商用水電公司做了六年。我學到很多，但也看到屋主被從沒看過他們房子的人推銷不需要的東西。一個人做，就解決了這個問題。問題我親自看，價格我親自報，工作我親自做。
+
+## 只跟一個人合作，代表什麼
+
+代表我沒辦法半夜兩點過去，我也不會假裝可以。但也代表您永遠不用猜門口站的是誰，不用跟調度員重講一次狀況，而且幫您報價的人，就是出問題時接電話的人。
+
+不在水槽底下的時候，我通常是週六在 Mercado，或騎著腳踏車在 Loop 上。
+
+</AboutLayout>

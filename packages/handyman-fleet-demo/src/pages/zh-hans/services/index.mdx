@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="管道服务"
+  intro="服务整个 Denver 都会区的住宅和商业管道工程。一口价，开工前由您确认。"
+  description={`${company.name} 提供的全部管道服务及起步价。`}
+  sectionTitle="全部服务项目"
+/>

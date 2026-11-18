@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="ਸੰਪਰਕ"
+  heading="ਪਹਿਲਾਂ ਮੈਨੂੰ ਮੈਸੇਜ ਕਰੋ"
+  intro="ਮੇਰੇ ਤੱਕ ਪਹੁੰਚਣ ਦਾ ਇਹ ਸਭ ਤੋਂ ਤੇਜ਼ ਤਰੀਕਾ ਹੈ, ਅਤੇ ਇੱਕ ਫੋਟੋ ਸਾਡੇ ਦੋਵਾਂ ਦੀ ਇੱਕ ਫੇਰੀ ਬਚਾ ਦਿੰਦੀ ਹੈ। ਕਾਲ ਅਤੇ ਈਮੇਲ ਵੀ ਠੀਕ ਹਨ।"
+  description={`Tucson ਦੀ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ${company.owner.name} ਨਾਲ ਸੰਪਰਕ ਲਈ ${company.contact.phone} ’ਤੇ ਮੈਸੇਜ ਜਾਂ ਕਾਲ ਕਰੋ।`}
+/>

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-corp.
+
+- id: f1
+  home: true
+  topic: 价格
+  question: 你们按小时收费吗？
+  answer: 不是。师傅诊断问题后，会给您一份书面的一口价。您确认后才开工，即使活儿比预想的耗时更长，也按这个价格收费。
+
+- id: f2
+  home: true
+  topic: 预约
+  question: 今天能上门吗？
+  answer: 一般可以。中午前来电，我们几乎都能安排师傅当天上门。漏水、没热水这类紧急情况，我们 24 小时派单。
+
+- id: f3
+  home: true
+  topic: 价格
+  question: 上门收费吗？
+  answer: 检测费 $79，如果您决定维修就免收。Care Club 会员一律免费。
+
+- id: f4
+  home: true
+  topic: 质保
+  question: 修好后又坏了怎么办？
+  answer: 我们所有施工都有两年质保。我们修过的地方如果出问题，我们免费上门处理好。
+
+- id: f5
+  topic: 紧急情况
+  question: 等应急师傅上门的时候，我该做什么？
+  answer: 先关掉总水阀，一般在水管进户的地方、靠近水表。如果水靠近插座或电器，请到配电箱把那一片的电闸拉掉。
+
+- id: f6
+  topic: 付款
+  question: 可以分期付款吗？
+  answer: 可以。热水器、全屋换管和排污管等较大的工程，可以分 12 到 60 个月付款，符合条件的客户还可享受 0% 年利率。
+
+- id: f7
+  topic: 一般问题
+  question: 你们的师傅是正式员工还是外包的？
+  answer: 每位师傅都是持证上岗、经过背景审查的 Fairwater 正式员工。我们从不把上门服务外包。

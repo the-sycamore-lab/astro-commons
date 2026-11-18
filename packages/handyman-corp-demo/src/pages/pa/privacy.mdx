@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-corp/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="ਪਰਦੇਦਾਰੀ ਨੀਤੀ"
+>
+
+{company.legalName} ਤੁਹਾਡੇ ਵੱਲੋਂ ਸਾਡੇ ਫ਼ਾਰਮਾਂ ਰਾਹੀਂ ਭੇਜੇ ਵੇਰਵੇ (ਨਾਮ, ਫ਼ੋਨ, ਈਮੇਲ, ਪਤਾ ਅਤੇ ਕੰਮ ਦਾ ਵੇਰਵਾ) ਸਿਰਫ਼ ਸੇਵਾ ਦਾ ਸਮਾਂ ਤੈਅ ਕਰਨ ਅਤੇ ਕੰਮ ਕਰਨ ਲਈ ਇਕੱਠੇ ਕਰਦੀ ਹੈ। ਕਾਰੋਬਾਰ ਚਲਾਉਣ ਲਈ ਵਰਤੇ ਜਾਂਦੇ ਭੁਗਤਾਨ ਅਤੇ ਸ਼ਡਿਊਲਿੰਗ ਪ੍ਰਦਾਤਿਆਂ ਤੋਂ ਇਲਾਵਾ, ਅਸੀਂ ਇਹ ਵੇਰਵੇ ਕਿਸੇ ਤੀਜੀ ਧਿਰ ਨੂੰ ਨਾ ਵੇਚਦੇ ਹਾਂ ਅਤੇ ਨਾ ਹੀ ਦਿੰਦੇ ਹਾਂ।
+
+ਸਾਡੇ ਕੋਲ ਤੁਹਾਡੇ ਬਾਰੇ ਕੀ ਜਾਣਕਾਰੀ ਹੈ, ਇਹ ਪੁੱਛਣ ਲਈ ਜਾਂ ਇਸ ਨੂੰ ਮਿਟਵਾਉਣ ਲਈ, <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a> ’ਤੇ ਈਮੇਲ ਕਰੋ।
+
+ਸਾਈਟ ਚਾਲੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਪੰਨੇ ਦੀ ਥਾਂ ਕਲਾਇੰਟ ਦੀ ਆਪਣੀ ਨੀਤੀ ਲਗਾਓ।
+
+</PrivacyLayout>

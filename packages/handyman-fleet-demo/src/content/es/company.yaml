@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# Lo que es cierto sobre el negocio. Los campos opcionales se pueden borrar; lo
+# que los muestra se omite entonces. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-fleet.
+
+name: Northgate Plumbing & Drain
+legalName: Northgate Plumbing & Drain LLC
+tagline: Los plomeros de Denver con despacho propio, para casas y negocios
+description: Plomeros con licencia en Denver para desagües, líneas de alcantarillado, calentadores de agua y servicio comercial. Reserve una franja de llegada en línea y reciba un precio fijo antes de empezar el trabajo.
+founded: 2004
+businessType: Plumber
+logo:
+  text: Northgate
+  mark: NG
+  subtext: Plumbing & Drain
+
+contact:
+  phone: (303) 555-0164
+  phoneHref: tel:+13035550164
+  sms: sms:+13035550164
+  email: dispatch@northgateplumbing.example
+  address:
+    street: 4850 Brighton Blvd
+    city: Denver
+    region: CO
+    postalCode: "80216"
+    country: US
+  # Sustituir por la URL de inserción del cliente
+  mapEmbed: https://www.google.com/maps?q=Denver,+CO&output=embed
+
+hours:
+  - days: Lun–Vie
+    time: 7am–8pm
+  - days: Sáb
+    time: 8am–5pm
+  - days: Dom
+    time: Solo despacho de emergencias
+
+emergency:
+  enabled: true
+  label: Despacho de emergencias 24/7
+  note: Un despachador contesta de día o de noche, y el camión de guardia sale en menos de una hora.
+
+credentials:
+  license: "Colorado Master Plumber Lic. #MP.0412987"
+  insured: Asegurados hasta $5M, auto comercial y responsabilidad civil
+  bonded: true
+
+stats:
+  rating: 4.8
+  reviewCount: 3260
+  reviewSource: Google
+  jobsCompleted: 118,000+
+  technicians: 42
+
+dispatch:
+  enabled: true
+  techsOnRoad: 38
+  averageArrival: 52 min
+  jobsThisYear: "14,200"
+  windows:
+    - label: Temprano
+      time: 7–9am
+    - label: Mañana
+      time: 9am–12
+    - label: Tarde
+      time: 12–4pm
+    - label: Noche
+      time: 4–8pm
+    - label: Sábado
+      time: 8am–5pm
+
+guarantees:
+  - title: Precio fijo, aprobado primero
+    body: Su técnico le da el presupuesto por escrito en una tableta. Usted lo aprueba antes de empezar, y ese es el precio.
+  - title: Puntuales o $75 de descuento
+    body: Recibe una franja de dos horas y un mensaje con la hora de llegada estimada en tiempo real. Si llegamos tarde sin avisar, le descontamos $75.
+  - title: Garantía de mano de obra de tres años
+    body: Si nuestra reparación falla en los tres años siguientes, la visita y el arreglo corren por nuestra cuenta.
+  - title: Empleados con antecedentes verificados
+    body: Cada técnico es un empleado de Northgate con licencia, con pruebas de drogas y en un camión rotulado.
+
+affiliations:
+  - BBB A+
+  - PHCC Colorado
+  - Denver Metro Chamber
+  - Técnicos con certificación NATE
+
+financing:
+  enabled: true
+  headline: Financiamiento para reparaciones grandes
+  body: Los calentadores de agua, las líneas de alcantarillado y los cambios de tubería se pueden pagar a plazos. Consultar su tasa toma dos minutos y no afecta su puntaje de crédito.
+  terms:
+    - term: 12 meses
+      rate: 0% APR
+      note: Igual que al contado, con crédito aprobado
+    - term: 36 meses
+      rate: 7.99% APR
+      note: Cuota mensual fija
+    - term: 60 meses
+      rate: 9.99% APR
+      note: Para trabajos de más de $5,000
+
+membership:
+  enabled: true
+  name: Northgate Priority Plan
+  price: $19/mes
+  perks:
+    - Inspección anual de plomería de toda la casa
+    - Purga del calentador de agua y revisión del ánodo
+    - Primer lugar en la cola del despacho, el mismo día
+    - Sin recargo fuera de horario ni en fin de semana
+    - 15% de descuento en cada reparación
+    - Sin la tarifa de despacho de $89
+
+commercial:
+  enabled: true
+  headline: Un despacho comercial que le mantiene abierto
+  body: Restaurantes, administradores de propiedades y equipos de mantenimiento tienen su propio despachador, mantenimiento programado y equipos fuera de horario, para que la plomería se haga cuando sus puertas están cerradas.
+  sectors:
+    - Restaurantes y cocinas
+    - Edificios multifamiliares y asociaciones de propietarios
+    - Administradores de propiedades
+    - Comercios y oficinas
+    - Escuelas e iglesias
+    - Industria ligera
+  points:
+    - title: Una cuenta para todos sus locales
+      body: Una sola cuenta y un despachador para todas sus ubicaciones, con el historial de trabajos de cada dirección.
+    - title: Equipos fuera de horario y en fin de semana
+      body: Limpieza a presión, pruebas de reflujo y reparaciones programadas de noche, para que no tenga que cerrar por la plomería.
+    - title: Facturación a 30 días
+      body: Facturas con números de orden de compra, fotos y notas del técnico que su equipo contable puede archivar.
+    - title: Mantenimiento preventivo
+      body: Limpieza a presión de líneas de grasa, certificación de reflujo y servicio de calentadores de agua en un calendario que llevamos nosotros.
+  phone: (303) 555-0177
+  phoneHref: tel:+13035550177
+
+# Programador externo (ServiceTitan, Housecall Pro, Jobber…). Ponga una url para mostrar los botones "Reservar en línea".
+# booking:
+#   url: https://…
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/

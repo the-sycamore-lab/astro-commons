@@ -1,0 +1,34 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-fleet/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("pa");
+
+<AboutLayout
+  title="ਸਾਡੇ ਬਾਰੇ"
+  heading={`${company.founded} ਤੋਂ ਪੂਰੇ Denver ਵਿੱਚ ਡਿਸਪੈਚ`}
+  intro={`${years} ਸਾਲ, ${company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ, ਅਤੇ ਇੱਕ ਡਿਸਪੈਚ ਡੈਸਕ ਜੋ ਚੌਵੀ ਘੰਟੇ ਜਵਾਬ ਦਿੰਦਾ ਹੈ।`}
+  description={`${company.legalName}: ${company.founded} ਤੋਂ ਘਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਲਈ Denver ਦੇ ਪਲੰਬਰ।`}
+  photoAlt="Globeville ਗੋਦਾਮ ਦੇ ਬਾਹਰ ਕਤਾਰ ਵਿੱਚ ਖੜ੍ਹਾ Northgate ਫਲੀਟ"
+  photoBrief="ਸਵੇਰੇ 6:45 ਵਜੇ ਫਲੀਟ, ਡਿਸਪੈਚ ਤੋਂ ਪਹਿਲਾਂ ਗੋਦਾਮ ਦੇ ਬਾਹਰ ਕਤਾਰ ਵਿੱਚ ਟਰੱਕ"
+  storyTitle="ਦੋ ਟਰੱਕ, ਫਿਰ ਇੱਕ ਡਿਸਪੈਚ ਬੋਰਡ"
+>
+
+Dana Okafor ਨੇ {company.founded} ਵਿੱਚ ਦੋ ਟਰੱਕਾਂ ਅਤੇ Globeville ਵਿੱਚ ਕਿਰਾਏ ਦੀ ਇੱਕ ਥਾਂ ਨਾਲ {company.name} ਸ਼ੁਰੂ ਕੀਤੀ। ਪਹਿਲਾ ਮੁਲਾਜ਼ਮ ਪਲੰਬਰ ਨਹੀਂ ਸੀ: ਉਹ ਇੱਕ ਡਿਸਪੈਚਰ ਸੀ, ਤਾਂ ਜੋ ਦੋਵੇਂ ਟਰੱਕ ਬਾਹਰ ਹੋਣ ’ਤੇ ਵੀ ਹਰ ਕਾਲ ਦਾ ਜਵਾਬ ਦਿੱਤਾ ਜਾਵੇ।
+
+ਉਹੀ ਬੋਰਡ ਵਧ ਕੇ ਉਹ ਡੈਸਕ ਬਣ ਗਿਆ ਜੋ ਅੱਜ ਪੂਰੇ ਮੈਟਰੋ ਵਿੱਚ {company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰਾਂ ਨੂੰ ਭੇਜਦਾ ਹੈ। ਹਰ ਪਲੰਬਰ Northgate ਦਾ ਕਰਮਚਾਰੀ ਹੈ, ਸਾਡੀ ਆਪਣੀ ਵਰਕਸ਼ਾਪ ਵਿੱਚ ਸਿਖਲਾਈ ਪ੍ਰਾਪਤ, ਅਤੇ ਅਜਿਹੇ ਟਰੱਕ ਵਿੱਚ ਜਿਸ ਵਿੱਚ ਉਸ ਦਿਨ ਦੇ ਸੰਭਾਵੀ ਕੰਮਾਂ ਦਾ ਸਾਮਾਨ ਹੁੰਦਾ ਹੈ।
+
+ਫਿਰ ਵਪਾਰਕ ਕੰਮ ਆਇਆ: ਰੈਸਟੋਰੈਂਟ, ਪ੍ਰਾਪਰਟੀ ਮੈਨੇਜਰ ਅਤੇ HOAs, ਜਿਨ੍ਹਾਂ ਨੂੰ ਕੰਮਕਾਜੀ ਸਮੇਂ ਤੋਂ ਬਾਅਦ ਪਲੰਬਿੰਗ ਦਾ ਕੰਮ ਚਾਹੀਦਾ ਸੀ। ਅੱਜ ਇਹ ਸਾਡੇ ਕੰਮ ਦਾ ਇੱਕ-ਤਿਹਾਈ ਹਿੱਸਾ ਹੈ, ਆਪਣੇ ਡੈਸਕ ਅਤੇ ਆਪਣੇ ਨੰਬਰ ਨਾਲ।
+
+</AboutLayout>

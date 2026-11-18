@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: r1
+  author: Linda F.
+  location: West Asheville
+  rating: 5
+  source: Google
+  date: 2026-10-02
+  service: Calentador de agua
+  featured: true
+  body: Ruth me devolvió la llamada en diez minutos y Sam llegó después del almuerzo. Me mostró el fondo oxidado del tanque viejo, me dijo el precio y a las cuatro ya teníamos agua caliente. Hasta se llevó el viejo.
+
+- id: r2
+  author: Hank D.
+  location: Candler
+  rating: 5
+  source: Google
+  date: 2026-09-14
+  service: Bomba de pozo
+  featured: true
+  body: La bomba del pozo dejó de funcionar un domingo. Dale subió por nuestro camino de grava de noche y nos dejó funcionando antes de dormir. Nos cobró exactamente lo que dijo por teléfono.
+
+- id: r3
+  author: Aisha R.
+  location: Montford
+  rating: 5
+  source: Nextdoor
+  date: 2026-08-21
+  service: Barras de apoyo
+  featured: true
+  body: Jordan puso barras de apoyo en el baño de mi mamá y de verdad se ven bonitas. Tuvo mucha paciencia para explicarle todo. Ahora ella pregunta cuándo vuelve “ese joven tan amable”.
+
+- id: r4
+  author: Tom & Bev K.
+  location: Black Mountain
+  rating: 5
+  source: Google
+  date: 2026-03-03
+  service: Tuberías congeladas
+  body: Se reventaron las tuberías bajo el piso de nuestra cabaña mientras no estábamos. Megan y Sam arreglaron la tubería y repararon la pared esa misma semana. Fue como si la familia se hubiera encargado.
+
+- id: r5
+  author: Priscilla W.
+  location: Weaverville
+  rating: 5
+  source: Google
+  date: 2026-01-19
+  service: Destape de desagües
+  body: Gente honesta. Sam podría haberme vendido una línea de desagüe nueva y en cambio me mostró con la cámara que solo eran raíces en un punto.
+
+- id: r6
+  author: Marcus T.
+  location: Kenilworth
+  rating: 4
+  source: Google
+  date: 2025-11-30
+  service: Reparaciones del hogar
+  body: Tenían una semana de espera, lo que ya dice algo. Valió la pena. Megan volvió a colgar tres puertas y arregló el crujido de la escalera con el que yo vivía desde hacía años.

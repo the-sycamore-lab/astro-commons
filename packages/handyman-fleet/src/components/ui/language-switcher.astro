@@ -41,14 +41,14 @@ function languageName(language: string): string {
 
 {hasOthers && (
   <nav aria-label={text.nav.language} class={className}>
-    <ul class="flex items-center gap-1">
+    <ul class="flex flex-wrap items-center gap-1">
       {others.map((alternate) => (
         <li>
           <a
             href={alternate.href}
             hreflang={alternate.locale}
             lang={alternate.locale}
-            class="btn btn-ghost btn-sm"
+            class="btn btn-ghost whitespace-nowrap btn-sm"
           >
             {alternate.label}
           </a>

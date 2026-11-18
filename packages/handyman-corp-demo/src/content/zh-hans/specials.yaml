@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-corp.
+
+- id: s1
+  amount: 立减 $50
+  title: 维修满 $300
+  details: 每次上门限用一张。预约时请说明。
+  expires: 2026 年 12 月 31 日
+
+- id: s2
+  amount: 立减 $200
+  title: 更换热水器
+  details: 储水式或即热式均可，由 Fairwater 安装。
+  expires: 2026 年 12 月 31 日
+
+- id: s3
+  amount: $99
+  title: 主下水管疏通
+  details: 限一个可直接操作的清扫口。可加购管道摄像检查。
+  expires: 2026 年 11 月 30 日
+
+- id: s4
+  amount: 9 折
+  title: 老年人、军人及急救人员
+  details: 每天适用，所有服务均可。不与其他优惠同享。

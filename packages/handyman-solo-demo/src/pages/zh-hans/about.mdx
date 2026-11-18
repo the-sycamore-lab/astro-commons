@@ -1,0 +1,35 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-solo/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-solo/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("zh-hans");
+
+<AboutLayout
+  title="关于我"
+  heading="我是 Dana，水暖活我来干。"
+  intro={`在 ${company.contact.address.city} 单干 ${years} 年，压根没打算请销售团队。`}
+  description={`${company.owner.name}，自 ${company.founded} 年起在 ${company.contact.address.city} 单干的持证水暖师傅。`}
+>
+
+我在 {company.founded} 年创办了 {company.name}，当时只有一辆二手车、一台疏通机，还有一个对自己的承诺：告诉客户哪里坏了、要花多少钱的，永远是我本人。
+
+在那之前，我在南区一家商用水暖公司干了六年。我学到了很多，但也看到房主被从没见过他们房子的人推销根本不需要的东西。一个人干，就解决了这个问题。问题我亲自看，价格我亲自报，活我亲自干。
+
+## 只和一个人打交道，意味着什么
+
+意味着我没法凌晨两点上门，我也不会假装可以。但也意味着您永远不用猜门口站的是谁，不用跟调度员再讲一遍情况，而且给您报价的人，就是出了问题时接电话的人。
+
+不在水槽底下的时候，我一般是周六在 Mercado，或者骑着自行车在 Loop 上。
+
+</AboutLayout>

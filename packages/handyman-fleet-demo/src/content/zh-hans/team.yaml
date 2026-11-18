@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# Team members. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: dana
+  name: Dana Okafor
+  role: 创始人、水管工大师
+  since: 2004
+  bio: 带着两辆工程车、在 Globeville 租了一个车位创办了 Northgate。现在每周仍会跟新技师出一次车。
+
+- id: luis
+  name: Luis Archuleta
+  role: 现场运营经理
+  since: 2009
+  bio: 负责车队、仓库和培训项目。哪辆车上有哪个配件，他心里有数。
+
+- id: renee
+  name: Renée Marsh
+  role: 调度主管
+  since: 2014
+  bio: 搭建了我们的派单系统和客户收到的短信通知。凌晨 2 点您最可能听到的就是她的声音。
+
+- id: sam
+  name: Sam Whitfield
+  role: 商业客户经理
+  since: 2018
+  bio: 负责餐厅、物业管理公司和业主协会，每个防回流检测的到期日都记在日历上。

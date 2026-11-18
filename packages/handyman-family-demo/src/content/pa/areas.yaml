@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per town or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: west-asheville
+  name: West Asheville
+  county: Buncombe
+  primary: true
+  zips:
+    - "28806"
+  blurb: ਸਾਡੀ ਦੁਕਾਨ Haywood Road ’ਤੇ ਹੈ, ਇਸ ਲਈ West Asheville ਵਿੱਚ ਆਮ ਤੌਰ ’ਤੇ ਘੰਟੇ ਦੇ ਅੰਦਰ ਸਾਡੇ ਵਿੱਚੋਂ ਕੋਈ ਪਹੁੰਚ ਜਾਂਦਾ ਹੈ।
+
+- id: asheville
+  name: Asheville
+  county: Buncombe
+  zips:
+    - "28801"
+    - "28803"
+    - "28804"
+    - "28805"
+  blurb: Montford ਦੇ ਬੰਗਲਿਆਂ ਤੋਂ ਲੈ ਕੇ Kenilworth ਦੇ ਇੱਕ-ਮੰਜ਼ਲਾ ਘਰਾਂ ਤੱਕ, ਇਹਨਾਂ ਗਲੀਆਂ ਹੇਠਲੀਆਂ ਪੁਰਾਣੀਆਂ ਗੈਲਵਨਾਈਜ਼ਡ ਪਾਈਪਾਂ ਨੂੰ ਅਸੀਂ ਚੰਗੀ ਤਰ੍ਹਾਂ ਜਾਣਦੇ ਹਾਂ।
+
+- id: weaverville
+  name: Weaverville
+  county: Buncombe
+  zips:
+    - "28787"
+
+- id: woodfin
+  name: Woodfin
+  county: Buncombe
+  zips:
+    - "28804"
+
+- id: candler
+  name: Candler
+  county: Buncombe
+  zips:
+    - "28715"
+  blurb: ਇਸ ਪਾਸੇ ਬਹੁਤ ਸਾਰੇ ਖੂਹ ਹਨ। Dale ਇਹਨਾਂ ਵਿੱਚੋਂ ਬਹੁਤੇ ਰਸਤਿਆਂ ’ਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਰ ਜਾ ਚੁੱਕੇ ਹਨ।
+
+- id: leicester
+  name: Leicester
+  county: Buncombe
+  zips:
+    - "28748"
+
+- id: black-mountain
+  name: Black Mountain
+  county: Buncombe
+  zips:
+    - "28711"
+  blurb: ਕੈਬਿਨ ਅਤੇ ਦੂਜੇ ਘਰ ਜੋ ਸਰਦੀਆਂ ਵਿੱਚ ਖ਼ਾਲੀ ਰਹਿੰਦੇ ਹਨ। ਅਸੀਂ ਤੁਹਾਡੇ ਘਰ ਨੂੰ ਸਰਦੀਆਂ ਲਈ ਤਿਆਰ ਕਰਾਂਗੇ ਅਤੇ ਕੜਾਕੇ ਦੀ ਠੰਢ ਤੋਂ ਬਾਅਦ ਦੇਖ ਆਵਾਂਗੇ।
+
+- id: swannanoa
+  name: Swannanoa
+  county: Buncombe
+  zips:
+    - "28778"
+
+- id: fairview
+  name: Fairview
+  county: Buncombe
+  zips:
+    - "28730"
+
+- id: arden
+  name: Arden
+  county: Buncombe
+  zips:
+    - "28704"
+
+- id: fletcher
+  name: Fletcher
+  county: Henderson
+  zips:
+    - "28732"

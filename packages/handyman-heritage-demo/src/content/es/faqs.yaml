@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Preguntas frecuentes. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-heritage.
+
+- id: f1
+  home: true
+  topic: Precios
+  question: ¿Cobran por hora?
+  answer: No. Después de ver el trabajo, le damos un precio por escrito. Usted lo aprueba antes de empezar, y eso es lo que paga.
+
+- id: f2
+  home: true
+  topic: La familia
+  question: ¿De verdad sigue siendo la familia Brandt?
+  answer: Sí. Nora y Kate Brandt, nietas de Walter, son dueñas del taller y lo dirigen, y su padre Frank todavía viene casi todas las mañanas. Una de ellas revisa cada trabajo antes de cobrarlo.
+
+- id: f3
+  home: true
+  topic: Garantía
+  question: ¿Y si la reparación falla?
+  answer: Nuestra mano de obra tiene dos años de garantía. Si algo que arreglamos falla en ese tiempo, volvemos y lo arreglamos sin costo.
+
+- id: f4
+  home: true
+  topic: Citas
+  question: ¿Pueden venir hoy?
+  answer: Para fugas, desagües tapados y falta de calefacción, normalmente sí, y atendemos emergencias de día y de noche. Los demás trabajos se agendan normalmente dentro de la semana.
+
+- id: f5
+  topic: Casas antiguas
+  question: ¿Trabajan con calderas y radiadores antiguos?
+  answer: Es buena parte de nuestro trabajo. Damos servicio a sistemas de agua caliente y de vapor de cualquier edad, y tenemos muchas piezas viejas en el estante.
+
+- id: f6
+  topic: Casas antiguas
+  question: ¿Cómo sé si tengo una línea de servicio de plomo?
+  answer: Mire el tubo que entra al medidor. Si es gris opaco y al rayarlo con una llave queda brillante, probablemente es de plomo. Llámenos y lo revisamos gratis.
+
+- id: f7
+  topic: Precios
+  question: ¿Cobran por venir?
+  answer: Hay un cargo de visita de $69, que no le cobramos si sigue adelante con el trabajo.
+
+- id: f8
+  topic: Personal
+  question: ¿Usan subcontratistas?
+  answer: No. Todos los que trabajan en su casa son empleados de Brandt & Daughters y tienen licencia en Wisconsin.

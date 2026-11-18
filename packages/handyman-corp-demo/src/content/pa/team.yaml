@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# Team members. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-corp.
+
+- id: walt
+  name: Walt Brenner
+  role: ਸੰਸਥਾਪਕ, ਮਾਸਟਰ ਪਲੰਬਰ
+  since: 1987
+  bio: ਸਥਾਨਕ ਯੂਨੀਅਨ ਨਾਲ ਬਾਰਾਂ ਸਾਲ ਕੰਮ ਕਰਨ ਤੋਂ ਬਾਅਦ ਇੱਕ ਵੈਨ ਨਾਲ Fairwater ਸ਼ੁਰੂ ਕੀਤੀ। ਅੱਜ ਵੀ ਸੀਵਰ ਦਾ ਹਰ ਅੰਦਾਜ਼ਾ ਖ਼ੁਦ ਵੇਖਦੇ ਹਨ।
+
+- id: jess
+  name: Jess Brenner-Ortiz
+  role: ਮਾਲਕ ਅਤੇ ਜਨਰਲ ਮੈਨੇਜਰ
+  since: 2004
+  bio: ਬਚਪਨ ਸਰਵਿਸ ਕਾਲਾਂ ’ਤੇ ਨਾਲ ਜਾਂਦਿਆਂ ਬੀਤਿਆ। 2015 ਵਿੱਚ ਰੋਜ਼ਾਨਾ ਕੰਮਕਾਜ ਸੰਭਾਲਿਆ ਅਤੇ ਸਾਡਾ 24/7 ਡਿਸਪੈਚ ਖੜ੍ਹਾ ਕੀਤਾ।
+
+- id: marcus
+  name: Marcus Hale
+  role: ਮੁੱਖ ਸਰਵਿਸ ਪਲੰਬਰ
+  since: 2011
+  bio: ਵਾਟਰ ਹੀਟਰਾਂ ਦੇ ਮਾਹਿਰ ਅਤੇ ਨਵੇਂ ਟੈਕਨੀਸ਼ੀਅਨਾਂ ਦੇ ਟ੍ਰੇਨਰ।
+
+- id: ana
+  name: Ana Ruiz
+  role: ਡਿਸਪੈਚ ਮੁਖੀ
+  since: 2016
+  bio: ਕਾਲ ਕਰਨ ’ਤੇ ਸਭ ਤੋਂ ਵੱਧ ਸੰਭਾਵਨਾ ਹੈ ਕਿ ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਦੀ ਆਵਾਜ਼ ਸੁਣੋਗੇ। ਸ਼ਹਿਰ ਦੇ ਟ੍ਰੈਫ਼ਿਕ ਨੂੰ ਕਿਸੇ ਵੀ ਨਕਸ਼ੇ ਵਾਲੀ ਐਪ ਤੋਂ ਵਧੀਆ ਜਾਣਦੇ ਹਨ।

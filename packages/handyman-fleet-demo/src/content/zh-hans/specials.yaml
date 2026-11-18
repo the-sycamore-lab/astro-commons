@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: s1
+  amount: 减 $75
+  title: 任何 $350 以上的维修
+  details: 预约时说明即可。每次上门限用一张，不与其他优惠同享。
+  expires: 2026年12月31日
+
+- id: s2
+  amount: 减 $250
+  title: 储水式或即热式热水器
+  details: 由 Northgate 安装，含施工许可和旧机清运。
+  expires: 2027年1月31日
+
+- id: s3
+  amount: $99
+  title: 主管道疏通
+  details: 限一个可接入的清扫口。可加购摄像头检查。
+  expires: 2026年12月31日
+
+- id: s4
+  amount: 免费
+  title: 任何排污管维修均送管道摄像检查
+  details: 视频和书面报告，归您保存。

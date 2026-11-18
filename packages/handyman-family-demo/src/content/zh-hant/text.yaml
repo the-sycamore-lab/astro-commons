@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording in the family's own voice, and any change to the interface wording
+# (labels, buttons, headings). Every key has a neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-family.
+hero:
+  photo:
+    title: 我們是 Hollis 一家人。Asheville 一帶會漏、會滴、會卡的，我們都修。
+    photoAlt: Hollis 一家人坐在 Haywood Road 店門前的台階上
+    photoBrief: Dale、Ruth、Sam、Megan 和 Jordan 坐在店門台階上，後面停著那台老貨車
+  letter:
+    title: Hollis 一家人寫給您的信
+    body:
+      - 我們從 1998 年起就在 Asheville 修水管。一開始只有 Dale 和一台小貨車，現在我們有五個人。
+      - 您打電話來，是 Ruth 接；到府服務的，是我們自己人，不是陌生人。開工前先告訴您價錢，進門前一定脫鞋。
+      - 我們修過的東西如果又出問題，請打電話來。我們就在 Haywood Road 上，離您不遠。
+family:
+  intro: 我們五個人，都是一家人。這是幫您接電話、到您家敲門的人。
+cta:
+  card:
+    title: 家裡有東西在滴水、卡住，或是哪裡怪怪的嗎？
+  band:
+    title: 我們就在 Haywood Road 上，離您不遠。
+services:
+  title: 我們能幫上什麼忙

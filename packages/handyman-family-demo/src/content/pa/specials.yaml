@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: s1
+  amount: $79
+  title: ਸਰਦੀਆਂ ਲਈ ਪਾਈਪਾਂ ਦੀ ਜਾਂਚ
+  details: ਅਸੀਂ ਤੁਹਾਡੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਪਾਈਪਾਂ, ਬਾਹਰਲੀਆਂ ਟੂਟੀਆਂ ਅਤੇ ਖੂਹ ਵਾਲੇ ਕਮਰੇ ਦੀ ਜਾਂਚ ਕਰਦੇ ਹਾਂ, ਅਤੇ ਦੱਸਦੇ ਹਾਂ ਕਿ ਪਹਿਲੇ ਕੋਹਰੇ ਤੋਂ ਪਹਿਲਾਂ ਕੀ ਢਕਣਾ ਹੈ।
+  expires: 31 ਦਸੰਬਰ 2026
+
+- id: s2
+  amount: $25 ਦੀ ਛੋਟ
+  title: ਸਾਡੇ ਨਾਲ ਤੁਹਾਡੀ ਪਹਿਲੀ ਮੁਲਾਕਾਤ
+  details: ਨਵੇਂ ਗੁਆਂਢੀਆਂ ਦਾ ਸੁਆਗਤ ਹੈ। ਜਦੋਂ Ruth ਤੁਹਾਡੀ ਬੁਕਿੰਗ ਕਰਨ, ਇਸ ਦਾ ਜ਼ਿਕਰ ਕਰ ਦਿਓ।
+
+- id: s3
+  amount: 10% ਛੋਟ
+  title: ਬਜ਼ੁਰਗ, ਅਧਿਆਪਕ ਅਤੇ ਸਾਬਕਾ ਫ਼ੌਜੀ
+  details: ਹਰ ਰੋਜ਼, ਕਿਸੇ ਵੀ ਕੰਮ ’ਤੇ। ਹੋਰ ਛੋਟਾਂ ਨਾਲ ਨਹੀਂ ਜੋੜੀ ਜਾ ਸਕਦੀ।

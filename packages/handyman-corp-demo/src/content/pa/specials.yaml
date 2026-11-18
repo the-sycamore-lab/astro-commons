@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-corp.
+
+- id: s1
+  amount: $50 ਛੋਟ
+  title: $300 ਤੋਂ ਵੱਧ ਦੀ ਕਿਸੇ ਵੀ ਮੁਰੰਮਤ ’ਤੇ
+  details: ਹਰ ਫੇਰੀ ’ਤੇ ਇੱਕ ਕੂਪਨ। ਬੁੱਕ ਕਰਦੇ ਸਮੇਂ ਦੱਸੋ।
+  expires: 31 ਦਸੰਬਰ 2026
+
+- id: s2
+  amount: $200 ਛੋਟ
+  title: ਵਾਟਰ ਹੀਟਰ ਬਦਲਣ ’ਤੇ
+  details: ਟੈਂਕ ਵਾਲਾ ਜਾਂ ਟੈਂਕਲੈੱਸ, Fairwater ਵੱਲੋਂ ਲਗਾਇਆ ਗਿਆ।
+  expires: 31 ਦਸੰਬਰ 2026
+
+- id: s3
+  amount: $99
+  title: ਮੇਨ ਡਰੇਨ ਦੀ ਸਫ਼ਾਈ
+  details: ਇੱਕ ਪਹੁੰਚਯੋਗ ਕਲੀਨ-ਆਊਟ। ਕੈਮਰਾ ਜਾਂਚ ਵਾਧੂ ਲਈ ਜਾ ਸਕਦੀ ਹੈ।
+  expires: 30 ਨਵੰਬਰ 2026
+
+- id: s4
+  amount: 10% ਛੋਟ
+  title: ਬਜ਼ੁਰਗ, ਫ਼ੌਜੀ ਅਤੇ ਐਮਰਜੈਂਸੀ ਕਰਮਚਾਰੀ
+  details: ਹਰ ਰੋਜ਼, ਕਿਸੇ ਵੀ ਸੇਵਾ ’ਤੇ। ਹੋਰ ਪੇਸ਼ਕਸ਼ਾਂ ਨਾਲ ਨਹੀਂ ਮਿਲਾਈ ਜਾ ਸਕਦੀ।

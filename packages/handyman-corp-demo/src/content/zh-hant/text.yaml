@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a trade-neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-corp.
+hero:
+  form:
+    title: 水電做得確實、先報價格、當天完工。
+    requestTitle: 預約水電師傅
+  livery:
+    title: 漏水、堵塞或沒熱水？持照水電師傅今天就能到府。
+  picker:
+    title: 告訴我們出了什麼問題，我們派對的水電師傅過去。
+    photoAlt: Fairwater Plumbing 水電師傅站在顧客家門口
+cta:
+  emergency:
+    title: 水跑到不該出現的地方？立即來電。
+  split:
+    emergencyBody: 水管爆裂、污水倒灌，或是完全沒水。
+    bookBody: 選一個您方便的時段。我們會以簡訊確認，並在水電師傅抵達前傳送他的照片給您。
+staff: 持照水電師傅
+areas:
+  title: 服務 Columbus 及周邊地區的水電師傅
+guarantees:
+  intro: 每一件工作、每一位水電師傅都一樣。如果我們沒有做到其中任何一項，請告訴我們，我們一定負責到底。
+  photoAlt: 水電師傅在施工前先鋪好防護布
+  photoBrief: 穿著鞋套的水電師傅在廚房鋪防護布
+membership:
+  body: 在小問題變成地下室淹水之前先處理好。每年一次到府檢查，出狀況時還能優先安排。
+process:
+  steps:
+    - title: 來電或線上預約
+      body: 由真人接聽電話。我們會給您兩小時內的抵達時段。
+    - title: 出發時傳簡訊通知您
+      body: 附上水電師傅的姓名和照片，讓您知道來按門鈴的是誰。
+    - title: 您確認價格
+      body: 水電師傅診斷問題後，會提供幾種方案及固定價格供您選擇。
+    - title: 修好、清理乾淨、提供保固
+      body: 我們會測試維修成果、清理現場，並提供兩年保固。
+services:
+  categoriesTitle: 水電服務

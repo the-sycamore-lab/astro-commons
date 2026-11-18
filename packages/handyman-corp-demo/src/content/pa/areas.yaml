@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-corp.
+
+- id: columbus
+  name: Columbus
+  county: Franklin
+  primary: true
+  zips:
+    - "43201"
+    - "43202"
+    - "43204"
+    - "43206"
+    - "43209"
+    - "43214"
+    - "43215"
+    - "43223"
+  blurb: ਸਾਡੀ ਦੁਕਾਨ ਪੱਛਮੀ ਪਾਸੇ ਹੈ, ਇਸ ਲਈ Columbus ਦੀਆਂ ਜ਼ਿਆਦਾਤਰ ਕਾਲਾਂ ’ਤੇ ਦੋ ਘੰਟਿਆਂ ਵਿੱਚ ਪਲੰਬਰ ਪਹੁੰਚ ਜਾਂਦਾ ਹੈ।
+
+- id: dublin
+  name: Dublin
+  county: Franklin
+  zips:
+    - "43016"
+    - "43017"
+  blurb: ਇੱਥੇ 1990 ਦੇ ਦਹਾਕੇ ਦੇ ਬਹੁਤ ਸਾਰੇ ਘਰ ਹਨ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਅਸਲੀ ਵਾਟਰ ਹੀਟਰ ਅਤੇ ਪੌਲੀਬਿਊਟੀਲੀਨ ਪਾਈਪਾਂ ਹਨ; ਅਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਜਾਣਦੇ ਹਾਂ।
+
+- id: westerville
+  name: Westerville
+  county: Franklin
+  zips:
+    - "43081"
+    - "43082"
+
+- id: hilliard
+  name: Hilliard
+  county: Franklin
+  zips:
+    - "43026"
+
+- id: grove-city
+  name: Grove City
+  county: Franklin
+  zips:
+    - "43123"
+
+- id: upper-arlington
+  name: Upper Arlington
+  county: Franklin
+  zips:
+    - "43220"
+    - "43221"
+  blurb: ਪੁਰਾਣੇ ਘਰਾਂ ਵਿੱਚ ਮਿੱਟੀ ਦੀਆਂ ਸੀਵਰ ਪਾਈਪਾਂ ਹਨ; ਸੀਵਰ ਦੇ ਕਿਸੇ ਵੀ ਕੰਮ ਦਾ ਅੰਦਾਜ਼ਾ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਕੈਮਰੇ ਨਾਲ ਜਾਂਚ ਕਰਦੇ ਹਾਂ।
+
+- id: worthington
+  name: Worthington
+  county: Franklin
+  zips:
+    - "43085"
+
+- id: gahanna
+  name: Gahanna
+  county: Franklin
+  zips:
+    - "43230"
+
+- id: reynoldsburg
+  name: Reynoldsburg
+  county: Licking
+  zips:
+    - "43068"
+
+- id: delaware
+  name: Delaware
+  county: Delaware
+  zips:
+    - "43015"
+
+- id: pickerington
+  name: Pickerington
+  county: Fairfield
+  zips:
+    - "43147"
+
+- id: powell
+  name: Powell
+  county: Delaware
+  zips:
+    - "43065"

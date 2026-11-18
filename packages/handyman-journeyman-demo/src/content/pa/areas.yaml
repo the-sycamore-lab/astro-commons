@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-journeyman.
+
+- id: lawrenceville
+  name: Lawrenceville
+  county: Allegheny
+  primary: true
+  zips:
+    - "15201"
+  blurb: ਮੈਂ Butler Street ਤੋਂ ਕੁਝ ਗਲੀਆਂ ਦੂਰ ਰਹਿੰਦਾ ਹਾਂ, ਇਸ ਲਈ ਮੇਰੇ ਜ਼ਿਆਦਾਤਰ ਹਫ਼ਤੇ Lawrenceville ਦੇ ਕਤਾਰ ਵਾਲੇ ਘਰਾਂ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ।
+
+- id: bloomfield
+  name: Bloomfield
+  county: Allegheny
+  zips:
+    - "15224"
+  blurb: ਤੰਗ ਇੱਟਾਂ ਵਾਲੇ ਘਰ, ਹਰ ਥਾਂ ਪਲਸਤਰ, ਅਤੇ ਸੌ ਸਾਲਾਂ ਵਿੱਚ ਬੈਠ ਚੁੱਕੇ ਦਰਵਾਜ਼ੇ। ਬਿਲਕੁਲ ਮੇਰੇ ਵਾਲਾ ਕੰਮ।
+
+- id: highland-park
+  name: Highland Park
+  county: Allegheny
+  zips:
+    - "15206"
+  blurb: ਵੱਡੇ ਪੁਰਾਣੇ ਚੌਰਸ ਘਰ, ਅਸਲੀ ਖਿੜਕੀਆਂ, ਟ੍ਰਿਮ ਅਤੇ ਬਹੁਤ ਸਾਰੇ ਦਰਵਾਜ਼ੇ।
+
+- id: polish-hill
+  name: Polish Hill
+  county: Allegheny
+  zips:
+    - "15219"
+  blurb: ਚੜ੍ਹਾਈ ਵਾਲੀਆਂ ਗਲੀਆਂ ਅਤੇ ਖੜ੍ਹੀਆਂ ਪੌੜੀਆਂ। ਮੈਂ ਛੋਟੀ ਪੌੜੀ ਨਾਲ ਰੱਖਦਾ ਹਾਂ ਅਤੇ ਜਿੱਥੇ ਥਾਂ ਮਿਲੇ, ਵੈਨ ਖੜ੍ਹੀ ਕਰ ਲੈਂਦਾ ਹਾਂ।
+
+- id: shadyside
+  name: Shadyside
+  county: Allegheny
+  zips:
+    - "15232"
+  blurb: ਅਪਾਰਟਮੈਂਟ ਅਤੇ ਡੁਪਲੈਕਸ, ਬਹੁਤ ਸਾਰਾ ਟੰਗਣ ਤੇ ਜੋੜਨ ਦਾ ਕੰਮ, ਅਤੇ ਨਵੇਂ ਘਰ ਵਿੱਚ ਆਉਣ ਵੇਲੇ ਦੀਆਂ ਲਿਸਟਾਂ।
+
+- id: squirrel-hill
+  name: Squirrel Hill
+  county: Allegheny
+  zips:
+    - "15217"
+  blurb: ਪਲਸਤਰ ਦੀ ਮੁਰੰਮਤ, ਸਰਕਣ ਵਾਲੀਆਂ ਖਿੜਕੀਆਂ, ਅਤੇ ਇੱਟਾਂ ਦੀਆਂ ਅੰਗੀਠੀਆਂ ਉੱਤੇ TV।
+
+- id: regent-square
+  name: Regent Square
+  county: Allegheny
+  zips:
+    - "15218"
+  blurb: ਇੱਟਾਂ ਵਾਲੇ ਕਲੋਨੀਅਲ ਅਤੇ ਟਿਊਡਰ ਘਰ, ਜਿਨ੍ਹਾਂ ਦਾ ਅਸਲੀ ਹਾਰਡਵੇਅਰ ਮੈਂ ਬਚਾਉਣ ਦੀ ਪੂਰੀ ਕੋਸ਼ਿਸ਼ ਕਰਦਾ ਹਾਂ।
+
+- id: millvale
+  name: Millvale
+  county: Allegheny
+  zips:
+    - "15209"
+  blurb: Lawrenceville ਤੋਂ ਬੱਸ ਪੁਲ ਦੇ ਪਾਰ, ਇਸ ਲਈ ਇੱਥੇ ਵੀ ਆਉਣ-ਜਾਣ ਦਾ ਕੋਈ ਖ਼ਰਚਾ ਨਹੀਂ।

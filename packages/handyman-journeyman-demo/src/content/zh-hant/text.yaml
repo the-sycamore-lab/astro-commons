@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the business, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out. The
+# wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+hero:
+  ticket:
+    title: 您清單上的小工程，一件件做好。
+    intro: 我是 Mike。我在匹茲堡的老房子裡修灰泥牆、門、燈具衛浴，還有清單上的其他大小事。開工前先報價，收工前清乾淨。
+  rates:
+    intro: 不會有意外的帳單。我每週都在做的工作一律定價，其他每小時 $85，哪一種我會在電話裡先說明。
+owner:
+  portraitBrief: Mike 穿著工作服站在 Lawrenceville 的門廊上，工具袋放在腳邊
+cta:
+  stamp:
+    title: 有一張待修清單？傳給我吧。
+    intro: 把要修的地方拍照傳簡訊給我。當天晚上我就回電，告訴您價格和最近的空檔。
+  tearOff:
+    title: 老房子雜修，交給我。
+    intro: 卡住的門、裂開的灰泥、要掛的層板、待組裝的家具。撕一張號碼吧。
+areas:
+  title: 我在匹茲堡一帶的服務地區
+contact:
+  pickUp: 我通常在梯子上，可能無法接聽。請留言或傳簡訊，當天晚上我就回電。

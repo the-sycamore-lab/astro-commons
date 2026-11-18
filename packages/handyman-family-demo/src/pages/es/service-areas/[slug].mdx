@@ -1,0 +1,27 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-family/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-family/server";
+import { getAreaPageStaticPaths } from "@sycamore-lab/astro-handyman-family/server";
+
+import ServiceAreaLayout from "../../../layouts/service-area-layout.astro";
+
+export const getStaticPaths = () => getAreaPageStaticPaths("es");
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("es");
+
+<ServiceAreaLayout
+  title={`Plomero familiar en ${props.area.name}, ${company.contact.address.region}`}
+  heading={`Sus vecinos en ${props.area.name}`}
+  intro={`La familia Hollis lleva ${years} años arreglando tuberías en ${props.area.name}. A su puerta llega uno de nosotros, y el precio, antes de empezar.`}
+  description={`Plomería y reparaciones del hogar de una familia en ${props.area.name}, condado de ${props.area.county}.`}
+  servicesTitle={`Lo que arreglamos en ${props.area.name}`}
+/>

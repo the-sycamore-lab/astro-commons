@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import FaqLayout from "../../layouts/faq-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<FaqLayout
+  title="常见问题"
+  description={`${company.name} 解答关于价格、预约和保修的问题。`}
+  sectionTitle="价格、老房子和我们的保证"
+/>

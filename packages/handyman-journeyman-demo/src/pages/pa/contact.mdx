@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="ਸੰਪਰਕ"
+  heading="ਮੈਨੂੰ ਕੰਮ ਦੀ ਪਰਚੀ ਭੇਜੋ"
+  intro="ਦੱਸੋ ਕੀ ਕਰਨਾ ਹੈ ਅਤੇ ਕਿੱਥੇ। ਮੈਂ ਹਰ ਪਰਚੀ ਦਿਨ ਦੇ ਅਖ਼ੀਰ ’ਤੇ ਪੜ੍ਹਦਾ ਹਾਂ ਅਤੇ ਉਸੇ ਸ਼ਾਮ ਵਾਪਸ ਕਾਲ ਕਰਦਾ ਹਾਂ।"
+  description={`${company.contact.phone} ’ਤੇ ਕਾਲ ਜਾਂ ਮੈਸੇਜ ਕਰੋ, ਜਾਂ ${company.owner.name} ਨੂੰ ਔਨਲਾਈਨ ਕੰਮ ਦੀ ਪਰਚੀ ਭੇਜੋ।`}
+/>

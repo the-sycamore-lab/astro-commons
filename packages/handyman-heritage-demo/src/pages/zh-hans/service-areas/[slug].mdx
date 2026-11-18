@@ -1,0 +1,27 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-heritage/server";
+import { getAreaPageStaticPaths } from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ServiceAreaLayout from "../../../layouts/service-area-layout.astro";
+
+export const getStaticPaths = () => getAreaPageStaticPaths("zh-hans");
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("zh-hans");
+
+<ServiceAreaLayout
+  title={`${props.area.name}, ${company.contact.address.region} 水管工`}
+  heading={`${props.area.name} 水管工`}
+  intro={`${company.name} 已为 ${props.area.name} 的房主服务 ${years} 年。书面报价，两年保修，每次上门的都是持证的 Brandt 水管工。`}
+  description={`服务 ${props.area.county} County ${props.area.name} 的持证水管工。`}
+  servicesTitle={`${props.area.name} 的水管服务`}
+/>

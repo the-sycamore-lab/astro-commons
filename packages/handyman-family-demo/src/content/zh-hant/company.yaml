@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-family.
+
+name: Hollis Family Plumbing & Repair
+legalName: Hollis Family Plumbing & Repair, LLC
+tagline: 自 1998 年起，Asheville 一家人經營的水電與居家修繕
+description: 漏水、熱水器、井水泵浦、水管結凍，還有家裡大大小小的修繕，由 Hollis 一家人在 Asheville 和附近城鎮為您服務。
+founded: 1998
+businessType: Plumber
+logo:
+  text: Hollis
+  mark: H
+
+contact:
+  phone: (828) 555-0163
+  phoneHref: tel:+18285550163
+  sms: sms:+18285550163
+  email: hello@hollisfamilyplumbing.example
+  address:
+    street: 418 Haywood Rd
+    city: Asheville
+    region: NC
+    postalCode: "28806"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=West+Asheville,+NC&output=embed
+
+answeredBy: Ruth
+
+hours:
+  - days: 週一至週五
+    time: 上午 7 點至下午 6 點
+  - days: 週六
+    time: 上午 8 點至中午
+  - days: 週日
+    time: 僅處理緊急狀況
+
+emergency:
+  enabled: true
+  label: 非營業時間緊急服務
+  note: Dale 或 Sam 睡覺時都把工作手機放在床頭。
+
+credentials:
+  license: "NC 水電執照 #P1-30218"
+  insured: 已投保，責任險 $1M
+  bonded: true
+
+stats:
+  rating: 4.9
+  reviewCount: 212
+  reviewSource: Google
+
+guarantees:
+  - title: 先講價錢
+    body: 開工前就告訴您要花多少錢。如果發現其他問題，我們會先停下來問您。
+  - title: 再漏水，我們就再來
+    body: 我們的修繕保固一年。打電話來，我們會免費到府處理。
+  - title: 收拾乾淨才離開
+    body: 脫鞋或套上鞋套、鋪好防塵布，換下來的舊零件我們帶走。
+  - title: 說幾點到就幾點到
+    body: 如果會遲到，Ruth 會在您開始擔心之前先打電話給您。
+
+affiliations:
+  - BBB A+
+  - Asheville Area Chamber
+  - Nextdoor Neighborhood Fave
+
+story:
+  title: 一台貨車、一支電話、一家人
+  body:
+    - 1998 年春天，Dale Hollis 買了一台二手小貨車，自己在車門漆上名字，開始幫 West Asheville 同一條街的鄰居修水管。
+    - Ruth 原本在廚房餐桌上記帳，後來接送孩子之間的電話多到接不完，從此就由她管辦公室。兩個孩子從小星期六就跟著出工，長大後也都回到家裡的事業。
+    - 我們刻意維持小規模。五個人、兩台車，還有一間在 Haywood Road 上的店，您可以隨時進來借一支管鉗。
+  milestones:
+    - year: 1998
+      title: Dale 開著一台小貨車起家
+      body: 第一個冬天，大多是漏水的水龍頭和結凍的水管。
+    - year: 2004
+      title: Ruth 接手電話
+      body: 廚房餐桌變成了辦公室。
+    - year: 2012
+      title: Sam 考取水電執照
+    - year: 2017
+      title: Megan 加入，負責修繕與磁磚
+    - year: 2021
+      title: Jordan 先成了家人，再加入事業
+      body: 他六月娶了 Megan，九月開始跟我們一起工作。
+    - year: 2024
+      title: 風災過後，花了一個月幫大家恢復供水
+      body: 我們以成本價處理鄰居們的水井和管線，直到每一戶都重新有水。
+
+community:
+  - title: West Asheville 少棒聯盟
+    when: 每年春天
+    body: 從 Sam 打二壘那時起，我們就一直贊助 Hollis Hornets。Dale 到現在還在幫忙記分。
+  - title: 圖書館冬季水管課
+    when: 每年 11 月第一個星期六
+    body: 一小時教您怎麼關總水閥、包覆水管和排空戶外水龍頭。免費，還有咖啡。
+  - title: 長者免費安全檢查
+    when: 全年
+    body: Jordan 為 75 歲以上的鄰居安裝扶手、檢查熱水器設定，不收工錢。
+
+pricing:
+  enabled: true
+  items:
+    - label: 到府費
+      price: $65
+      note: 由我們施工就免收。
+    - label: 工資
+      price: 每小時 $95
+      note: 第一小時之後以半小時計。
+    - label: 熱水器清洗
+      price: $120
+    - label: 住家或小木屋防凍
+      price: $140
+      note: 排空管線、吹乾系統，並在存水彎加防凍液。
+  note: 星期六不加價，幫您看別家的估價單也從不收費。
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/
+  nextdoor: https://nextdoor.com/

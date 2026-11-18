@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# ਸੇਵਾ ਵਾਲੇ ਇਲਾਕੇ, ਹਰ ਸ਼ਹਿਰ ਜਾਂ ਮੁਹੱਲੇ ਲਈ ਇੱਕ ਐਂਟਰੀ। ਹਰ ਐਂਟਰੀ ਦਾ ਇੱਕ ਵੱਖਰਾ `id` ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਫੀਲਡਾਂ ਦੀ ਜਾਣਕਾਰੀ:
+# @sycamore-lab/astro-handyman-heritage ਵਿੱਚ src/content/schemas.ts।
+
+- id: bay-view
+  name: Bay View
+  county: Milwaukee
+  primary: true
+  zips:
+    - "53207"
+    - "53235"
+  blurb: ਸਾਡੀ ਦੁਕਾਨ 1962 ਤੋਂ Kinnickinnic Avenue ਉੱਤੇ ਹੈ। Bay View ਦੀਆਂ ਜ਼ਿਆਦਾਤਰ ਕਾਲਾਂ ’ਤੇ ਇੱਕ ਘੰਟੇ ਦੇ ਅੰਦਰ ਪਲੰਬਰ ਪਹੁੰਚ ਜਾਂਦਾ ਹੈ।
+
+- id: milwaukee
+  name: Milwaukee
+  county: Milwaukee
+  zips:
+    - "53202"
+    - "53204"
+    - "53211"
+    - "53212"
+    - "53215"
+    - "53221"
+  blurb: East Side ਦੇ ਡੁਪਲੈਕਸਾਂ ਤੋਂ ਲੈ ਕੇ ਸਾਊਥ ਸਾਈਡ ਦੇ ਬੰਗਲਿਆਂ ਤੱਕ, ਅਸੀਂ ਸ਼ਹਿਰ ਦੇ ਘਰਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਦੀਆਂ ਪਾਈਪਾਂ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਜਾਣਦੇ ਹਾਂ।
+
+- id: wauwatosa
+  name: Wauwatosa
+  county: Milwaukee
+  zips:
+    - "53213"
+    - "53226"
+  blurb: Tosa ਦੇ 1920 ਦੇ ਦਹਾਕੇ ਦੇ ਘਰਾਂ ਦੇ ਪੁਰਾਣੇ ਬੋਇਲਰ ਅਤੇ ਮਿੱਟੀ ਦੀਆਂ ਸੀਵਰ ਪਾਈਪਾਂ ਸਾਨੂੰ ਹਮੇਸ਼ਾ ਰੁੱਝੇ ਰੱਖਦੀਆਂ ਹਨ।
+
+- id: west-allis
+  name: West Allis
+  county: Milwaukee
+  zips:
+    - "53214"
+    - "53219"
+    - "53227"
+
+- id: shorewood
+  name: Shorewood
+  county: Milwaukee
+  zips:
+    - "53211"
+  blurb: Shorewood ਵਿੱਚ ਸਾਡਾ ਜ਼ਿਆਦਾਤਰ ਕੰਮ ਸਿੱਕੇ ਦੀਆਂ ਸਰਵਿਸ ਲਾਈਨਾਂ ਅਤੇ ਭਾਫ਼ ਵਾਲੇ ਰੇਡੀਏਟਰਾਂ ਦਾ ਹੁੰਦਾ ਹੈ।
+
+- id: whitefish-bay
+  name: Whitefish Bay
+  county: Milwaukee
+  zips:
+    - "53217"
+
+- id: cudahy
+  name: Cudahy
+  county: Milwaukee
+  zips:
+    - "53110"
+
+- id: st-francis
+  name: St. Francis
+  county: Milwaukee
+  zips:
+    - "53235"
+
+- id: greenfield
+  name: Greenfield
+  county: Milwaukee
+  zips:
+    - "53220"
+    - "53221"
+    - "53228"
+
+- id: south-milwaukee
+  name: South Milwaukee
+  county: Milwaukee
+  zips:
+    - "53172"

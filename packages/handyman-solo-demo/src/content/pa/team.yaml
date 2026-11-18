@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# Team members. Every entry needs a unique `id`. None of the pages show this
+# list; it's here for when the business takes on a helper. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: dana
+  name: Dana Reyes
+  role: ਮਾਲਕ ਅਤੇ ਪਲੰਬਰ
+  since: 2017
+  bio: ਹਰ ਕੰਮ ਆਪ ਕਰਦੀ ਹੈ।

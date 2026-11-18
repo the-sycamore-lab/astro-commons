@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="水電與暖氣服務"
+  intro="Milwaukee 各地的修理、更換和老房子工程。開工前先給書面報價，經您同意才動工。"
+  description={`${company.name} 提供的所有水電服務及起價。`}
+  sectionTitle="我們的所有服務"
+/>

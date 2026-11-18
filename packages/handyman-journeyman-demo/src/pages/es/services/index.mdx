@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="Servicios y precios"
+  intro="Reparaciones, parches, instalaciones y armado para las casas de Pittsburgh. Tarifa fija cuando se puede, por hora cuando no, y usted sabe el precio antes de que empiece."
+  description={`Todos los trabajos que hace ${company.name}, con las tarifas fijas y la tarifa por hora.`}
+  sectionTitle="Lista de precios"
+/>

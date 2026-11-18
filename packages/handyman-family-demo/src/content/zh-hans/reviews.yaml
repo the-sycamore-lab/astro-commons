@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: r1
+  author: Linda F.
+  location: West Asheville
+  rating: 5
+  source: Google
+  date: 2026-10-02
+  service: 热水器
+  featured: true
+  body: Ruth 十分钟内就回了电话，Sam 午饭后就到了。他让我看了旧水箱生锈的底部，告诉我价格，四点就有热水了。连旧的都帮我拉走了。
+
+- id: r2
+  author: Hank D.
+  location: Candler
+  rating: 5
+  source: Google
+  date: 2026-09-14
+  service: 井用水泵
+  featured: true
+  body: 我们家的井用水泵在周日坏了。Dale 摸黑开上我们的碎石路，睡觉前就让水恢复了。收费跟他在电话里说的一模一样。
+
+- id: r3
+  author: Aisha R.
+  location: Montford
+  rating: 5
+  source: Nextdoor
+  date: 2026-08-21
+  service: 安全扶手
+  featured: true
+  body: Jordan 在我妈妈的卫生间装了扶手，看起来真的很漂亮。他很耐心地给她解释每一件事。现在她总问“那个好心的小伙子”什么时候再来。
+
+- id: r4
+  author: Tom & Bev K.
+  location: Black Mountain
+  rating: 5
+  source: Google
+  date: 2026-03-03
+  service: 水管冻结
+  body: 我们不在的时候，小木屋地板下的水管冻裂了。Megan 和 Sam 同一周就把管道修好，墙面也补好了。感觉就像有家里人帮忙照看一样。
+
+- id: r5
+  author: Priscilla W.
+  location: Weaverville
+  rating: 5
+  source: Google
+  date: 2026-01-19
+  service: 疏通下水道
+  body: 很实在的一家人。Sam 完全可以卖给我一整条新下水管，结果他用摄像头给我看，只是一个地方长了树根。
+
+- id: r6
+  author: Marcus T.
+  location: Kenilworth
+  rating: 4
+  source: Google
+  date: 2025-11-30
+  service: 居家维修
+  body: 他们的预约排到了一周后，这就说明问题了。值得等。Megan 重新装了三扇门，还修好了我忍了好几年的楼梯吱嘎声。

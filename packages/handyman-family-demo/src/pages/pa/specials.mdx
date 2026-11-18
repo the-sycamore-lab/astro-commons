@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import SpecialsLayout from "../../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="ਗੁਆਂਢੀਆਂ ਲਈ ਛੋਟਾਂ"
+  intro="ਫ਼ੋਨ ਕਰਦੇ ਸਮੇਂ ਛੋਟ ਦਾ ਜ਼ਿਕਰ ਕਰੋ। ਹਰ ਮੁਲਾਕਾਤ ’ਤੇ ਇੱਕ, ਅਤੇ ਹੋਰ ਛੋਟਾਂ ਨਾਲ ਨਹੀਂ ਜੁੜਦੀ।"
+  description={`${company.name} ਦੀਆਂ ਮੌਜੂਦਾ ਛੋਟਾਂ ਅਤੇ ਸਾਫ਼ ਕੀਮਤਾਂ।`}
+/>

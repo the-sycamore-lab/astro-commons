@@ -1,0 +1,34 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-corp/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-corp/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("zh-hant");
+
+<AboutLayout
+  title="關於我們"
+  heading={`自 ${company.founded} 年起家族經營`}
+  intro={`${years} 年、${company.stats.technicians} 位水電師傅，電話依然由我們自己接。`}
+  description={`${company.legalName}：自 ${company.founded} 年起家族經營。`}
+  photoAlt="Fairwater 的第一台工程車，1987 年"
+  photoBrief="最初那台工程車的老照片，或現在車隊排成一列的照片"
+  storyTitle="一台工程車，一支電話"
+>
+
+Walt Brenner 在 {company.founded} 年靠一台工程車創立了 {company.name}，也許下一個他至今仍對每位新進同仁重複的承諾：拿起扳手之前，先把價格告訴客人。
+
+如今我們有 {company.stats.technicians} 台工程車跑遍整個地區，但車身上的電話號碼從沒變過。每位水電師傅都是持有執照的正職員工，在我們自己的工坊受訓；每一份大額報價送出前，我們仍會全家一起審核。
+
+我們每年透過當地的職業學校資助兩名學徒，每年冬天也會為一個由顧客推薦的家庭免費安裝一台熱水器。
+
+</AboutLayout>

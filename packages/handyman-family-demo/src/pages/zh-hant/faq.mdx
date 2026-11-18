@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import FaqLayout from "../../layouts/faq-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<FaqLayout
+  title="大家常問的問題"
+  description={`收費、預約、誰會到府，由 ${company.name} 為您解答。`}
+  sectionTitle="收費、到府與我們一家人"
+/>

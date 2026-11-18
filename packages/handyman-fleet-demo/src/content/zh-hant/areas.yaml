@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: denver
+  name: Denver
+  county: Denver
+  primary: true
+  zips:
+    - "80202"
+    - "80203"
+    - "80205"
+    - "80206"
+    - "80207"
+    - "80210"
+    - "80211"
+    - "80212"
+    - "80216"
+    - "80218"
+    - "80220"
+    - "80224"
+  blurb: 我們的倉庫就在 Globeville，三分之一的車隊每天從市區內出發，所以 Denver 大多數的叫修一小時內就有師傅到府。
+
+- id: aurora
+  name: Aurora
+  county: Arapahoe
+  zips:
+    - "80010"
+    - "80011"
+    - "80012"
+    - "80014"
+    - "80015"
+    - "80016"
+  blurb: 六輛工程車駐在 I-225 以東，從 1960 年代的平房到 Southlands 一帶的新建案都跑得到。
+
+- id: lakewood
+  name: Lakewood
+  county: Jefferson
+  zips:
+    - "80214"
+    - "80215"
+    - "80226"
+    - "80227"
+    - "80228"
+  blurb: 這裡有很多 1950、60 年代的房子，用的是鍍鋅水管和陶土汙水管；我們每週都在這裡更換管線、內襯修管。
+
+- id: arvada
+  name: Arvada
+  county: Jefferson
+  zips:
+    - "80002"
+    - "80003"
+    - "80004"
+    - "80005"
+  blurb: 從 Olde Town 到 Indiana 街旁的新社區，Arvada 離我們倉庫只要沿 I-76 開一小段。
+
+- id: westminster
+  name: Westminster
+  county: Adams
+  zips:
+    - "80030"
+    - "80031"
+    - "80234"
+  blurb: 平日大多有當天到府時段，US-36 沿線的餐廳和辦公室也包括在內。
+
+- id: thornton
+  name: Thornton
+  county: Adams
+  zips:
+    - "80229"
+    - "80233"
+    - "80241"
+  blurb: 這裡發展得快，我們的 Thornton 團隊也越來越大。最常接到的是即熱式熱水器安裝和沉水泵浦。
+
+- id: englewood
+  name: Englewood
+  county: Arapahoe
+  zips:
+    - "80110"
+    - "80113"
+  blurb: 老房子多，Broadway 上的小店家也多；兩種我們都處理。
+
+- id: littleton
+  name: Littleton
+  county: Arapahoe
+  zips:
+    - "80120"
+    - "80122"
+    - "80123"
+    - "80128"
+  blurb: 南區車隊每天都跑 Littleton，每年春天也替社區管委會和教會做逆止閥檢測。
+
+- id: wheat-ridge
+  name: Wheat Ridge
+  county: Jefferson
+  zips:
+    - "80033"
+    - "80034"
+  blurb: 離倉庫十分鐘，也是我們汙水管工程最忙的區域之一。
+
+- id: commerce-city
+  name: Commerce City
+  county: Adams
+  zips:
+    - "80022"
+    - "80640"
+  blurb: 輕工業和倉儲客戶，加上 Reunion 一帶的住家。

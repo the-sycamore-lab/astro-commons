@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="ਸੇਵਾਵਾਂ ਅਤੇ ਰੇਟ"
+  intro="Pittsburgh ਦੇ ਘਰਾਂ ਲਈ ਮੁਰੰਮਤ, ਪੈਚ, ਫਿਟਿੰਗਾਂ ਅਤੇ ਫਰਨੀਚਰ ਜੋੜਨਾ। ਜਿੱਥੇ ਹੋ ਸਕੇ ਪੱਕਾ ਰੇਟ, ਜਿੱਥੇ ਨਾ ਹੋ ਸਕੇ ਘੰਟੇ ਦਾ ਰੇਟ, ਅਤੇ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਰੇਟ ਪਤਾ ਹੁੰਦਾ ਹੈ।"
+  description={`${company.name} ਦਾ ਹਰ ਕੰਮ, ਪੱਕੇ ਰੇਟਾਂ ਅਤੇ ਘੰਟੇ ਦੇ ਰੇਟ ਨਾਲ।`}
+  sectionTitle="ਰੇਟ ਲਿਸਟ"
+/>

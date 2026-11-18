@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-fleet.
+
+name: Northgate Plumbing & Drain
+legalName: Northgate Plumbing & Drain LLC
+tagline: Denver 由调度中心统一派单的水管工，服务家庭和企业
+description: Denver 持证水管工，承接下水道疏通、排污管、热水器和商业维修。在线预约到达时段，开工前先报一口价。
+founded: 2004
+businessType: Plumber
+logo:
+  text: Northgate
+  mark: NG
+  subtext: 管道与疏通
+
+contact:
+  phone: (303) 555-0164
+  phoneHref: tel:+13035550164
+  sms: sms:+13035550164
+  email: dispatch@northgateplumbing.example
+  address:
+    street: 4850 Brighton Blvd
+    city: Denver
+    region: CO
+    postalCode: "80216"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=Denver,+CO&output=embed
+
+hours:
+  - days: 周一至周五
+    time: 7:00–20:00
+  - days: 周六
+    time: 8:00–17:00
+  - days: 周日
+    time: 仅限紧急派单
+
+emergency:
+  enabled: true
+  label: 24 小时紧急派单
+  note: 无论白天黑夜都有调度员接听，值班工程车一小时内出发。
+
+credentials:
+  license: "科罗拉多州水管工大师执照 #MP.0412987"
+  insured: 投保额度 $5M，含商用车辆险和责任险
+  bonded: true
+
+stats:
+  rating: 4.8
+  reviewCount: 3260
+  reviewSource: Google
+  jobsCompleted: 118,000+
+  technicians: 42
+
+dispatch:
+  enabled: true
+  techsOnRoad: 38
+  averageArrival: 52 分钟
+  jobsThisYear: "14,200"
+  windows:
+    - label: 清早
+      time: 7:00–9:00
+    - label: 上午
+      time: 9:00–12:00
+    - label: 下午
+      time: 12:00–16:00
+    - label: 傍晚
+      time: 16:00–20:00
+    - label: 周六
+      time: 8:00–17:00
+
+guarantees:
+  - title: 一口价，先确认再开工
+    body: 技师在平板上给您书面报价。您确认后才开工，报多少就是多少。
+  - title: 迟到减 $75
+    body: 您会拿到一个两小时的到达时段，还有一条带实时到达预估的短信。没有提前通知就迟到，直接减 $75。
+  - title: 三年施工质保
+    body: 我们的维修三年内出问题，上门复修和维修费用都由我们承担。
+  - title: 员工均经背景审查
+    body: 每位技师都是 Northgate 的持证正式员工，通过药检，开带标识的工程车上门。
+
+affiliations:
+  - BBB A+
+  - PHCC Colorado
+  - Denver Metro Chamber
+  - NATE 认证技师
+
+financing:
+  enabled: true
+  headline: 大额维修可分期
+  body: 热水器、排污管和全屋换管都可以分期付款。查询利率只需两分钟，不影响您的信用评分。
+  terms:
+    - term: 12 个月
+      rate: 0% 年利率
+      note: 等同现金付款，需通过信用审核
+    - term: 36 个月
+      rate: 7.99% 年利率
+      note: 每月固定还款
+    - term: 60 个月
+      rate: 9.99% 年利率
+      note: 适用于 $5,000 以上的工程
+
+membership:
+  enabled: true
+  name: Northgate Priority Plan
+  price: $19/月
+  perks:
+    - 每年一次全屋管道检查
+    - 热水器冲洗及阳极棒检查
+    - 当天优先派单
+    - 下班时间和周末不加价
+    - 所有维修八五折
+    - 免收 $89 上门费
+
+commercial:
+  enabled: true
+  headline: 让您照常营业的商业调度台
+  body: 餐厅、物业管理公司和设施团队有专属调度员、定期维护和夜间班组，管道工程都安排在您关门以后。
+  sectors:
+    - 餐厅和后厨
+    - 多户住宅和业主协会
+    - 物业管理公司
+    - 零售和办公
+    - 学校和教堂
+    - 轻工业
+  points:
+    - title: 一个账户，管所有门店
+      body: 所有地点共用一个账户、一位调度员，每个地址都有施工记录。
+    - title: 夜间和周末班组
+      body: 高压水射流清洗、防回流检测和维修都可以安排在夜里，不用为了修水管停业。
+    - title: 30 天账期
+      body: 发票附采购单号、照片和技师备注，方便您的财务团队归档。
+    - title: 预防性维护
+      body: 隔油管道清洗、防回流认证和热水器保养，我们按日程表替您安排。
+  phone: (303) 555-0177
+  phoneHref: tel:+13035550177
+
+# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
+# booking:
+#   url: https://…
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/

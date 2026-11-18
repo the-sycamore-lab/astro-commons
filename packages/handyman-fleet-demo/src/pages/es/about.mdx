@@ -1,0 +1,34 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-fleet/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("es");
+
+<AboutLayout
+  title="Nosotros"
+  heading={`Despachando en Denver desde ${company.founded}`}
+  intro={`${years} años, ${company.stats.technicians} plomeros con licencia y un despacho que contesta a cualquier hora.`}
+  description={`${company.legalName}: plomeros de Denver para casas y negocios desde ${company.founded}.`}
+  photoAlt="La flota de Northgate alineada frente al almacén de Globeville"
+  photoBrief="La flota a las 6:45am, camiones alineados frente al almacén antes del despacho"
+  storyTitle="Dos camiones, y luego un tablero de despacho"
+>
+
+Dana Okafor fundó {company.name} en {company.founded} con dos camiones y un local alquilado en Globeville. La primera contratación no fue un plomero: fue un despachador, para que cada llamada tuviera respuesta mientras los dos camiones estaban fuera.
+
+Ese tablero creció hasta convertirse en el despacho que hoy asigna a {company.stats.technicians} plomeros con licencia por toda el área metropolitana. Cada plomero es empleado de Northgate, formado en nuestro propio taller, en un camión equipado para los trabajos que probablemente le toquen ese día.
+
+Después llegó el trabajo comercial: restaurantes, administradores de propiedades y asociaciones de propietarios que necesitaban la plomería fuera de horario. Hoy es un tercio de lo que hacemos, con su propio despacho y su propio número.
+
+</AboutLayout>

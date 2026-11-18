@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="预约水管工"
+  heading="预约到达时段"
+  intro="在下面选一个时段，调度中心 15 分钟内确认。紧急情况请直接来电：值班工程车一小时内出发。"
+  bookingTitle="您的预约"
+  description={`在线预约水管工，或拨打调度电话 ${company.contact.phone}。`}
+/>

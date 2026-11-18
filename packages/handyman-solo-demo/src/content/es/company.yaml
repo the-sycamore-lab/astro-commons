@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-solo.
+
+name: Dana Reyes Plumbing
+legalName: Dana Reyes Plumbing LLC
+tagline: Una plomera con licencia en Tucson que trabaja sola
+description: Dana Reyes es una plomera con licencia en Tucson que trabaja sola. Fugas, desagües, calentadores de agua, suavizadores y pruebas de contraflujo, con precios habituales por adelantado. Escríbale primero.
+founded: 2017
+businessType: Plumber
+logo:
+  text: Dana Reyes
+  mark: DR
+
+owner:
+  name: Dana Reyes
+  role: Plomera con licencia, y la única aquí
+  # portrait: /images/dana.jpg
+  bio: Crecí en Barrio Viejo, hice mi aprendizaje con una empresa comercial del lado sur y me independicé en 2017 porque quería ser yo quien le explicara el trabajo. Lo sigo siendo. Cada llamada, presupuesto y reparación es mía.
+  credentials:
+    - Contratista de plomería con licencia del Arizona ROC, CR-37
+    - Plomera oficial desde 2011
+    - Probadora certificada de dispositivos de contraflujo (lista de Tucson Water)
+    - Capacitación de fábrica para calentadores sin tanque Rinnai y Navien
+  signature: Dana
+
+availability:
+  note: Tengo citas disponibles a unos 4 días.
+  updated: 14 de nov.
+
+contact:
+  phone: (520) 555-0147
+  phoneHref: tel:+15205550147
+  sms: sms:+15205550147
+  email: dana@danareyesplumbing.example
+  address:
+    city: Tucson
+    region: AZ
+    postalCode: "85719"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=Tucson,+AZ&output=embed
+
+hours:
+  - days: Lun–Jue
+    time: 7 a. m.–4 p. m.
+  - days: Vie
+    time: 7 a. m.–mediodía
+  - days: Sáb–Dom
+    time: Descanso. Leo los mensajes el lunes en la mañana.
+
+credentials:
+  license: "AZ ROC #312845"
+  insured: Asegurada, $1M de responsabilidad civil general
+  bonded: true
+
+stats:
+  rating: 5
+  reviewCount: 214
+  reviewSource: Google
+
+guarantees:
+  - title: Un precio fijo antes de empezar
+    body: Se lo mando por mensaje o se lo dejo por escrito. Una vez que dice que sí, no cambia, aunque el trabajo me tome más tiempo.
+  - title: Mi trabajo tiene garantía de un año
+    body: Si algo que reparé falla en los primeros doce meses, vuelvo y lo arreglo otra vez sin costo.
+  - title: Lo dejo más limpio de como lo encontré
+    body: Lona en el piso, zapatos cubiertos y las piezas viejas se van conmigo.
+  - title: Le digo cuando no me necesita
+    body: Si es un arreglo de cinco minutos que puede hacer usted, se lo explico paso a paso por mensaje.
+
+social:
+  google: https://g.page/

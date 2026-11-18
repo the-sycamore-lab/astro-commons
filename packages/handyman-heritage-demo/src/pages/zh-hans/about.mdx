@@ -1,0 +1,34 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-heritage/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("zh-hans");
+
+<AboutLayout
+  title="我们的故事"
+  heading={`自 ${company.founded} 年起，三代 Brandt 人`}
+  intro={`在 Kinnickinnic Avenue 扎根 ${years} 年，${company.stats.technicians} 名持证水管工，每辆卡车上都是同一个家族的名字。`}
+  description={`${company.legalName}：自 ${company.founded} 年起的 Milwaukee 家族水管公司。`}
+  photoAlt="1962 年，Walter Brandt 站在第一辆卡车旁"
+  photoBrief="Walter Brandt 和第一辆印字卡车在店门外的老照片"
+  storyTitle="一辆卡车，门上一个名字"
+>
+
+{company.founded} 年，Walter Brandt 以 Brandt Plumbing 的名字创办了 {company.name}：一辆卡车，Kinnickinnic Avenue 上的一间店面，车门上的名字是街尾一位招牌画师漆上去的。他开工前总会先把价格告诉每位客户，电话也是自己接，白天在店里，晚上在家里。
+
+1989 年，他的儿子 Frank 接手，增加了锅炉和供暖业务，电话号码一直没换。等到女儿 Nora 和 Kate 都考取了高级水管技师执照，他请人重新漆了招牌：Brandt & Daughters。
+
+如今由 Nora 和 Kate 经营这家店，工资单上有九名持证水管工，Frank 大多数早上还会带着咖啡和意见来店里坐坐。每单活儿开账单前，两姐妹中总有一个会亲自过目，下班后的电话也仍然转到她们其中一人的家里。
+
+</AboutLayout>

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a trade-neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-corp.
+hero:
+  form:
+    title: ਪਲੰਬਿੰਗ ਦਾ ਸਹੀ ਕੰਮ, ਪਹਿਲਾਂ ਦੱਸੀ ਕੀਮਤ, ਅੱਜ ਹੀ ਪੂਰਾ।
+    requestTitle: ਪਲੰਬਰ ਲਈ ਬੇਨਤੀ ਕਰੋ
+  livery:
+    title: ਲੀਕ, ਰੁਕਾਵਟ ਜਾਂ ਗਰਮ ਪਾਣੀ ਨਹੀਂ? ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ ਅੱਜ ਹੀ ਤੁਹਾਡੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ਪਹੁੰਚ ਸਕਦਾ ਹੈ।
+  picker:
+    title: ਸਾਨੂੰ ਦੱਸੋ ਕੀ ਖ਼ਰਾਬ ਹੈ। ਅਸੀਂ ਸਹੀ ਪਲੰਬਰ ਭੇਜਾਂਗੇ।
+    photoAlt: ਗਾਹਕ ਦੇ ਦਰਵਾਜ਼ੇ ’ਤੇ Fairwater Plumbing ਦਾ ਪਲੰਬਰ
+cta:
+  emergency:
+    title: ਪਾਣੀ ਉੱਥੇ ਹੈ ਜਿੱਥੇ ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ? ਹੁਣੇ ਕਾਲ ਕਰੋ।
+  split:
+    emergencyBody: ਪਾਈਪ ਫਟ ਗਈ, ਸੀਵਰ ਦਾ ਪਾਣੀ ਵਾਪਸ ਆ ਰਿਹਾ ਹੈ ਜਾਂ ਪਾਣੀ ਬਿਲਕੁਲ ਨਹੀਂ।
+    bookBody: ਆਪਣੀ ਸਹੂਲਤ ਦਾ ਸਮਾਂ ਚੁਣੋ। ਅਸੀਂ ਟੈਕਸਟ ਰਾਹੀਂ ਪੁਸ਼ਟੀ ਕਰਾਂਗੇ ਅਤੇ ਪਹੁੰਚਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਡੇ ਪਲੰਬਰ ਦੀ ਫ਼ੋਟੋ ਭੇਜਾਂਗੇ।
+staff: ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ
+areas:
+  title: Columbus ਅਤੇ ਆਸ-ਪਾਸ ਦੇ ਪਲੰਬਰ
+guarantees:
+  intro: ਹਰ ਕੰਮ, ਹਰ ਪਲੰਬਰ। ਜੇ ਅਸੀਂ ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵਾਅਦਾ ਨਾ ਨਿਭਾਈਏ, ਤਾਂ ਸਾਨੂੰ ਦੱਸੋ ਅਤੇ ਅਸੀਂ ਇਸ ਨੂੰ ਠੀਕ ਕਰਾਂਗੇ।
+  photoAlt: ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪਲੰਬਰ ਬਚਾਅ ਵਾਲੀ ਚਾਦਰ ਵਿਛਾਉਂਦਾ ਹੋਇਆ
+  photoBrief: ਜੁੱਤੀਆਂ ’ਤੇ ਕਵਰ ਪਾਈ ਪਲੰਬਰ ਰਸੋਈ ਵਿੱਚ ਚਾਦਰ ਵਿਛਾਉਂਦਾ ਹੋਇਆ
+membership:
+  body: ਛੋਟੀਆਂ ਸਮੱਸਿਆਵਾਂ ਨੂੰ ਪਾਣੀ ਨਾਲ ਭਰੇ ਬੇਸਮੈਂਟ ਵਿੱਚ ਬਦਲਣ ਤੋਂ ਪਹਿਲਾਂ ਫੜੋ। ਸਾਲ ਵਿੱਚ ਇੱਕ ਫੇਰੀ, ਅਤੇ ਜਦੋਂ ਵੀ ਕੁਝ ਖ਼ਰਾਬ ਹੋਵੇ, ਤੁਹਾਨੂੰ ਕਤਾਰ ਵਿੱਚ ਉਡੀਕ ਨਹੀਂ ਕਰਨੀ ਪੈਂਦੀ।
+process:
+  steps:
+    - title: ਕਾਲ ਕਰੋ ਜਾਂ ਆਨਲਾਈਨ ਬੁੱਕ ਕਰੋ
+      body: ਫ਼ੋਨ ਅਸਲੀ ਇਨਸਾਨ ਚੁੱਕਦਾ ਹੈ। ਅਸੀਂ ਤੁਹਾਨੂੰ ਪਹੁੰਚਣ ਦਾ ਦੋ ਘੰਟਿਆਂ ਦਾ ਸਮਾਂ ਦਿੰਦੇ ਹਾਂ।
+    - title: ਰਸਤੇ ਵਿੱਚ ਹੋਣ ’ਤੇ ਅਸੀਂ ਟੈਕਸਟ ਕਰਦੇ ਹਾਂ
+      body: ਤੁਹਾਡੇ ਪਲੰਬਰ ਦੇ ਨਾਮ ਅਤੇ ਫ਼ੋਟੋ ਨਾਲ, ਤਾਂ ਜੋ ਤੁਹਾਨੂੰ ਪਤਾ ਹੋਵੇ ਕਿ ਦਰਵਾਜ਼ੇ ’ਤੇ ਕੌਣ ਹੈ।
+    - title: ਤੁਸੀਂ ਕੀਮਤ ਮਨਜ਼ੂਰ ਕਰਦੇ ਹੋ
+      body: ਤੁਹਾਡਾ ਪਲੰਬਰ ਸਮੱਸਿਆ ਦੀ ਜਾਂਚ ਕਰਕੇ ਤੁਹਾਨੂੰ ਤੈਅ ਕੀਮਤਾਂ ਵਾਲੇ ਵਿਕਲਪ ਦਿਖਾਉਂਦਾ ਹੈ।
+    - title: ਠੀਕ, ਸਾਫ਼, ਗਰੰਟੀ ਨਾਲ
+      body: ਅਸੀਂ ਮੁਰੰਮਤ ਦੀ ਜਾਂਚ ਕਰਦੇ ਹਾਂ, ਸਫ਼ਾਈ ਕਰਦੇ ਹਾਂ, ਅਤੇ ਦੋ ਸਾਲ ਦੀ ਵਾਰੰਟੀ ਦਿੰਦੇ ਹਾਂ।
+services:
+  categoriesTitle: ਪਲੰਬਿੰਗ ਸੇਵਾਵਾਂ

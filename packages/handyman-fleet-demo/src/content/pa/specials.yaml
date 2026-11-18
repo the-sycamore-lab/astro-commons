@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: s1
+  amount: $75 ਛੋਟ
+  title: $350 ਤੋਂ ਵੱਧ ਦੀ ਕਿਸੇ ਵੀ ਮੁਰੰਮਤ ’ਤੇ
+  details: ਬੁਕਿੰਗ ਵੇਲੇ ਦੱਸੋ। ਹਰ ਵਿਜ਼ਿਟ ’ਤੇ ਇੱਕ, ਹੋਰ ਪੇਸ਼ਕਸ਼ਾਂ ਨਾਲ ਨਹੀਂ।
+  expires: 31 ਦਸੰਬਰ 2026
+
+- id: s2
+  amount: $250 ਛੋਟ
+  title: ਟੈਂਕ ਜਾਂ ਟੈਂਕਲੈੱਸ ਵਾਟਰ ਹੀਟਰ
+  details: Northgate ਵੱਲੋਂ ਲਗਾਇਆ, ਪਰਮਿਟ ਅਤੇ ਪੁਰਾਣਾ ਸਾਮਾਨ ਚੁੱਕਣ ਸਮੇਤ।
+  expires: 31 ਜਨਵਰੀ 2027
+
+- id: s3
+  amount: $99
+  title: ਮੇਨ ਲਾਈਨ ਡਰੇਨ ਸਫ਼ਾਈ
+  details: ਇੱਕ ਪਹੁੰਚਯੋਗ ਕਲੀਨ-ਆਊਟ। ਕੈਮਰਾ ਜਾਂਚ ਵੱਖਰੇ ਤੌਰ ’ਤੇ ਉਪਲਬਧ।
+  expires: 31 ਦਸੰਬਰ 2026
+
+- id: s4
+  amount: ਮੁਫ਼ਤ
+  title: ਕਿਸੇ ਵੀ ਸੀਵਰ ਮੁਰੰਮਤ ਨਾਲ ਸੀਵਰ ਕੈਮਰਾ ਜਾਂਚ
+  details: ਫ਼ੁਟੇਜ ਅਤੇ ਲਿਖਤੀ ਰਿਪੋਰਟ, ਤੁਹਾਡੇ ਕੋਲ ਰੱਖਣ ਲਈ।

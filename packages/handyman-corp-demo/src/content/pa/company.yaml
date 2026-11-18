@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-corp.
+
+name: Fairwater Plumbing
+legalName: Fairwater Plumbing Co.
+tagline: 1987 ਤੋਂ Columbus ਦੀ ਸੇਵਾ ਕਰ ਰਹੇ ਪਰਿਵਾਰਕ ਪਲੰਬਰ
+description: ਲੀਕ, ਡਰੇਨ, ਵਾਟਰ ਹੀਟਰ ਅਤੇ ਪਾਈਪਾਂ ਬਦਲਣ ਲਈ Columbus ਦੇ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ। ਪਹਿਲਾਂ ਦੱਸੀ ਕੀਮਤ, ਉਸੇ ਦਿਨ ਸੇਵਾ ਅਤੇ 24/7 ਐਮਰਜੈਂਸੀ ਕਾਲਾਂ।
+founded: 1987
+businessType: Plumber
+logo:
+  text: Fairwater
+  mark: FW
+
+contact:
+  phone: (614) 555-0142
+  phoneHref: tel:+16145550142
+  sms: sms:+16145550142
+  email: service@fairwaterplumbing.example
+  # whatsapp: https://wa.me/16145550142
+  address:
+    street: 2180 Harmon Ave
+    city: Columbus
+    region: OH
+    postalCode: "43223"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=Columbus,+OH&output=embed
+
+hours:
+  - days: ਸੋਮ–ਸ਼ੁੱਕਰ
+    time: ਸਵੇਰੇ 7–ਸ਼ਾਮ 7
+  - days: ਸ਼ਨੀ
+    time: ਸਵੇਰੇ 8–ਸ਼ਾਮ 4
+  - days: ਐਤ
+    time: ਸਿਰਫ਼ ਐਮਰਜੈਂਸੀ ਕਾਲਾਂ
+
+emergency:
+  enabled: true
+  label: 24/7 ਐਮਰਜੈਂਸੀ ਸੇਵਾ
+  note: ਦਿਨ ਹੋਵੇ ਜਾਂ ਰਾਤ, ਫ਼ੋਨ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ ਹੀ ਚੁੱਕਦਾ ਹੈ।
+
+credentials:
+  license: "OH ਲਾਇਸੈਂਸ #PL.48213"
+  insured: ਪੂਰਾ ਬੀਮਾ, $2M ਦੇਣਦਾਰੀ ਕਵਰ
+  bonded: true
+
+stats:
+  rating: 4.9
+  reviewCount: 1840
+  reviewSource: Google
+  jobsCompleted: 62,000+
+  technicians: 34
+
+guarantees:
+  - title: ਕੰਮ ਤੋਂ ਪਹਿਲਾਂ ਕੀਮਤ
+    body: ਕੋਈ ਵੀ ਕੰਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਲਿਖਤੀ, ਤੈਅ ਕੀਮਤ ਮਨਜ਼ੂਰ ਕਰਦੇ ਹੋ। ਘੰਟਿਆਂ ਦੇ ਹਿਸਾਬ ਨਾਲ ਕੋਈ ਬਿੱਲ ਨਹੀਂ।
+  - title: ਕੰਮ ’ਤੇ 2 ਸਾਲ ਦੀ ਵਾਰੰਟੀ
+    body: ਜੇ ਸਾਡੀ ਮੁਰੰਮਤ ਦੋ ਸਾਲਾਂ ਵਿੱਚ ਖ਼ਰਾਬ ਹੋ ਜਾਵੇ, ਤਾਂ ਅਸੀਂ ਵਾਪਸ ਆ ਕੇ ਮੁਫ਼ਤ ਠੀਕ ਕਰਦੇ ਹਾਂ।
+  - title: ਸਮੇਂ ਸਿਰ, ਨਹੀਂ ਤਾਂ $50 ਦੀ ਛੋਟ
+    body: ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੋ ਘੰਟਿਆਂ ਦਾ ਸਮਾਂ ਦਿੰਦੇ ਹਾਂ ਅਤੇ ਰਸਤੇ ਵਿੱਚ ਹੋਣ ’ਤੇ ਕਾਲ ਕਰਦੇ ਹਾਂ।
+  - title: ਸਾਫ਼ ਘਰ ਦਾ ਵਾਅਦਾ
+    body: ਜੁੱਤੀਆਂ ’ਤੇ ਕਵਰ, ਫ਼ਰਸ਼ ’ਤੇ ਚਾਦਰਾਂ, ਅਤੇ ਪੁਰਾਣੇ ਪੁਰਜ਼ੇ ਅਸੀਂ ਨਾਲ ਲੈ ਜਾਂਦੇ ਹਾਂ।
+
+affiliations:
+  - BBB A+
+  - Angi Super Service
+  - PHCC Member
+  - Google Guaranteed
+
+financing:
+  enabled: true
+  headline: 0% APR ਤੋਂ ਸ਼ੁਰੂ ਕਿਸ਼ਤਾਂ
+  body: ਵਾਟਰ ਹੀਟਰ, ਨਵੀਆਂ ਪਾਈਪਾਂ ਜਾਂ ਸੀਵਰ ਲਾਈਨ ਦਾ ਖ਼ਰਚਾ 12–60 ਮਹੀਨਿਆਂ ਵਿੱਚ ਵੰਡੋ। ਮਿੰਟਾਂ ਵਿੱਚ ਮਨਜ਼ੂਰੀ, ਜਾਂਚ ਕਰਨ ਨਾਲ ਤੁਹਾਡੇ ਕ੍ਰੈਡਿਟ ਸਕੋਰ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ।
+
+membership:
+  enabled: true
+  name: Fairwater Care Club
+  price: $14.95/ਮਹੀਨਾ
+  perks:
+    - ਹਰ ਸਾਲ ਪੂਰੇ ਘਰ ਦੀ ਪਲੰਬਿੰਗ ਜਾਂਚ
+    - ਹਰ ਸਾਲ ਵਾਟਰ ਹੀਟਰ ਦੀ ਫਲੱਸ਼ਿੰਗ
+    - ਸਾਰੀਆਂ ਮੁਰੰਮਤਾਂ ’ਤੇ 15% ਛੋਟ
+    - ਪਹਿਲ ਦੇ ਆਧਾਰ ’ਤੇ ਸਮਾਂ, ਕੋਈ ਓਵਰਟਾਈਮ ਫ਼ੀਸ ਨਹੀਂ
+    - ਸਰਵਿਸ ਕਾਲ ਫ਼ੀਸ ਮੁਆਫ਼
+
+# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
+# booking:
+#   url: https://…
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/

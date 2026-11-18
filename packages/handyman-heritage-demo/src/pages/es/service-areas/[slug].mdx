@@ -1,0 +1,27 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-heritage/server";
+import { getAreaPageStaticPaths } from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ServiceAreaLayout from "../../../layouts/service-area-layout.astro";
+
+export const getStaticPaths = () => getAreaPageStaticPaths("es");
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("es");
+
+<ServiceAreaLayout
+  title={`Plomero en ${props.area.name}, ${company.contact.address.region}`}
+  heading={`Plomero en ${props.area.name}`}
+  intro={`${company.name} lleva ${years} años al servicio de los propietarios de ${props.area.name}. Precios por escrito, dos años de garantía y un plomero de Brandt con licencia en cada visita.`}
+  description={`Plomeros con licencia en ${props.area.name}, condado de ${props.area.county}.`}
+  servicesTitle={`Servicios de plomería en ${props.area.name}`}
+/>

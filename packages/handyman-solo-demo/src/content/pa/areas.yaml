@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: tucson
+  name: ਕੇਂਦਰੀ Tucson
+  county: Pima
+  primary: true
+  zips:
+    - "85701"
+    - "85705"
+    - "85711"
+    - "85712"
+    - "85716"
+    - "85719"
+  blurb: Sam Hughes, Feldman’s, Barrio Viejo, Jefferson Park ਅਤੇ ਯੂਨੀਵਰਸਿਟੀ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਬਲਾਕ। ਮੇਰਾ ਜ਼ਿਆਦਾਤਰ ਹਫ਼ਤਾ ਇੱਥੇ ਹੀ ਲੰਘਦਾ ਹੈ, ਗੈਲਵੇਨਾਈਜ਼ਡ ਪਾਈਪਾਂ ਅਤੇ ਬਹੁਤ ਭਾਰੇ ਪਾਣੀ ਵਾਲੇ ਘਰਾਂ ਵਿੱਚ।
+
+- id: catalina-foothills
+  name: Catalina Foothills
+  county: Pima
+  zips:
+    - "85718"
+    - "85750"
+  blurb: ਲੰਬੀਆਂ ਪਾਈਪ ਲਾਈਨਾਂ, ਰੀਸਰਕੁਲੇਟਿੰਗ ਪੰਪ ਅਤੇ ਬਹੁਤ ਸਾਰੇ ਟੈਂਕ-ਰਹਿਤ ਹੀਟਰ। ਆਮ ਮਾਡਲਾਂ ਦੇ ਪੁਰਜ਼ੇ ਮੈਂ ਨਾਲ ਰੱਖਦੀ ਹਾਂ।
+
+- id: oro-valley
+  name: Oro Valley
+  county: Pima
+  zips:
+    - "85737"
+    - "85755"
+  blurb: ਨਵੇਂ ਘਰ, ਜ਼ਿਆਦਾਤਰ PEX ਪਾਈਪ, ਅਤੇ ਬਹੁਤ ਸਾਰੇ ਵਾਟਰ ਸਾਫ਼ਟਨਰ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਰਵਿਸ ਦੀ ਲੋੜ ਹੈ।
+
+- id: midtown-east
+  name: Midtown ਅਤੇ ਪੂਰਬੀ ਪਾਸਾ
+  county: Pima
+  zips:
+    - "85710"
+    - "85715"
+    - "85748"
+  blurb: ਸੱਠਵਿਆਂ ਅਤੇ ਸੱਤਰਵਿਆਂ ਦੇ ਇੱਕ-ਮੰਜ਼ਲਾ ਘਰ, ਫ਼ਰਸ਼ ਹੇਠਾਂ ਦੀਆਂ ਲੀਕਾਂ ਅਤੇ ਪੁਰਾਣੀਆਂ ਕਾਸਟ-ਆਇਰਨ ਡਰੇਨਾਂ।
+
+- id: south-tucson
+  name: South Tucson
+  county: Pima
+  zips:
+    - "85713"
+    - "85714"
+  blurb: ਜਿੱਥੇ ਮੈਂ ਕੰਮ ਸਿੱਖਿਆ। ਉਸ ਵੇਲੇ ਮਿਲੇ ਬਹੁਤ ਸਾਰੇ ਪਰਿਵਾਰ ਅੱਜ ਵੀ ਮੈਨੂੰ ਫ਼ੋਨ ਕਰਦੇ ਹਨ।

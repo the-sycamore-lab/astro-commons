@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# ਖ਼ਾਸ ਪੇਸ਼ਕਸ਼ਾਂ ਅਤੇ ਕੂਪਨ। ਹਰ ਐਂਟਰੀ ਦਾ ਇੱਕ ਵੱਖਰਾ `id` ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਫੀਲਡਾਂ ਦੀ ਜਾਣਕਾਰੀ:
+# @sycamore-lab/astro-handyman-heritage ਵਿੱਚ src/content/schemas.ts।
+
+- id: boiler-tuneup
+  amount: $129
+  title: ਪਤਝੜ ਦੀ ਬੋਇਲਰ ਟਿਊਨ-ਅੱਪ
+  details: ਠੰਢ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਸਫ਼ਾਈ, ਸੁਰੱਖਿਆ ਜਾਂਚ ਅਤੇ ਹਰ ਰੇਡੀਏਟਰ ਵਿੱਚੋਂ ਹਵਾ ਕੱਢਣਾ।
+  expires: 15 ਦਸੰਬਰ 2026
+
+- id: water-heater
+  amount: $150 ਦੀ ਛੋਟ
+  title: ਵਾਟਰ ਹੀਟਰ ਬਦਲਣਾ
+  details: ਟੈਂਕੀ ਵਾਲਾ ਜਾਂ ਟੈਂਕਲੈੱਸ, ਸਾਡੇ ਆਪਣੇ ਪਲੰਬਰਾਂ ਵੱਲੋਂ ਲਗਾਇਆ, ਪੁਰਾਣੀ ਟੈਂਕੀ ਅਸੀਂ ਲੈ ਜਾਂਦੇ ਹਾਂ।
+  expires: 31 ਦਸੰਬਰ 2026
+
+- id: neighbors
+  amount: 10% ਛੋਟ
+  title: ਬਜ਼ੁਰਗਾਂ ਅਤੇ ਸਾਬਕਾ ਫ਼ੌਜੀਆਂ ਲਈ
+  details: ਹਰ ਰੋਜ਼, ਕਿਸੇ ਵੀ ਮੁਰੰਮਤ ’ਤੇ। ਫ਼ੋਨ ਕਰਨ ਵੇਲੇ ਬੱਸ ਦੱਸ ਦਿਓ।

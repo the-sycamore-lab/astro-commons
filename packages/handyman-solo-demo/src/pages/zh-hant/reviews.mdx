@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import ReviewsLayout from "../../layouts/reviews-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ReviewsLayout
+  title="評價"
+  description={`${company.stats.reviewCount.toLocaleString("zh-hant")} 則評價，平均 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。`}
+  intro={`${company.stats.reviewCount.toLocaleString("zh-hant")} 則評價，平均 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。全部都在這裡，從最新的開始，一字未改。`}
+  sectionTitle="大家怎麼寫"
+/>

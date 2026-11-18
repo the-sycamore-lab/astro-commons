@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: f1
+  home: true
+  topic: 收费
+  question: 你们怎么收费？
+  answer: 上门费 $65，如果由我们施工就免收，之后每小时 $95。热水器冲洗这类常见活儿有固定价格。不管哪种，开工前都会先告诉您总价。
+
+- id: f2
+  home: true
+  topic: 预约
+  question: 最快什么时候能来？
+  answer: 大多数时候，一两天内就能上门。如果天花板在漏水，或者井水停了，请直接打电话，我们当天就到，晚上也可以。
+
+- id: f3
+  home: true
+  topic: 我们一家人
+  question: 到底会是谁上门？
+  answer: 我们自家人。我们不找分包。Ruth 帮您预约时，会告诉您谁会过去。
+
+- id: f4
+  home: true
+  topic: 服务项目
+  question: 水管以外的活儿也接吗？
+  answer: 接。Megan 和 Jordan 负责门、石膏板、瓷砖、扶手，还有其他慢慢攒下来的小维修。如果是好几天的大工程，我们会给您推荐信得过的装修公司。
+
+- id: f5
+  topic: 山区住宅
+  question: 山上的水井和小木屋也去吗？
+  answer: 去，最远到 Leicester、Fairview 和 Black Mountain。来电时请跟我们说说车道的情况，我们好开合适的车上去。
+
+- id: f6
+  topic: 保修
+  question: 修好了又坏怎么办？
+  answer: 我们的活儿保修一年。给我们打电话，我们免费上门修好。
+
+- id: f7
+  topic: 付款
+  question: 怎么付款？
+  answer: 完工后付现金、支票或刷卡都可以。除了需要专门订购的配件，我们不收预付款。

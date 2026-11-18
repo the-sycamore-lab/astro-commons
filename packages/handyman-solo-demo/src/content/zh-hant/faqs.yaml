@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: alone
+  home: true
+  topic: 關於我
+  question: 真的只有您一個人嗎？
+  answer: 是的。回簡訊、報價、施工、開帳單，都是我自己。如果某件工作需要兩個人，例如把熱水器搬上樓，我會帶一位信得過的幫手，並且事先告訴您。
+
+- id: soon
+  home: true
+  topic: 預約
+  question: 最快什麼時候能來？
+  answer: 目前大約可以預約四天後。如果正在漏水，還是請傳簡訊給我。我大多數的日子都會留一點時間給緊急狀況，如果真的去不了，我會告訴您可以找誰。
+
+- id: price
+  home: true
+  topic: 價格
+  question: 開工後價格會變嗎？
+  answer: 不會。開工前我會給您確定的價格。如果施工時發現其他問題，我會先停下來，讓您看看，由您決定。原本的價格維持不變。
+
+- id: trip
+  home: true
+  topic: 價格
+  question: 到府要收費嗎？
+  answer: 到府費是 $69，如果您決定施工，這筆錢會折抵工資。如果用簡訊就能解答，完全不收費。
+
+- id: emergencies
+  topic: 預約
+  question: 晚上的緊急狀況也接嗎？
+  answer: 不接，這點我想老實說。我的工作時間是週一到週五。晚上和週末請先關掉總水閥，再打給 24 小時的水電行。事後我很樂意幫您看看他們的施工。
+
+- id: payment
+  topic: 價格
+  question: 要怎麼付款？
+  answer: 完工後我會用簡訊傳帳單給您。您可以透過連結刷卡，也可以當場用支票或現金付款。

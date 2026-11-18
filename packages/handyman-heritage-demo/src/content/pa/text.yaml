@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# ਕਿੱਤੇ ’ਤੇ ਨਿਰਭਰ ਸ਼ਬਦਾਵਲੀ, ਅਤੇ ਇੰਟਰਫੇਸ ਦੀ ਸ਼ਬਦਾਵਲੀ ਵਿੱਚ ਕੋਈ ਵੀ ਤਬਦੀਲੀ
+# (ਲੇਬਲ, ਬਟਨ, ਸਿਰਲੇਖ)। ਹਰ ਕੁੰਜੀ ਦਾ ਇੱਕ ਆਮ ਡਿਫ਼ਾਲਟ ਹੈ ਅਤੇ ਇਸ ਨੂੰ ਛੱਡਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+# ਸ਼ਬਦਾਵਲੀ ਜਿਵੇਂ ਲਿਖੀ ਹੈ ਉਵੇਂ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਫੀਲਡਾਂ ਦੀ ਜਾਣਕਾਰੀ:
+# @sycamore-lab/astro-handyman-heritage ਵਿੱਚ src/content/text-schema.ts।
+hero:
+  seal:
+    title: ਟਰੱਕ ’ਤੇ ਸਾਡਾ ਨਾਮ ਲਿਖਿਆ ਹੈ, ਇਸ ਲਈ ਪਾਈਪਾਂ ਦਾ ਕੰਮ ਠੀਕ ਹੁੰਦਾ ਹੈ।
+  storefront:
+    title: 1962 ਤੋਂ Milwaukee ਦੇ ਪਲੰਬਰ। ਉਹੀ ਪਰਿਵਾਰ, ਉਹੀ ਫ਼ੋਨ ਨੰਬਰ।
+    photoAlt: Kinnickinnic Avenue ਉੱਤੇ Brandt & Daughters ਦੀ ਦੁਕਾਨ
+    photoBrief: Kinnickinnic Avenue ਵਾਲੀ ਦੁਕਾਨ ਦਾ ਸਾਹਮਣਾ, ਪੇਂਟ ਕੀਤੇ ਬੋਰਡ ਅਤੇ ਬਾਹਰ ਖੜ੍ਹੇ ਟਰੱਕ ਨਾਲ
+cta:
+  signboard:
+    title: ਪਾਣੀ ਉੱਥੇ ਹੈ ਜਿੱਥੇ ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ? ਦੁਕਾਨ ’ਤੇ ਫ਼ੋਨ ਕਰੋ।
+staff: ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ
+areas:
+  title: Milwaukee ਅਤੇ ਨੇੜਲੇ ਉਪਨਗਰਾਂ ਲਈ ਪਲੰਬਰ
+services:
+  title: ਅਸੀਂ ਕੀ ਠੀਕ ਕਰਦੇ ਹਾਂ, ਅਤੇ ਕਿੰਨੇ ਵਿੱਚ
+  ledgerTitle: ਪਲੰਬਿੰਗ ਅਤੇ ਹੀਟਿੰਗ, ਕਿੱਤੇ ਅਨੁਸਾਰ
+guarantee:
+  intro: ਤਿੰਨ ਪੀੜ੍ਹੀਆਂ ਨੇ ਇਸ ਕੰਮ ’ਤੇ Brandt ਦਾ ਨਾਮ ਲਗਾਇਆ ਹੈ। ਜੇ ਇਹ ਨਾ ਟਿਕੇ, ਤਾਂ ਸਾਨੂੰ ਫ਼ੋਨ ਕਰੋ, ਅਸੀਂ ਵਾਪਸ ਆ ਕੇ ਇਸ ਨੂੰ ਠੀਕ ਕਰਾਂਗੇ।
+team:
+  title: Brandt ਪਰਿਵਾਰ ਅਤੇ ਟੀਮ

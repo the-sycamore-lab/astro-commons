@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: f1
+  home: true
+  topic: 预约
+  question: 到达时段是怎么安排的？
+  answer: 预约时您选一个两到四小时的时段。调度中心在 15 分钟内确认；技师出发时，您会收到一条短信，附技师的姓名、照片和实时到达预估。
+
+- id: f2
+  home: true
+  topic: 价格
+  question: 你们按小时收费吗？
+  answer: 不按小时。诊断之后，技师会在平板上给您几个书面的一口价方案。您选定一个再开工，即使工期拖长，价格也不变。
+
+- id: f3
+  home: true
+  topic: 价格
+  question: 派车要收费吗？
+  answer: 上门费 $89，如果您决定维修就免收。Priority Plan 会员永远不收。
+
+- id: f4
+  home: true
+  topic: 商业
+  question: 能在我们下班后上门施工吗？
+  answer: 可以。商业客户可以预约夜间和周末的定期工程，价格不变，您不用停业。紧急来电全天候由值班班组处理。
+
+- id: f5
+  topic: 预约
+  question: 如果你们迟到怎么办？
+  answer: 如果我们超出时段才到、又没有提前发短信通知，账单直接减 $75。这种情况很少发生。
+
+- id: f6
+  topic: 质保
+  question: 你们提供什么质保？
+  answer: 施工质保三年，配件和设备另有厂家保修。我们修过的地方再出问题，免费修好。
+
+- id: f7
+  topic: 商业
+  question: 可以挂账吗？
+  answer: 通过审核的商业客户享受 30 天账期，每张发票都附采购单号、照片和备注。
+
+- id: f8
+  topic: 价格
+  question: 可以分期付款吗？
+  answer: 可以，适用于热水器、排污管和全屋换管等较大的工程。方案从 12 个月 0% 年利率到 60 个月不等，需通过信用审核。

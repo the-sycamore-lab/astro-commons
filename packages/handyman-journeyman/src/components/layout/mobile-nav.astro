@@ -1,7 +1,8 @@
 ---
 /**
- * Small-screen menu. Uses <details> so it works without JavaScript. Set `cells`
- * when the header's NavLinks has it, so the menu hides where the links show.
+ * Small-screen menu, with the language links the header leaves out at this
+ * size. Uses <details> so it works without JavaScript. Set `cells` when the
+ * header's NavLinks has it, so the menu hides where the links show.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -10,7 +11,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { Icon } from "../ui";
+import { Icon, LanguageSwitcher } from "../ui";
 import { getNav } from "./nav";
 
 interface Props {
@@ -51,6 +52,9 @@ const hiddenFrom = cells ? "lg:hidden" : "xl:hidden";
         <a href={contact.phoneHref} class="btn w-full btn-primary">
           <Icon name="phone" size={18} /> {callLabel}
         </a>
+      </li>
+      <li>
+        <LanguageSwitcher class="pb-3" />
       </li>
     </ul>
   </div>

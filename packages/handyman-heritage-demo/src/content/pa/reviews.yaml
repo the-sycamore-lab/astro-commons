@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# ਗਾਹਕਾਂ ਦੀਆਂ ਸਮੀਖਿਆਵਾਂ। ਹਰ ਐਂਟਰੀ ਦਾ ਇੱਕ ਵੱਖਰਾ `id` ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਫੀਲਡਾਂ ਦੀ ਜਾਣਕਾਰੀ:
+# @sycamore-lab/astro-handyman-heritage ਵਿੱਚ src/content/schemas.ts।
+
+- id: r1
+  author: Marianne K.
+  location: Bay View
+  rating: 5
+  source: Google
+  date: 2026-10-02
+  service: ਬੋਇਲਰ
+  featured: true
+  body: Frank Brandt ਨੇ 1985 ਵਿੱਚ ਮੇਰੇ ਮਾਪਿਆਂ ਦਾ ਬੋਇਲਰ ਠੀਕ ਕੀਤਾ ਸੀ। ਪਿਛਲੇ ਮਹੀਨੇ ਉਨ੍ਹਾਂ ਦੀ ਧੀ Kate ਨੇ ਉਸੇ ਘਰ ਵਿੱਚ ਮੇਰਾ ਬੋਇਲਰ ਠੀਕ ਕੀਤਾ। ਬੇਸਮੈਂਟ ਤੱਕ ਪਹੁੰਚਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਉਸ ਨੂੰ ਰੇਡੀਏਟਰ ਜ਼ੁਬਾਨੀ ਯਾਦ ਸਨ।
+
+- id: r2
+  author: Tom & Alicia R.
+  location: Wauwatosa
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  service: ਸੀਵਰ ਲੇਟਰਲ
+  featured: true
+  body: Nora ਨੇ ਸਾਨੂੰ ਸਾਡੀ ਮਿੱਟੀ ਦੀ ਸੀਵਰ ਪਾਈਪ ਦੀ ਕੈਮਰਾ ਵੀਡੀਓ ਦਿਖਾਈ, ਤਿੰਨ ਲਿਖਤੀ ਵਿਕਲਪ ਦਿੱਤੇ ਅਤੇ ਸਭ ਤੋਂ ਮਹਿੰਗੇ ਲਈ ਜ਼ੋਰ ਨਹੀਂ ਪਾਇਆ। ਉਨ੍ਹਾਂ ਨੇ ਵਿਹੜੇ ਨੂੰ ਹੱਥ ਲਾਏ ਬਿਨਾਂ ਇੱਕ ਦਿਨ ਵਿੱਚ ਲਾਈਨਿੰਗ ਕਰ ਦਿੱਤੀ।
+
+- id: r3
+  author: Darnell W.
+  location: Milwaukee
+  rating: 5
+  source: Google
+  date: 2026-08-21
+  service: ਸਿੱਕੇ ਦੀ ਸਰਵਿਸ ਲਾਈਨ
+  featured: true
+  body: ਉਨ੍ਹਾਂ ਨੇ ਸਾਡੀ ਸਿੱਕੇ ਦੀ ਲਾਈਨ ਲਈ ਸ਼ਹਿਰ ਦੇ ਕਾਗ਼ਜ਼ ਆਪ ਸੰਭਾਲੇ ਅਤੇ ਤਿੰਨ ਵਜੇ ਤੱਕ ਨਵੀਂ ਲਾਈਨ ਪਾ ਦਿੱਤੀ। ਟੀਮ ਨੇ ਫੁੱਟਪਾਥ ਵੀ ਸਾਫ਼ ਕਰ ਦਿੱਤਾ।
+
+- id: r4
+  author: Gretchen S.
+  location: Shorewood
+  rating: 5
+  source: Yelp
+  date: 2026-07-30
+  service: ਵਾਟਰ ਹੀਟਰ
+  featured: true
+  body: ਸ਼ਨੀਵਾਰ ਨੂੰ ਵਾਟਰ ਹੀਟਰ ਬੰਦ ਹੋ ਗਿਆ। Deb ਨੇ ਦੂਜੀ ਘੰਟੀ ’ਤੇ ਫ਼ੋਨ ਚੁੱਕਿਆ ਅਤੇ ਰਾਤ ਦੇ ਖਾਣੇ ਤੱਕ Luis ਨੇ ਨਵੀਂ ਟੈਂਕੀ ਲਾ ਦਿੱਤੀ।
+
+- id: r5
+  author: Pete V.
+  location: Cudahy
+  rating: 4
+  source: Google
+  date: 2026-06-18
+  service: ਨਾਲੀ ਦੀ ਸਫ਼ਾਈ
+  body: ਮੈਨੂੰ ਮਿਲੀ ਸਭ ਤੋਂ ਸਸਤੀ ਕੀਮਤ ਨਹੀਂ ਸੀ, ਪਰ ਸਿਰਫ਼ ਇਨ੍ਹਾਂ ਨੇ ਹੀ ਸਮਝਾਇਆ ਕਿ ਫ਼ਰਸ਼ ਦੀ ਨਾਲੀ ਵਾਰ-ਵਾਰ ਕਿਉਂ ਭਰ ਜਾਂਦੀ ਸੀ। ਉਸ ਤੋਂ ਬਾਅਦ ਫਿਰ ਨਹੀਂ ਭਰੀ।
+
+- id: r6
+  author: Hannah L.
+  location: West Allis
+  rating: 5
+  source: Google
+  date: 2026-05-04
+  service: ਰੀਪਾਈਪਿੰਗ
+  body: ਅਸੀਂ ਘਰ ਵਿੱਚ ਰਹਿੰਦਿਆਂ ਹੀ 1924 ਦੇ ਬੰਗਲੇ ਦੀਆਂ ਸਾਰੀਆਂ ਪਾਈਪਾਂ ਬਦਲਵਾਈਆਂ। ਹਰ ਰਾਤ ਪਾਣੀ ਵਾਪਸ ਚਾਲੂ ਹੁੰਦਾ ਸੀ ਅਤੇ ਪੈਚ ਪੁਰਾਣੇ ਪਲਸਤਰ ਤੋਂ ਵੀ ਸਾਫ਼ ਸਨ।
+
+- id: r7
+  author: Robert J.
+  location: St. Francis
+  rating: 5
+  source: Facebook
+  date: 2026-03-11
+  service: ਲੀਕ ਦੀ ਮੁਰੰਮਤ
+  body: ਰਸੋਈ ਦੀ ਕੰਧ ਪਿੱਛੇ ਸੂਈ ਜਿੰਨਾ ਲੀਕ ਸਿਰਫ਼ ਇੱਕ ਛੋਟੇ ਸੁਰਾਖ਼ ਨਾਲ ਲੱਭ ਲਿਆ। ਵਾਜਬ ਕੀਮਤ, ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਲਿਖਤੀ।

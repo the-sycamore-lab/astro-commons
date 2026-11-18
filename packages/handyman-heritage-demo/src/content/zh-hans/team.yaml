@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# 团队成员。每条都需要唯一的 `id`。字段说明：
+# @sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
+
+- id: nora
+  name: Nora Brandt
+  role: 高级水管技师，合伙人
+  since: 2004
+  bio: Walter 的孙女。十四岁开始在店里扫地，现在每单排污管和换管的活儿都由她亲自报价。
+
+- id: kate
+  name: Kate Brandt
+  role: 高级水管技师，合伙人
+  since: 2007
+  bio: 负责供暖业务，带学徒。1920 年代的锅炉有问题，找她就对了。
+
+- id: frank
+  name: Frank Brandt
+  role: 第二代，半退休
+  since: 1974
+  bio: 大多数早上还会来店里，至今还记得 Bay View 哪些地下室最先进水。
+
+- id: luis
+  name: Luis Ortega
+  role: 首席水管技工
+  since: 2011
+  bio: 专做热水器和铅制入户水管。他换过的 Milwaukee 排污管，比团队里任何人都多。
+
+- id: deb
+  name: Deb Kowalski
+  role: 办公室经理
+  since: 1998
+  bio: 二十五年来接电话的一直是她。她管着排班，记得每位客户的房子。
+
+- id: sam
+  name: Sam Brandt-Reyes
+  role: 学徒
+  since: 2024
+  bio: Kate 的儿子，州学徒计划第二年。也许就是第四代。

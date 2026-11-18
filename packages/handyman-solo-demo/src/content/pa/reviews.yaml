@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: r1
+  author: Marisol G.
+  location: Sam Hughes
+  rating: 5
+  source: Google
+  date: 2026-10-21
+  service: ਵਾਟਰ ਹੀਟਰ
+  featured: true
+  body: ਐਤਵਾਰ ਰਾਤ ਨੂੰ ਮੈਂ Dana ਨੂੰ ਸਾਡੇ ਵਾਟਰ ਹੀਟਰ ਹੇਠਾਂ ਖੜ੍ਹੇ ਪਾਣੀ ਦੀ ਫੋਟੋ ਭੇਜੀ। ਉਸ ਨੇ ਸੋਮਵਾਰ ਸਵੇਰੇ 7 ਵਜੇ ਕੀਮਤ ਦੀ ਰੇਂਜ ਦੱਸੀ, ਵੀਰਵਾਰ ਨੂੰ ਨਵਾਂ ਟੈਂਕ ਲੈ ਕੇ ਆਈ, ਅਤੇ ਬਿੱਲ ’ਤੇ ਉਹੀ ਰਕਮ ਸੀ ਜੋ ਉਸ ਨੇ ਦੱਸੀ ਸੀ। ਉਸ ਨੇ ਮੇਰੇ ਟੀਨੇਜਰ ਨੂੰ ਗੈਸ ਬੰਦ ਕਰਨ ਵਾਲਾ ਵਾਲਵ ਵੀ ਦਿਖਾਇਆ, ਜੋ ਅੱਜ ਤੱਕ ਕਿਸੇ ਪਲੰਬਰ ਨੇ ਨਹੀਂ ਕੀਤਾ ਸੀ।
+
+- id: r2
+  author: Tom ਅਤੇ Bea A.
+  location: Catalina Foothills
+  rating: 5
+  source: Google
+  date: 2026-09-03
+  service: ਲੀਕ ਦੀ ਮੁਰੰਮਤ
+  featured: true
+  body: ਦੋ ਹੋਰ ਕੰਪਨੀਆਂ ਪੂਰੇ ਘਰ ਦੀਆਂ ਪਾਈਪਾਂ ਬਦਲਣਾ ਚਾਹੁੰਦੀਆਂ ਸਨ। Dana ਨੇ ਇੱਕ ਘੰਟਾ ਲਾ ਕੇ ਸ਼ਾਵਰ ਦੇ ਪਿੱਛੇ ਇੱਕੋ-ਇੱਕ ਖ਼ਰਾਬ ਜੋੜ ਲੱਭਿਆ, ਇੱਕ ਛੋਟੀ ਕਿਤਾਬ ਜਿੰਨੇ ਮੋਰੇ ਵਿੱਚੋਂ ਠੀਕ ਕੀਤਾ, ਅਤੇ ਦੱਸਿਆ ਕਿ ਬਾਕੀ ਪਾਈਪਾਂ ਅਜੇ ਸਾਲਾਂ ਚੱਲਣਗੀਆਂ। ਇਸੇ ਇਮਾਨਦਾਰੀ ਕਰਕੇ ਹੁਣ ਹਰ ਕੰਮ ਲਈ ਅਸੀਂ ਉਸੇ ਨੂੰ ਬੁਲਾਵਾਂਗੇ।
+
+- id: r3
+  author: Lupe R.
+  location: South Tucson
+  rating: 5
+  source: Google
+  date: 2026-07-15
+  service: ਡਰੇਨ ਦੀ ਸਫ਼ਾਈ
+  featured: true
+  body: ਉਹ ਮੇਰੀ ਮਾਂ ਦੇ ਘਰ ਨੂੰ ਦਸ ਸਾਲ ਪਹਿਲਾਂ ਤੋਂ ਜਾਣਦੀ ਸੀ, ਜਦੋਂ ਉਹ ਅਜੇ ਕੰਮ ਸਿੱਖ ਰਹੀ ਸੀ। ਰਸੋਈ ਦੀ ਲਾਈਨ ਖੋਲ੍ਹੀ, ਅੰਦਰ ਕੈਮਰਾ ਪਾਇਆ ਤਾਂ ਜੋ ਅਸੀਂ ਜੜ੍ਹਾਂ ਆਪ ਦੇਖ ਸਕੀਏ, ਅਤੇ ਕਿਸੇ ਚੀਜ਼ ਲਈ ਜ਼ੋਰ ਨਹੀਂ ਪਾਇਆ। ਨਰਮ, ਤੇਜ਼ ਅਤੇ ਸਾਫ਼-ਸੁਥਰੀ।
+
+- id: r4
+  author: Chris W.
+  location: Oro Valley
+  rating: 5
+  source: Google
+  date: 2026-05-28
+  service: ਵਾਟਰ ਸਾਫ਼ਟਨਰ
+  body: ਸਾਡੇ ਸਾਫ਼ਟਨਰ ਨੇ ਇੱਕ ਸਾਲ ਤੋਂ ਨਮਕ ਨਹੀਂ ਵਰਤਿਆ ਸੀ। Dana ਨੇ ਨਵੇਂ ਦੀ ਕੀਮਤ ਦੇ ਥੋੜ੍ਹੇ ਜਿਹੇ ਹਿੱਸੇ ਵਿੱਚ ਇਸ ਨੂੰ ਠੀਕ ਕਰ ਦਿੱਤਾ ਅਤੇ ਮੈਨੂੰ ਆਪ ਜਾਂਚਣਾ ਵੀ ਸਿਖਾ ਦਿੱਤਾ।
+
+- id: r5
+  author: Andrea N.
+  location: Jefferson Park
+  rating: 5
+  source: Yelp
+  date: 2026-03-12
+  service: ਬੈਕਫ਼ਲੋ ਟੈਸਟ
+  body: ਟੈਸਟ ਹੋ ਗਿਆ, ਨਤੀਜੇ ਦੁਪਹਿਰ ਦੇ ਖਾਣੇ ਤੋਂ ਪਹਿਲਾਂ ਸ਼ਹਿਰ ਕੋਲ ਦਰਜ ਅਤੇ ਮੇਰੀ ਈਮੇਲ ਵਿੱਚ। ਉਸੇ ਸਵੇਰ ਮੈਂ ਆਪਣੇ ਗੁਆਂਢੀ ਦੀ ਵੀ ਬੁਕਿੰਗ ਕਰਵਾ ਦਿੱਤੀ।
+
+- id: r6
+  author: Sam K.
+  location: Midtown
+  rating: 5
+  source: Google
+  date: 2026-01-30
+  service: ਗੈਸ ਲਾਈਨ
+  body: ਸਾਡੀ ਗਰਿੱਲ ਲਈ ਵਿਹੜੇ ਤੱਕ ਗੈਸ ਲਾਈਨ ਪਾਈ, ਪਰਮਿਟ ਸੰਭਾਲਿਆ, ਇੰਸਪੈਕਟਰ ਨੂੰ ਮਿਲੀ। ਪਹਿਲੇ ਮੈਸੇਜ ਤੋਂ ਹੀ ਕੀਮਤ ਬਾਰੇ ਸਾਫ਼।

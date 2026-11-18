@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per town or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: west-asheville
+  name: West Asheville
+  county: Buncombe
+  primary: true
+  zips:
+    - "28806"
+  blurb: 我们的店就在 Haywood Road 上，所以 West Asheville 的来电，一般一小时内就有人上门。
+
+- id: asheville
+  name: Asheville
+  county: Buncombe
+  zips:
+    - "28801"
+    - "28803"
+    - "28804"
+    - "28805"
+  blurb: 从 Montford 的老平房到 Kenilworth 的独栋住宅，这些街道底下的老镀锌管我们都很熟悉。
+
+- id: weaverville
+  name: Weaverville
+  county: Buncombe
+  zips:
+    - "28787"
+
+- id: woodfin
+  name: Woodfin
+  county: Buncombe
+  zips:
+    - "28804"
+
+- id: candler
+  name: Candler
+  county: Buncombe
+  zips:
+    - "28715"
+  blurb: 这一带很多人家用井水，大部分的车道 Dale 至少都开上去过一次。
+
+- id: leicester
+  name: Leicester
+  county: Buncombe
+  zips:
+    - "28748"
+
+- id: black-mountain
+  name: Black Mountain
+  county: Buncombe
+  zips:
+    - "28711"
+  blurb: 这里有很多冬天空置的小木屋和度假屋。我们会帮您做好防冻，大寒潮过后再去看看。
+
+- id: swannanoa
+  name: Swannanoa
+  county: Buncombe
+  zips:
+    - "28778"
+
+- id: fairview
+  name: Fairview
+  county: Buncombe
+  zips:
+    - "28730"
+
+- id: arden
+  name: Arden
+  county: Buncombe
+  zips:
+    - "28704"
+
+- id: fletcher
+  name: Fletcher
+  county: Henderson
+  zips:
+    - "28732"

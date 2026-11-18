@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="Lo que arreglamos"
+  intro="Primero la plomería, y luego las pequeñas reparaciones de la casa que se van acumulando. Precios claros, que le decimos antes de empezar."
+  description={`Todos los trabajos de plomería y reparación que hace ${company.name}, con sus precios habituales.`}
+  sectionTitle="Todo lo que hacemos"
+/>

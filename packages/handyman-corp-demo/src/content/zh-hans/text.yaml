@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a trade-neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-corp.
+hero:
+  form:
+    title: 水管活儿干得好，价格先说清，当天就完工。
+    requestTitle: 预约水管师傅
+  livery:
+    title: 漏水、堵塞或没热水？持证水管师傅今天就能上门。
+  picker:
+    title: 告诉我们出了什么问题，我们派合适的水管师傅过去。
+    photoAlt: Fairwater Plumbing 水管师傅站在客户家门口
+cta:
+  emergency:
+    title: 水漏到不该漏的地方？马上来电。
+  split:
+    emergencyBody: 水管爆裂、污水倒灌，或者完全停水。
+    bookBody: 选一个您方便的时间。我们会发短信确认，并在水管师傅到达前把他的照片发给您。
+staff: 持证水管师傅
+areas:
+  title: 服务 Columbus 及周边地区的水管师傅
+guarantees:
+  intro: 每一单活儿、每一位水管师傅都一样。如果哪一条我们没做到，请告诉我们，我们一定负责到底。
+  photoAlt: 水管师傅在开工前先铺好防护布
+  photoBrief: 穿着鞋套的水管师傅在厨房铺防护布
+membership:
+  body: 在小毛病变成地下室被淹之前就把它解决掉。每年一次上门检查，出问题时还能优先安排。
+process:
+  steps:
+    - title: 来电或在线预约
+      body: 真人接听电话。我们会给您一个两小时的上门时间段。
+    - title: 出发时发短信通知您
+      body: 附上水管师傅的姓名和照片，让您知道上门的是谁。
+    - title: 您确认价格
+      body: 水管师傅诊断问题后，会给出几种方案和一口价供您选择。
+    - title: 修好、打扫干净、提供质保
+      body: 我们会测试维修效果、清理现场，并提供两年质保。
+services:
+  categoriesTitle: 水管维修服务

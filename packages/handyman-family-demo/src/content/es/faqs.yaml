@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: f1
+  home: true
+  topic: Precios
+  question: ¿Cómo cobran?
+  answer: Una tarifa de visita de $65, que no se cobra si hacemos el trabajo, y luego $95 la hora. Para trabajos comunes, como el lavado de un calentador, tenemos precio fijo. En cualquier caso, le decimos el total antes de empezar.
+
+- id: f2
+  home: true
+  topic: Citas
+  question: ¿Qué tan pronto pueden venir?
+  answer: La mayoría de las semanas podemos llegar en uno o dos días. Si entra agua por el techo o su pozo dejó de funcionar, llame y vamos el mismo día, también por la tarde-noche.
+
+- id: f3
+  home: true
+  topic: La familia
+  question: ¿Quién va a venir de verdad?
+  answer: Uno de nosotros. No usamos subcontratistas. Ruth le dirá quién va cuando programe la visita.
+
+- id: f4
+  home: true
+  topic: Servicios
+  question: ¿Hacen trabajos que no son de plomería?
+  answer: Sí. Megan y Jordan se encargan de puertas, paneles de yeso, azulejos, barras de apoyo y las demás reparaciones pequeñas que se acumulan. Si es más de unos días de trabajo, le recomendamos un contratista de confianza.
+
+- id: f5
+  topic: Casas de montaña
+  question: ¿Trabajan en pozos y cabañas en la montaña?
+  answer: Sí, hasta Leicester, Fairview y Black Mountain. Cuéntenos cómo es el camino de entrada cuando llame, para llevar la camioneta adecuada.
+
+- id: f6
+  topic: Garantía
+  question: ¿Y si la reparación falla?
+  answer: Nuestro trabajo tiene garantía de un año. Llámenos y volvemos a arreglarlo sin costo.
+
+- id: f7
+  topic: Pago
+  question: ¿Cómo puedo pagar?
+  answer: En efectivo, cheque o tarjeta, al terminar el trabajo. No pedimos dinero por adelantado, salvo para piezas de pedido especial.

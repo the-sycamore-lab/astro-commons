@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import FaqLayout from "../../layouts/faq-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<FaqLayout
+  title="Preguntas que nos hacen"
+  description={`Precios, citas y quién va a su casa, respondido por ${company.name}.`}
+  sectionTitle="Precios, visitas y la familia"
+/>

@@ -1,0 +1,34 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-fleet/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("zh-hant");
+
+<AboutLayout
+  title="關於我們"
+  heading={`自 ${company.founded} 年起在 Denver 各地派工`}
+  intro={`${years} 年、${company.stats.technicians} 位持照水管師傅，以及一個全天候接聽的派工中心。`}
+  description={`${company.legalName}：自 ${company.founded} 年起服務住家與商家的 Denver 水管師傅。`}
+  photoAlt="Northgate 車隊在 Globeville 倉庫外排成一列"
+  photoBrief="清晨 6:45 的車隊，派工前工程車在倉庫外排成一列"
+  storyTitle="從兩輛工程車到一塊派工看板"
+>
+
+Dana Okafor 在 {company.founded} 年用兩輛工程車和 Globeville 一間租來的車位創立了 {company.name}。第一位員工不是水管師傅，而是一位調度員：這樣兩輛車都出勤時，每通電話還是有人接。
+
+那塊看板後來變成了今天的派工中心，調度 {company.stats.technicians} 位持照水管師傅跑遍整個都會區。每位師傅都是 Northgate 的正職員工，在我們自己的工坊受訓，開的工程車備好了當天最可能用到的零件。
+
+接著是商業工程：需要在打烊後施工的餐廳、物業管理公司和社區管委會。如今這占了我們業務的三分之一，有自己的派工專線和電話號碼。
+
+</AboutLayout>

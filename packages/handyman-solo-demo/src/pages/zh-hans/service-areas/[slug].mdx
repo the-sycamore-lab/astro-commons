@@ -1,0 +1,27 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-solo/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-solo/server";
+import { getAreaPageStaticPaths } from "@sycamore-lab/astro-handyman-solo/server";
+
+import ServiceAreaLayout from "../../../layouts/service-area-layout.astro";
+
+export const getStaticPaths = () => getAreaPageStaticPaths("zh-hans");
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("zh-hans");
+
+<ServiceAreaLayout
+  title={`${props.area.name}, ${company.contact.address.region} 水暖师傅`}
+  heading={`${props.area.name} 的水暖服务`}
+  intro={`我在 ${props.area.name} 已经干了 ${years} 年。每次都是同一个人，开工前就给您确定的价格。`}
+  description={`${company.owner.name}，在 ${props.area.county} County 的 ${props.area.name} 服务的持证水暖师傅。`}
+  servicesTitle={`我在 ${props.area.name} 修些什么`}
+/>

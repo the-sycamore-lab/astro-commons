@@ -5,6 +5,11 @@ import { defineConfig } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   site: "https://example-kowalski-repair.com",
+  // Each language's pages are in src/pages/<locale>/, its content in src/content/<locale>/.
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "es", "zh-hant", "zh-hans", "pa"],
+  },
   integrations: [
     handymanJourneyman({
       // Also registers the brand fonts (IBM Plex Sans and IBM Plex Mono).

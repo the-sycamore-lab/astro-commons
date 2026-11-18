@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import SpecialsLayout from "../../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="優惠與折價券"
+  intro="打電話到店裡時，請說明要使用的優惠。每次到府限用一項，不得與其他優惠合併使用。"
+  description={`${company.name} 目前的水電折價券與優惠。`}
+/>

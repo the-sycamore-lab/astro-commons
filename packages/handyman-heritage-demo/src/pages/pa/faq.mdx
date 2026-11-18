@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import FaqLayout from "../../layouts/faq-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<FaqLayout
+  title="ਅਕਸਰ ਪੁੱਛੇ ਜਾਣ ਵਾਲੇ ਸਵਾਲ"
+  description={`ਕੀਮਤਾਂ, ਸਮੇਂ ਅਤੇ ਵਾਰੰਟੀ ਬਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ, ${company.name} ਵੱਲੋਂ।`}
+  sectionTitle="ਕੀਮਤਾਂ, ਪੁਰਾਣੇ ਘਰ ਅਤੇ ਸਾਡੀ ਗਰੰਟੀ"
+/>

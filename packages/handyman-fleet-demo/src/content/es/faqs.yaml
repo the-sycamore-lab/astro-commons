@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Preguntas frecuentes. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-fleet.
+
+- id: f1
+  home: true
+  topic: Horarios
+  question: ¿Cómo funcionan las franjas de llegada?
+  answer: Usted elige una franja de dos a cuatro horas al reservar. El despacho la confirma en 15 minutos, y recibe un mensaje con el nombre, la foto y la hora de llegada estimada de su técnico cuando va en camino.
+
+- id: f2
+  home: true
+  topic: Precios
+  question: ¿Cobran por hora?
+  answer: No. Después del diagnóstico, su técnico le da opciones por escrito con precio fijo en una tableta. Usted aprueba una antes de empezar, y ese es el precio aunque el trabajo se alargue.
+
+- id: f3
+  home: true
+  topic: Precios
+  question: ¿Cobran por enviar un camión?
+  answer: La tarifa de despacho es de $89 y no se cobra si sigue adelante con la reparación. Los miembros del Priority Plan nunca la pagan.
+
+- id: f4
+  home: true
+  topic: Comercial
+  question: ¿Pueden trabajar fuera de horario en nuestro negocio?
+  answer: Sí. Las cuentas comerciales pueden reservar trabajos de noche y en fin de semana con las mismas tarifas para trabajos programados, para que no tenga que cerrar. Las emergencias van al equipo de guardia a cualquier hora.
+
+- id: f5
+  topic: Horarios
+  question: ¿Y si llegan tarde?
+  answer: Si llegamos después de su franja sin avisarle por mensaje, le descontamos $75 de la factura. No pasa a menudo.
+
+- id: f6
+  topic: Garantía
+  question: ¿Qué garantía ofrecen?
+  answer: Tres años en nuestra mano de obra, además de la garantía del fabricante en piezas y equipos. Si una reparación nuestra falla, la arreglamos gratis.
+
+- id: f7
+  topic: Comercial
+  question: ¿Ofrecen pago a plazo?
+  answer: Las cuentas comerciales aprobadas tienen facturación a 30 días, con número de orden de compra, fotos y notas en cada factura.
+
+- id: f8
+  topic: Precios
+  question: ¿Ofrecen financiamiento?
+  answer: Sí, para trabajos más grandes como calentadores de agua, líneas de alcantarillado y cambios de tubería. Los planes van de 12 meses al 0% APR hasta 60 meses, con crédito aprobado.

@@ -12,7 +12,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Offers.** Specials as claim tickets, with a promo bar.
 - **Branding.** Two themes, each with light and dark mode, and six slots of swappable section variants.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data with the founder, and a sitemap.
-- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English and Spanish wording is included, written in the first person.
+- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English, Spanish, Traditional Chinese (`zh-hant`), Simplified Chinese (`zh-hans`) and Punjabi (`pa`) wording is included, written in the first person.
 
 ## Install
 
@@ -194,10 +194,15 @@ After sending a ticket, the visitor is sent to the site's `/thanks` page, at the
 A site is English only until `i18n` is set in `astro.config.mjs`:
 
 ```js
-i18n: { defaultLocale: "en", locales: ["en", "es"] },
+i18n: {
+  defaultLocale: "en",
+  locales: ["en", "es", "zh-hant", "zh-hans", "pa"],
+},
 ```
 
-Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `text.yaml`, which falls back to the library's wording for that language. The build fails when a page is missing from a language.
+Locale tags are lowercase (`zh-hant`, not `zh-Hant`): Astro names the page folders as written but lowercases the links it builds. The library's wording is picked by tag, then by language, so `zh-tw` and `zh-hk` get Traditional Chinese, `zh`, `zh-cn` and `zh-sg` Simplified Chinese, and any language it doesn't ship gets English.
+
+Each language then has its own complete content folder (`src/content/es/`, `src/content/zh-hant/`, …) and its own page files (`src/pages/es/`, `src/pages/zh-hant/`, …). Nothing falls back to another language, apart from the wording in `text.yaml`, which falls back to the library's wording for that language. The build fails when a page is missing from a language.
 
 ## More
 

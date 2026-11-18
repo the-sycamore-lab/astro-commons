@@ -1,0 +1,27 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-heritage/server";
+import { getAreaPageStaticPaths } from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ServiceAreaLayout from "../../../layouts/service-area-layout.astro";
+
+export const getStaticPaths = () => getAreaPageStaticPaths("pa");
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("pa");
+
+<ServiceAreaLayout
+  title={`${props.area.name}, ${company.contact.address.region} ਵਿੱਚ ਪਲੰਬਰ`}
+  heading={`${props.area.name} ਵਿੱਚ ਪਲੰਬਰ`}
+  intro={`${company.name} ${years} ਸਾਲਾਂ ਤੋਂ ${props.area.name} ਦੇ ਘਰ-ਮਾਲਕਾਂ ਦੀ ਸੇਵਾ ਕਰ ਰਿਹਾ ਹੈ। ਲਿਖਤੀ ਕੀਮਤਾਂ, ਦੋ ਸਾਲ ਦੀ ਗਰੰਟੀ, ਅਤੇ ਹਰ ਕਾਲ ’ਤੇ Brandt ਦਾ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ।`}
+  description={`${props.area.name}, ${props.area.county} County ਵਿੱਚ ਸੇਵਾ ਦੇਣ ਵਾਲੇ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ।`}
+  servicesTitle={`${props.area.name} ਵਿੱਚ ਪਲੰਬਿੰਗ ਸੇਵਾਵਾਂ`}
+/>

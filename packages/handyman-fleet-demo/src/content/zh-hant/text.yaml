@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a trade-neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-fleet.
+hero:
+  booking:
+    title: 選一個到府時段，我們派持照水管師傅過去。
+  board:
+    title: 四十位水管師傅，一個派工中心，附近就有車。
+stats:
+  technicians: 在職持照水管師傅
+areas:
+  title: 服務範圍涵蓋整個 Denver 都會區
+cta:
+  dispatch:
+    title: 哪裡在漏水？派工中心現在就接聽。
+  lines:
+    residentialBody: 在網路上選好到府時段。我們傳簡訊確認，並在師傅抵達前傳給您他的照片。
+process:
+  steps:
+    - title: 您預約時段
+      body: 線上或電話都可以。派工中心 15 分鐘內確認時間。
+    - title: 指派最近的工程車
+      body: 依位置和專長派工，師傅到府時車上就有對的零件。
+    - title: 出發時傳簡訊通知
+      body: 附上師傅的名字、照片和即時預估抵達時間。
+    - title: 您確認一口價
+      body: 開工前提供書面方案。同一次到府就修好、測試並清理乾淨。

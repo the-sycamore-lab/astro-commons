@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. The `service` reads like a
+# line on a punch list. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+
+- id: r1
+  author: Dana P.
+  location: Lawrenceville
+  rating: 5
+  source: Google
+  date: 2026-09-18
+  service: 修補樓梯間六道灰泥裂縫
+  featured: true
+  body: 現在完全找不到裂縫在哪。他把整個樓梯間都貼好保護，走之前還用吸塵器清乾淨。
+
+- id: r2
+  author: Ray S.
+  location: Bloomfield
+  rating: 5
+  source: Google
+  date: 2026-08-30
+  service: 修好三扇關不上的門
+  featured: true
+  body: 每扇門二十分鐘，現在都關得上了。收費跟電話裡說的一模一樣。
+
+- id: r3
+  author: Priya N.
+  location: Shadyside
+  rating: 5
+  source: Google
+  date: 2026-08-12
+  service: 在磚砌壁爐上方掛電視
+  featured: true
+  body: 另外兩位師傅都說沒有立柱就做不到。Mike 用了合適的壁虎，還把電線藏進磚縫裡。
+
+- id: r4
+  author: Tom & Lena W.
+  location: Highland Park
+  rating: 5
+  source: Google
+  date: 2026-07-25
+  service: 打開四扇被油漆黏死的窗，換新窗繩
+  featured: true
+  body: 八年來第一次能打開臥室的窗戶。價格公道，而且每一步都解釋得很清楚。
+
+- id: r5
+  author: Marguerite K.
+  location: Regent Square
+  rating: 5
+  source: Nextdoor
+  date: 2026-07-03
+  service: 半天待修清單
+  body: 我的清單上有十一件事。他做了十件，第十一件他說需要電工，還給了我一個名字。
+
+- id: r6
+  author: Jamal R.
+  location: Polish Hill
+  rating: 4
+  source: Google
+  date: 2026-06-14
+  service: 修理一直漏水的馬桶，換新廚房水龍頭
+  body: 預約要等一週半，比我希望的久。不過工作做得很好，出發時也有傳簡訊通知。
+
+- id: r7
+  author: Hannah B.
+  location: Squirrel Hill
+  rating: 5
+  source: Google
+  date: 2026-05-21
+  service: 組裝嬰兒床，固定兩個五斗櫃
+  body: 一個半小時就完成，紙箱也帶走了。他還教我看防傾倒固定帶，讓我之後可以自己檢查。
+
+- id: r8
+  author: Steve O.
+  location: Millvale
+  rating: 5
+  source: Google
+  date: 2026-04-09
+  service: 更換五座燈具
+  body: 做得很乾淨，而且他發現舊接線盒裡有條鬆脫的電線，先修好才裝新燈。

@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+
+name: Mike Kowalski Home Repair
+legalName: Kowalski Home Repair LLC
+tagline: Pittsburgh ਦੇ ਪੁਰਾਣੇ ਘਰਾਂ ਲਈ ਇੱਕ ਬੰਦੇ ਦੀ ਘਰੇਲੂ ਮੁਰੰਮਤ
+description: Pittsburgh ਦਾ ਹੈਂਡੀਮੈਨ, ਡ੍ਰਾਈਵਾਲ ਅਤੇ ਪਲਸਤਰ ਦੇ ਪੈਚ, ਦਰਵਾਜ਼ੇ, ਫਿਟਿੰਗਾਂ, TV ਲਗਾਉਣ ਅਤੇ ਫਰਨੀਚਰ ਜੋੜਨ ਲਈ। ਪੱਕੇ ਰੇਟ, ਈਮਾਨਦਾਰ ਘੰਟੇ ਦਾ ਰੇਟ, ਅਤੇ ਇੱਕੋ ਬੰਦਾ ਜੋ ਕੰਮ ਕਰਦਾ ਹੈ।
+founded: 2012
+businessType: HomeAndConstructionBusiness
+logo:
+  text: Kowalski Home Repair
+  mark: MK
+
+owner:
+  name: Mike Kowalski
+  title: ਮਾਲਕ, ਅਤੇ ਉਹੀ ਜੋ ਕੰਮ ’ਤੇ ਆਉਂਦਾ ਹੈ
+  # portrait: /images/mike.jpg
+  bio: ਮੈਂ ਚੌਦਾਂ ਸਾਲ Oakland ਦੇ ਇੱਕ ਹਸਪਤਾਲ ਵਿੱਚ ਮੇਨਟੇਨੈਂਸ ਤਰਖਾਣ ਰਿਹਾ, ਫਾਇਰ ਡੋਰਾਂ ਤੋਂ ਲੈ ਕੇ ਟੂਟੀਆਂ ਤੱਕ ਸਭ ਕੁਝ ਠੀਕ ਕੀਤਾ। 2012 ਵਿੱਚ ਮੈਂ ਇੱਕ ਵੈਨ ਖ਼ਰੀਦੀ ਅਤੇ ਘਰਾਂ ਲਈ ਇਹੀ ਕੰਮ ਸ਼ੁਰੂ ਕੀਤਾ। ਮੇਰਾ ਜ਼ਿਆਦਾਤਰ ਕੰਮ ਸ਼ਹਿਰ ਦੇ ਪੁਰਾਣੇ ਘਰਾਂ ਵਿੱਚ ਹੈ, ਇਸ ਲਈ ਮੈਂ ਪਲਸਤਰ, ਬੈਠੀਆਂ ਚੁਗਾਠਾਂ ਅਤੇ ਸੌ ਸਾਲ ਪੁਰਾਣੀ ਟ੍ਰਿਮ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਜਾਣਦਾ ਹਾਂ। ਪਹਿਲੀ ਕਾਲ ਤੋਂ ਲੈ ਕੇ ਆਖ਼ਰੀ ਪੇਚ ਤੱਕ ਤੁਹਾਡੀ ਗੱਲ ਮੇਰੇ ਨਾਲ ਹੀ ਹੋਵੇਗੀ।
+  credentials:
+    - EPA Lead-Safe Certified Renovator
+    - OSHA 10 ਉਸਾਰੀ ਸੁਰੱਖਿਆ
+    - 25 ਸਾਲਾਂ ਦਾ ਤਜਰਬਾ
+
+rates:
+  hourly: $85 / ਘੰਟਾ
+  minimum: $125
+  tripFee: ਸ਼ਹਿਰ ਵਿੱਚ ਮੁਫ਼ਤ
+  notes:
+    - ਘੱਟੋ-ਘੱਟ ਚਾਰਜ ਵਿੱਚ ਪਹਿਲੇ 90 ਮਿੰਟ ਸ਼ਾਮਲ ਹਨ।
+    - ਉਸ ਤੋਂ ਬਾਅਦ, 15-15 ਮਿੰਟ ਦੇ ਹਿਸਾਬ ਨਾਲ।
+    - ਸਮਾਨ ਲਾਗਤ ਮੁੱਲ ’ਤੇ, ਰਸੀਦਾਂ ਬਿੱਲ ਨਾਲ। ਸਮਾਨ ਮੈਂ ਲਿਆ ਸਕਦਾ ਹਾਂ, ਜਾਂ ਤੁਸੀਂ।
+    - ਸ਼ਹਿਰ ਦੀ ਹੱਦ ਤੋਂ ਬਾਹਰ, $25 ਆਉਣ-ਜਾਣ ਦਾ ਖ਼ਰਚਾ।
+    - ਕਾਰਡ, ਚੈੱਕ ਜਾਂ Venmo। $500 ਤੋਂ ਘੱਟ ਦੇ ਕੰਮਾਂ ’ਤੇ ਕੋਈ ਐਡਵਾਂਸ ਨਹੀਂ।
+
+notOffered:
+  - title: ਛੱਤਾਂ ਅਤੇ ਦੋ ਮੰਜ਼ਿਲਾਂ ਤੋਂ ਉੱਪਰ ਦਾ ਕੋਈ ਵੀ ਕੰਮ
+    note: ਮੇਰੇ ਕੋਲ ਉਹ ਪੌੜੀਆਂ ਜਾਂ ਬੀਮਾ ਨਹੀਂ। ਛੱਤ ਵਾਲੇ ਨੂੰ ਬੁਲਾਓ।
+  - title: ਨਵੇਂ ਸਰਕਟ, ਪੈਨਲ ਜਾਂ ਨਵੀਂ ਵਾਇਰਿੰਗ
+    note: Allegheny County ਵਿੱਚ ਇਹ ਲਾਇਸੈਂਸ ਵਾਲੇ ਇਲੈਕਟ੍ਰੀਸ਼ਨ ਦਾ ਕੰਮ ਹੈ। ਮੈਂ ਪਹਿਲਾਂ ਤੋਂ ਲੱਗੇ ਬਕਸਿਆਂ ’ਤੇ ਫਿਟਿੰਗਾਂ ਬਦਲਦਾ ਹਾਂ।
+  - title: ਗੈਸ ਲਾਈਨਾਂ, ਫਰਨੇਸ ਅਤੇ ਵਾਟਰ ਹੀਟਰ
+    note: ਲਾਇਸੈਂਸ ਵਾਲੇ ਪਲੰਬਰ ਜਾਂ HVAC ਕੰਪਨੀ ਨੂੰ ਬੁਲਾਓ।
+  - title: ਉੱਲੀ, ਐਸਬੈਸਟਸ ਅਤੇ ਸਿੱਕਾ ਹਟਾਉਣਾ
+    note: ਮੈਂ ਸਿੱਕੇ ਤੋਂ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਕੰਮ ਕਰਦਾ ਹਾਂ, ਪਰ ਹਟਾਉਣ ਲਈ ਸਰਟੀਫਾਈਡ ਠੇਕੇਦਾਰ ਚਾਹੀਦਾ ਹੈ।
+  - title: ਪੂਰੀ ਰਸੋਈ ਜਾਂ ਬਾਥਰੂਮ ਦੀ ਨਵੀਂ ਬਣਤਰ
+    note: ਇੱਕ ਬੰਦੇ ਲਈ ਬਹੁਤ ਵੱਡਾ ਕੰਮ। ਬਾਅਦ ਵਿੱਚ ਬਚੇ ਛੋਟੇ ਕੰਮ ਮੈਂ ਖ਼ੁਸ਼ੀ ਨਾਲ ਪੂਰੇ ਕਰ ਦਿਆਂਗਾ।
+  - title: ਉਸੇ ਦਿਨ ਦੀਆਂ ਐਮਰਜੈਂਸੀਆਂ
+    note: ਮੇਰੀ ਬੁਕਿੰਗ ਲਗਭਗ ਇੱਕ ਹਫ਼ਤਾ ਅੱਗੇ ਦੀ ਹੁੰਦੀ ਹੈ। ਪਾਈਪ ਫਟ ਜਾਵੇ ਤਾਂ ਪਹਿਲਾਂ ਪਲੰਬਰ ਨੂੰ ਬੁਲਾਓ।
+
+contact:
+  phone: (412) 555-0187
+  phoneHref: tel:+14125550187
+  sms: sms:+14125550187
+  email: mike@kowalskirepair.example
+  address:
+    city: Pittsburgh
+    region: PA
+    postalCode: "15201"
+    country: US
+
+hours:
+  - days: ਸੋਮ–ਸ਼ੁੱਕਰ
+    time: ਸਵੇਰੇ 8 – ਸ਼ਾਮ 5
+  - days: ਸ਼ਨਿੱਚਰ
+    time: ਛੋਟੇ ਕੰਮ, ਗੱਲ ਕਰਕੇ
+  - days: ਐਤਵਾਰ
+    time: ਬੰਦ
+
+credentials:
+  license: "PA HIC #PA171234"
+  insured: ਬੀਮਾਸ਼ੁਦਾ, $1M ਆਮ ਦੇਣਦਾਰੀ
+
+stats:
+  rating: 4.9
+  reviewCount: 212
+  reviewSource: Google
+
+guarantees:
+  - title: ਪਹਿਲਾਂ ਰੇਟ
+    body: ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਲਿਖਤੀ ਪੱਕਾ ਰੇਟ ਜਾਂ ਅੰਦਾਜ਼ਾ ਮਿਲਦਾ ਹੈ। ਜੇ ਕੰਮ ਵਧਦਾ ਹੈ, ਮੈਂ ਰੁਕ ਕੇ ਪੁੱਛਦਾ ਹਾਂ।
+  - title: ਜਦੋਂ ਕਹਾਂ, ਉਦੋਂ ਆਵਾਂ
+    body: ਮੈਂ ਤੁਹਾਨੂੰ ਇੱਕ ਦਿਨ ਅਤੇ ਦੋ ਘੰਟੇ ਦਾ ਸਮਾਂ ਦਿੰਦਾ ਹਾਂ, ਅਤੇ ਰਸਤੇ ਵਿੱਚ ਹੋਵਾਂ ਤਾਂ ਮੈਸੇਜ ਕਰਦਾ ਹਾਂ।
+  - title: ਮੇਰੇ ਕੰਮ ’ਤੇ ਇੱਕ ਸਾਲ ਦੀ ਗਰੰਟੀ
+    body: ਜੇ ਮੇਰਾ ਠੀਕ ਕੀਤਾ ਕੁਝ ਇੱਕ ਸਾਲ ਦੇ ਅੰਦਰ ਖ਼ਰਾਬ ਹੋ ਜਾਵੇ, ਮੈਂ ਮੁੜ ਆ ਕੇ ਮੁਫ਼ਤ ਠੀਕ ਕਰਦਾ ਹਾਂ।
+  - title: ਤੁਹਾਡਾ ਘਰ ਸਾਫ਼ ਰਹਿੰਦਾ ਹੈ
+    body: ਫ਼ਰਸ਼ ’ਤੇ ਕੱਪੜਾ, ਧੂੜ ਕਮਰੇ ਦੇ ਅੰਦਰ, ਅਤੇ ਪੁਰਾਣੇ ਪੁਰਜ਼ੇ ਤੇ ਡੱਬੇ ਮੈਂ ਨਾਲ ਲੈ ਜਾਂਦਾ ਹਾਂ।
+
+booking:
+  # External scheduler (Jobber, Housecall Pro…). Set a url to show "Book online" buttons.
+  # url: https://…
+  leadTime: ਬੁਕਿੰਗ ਲਗਭਗ 8 ਦਿਨ ਅੱਗੇ ਦੀ
+
+social:
+  google: https://g.page/
+  nextdoor: https://nextdoor.com/

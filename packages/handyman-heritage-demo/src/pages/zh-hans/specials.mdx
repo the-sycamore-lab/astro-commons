@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import SpecialsLayout from "../../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="优惠和优惠券"
+  intro="给店里打电话时请说明您要用的优惠。每次上门限用一项，不与其他优惠同享。"
+  description={`${company.name} 当前的水管服务优惠券和优惠活动。`}
+/>

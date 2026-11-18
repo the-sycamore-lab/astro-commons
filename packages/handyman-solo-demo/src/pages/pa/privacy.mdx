@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="ਨਿੱਜਤਾ ਨੀਤੀ"
+>
+
+{company.legalName} ਇੱਕ ਹੀ ਇਨਸਾਨ ਹੈ: ਮੈਂ। ਫ਼ਾਰਮ ਜਾਂ ਮੈਸੇਜ ਰਾਹੀਂ ਭੇਜੀ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ (ਨਾਮ, ਫ਼ੋਨ, ਈਮੇਲ, ਪਤਾ, ਫੋਟੋਆਂ ਅਤੇ ਕੰਮ ਦਾ ਵੇਰਵਾ) ਸਿਰਫ਼ ਕੀਮਤ ਦੱਸਣ, ਸਮਾਂ ਤੈਅ ਕਰਨ ਅਤੇ ਕੰਮ ਕਰਨ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਮੈਂ ਇਸ ਨੂੰ ਨਾ ਵੇਚਦੀ ਹਾਂ ਨਾ ਸਾਂਝਾ ਕਰਦੀ ਹਾਂ, ਸਿਵਾਏ ਉਸ ਇਨਵੌਇਸਿੰਗ ਸੇਵਾ ਦੇ ਜਿਸ ਨਾਲ ਮੈਂ ਤੁਹਾਨੂੰ ਬਿੱਲ ਭੇਜਦੀ ਹਾਂ।
+
+ਇਹ ਪੁੱਛਣ ਲਈ ਕਿ ਸਾਡੇ ਕੋਲ ਤੁਹਾਡੀ ਕਿਹੜੀ ਜਾਣਕਾਰੀ ਹੈ, ਜਾਂ ਇਸ ਨੂੰ ਮਿਟਾਉਣ ਲਈ, <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a> ’ਤੇ ਈਮੇਲ ਕਰੋ।
+
+ਲਾਂਚ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਪੰਨੇ ਦੀ ਥਾਂ ਕਲਾਇੰਟ ਦੀ ਆਪਣੀ ਨੀਤੀ ਲਗਾਓ।
+
+</PrivacyLayout>

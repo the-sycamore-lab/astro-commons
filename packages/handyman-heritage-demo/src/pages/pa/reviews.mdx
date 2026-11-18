@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ReviewsLayout from "../../layouts/reviews-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ReviewsLayout
+  title="ਗਾਹਕਾਂ ਦੀਆਂ ਸਮੀਖਿਆਵਾਂ"
+  description={`${company.stats.reviewCount.toLocaleString("pa")} ਸਮੀਖਿਆਵਾਂ ਤੋਂ ਔਸਤ ${company.stats.rating.toLocaleString("pa")} ਸਟਾਰ।`}
+  intro={`${company.stats.reviewCount.toLocaleString("pa")} ਸਮੀਖਿਆਵਾਂ ਤੋਂ ${company.stats.rating.toLocaleString("pa")} ਸਟਾਰ। ਇੱਥੇ ਕੁਝ ਤਾਜ਼ਾ ਸਮੀਖਿਆਵਾਂ ਹਨ, ਜਿਵੇਂ ਸਾਡੇ ਗਾਹਕਾਂ ਨੇ ਲਿਖੀਆਂ।`}
+  sectionTitle="ਤਾਜ਼ਾ ਸਮੀਖਿਆਵਾਂ"
+/>

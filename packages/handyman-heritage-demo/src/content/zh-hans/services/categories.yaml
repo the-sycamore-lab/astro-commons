@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../../.astro/collections/serviceCategories.schema.json
+#
+# 服务文件中 `category` 值的显示顺序。未列出的类别排在最后。
+order:
+  - 维修
+  - 下水道与排污
+  - 热水器与供暖
+  - 老房子工程

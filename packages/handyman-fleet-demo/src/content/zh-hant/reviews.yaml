@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: r1
+  author: Kendra W.
+  location: Park Hill
+  rating: 5
+  source: Google
+  date: 2026-10-21
+  service: 熱水器
+  featured: true
+  body: 早上 7 點在網路上預約了 9–12 點的時段。9:40 收到附 Luis 照片的簡訊，11 點舊熱水器就拆走了，午餐前就有熱水。平板上的報價就是發票上的金額。
+
+- id: r2
+  author: Marco D.
+  location: Lakewood
+  rating: 5
+  source: Google
+  date: 2026-09-30
+  service: 汙水管
+  featured: true
+  body: 他們給我看樹根的攝影畫面，提供三個書面方案，只挖兩個小洞就用破管工法換了新管。一週後院子看起來跟原本一樣。
+
+- id: r3
+  author: Elm & Ash Kitchen 設施部
+  location: RiNo
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  service: 油脂管高壓清洗
+  featured: true
+  body: Northgate 每八週在我們打烊後清洗一次管線。換成他們之後，營業時間地板排水孔再也沒有回堵過。發票都附照片，老闆們很滿意。
+
+- id: r4
+  author: Steph L.
+  location: Arvada
+  rating: 5
+  source: Yelp
+  date: 2026-08-18
+  service: 結凍水管
+  featured: true
+  body: 凌晨 2 點地板下的水管爆裂。調度員在電話裡一步步教我關總水閥，值班師傅不到一小時就到了。
+
+- id: r5
+  author: Ron & Gail T.
+  location: Littleton
+  rating: 4
+  source: Google
+  date: 2026-07-29
+  service: 全屋換管
+  body: 做了三天而不是兩天，但他們第一天就先告知，而且每天晚上都恢復供水。牆面補得很乾淨。以這樣的工程來說價格合理。
+
+- id: r6
+  author: Priya N.
+  location: Aurora
+  rating: 5
+  source: Google
+  date: 2026-07-03
+  service: 排水管疏通
+  body: 在時段內抵達，穿上鞋套，通好主排水管，還給我看攝影畫面。我有加入 Priority Plan，所以沒有出車費。
+
+- id: r7
+  author: Jordan H.，物業經理
+  location: Westminster
+  rating: 5
+  source: Google
+  date: 2026-06-14
+  service: 逆止閥檢測
+  body: 六個物業共四十一組逆止閥，兩週內全部檢測完並向 Denver Water 申報。現在到期日都由他們幫我們追蹤。
+
+- id: r8
+  author: Alicia R.
+  location: Wheat Ridge
+  rating: 5
+  source: Nextdoor
+  date: 2026-05-22
+  service: 漏水檢測
+  body: 用熱顯像儀找到地板下的漏水，只撬開一塊磁磚，不用整片地板打掉。每個步驟都解釋得很清楚。

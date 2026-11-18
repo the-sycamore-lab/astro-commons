@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and discounts. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: seniors
+  amount: 10% 折扣
+  title: 老人、退伍军人和教师
+  details: 任何活、任何一天都可以。第一条短信里说一声就行。
+
+- id: second-fixture
+  amount: 免上门费
+  title: 同一次上门顺便再干一个小活
+  details: 我既然已经为一件事来了，走廊尽头那个一直流水的马桶，就不用再单收一次上门费。
+
+- id: backflow-neighbors
+  amount: 减 $20
+  title: 同一条街两户邻居一起做防回流测试
+  details: 两户约在同一个上午，每户各省 $20。
+  expires: 2027年3月31日

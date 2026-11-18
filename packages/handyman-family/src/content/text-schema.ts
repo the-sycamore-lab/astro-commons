@@ -177,6 +177,8 @@ export const textSchema = z.object({
       intro: text,
       expires: text,
       claim: text,
+      /** The promo bar's offer; `{amount}` and `{title}` are the first special's. */
+      promo: text,
     })
     .optional(),
   areas: z

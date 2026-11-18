@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and discounts. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: seniors
+  amount: 10% ਛੋਟ
+  title: ਬਜ਼ੁਰਗ, ਸਾਬਕਾ ਫ਼ੌਜੀ ਅਤੇ ਅਧਿਆਪਕ
+  details: ਕੋਈ ਵੀ ਕੰਮ, ਕੋਈ ਵੀ ਦਿਨ। ਬੱਸ ਪਹਿਲੇ ਮੈਸੇਜ ਵਿੱਚ ਦੱਸ ਦਿਓ।
+
+- id: second-fixture
+  amount: ਕੋਈ ਟ੍ਰਿਪ ਫ਼ੀਸ ਨਹੀਂ
+  title: ਉਸੇ ਫੇਰੀ ’ਤੇ ਦੂਜਾ ਛੋਟਾ ਕੰਮ
+  details: ਜੇ ਮੈਂ ਪਹਿਲਾਂ ਹੀ ਇੱਕ ਕੰਮ ਲਈ ਉੱਥੇ ਹਾਂ, ਤਾਂ ਗਲਿਆਰੇ ਦੇ ਅਖ਼ੀਰ ਵਾਲੀ ਵਗਦੀ ਟਾਇਲਟ ਦੀ ਵੱਖਰੀ ਟ੍ਰਿਪ ਫ਼ੀਸ ਨਹੀਂ ਲੱਗਦੀ।
+
+- id: backflow-neighbors
+  amount: $20 ਛੋਟ
+  title: ਇੱਕੋ ਗਲੀ ਦੇ ਦੋ ਗੁਆਂਢੀਆਂ ਲਈ ਬੈਕਫ਼ਲੋ ਟੈਸਟ
+  details: ਦੋਵੇਂ ਟੈਸਟ ਇੱਕੋ ਸਵੇਰ ਲਈ ਬੁੱਕ ਕਰੋ, ਅਤੇ ਤੁਹਾਡੇ ਦੋਵਾਂ ਦੇ $20-$20 ਬਚਣਗੇ।
+  expires: 31 ਮਾਰਚ 2027

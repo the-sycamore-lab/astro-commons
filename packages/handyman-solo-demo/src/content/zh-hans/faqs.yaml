@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: alone
+  home: true
+  topic: 关于我
+  question: 真的只有您一个人吗？
+  answer: 是的。回短信、报价、干活、开账单，都是我自己。如果某个活需要两个人，比如把热水器搬上楼，我会带一个信得过的帮手，并提前告诉您。
+
+- id: soon
+  home: true
+  topic: 预约
+  question: 最快什么时候能来？
+  answer: 现在大约能预约到四天后。如果正在漏水，还是请给我发短信。我大多数日子都会留一点时间给急活，如果实在去不了，我会告诉您可以找谁。
+
+- id: price
+  home: true
+  topic: 价格
+  question: 开工后价格会变吗？
+  answer: 不会。开工前我会给您一个确定的价格。如果干活时发现别的问题，我会先停下来，给您看，由您决定。原来的价格保持不变。
+
+- id: trip
+  home: true
+  topic: 价格
+  question: 上门收费吗？
+  answer: 上门费是 $69，如果您决定施工，这笔钱会抵扣工钱。如果发短信就能解决，一分钱都不收。
+
+- id: emergencies
+  topic: 预约
+  question: 晚上的急活也接吗？
+  answer: 不接，这一点我想说实话。我周一到周五上班。晚上和周末请先关掉总阀门，再打给 24 小时的维修公司。事后我很乐意帮您看看他们的活。
+
+- id: payment
+  topic: 价格
+  question: 怎么付款？
+  answer: 完工后我会用短信把账单发给您。您可以通过链接刷卡，也可以当场用支票或现金付款。

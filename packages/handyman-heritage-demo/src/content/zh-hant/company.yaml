@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# 關於這家公司的事實。選填欄位可以刪除；顯示該欄位的內容也會一併省略。
+# 欄位說明：@sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
+
+name: Brandt & Daughters Plumbing
+legalName: Brandt & Daughters Plumbing, Inc.
+tagline: Milwaukee 住家的水電與暖氣
+description: Milwaukee 第三代水電師傅，專修老房子，也處理新問題。漏水、排水、熱水器、鍋爐和鉛製進水管，自 1962 年起由領有執照的 Brandt 員工親自施工。
+founded: 1962
+businessType: Plumber
+logo:
+  text: Brandt & Daughters
+  mark: B&D
+
+contact:
+  phone: (414) 555-0162
+  phoneHref: tel:+14145550162
+  sms: sms:+14145550162
+  email: shop@brandtanddaughters.example
+  address:
+    street: 2716 S. Kinnickinnic Ave
+    city: Milwaukee
+    region: WI
+    postalCode: "53207"
+    country: US
+  # 請換成客戶的地圖嵌入網址
+  mapEmbed: https://www.google.com/maps?q=Bay+View,+Milwaukee,+WI&output=embed
+
+hours:
+  - days: 週一至週五
+    time: 上午 7 點–下午 5:30
+  - days: 週六
+    time: 上午 8 點–中午
+  - days: 週日
+    time: 緊急狀況請來電
+
+emergency:
+  enabled: true
+  label: 緊急來電，日夜都有人接
+  note: 下班時間，電話會轉到我們其中一家人的家裡。
+
+credentials:
+  license: "WI Master Plumber Lic. #MP-40517"
+  insured: 已投保，200 萬美元公共意外責任險
+  bonded: true
+
+stats:
+  rating: 4.9
+  reviewCount: 612
+  reviewSource: Google
+  technicians: 9
+
+guarantees:
+  - title: 施工保固兩年
+    body: 我們修過的地方若在兩年內出問題，我們會回來免費修好，零件和工資都不收。
+  - title: 先報價，再動工
+    body: 開工前您會先拿到書面報價。如果工程比預期大，我們會先停下來問您。
+  - title: 到府的一定是 Brandt 員工
+    body: 不轉包。進您家施工的每一個人，都是我們自己的員工，並持有 Wisconsin 州執照。
+  - title: 收工後恢復原狀
+    body: 先鋪好防塵布，舊零件帶走，地下室掃乾淨我們才離開。
+
+affiliations:
+  - PHCC of Wisconsin
+  - Bay View Business Association
+  - BBB A+
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/
+
+story:
+  signedBy: Nora & Kate Brandt
+  generations:
+    - name: Walter Brandt
+      years: 1962–1989
+      note: 在 Kinnickinnic Avenue 開了這家店，只有一輛貨車，車門上漆著他自己的名字。
+    - name: Frank Brandt
+      years: 1989–2016
+      note: 增加了鍋爐和暖氣服務，女兒們考取執照後，把店名改成現在的名字。
+    - name: Nora & Kate Brandt
+      years: 2016–至今
+      note: 如今由她們經營，仍然親自接電話，每件工程請款前也都親自檢查。

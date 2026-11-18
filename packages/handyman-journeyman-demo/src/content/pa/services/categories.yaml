@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../.astro/collections/serviceCategories.schema.json
+#
+# Display order of the `category` values in the service files. Categories not
+# listed sort last.
+order:
+  - ਕੰਧਾਂ ਅਤੇ ਛੱਤਾਂ
+  - ਦਰਵਾਜ਼ੇ, ਖਿੜਕੀਆਂ ਅਤੇ ਟ੍ਰਿਮ
+  - ਫਿਟਿੰਗਾਂ ਅਤੇ ਛੋਟਾ ਪਲੰਬਿੰਗ ਕੰਮ
+  - ਟੰਗਣਾ ਅਤੇ ਜੋੜਨਾ

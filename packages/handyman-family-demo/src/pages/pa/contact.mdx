@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="ਸੰਪਰਕ ਕਰੋ"
+  heading="ਸਾਨੂੰ ਫ਼ੋਨ ਕਰੋ, ਜਾਂ ਸੁਨੇਹਾ ਛੱਡੋ"
+  intro={`ਫ਼ੋਨ ਕਰਨਾ ਸਭ ਤੋਂ ਤੇਜ਼ ਹੈ: ਬਹੁਤੇ ਦਿਨ ${company.answeredBy} ਫ਼ੋਨ ਚੁੱਕਦੇ ਹਨ। ਜਾਂ ਫ਼ਾਰਮ ਭਰੋ, ਉਹ ਸਮਾਂ ਤੈਅ ਕਰਨ ਲਈ ਤੁਹਾਨੂੰ ਵਾਪਸ ਫ਼ੋਨ ਕਰਨਗੇ।`}
+  description={`${company.contact.phone} ’ਤੇ ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਔਨਲਾਈਨ Hollis ਪਰਿਵਾਰ ਨੂੰ ਘਰ ਆਉਣ ਲਈ ਕਹੋ।`}
+/>

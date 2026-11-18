@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="Servicios y precios"
+  intro="Todo lo que hago, con lo que suele costar. Recibe un precio fijo antes de que empiece, y no cambia."
+  description={`Servicios de plomería y precios habituales de ${company.name}, Tucson.`}
+  sectionTitle="Todo lo que hago"
+/>

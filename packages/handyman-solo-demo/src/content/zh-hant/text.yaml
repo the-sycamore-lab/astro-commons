@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-solo.
+hero:
+  intro: 我是 Tucson 的持照水電師傅，一個人做。回您簡訊的人，就是上門、修好漏水、最後幫您掃乾淨的人。
+  photoBrief: Dana 在戶外的工作車旁，半身照，傍晚的光線
+services:
+  title: 我修些什麼，通常多少錢
+  detail:
+    textAboutBody: 拍一張漏水處、排水口或熱水器標籤的照片傳給我，我會告訴您我能不能修，以及大概要多少錢。
+cta:
+  textCard:
+    example: Dana 您好，我們的熱水器底部在漏水。是 50 加侖的瓦斯熱水器，大約用了 12 年，附上照片。
+areas:
+  intro: 我只接 Tucson 市中心約 25 分鐘車程內的案子，所以您不用負擔我的車程時間。如果您住得稍微遠一點，還是可以傳簡訊問我。
+form:
+  callback: 週一到週五，我會在幾個小時內回覆。如果水從天花板滲下來，請先關掉總水閥，再撥打 (520) 555-0147。

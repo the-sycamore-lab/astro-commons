@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Reseñas de clientes. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-heritage.
+
+- id: r1
+  author: Marianne K.
+  location: Bay View
+  rating: 5
+  source: Google
+  date: 2026-10-02
+  service: Caldera
+  featured: true
+  body: Frank Brandt arregló la caldera de mis padres en 1985. El mes pasado su hija Kate arregló la mía, en la misma casa. Se sabía los radiadores de memoria antes de bajar al sótano.
+
+- id: r2
+  author: Tom & Alicia R.
+  location: Wauwatosa
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  service: Acometida de drenaje
+  featured: true
+  body: Nora nos mostró el video de la cámara de nuestra acometida de barro, nos dio tres opciones por escrito y no nos empujó a la más cara. La revistieron en un día sin tocar el jardín.
+
+- id: r3
+  author: Darnell W.
+  location: Milwaukee
+  rating: 5
+  source: Google
+  date: 2026-08-21
+  service: Línea de servicio de plomo
+  featured: true
+  body: Se encargaron del papeleo con la ciudad para nuestra línea de plomo y a las tres ya estaba puesta la nueva. El equipo hasta barrió la acera.
+
+- id: r4
+  author: Gretchen S.
+  location: Shorewood
+  rating: 5
+  source: Yelp
+  date: 2026-07-30
+  service: Calentador de agua
+  featured: true
+  body: El calentador de agua se murió un sábado. Deb contestó al segundo timbrazo y Luis tenía un tanque nuevo puesto antes de la cena.
+
+- id: r5
+  author: Pete V.
+  location: Cudahy
+  rating: 4
+  source: Google
+  date: 2026-06-18
+  service: Limpieza de desagües
+  body: No fue el presupuesto más barato que recibí, pero fueron los únicos que me explicaron por qué el desagüe del piso se seguía tapando. No ha vuelto a pasar.
+
+- id: r6
+  author: Hannah L.
+  location: West Allis
+  rating: 5
+  source: Google
+  date: 2026-05-04
+  service: Cambio de tubería
+  body: Les pedimos cambiar toda la tubería de un bungaló de 1924 mientras vivíamos en él. Teníamos agua todas las noches y los parches quedaron más limpios que el yeso viejo.
+
+- id: r7
+  author: Robert J.
+  location: St. Francis
+  rating: 5
+  source: Facebook
+  date: 2026-03-11
+  service: Reparación de fugas
+  body: Encontraron una fuga diminuta detrás de la pared de la cocina con un solo agujero pequeño. Precio justo, por escrito antes de empezar.

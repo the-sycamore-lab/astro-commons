@@ -1,0 +1,27 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-journeyman/server";
+import { getAreaPageStaticPaths } from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ServiceAreaLayout from "../../../layouts/service-area-layout.astro";
+
+export const getStaticPaths = () => getAreaPageStaticPaths("es");
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("es");
+
+<ServiceAreaLayout
+  title={`Manitas en ${props.area.name}, ${company.contact.address.region}`}
+  heading={`Manitas en ${props.area.name}`}
+  intro={`Llevo ${years} años arreglando casas en ${props.area.name}. Tarifas fijas, una tarifa por hora honesta y siempre la misma persona.`}
+  description={`Un manitas registrado y asegurado que atiende ${props.area.name}, en el condado de ${props.area.county}.`}
+  servicesTitle={`Trabajos comunes en ${props.area.name}`}
+/>

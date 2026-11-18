@@ -1,7 +1,9 @@
 ---
 /**
- * Links to the current page in the site's other locales, each named in its
- * own language. Renders nothing on 404 and 500 pages or a single-locale site.
+ * A menu of links to the current page in the site's other locales, each named
+ * in its own language. A dropdown, so the header keeps its width however many
+ * languages the site has; uses <details>, so it works without JavaScript.
+ * Renders nothing on 404 and 500 pages or a single-locale site.
  */
 import {
   hasAlternates,
@@ -11,6 +13,7 @@ import {
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getText } from "../../content/server";
+import Icon from "./icon.astro";
 
 interface Props {
   class?: string;
@@ -29,6 +32,7 @@ const others = hasAlternates(Astro.routePattern)
       }))
   : [];
 const hasOthers = others.length > 0;
+const currentLabel = languageName(locale);
 
 function languageName(language: string): string {
   const name = new Intl.DisplayNames([language], { type: "language" }).of(
@@ -40,20 +44,35 @@ function languageName(language: string): string {
 ---
 
 {hasOthers && (
-  <nav aria-label={text.nav.language} class={className}>
-    <ul class="flex items-center gap-1">
-      {others.map((alternate) => (
-        <li>
-          <a
-            href={alternate.href}
-            hreflang={alternate.locale}
-            lang={alternate.locale}
-            class="btn btn-ghost btn-sm"
-          >
-            {alternate.label}
-          </a>
-        </li>
-      ))}
-    </ul>
+  <nav aria-label={text.nav.language} class:list={["relative", className]}>
+    <details class="language-switcher">
+      <summary
+        class="btn list-none gap-1.5 btn-ghost px-2 btn-sm"
+        aria-label={text.nav.language}
+      >
+        <Icon name="globe" size={18} />
+        <span class="hidden whitespace-nowrap sm:inline">{currentLabel}</span>
+      </summary>
+      <ul class="absolute top-full right-0 z-40 mt-2 min-w-40 paper p-2">
+        {others.map((alternate) => (
+          <li>
+            <a
+              href={alternate.href}
+              hreflang={alternate.locale}
+              lang={alternate.locale}
+              class="block rounded-2xl px-4 py-2 font-semibold whitespace-nowrap hover:bg-base-200"
+            >
+              {alternate.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   </nav>
 )}
+
+<style>
+  .language-switcher summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

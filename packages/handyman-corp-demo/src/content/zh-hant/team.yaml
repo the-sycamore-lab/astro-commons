@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# Team members. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-corp.
+
+- id: walt
+  name: Walt Brenner
+  role: 創辦人、水電技師長
+  since: 1987
+  bio: 在地方工會做了十二年後，靠一台工程車創立 Fairwater。到現在仍親自審核每一份污水管報價。
+
+- id: jess
+  name: Jess Brenner-Ortiz
+  role: 負責人暨總經理
+  since: 2004
+  bio: 從小跟著出勤長大。2015 年接手日常營運，建立了我們的 24 小時派工中心。
+
+- id: marcus
+  name: Marcus Hale
+  role: 首席維修水電師傅
+  since: 2011
+  bio: 熱水器專家，也負責培訓新進技師。
+
+- id: ana
+  name: Ana Ruiz
+  role: 派工主管
+  since: 2016
+  bio: 您來電時最可能聽到的聲音。她比任何地圖 App 都更清楚這座城市的交通。

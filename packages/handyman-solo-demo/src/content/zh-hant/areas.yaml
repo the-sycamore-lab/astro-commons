@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: tucson
+  name: Tucson 市中心
+  county: Pima
+  primary: true
+  zips:
+    - "85701"
+    - "85705"
+    - "85711"
+    - "85712"
+    - "85716"
+    - "85719"
+  blurb: Sam Hughes、Feldman’s、Barrio Viejo、Jefferson Park，以及大學周邊的街區。我一週大部分時間都在這裡，房子多半是鍍鋅管，水質又非常硬。
+
+- id: catalina-foothills
+  name: Catalina Foothills
+  county: Pima
+  zips:
+    - "85718"
+    - "85750"
+  blurb: 管線拉得長、有循環泵，還有很多即熱式熱水器。常見機型的零件我都帶在車上。
+
+- id: oro-valley
+  name: Oro Valley
+  county: Pima
+  zips:
+    - "85737"
+    - "85755"
+  blurb: 房子比較新，大多是 PEX 管，也有很多需要調整的軟水器。
+
+- id: midtown-east
+  name: Midtown 與東區
+  county: Pima
+  zips:
+    - "85710"
+    - "85715"
+    - "85748"
+  blurb: 六、七十年代的平房，地板下的漏水，還有原始的鑄鐵排水管。
+
+- id: south-tucson
+  name: South Tucson
+  county: Pima
+  zips:
+    - "85713"
+    - "85714"
+  blurb: 我當學徒的地方。當年認識的許多家庭，到現在還會打電話找我。

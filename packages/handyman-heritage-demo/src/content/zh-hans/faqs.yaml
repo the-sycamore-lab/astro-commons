@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# 常见问题。每条都需要唯一的 `id`。字段说明：
+# @sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
+
+- id: f1
+  home: true
+  topic: 价格
+  question: 你们按小时收费吗？
+  answer: 不按小时。我们看过活儿之后，会给您一个书面报价。您同意了我们才开工，最后就按这个价格付款。
+
+- id: f2
+  home: true
+  topic: 家族
+  question: 现在真的还是 Brandt 一家在经营吗？
+  answer: 是的。Walter 的孙女 Nora 和 Kate Brandt 拥有并经营这家店，她们的父亲 Frank 大多数早上还会来店里。每单活儿开账单前，她们两人中总有一个会亲自过目。
+
+- id: f3
+  home: true
+  topic: 保修
+  question: 修好的地方又坏了怎么办？
+  answer: 我们的施工质量保修两年。期间我们修过的地方出了问题，我们会上门免费重修。
+
+- id: f4
+  home: true
+  topic: 预约
+  question: 今天能来吗？
+  answer: 漏水、下水道倒灌和没有暖气，通常当天就能来，紧急来电日夜都有人接。其他活儿一般一周内就能安排。
+
+- id: f5
+  topic: 老房子
+  question: 你们修老锅炉和暖气片吗？
+  answer: 这是我们很大一部分的活儿。各个年代的热水和蒸汽系统我们都做，架子上也备着不少老零件。
+
+- id: f6
+  topic: 老房子
+  question: 怎么知道我家是不是铅制入户水管？
+  answer: 看看进水表的那根管子。如果是暗灰色，用钥匙一刮就发亮，那很可能是铅管。给我们打电话，我们免费上门检查。
+
+- id: f7
+  topic: 价格
+  question: 上门要收费吗？
+  answer: 上门费 $69，如果您决定让我们施工，这笔费用就免了。
+
+- id: f8
+  topic: 员工
+  question: 你们会转包给别人吗？
+  answer: 不会。在您家里干活的每个人都是 Brandt & Daughters 的员工，并持有 Wisconsin 执照。

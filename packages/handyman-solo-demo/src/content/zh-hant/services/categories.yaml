@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../.astro/collections/serviceCategories.schema.json
+#
+# Display order of the `category` values in the service files. Categories not
+# listed sort last.
+order:
+  - 維修
+  - 熱水器
+  - 水質
+  - 安裝
