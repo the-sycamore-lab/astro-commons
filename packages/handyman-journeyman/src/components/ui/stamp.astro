@@ -1,0 +1,54 @@
+---
+/**
+ * Rubber-stamp mark with the business's credentials: the stamp's wording over
+ * the license number (or the insurance line without one). Renders nothing when
+ * company.yaml has neither `credentials.license` nor `credentials.insured`.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  class?: string;
+  /** Wording on the stamp. Defaults to text.stamp.licensed. */
+  label?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { class: className = "", label = text.stamp.licensed } = Astro.props;
+const {
+  data: { credentials },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const detail = credentials?.license ?? credentials?.insured;
+---
+
+{detail && (
+  <p
+    class:list={[
+      "stamp inline-flex -rotate-6 flex-col items-center rounded-[0.4rem] border-[3px] border-current px-4 py-2 text-center text-primary outline-2 outline-offset-[3px] outline-current",
+      className,
+    ]}
+  >
+    <span class="font-display text-lg leading-none font-bold tracking-[0.12em] uppercase">
+      {label}
+    </span>
+    <span class="mt-1.5 font-mono text-xs leading-none">{detail}</span>
+  </p>
+)}
+
+<style>
+  /* Worn ink: fractal noise knocks small holes in the stamp. */
+  .stamp {
+    /* cspell:disable-next-line */
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mask-size: 160px 160px;
+  }
+</style>

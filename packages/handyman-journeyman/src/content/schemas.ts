@@ -1,6 +1,7 @@
 /**
- * Data shapes for every collection the library reads. A child layer (e.g. a
- * plumbing library) or a client can `.extend()` these, and can change a
+ * Data shapes for every collection the library reads, sized for a one-person
+ * business: the owner, their rates and what they turn down are part of the
+ * company. A child layer or a client can `.extend()` these, and can change a
  * default with `.default()` so clients no longer have to fill a field in.
  * Wording is the exception: its shape is in ./text-schema.ts and its defaults in the locale packs in ./packs/, so they can differ per language.
  *
@@ -14,6 +15,35 @@ import {
 } from "@sycamore-lab/astro-business-schemas/content";
 import { z } from "astro/zod";
 
+/** The person who runs the business and does the work. */
+export const ownerSchema = z.object({
+  name: z.string(),
+  /** How they describe their role, e.g. "Owner, and the one who shows up". */
+  title: z.string().optional(),
+  /** Path to a portrait in public/, e.g. "/images/owner.jpg". */
+  portrait: z.string().optional(),
+  bio: z.string().optional(),
+  /** Registrations, insurance and certificates, one line each. */
+  credentials: z.array(z.string()).default([]),
+});
+
+/** The terms every job is billed on. Each figure is written as it should read, e.g. "$85 / hour". */
+export const ratesSchema = z.object({
+  hourly: z.string().optional(),
+  /** The smallest bill for a visit, e.g. "$125, covers the first hour". */
+  minimum: z.string().optional(),
+  tripFee: z.string().optional(),
+  /** Fine print: materials, billing steps, payment methods. */
+  notes: z.array(z.string()).default([]),
+});
+
+/** Work the business turns down, with where to go instead. */
+export const notOfferedSchema = z.object({
+  title: z.string(),
+  /** Who to call instead, or why it's turned down. */
+  note: z.string().optional(),
+});
+
 /** What is true about the business. Lives in src/content/company.yaml. */
 export const companySchema = z.object({
   name: z.string(),
@@ -21,14 +51,14 @@ export const companySchema = z.object({
   tagline: z.string().optional(),
   description: z.string(),
   founded: z.number().optional(),
-  /** schema.org LocalBusiness subtype, e.g. "Plumber", "Electrician", "RoofingContractor". */
+  /** schema.org LocalBusiness subtype, e.g. "HomeAndConstructionBusiness", "GeneralContractor". */
   businessType: z.string().default("HomeAndConstructionBusiness"),
   logo: z.object({ text: z.string(), mark: z.string() }),
+  owner: ownerSchema.optional(),
+  rates: ratesSchema.optional(),
+  notOffered: z.array(notOfferedSchema).default([]),
   contact: contactSchema,
   hours: hoursSchema.optional(),
-  emergency: z
-    .object({ enabled: z.boolean(), label: z.string(), note: z.string() })
-    .optional(),
   credentials: z
     .object({
       license: z.string().optional(),
@@ -41,27 +71,19 @@ export const companySchema = z.object({
       rating: z.number().optional(),
       reviewCount: z.number().optional(),
       reviewSource: z.string().optional(),
-      jobsCompleted: z.string().optional(),
-      technicians: z.number().optional(),
     })
     .optional(),
   guarantees: z
     .array(z.object({ title: z.string(), body: z.string() }))
     .optional(),
-  affiliations: z.array(z.string()).optional(),
-  financing: z
-    .object({ enabled: z.boolean(), headline: z.string(), body: z.string() })
-    .optional(),
-  membership: z
+  booking: z
     .object({
-      enabled: z.boolean(),
-      name: z.string(),
-      price: z.string(),
-      perks: z.array(z.string()),
+      /** External scheduler (Jobber, Housecall Pro…). Set it to show "Book online" buttons. */
+      url: z.string().optional(),
+      /** How far out the calendar is, e.g. "Booking about 8 days out". */
+      leadTime: z.string().optional(),
     })
-    .optional(),
-  /** External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set it to show "Book online" buttons. */
-  booking: z.object({ url: z.string().optional() }).prefault({}),
+    .prefault({}),
   social: socialSchema.optional(),
 });
 
@@ -75,12 +97,16 @@ export const serviceSchema = z.object({
   title: z.string(),
   summary: z.string(),
   category: z.string(),
-  icon: z.string(),
+  /** A name from the library's Icon component, e.g. "hammer", "drill". */
+  icon: z.string().optional(),
   order: z.number().default(100),
   featured: z.boolean().default(false),
-  emergency: z.boolean().default(false),
-  priceFrom: z.string().optional(),
-  signs: z.array(z.string()).default([]),
+  /** Flat rate or starting price, written as it should read: "$149", "from $95", "hourly". */
+  price: z.string().optional(),
+  /** What the price covers, e.g. "Per patch up to 12 in, primed for paint". */
+  priceNote: z.string().optional(),
+  /** What the job includes, one line each. */
+  includes: z.array(z.string()).default([]),
   image: z.string().optional(),
 });
 
@@ -98,6 +124,7 @@ export const reviewSchema = z.object({
   rating: z.number().min(1).max(5),
   source: z.string(),
   date: z.coerce.date(),
+  /** The job, as it would read on a punch list: "Rehung a sagging gate". */
   service: z.string().optional(),
   body: z.string(),
   featured: z.boolean().default(false),
@@ -110,14 +137,6 @@ export const faqSchema = z.object({
   home: z.boolean().default(false),
 });
 
-export const teamSchema = z.object({
-  name: z.string(),
-  role: z.string(),
-  since: z.number(),
-  bio: z.string(),
-  photo: z.string().optional(),
-});
-
 export const specialSchema = z.object({
   amount: z.string(),
   title: z.string(),
@@ -126,10 +145,12 @@ export const specialSchema = z.object({
 });
 
 export type Company = z.output<typeof companySchema>;
+export type Owner = z.output<typeof ownerSchema>;
+export type Rates = z.output<typeof ratesSchema>;
+export type NotOfferedData = z.output<typeof notOfferedSchema>;
 export type ServiceCategories = z.output<typeof serviceCategoriesSchema>;
 export type ServiceData = z.output<typeof serviceSchema>;
 export type AreaData = z.output<typeof areaSchema>;
 export type ReviewData = z.output<typeof reviewSchema>;
 export type FaqData = z.output<typeof faqSchema>;
-export type TeamData = z.output<typeof teamSchema>;
 export type SpecialData = z.output<typeof specialSchema>;

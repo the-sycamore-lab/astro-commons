@@ -1,25 +1,24 @@
 ---
+/**
+ * A section's title and intro, laid out like a form's section bar: the title
+ * over a heavy rule, the intro beside it on wide screens.
+ */
 interface Props {
   title: string;
   intro?: string;
-  align?: "start" | "center";
   class?: string;
   as?: "h1" | "h2";
 }
-const {
-  title,
-  intro,
-  align = "start",
-  class: className = "",
-  as: Tag = "h2",
-} = Astro.props;
-const centered = align === "center";
+const { title, intro, class: className = "", as: Tag = "h2" } = Astro.props;
 ---
 
 <div
-  class:list={["mb-10 max-w-2xl", centered && "mx-auto text-center", className]}
+  class:list={[
+    "mb-10 grid gap-3 border-b-2 border-base-content pb-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-10",
+    className,
+  ]}
 >
-  <Tag class="font-display text-4xl sm:text-5xl">{title}</Tag>
-  {intro && <p class="mt-4 text-lg text-base-content/75">{intro}</p>}
+  <Tag class="font-display text-3xl sm:text-4xl">{title}</Tag>
+  {intro && <p class="text-base-content/75 lg:text-right">{intro}</p>}
   <slot />
 </div>

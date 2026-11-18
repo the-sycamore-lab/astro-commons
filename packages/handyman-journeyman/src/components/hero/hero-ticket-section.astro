@@ -1,0 +1,83 @@
+---
+/**
+ * Hero variant: grid paper with the headline, the going rates and a phone
+ * button on one side, and the job ticket on the other, its yellow copy showing
+ * underneath. Pick it when the form brings in most jobs.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  listRates,
+  singletonEntryIds,
+} from "../../content/server";
+import { TicketForm } from "../forms";
+import { CallButton, Stamp, Stars } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.hero.ticket.title, intro = text.hero.ticket.intro } =
+  Astro.props;
+const rates = await listRates(locale);
+const hasRates = rates.length > 0;
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
+const ratingLine =
+  rating != null &&
+  [
+    text.ratedValue,
+    reviewSource && text.onSource,
+    reviewCount && text.fromReviews,
+  ]
+    .filter(Boolean)
+    .join(" ");
+const ticketHref = "#hero-request";
+---
+
+<section class="border-b-2 border-base-content grid-paper">
+  <div class="wrap grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16 lg:py-20">
+    <div class="flex flex-col">
+      <h1 class="max-w-[16ch] font-display text-5xl sm:text-6xl lg:text-7xl">
+        {title}
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-base-content/80">{intro}</p>
+      {hasRates && (
+        <dl class="mt-8 flex flex-col border border-base-content/40 bg-base-100 sm:w-fit sm:flex-row">
+          {rates.map((rate) => (
+            <div class="flex items-baseline justify-between gap-4 border-b border-base-content/20 px-4 py-2 last:border-b-0 sm:block sm:border-r sm:border-b-0 sm:last:border-r-0">
+              <dt class="field-label">{rate.label}</dt>
+              <dd class="font-mono text-lg font-semibold">{rate.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <CallButton class="btn-lg btn-primary" />
+        <a href={ticketHref} class="link font-medium lg:hidden">
+          {text.hero.ticket.orTicket}
+        </a>
+      </div>
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6 lg:mt-auto lg:pt-12">
+        <Stamp />
+        {ratingLine && (
+          <p class="flex flex-wrap items-center gap-2 text-sm">
+            <Stars rating={rating} />
+            <span>{ratingLine}</span>
+          </p>
+        )}
+      </div>
+    </div>
+    <TicketForm
+      compact
+      id="hero-request"
+      class="self-start shadow-[10px_10px_0_0_var(--color-accent)] lg:mt-2"
+    />
+  </div>
+</section>

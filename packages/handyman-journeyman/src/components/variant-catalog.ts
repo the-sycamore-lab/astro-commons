@@ -9,46 +9,30 @@ import type {
   VariantCatalog,
 } from "@sycamore-lab/astro-component-variation/server";
 
-import { CtaEmergencySection, CtaSplitSection } from "./cta";
-import { HeroFormSection, HeroLiverySection, HeroPickerSection } from "./hero";
-import {
-  CompactFooter,
-  FullFooter,
-  StickyHeader,
-  UtilityHeader,
-} from "./layout";
-import {
-  ServicesCardsSection,
-  ServicesCategoriesSection,
-  ServicesIndexSection,
-} from "./services";
-import { ReviewsGridSection, ReviewsSpotlightSection } from "./testimonials";
-import { TrustLedgerSection, TrustStripSection } from "./trust";
+import { CtaStampSection, CtaTearOffSection } from "./cta";
+import { HeroRateCardSection, HeroTicketSection } from "./hero";
+import { LedgerHeader, SlimHeader, StubFooter } from "./layout";
+import { ReviewsIndexCardsSection, ReviewsPunchListSection } from "./reviews";
+import { ServicesRateCardSection, ServicesTagsSection } from "./services";
 
 /** The library's variants, grouped by slot. */
 export const catalog = {
-  Header: { UtilityHeader, StickyHeader },
-  Footer: { FullFooter, CompactFooter },
-  HeroSection: { HeroLiverySection, HeroFormSection, HeroPickerSection },
-  TrustSection: { TrustStripSection, TrustLedgerSection },
-  ServicesSection: {
-    ServicesCardsSection,
-    ServicesCategoriesSection,
-    ServicesIndexSection,
-  },
-  ReviewsSection: { ReviewsSpotlightSection, ReviewsGridSection },
-  CtaSection: { CtaEmergencySection, CtaSplitSection },
+  Header: { LedgerHeader, SlimHeader },
+  Footer: { StubFooter },
+  HeroSection: { HeroTicketSection, HeroRateCardSection },
+  ServicesSection: { ServicesRateCardSection, ServicesTagsSection },
+  ReviewsSection: { ReviewsPunchListSection, ReviewsIndexCardsSection },
+  CtaSection: { CtaStampSection, CtaTearOffSection },
 } satisfies VariantCatalog;
 
 /** Sensible picks for `catalog`, to spread under a client's own picks. */
 export const defaults: Picks<Catalog> = {
-  Header: UtilityHeader,
-  Footer: FullFooter,
-  HeroSection: HeroFormSection,
-  TrustSection: TrustStripSection,
-  ServicesSection: ServicesCardsSection,
-  ReviewsSection: ReviewsSpotlightSection,
-  CtaSection: CtaEmergencySection,
+  Header: LedgerHeader,
+  Footer: StubFooter,
+  HeroSection: HeroTicketSection,
+  ServicesSection: ServicesRateCardSection,
+  ReviewsSection: ReviewsPunchListSection,
+  CtaSection: CtaStampSection,
 };
 
 export type Catalog = typeof catalog;

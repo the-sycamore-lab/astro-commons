@@ -1,8 +1,8 @@
 ---
 layout: ../layouts/thanks-layout.astro
-title: Request received
-heading: Thanks, your request is in
+title: Ticket received
+heading: Got your ticket, thanks
 homeLink: Back to the home page
 ---
 
-We call back within 15 minutes during business hours to confirm a time. If water is coming through the ceiling, don’t wait for us: call now.
+I read every ticket at the end of the day and call back the same evening with a price and the first open day. If you sent photos, even better.

@@ -3,88 +3,59 @@
 # Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-handyman-journeyman.
 
-- id: columbus
-  name: Columbus
-  county: Franklin
+- id: lawrenceville
+  name: Lawrenceville
+  county: Allegheny
   primary: true
   zips:
-    - "43201"
-    - "43202"
-    - "43204"
-    - "43206"
-    - "43209"
-    - "43214"
-    - "43215"
-    - "43223"
-  blurb: Our shop is on the west side, so most Columbus calls get a plumber within two hours.
+    - "15201"
+  blurb: I live a few blocks off Butler Street, so Lawrenceville rowhouses are where most of my weeks start.
 
-- id: dublin
-  name: Dublin
-  county: Franklin
+- id: bloomfield
+  name: Bloomfield
+  county: Allegheny
   zips:
-    - "43016"
-    - "43017"
-  blurb: Plenty of 1990s homes with original water heaters and polybutylene lines; we know them well.
+    - "15224"
+  blurb: Narrow brick houses, plaster everywhere and doors that have settled for a century. My kind of work.
 
-- id: westerville
-  name: Westerville
-  county: Franklin
+- id: highland-park
+  name: Highland Park
+  county: Allegheny
   zips:
-    - "43081"
-    - "43082"
+    - "15206"
+  blurb: Big old foursquares with original windows, trim and a lot of doors.
 
-- id: hilliard
-  name: Hilliard
-  county: Franklin
+- id: polish-hill
+  name: Polish Hill
+  county: Allegheny
   zips:
-    - "43026"
+    - "15219"
+  blurb: Steep streets and steep stairs. I carry a short ladder and park wherever I can.
 
-- id: grove-city
-  name: Grove City
-  county: Franklin
+- id: shadyside
+  name: Shadyside
+  county: Allegheny
   zips:
-    - "43123"
+    - "15232"
+  blurb: Apartments and duplexes, lots of mounting, assembly and move-in punch lists.
 
-- id: upper-arlington
-  name: Upper Arlington
-  county: Franklin
+- id: squirrel-hill
+  name: Squirrel Hill
+  county: Allegheny
   zips:
-    - "43220"
-    - "43221"
-  blurb: Older homes with clay sewer laterals; we run a camera before quoting any sewer work.
+    - "15217"
+  blurb: Plaster repairs, sash windows and TV mounts on brick fireplaces.
 
-- id: worthington
-  name: Worthington
-  county: Franklin
+- id: regent-square
+  name: Regent Square
+  county: Allegheny
   zips:
-    - "43085"
+    - "15218"
+  blurb: Brick colonials and Tudors with original hardware I try hard to save.
 
-- id: gahanna
-  name: Gahanna
-  county: Franklin
+- id: millvale
+  name: Millvale
+  county: Allegheny
   zips:
-    - "43230"
-
-- id: reynoldsburg
-  name: Reynoldsburg
-  county: Licking
-  zips:
-    - "43068"
-
-- id: delaware
-  name: Delaware
-  county: Delaware
-  zips:
-    - "43015"
-
-- id: pickerington
-  name: Pickerington
-  county: Fairfield
-  zips:
-    - "43147"
-
-- id: powell
-  name: Powell
-  county: Delaware
-  zips:
-    - "43065"
+    - "15209"
+  blurb: Just over the bridge from Lawrenceville, so no trip fee here either.

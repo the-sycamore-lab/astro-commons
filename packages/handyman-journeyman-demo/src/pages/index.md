@@ -1,5 +1,5 @@
 ---
 layout: ../layouts/home-layout.astro
-servicesTitle: What we fix
-servicesIntro: Most repairs are done on the first visit. Our trucks carry the parts for the jobs below.
+servicesTitle: The jobs I do most
+servicesIntro: Flat rates for the common ones. Everything else is on my hourly rate, and I tell you which before I come.
 ---

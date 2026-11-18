@@ -1,9 +1,10 @@
 ---
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-journeyman/server";
 import {
-  FinancingSection,
+  NotOfferedSection,
   PageHeader,
   ProcessSection,
+  RatesSection,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-handyman-journeyman/server";
 
@@ -22,7 +23,8 @@ const props = unpackPageLayoutProps(Astro.props);
 <Layout title={props.title} description={props.description}>
   <PageHeader title={props.title} intro={props.intro} />
   <ServicesSection title={props.sectionTitle} />
-  <FinancingSection />
+  <RatesSection />
+  <NotOfferedSection />
   <ProcessSection />
   <CtaSection />
 </Layout>

@@ -1,5 +1,8 @@
 ---
-/** Why-choose-us block built from guarantees in company.yaml. */
+/**
+ * The promises from `guarantees` in company.yaml, set as the numbered terms
+ * printed on the back of a work order. Renders nothing without guarantees.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -7,52 +10,44 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { Icon, Photo, SectionHeading } from "../ui";
+import { SectionHeading } from "../ui";
 
 interface Props {
   title?: string;
-  image?: string;
 }
 
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
-const { title = text.guarantees.title, image } = Astro.props;
+const { title = text.guarantees.title } = Astro.props;
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
   singletonEntryIds.company,
 );
-const guarantees = company.guarantees ?? [];
+const guarantees = (company.guarantees ?? []).map((guarantee, index) => ({
+  ...guarantee,
+  number: `${index + 1}.`,
+}));
 const hasGuarantees = guarantees.length > 0;
 ---
 
 {hasGuarantees && (
-  <section class="section">
-    <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
-      <div>
-        <SectionHeading title={title} intro={text.guarantees.intro} />
-        <Photo
-          src={image}
-          alt={text.guarantees.photoAlt}
-          brief={text.guarantees.photoBrief}
-          class="hidden aspect-4/3 w-full rounded-box lg:flex"
-        />
-      </div>
-      <dl class="grid gap-10 sm:grid-cols-2">
+  <section class="bg-base-200 section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={text.guarantees.intro} />
+      <ol class="grid gap-x-12 gap-y-8 md:grid-cols-2">
         {guarantees.map((guarantee) => (
-          <div>
-            <dt class="flex items-start gap-3 font-display text-2xl">
-              <Icon
-                name="shield"
-                size={28}
-                class="mt-0.5 shrink-0 text-primary"
-              />
-              {guarantee.title}
-            </dt>
-            <dd class="mt-2 pl-10 text-base-content/75">{guarantee.body}</dd>
-          </div>
+          <li class="grid grid-cols-[2.5rem_minmax(0,1fr)]">
+            <span class="font-mono text-lg text-primary" aria-hidden="true">
+              {guarantee.number}
+            </span>
+            <div>
+              <h3 class="font-display text-xl">{guarantee.title}</h3>
+              <p class="mt-1 text-base-content/80">{guarantee.body}</p>
+            </div>
+          </li>
         ))}
-      </dl>
+      </ol>
     </div>
   </section>
 )}

@@ -1,0 +1,56 @@
+---
+/**
+ * Services variant: a price list, grouped by category, each job with a dotted
+ * leader to its flat rate and a line on what the rate covers. Pick it when the
+ * prices are the point. A job with no `price` reads as text.services.quote.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServiceGroups } from "../../content/server";
+import { RateList, SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
+
+type Props = ServicesComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.services.title, intro, ...query } = Astro.props;
+const groups = (await listServiceGroups(query, locale)).map((group) => ({
+  category: group.category,
+  items: group.services.map((service) => ({
+    label: service.data.title,
+    value: service.data.price ?? text.services.quote,
+    note: service.data.priceNote ?? service.data.summary,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(service.id).id}`,
+    ),
+  })),
+}));
+const isPartial = Boolean(query.featuredOnly || query.limit);
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
+---
+
+<section class="section">
+  <div class="wrap">
+    <SectionHeading title={title} intro={intro} />
+    <div class="grid gap-x-14 gap-y-10 lg:grid-cols-2">
+      {groups.map((group) => (
+        <div>
+          <h3 class="border-b border-base-content pb-1 font-mono text-sm font-semibold">
+            {group.category}
+          </h3>
+          <RateList items={group.items} />
+        </div>
+      ))}
+    </div>
+    <p class="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-base-content/80">
+      <span>{text.services.unlisted}</span>
+      {isPartial && (
+        <a href={servicesHref} class="link font-medium text-base-content">
+          {text.services.seeAll}
+        </a>
+      )}
+    </p>
+  </div>
+</section>

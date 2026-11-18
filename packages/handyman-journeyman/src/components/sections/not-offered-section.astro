@@ -1,0 +1,57 @@
+---
+/**
+ * "What I don't do": the jobs turned down, each crossed off with who to call
+ * instead. Reads `notOffered` in company.yaml; renders nothing when it is empty.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.notOffered.title, intro = text.notOffered.intro } =
+  Astro.props;
+const {
+  data: { notOffered },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const hasItems = notOffered.length > 0;
+---
+
+{hasItems && (
+  <section class="bg-base-200 section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-x-12 gap-y-6 md:grid-cols-2">
+        {notOffered.map((item) => (
+          <li class="flex gap-4">
+            <span
+              class="mt-0.5 grid size-6 shrink-0 place-items-center border-2 border-base-content text-primary"
+              aria-hidden="true"
+            >
+              <Icon name="cross" size={16} />
+            </span>
+            <div>
+              <h3 class="text-lg font-medium">{item.title}</h3>
+              {item.note && (
+                <p class="mt-0.5 text-base-content/75">{item.note}</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

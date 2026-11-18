@@ -1,0 +1,56 @@
+---
+/**
+ * Header variant: the top of a work order. Business name and phone number on
+ * the first line, the pages as boxed cells across the second. Pick it when the
+ * phone is how most jobs come in.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const callLabel = text.callPhone;
+---
+
+<header class="relative z-30 border-b-2 border-base-content bg-base-100">
+  <div class="wrap flex items-center justify-between gap-4 py-3">
+    <Logo />
+    <div class="flex items-center gap-1 sm:gap-3">
+      <a
+        href={contact.phoneHref}
+        class="hidden flex-col border-l border-base-content/20 pl-4 leading-tight sm:flex"
+      >
+        <span class="field-label">{text.header.callOrText}</span>
+        <span class="font-mono text-lg font-semibold">{contact.phone}</span>
+      </a>
+      <LanguageSwitcher />
+      <ThemeToggle />
+      <a
+        href={contact.phoneHref}
+        class="btn btn-square btn-primary sm:hidden"
+        aria-label={callLabel}
+      >
+        <Icon name="phone" size={20} />
+      </a>
+      <MobileNav cells />
+    </div>
+  </div>
+  <div class="hidden border-t border-base-content/20 lg:block">
+    <NavLinks cells class="wrap" />
+  </div>
+</header>

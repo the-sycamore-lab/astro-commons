@@ -1,7 +1,7 @@
 ---
 /**
- * Standalone message page body (404, form confirmation): H1, the client's
- * wording in the slot, a call button and an optional link home.
+ * Standalone message page body (404, form confirmation): H1 on grid paper, the
+ * client's wording in the slot, a call button and an optional link home.
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -16,17 +16,21 @@ const { title, homeLinkLabel } = Astro.props;
 const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
 ---
 
-<section class="wrap section">
-  <h1 class="font-display text-6xl">{title}</h1>
-  <div class="mt-4 max-w-xl text-lg text-base-content/75 [&_a]:link">
-    <slot />
+<section class="grid-paper">
+  <div class="wrap section">
+    <div class="max-w-2xl border-2 border-base-content bg-base-100 p-6 sm:p-10">
+      <h1 class="font-display text-4xl sm:text-6xl">{title}</h1>
+      <div class="mt-4 text-lg text-base-content/80 [&_a]:link">
+        <slot />
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 perforated">
+        <CallButton class="btn-lg btn-primary" />
+        {homeLinkLabel && (
+          <a href={homeHref} class="link">
+            {homeLinkLabel}
+          </a>
+        )}
+      </div>
+    </div>
   </div>
-  <CallButton class="mt-8 btn-lg btn-primary" />
-  {homeLinkLabel && (
-    <p class="mt-6">
-      <a href={homeHref} class="link">
-        {homeLinkLabel}
-      </a>
-    </p>
-  )}
 </section>

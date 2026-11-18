@@ -6,38 +6,43 @@
 - id: f1
   home: true
   topic: Pricing
-  question: Do you charge by the hour?
-  answer: No. After diagnosing the problem, your plumber gives you a written flat-rate price. You approve it before any work starts, and that's the price you pay even if the job takes longer than expected.
+  question: Do you charge by the hour or by the job?
+  answer: Both. The common jobs on my price list have a flat rate. Everything else is $85 an hour, with a $125 minimum that covers the first 90 minutes. I tell you which applies before I come.
 
 - id: f2
   home: true
   topic: Scheduling
-  question: Can you come today?
-  answer: Usually, yes. Call before noon and we can almost always get a plumber to you the same day. For leaks and no-heat emergencies we dispatch around the clock.
+  question: How soon can you come?
+  answer: I’m usually booked about a week out. If you’re flexible, I sometimes fit small jobs into gaps sooner, so say so on your ticket.
 
 - id: f3
   home: true
   topic: Pricing
-  question: Is there a fee to come out?
-  answer: There's a $79 diagnostic fee, which we waive if you go ahead with the repair. Care Club members never pay it.
+  question: Is it worth calling for one small thing?
+  answer: The minimum covers 90 minutes, so it’s worth saving up a few small jobs. Most people send me a list and I work through it in one visit.
 
 - id: f4
   home: true
-  topic: Warranty
-  question: What if the repair fails?
-  answer: All our workmanship carries a two-year warranty. If something we fixed fails, we come back and make it right at no charge.
+  topic: About me
+  question: Will someone else show up?
+  answer: No. It’s just me. I don’t subcontract, so the person you talk to on the phone is the one who does the work.
 
 - id: f5
-  topic: Emergencies
-  question: What should I do while I wait for an emergency plumber?
-  answer: Turn off the main water shut-off, usually where the water line enters the house near the meter. If water is near outlets or appliances, switch off power to that area at the breaker panel.
+  topic: Materials
+  question: Do I buy the parts or do you?
+  answer: Either way. If I pick them up, you pay what I paid, with the receipt on the invoice. If you’ve already got the fixture or the paint, I just bring the tools.
 
 - id: f6
-  topic: Payment
-  question: Do you offer financing?
-  answer: Yes. Larger jobs like water heaters, repipes and sewer lines can be financed over 12 to 60 months, with 0% APR options for qualified buyers.
+  topic: About me
+  question: Are you licensed and insured?
+  answer: I’m registered as a Pennsylvania home improvement contractor (PA HIC #PA171234) and carry $1M in general liability insurance. I’ll email you the certificate if you need it.
 
 - id: f7
-  topic: General
-  question: Are your plumbers employees or subcontractors?
-  answer: Every plumber is a licensed, background-checked Fairwater employee. We don't subcontract service calls.
+  topic: Warranty
+  question: What if something you fixed breaks again?
+  answer: My work is guaranteed for a year. Call me and I’ll come back and fix it at no charge.
+
+- id: f8
+  topic: Payment
+  question: How do I pay?
+  answer: Card, check or Venmo when the job’s done. I only ask for a deposit on jobs over $500, to cover materials.

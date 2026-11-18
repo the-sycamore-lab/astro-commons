@@ -1,10 +1,16 @@
 ---
+/**
+ * The standard pages as a row of links, for wide screens. `cells` draws them
+ * as the boxed cells of a form's header row, from `lg` up; without it they sit
+ * inline, from `xl` up. MobileNav takes the same `cells` flag to match.
+ */
 import { getText } from "../../content/server";
 import { getNav } from "./nav";
 interface Props {
+  cells?: boolean;
   class?: string;
 }
-const { class: className = "" } = Astro.props;
+const { cells = false, class: className = "" } = Astro.props;
 const locale = Astro.currentLocale;
 const text = await getText(locale);
 const nav = await getNav(locale);
@@ -15,17 +21,30 @@ const links = nav.map((item) => {
 });
 ---
 
-<nav aria-label={text.nav.main} class:list={["hidden xl:block", className]}>
-  <ul class="flex items-center gap-1">
+<nav
+  aria-label={text.nav.main}
+  class:list={["hidden", cells ? "lg:block" : "xl:block", className]}
+>
+  <ul
+    class:list={[
+      "flex",
+      cells
+        ? "divide-x divide-base-content/20 border-x border-base-content/20"
+        : "items-center gap-1",
+    ]}
+  >
     {links.map((item) => (
-      <li>
+      <li class:list={[cells && "flex-1"]}>
         <a
           href={item.href}
           aria-current={item.current}
           class:list={[
-            "rounded-field px-3 py-2 font-medium whitespace-nowrap hover:bg-base-200",
+            "block whitespace-nowrap hover:bg-base-200",
+            cells
+              ? "px-4 py-3 text-center text-sm font-medium"
+              : "px-3 py-2 font-mono text-sm",
             item.active &&
-              "text-primary underline decoration-2 underline-offset-8",
+              "bg-base-200 text-primary underline decoration-2 underline-offset-[6px]",
           ]}
         >
           {item.label}

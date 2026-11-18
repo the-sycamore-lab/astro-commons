@@ -4,7 +4,7 @@
  *   integrations: [handymanJourneyman()]
  *
  * It adds Tailwind, MDX (for the src/pages/ files of [slug] routes), the sitemap
- * (without the quote form's /thanks page) and the brand font. It also installs
+ * (without the job ticket form's /thanks page) and the brand fonts. It also installs
  * the color mode config, the dev variant switcher and the Web3Forms env
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
@@ -37,7 +37,7 @@ export function handymanJourneyman(
           // would repeat every locale.
           ...(config.i18n ? {} : { i18n: englishOnly }),
           vite: { plugins: [tailwindcss()] },
-          fonts: [brandFont],
+          fonts: [brandFont, ticketFont],
           integrations: [
             mdx(),
             sitemap({
@@ -76,21 +76,32 @@ export * from "@sycamore-lab/astro-component-variation/integration";
 export * from "@sycamore-lab/astro-i18n/integration";
 export * from "@sycamore-lab/astro-web3-forms/integration";
 
-/**
- * One family, two voices: condensed widths for headlines (van-door lettering),
- * normal width for body copy.
- */
-const brandFont: NonNullable<
+type FontFamily = NonNullable<
   AstroUserConfig<
     never,
     never,
     [ReturnType<typeof fontProviders.google>]
   >["fonts"]
->[0] = {
+>[0];
+
+/**
+ * Headlines and copy. IBM Plex was drawn for engineering forms and manuals;
+ * its width axis lets a theme letter headlines condensed, like a title block.
+ */
+const brandFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Archivo",
-  weights: ["100 900"],
+  name: "IBM Plex Sans",
+  weights: ["300 700"],
   styles: ["normal", "italic"],
-  options: { experimental: { variableAxis: { wdth: [["62", "125"]] } } },
+  options: { experimental: { variableAxis: { wdth: [["85", "100"]] } } },
   cssVariable: "--font-brand",
+};
+
+/** Field labels, prices and phone numbers: the typed parts of a work order. */
+const ticketFont: FontFamily = {
+  provider: fontProviders.google(),
+  name: "IBM Plex Mono",
+  weights: ["400", "500", "600"],
+  styles: ["normal"],
+  cssVariable: "--font-ticket",
 };

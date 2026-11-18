@@ -82,6 +82,43 @@ export type ServicesQuery = {
   limit?: number;
 };
 
+/**
+ * `listServices`, grouped by category in the order of
+ * services/categories.yaml. Categories it doesn't list follow, in the order
+ * their first service appears.
+ */
+export async function listServiceGroups(
+  query: ServicesQuery = {},
+  locale: string = defaultLocale,
+): Promise<ServiceGroup[]> {
+  const services = await listServices(query, locale);
+  const order =
+    (
+      await getLocalizedEntry(
+        locale,
+        collectionIds.serviceCategories,
+        singletonEntryIds.serviceCategories,
+      )
+    )?.data.order ?? [];
+  const categories = [
+    ...new Set(services.map((service) => service.data.category)),
+  ].sort((a, b) => rank(a) - rank(b));
+  return categories.map((category) => ({
+    category,
+    services: services.filter((service) => service.data.category === category),
+  }));
+
+  function rank(category: string): number {
+    const index = order.indexOf(category);
+    return index === -1 ? order.length : index;
+  }
+}
+
+export type ServiceGroup = {
+  category: string;
+  services: CollectionEntry<typeof collectionIds.services>[];
+};
+
 export async function listReviews(
   { limit, featuredOnly = false }: ReviewsQuery = {},
   locale: string = defaultLocale,
@@ -117,3 +154,31 @@ function layerText<T>(pack: T, overrides: unknown): T {
 function isGroup(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
+
+/**
+ * The figures in company.yaml's `rates` that are set, each with its label
+ * from the wording: hourly rate, minimum charge, trip fee.
+ */
+export async function listRates(
+  locale: string = defaultLocale,
+): Promise<RateItem[]> {
+  const [company, text] = await Promise.all([
+    getLocalizedEntry(locale, collectionIds.company, singletonEntryIds.company),
+    getText(locale),
+  ]);
+  const rates = company?.data.rates;
+  const items: (RateItem | undefined)[] = [
+    rates?.hourly
+      ? { label: text.rates.hourly, value: rates.hourly }
+      : undefined,
+    rates?.minimum
+      ? { label: text.rates.minimum, value: rates.minimum }
+      : undefined,
+    rates?.tripFee
+      ? { label: text.rates.tripFee, value: rates.tripFee }
+      : undefined,
+  ];
+  return items.filter((item) => item !== undefined);
+}
+
+export type RateItem = { label: string; value: string };

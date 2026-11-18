@@ -14,8 +14,8 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 
 <ContactLayout
-  title="Contact & book service"
-  heading="Book a plumber"
-  intro="Call for the fastest response. Or send the form and dispatch will call you back to confirm a time."
-  description={`Call ${company.contact.phone} or request a plumber online.`}
+  title="Contact"
+  heading="Send me a job ticket"
+  intro="Tell me what needs doing and where. I read every ticket at the end of the day and call back the same evening."
+  description={`Call or text ${company.contact.phone}, or send ${company.owner.name} a job ticket online.`}
 />

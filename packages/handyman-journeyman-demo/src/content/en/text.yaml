@@ -1,42 +1,25 @@
 # yaml-language-server: $schema=../../../.astro/collections/text.schema.json
 #
-# Wording that depends on the trade, and any change to the interface wording
-# (labels, buttons, headings). Every key has a trade-neutral default and can be
-# left out. The wording is used as written. Field docs:
-# src/content/text-schema.ts in @sycamore-lab/astro-handyman-journeyman.
+# Wording that depends on the business, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out. The
+# wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-journeyman.
 hero:
-  form:
-    title: Plumbing done right, priced up front, finished today.
-    requestTitle: Request a plumber
-  livery:
-    title: Leak, clog or no hot water? A licensed plumber can be at your door today.
-  picker:
-    title: Tell us what’s wrong. We’ll send the right plumber.
-    photoAlt: Fairwater Plumbing plumber at a customer’s front door
+  ticket:
+    title: The small jobs on your list, done properly.
+    intro: I’m Mike. I fix plaster, doors, fixtures and the rest of the list in Pittsburgh’s old houses. You get the price before I start, and I clean up before I leave.
+  rates:
+    intro: No surprise invoices. Flat rates for the jobs I do every week, $85 an hour for everything else, and I tell you which is which on the phone.
+owner:
+  portraitBrief: Mike in work clothes on a Lawrenceville porch, tool bag at his feet
 cta:
-  emergency:
-    title: Water where it shouldn’t be? Call now.
-  split:
-    emergencyBody: Burst pipe, sewage backup or no water at all.
-    bookBody: Pick a time that suits you. We’ll confirm by text and send a photo of your plumber before they arrive.
-staff: licensed plumbers
+  stamp:
+    title: Got a list? Send it over.
+    intro: Text me a photo of what needs fixing. I call back the same evening with a price and the first open day.
+  tearOff:
+    title: Handy with old houses.
+    intro: Sticking doors, cracked plaster, shelves to hang, flat-packs to build. Take a number.
 areas:
-  title: Plumbers across Columbus and nearby
-guarantees:
-  intro: Every job, every plumber. If we don’t keep one of these, tell us and we’ll make it right.
-  photoAlt: Plumber laying a drop cloth before starting work
-  photoBrief: Plumber in shoe covers laying a drop cloth in a kitchen
-membership:
-  body: Catch small problems before they turn into a flooded basement. One yearly visit, and you skip the line whenever something goes wrong.
-process:
-  steps:
-    - title: Call or book online
-      body: A real person answers. We give you a two-hour arrival window.
-    - title: We text when we’re on the way
-      body: With your plumber’s name and photo, so you know who’s at the door.
-    - title: You approve the price
-      body: Your plumber diagnoses the problem and shows you options with flat-rate prices.
-    - title: Fixed, cleaned up, guaranteed
-      body: We test the repair, clean up, and back it with a two-year warranty.
-services:
-  categoriesTitle: Plumbing services
+  title: Where I work around Pittsburgh
+contact:
+  pickUp: I’m usually up a ladder, so I may not pick up. Leave a message or text, and I’ll call back the same evening.

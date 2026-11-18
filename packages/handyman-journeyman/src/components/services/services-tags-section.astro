@@ -1,0 +1,78 @@
+---
+/**
+ * Services variant: one hang tag per job, punched at the top, with its icon,
+ * summary and the price on a tear-off strip. Pick it for a short list of jobs
+ * the visitor should recognize at a glance.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServices } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
+
+type Props = ServicesComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.services.title, intro, ...query } = Astro.props;
+const services = (await listServices(query, locale)).map((service) => ({
+  ...service.data,
+  priceLabel: service.data.price ?? text.services.quote,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+}));
+const isPartial = Boolean(query.featuredOnly || query.limit);
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
+---
+
+<section class="section">
+  <div class="wrap">
+    <SectionHeading title={title} intro={intro} />
+    <ul class="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((service) => (
+        <li>
+          <a
+            href={service.href}
+            class="group relative flex h-full flex-col border-2 border-base-content bg-base-100 hover:bg-base-200"
+          >
+            <span
+              class="absolute top-3 left-1/2 size-3.5 -translate-x-1/2 rounded-full border-2 border-base-content bg-base-200"
+              aria-hidden="true"
+            ></span>
+            <span class="flex flex-1 flex-col px-5 pt-10 pb-5">
+              {service.icon && (
+                <Icon name={service.icon} size={30} class="text-primary" />
+              )}
+              <h3 class="mt-4 font-display text-xl group-hover:underline">
+                {service.title}
+              </h3>
+              <span class="mt-2 text-sm text-base-content/75">
+                {service.summary}
+              </span>
+            </span>
+            <span class="px-5 py-3 perforated">
+              <span class="block font-mono text-lg font-semibold">
+                {service.priceLabel}
+              </span>
+              {service.priceNote && (
+                <span class="block text-xs text-base-content/70">
+                  {service.priceNote}
+                </span>
+              )}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-base-content/80">
+      <span>{text.services.unlisted}</span>
+      {isPartial && (
+        <a href={servicesHref} class="link font-medium text-base-content">
+          {text.services.seeAll}
+        </a>
+      )}
+    </p>
+  </div>
+</section>

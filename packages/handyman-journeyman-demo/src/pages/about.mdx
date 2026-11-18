@@ -16,19 +16,20 @@ export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("en");
 
 <AboutLayout
-  title="About us"
-  heading={`Family-owned since ${company.founded}`}
-  intro={`${years} years, ${company.stats.technicians} plumbers, still answering the phone ourselves.`}
-  description={`${company.legalName}: family-owned since ${company.founded}.`}
-  photoAlt="The first Fairwater van, 1987"
-  photoBrief="Archive photo of the original van, or the current fleet lined up"
-  storyTitle="One van, one phone number"
+  title="About me"
+  heading={`One person, one van, since ${company.founded}`}
+  intro={`${years} years fixing Pittsburgh houses on my own. You talk to me, and I do the work.`}
+  description={`${company.owner.name}, owner of ${company.name}: a one-person handyman business in Pittsburgh since ${company.founded}.`}
+  ownerTitle={company.owner.name}
+  photoAlt="Mike’s van parked on a Lawrenceville street"
+  photoBrief="The white van with the ladder rack, parked outside a rowhouse"
+  storyTitle="Why I work alone"
 >
 
-Walt Brenner started {company.name} in {company.founded} with a single van and a promise he still repeats to every new hire: tell people the price before you pick up a wrench.
+I’ve worked for big outfits. The jobs got bigger, the crews got younger and nobody stayed long enough to know the customer. When I went out on my own in {company.founded}, I decided to keep it to one person, so the one you call is the one who comes.
 
-Today we run {company.stats.technicians} trucks across the region, but the phone number on the side hasn’t changed. Every plumber is a licensed employee, trained in our own shop, and we still review every large quote as a family before it goes out.
+That means I can’t do everything, and I’m upfront about it. I don’t climb roofs, I don’t pull new wiring and I don’t take on remodels. What I do is the long list of small things that make an old house work: doors that close, walls without holes, faucets that don’t drip and shelves that stay up.
 
-We sponsor two apprentices a year through the local trade school and donate a water heater install each winter to a family nominated by our customers.
+I book about a week out, I show up in the window I give you, and I don’t leave until we’ve walked through the job together.
 
 </AboutLayout>

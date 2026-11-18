@@ -3,8 +3,7 @@
 # Display order of the `category` values in the service files. Categories not
 # listed sort last.
 order:
-  - Repairs
-  - Drains & sewer
-  - Water heaters
-  - Installations
-  - Water quality
+  - Walls & ceilings
+  - Doors, windows & trim
+  - Fixtures & minor plumbing
+  - Mounting & assembly

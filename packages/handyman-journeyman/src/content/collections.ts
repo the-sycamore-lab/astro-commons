@@ -22,7 +22,6 @@ import {
   serviceCategoriesSchema,
   serviceSchema,
   specialSchema,
-  teamSchema,
 } from "./schemas";
 import { textSchema } from "./text-schema";
 
@@ -55,10 +54,6 @@ export const collections = {
   [collectionIds.faqs]: defineCollection({
     loader: localizedFile("faqs.yaml"),
     schema: faqSchema,
-  }),
-  [collectionIds.team]: defineCollection({
-    loader: localizedFile("team.yaml"),
-    schema: teamSchema,
   }),
   [collectionIds.specials]: defineCollection({
     loader: localizedFile("specials.yaml"),

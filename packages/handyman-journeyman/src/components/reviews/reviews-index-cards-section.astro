@@ -1,0 +1,80 @@
+---
+/**
+ * Reviews variant: each review written out on a ruled index card with a red
+ * header line, the cards set down a little crooked. Pick it for longer reviews.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  listReviews,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading, Stars } from "../ui";
+import { summarizeRating } from "./review-summary";
+import type { ReviewsComponentProps } from "./reviews-component-props";
+
+type Props = ReviewsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.reviews.indexCards.title, ...query } = Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const reviews = (await listReviews(query, locale)).map((review) => ({
+  ...review.data,
+  signedBy: `${review.data.author}, ${review.data.location}`,
+  heading:
+    review.data.service ?? `${review.data.author}, ${review.data.location}`,
+  dateLine: `${review.data.date.toLocaleDateString(locale, {
+    month: "long",
+    year: "numeric",
+  })} ${text.reviews.date} ${review.data.source}`,
+}));
+const intro = summarizeRating(text, company.stats);
+const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
+const hasReviews = reviews.length > 0;
+const onReviewsPage = Astro.url.pathname.startsWith(reviewsHref);
+---
+
+{hasReviews && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {reviews.map((review) => (
+          <li class="odd:rotate-[-0.6deg] even:rotate-[0.5deg]">
+            <figure class="flex h-full flex-col border border-base-content/25 bg-base-100 shadow-[0_2px_0_0_color-mix(in_oklab,var(--color-base-content)_15%,transparent)]">
+              <figcaption class="flex items-center justify-between gap-3 border-b-2 border-primary px-5 pt-4 pb-2">
+                <span class="font-medium">{review.heading}</span>
+                <Stars rating={review.rating} />
+              </figcaption>
+              <blockquote class="flex-1 ruled px-5 pt-1 pb-4 leading-8 [--rule:2rem]">
+                {review.body}
+              </blockquote>
+              <p class="px-5 pb-4 font-mono text-xs text-base-content/75">
+                {review.service && (
+                  <span class="block text-sm text-base-content">
+                    {review.signedBy}
+                  </span>
+                )}
+                {review.dateLine}
+              </p>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      {!onReviewsPage && (
+        <p class="mt-10">
+          <a href={reviewsHref} class="link font-medium">
+            {text.reviews.readMore}
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

@@ -1,0 +1,64 @@
+---
+/**
+ * Call-to-action variant: a band with the phone number stamped big across it,
+ * and the text and email options beside. Pick it to close a page on the phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookButton, Icon } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.cta.stamp.title, intro = text.cta.stamp.intro } =
+  Astro.props;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const emailHref = `mailto:${contact.email}`;
+---
+
+<section class="border-y-2 border-base-content bg-base-200">
+  <div class="wrap grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-20">
+    <div>
+      <h2 class="max-w-[18ch] font-display text-4xl sm:text-5xl">{title}</h2>
+      <p class="mt-4 max-w-xl text-lg text-base-content/80">{intro}</p>
+      <ul class="mt-6 flex flex-wrap gap-3">
+        {contact.sms && (
+          <li>
+            <a href={contact.sms} class="btn btn-outline">
+              <Icon name="message" size={18} /> {text.contact.sendText}
+            </a>
+          </li>
+        )}
+        <li>
+          <a href={emailHref} class="btn btn-outline">
+            <Icon name="mail" size={18} /> {text.cta.stamp.email}
+          </a>
+        </li>
+        <li>
+          <BookButton class="btn-ghost underline underline-offset-4" />
+        </li>
+      </ul>
+    </div>
+    <a
+      href={contact.phoneHref}
+      class="group -rotate-3 justify-self-start border-[3px] border-primary px-5 py-4 text-primary outline-2 outline-offset-4 outline-primary hover:bg-base-100 lg:justify-self-end"
+    >
+      <span class="block font-mono text-sm">{text.header.callOrText}</span>
+      <span class="block font-mono text-3xl font-semibold tracking-tight whitespace-nowrap sm:text-5xl">
+        {contact.phone}
+      </span>
+    </a>
+  </div>
+</section>

@@ -49,7 +49,7 @@ const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
   />
   <ZipCodesSection zips={zips} />
   <ServicesSection title={props.servicesTitle} featuredOnly />
-  <ReviewsSection />
+  <ReviewsSection limit={3} />
   <GuaranteesSection />
   <CtaSection />
 </Layout>

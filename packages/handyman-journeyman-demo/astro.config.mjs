@@ -4,10 +4,10 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://example-plumbing.com",
+  site: "https://example-kowalski-repair.com",
   integrations: [
     handymanJourneyman({
-      // Also registers the brand font (Archivo).
+      // Also registers the brand fonts (IBM Plex Sans and IBM Plex Mono).
       // colorMode default: system | light | dark. toggle: light/dark button in the header.
       colorMode: { default: "system", toggle: true },
     }),

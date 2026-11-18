@@ -3,29 +3,28 @@ import type { LocalePack } from "./locale-pack";
 
 /**
  * English wording, for the company in the given locale: also the fallback for
- * languages the library doesn't ship.
+ * languages the library doesn't ship. Written in the first person, as the one
+ * person who runs the business and does the work.
  */
 export async function en(locale: string): Promise<LocalePack> {
   const {
     name,
     city,
     phone,
-    years,
-    founded,
     rating,
     reviewCount,
     reviewSource,
-    affiliations,
-    membershipName,
+    ownerFirstName,
+    hourly,
   } = await getCompanyFacts(locale);
   return {
     nav: {
       links: {
-        services: "Services",
+        services: "Services & prices",
         specials: "Specials",
-        serviceAreas: "Service areas",
+        serviceAreas: "Where I work",
         reviews: "Reviews",
-        about: "About",
+        about: "About me",
         faq: "FAQ",
         contact: "Contact",
         home: "Home",
@@ -40,200 +39,185 @@ export async function en(locale: string): Promise<LocalePack> {
     logoHome: `${name} home`,
     callPhone: `Call ${phone}`,
     bookOnline: "Book online",
-    requestService: "Request service",
-    reviews: {
-      leave: "Leave us a review",
-      grid: {
-        title: "What neighbors say",
-      },
-      spotlight: {
-        title: "Rated by the people we’ve worked for",
-      },
-      readMore: "Read more reviews",
-      readOn: `Read them on ${reviewSource || "Google"}`,
-      date: "on",
-    },
+    requestService: "Send a job ticket",
     switchToDark: "Switch to dark mode",
     switchToLight: "Switch to light mode",
     photoPlaceholder: "Photo:",
     starsLabel: "out of 5 stars",
-    specials: {
-      seeAll: "See all specials",
-      title: "Current specials",
-      intro: "Mention the offer when you call or book. One per visit.",
-      expires: "Expires",
-      claim: "Claim by phone",
-    },
-    footer: {
-      years: `${years} years`,
-      facts: "one phone number.",
-      allAreas: "All areas",
-      getInTouch: "Get in touch",
-      rights: "All rights reserved.",
-      privacy: "Privacy",
-      sitemap: "Sitemap",
-    },
     ratedValue: `Rated ${rating}`,
-    ratingAverage: `${rating} average`,
-    byNeighbors: `by ${reviewCount} neighbors`,
     fromReviews: `from ${reviewCount} reviews`,
-    reviewCount: `${reviewCount} reviews`,
     onSource: `on ${reviewSource}`,
-    yearsServingCity: `${years} years serving ${city} families`,
-    yearsInCity: `${years} years in ${city}`,
-    yearsInBusiness: `${years} years in business`,
-    licensedEmployees: "Licensed, background-checked employees",
-    open247: "Open 24/7",
-    sameDayService: "Same-day service",
-    priceAgreed: "Price agreed before work starts",
+    header: {
+      callOrText: "Call or text",
+    },
+    stamp: {
+      licensed: "Licensed & insured",
+    },
     hero: {
-      form: {
-        title: "Done right, priced up front, finished today.",
-        requestTitle: "Request a visit",
+      ticket: {
+        title: "The small jobs on your list, done properly.",
+        intro:
+          "Repairs, fixtures, patching and assembly. You get the price before I start, and I clean up before I leave.",
+        orTicket: "or fill in a job ticket",
       },
-      livery: {
-        title: "Something broken? A licensed pro can be at your door today.",
-      },
-      picker: {
-        title: "Tell us what’s wrong. We’ll send the right person.",
-        question: "What do you need help with?",
-        zip: "ZIP",
-        next: "Next",
-        ratherTalk: "Rather talk?",
-        photoAlt: `${name} technician at a customer’s front door`,
-        photoBrief:
-          "Technician in uniform at a customer's front door, van behind",
+      rates: {
+        title: "Fair rates, written down before I start.",
+        intro:
+          "No surprise invoices. Flat rates for the common jobs, an hourly rate for everything else, and I tell you which is which on the phone.",
+        card: "Rate card",
+        jobs: "Common jobs",
       },
     },
-    trust: {
-      credentials: "Credentials",
-      since: `Since ${founded}, ${years} years`,
-      stars: `${rating} stars`,
+    owner: {
+      portrait: "Portrait of",
+      portraitBrief:
+        "The owner in work clothes, outside a customer's front door",
+      credentials: "Registered, insured and certified",
     },
-    ledger: {
-      facts: "Company facts",
-      founded: "Year founded",
-      jobs: "Jobs completed",
-      staff: "on staff",
-      averageOf: `Average of ${reviewCount} reviews`,
-      average: "Average rating",
-      memberOf: `Member of ${affiliations}.`,
-      familyOwned: `Family-owned for ${years} years.`,
+    rates: {
+      title: "Rates and terms",
+      intro: "The same for every customer. Ask me anything that isn't here.",
+      hourly: "Hourly rate",
+      minimum: "Minimum charge",
+      tripFee: "Trip fee",
+      notes: "The fine print",
     },
-    cta: {
-      emergency: {
-        title: "Something urgent? Call now.",
-        readyTitle: "Ready when you are.",
-        readyBody: "Same-day appointments, Monday to Saturday.",
-      },
-      split: {
-        emergencyTitle: "It’s an emergency",
-        waitTitle: "It can wait a day or two",
-        emergencyBody: "Something broken that can’t wait until tomorrow.",
-        bookBody:
-          "Pick a time that suits you. We’ll confirm by text and send a photo of your technician before they arrive.",
-      },
+    notOffered: {
+      title: "What I don't do",
+      intro:
+        "Some jobs need a licensed specialist or a bigger crew. I'll tell you who to call.",
     },
     services: {
-      title: "What we fix",
-      indexTitle: "Services",
-      seeAll: "See all services",
-      priceFrom: "From",
-      priceStartingAt: "Starting at",
-      freeEstimate: "Free estimate",
+      title: "Price list",
+      seeAll: "See the full price list",
+      quote: "Ask",
+      unlisted: hourly
+        ? `Not on the list? Most small jobs are billed at ${hourly}.`
+        : "Not on the list? Ask me. Most small jobs are something I do.",
       detail: {
-        signs: "Signs you need this",
-        related: "Related services",
-        available247: "Available 24/7",
-        book: "Book this service",
-        photoBrief: "in progress",
+        includes: "What the price covers",
+        related: "Similar jobs",
+        price: "Flat rate",
+        book: "Ticket for this job",
+        photoBrief: "before and after",
       },
-      categoriesTitle: "Our services",
     },
-    staff: "licensed technicians",
-    areas: {
-      title: city ? `Serving ${city} and nearby` : "Serving the whole area",
+    reviews: {
+      leave: "Leave me a review",
+      punchList: {
+        title: "Signed off by customers",
+      },
+      indexCards: {
+        title: "In their words",
+      },
+      readMore: "Read more reviews",
+      date: "on",
+    },
+    specials: {
+      seeAll: "See the specials",
+      title: "Specials",
       intro:
-        "Don’t see your town? Call us. If we can reach you within the hour, we’ll come.",
+        "Mention the offer when you call or send your ticket. One per visit.",
+      expires: "Good until",
+      claim: "Claim by phone",
+    },
+    cta: {
+      stamp: {
+        title: "Got a list? Send it over.",
+        intro:
+          "Call or text me between jobs, or send a photo of what needs fixing. I'll get back to you the same day.",
+        email: "Email a photo",
+      },
+      tearOff: {
+        title: "Handy with the small stuff.",
+        intro:
+          "Doors that stick, holes in the wall, shelves to hang, flat-packs to build. Take a number.",
+        tab: ownerFirstName ? `${ownerFirstName} ${phone}` : phone,
+      },
+    },
+    areas: {
+      title: city ? `Where I work around ${city}` : "Where I work",
+      intro:
+        "If your street isn't on the list, call anyway. I go a little further for a bigger list.",
+      base: "Home base",
       mapTitle: `Map of the ${name} service area`,
-      zipCodesCovered: "ZIP codes covered:",
+      zipCodesCovered: "ZIP codes:",
     },
     contact: {
-      callOrText: "Call or text",
       sendText: "Send a text",
-      hours: "Office hours",
-      shop: "Shop",
-      mapTitle: `Map to ${name}`,
+      pickUp:
+        "I'm usually on a job, so I may not pick up. Leave a message and I'll call back the same day.",
+      email: "Email",
+      calendar: "My calendar",
+      hours: "Working hours",
+      based: "Based in",
+      mapTitle: `Map of where ${name} works`,
     },
     faq: {
-      title: "Questions we hear a lot",
+      title: "Questions people ask me",
       all: "All questions",
     },
-    financing: {
-      ask: "Ask about financing",
-    },
     guarantees: {
-      title: "Our promises, in writing",
-      intro:
-        "Every job, every technician. If we don’t keep one of these, tell us and we’ll make it right.",
-      photoAlt: "Technician laying a drop cloth before starting work",
-      photoBrief: "Technician in shoe covers laying a drop cloth indoors",
-    },
-    membership: {
-      cancel: "Cancel any time.",
-      join: `Join the ${membershipName}`,
-      body: "Catch small problems before they turn into big repairs. One yearly visit, and you skip the line whenever something goes wrong.",
+      title: "My terms, in plain words",
+      intro: "If I don't keep one of these, tell me and I'll make it right.",
     },
     process: {
-      title: "How a service call works",
+      title: "How a job goes",
       steps: [
         {
-          title: "Call or book online",
-          body: "A real person answers. We give you a two-hour arrival window.",
+          title: "You send a ticket",
+          body: "Call, text or fill in the form. A photo of the problem helps me bring the right parts.",
         },
         {
-          title: "We text when we’re on the way",
-          body: "With your technician’s name and photo, so you know who’s at the door.",
+          title: "I call you back",
+          body: "The same day, with a price or a range, and the first open day on my calendar.",
         },
         {
-          title: "You approve the price",
-          body: "Your technician diagnoses the problem and shows you options with flat-rate prices.",
+          title: "I do the work",
+          body: "On time, with drop cloths down. If something changes, you hear about it before I go on.",
         },
         {
-          title: "Fixed, cleaned up, guaranteed",
-          body: "We test the work, clean up, and back it with a written warranty.",
+          title: "We walk through it",
+          body: "You check the work before I leave. I take the mess and the old parts with me.",
         },
       ],
     },
-    team: {
-      title: "The people you’ll talk to",
-      portrait: "Portrait of",
-      since: "since",
-    },
     form: {
-      name: "Full name",
+      title: "Job ticket",
+      name: "Your name",
       phone: "Phone",
       email: "Email",
       address: "Street address",
       zip: "ZIP code",
-      service: "What do you need?",
+      service: "What needs doing",
+      choose: "Pick a job",
+      list: "A list of small jobs",
       somethingElse: "Something else",
-      date: "Preferred date",
+      date: "A day that suits you",
       window: {
-        label: "Time window",
+        label: "Time of day",
         any: "Any time",
-        morning: "Morning (8–12)",
-        afternoon: "Afternoon (12–4)",
-        evening: "Evening (4–7)",
+        morning: "Morning",
+        afternoon: "Afternoon",
       },
-      details: "Tell us what's going on",
-      smsConsent:
-        "Text me appointment updates and the technician's arrival time.",
-      callback: `We call back within 15 minutes during business hours. In an emergency, call ${phone}.`,
+      details: "Describe the job",
+      smsConsent: "Text me to confirm the day and when I'm on my way.",
+      submit: "Send the ticket",
+      callback: `I call back the same day. Quicker? Call ${phone}.`,
       notification: {
-        subject: `New service request – ${name} website`,
+        subject: `New job ticket – ${name} website`,
         from: `${name} website`,
       },
+    },
+    footer: {
+      keep: "Keep this part.",
+      work: "Work I do",
+      area: "Where I work",
+      credentials: "Credentials",
+      allAreas: "All areas",
+      rights: "All rights reserved.",
+      privacy: "Privacy",
+      sitemap: "Sitemap",
     },
   };
 }

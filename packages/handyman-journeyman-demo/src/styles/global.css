@@ -1,8 +1,7 @@
 /*
- * Tailwind, daisyUI and one of the library's themes (livery, copper,
- * clearwater). For a client-only theme, replace the theme import with two
- * `@plugin "daisyui/theme"` blocks named "light" and "dark", copied from one
- * of the library's theme files.
+ * Tailwind, daisyUI and one of the library's themes (carbon, blueprint). For a
+ * client-only theme, replace the theme import with two `@plugin "daisyui/theme"`
+ * blocks named "light" and "dark", copied from one of the library's theme files.
  */
 @import "@sycamore-lab/astro-handyman-journeyman/styles";
-@import "@sycamore-lab/astro-handyman-journeyman/styles/themes/livery.css";
+@import "@sycamore-lab/astro-handyman-journeyman/styles/themes/carbon.css";

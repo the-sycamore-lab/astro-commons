@@ -4,12 +4,13 @@ const step = z.object({ title: z.string(), body: z.string() });
 
 /**
  * The wording the library's components use: interface labels, headings and
- * button text, and the wording that depends on the trade. Lives in
+ * button text, and the copy each business words in its own voice. Lives in
  * src/content/<locale>/text.yaml. Every key and group can be left out: the
- * trade-neutral wording in the library's locale packs (./packs/) fills it in.
- * The wording is used as written, so company facts such as the name, city or
- * phone number are spelled out. Some keys are a label the component puts
- * beside a value, such as `services.priceFrom` before a service's price.
+ * wording in the library's locale packs (./packs/), written in the first
+ * person for a one-person business, fills it in. The wording is used as
+ * written, so company facts such as the name, city or phone number are spelled
+ * out. Some keys are a label the component puts beside a value, such as
+ * `rates.hourly` before the hourly rate.
  */
 export const textSchema = z.object({
   nav: z
@@ -37,29 +38,108 @@ export const textSchema = z.object({
   logoHome: z.string().optional(),
   callPhone: z.string().optional(),
   bookOnline: z.string().optional(),
+  /** BookButton's label without a booking URL: it opens the job ticket. */
   requestService: z.string().optional(),
+  switchToDark: z.string().optional(),
+  switchToLight: z.string().optional(),
+  photoPlaceholder: z.string().optional(),
+  starsLabel: z.string().optional(),
+  ratedValue: z.string().optional(),
+  fromReviews: z.string().optional(),
+  onSource: z.string().optional(),
+  header: z
+    .object({
+      callOrText: z.string().optional(),
+    })
+    .optional(),
+  stamp: z
+    .object({
+      /** The stamp's wording, set in capitals. */
+      licensed: z.string().optional(),
+    })
+    .optional(),
+  hero: z
+    .object({
+      ticket: z
+        .object({
+          title: z.string().optional(),
+          intro: z.string().optional(),
+          /** Link from the call button down to the ticket on small screens. */
+          orTicket: z.string().optional(),
+        })
+        .optional(),
+      rates: z
+        .object({
+          title: z.string().optional(),
+          intro: z.string().optional(),
+          card: z.string().optional(),
+          jobs: z.string().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  owner: z
+    .object({
+      portrait: z.string().optional(),
+      /** Describes the shot for the portrait placeholder until a photo is set. */
+      portraitBrief: z.string().optional(),
+      credentials: z.string().optional(),
+    })
+    .optional(),
+  rates: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      hourly: z.string().optional(),
+      minimum: z.string().optional(),
+      tripFee: z.string().optional(),
+      notes: z.string().optional(),
+    })
+    .optional(),
+  notOffered: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+    })
+    .optional(),
+  services: z
+    .object({
+      title: z.string().optional(),
+      seeAll: z.string().optional(),
+      /** Shown in place of a price for a service without one. */
+      quote: z.string().optional(),
+      /** Below a price list, for jobs it doesn't name. */
+      unlisted: z.string().optional(),
+      detail: z
+        .object({
+          includes: z.string().optional(),
+          related: z.string().optional(),
+          price: z.string().optional(),
+          book: z.string().optional(),
+          /** Follows the service's title in its photo placeholder. */
+          photoBrief: z.string().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
   reviews: z
     .object({
       leave: z.string().optional(),
-      grid: z
+      punchList: z
         .object({
           title: z.string().optional(),
         })
         .optional(),
-      spotlight: z
+      indexCards: z
         .object({
           title: z.string().optional(),
         })
         .optional(),
       readMore: z.string().optional(),
-      readOn: z.string().optional(),
+      /** Joins a review's date and its source: "Aug 2026 on Google". */
       date: z.string().optional(),
     })
     .optional(),
-  switchToDark: z.string().optional(),
-  switchToLight: z.string().optional(),
-  photoPlaceholder: z.string().optional(),
-  starsLabel: z.string().optional(),
   specials: z
     .object({
       seeAll: z.string().optional(),
@@ -69,133 +149,44 @@ export const textSchema = z.object({
       claim: z.string().optional(),
     })
     .optional(),
-  footer: z
-    .object({
-      years: z.string().optional(),
-      facts: z.string().optional(),
-      allAreas: z.string().optional(),
-      getInTouch: z.string().optional(),
-      rights: z.string().optional(),
-      privacy: z.string().optional(),
-      sitemap: z.string().optional(),
-    })
-    .optional(),
-  ratedValue: z.string().optional(),
-  ratingAverage: z.string().optional(),
-  byNeighbors: z.string().optional(),
-  fromReviews: z.string().optional(),
-  reviewCount: z.string().optional(),
-  onSource: z.string().optional(),
-  yearsServingCity: z.string().optional(),
-  yearsInCity: z.string().optional(),
-  yearsInBusiness: z.string().optional(),
-  licensedEmployees: z.string().optional(),
-  open247: z.string().optional(),
-  sameDayService: z.string().optional(),
-  priceAgreed: z.string().optional(),
-  hero: z
-    .object({
-      form: z
-        .object({
-          title: z.string().optional(),
-          requestTitle: z.string().optional(),
-        })
-        .optional(),
-      livery: z
-        .object({
-          title: z.string().optional(),
-        })
-        .optional(),
-      picker: z
-        .object({
-          title: z.string().optional(),
-          question: z.string().optional(),
-          zip: z.string().optional(),
-          next: z.string().optional(),
-          ratherTalk: z.string().optional(),
-          photoAlt: z.string().optional(),
-          /** Describes the shot for the hero photo placeholder until a photo is set. */
-          photoBrief: z.string().optional(),
-        })
-        .optional(),
-    })
-    .optional(),
-  trust: z
-    .object({
-      credentials: z.string().optional(),
-      since: z.string().optional(),
-      stars: z.string().optional(),
-    })
-    .optional(),
-  ledger: z
-    .object({
-      facts: z.string().optional(),
-      founded: z.string().optional(),
-      jobs: z.string().optional(),
-      staff: z.string().optional(),
-      averageOf: z.string().optional(),
-      average: z.string().optional(),
-      memberOf: z.string().optional(),
-      familyOwned: z.string().optional(),
-    })
-    .optional(),
   cta: z
     .object({
-      emergency: z
+      stamp: z
         .object({
           title: z.string().optional(),
-          /** CtaEmergencySection's title when emergency service is off. */
-          readyTitle: z.string().optional(),
-          /** CtaEmergencySection's text when emergency service is off. */
-          readyBody: z.string().optional(),
+          intro: z.string().optional(),
+          email: z.string().optional(),
         })
         .optional(),
-      split: z
+      tearOff: z
         .object({
-          emergencyTitle: z.string().optional(),
-          waitTitle: z.string().optional(),
-          emergencyBody: z.string().optional(),
-          bookBody: z.string().optional(),
+          title: z.string().optional(),
+          intro: z.string().optional(),
+          /** Printed on each tear-off tab. */
+          tab: z.string().optional(),
         })
         .optional(),
     })
     .optional(),
-  services: z
-    .object({
-      title: z.string().optional(),
-      indexTitle: z.string().optional(),
-      seeAll: z.string().optional(),
-      priceFrom: z.string().optional(),
-      priceStartingAt: z.string().optional(),
-      freeEstimate: z.string().optional(),
-      detail: z
-        .object({
-          signs: z.string().optional(),
-          related: z.string().optional(),
-          available247: z.string().optional(),
-          book: z.string().optional(),
-          photoBrief: z.string().optional(),
-        })
-        .optional(),
-      categoriesTitle: z.string().optional(),
-    })
-    .optional(),
-  /** Plural noun phrase for the people on staff, e.g. "licensed plumbers". */
-  staff: z.string().optional(),
   areas: z
     .object({
       title: z.string().optional(),
       intro: z.string().optional(),
+      /** Marks the primary area in the list. */
+      base: z.string().optional(),
       mapTitle: z.string().optional(),
       zipCodesCovered: z.string().optional(),
     })
     .optional(),
   contact: z
     .object({
-      callOrText: z.string().optional(),
       sendText: z.string().optional(),
+      /** Under the phone number: when calls are answered. */
+      pickUp: z.string().optional(),
+      email: z.string().optional(),
+      calendar: z.string().optional(),
       hours: z.string().optional(),
-      shop: z.string().optional(),
+      based: z.string().optional(),
       mapTitle: z.string().optional(),
     })
     .optional(),
@@ -205,24 +196,10 @@ export const textSchema = z.object({
       all: z.string().optional(),
     })
     .optional(),
-  financing: z
-    .object({
-      ask: z.string().optional(),
-    })
-    .optional(),
   guarantees: z
     .object({
       title: z.string().optional(),
       intro: z.string().optional(),
-      photoAlt: z.string().optional(),
-      photoBrief: z.string().optional(),
-    })
-    .optional(),
-  membership: z
-    .object({
-      cancel: z.string().optional(),
-      join: z.string().optional(),
-      body: z.string().optional(),
     })
     .optional(),
   process: z
@@ -231,21 +208,19 @@ export const textSchema = z.object({
       steps: z.array(step).optional(),
     })
     .optional(),
-  team: z
-    .object({
-      title: z.string().optional(),
-      portrait: z.string().optional(),
-      since: z.string().optional(),
-    })
-    .optional(),
   form: z
     .object({
+      title: z.string().optional(),
       name: z.string().optional(),
       phone: z.string().optional(),
       email: z.string().optional(),
       address: z.string().optional(),
       zip: z.string().optional(),
       service: z.string().optional(),
+      /** The job list's empty first choice. */
+      choose: z.string().optional(),
+      /** A choice for a list of small jobs in one visit. */
+      list: z.string().optional(),
       somethingElse: z.string().optional(),
       date: z.string().optional(),
       window: z
@@ -254,11 +229,11 @@ export const textSchema = z.object({
           any: z.string().optional(),
           morning: z.string().optional(),
           afternoon: z.string().optional(),
-          evening: z.string().optional(),
         })
         .optional(),
       details: z.string().optional(),
       smsConsent: z.string().optional(),
+      submit: z.string().optional(),
       callback: z.string().optional(),
       notification: z
         .object({
@@ -266,6 +241,19 @@ export const textSchema = z.object({
           from: z.string().optional(),
         })
         .optional(),
+    })
+    .optional(),
+  footer: z
+    .object({
+      /** Along the footer's perforated edge. */
+      keep: z.string().optional(),
+      work: z.string().optional(),
+      area: z.string().optional(),
+      credentials: z.string().optional(),
+      allAreas: z.string().optional(),
+      rights: z.string().optional(),
+      privacy: z.string().optional(),
+      sitemap: z.string().optional(),
     })
     .optional(),
 });

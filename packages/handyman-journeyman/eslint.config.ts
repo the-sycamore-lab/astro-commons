@@ -20,16 +20,14 @@ export default defineConfig([
           // Hooks for component <style> blocks and the prose-trade base
           // styles, which the plugin can't see.
           whitelist: [
-            "hero-livery",
-            "livery-number",
-            "livery-stripes",
             "mobile-nav",
             "mode-icon-moon",
             "mode-icon-sun",
             "photo-slot",
             "prose-trade",
-            "quote-form",
+            "stamp",
             "theme-toggle",
+            "ticket-form",
           ],
         },
       ],

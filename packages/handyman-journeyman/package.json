@@ -1,7 +1,7 @@
 {
   "name": "@sycamore-lab/astro-handyman-journeyman",
   "version": "0.1.0",
-  "description": "Astro sections, layouts and content schemas for small home-service business sites.",
+  "description": "Astro sections, layouts and content schemas for one-person handyman business sites, designed as a work order.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",
