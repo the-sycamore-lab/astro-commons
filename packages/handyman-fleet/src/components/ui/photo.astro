@@ -1,0 +1,62 @@
+---
+/**
+ * Client photo slot. Pass `src` once the client supplies a photo; until then a
+ * labelled placeholder shows what kind of shot belongs here.
+ */
+
+import { getText } from "../../content/server";
+
+interface Props {
+  src?: string;
+  alt: string;
+  class?: string;
+  /** Describes the shot for the placeholder, e.g. "Technician at a customer's door" */
+  brief?: string;
+}
+const { src, alt, class: className = "", brief } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const caption = brief ?? alt;
+---
+
+{src ? (
+  <img
+    src={src}
+    alt={alt}
+    class:list={["object-cover", className]}
+    loading="lazy"
+    decoding="async"
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={[
+      "photo-slot relative flex flex-col justify-end overflow-hidden bg-base-300 text-base-content",
+      className,
+    ]}
+  >
+    <span class="photo-slot-grid absolute inset-0" aria-hidden="true"></span>
+    <span class="relative m-3 flex max-w-[85%] flex-col self-start rounded-field bg-base-100 px-3 py-2 text-sm leading-snug shadow-sm">
+      <span class="font-label text-xs opacity-70">{text.photoPlaceholder}</span>
+      {caption}
+    </span>
+  </div>
+)}
+
+<style>
+  /* Blueprint squares: a placeholder that reads as "to be supplied". */
+  .photo-slot-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, currentColor 12%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, currentColor 12%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 32px 32px;
+  }
+</style>

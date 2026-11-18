@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: alone
+  home: true
+  topic: About me
+  question: Is it really just you?
+  answer: Yes. I answer the texts, write the quotes, do the work and send the invoices. If a job needs two people, like carrying a water heater up stairs, I bring a helper I trust and tell you beforehand.
+
+- id: soon
+  home: true
+  topic: Scheduling
+  question: How soon can you come?
+  answer: Right now I’m booking about four days out. If water is actively leaking, text me anyway. I keep a little room in most days for the urgent ones, and if I can’t make it I’ll tell you who to call.
+
+- id: price
+  home: true
+  topic: Pricing
+  question: Will the price change once you start?
+  answer: No. I give you a firm price before I start. If I find something else while I’m there, I stop, show you, and you decide. The original price stays the same.
+
+- id: trip
+  home: true
+  topic: Pricing
+  question: Do you charge to come out?
+  answer: There’s a $69 trip fee, which goes toward the job if you go ahead with it. If I can answer it over text, there’s no fee at all.
+
+- id: emergencies
+  topic: Scheduling
+  question: Do you do emergencies at night?
+  answer: No, and I’d rather be honest about that. I work Monday to Friday. For nights and weekends, shut off the water at the main and call a 24-hour company. I’m happy to look at their work afterwards.
+
+- id: payment
+  topic: Pricing
+  question: How do I pay?
+  answer: I text you the invoice when I’m done. You can pay by card through the link, or by check or cash on the spot.

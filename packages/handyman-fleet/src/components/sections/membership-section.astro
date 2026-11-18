@@ -1,0 +1,88 @@
+---
+/**
+ * Maintenance plan: name, price and pitch beside a table comparing what a
+ * member gets with a standard customer, perk by perk. Toggle with
+ * membership.enabled in company.yaml, or leave membership out.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const membership = company.membership?.enabled ? company.membership : undefined;
+const bookHref = getRelativeLocaleUrl(locale, "/contact") + "#book";
+---
+
+{membership && (
+  <section class="bg-base-200 section">
+    <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start lg:gap-14">
+      <div>
+        <h2 class="font-display text-4xl sm:text-5xl">{membership.name}</h2>
+        <p class="mt-4 max-w-md text-lg text-base-content/80">
+          {text.membership.body}
+        </p>
+        <p class="mt-8 font-figure text-7xl">{membership.price}</p>
+        <p class="mt-1 text-sm text-base-content/75">
+          {text.membership.cancel}
+        </p>
+        <a href={bookHref} class="btn mt-6 btn-lg btn-primary">
+          {text.membership.join}
+        </a>
+      </div>
+      <div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
+        <table class="table">
+          <thead>
+            <tr class="font-label text-sm text-base-content">
+              <th scope="col">{text.membership.perk}</th>
+              <th
+                scope="col"
+                class="w-24 bg-primary text-center text-primary-content"
+              >
+                {text.membership.member}
+              </th>
+              <th scope="col" class="w-24 text-center">
+                {text.membership.standard}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {membership.perks.map((perk) => (
+              <tr>
+                <th scope="row" class="text-base font-medium">
+                  {perk}
+                </th>
+                <td class="text-center">
+                  <Icon
+                    name="check"
+                    class="mx-auto text-success"
+                    label={text.membership.included}
+                  />
+                </td>
+                <td class="text-center">
+                  <Icon
+                    name="close"
+                    size={18}
+                    class="mx-auto opacity-50"
+                    label={text.membership.notIncluded}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+)}

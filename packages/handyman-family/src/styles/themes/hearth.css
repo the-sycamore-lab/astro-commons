@@ -1,0 +1,82 @@
+/*
+ * Hearth: a kitchen-table palette. Paper cream, fired terracotta, garden sage,
+ * walnut ink; soft, round headlines.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-family/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fbf5ea;
+  --color-base-200: #f2e8d7;
+  --color-base-300: #e4d5bd;
+  --color-base-content: #3b2a20;
+  --color-primary: #a9472a;
+  --color-primary-content: #fff8ef;
+  --color-secondary: #8ba477;
+  --color-secondary-content: #1d2915;
+  --color-accent: #e9bc66;
+  --color-accent-content: #3b2a20;
+  --color-neutral: #3b2a20;
+  --color-neutral-content: #fbf5ea;
+  --color-info: #4d7391;
+  --color-info-content: #ffffff;
+  --color-success: #4f7a3a;
+  --color-success-content: #ffffff;
+  --color-warning: #e9bc66;
+  --color-warning-content: #3b2a20;
+  --color-error: #b0302a;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 2rem;
+  --radius-box: 1.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #241a14;
+  --color-base-200: #2e231c;
+  --color-base-300: #45362b;
+  --color-base-content: #f2e6d3;
+  --color-primary: #e89a72;
+  --color-primary-content: #2a140a;
+  --color-secondary: #a9c294;
+  --color-secondary-content: #1a2412;
+  --color-accent: #e9bc66;
+  --color-accent-content: #2e1f0c;
+  --color-neutral: #17110d;
+  --color-neutral-content: #f2e6d3;
+  --color-info: #8fb3cf;
+  --color-info-content: #10202c;
+  --color-success: #a9c294;
+  --color-success-content: #1a2412;
+  --color-warning: #e9bc66;
+  --color-warning-content: #2e1f0c;
+  --color-error: #f08a7e;
+  --color-error-content: #2a0d0a;
+  --radius-selector: 1rem;
+  --radius-field: 2rem;
+  --radius-box: 1.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark: fully soft, wonky on. */
+:root {
+  --display-weight: 560;
+  --display-soft: 100;
+  --display-wonk: 1;
+  --display-tracking: -0.015em;
+  --display-leading: 1.04;
+}

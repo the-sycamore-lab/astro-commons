@@ -1,0 +1,41 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-journeyman/server";
+import {
+  AreasListSection,
+  FaqSection,
+  NotOfferedSection,
+  OwnerSection,
+  ProcessSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import {
+  CtaSection,
+  HeroSection,
+  ReviewsSection,
+  ServicesSection,
+} from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  servicesTitle: string;
+  servicesIntro: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+---
+
+<Layout>
+  <HeroSection />
+  <ServicesSection
+    featuredOnly
+    title={props.servicesTitle}
+    intro={props.servicesIntro}
+  />
+  <ReviewsSection featuredOnly />
+  <OwnerSection />
+  <ProcessSection />
+  <NotOfferedSection />
+  <AreasListSection showMap={false} />
+  <FaqSection homeOnly />
+  <CtaSection />
+</Layout>

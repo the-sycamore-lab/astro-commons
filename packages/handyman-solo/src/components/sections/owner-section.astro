@@ -1,0 +1,53 @@
+---
+/**
+ * The owner in their own words: portrait, name and role, bio, credentials
+ * and signature, from owner in company.yaml. Renders nothing without an owner.
+ */
+import { getOwner, getText } from "../../content/server";
+import { Photo, Signature } from "../ui";
+
+interface Props {
+  title?: string;
+  image?: string;
+}
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const owner = await getOwner(locale);
+const { title = text.owner.title, image = owner?.portrait } = Astro.props;
+const credentials = owner?.credentials ?? [];
+const hasCredentials = credentials.length > 0;
+---
+
+{owner && (
+  <section class="section">
+    <div class="wrap">
+      <h2 class="font-display text-3xl sm:text-4xl">{title}</h2>
+      <div class="mt-10 grid gap-8 sm:grid-cols-[11rem_1fr] sm:gap-10">
+        <div>
+          <Photo
+            src={image}
+            alt={text.hero.photoAlt}
+            brief={text.hero.photoBrief}
+            class="aspect-4/5 w-36 arch sm:w-full"
+          />
+          <p class="mt-4 font-semibold">{owner.name}</p>
+          {owner.role && <p class="text-base-content/70">{owner.role}</p>}
+        </div>
+        <div>
+          {owner.bio && <p class="text-xl leading-relaxed">{owner.bio}</p>}
+          {hasCredentials && (
+            <>
+              <h3 class="mt-8 font-semibold">{text.owner.credentials}</h3>
+              <ul class="mt-2 space-y-1 text-base-content/80">
+                {credentials.map((credential) => (
+                  <li>{credential}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          <Signature class="mt-8" />
+        </div>
+      </div>
+    </div>
+  </section>
+)}

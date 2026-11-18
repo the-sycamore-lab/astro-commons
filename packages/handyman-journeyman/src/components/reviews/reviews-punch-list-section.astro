@@ -1,0 +1,85 @@
+---
+/**
+ * Reviews variant: a signed-off punch list. Each review is a checked line: the
+ * job, the customer's words, and who said it. Pick it for short reviews.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  listReviews,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, SectionHeading, Stars } from "../ui";
+import { summarizeRating } from "./review-summary";
+import type { ReviewsComponentProps } from "./reviews-component-props";
+
+type Props = ReviewsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.reviews.punchList.title, ...query } = Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const reviews = (await listReviews(query, locale)).map((review) => ({
+  ...review.data,
+  signedBy: `${review.data.author}, ${review.data.location}`,
+  dateLine: review.data.date.toLocaleDateString(locale, {
+    month: "short",
+    year: "numeric",
+  }),
+  sourceLine: `${text.reviews.date} ${review.data.source}`,
+}));
+const intro = summarizeRating(text, company.stats);
+const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
+const hasReviews = reviews.length > 0;
+const onReviewsPage = Astro.url.pathname.startsWith(reviewsHref);
+---
+
+{hasReviews && (
+  <section class="bg-base-200 section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="border-2 border-base-content bg-base-100">
+        {reviews.map((review) => (
+          <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-base-content/20 px-4 py-5 last:border-b-0 sm:px-6 lg:grid-cols-[auto_minmax(0,1fr)_14rem]">
+            <span
+              class="mt-1 grid size-6 place-items-center border-2 border-base-content text-primary"
+              aria-hidden="true"
+            >
+              <Icon name="check" size={16} />
+            </span>
+            <figure class="contents">
+              <div>
+                {review.service && <p class="font-medium">{review.service}</p>}
+                <blockquote class="mt-1 text-lg text-base-content/85">
+                  {review.body}
+                </blockquote>
+              </div>
+              <figcaption class="col-start-2 font-mono text-xs leading-relaxed text-base-content/75 lg:col-start-3 lg:text-right">
+                <Stars rating={review.rating} class="mb-1" />
+                <span class="block text-sm text-base-content">
+                  {review.signedBy}
+                </span>
+                <span class="block">
+                  {review.dateLine} {review.sourceLine}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      {!onReviewsPage && (
+        <p class="mt-8">
+          <a href={reviewsHref} class="link font-medium">
+            {text.reviews.readMore}
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

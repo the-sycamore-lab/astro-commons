@@ -1,0 +1,42 @@
+---
+/**
+ * Client photo slot. Pass `src` once the client supplies a photo; until then a
+ * sheet of grid paper with a taped-on note shows what kind of shot belongs here.
+ */
+
+import { getText } from "../../content/server";
+
+interface Props {
+  src?: string;
+  alt: string;
+  class?: string;
+  /** Describes the shot for the placeholder, e.g. "Owner at a customer's door" */
+  brief?: string;
+}
+const { src, alt, class: className = "", brief } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
+---
+
+{src ? (
+  <img
+    src={src}
+    alt={alt}
+    class:list={["object-cover", className]}
+    loading="lazy"
+    decoding="async"
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={[
+      "photo-slot relative flex items-end overflow-hidden border border-base-content/25 grid-paper",
+      className,
+    ]}
+  >
+    <span class="relative m-3 max-w-[85%] -rotate-1 bg-accent px-2.5 py-1.5 font-mono text-xs leading-snug text-accent-content shadow-[0_1px_0_rgb(0_0_0/0.15)]">
+      {caption}
+    </span>
+  </div>
+)}

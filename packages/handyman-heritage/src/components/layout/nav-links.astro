@@ -1,0 +1,39 @@
+---
+/** The standard pages as a row of small-caps links, for screens wide enough to fit them. */
+import { getText } from "../../content/server";
+import { getNav } from "./nav";
+interface Props {
+  class?: string;
+  /** The breakpoint the row shows from; MobileNav takes over below it. */
+  from?: "lg" | "xl";
+}
+const { class: className = "", from = "lg" } = Astro.props;
+const shownFrom = from === "xl" ? "hidden xl:block" : "hidden lg:block";
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const nav = await getNav(locale);
+const path = Astro.url.pathname;
+const links = nav.map((item) => {
+  const active = path.startsWith(item.href);
+  return { ...item, active, current: active ? ("page" as const) : undefined };
+});
+---
+
+<nav aria-label={text.nav.main} class:list={[shownFrom, className]}>
+  <ul class="flex flex-wrap items-center justify-center gap-x-1">
+    {links.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          aria-current={item.current}
+          class:list={[
+            "block px-3 py-2 text-lg smallcaps whitespace-nowrap decoration-secondary decoration-2 underline-offset-8 hover:underline",
+            item.active && "underline",
+          ]}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

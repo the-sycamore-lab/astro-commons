@@ -1,0 +1,99 @@
+---
+/**
+ * Contact page body: the full job ticket beside the ways to reach the owner,
+ * how far out the calendar is, the hours, the address and a map. Each of those
+ * is optional in company.yaml and disappears when left out.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { TicketForm } from "../forms";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const { contact } = company;
+const hours = company.hours ?? [];
+const hasHours = hours.length > 0;
+const hasAddress = addressLines.length > 0;
+const emailHref = `mailto:${contact.email}`;
+const mapTitle = text.contact.mapTitle;
+const leadTime = company.booking.leadTime;
+---
+
+<div class="wrap grid gap-12 py-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:py-16">
+  <TicketForm class="self-start shadow-[10px_10px_0_0_var(--color-accent)]" />
+  <aside class="divide-y divide-base-content/20 border-y-2 border-base-content">
+    <div class="py-5">
+      <h2 class="field-label">{text.header.callOrText}</h2>
+      <a
+        href={contact.phoneHref}
+        class="mt-1 block font-mono text-3xl font-semibold text-primary hover:underline"
+      >
+        {contact.phone}
+      </a>
+      <p class="mt-1 text-base-content/80">{text.contact.pickUp}</p>
+      {contact.sms && (
+        <a href={contact.sms} class="btn mt-3 btn-outline btn-sm">
+          <Icon name="message" size={16} /> {text.contact.sendText}
+        </a>
+      )}
+    </div>
+    <div class="py-5">
+      <h2 class="field-label">{text.contact.email}</h2>
+      <a href={emailHref} class="mt-1 block link break-all">
+        {contact.email}
+      </a>
+    </div>
+    {leadTime && (
+      <div class="py-5">
+        <h2 class="field-label">{text.contact.calendar}</h2>
+        <p class="mt-1">{leadTime}</p>
+      </div>
+    )}
+    {hasHours && (
+      <div class="py-5">
+        <h2 class="field-label">{text.contact.hours}</h2>
+        <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+          {hours.map((entry) => (
+            <>
+              <dt class="font-mono text-sm leading-6">{entry.days}</dt>
+              <dd>{entry.time}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    )}
+    {hasAddress && (
+      <div class="py-5">
+        <h2 class="field-label">{text.contact.based}</h2>
+        <address class="mt-1 not-italic">
+          {addressLines.map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </address>
+      </div>
+    )}
+    {contact.mapEmbed && <iframe
+      title={mapTitle}
+      src={contact.mapEmbed}
+      class="h-64 w-full border-2 border-base-content"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>}
+  </aside>
+</div>

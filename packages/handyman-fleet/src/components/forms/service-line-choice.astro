@@ -1,0 +1,43 @@
+---
+/**
+ * The booking form's residential / commercial switch, as two radio buttons
+ * named `line`. Renders nothing unless some service is sold under the
+ * commercial line.
+ */
+import type { ServiceLine } from "../../content/server";
+import { getText, listServices } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const showLines =
+  (await listServices({ line: "commercial" }, locale)).length > 0;
+const lines = (["residential", "commercial"] as ServiceLine[]).map(
+  (line, index) => ({
+    value: line,
+    label: text.lines[line],
+    checked: index === 0,
+  }),
+);
+---
+
+{showLines && (
+  <div class="grid gap-2" role="radiogroup" aria-label={text.form.line}>
+    <span class="font-label text-sm opacity-80" aria-hidden="true">
+      {text.form.line}
+    </span>
+    <div class="grid grid-cols-2 rounded-field border border-base-300 p-1">
+      {lines.map((line) => (
+        <label class="cursor-pointer rounded-field px-3 py-2 text-center font-semibold has-checked:bg-base-content has-checked:text-base-100 has-focus-visible:outline-2 has-focus-visible:outline-primary">
+          <input
+            type="radio"
+            name="line"
+            value={line.value}
+            checked={line.checked}
+            class="sr-only"
+          />
+          {line.label}
+        </label>
+      ))}
+    </div>
+  </div>
+)}

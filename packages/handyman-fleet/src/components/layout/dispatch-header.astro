@@ -1,0 +1,62 @@
+---
+/**
+ * Header variant: a dark dispatch bar (live status, office hours, the phone
+ * number) over the logo, nav and book button. The default: it puts the
+ * company's size and availability in front of every page.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import {
+  BookButton,
+  DispatchStatus,
+  Icon,
+  LanguageSwitcher,
+  Logo,
+  ThemeToggle,
+} from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const { contact } = company;
+const [firstHours] = company.hours ?? [];
+const officeHours = firstHours && `${firstHours.days} ${firstHours.time}`;
+---
+
+<header class="relative z-30">
+  <div data-theme="dark" class="bg-neutral text-neutral-content">
+    <div class="wrap flex items-center justify-between gap-4 py-2 text-sm">
+      <DispatchStatus class="max-sm:[&>span+span]:hidden" />
+      <div class="flex items-center gap-4">
+        {officeHours && (
+          <span class="hidden opacity-80 lg:inline">{officeHours}</span>
+        )}
+        <LanguageSwitcher />
+        <a
+          href={contact.phoneHref}
+          class="flex items-center gap-2 font-figure text-xl hover:text-primary"
+        >
+          <Icon name="phone" size={16} />
+          {contact.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="border-b border-base-300 bg-base-100">
+    <div class="wrap flex items-center justify-between gap-4 py-3">
+      <Logo />
+      <NavLinks />
+      <div class="flex items-center gap-1 sm:gap-2">
+        <ThemeToggle />
+        <BookButton class="hidden btn-primary sm:inline-flex" />
+        <MobileNav />
+      </div>
+    </div>
+  </div>
+</header>

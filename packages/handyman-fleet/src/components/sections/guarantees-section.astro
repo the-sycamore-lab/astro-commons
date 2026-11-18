@@ -1,0 +1,47 @@
+---
+/** Service standards: the guarantees in company.yaml as a ruled grid of promises. Renders nothing without guarantees. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.guarantees.title, intro = text.guarantees.intro } =
+  Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const guarantees = company.guarantees ?? [];
+const hasGuarantees = guarantees.length > 0;
+---
+
+{hasGuarantees && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <dl class="board sm:grid-cols-2 lg:grid-cols-4">
+        {guarantees.map((guarantee) => (
+          <div class="bg-base-100 p-5 sm:p-6">
+            <dt class="flex flex-col gap-4 font-display text-2xl">
+              <Icon name="shield" size={30} class="text-secondary" />
+              {guarantee.title}
+            </dt>
+            <dd class="mt-2 text-base-content/75">{guarantee.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+)}

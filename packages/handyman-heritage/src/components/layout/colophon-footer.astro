@@ -1,0 +1,70 @@
+---
+/**
+ * Footer variant: a centered colophon, like the last page of a printed
+ * catalog. Seal, name, address and phone, the nav in one line, the legal line.
+ * For smaller sites with few pages.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Seal } from "../ui";
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const nav = await getNav(locale);
+const address = addressLines.join(", ");
+const license = company.credentials?.license;
+const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
+const year = new Date().getFullYear();
+const legalName = company.legalName ?? company.name;
+// A name ending in "Inc." already closes the sentence.
+const copyrightName = legalName.endsWith(".") ? legalName : `${legalName}.`;
+---
+
+<footer class="border-t-4 border-double border-base-content/50 bg-base-200">
+  <div class="wrap flex flex-col items-center py-12 text-center">
+    <Seal class="size-24 text-primary" />
+    <p class="mt-4 font-display text-2xl font-bold">{company.name}</p>
+    <p class="mt-1 font-display text-lg text-base-content/80 italic">
+      {text.footer.motto}
+    </p>
+    <a
+      href={company.contact.phoneHref}
+      class="mt-5 font-display text-3xl font-bold text-primary hover:underline"
+    >
+      {company.contact.phone}
+    </a>
+    {address && <p class="mt-2 text-base-content/80">{address}</p>}
+    {license && <p class="text-sm text-base-content/70">{license}</p>}
+    <nav aria-label={text.nav.footer} class="mt-8">
+      <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} class="text-lg smallcaps hover:underline">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="mt-8 text-sm text-base-content/70">
+      © {year} {copyrightName} {text.footer.rights}{" "}
+      <a href={privacyHref} class="underline">
+        {text.footer.privacy}
+      </a>
+    </p>
+  </div>
+</footer>

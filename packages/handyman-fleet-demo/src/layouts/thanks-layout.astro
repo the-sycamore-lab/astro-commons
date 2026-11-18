@@ -1,0 +1,24 @@
+---
+/** Where the booking form lands after Web3Forms emails the request. */
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-fleet/server";
+import {
+  MessageSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  homeLink: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+---
+
+<Layout title={props.title}>
+  <meta name="robots" content="noindex" slot="head" />
+  <MessageSection title={props.heading} homeLinkLabel={props.homeLink}>
+    <slot />
+  </MessageSection>
+</Layout>

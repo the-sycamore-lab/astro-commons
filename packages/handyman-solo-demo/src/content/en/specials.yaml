@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and discounts. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: seniors
+  amount: 10% off
+  title: Seniors, veterans and teachers
+  details: Any job, every day. Just say so in your first text.
+
+- id: second-fixture
+  amount: No trip fee
+  title: A second small job on the same visit
+  details: If I’m already there for one thing, the running toilet down the hall doesn’t get its own trip charge.
+
+- id: backflow-neighbors
+  amount: $20 off
+  title: Backflow tests for two neighbors on one street
+  details: Book both tests for the same morning and each of you saves $20.
+  expires: Mar 31, 2027

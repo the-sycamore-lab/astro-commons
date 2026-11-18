@@ -1,0 +1,195 @@
+# @sycamore-lab/astro-handyman-solo
+
+[Astro](https://astro.build) sections, layouts and content schemas for the site of a one-person trade business: a licensed plumber, electrician or handyman who does every job themselves. The site speaks in the owner's first person, reads top to bottom like a letter, and asks visitors to text before they call. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+
+A site built with it is a small project that fills in the company's details in YAML, and keeps short page and layout files that stack the library's sections.
+
+## What it covers
+
+- **Lead capture.** "Text me" as the main button (an `sms:` link), calling second, a short request form emailed through [Web3Forms](https://web3forms.com), an optional "Book a time" link and an embedded map.
+- **The owner.** A portrait intro ("Hi, I'm Dana"), an about-the-owner section with bio and credentials, a handwritten signature and an availability note ("I'm booking about 4 days out").
+- **Trust.** Long-form reviews, license, insurance and bond, the owner's certifications, and their promises on every job.
+- **Prices.** Each service shows its typical price range, with a note that the firm price comes before the work.
+- **Branding.** Two themes (`ocotillo` and `porchlight`), each with light and dark mode, and six slots of swappable section variants.
+- **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
+- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English and Spanish wording is included.
+
+## Install
+
+```sh
+npm install @sycamore-lab/astro-handyman-solo astro
+```
+
+## Setup
+
+**1. Add the integration.**
+
+```js
+// astro.config.mjs
+import { handymanSolo } from "@sycamore-lab/astro-handyman-solo/integration";
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  site: "https://example-plumbing.com",
+  integrations: [handymanSolo()],
+});
+```
+
+**2. Use the library's content collections.**
+
+```ts
+// src/content.config.ts
+export { collections } from "@sycamore-lab/astro-handyman-solo/content";
+```
+
+**3. Import the styles and a theme.**
+
+```css
+/* src/styles/global.css */
+@import "@sycamore-lab/astro-handyman-solo/styles";
+@import "@sycamore-lab/astro-handyman-solo/styles/themes/ocotillo.css"; /* or porchlight.css */
+```
+
+Each theme file defines daisyUI's `light` and `dark` themes and a headline voice:
+
+- **`ocotillo.css`**: warm off-white paper, deep teal ink and a coral accent. Upright headlines.
+- **`porchlight.css`**: charcoal and newsprint grey lit by citrus yellow. Narrow, heavier headlines.
+
+`handymanSolo()` registers Bricolage Grotesque (weight, width and optical-size axes) as `--font-brand` for everything, and Caveat as `--font-script`, used only for the owner's signature.
+
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+
+Two optional fields in `company.yaml` are what make the site personal:
+
+```yaml
+owner:
+  name: Dana Reyes
+  firstName: Dana # defaults to the first word of name
+  role: Licensed plumber, and the only one here
+  portrait: /images/dana.jpg # a placeholder shows until it is set
+  bio: I grew up in Barrio Viejo…
+  credentials:
+    - Arizona ROC licensed plumbing contractor, CR-37
+  signature: Dana # written in a handwritten face
+
+availability:
+  note: I’m booking about 4 days out.
+  updated: Nov 14
+```
+
+Without `owner`, the hero greets visitors with the business name and the portrait, owner section and signature are left out. Without `availability`, the note is left out. A service's `priceRange` (`"$180–$450"`) is its typical price; without it the service reads "Priced on site". The `team` and `specials` collections stay available, but no section needs them.
+
+**5. Pick the variants** of the sections that come in more than one style:
+
+```ts
+// src/config/variants.ts
+import {
+  catalog,
+  defaults,
+  defineVariants,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+export const {
+  Header,
+  Footer,
+  HeroSection,
+  ServicesSection,
+  ReviewsSection,
+  CtaSection,
+} = defineVariants(catalog, {
+  ...defaults,
+  HeroSection: catalog.HeroSection.HeroNoteSection,
+});
+```
+
+| Slot              | Variants (default first)                                                                |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `Header`          | `NameplateHeader` (name as logo, a few links, "Text me"), `LetterheadHeader` (centered) |
+| `HeroSection`     | `HeroPortraitSection` (arch portrait, "Hi, I'm …"), `HeroNoteSection` (a signed note)   |
+| `ServicesSection` | `ServicesPriceListSection` (price list), `ServicesRunInSection` (one paragraph each)    |
+| `ReviewsSection`  | `ReviewsLettersSection` (a few long quotes), `ReviewsListSection` (every review)        |
+| `CtaSection`      | `CtaTextCardSection` (example text in a bubble), `CtaPlainSection` (big number)         |
+| `Footer`          | `SignoffFooter` (signed sign-off, contact, hours, pages), `LineFooter` (one line)       |
+
+On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
+
+**6. Stack sections into pages.**
+
+```astro
+---
+// src/layouts/layout.astro
+import "../styles/global.css";
+
+import type { BaseLayoutProps } from "@sycamore-lab/astro-handyman-solo/server";
+import { BaseLayout } from "@sycamore-lab/astro-handyman-solo/server";
+
+import { Footer, Header } from "../config/variants";
+
+type Props = BaseLayoutProps;
+---
+
+<BaseLayout {...Astro.props}>
+  <Header slot="header" />
+  <slot />
+  <Footer slot="footer" />
+</BaseLayout>
+```
+
+```astro
+---
+// src/pages/index.astro
+import {
+  CredentialsSection,
+  FaqSection,
+  HowIWorkSection,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import {
+  CtaSection,
+  HeroSection,
+  ReviewsSection,
+  ServicesSection,
+} from "../config/variants";
+import Layout from "../layouts/layout.astro";
+---
+
+<Layout>
+  <HeroSection />
+  <ServicesSection featuredOnly />
+  <ReviewsSection featuredOnly limit={2} />
+  <HowIWorkSection />
+  <CredentialsSection />
+  <FaqSection homeOnly />
+  <CtaSection />
+</Layout>
+```
+
+The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
+
+Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-solo/server`: `PageHeader`, `HowIWorkSection`, `CredentialsSection`, `OwnerSection`, `StorySection` (the owner's story in the page's own words, optionally `signed`), `PromisesSection`, `SpecialsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `ProseSection` and `MessageSection`. The UI blocks include `TextButton`, `CallButton`, `AvailabilityNote`, `Signature` and `Photo`.
+
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
+
+## Quote request emails
+
+The quote form emails the business through Web3Forms. Get an access key on [web3forms.com](https://web3forms.com) and set it in `.env`, or in your host's build settings:
+
+```sh
+WEB3_FORMS_KEY=your-access-key
+```
+
+After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead.
+
+## Languages
+
+A site is English only until `i18n` is set in `astro.config.mjs`:
+
+```js
+i18n: { defaultLocale: "en", locales: ["en", "es"] },
+```
+
+Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `text.yaml`, which falls back to the library's wording for that language. The build fails when a page is missing from a language.
+
+## More
+
+The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-solo-demo`: Dana Reyes Plumbing, a plumber working alone in Tucson. Copying it is the quickest way to start a new site.

@@ -1,0 +1,71 @@
+---
+/**
+ * Services variant: "Cards". Soft paper cards, each with its icon in a pebble,
+ * a short summary and the usual starting price. The default.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServices } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
+
+type Props = ServicesComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.services.title, intro, ...query } = Astro.props;
+const services = (await listServices(query, locale)).map((service) => ({
+  ...service.data,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+  priceLabel:
+    service.data.priceFrom &&
+    `${text.services.priceFrom} ${service.data.priceFrom}`,
+}));
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
+---
+
+<section class="section">
+  <div class="wrap">
+    <SectionHeading title={title} intro={intro} />
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <li>
+          <a
+            href={service.href}
+            class="group flex h-full flex-col paper p-6 transition-colors hover:bg-base-200 sm:p-7"
+          >
+            <span class="service-pebble grid size-16 place-items-center bg-secondary text-secondary-content">
+              <Icon name={service.icon} size={30} />
+            </span>
+            <h3 class="mt-5 font-display text-2xl decoration-primary decoration-wavy underline-offset-4 group-hover:underline">
+              {service.title}
+            </h3>
+            <p class="mt-2 flex-1 text-base-content/80">{service.summary}</p>
+            {service.priceLabel && (
+              <p class="mt-5 self-start rounded-full bg-base-200 px-3 py-1 text-sm font-bold group-hover:bg-base-100">
+                {service.priceLabel}
+              </p>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10">
+      <a
+        href={servicesHref}
+        class="font-bold underline decoration-primary decoration-wavy underline-offset-4"
+      >
+        {text.services.seeAll}
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .service-pebble {
+    border-radius: 55% 45% 50% 50% / 45% 55% 45% 55%;
+  }
+</style>

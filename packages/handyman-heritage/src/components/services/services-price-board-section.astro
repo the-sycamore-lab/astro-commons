@@ -1,0 +1,83 @@
+---
+/**
+ * Services variant: a painted price board. Each service on one line with a
+ * dotted leader to its starting price, the summary underneath. Best when the
+ * firm publishes prices.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServices } from "../../content/server";
+import { Ornament, SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
+
+type Props = ServicesComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.services.title, intro, ...query } = Astro.props;
+const services = (await listServices(query, locale)).map((service) => ({
+  ...service.data,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+}));
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
+// Only a partial list links on to the full one.
+const showSeeAll = Boolean(query.featuredOnly || query.limit);
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="bg-neutral px-5 py-12 text-neutral-content framed sm:px-12 sm:py-16">
+      <SectionHeading title={title} intro={intro} align="center" />
+      <ul class="grid gap-x-14 lg:grid-cols-2">
+        {services.map((service) => (
+          <li class="border-b border-neutral-content/20">
+            <a href={service.href} class="group block py-5">
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-display text-2xl group-hover:underline">
+                  {service.title}
+                </h3>
+                <span
+                  class="min-w-6 flex-1 border-b-2 border-dotted border-neutral-content/40"
+                  aria-hidden="true"
+                ></span>
+                <span class="text-right whitespace-nowrap">
+                  {service.priceFrom ? (
+                    <>
+                      <span class="smallcaps text-neutral-content/80">
+                        {text.services.priceFrom}
+                      </span>{" "}
+                      <span class="font-display text-2xl font-bold text-secondary">
+                        {service.priceFrom}
+                      </span>
+                    </>
+                  ) : (
+                    <span class="smallcaps text-neutral-content/80">
+                      {text.services.freeEstimate}
+                    </span>
+                  )}
+                </span>
+              </div>
+              <p class="mt-1 max-w-prose text-neutral-content/80">
+                {service.summary}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Ornament class="mx-auto mt-12 max-w-xs text-secondary" />
+      {showSeeAll && (
+        <p class="mt-6 text-center">
+          <a
+            href={servicesHref}
+            class="text-xl smallcaps text-secondary underline underline-offset-4"
+          >
+            {text.services.seeAll}
+          </a>
+        </p>
+      )}
+    </div>
+  </div>
+</section>

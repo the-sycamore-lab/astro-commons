@@ -1,0 +1,137 @@
+@import "tailwindcss";
+/*
+ * The library's own components. Tailwind skips node_modules, so they are listed
+ * here; the client project's files are picked up automatically.
+ * @sycamore-lab/astro-component-variation stays out: dev-only tools must not add utilities to the production CSS.
+ */
+@source "../components";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/*
+ * Colors come from one of ./themes/*.css, imported after this file. Two
+ * families are registered by the handymanFleet() integration: Barlow
+ * (`--font-brand`) for reading, Barlow Condensed (`--font-condensed`) for
+ * headlines and figures. A theme sets the headline voice (--display-*):
+ * which of the two, its weight and tracking.
+ */
+@theme {
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Headlines: the theme's voice. */
+@utility font-display {
+  font-family:
+    var(--display-family, var(--font-condensed)), ui-sans-serif, sans-serif;
+  font-weight: var(--display-weight, 700);
+  letter-spacing: var(--display-tracking, -0.005em);
+  line-height: var(--display-leading, 1);
+  text-wrap: balance;
+}
+
+/* Figures on the board: always condensed, tabular so columns of numbers line up. */
+/* cspell:ignore nums */
+@utility font-figure {
+  font-family: var(--font-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+}
+
+/* Small labels on the board: sentence case, condensed, a little open. */
+@utility font-label {
+  font-family: var(--font-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+/* Section rhythm: one place to control vertical spacing between page sections */
+@utility section {
+  padding-block: clamp(2.75rem, 5vw, 4.75rem);
+}
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/*
+ * The board: a grid of cells ruled like a dispatch whiteboard. Each child is a
+ * cell; the rules are borders, so a short last row leaves no filled gaps.
+ */
+@utility board {
+  display: grid;
+  border-top: 1px solid var(--color-base-300);
+  border-left: 1px solid var(--color-base-300);
+  & > * {
+    border-right: 1px solid var(--color-base-300);
+    border-bottom: 1px solid var(--color-base-300);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .prose-dispatch h2 {
+    font-family: var(--display-family, var(--font-condensed));
+    font-weight: var(--display-weight, 700);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-dispatch p {
+    margin-bottom: 1rem;
+    max-width: 68ch;
+  }
+  .prose-dispatch ul {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    max-width: 68ch;
+  }
+  .prose-dispatch li {
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .prose-dispatch li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-primary);
+  }
+  .prose-dispatch a {
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
+}

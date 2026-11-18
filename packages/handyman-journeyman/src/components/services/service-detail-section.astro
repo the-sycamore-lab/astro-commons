@@ -1,0 +1,115 @@
+---
+/**
+ * Body of a service page: photo, what the job includes as a checked list, the
+ * write-up and related jobs, beside a price slip and a job ticket that stay in
+ * view on wide screens. The price slip is left out when the service has no
+ * `price` and company.yaml has no `rates`.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+} from "@sycamore-lab/astro-i18n/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText, listRates } from "../../content/server";
+import { TicketForm } from "../forms";
+import { Icon, Photo, RateList } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { Content } = await render(service);
+const details = service.data;
+const related = (await getLocalizedCollection(locale, collectionIds.services))
+  .filter(
+    (other) =>
+      other.data.category === details.category && other.id !== service.id,
+  )
+  .map((other) => ({
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(other.id).id}`,
+    ),
+    title: other.data.title,
+  }));
+const rates = await listRates(locale);
+const photoBrief = `${details.title} ${text.services.detail.photoBrief}`;
+const hasIncludes = details.includes.length > 0;
+const hasRelated = related.length > 0;
+const hasRates = rates.length > 0;
+const showSlip = Boolean(details.price) || hasRates;
+---
+
+<div class="wrap grid gap-12 py-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:py-16">
+  <article>
+    <Photo
+      src={details.image}
+      alt={details.title}
+      brief={photoBrief}
+      class="mb-10 aspect-video w-full"
+    />
+    {hasIncludes && (
+      <section class="mb-10 border-l-4 border-primary pl-5">
+        <h2 class="font-display text-2xl">{text.services.detail.includes}</h2>
+        <ul class="mt-4 space-y-2">
+          {details.includes.map((item) => (
+            <li class="flex gap-3">
+              <span
+                class="mt-1 grid size-5 shrink-0 place-items-center border-2 border-base-content text-primary"
+                aria-hidden="true"
+              >
+                <Icon name="check" size={14} />
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <div class="prose-trade text-lg">
+      <Content />
+    </div>
+    {hasRelated && (
+      <section class="mt-12 border-t-2 border-base-content pt-4">
+        <h2 class="font-display text-2xl">{text.services.detail.related}</h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {related.map((relatedService) => (
+            <li>
+              <a href={relatedService.href} class="btn btn-outline btn-sm">
+                {relatedService.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+  <aside class="space-y-8 lg:sticky lg:top-20 lg:self-start">
+    {showSlip && (
+      <div class="border-2 border-base-content bg-base-200 p-5">
+        {details.price && (
+          <p>
+            <span class="field-label">{text.services.detail.price}</span>
+            <strong class="block font-mono text-4xl font-semibold">
+              {details.price}
+            </strong>
+          </p>
+        )}
+        {details.priceNote && (
+          <p class="mt-1 text-sm text-base-content/75">{details.priceNote}</p>
+        )}
+        {hasRates && <RateList items={rates} class="mt-4 text-sm" />}
+      </div>
+    )}
+    <TicketForm
+      compact
+      id="service-request"
+      title={text.services.detail.book}
+    />
+  </aside>
+</div>

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a trade-neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-heritage.
+hero:
+  seal:
+    title: Our name is on the truck, so the pipes get done right.
+  storefront:
+    title: Milwaukee’s plumbers since 1962. Same family, same phone number.
+    photoAlt: The Brandt & Daughters shop on Kinnickinnic Avenue
+    photoBrief: The Kinnickinnic Avenue shop front with its painted sign and a truck parked out front
+cta:
+  signboard:
+    title: Water where it shouldn’t be? Call the shop.
+staff: licensed plumbers
+areas:
+  title: Plumbers for Milwaukee and the near suburbs
+services:
+  title: What we fix, and what it costs
+  ledgerTitle: Plumbing and heating, by trade
+guarantee:
+  intro: Three generations have put the Brandt name on this work. If it doesn’t hold up, call us and we’ll come back and make it right.
+team:
+  title: The Brandts and the crew

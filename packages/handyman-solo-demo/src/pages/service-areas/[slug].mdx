@@ -1,0 +1,27 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-solo/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-solo/server";
+import { getAreaPageStaticPaths } from "@sycamore-lab/astro-handyman-solo/server";
+
+import ServiceAreaLayout from "../../layouts/service-area-layout.astro";
+
+export const getStaticPaths = () => getAreaPageStaticPaths("en");
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("en");
+
+<ServiceAreaLayout
+  title={`Plumber in ${props.area.name}, ${company.contact.address.region}`}
+  heading={`Plumbing in ${props.area.name}`}
+  intro={`I’ve been working in ${props.area.name} for ${years} years. Same person every time, and a firm price before I start.`}
+  description={`${company.owner.name}, a licensed plumber working in ${props.area.name}, ${props.area.county} County.`}
+  servicesTitle={`What I fix in ${props.area.name}`}
+/>

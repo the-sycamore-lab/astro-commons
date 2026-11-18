@@ -1,0 +1,82 @@
+/*
+ * Porch: a summer-afternoon palette. Sky blue, sunflower yellow, painted-porch
+ * white, slate ink; headlines a little firmer than Hearth's.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-family/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fbf8f0;
+  --color-base-200: #e9f1f5;
+  --color-base-300: #cfdfe8;
+  --color-base-content: #1e3343;
+  --color-primary: #2b6a96;
+  --color-primary-content: #ffffff;
+  --color-secondary: #f3c531;
+  --color-secondary-content: #2a2108;
+  --color-accent: #f3c531;
+  --color-accent-content: #2a2108;
+  --color-neutral: #1e3343;
+  --color-neutral-content: #fbf8f0;
+  --color-info: #2b6a96;
+  --color-info-content: #ffffff;
+  --color-success: #3f7d4e;
+  --color-success-content: #ffffff;
+  --color-warning: #f3c531;
+  --color-warning-content: #2a2108;
+  --color-error: #b23a3a;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.75rem;
+  --radius-field: 2rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #121d25;
+  --color-base-200: #17242e;
+  --color-base-300: #2a3b48;
+  --color-base-content: #e6eef3;
+  --color-primary: #7db4db;
+  --color-primary-content: #0f1c26;
+  --color-secondary: #f5cd4d;
+  --color-secondary-content: #2a2108;
+  --color-accent: #f5cd4d;
+  --color-accent-content: #2a2108;
+  --color-neutral: #0b141a;
+  --color-neutral-content: #e6eef3;
+  --color-info: #7db4db;
+  --color-info-content: #0f1c26;
+  --color-success: #8fcf9c;
+  --color-success-content: #0e2414;
+  --color-warning: #f5cd4d;
+  --color-warning-content: #2a2108;
+  --color-error: #f0948a;
+  --color-error-content: #2a0d0a;
+  --radius-selector: 0.75rem;
+  --radius-field: 2rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark: half soft, no wonk. */
+:root {
+  --display-weight: 600;
+  --display-soft: 50;
+  --display-wonk: 0;
+  --display-tracking: -0.02em;
+  --display-leading: 1.02;
+}

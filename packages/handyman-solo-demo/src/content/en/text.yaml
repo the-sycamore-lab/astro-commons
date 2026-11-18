@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-solo.
+hero:
+  intro: I’m a licensed plumber in Tucson, and I work alone. The person who answers your text is the person who shows up, fixes the leak and sweeps up after.
+  photoBrief: Dana outdoors by the work truck, head and shoulders, late-afternoon light
+services:
+  title: What I fix, and what it usually costs
+  detail:
+    textAboutBody: Send a photo of the leak, the drain or the label on your water heater, and I’ll tell you whether it’s something I can fix, and roughly what it’ll cost.
+cta:
+  textCard:
+    example: Hi Dana, our water heater is leaking from the bottom. It’s a 50-gallon gas, about 12 years old. Photo attached.
+areas:
+  intro: I stay within about 25 minutes of central Tucson, so you aren’t paying for my drive time. If you’re just outside, text me anyway.
+form:
+  callback: I reply within a few hours, Monday to Friday. If water is coming through the ceiling, shut off the main and call (520) 555-0147.

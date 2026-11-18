@@ -1,0 +1,37 @@
+---
+/**
+ * "Text me" link to contact.sms in company.yaml, the theme's main call to
+ * action. Renders nothing without contact.sms, so pair it with a CallButton.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { class: className = "btn-primary", label = text.textMe } = Astro.props;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const href = contact.sms;
+---
+
+{href && (
+  <a href={href} class:list={["btn", className]} aria-label={text.textPhone}>
+    <Icon name="message" size={18} />
+    <span>{label}</span>
+  </a>
+)}

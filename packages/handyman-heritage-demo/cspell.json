@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "import": ["../../cspell.json"],
+  "ignorePaths": ["package-lock.json", ".lighthouse/"],
+  "words": [
+    "allis",
+    "autodiscover",
+    "Brandts",
+    "clawfoot",
+    "cudahy",
+    "facebook",
+    "francis",
+    "kate",
+    "Kinnickinnic",
+    "Kowalski",
+    "lhci",
+    "milwaukee",
+    "nora",
+    "PHCC",
+    "repipe",
+    "repiping",
+    "shorewood",
+    "tankless",
+    "wauwatosa",
+    "Zilla"
+  ]
+}

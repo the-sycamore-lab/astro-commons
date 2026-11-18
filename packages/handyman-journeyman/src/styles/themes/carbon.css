@@ -1,0 +1,88 @@
+/*
+ * Carbon: a carbon-copy work order. Cool ledger paper, blue-black ink,
+ * ballpoint-blue ruled lines and one stamp red. Upright, firm headlines.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-journeyman/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f4f5f0;
+  --color-base-200: #e9ebe3;
+  --color-base-300: #d3d7cb;
+  --color-base-content: #1c2229;
+  --color-primary: #b8142b;
+  --color-primary-content: #ffffff;
+  --color-secondary: #2340a0;
+  --color-secondary-content: #ffffff;
+  --color-accent: #f1d65e;
+  --color-accent-content: #1c2229;
+  --color-neutral: #1c2229;
+  --color-neutral-content: #eef0ea;
+  --color-info: #2340a0;
+  --color-info-content: #ffffff;
+  --color-success: #2f6b35;
+  --color-success-content: #ffffff;
+  --color-warning: #f1d65e;
+  --color-warning-content: #1c2229;
+  --color-error: #b8142b;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #15181c;
+  --color-base-200: #1c2026;
+  --color-base-300: #2c3139;
+  --color-base-content: #e3e5de;
+  --color-primary: #ff6f6f;
+  --color-primary-content: #1b0507;
+  --color-secondary: #9db0ff;
+  --color-secondary-content: #0b1030;
+  --color-accent: #e8cf5a;
+  --color-accent-content: #1c1a08;
+  --color-neutral: #0c0e11;
+  --color-neutral-content: #e3e5de;
+  --color-info: #9db0ff;
+  --color-info-content: #0b1030;
+  --color-success: #7fcf8a;
+  --color-success-content: #06210b;
+  --color-warning: #e8cf5a;
+  --color-warning-content: #1c1a08;
+  --color-error: #ff6f6f;
+  --color-error-content: #1b0507;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Headline voice and paper inks, shared by light and dark */
+:root {
+  --display-stretch: 100%;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+  --display-leading: 1.02;
+  --grid-ink: color-mix(in oklab, var(--color-base-content) 9%, transparent);
+  --grid-ink-fine: color-mix(
+    in oklab,
+    var(--color-base-content) 4%,
+    transparent
+  );
+  --rule-ink: color-mix(in oklab, var(--color-secondary) 22%, transparent);
+}

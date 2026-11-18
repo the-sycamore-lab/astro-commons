@@ -1,0 +1,44 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-fleet/server";
+import {
+  AboutUsSection,
+  AboutUsSectionHeader,
+  getText,
+  GuaranteesSection,
+  PageHeader,
+  TeamSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import { CtaSection, StatsSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+  photoAlt: string;
+  photoBrief: string;
+  storyTitle: string;
+}>;
+const locale = Astro.currentLocale;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(locale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.heading}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.about }]}
+  />
+  <StatsSection />
+  <AboutUsSection imageAlt={props.photoAlt} imageBrief={props.photoBrief}>
+    <AboutUsSectionHeader>{props.storyTitle}</AboutUsSectionHeader>
+    <slot />
+  </AboutUsSection>
+  <TeamSection />
+  <GuaranteesSection />
+  <CtaSection />
+</Layout>

@@ -1,0 +1,34 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+
+interface Props {
+  /** Links are site paths in the page's locale (see `getRelativeLocaleUrl`). */
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const homeHref = getRelativeLocaleUrl(locale, "/");
+---
+
+<nav
+  class="breadcrumbs font-mono text-xs text-base-content/75"
+  aria-label={text.nav.breadcrumb}
+>
+  <ul>
+    <li>
+      <a href={homeHref}>{text.nav.links.home}</a>
+    </li>
+    {items.map((item) => (
+      <li>
+        {item.href ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>

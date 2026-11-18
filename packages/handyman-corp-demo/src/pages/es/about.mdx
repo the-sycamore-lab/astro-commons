@@ -1,0 +1,34 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-corp/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-corp/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("es");
+
+<AboutLayout
+  title="Nosotros"
+  heading={`Empresa familiar desde ${company.founded}`}
+  intro={`${years} años, ${company.stats.technicians} plomeros, y seguimos contestando el teléfono nosotros mismos.`}
+  description={`${company.legalName}: empresa familiar desde ${company.founded}.`}
+  photoAlt="La primera camioneta de Fairwater, 1987"
+  photoBrief="Foto de archivo de la camioneta original, o la flotilla actual en fila"
+  storyTitle="Una camioneta, un número de teléfono"
+>
+
+Walt Brenner fundó {company.name} en {company.founded} con una sola camioneta y una promesa que todavía repite a cada nuevo empleado: dígale el precio a la gente antes de agarrar una llave.
+
+Hoy tenemos {company.stats.technicians} camionetas en toda la región, pero el número de teléfono en el costado no ha cambiado. Cada plomero es un empleado con licencia, capacitado en nuestro propio taller, y todavía revisamos en familia cada cotización grande antes de enviarla.
+
+Patrocinamos a dos aprendices al año en la escuela de oficios local y cada invierno donamos la instalación de un calentador de agua a una familia nominada por nuestros clientes.
+
+</AboutLayout>

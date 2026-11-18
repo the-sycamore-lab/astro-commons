@@ -1,0 +1,22 @@
+---
+/** One-line list of the ZIP codes a service area covers. Renders nothing without any. */
+
+import { getText } from "../../content/server";
+
+interface Props {
+  zips: readonly string[];
+}
+const { zips } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const hasZips = zips.length > 0;
+const coverage = zips.join(", ");
+---
+
+{hasZips && (
+  <p class="wrap text-base-content/70">
+    <span class="font-semibold text-base-content">
+      {text.areas.zipCodesCovered}
+    </span>{" "}
+    {coverage}
+  </p>
+)}

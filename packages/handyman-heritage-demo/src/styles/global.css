@@ -1,0 +1,8 @@
+/*
+ * Tailwind, daisyUI and one of the library's themes (bottle-green, oxblood).
+ * For a client-only theme, replace the theme import with two
+ * `@plugin "daisyui/theme"` blocks named "light" and "dark", copied from one
+ * of the library's theme files.
+ */
+@import "@sycamore-lab/astro-handyman-heritage/styles";
+@import "@sycamore-lab/astro-handyman-heritage/styles/themes/bottle-green.css";

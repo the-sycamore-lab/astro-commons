@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import ContactLayout from "../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="Book a plumber"
+  heading="Book an arrival window"
+  intro="Choose a window below and dispatch confirms it within 15 minutes. For anything urgent, call: the on-call truck rolls within the hour."
+  bookingTitle="Your booking"
+  description={`Book a plumber online or call dispatch at ${company.contact.phone}.`}
+/>

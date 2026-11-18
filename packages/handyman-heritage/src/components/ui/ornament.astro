@@ -1,0 +1,27 @@
+---
+/**
+ * Ornamental divider: two rules meeting at a small lozenge, the way a sign
+ * painter breaks up a panel. Takes the current text color; decorative only.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["flex items-center gap-3", className]} aria-hidden="true">
+  <span class="h-px flex-1 bg-current opacity-50"></span>
+  <svg
+    viewBox="0 0 56 14"
+    width="56"
+    height="14"
+    class="shrink-0"
+    fill="currentColor"
+  >
+    <circle cx="6" cy="7" r="1.6" />
+    <path d="M14 7h8M34 7h8" stroke="currentColor" stroke-width="1" />
+    <path d="M28 1l6 6-6 6-6-6Z" />
+    <circle cx="50" cy="7" r="1.6" />
+  </svg>
+  <span class="h-px flex-1 bg-current opacity-50"></span>
+</div>

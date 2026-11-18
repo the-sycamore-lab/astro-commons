@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: f1
+  home: true
+  topic: Scheduling
+  question: How do arrival windows work?
+  answer: You pick a two- to four-hour window when you book. Dispatch confirms it within 15 minutes, and you get a text with your technician’s name, photo and a live arrival estimate when they head your way.
+
+- id: f2
+  home: true
+  topic: Pricing
+  question: Do you charge by the hour?
+  answer: No. After the diagnosis your technician gives you written, flat-rate options on a tablet. You approve one before work starts, and that’s the price even if the job runs long.
+
+- id: f3
+  home: true
+  topic: Pricing
+  question: Is there a fee to send a truck?
+  answer: The dispatch fee is $89, waived if you go ahead with the repair. Priority Plan members never pay it.
+
+- id: f4
+  home: true
+  topic: Commercial
+  question: Can you work after hours at our business?
+  answer: Yes. Commercial accounts can book overnight and weekend work at the same rates for scheduled jobs, so you don’t have to close. Emergency calls go to the on-call crew around the clock.
+
+- id: f5
+  topic: Scheduling
+  question: What if you’re late?
+  answer: If we arrive after your window without a heads-up text, $75 comes off the bill. It doesn’t happen often.
+
+- id: f6
+  topic: Warranty
+  question: What warranty do you give?
+  answer: Three years on our workmanship, on top of the manufacturer’s warranty on parts and equipment. If a repair of ours fails, we fix it free.
+
+- id: f7
+  topic: Commercial
+  question: Do you offer net terms?
+  answer: Approved commercial accounts get net-30 billing, with PO numbers, photos and notes on every invoice.
+
+- id: f8
+  topic: Pricing
+  question: Do you offer financing?
+  answer: Yes, for larger jobs such as water heaters, sewer lines and repipes. Plans run from 12 months at 0% APR to 60 months, on approved credit.

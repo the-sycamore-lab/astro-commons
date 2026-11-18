@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import ServiceAreasLayout from "../../layouts/service-areas-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServiceAreasLayout
+  title="Where we work"
+  heading="Where we work"
+  intro={`Our shop is in West ${company.contact.address.city}. We cover Buncombe County and a little of Henderson, up the mountain roads too.`}
+  description={`Towns and neighborhoods served by ${company.name}.`}
+  sectionTitle="Towns and neighborhoods"
+/>

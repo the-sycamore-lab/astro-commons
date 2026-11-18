@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-fleet.
+
+name: Northgate Plumbing & Drain
+legalName: Northgate Plumbing & Drain LLC
+tagline: Denver’s dispatch-run plumbers for homes and businesses
+description: Licensed Denver plumbers for drains, sewer lines, water heaters and commercial service. Book an arrival window online, get a flat price before work starts.
+founded: 2004
+businessType: Plumber
+logo:
+  text: Northgate
+  mark: NG
+  subtext: Plumbing & Drain
+
+contact:
+  phone: (303) 555-0164
+  phoneHref: tel:+13035550164
+  sms: sms:+13035550164
+  email: dispatch@northgateplumbing.example
+  address:
+    street: 4850 Brighton Blvd
+    city: Denver
+    region: CO
+    postalCode: "80216"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=Denver,+CO&output=embed
+
+hours:
+  - days: Mon–Fri
+    time: 7am–8pm
+  - days: Sat
+    time: 8am–5pm
+  - days: Sun
+    time: Emergency dispatch only
+
+emergency:
+  enabled: true
+  label: 24/7 emergency dispatch
+  note: A dispatcher answers day or night, and the on-call truck rolls within the hour.
+
+credentials:
+  license: "Colorado Master Plumber Lic. #MP.0412987"
+  insured: Insured to $5M, commercial auto and liability
+  bonded: true
+
+stats:
+  rating: 4.8
+  reviewCount: 3260
+  reviewSource: Google
+  jobsCompleted: 118,000+
+  technicians: 42
+
+dispatch:
+  enabled: true
+  techsOnRoad: 38
+  averageArrival: 52 min
+  jobsThisYear: "14,200"
+  windows:
+    - label: Early
+      time: 7–9am
+    - label: Morning
+      time: 9am–12
+    - label: Afternoon
+      time: 12–4pm
+    - label: Evening
+      time: 4–8pm
+    - label: Saturday
+      time: 8am–5pm
+
+guarantees:
+  - title: Flat price, approved first
+    body: Your technician quotes in writing on a tablet. You approve before any work starts, and that’s the price.
+  - title: On time or $75 off
+    body: You get a two-hour window and a text with a live arrival estimate. Late without warning, $75 comes off.
+  - title: Three-year workmanship warranty
+    body: If our repair fails within three years, the return visit and the fix are on us.
+  - title: Background-checked employees
+    body: Every technician is a licensed Northgate employee, drug-tested and in a marked truck.
+
+affiliations:
+  - BBB A+
+  - PHCC Colorado
+  - Denver Metro Chamber
+  - NATE-certified technicians
+
+financing:
+  enabled: true
+  headline: Financing for big repairs
+  body: Water heaters, sewer lines and repipes can be paid over time. Checking your rate takes two minutes and doesn’t affect your credit score.
+  terms:
+    - term: 12 months
+      rate: 0% APR
+      note: Same as cash, on approved credit
+    - term: 36 months
+      rate: 7.99% APR
+      note: Fixed monthly payment
+    - term: 60 months
+      rate: 9.99% APR
+      note: For jobs over $5,000
+
+membership:
+  enabled: true
+  name: Northgate Priority Plan
+  price: $19/mo
+  perks:
+    - Annual whole-home plumbing inspection
+    - Water heater flush and anode check
+    - Front of the dispatch queue, same day
+    - No after-hours or weekend surcharge
+    - 15% off every repair
+    - Waived $89 dispatch fee
+
+commercial:
+  enabled: true
+  headline: A commercial desk that keeps you open
+  body: Restaurants, property managers and facilities teams get their own dispatcher, scheduled maintenance and after-hours crews, so the plumbing work happens when your doors are closed.
+  sectors:
+    - Restaurants and kitchens
+    - Multifamily and HOAs
+    - Property managers
+    - Retail and offices
+    - Schools and churches
+    - Light industrial
+  points:
+    - title: One account, every site
+      body: A single account and dispatcher for all your locations, with job history for each address.
+    - title: After-hours and weekend crews
+      body: Jetting, backflow testing and repairs scheduled overnight, so you don’t close for plumbing.
+    - title: Net-30 billing
+      body: Invoices with PO numbers, photos and technician notes your accounts team can file.
+    - title: Preventive maintenance
+      body: Grease line jetting, backflow certification and water heater service on a calendar we keep.
+  phone: (303) 555-0177
+  phoneHref: tel:+13035550177
+
+# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
+# booking:
+#   url: https://…
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/

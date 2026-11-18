@@ -1,0 +1,96 @@
+---
+/**
+ * Service areas as the checkbox grid of a form, every area ticked, the home
+ * base marked. With `showMap` and contact.mapEmbed set, a map sits beside it.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  showMap?: boolean;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.areas.title, showMap: showMapProp = true } = Astro.props;
+const showMap = showMapProp && !!company.contact.mapEmbed;
+const mapTitle = text.areas.mapTitle;
+const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
+  (area) => ({
+    name: area.data.name,
+    county: area.data.county,
+    primary: area.data.primary,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/service-areas/${destructureLocalizedId(area.id).id}`,
+    ),
+  }),
+);
+const hasAreas = areas.length > 0;
+---
+
+{hasAreas && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={text.areas.intro} />
+      <div class:list={["grid gap-10", showMap && "lg:grid-cols-2"]}>
+        <ul
+          class:list={[
+            "grid self-start border-t border-l border-base-content/25 sm:grid-cols-2",
+            !showMap && "lg:grid-cols-3",
+          ]}
+        >
+          {areas.map((area) => (
+            <li class="border-r border-b border-base-content/25 bg-base-100">
+              <a
+                href={area.href}
+                class="flex items-center gap-3 px-4 py-3 hover:bg-base-200"
+              >
+                <span
+                  class="grid size-5 shrink-0 place-items-center border-2 border-base-content text-primary"
+                  aria-hidden="true"
+                >
+                  <Icon name="check" size={14} />
+                </span>
+                <span class="flex-1 font-medium">{area.name}</span>
+                {area.primary ? (
+                  <span class="font-mono text-xs text-primary">
+                    {text.areas.base}
+                  </span>
+                ) : (
+                  <span class="font-mono text-xs text-base-content/65">
+                    {area.county}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {showMap && <iframe
+          title={mapTitle}
+          src={company.contact.mapEmbed}
+          class="min-h-80 w-full border-2 border-base-content"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>}
+      </div>
+    </div>
+  </section>
+)}

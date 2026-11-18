@@ -1,0 +1,80 @@
+/*
+ * Ocotillo: warm off-white paper, deep teal ink and the coral of an ocotillo in bloom. Friendly, upright headlines.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-solo/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #faf6ef;
+  --color-base-200: #f2ece2;
+  --color-base-300: #e3dacb;
+  --color-base-content: #1c2b2c;
+  --color-primary: #0e4f54;
+  --color-primary-content: #f7fbfa;
+  --color-secondary: #dce9e5;
+  --color-secondary-content: #0e3b3f;
+  --color-accent: #ee6f57;
+  --color-accent-content: #2b0d06;
+  --color-neutral: #1c2b2c;
+  --color-neutral-content: #faf6ef;
+  --color-info: #0e4f54;
+  --color-info-content: #f7fbfa;
+  --color-success: #2f6b3a;
+  --color-success-content: #ffffff;
+  --color-warning: #f2b544;
+  --color-warning-content: #2b1d03;
+  --color-error: #b3261e;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #102021;
+  --color-base-200: #152a2b;
+  --color-base-300: #234041;
+  --color-base-content: #ece6db;
+  --color-primary: #7ccfc8;
+  --color-primary-content: #082423;
+  --color-secondary: #1e3a3b;
+  --color-secondary-content: #d5ece8;
+  --color-accent: #ff8a73;
+  --color-accent-content: #2b0d06;
+  --color-neutral: #0a1617;
+  --color-neutral-content: #ece6db;
+  --color-info: #7ccfc8;
+  --color-info-content: #082423;
+  --color-success: #7fd18b;
+  --color-success-content: #0b2a10;
+  --color-warning: #f2b544;
+  --color-warning-content: #2b1d03;
+  --color-error: #ff8a80;
+  --color-error-content: #2b0705;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark */
+:root {
+  --display-stretch: 100%;
+  --display-weight: 650;
+  --display-tracking: -0.025em;
+  --display-leading: 1.02;
+}

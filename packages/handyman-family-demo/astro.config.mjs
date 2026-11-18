@@ -1,0 +1,15 @@
+// @ts-check
+import { handymanFamily } from "@sycamore-lab/astro-handyman-family/integration";
+import { defineConfig } from "astro/config";
+
+// https://astro.build/config
+export default defineConfig({
+  site: "https://example-hollisplumbing.com",
+  integrations: [
+    handymanFamily({
+      // Also registers the brand fonts (Fraunces and Nunito Sans).
+      // colorMode default: system | light | dark. toggle: light/dark button in the header.
+      colorMode: { default: "system", toggle: true },
+    }),
+  ],
+});

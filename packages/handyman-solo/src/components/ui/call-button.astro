@@ -1,0 +1,38 @@
+---
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  /** Visible label. Defaults to the phone number itself. */
+  label?: string;
+}
+const { class: className = "btn-outline", label } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const iconOnly = label === "";
+const ariaLabel = iconOnly ? text.callPhone : undefined;
+const buttonText = label ?? contact.phone;
+---
+
+<a
+  href={contact.phoneHref}
+  class:list={["btn", className]}
+  aria-label={ariaLabel}
+>
+  <Icon name="phone" size={18} />
+  {!iconOnly && <span>{buttonText}</span>}
+</a>

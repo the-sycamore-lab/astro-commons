@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the business, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out. The
+# wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+hero:
+  ticket:
+    title: The small jobs on your list, done properly.
+    intro: I’m Mike. I fix plaster, doors, fixtures and the rest of the list in Pittsburgh’s old houses. You get the price before I start, and I clean up before I leave.
+  rates:
+    intro: No surprise invoices. Flat rates for the jobs I do every week, $85 an hour for everything else, and I tell you which is which on the phone.
+owner:
+  portraitBrief: Mike in work clothes on a Lawrenceville porch, tool bag at his feet
+cta:
+  stamp:
+    title: Got a list? Send it over.
+    intro: Text me a photo of what needs fixing. I call back the same evening with a price and the first open day.
+  tearOff:
+    title: Handy with old houses.
+    intro: Sticking doors, cracked plaster, shelves to hang, flat-packs to build. Take a number.
+areas:
+  title: Where I work around Pittsburgh
+contact:
+  pickUp: I’m usually up a ladder, so I may not pick up. Leave a message or text, and I’ll call back the same evening.

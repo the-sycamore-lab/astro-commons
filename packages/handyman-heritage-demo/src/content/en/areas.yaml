@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-heritage.
+
+- id: bay-view
+  name: Bay View
+  county: Milwaukee
+  primary: true
+  zips:
+    - "53207"
+    - "53235"
+  blurb: The shop has been on Kinnickinnic Avenue since 1962. Most Bay View calls get a plumber within the hour.
+
+- id: milwaukee
+  name: Milwaukee
+  county: Milwaukee
+  zips:
+    - "53202"
+    - "53204"
+    - "53211"
+    - "53212"
+    - "53215"
+    - "53221"
+  blurb: From the East Side duplexes to the bungalows on the south side, we know the city’s houses and their pipes.
+
+- id: wauwatosa
+  name: Wauwatosa
+  county: Milwaukee
+  zips:
+    - "53213"
+    - "53226"
+  blurb: Tosa’s 1920s homes keep their original boilers and clay laterals busy, and us with them.
+
+- id: west-allis
+  name: West Allis
+  county: Milwaukee
+  zips:
+    - "53214"
+    - "53219"
+    - "53227"
+
+- id: shorewood
+  name: Shorewood
+  county: Milwaukee
+  zips:
+    - "53211"
+  blurb: Lead service lines and steam radiators are the bulk of our Shorewood work.
+
+- id: whitefish-bay
+  name: Whitefish Bay
+  county: Milwaukee
+  zips:
+    - "53217"
+
+- id: cudahy
+  name: Cudahy
+  county: Milwaukee
+  zips:
+    - "53110"
+
+- id: st-francis
+  name: St. Francis
+  county: Milwaukee
+  zips:
+    - "53235"
+
+- id: greenfield
+  name: Greenfield
+  county: Milwaukee
+  zips:
+    - "53220"
+    - "53221"
+    - "53228"
+
+- id: south-milwaukee
+  name: South Milwaukee
+  county: Milwaukee
+  zips:
+    - "53172"

@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ServiceAreasLayout from "../../layouts/service-areas-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServiceAreasLayout
+  title="Where I work"
+  heading="Where I work"
+  intro={`I’m based in Lawrenceville and work the East End and the river neighborhoods of ${company.contact.address.city}. No trip fee inside city limits.`}
+  description={`Pittsburgh neighborhoods served by ${company.name}.`}
+  sectionTitle="Neighborhoods I cover"
+/>

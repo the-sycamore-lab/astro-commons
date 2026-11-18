@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: s1
+  amount: $79
+  title: Winter pipe check
+  details: We look over your exposed pipes, outdoor spigots and well house, and tell you what to wrap before the first freeze.
+  expires: Dec 31, 2026
+
+- id: s2
+  amount: $25 off
+  title: Your first visit with us
+  details: New neighbors welcome. Mention it when Ruth books you in.
+
+- id: s3
+  amount: 10% off
+  title: Seniors, teachers and veterans
+  details: Every day, on any job. Can’t be combined with other deals.

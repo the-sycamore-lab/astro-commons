@@ -1,0 +1,76 @@
+---
+/**
+ * Stats variant: the company's figures as one ruled band of large numbers,
+ * with the license, insurance and affiliations in a line beneath. The default,
+ * under a booking hero. Renders nothing when company.yaml has no figures or
+ * credentials.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+import { getCompanyFigures } from "./get-company-figures";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const figures = await getCompanyFigures(locale);
+const credentials = [
+  company.credentials?.license,
+  company.credentials?.insured,
+  ...(company.affiliations ?? []),
+].filter(Boolean);
+const hasFigures = figures.length > 0;
+const hasCredentials = credentials.length > 0;
+const columns =
+  figures.length > 4
+    ? "grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
+    : "grid-cols-2 lg:grid-cols-4";
+---
+
+{(hasFigures || hasCredentials) && (
+  <section class="bg-base-100" aria-label={text.stats.label}>
+    <div class="wrap py-10 lg:py-12">
+      {hasFigures && (
+        <dl class:list={["board", columns]}>
+          {figures.map((figure) => (
+            <div class="flex flex-col p-4 sm:p-5">
+              <dt class="mt-2 font-label text-base-content/75">
+                {figure.label}
+              </dt>
+              <dd class="order-first font-figure text-5xl sm:text-6xl">
+                {figure.value}
+              </dd>
+              {figure.note && (
+                <dd class="text-sm text-base-content/70">{figure.note}</dd>
+              )}
+            </div>
+          ))}
+        </dl>
+      )}
+      {hasCredentials && (
+        <ul
+          class:list={[
+            "flex flex-wrap gap-x-6 gap-y-2 text-sm text-base-content/80",
+            hasFigures && "mt-5",
+          ]}
+        >
+          {credentials.map((credential) => (
+            <li class="flex items-center gap-2">
+              <Icon name="shield" size={16} class="text-secondary" />
+              {credential}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+)}

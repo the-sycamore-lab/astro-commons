@@ -1,0 +1,40 @@
+---
+/** The business name set as a wordmark (logo.text in company.yaml), linking home. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const homeHref = getRelativeLocaleUrl(locale, "/");
+---
+
+<a
+  href={homeHref}
+  class:list={[
+    "group inline-flex items-baseline gap-1 font-display text-2xl leading-none",
+    className,
+  ]}
+  aria-label={text.logoHome}
+>
+  <span class="decoration-accent decoration-2 underline-offset-[0.3em] group-hover:underline">
+    {company.logo.text}
+  </span>
+  <span class="text-accent" aria-hidden="true">
+    .
+  </span>
+</a>

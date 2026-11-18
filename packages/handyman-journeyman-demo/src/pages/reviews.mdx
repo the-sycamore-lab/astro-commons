@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ReviewsLayout from "../layouts/reviews-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ReviewsLayout
+  title="Customer reviews"
+  description={`${company.stats.rating.toLocaleString("en")}-star average from ${company.stats.reviewCount.toLocaleString("en")} reviews.`}
+  intro={`${company.stats.rating.toLocaleString("en")} stars from ${company.stats.reviewCount.toLocaleString("en")} reviews. Here are some recent ones, as written.`}
+  sectionTitle="Recent reviews"
+/>

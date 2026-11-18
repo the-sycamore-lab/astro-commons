@@ -1,0 +1,36 @@
+---
+/**
+ * How a job goes, from ticket to sign-off. A real sequence, so the stages are
+ * numbered, joined by a line like the stages printed along a work order.
+ */
+import { getText } from "../../content/server";
+import { SectionHeading } from "../ui";
+
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const steps = text.process.steps.map((step, index) => ({
+  ...step,
+  number: String(index + 1).padStart(2, "0"),
+}));
+---
+
+<section class="section">
+  <div class="wrap">
+    <SectionHeading title={text.process.title} />
+    <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+      {steps.map((step) => (
+        <li class="relative border-l-2 border-base-content pl-5 lg:border-t-2 lg:border-l-0 lg:pt-6 lg:pr-8 lg:pl-0">
+          <span
+            class="absolute top-0 left-[-7px] size-3 rounded-full bg-primary lg:top-[-7px] lg:left-0"
+            aria-hidden="true"
+          ></span>
+          <span class="font-mono text-sm text-primary" aria-hidden="true">
+            {step.number}
+          </span>
+          <h3 class="mt-1 font-display text-xl">{step.title}</h3>
+          <p class="mt-2 text-base-content/75">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

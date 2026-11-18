@@ -1,0 +1,85 @@
+/*
+ * Blueprint: a drafting sheet. White drafting paper with blueprint-blue ink
+ * by day, the classic white-on-blue sheet by night, a pencil-yellow mark in dark.
+ * Condensed, lighter headlines, lettered like a title block.
+ * Import after the library's styles (@sycamore-lab/astro-handyman-journeyman/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f1f5fb;
+  --color-base-200: #e2eaf6;
+  --color-base-300: #c5d4ea;
+  --color-base-content: #0f2446;
+  --color-primary: #1747a6;
+  --color-primary-content: #ffffff;
+  --color-secondary: #2a5bb5;
+  --color-secondary-content: #ffffff;
+  --color-accent: #d9480f;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0f2446;
+  --color-neutral-content: #e6eefc;
+  --color-info: #1747a6;
+  --color-info-content: #ffffff;
+  --color-success: #2f6b35;
+  --color-success-content: #ffffff;
+  --color-warning: #f2c14e;
+  --color-warning-content: #1a1300;
+  --color-error: #c0262d;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0e2a52;
+  --color-base-200: #12325f;
+  --color-base-300: #1f4679;
+  --color-base-content: #e8effc;
+  --color-primary: #ffd166;
+  --color-primary-content: #1a1300;
+  --color-secondary: #9fc0ff;
+  --color-secondary-content: #081a36;
+  --color-accent: #ff9b6a;
+  --color-accent-content: #2a0e02;
+  --color-neutral: #081a36;
+  --color-neutral-content: #e8effc;
+  --color-info: #9fc0ff;
+  --color-info-content: #081a36;
+  --color-success: #8fe3a0;
+  --color-success-content: #06210b;
+  --color-warning: #ffd166;
+  --color-warning-content: #1a1300;
+  --color-error: #ff8a80;
+  --color-error-content: #2a0402;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Headline voice and paper inks, shared by light and dark */
+:root {
+  --display-stretch: 85%;
+  --display-weight: 550;
+  --display-tracking: -0.01em;
+  --display-leading: 1.04;
+  --grid-ink: color-mix(in oklab, var(--color-secondary) 20%, transparent);
+  --grid-ink-fine: color-mix(in oklab, var(--color-secondary) 9%, transparent);
+  --rule-ink: color-mix(in oklab, var(--color-secondary) 26%, transparent);
+}

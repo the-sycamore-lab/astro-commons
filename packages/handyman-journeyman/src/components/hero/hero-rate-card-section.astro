@@ -1,0 +1,111 @@
+---
+/**
+ * Hero variant: the headline and the owner on one side, the rate card on the
+ * other: hourly rate, minimum and trip fee, then the prices of the featured
+ * jobs, stamped with the license. Pick it when people mostly call to ask what
+ * things cost. Without rates or priced services, the headline stands alone.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  listRates,
+  listServices,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookButton, CallButton, Photo, RateList, Stamp } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.hero.rates.title, intro = text.hero.rates.intro } =
+  Astro.props;
+const rates = await listRates(locale);
+const jobs = (await listServices({ featuredOnly: true }, locale))
+  .filter((service) => service.data.price)
+  .slice(0, 5)
+  .map((service) => ({
+    label: service.data.title,
+    value: service.data.price!,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(service.id).id}`,
+    ),
+  }));
+const notes = company.rates?.notes ?? [];
+const owner = company.owner;
+const portraitAlt = owner && `${text.owner.portrait} ${owner.name}`;
+const hasRates = rates.length > 0;
+const hasJobs = jobs.length > 0;
+const hasNotes = notes.length > 0;
+const showCard = hasRates || hasJobs;
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
+---
+
+<section class="border-b-2 border-base-content">
+  <div
+    class:list={[
+      "wrap grid gap-12 py-12 lg:py-20",
+      showCard && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16",
+    ]}
+  >
+    <div>
+      <h1 class="max-w-[15ch] font-display text-5xl sm:text-6xl">{title}</h1>
+      <p class="mt-6 max-w-xl text-lg text-base-content/80">{intro}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <CallButton class="btn-lg btn-primary" />
+        <BookButton class="btn-outline btn-lg" />
+      </div>
+      {owner && (
+        <div class="mt-12 flex items-center gap-4 border-t border-base-content/25 pt-6">
+          <Photo
+            src={owner.portrait}
+            alt={portraitAlt!}
+            brief={text.owner.portraitBrief}
+            class="size-24 shrink-0 [&>span]:hidden"
+          />
+          <p class="leading-snug">
+            <span class="block font-display text-xl">{owner.name}</span>
+            {owner.title && <span class="field-label">{owner.title}</span>}
+          </p>
+        </div>
+      )}
+    </div>
+    {showCard && (
+      <div class="relative self-start border-2 border-base-content bg-base-100 p-5 pt-14 sm:p-8 sm:pt-10">
+        <Stamp class="absolute -top-7 right-3 bg-base-100 sm:-right-5" />
+        <h2 class="font-display text-3xl">{text.hero.rates.card}</h2>
+        {hasRates && <RateList items={rates} class="mt-4" />}
+        {hasJobs && (
+          <>
+            <h3 class="mt-8 field-label">{text.hero.rates.jobs}</h3>
+            <RateList items={jobs} class="mt-1" />
+          </>
+        )}
+        {hasNotes && (
+          <ul class="mt-6 list-inside list-[square] space-y-1 text-sm text-base-content/75">
+            {notes.map((note) => (
+              <li>{note}</li>
+            ))}
+          </ul>
+        )}
+        <p class="mt-6">
+          <a href={servicesHref} class="link font-medium">
+            {text.services.seeAll}
+          </a>
+        </p>
+      </div>
+    )}
+  </div>
+</section>

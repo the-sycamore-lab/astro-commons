@@ -1,0 +1,39 @@
+---
+/** Small-screen menu: a paper card that drops below the header. Uses <details>, so it works without JavaScript. */
+import { getText } from "../../content/server";
+import { CallButton, Icon } from "../ui";
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const nav = await getNav(locale);
+---
+
+<details class="mobile-nav xl:hidden">
+  <summary class="btn btn-circle list-none btn-ghost" aria-label={text.menu}>
+    <Icon name="menu" />
+  </summary>
+  <div class="absolute inset-x-3 top-full z-40 mt-2 paper p-3 sm:inset-x-6">
+    <ul class="flex flex-col">
+      {nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="block rounded-2xl px-4 py-3 text-lg font-semibold hover:bg-base-200"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li class="px-1 pt-3 pb-1">
+        <CallButton class="w-full btn-primary" label={text.callPhone} />
+      </li>
+    </ul>
+  </div>
+</details>
+
+<style>
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

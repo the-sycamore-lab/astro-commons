@@ -1,0 +1,62 @@
+---
+/**
+ * Client photo slot. Pass `src` once the client supplies a photo; until then a
+ * labelled placeholder shows what kind of shot belongs here.
+ */
+
+import { getText } from "../../content/server";
+
+interface Props {
+  src?: string;
+  alt: string;
+  class?: string;
+  /** Describes the shot for the placeholder, e.g. "Portrait in the work van's doorway" */
+  brief?: string;
+  /** Leave the placeholder's caption out, for slots too small to hold it. */
+  noCaption?: boolean;
+}
+const {
+  src,
+  alt,
+  class: className = "",
+  brief,
+  noCaption = false,
+} = Astro.props;
+const text = await getText(Astro.currentLocale);
+const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
+---
+
+{src ? (
+  <img
+    src={src}
+    alt={alt}
+    class:list={["object-cover", className]}
+    loading="lazy"
+    decoding="async"
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={[
+      "photo-slot relative flex items-end overflow-hidden bg-secondary text-secondary-content",
+      className,
+    ]}
+  >
+    {!noCaption && (
+      <span class="relative m-4 max-w-[85%] text-sm leading-snug">
+        {caption}
+      </span>
+    )}
+  </div>
+)}
+
+<style>
+  .photo-slot {
+    background-image: repeating-linear-gradient(
+      -35deg,
+      transparent 0 14px,
+      color-mix(in oklab, currentColor 10%, transparent) 14px 15px
+    );
+  }
+</style>

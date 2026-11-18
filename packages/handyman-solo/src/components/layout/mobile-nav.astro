@@ -1,0 +1,37 @@
+---
+/** Small-screen menu with every page. Uses <details> so it works without JavaScript. */
+import { getText } from "../../content/server";
+import { CallButton, Icon, TextButton } from "../ui";
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const nav = await getNav(locale);
+---
+
+<details class="mobile-nav md:hidden">
+  <summary class="btn btn-circle list-none btn-ghost" aria-label={text.menu}>
+    <Icon name="menu" size={22} />
+  </summary>
+  <div class="absolute inset-x-0 top-full z-40 border-y border-base-300 bg-base-100">
+    <ul class="wrap-wide flex flex-col py-4">
+      {nav.map((item) => (
+        <li>
+          <a href={item.href} class="block py-2.5 font-display text-2xl">
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li class="mt-4 flex flex-wrap gap-3 pb-2">
+        <TextButton />
+        <CallButton label={text.callShort} />
+      </li>
+    </ul>
+  </div>
+</details>
+
+<style>
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

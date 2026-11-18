@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a trade-neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-fleet.
+hero:
+  booking:
+    title: Pick an arrival window. We’ll send a licensed plumber.
+  board:
+    title: Forty plumbers, one dispatch desk, a truck already nearby.
+stats:
+  technicians: Licensed plumbers on staff
+areas:
+  title: Coverage across the Denver metro
+cta:
+  dispatch:
+    title: Water where it shouldn’t be? Dispatch is answering now.
+  lines:
+    residentialBody: Pick an arrival window online. We confirm by text and send your plumber’s photo before they arrive.
+process:
+  steps:
+    - title: You book a window
+      body: Online or on the phone. Dispatch confirms the time within 15 minutes.
+    - title: The nearest truck is assigned
+      body: We route by location and skill, so your plumber arrives with the right parts on board.
+    - title: We text when they’re on the way
+      body: With your plumber’s name, photo and a live arrival estimate.
+    - title: You approve a flat price
+      body: Options in writing before work starts. Fixed, tested and cleaned up the same visit.

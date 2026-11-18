@@ -1,0 +1,74 @@
+---
+/**
+ * The dispatch desk's status: a live dot, "Dispatch open 24/7" (or same-day
+ * dispatch without emergency service) and, with dispatch.techsOnRoad set in
+ * company.yaml, how many technicians are out. The dot's slow pulse is the
+ * site's one ambient animation.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  class?: string;
+  /** Leave out the technicians count, for narrow places. */
+  short?: boolean;
+}
+const { class: className = "", short = false } = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const status = company.emergency?.enabled
+  ? text.status.open247
+  : text.status.sameDay;
+const dispatch = company.dispatch?.enabled ? company.dispatch : undefined;
+const onTheRoad =
+  !short && dispatch?.techsOnRoad != null ? text.status.onTheRoad : undefined;
+---
+
+<p class:list={["flex flex-wrap items-center gap-x-4 gap-y-1", className]}>
+  <span class="inline-flex items-center gap-2 font-semibold">
+    <span class="status-dot" aria-hidden="true"></span>
+    {status}
+  </span>
+  {onTheRoad && <span class="opacity-80">{onTheRoad}</span>}
+</p>
+
+<style>
+  .status-dot {
+    position: relative;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--color-success);
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: inherit;
+      animation: status-pulse 2.4s ease-out infinite;
+    }
+  }
+  @keyframes status-pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    to {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+</style>

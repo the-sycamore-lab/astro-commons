@@ -1,0 +1,102 @@
+---
+/**
+ * Hero variant: the seal, large, beside the headline, with the generations
+ * that ran the firm under the call buttons. Best when the founding year and
+ * the family are the strongest selling point.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookButton, CallButton, Seal, Stars } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.hero.seal.title } = Astro.props;
+const kicker = text.hero.seal.kicker;
+const generations = company.story?.generations ?? [];
+const hasGenerations = generations.length > 0;
+const { rating, reviewCount, reviewSource } = company.stats ?? {};
+const showRating = rating != null;
+const ratingText = [
+  text.reviews.average,
+  reviewCount != null && text.reviews.fromReviews,
+  reviewSource && text.reviews.onSource,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<section class="overflow-hidden border-b border-base-content/20">
+  <div class="wrap grid items-center gap-12 py-12 lg:grid-cols-[1.3fr_1fr] lg:py-20">
+    <div>
+      {kicker && <p class="text-xl smallcaps text-base-content/80">{kicker}</p>}
+      <h1 class="mt-3 font-display text-5xl sm:text-6xl lg:text-7xl">
+        {title}
+      </h1>
+      <p class="mt-6 max-w-xl text-xl text-base-content/80">
+        {company.description}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <CallButton class="btn-lg btn-primary" />
+        <BookButton class="btn-outline btn-lg" />
+      </div>
+      {hasGenerations && (
+        <ol class="mt-10 grid gap-4 border-t-4 border-double border-base-content/40 pt-5 sm:auto-cols-fr sm:grid-flow-col">
+          {generations.map((generation) => (
+            <li>
+              <p class="text-base smallcaps text-base-content/75">
+                {generation.years}
+              </p>
+              <p class="font-display text-xl">{generation.name}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+    <div class="flex flex-col items-center gap-5">
+      <div class="hero-seal rounded-full fascia p-3 sm:p-4">
+        <Seal class="size-64 text-secondary sm:size-80" />
+      </div>
+      {showRating && (
+        <p class="flex flex-wrap items-center justify-center gap-2 text-center">
+          <Stars rating={rating} /> {ratingText}
+        </p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-seal {
+    box-shadow:
+      0 0 0 6px var(--color-base-100),
+      0 0 0 7px var(--color-secondary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-seal {
+      animation: seal-stamp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+  }
+  @keyframes seal-stamp {
+    from {
+      opacity: 0;
+      transform: scale(1.12) rotate(-8deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

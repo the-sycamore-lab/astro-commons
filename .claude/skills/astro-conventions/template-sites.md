@@ -1,6 +1,6 @@
 # Sites built on a template library
 
-A template library (such as `@sycamore-lab/astro-handyman`) ships the sections, layouts' building blocks, content schemas
+A template library (such as `@sycamore-lab/astro-handyman-corp`) ships the sections, layouts' building blocks, content schemas
 and default wording; each site installs it and owns only wording, picks and page composition. This file is for
 working in such a site, and for adding to the library it is built on. The library is written `<template>`
 below.

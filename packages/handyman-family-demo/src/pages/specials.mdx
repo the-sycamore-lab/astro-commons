@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import SpecialsLayout from "../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="Neighbor deals"
+  intro="Mention the deal when you call. One per visit, and not combined with other deals."
+  description={`Current deals and plain prices from ${company.name}.`}
+/>

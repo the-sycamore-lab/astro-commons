@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import ContactLayout from "../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="Contact"
+  heading="Text me first"
+  intro="It’s the quickest way to reach me, and a photo saves us both a trip. Calls and email work too."
+  description={`Text or call ${company.contact.phone} to reach ${company.owner.name}, a licensed plumber in Tucson.`}
+/>

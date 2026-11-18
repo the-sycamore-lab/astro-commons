@@ -1,0 +1,65 @@
+---
+/**
+ * CTA variant: the firm's calling card, as if handed over at the door:
+ * seal, name, phone, address and email on a small ruled card.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookButton, CallButton, Seal } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const { title = text.cta.card.title, body = text.cta.card.intro } = Astro.props;
+const address = addressLines.join(", ");
+const emailHref = `mailto:${company.contact.email}`;
+---
+
+<section class="bg-base-200 section">
+  <div class="wrap flex flex-col items-center text-center">
+    <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+    <p class="mt-3 max-w-xl text-lg text-base-content/80">{body}</p>
+    <div class="mt-10 grid w-full max-w-xl gap-6 border-4 border-double border-base-content/60 bg-base-100 p-6 text-left sm:grid-cols-[auto_1fr] sm:items-center sm:p-8">
+      <Seal decorative class="mx-auto size-28 text-primary" />
+      <div class="text-center sm:border-l sm:border-base-content/25 sm:pl-6 sm:text-left">
+        <p class="font-display text-2xl font-bold">{company.name}</p>
+        {company.tagline && (
+          <p class="text-base smallcaps text-base-content/75">
+            {company.tagline}
+          </p>
+        )}
+        <a
+          href={company.contact.phoneHref}
+          class="mt-3 block font-display text-3xl font-bold text-primary hover:underline"
+        >
+          {company.contact.phone}
+        </a>
+        {address && <p class="mt-1 text-base-content/80">{address}</p>}
+        <a
+          href={emailHref}
+          class="block break-all text-base-content/80 hover:underline"
+        >
+          {company.contact.email}
+        </a>
+      </div>
+    </div>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <CallButton class="btn-primary" label={text.callPhone} />
+      <BookButton />
+    </div>
+  </div>
+</section>

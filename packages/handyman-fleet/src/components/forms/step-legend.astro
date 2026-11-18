@@ -1,0 +1,14 @@
+---
+/** A numbered legend for one step of the full booking form. */
+interface Props {
+  number: number;
+}
+const { number } = Astro.props;
+---
+
+<legend class="mb-4 flex items-center gap-3 font-display text-2xl">
+  <span class="grid size-8 place-items-center rounded-field bg-base-content font-figure text-xl text-base-100">
+    {number}
+  </span>
+  <slot />
+</legend>

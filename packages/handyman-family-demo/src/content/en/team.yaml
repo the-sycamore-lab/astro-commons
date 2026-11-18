@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# The family, in the order they stand in the photo. Every entry needs a unique
+# `id`. Field docs: src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: dale
+  order: 1
+  name: Dale Hollis
+  relation: Dad
+  role: Founder, master plumber
+  since: 1998
+  bio: Started the business with one pickup and a toolbox. Still takes the well pump calls, because he likes the drive up into the hills.
+  askAbout: old farmhouse wells
+
+- id: ruth
+  order: 2
+  name: Ruth Hollis
+  relation: Mom
+  role: Office and scheduling
+  since: 2004
+  bio: The voice on the phone and the one who keeps us on time. She’ll remember your name and your dog’s.
+  askAbout: her tomato garden
+
+- id: sam
+  order: 3
+  name: Sam Hollis
+  relation: Dale & Ruth’s son
+  role: Licensed plumber
+  since: 2012
+  bio: Handles water heaters and repipes. Grew up on Saturday jobs with his dad and got his license at 24.
+  askAbout: tankless water heaters
+
+- id: megan
+  order: 4
+  name: Megan Hollis Pike
+  relation: Dale & Ruth’s daughter
+  role: Repairs, tile and carpentry
+  since: 2017
+  bio: Fixes the things that aren’t pipes. Doors that stick, stairs that squeak, tile that’s cracked, and the drywall after a leak.
+  askAbout: squeaky stairs
+
+- id: jordan
+  order: 5
+  name: Jordan Pike
+  relation: Son-in-law
+  role: Handyman, safer bathrooms
+  since: 2021
+  bio: Spent ten years as a paramedic before he married Megan. Now he makes bathrooms safer for the people he used to drive to the hospital.
+  askAbout: grab bars that don’t look clinical

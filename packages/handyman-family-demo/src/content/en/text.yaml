@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording in the family's own voice, and any change to the interface wording
+# (labels, buttons, headings). Every key has a neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-family.
+hero:
+  photo:
+    title: We’re the Hollises. We fix what leaks, drips and sticks around Asheville.
+    photoAlt: The Hollis family on the front steps of their Haywood Road shop
+    photoBrief: Dale, Ruth, Sam, Megan and Jordan on the shop steps, the old pickup parked behind
+  letter:
+    title: A note from the Hollis family
+    body:
+      - We’ve been fixing pipes in Asheville since 1998. It started with Dale and one pickup, and now it’s the five of us.
+      - When you call, Ruth picks up. When we come out, it’s one of us, not a stranger. We tell you the price before we start, and we take our boots off at the door.
+      - If something we fixed acts up, call. We’re just down Haywood Road.
+family:
+  intro: Five of us, all related one way or another. Here’s who’ll pick up the phone and who’ll knock on your door.
+cta:
+  card:
+    title: Something dripping, stuck or not quite right?
+  band:
+    title: We’re just down Haywood Road.
+services:
+  title: What we can help with

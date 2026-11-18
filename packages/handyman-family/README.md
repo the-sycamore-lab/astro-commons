@@ -1,0 +1,179 @@
+# @sycamore-lab/astro-handyman-family
+
+[Astro](https://astro.build) sections, layouts and content schemas for the brochure sites of small family-run home-service businesses: a plumber or handyman outfit of a few relatives who answer their own phone. Warm paper colors, soft round shapes, hand-drawn underlines and wavy edges, and the family front and center. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+
+A site built with it is a small project that fills in the company's details in YAML, and keeps short page and layout files that stack the library's sections.
+
+## What it covers
+
+- **The family.** A family-photo hero captioned with everyone's first names, a "meet the family" section with how each person fits in (`relation`) and something to ask them about (`askAbout`), and a footer signed by all of them.
+- **Their story.** How the business started and its milestones (`story` in `company.yaml`), and where the family turns up off the clock (`community`).
+- **Honest prices.** A plain price list of trip fee, hourly rate and common jobs (`pricing`), usual starting prices on every service, and neighbor deals with a promo bar.
+- **Lead capture.** Click-to-call buttons naming who usually picks up (`answeredBy`), a visit request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, a text-us link and an embedded map.
+- **Trust.** Neighbor reviews, license and insurance stamps, years in business, promises and affiliations.
+- **Branding.** Two themes, Hearth (cream, terracotta, sage) and Porch (sky blue, sunflower), each with light and dark mode; Fraunces headlines with its soft and wonky axes over Nunito Sans; seven slots of swappable section variants.
+- **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
+- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English and Spanish wording is included.
+
+## Install
+
+```sh
+npm install @sycamore-lab/astro-handyman-family astro
+```
+
+## Setup
+
+**1. Add the integration.**
+
+```js
+// astro.config.mjs
+import { handymanFamily } from "@sycamore-lab/astro-handyman-family/integration";
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  site: "https://example-hollisplumbing.com",
+  integrations: [handymanFamily()],
+});
+```
+
+It adds Tailwind, MDX, the sitemap, color modes and the dev variant switcher, and registers the two brand fonts from Google Fonts: Fraunces for headlines (with its `SOFT`, `WONK` and optical-size axes; each theme sets how soft and wonky) and Nunito Sans for everything else.
+
+**2. Use the library's content collections.**
+
+```ts
+// src/content.config.ts
+export { collections } from "@sycamore-lab/astro-handyman-family/content";
+```
+
+**3. Import the styles and a theme.**
+
+```css
+/* src/styles/global.css */
+@import "@sycamore-lab/astro-handyman-family/styles";
+@import "@sycamore-lab/astro-handyman-family/styles/themes/hearth.css"; /* or porch.css */
+```
+
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. The family goes in `team.yaml`, in the order they stand in the photo. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+
+**5. Pick the variants** of the sections that come in more than one style:
+
+```ts
+// src/config/variants.ts
+import {
+  catalog,
+  defaults,
+  defineVariants,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+export const {
+  Header,
+  Footer,
+  HeroSection,
+  FamilySection,
+  ServicesSection,
+  ReviewsSection,
+  CtaSection,
+} = defineVariants(catalog, {
+  ...defaults,
+  HeroSection: catalog.HeroSection.HeroLetterSection,
+});
+```
+
+| Slot              | Variants (default first)                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `Header`          | `PorchHeader` (hours, phone and who picks up above the links), `PillHeader` (one floating rounded bar)            |
+| `Footer`          | `LetterFooter` (a thank-you signed by the family, then links and contact), `SimpleFooter` (one centered block)    |
+| `HeroSection`     | `HeroPhotoSection` (headline beside a tilted family snapshot), `HeroLetterSection` (a signed note on ruled paper) |
+| `FamilySection`   | `FamilyPortraitsSection` (round portraits standing in rows), `FamilyAlbumSection` (one scrapbook page each)       |
+| `ServicesSection` | `ServicesCardsSection` (soft cards with prices), `ServicesListSection` (a ticked chore list by category)          |
+| `ReviewsSection`  | `ReviewsNotesSection` (notes pinned on a band), `ReviewsQuoteSection` (one big quote and two small)               |
+| `CtaSection`      | `CtaCardSection` (a big terracotta card), `CtaBandSection` (a sage band with wavy edges)                          |
+
+On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
+
+**6. Stack sections into pages.**
+
+```astro
+---
+// src/layouts/layout.astro
+import "../styles/global.css";
+
+import type { BaseLayoutProps } from "@sycamore-lab/astro-handyman-family/server";
+import {
+  BaseLayout,
+  PromoBar,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import { Footer, Header } from "../config/variants";
+
+type Props = BaseLayoutProps;
+---
+
+<BaseLayout {...Astro.props}>
+  <PromoBar slot="header" />
+  <Header slot="header" />
+  <slot />
+  <Footer slot="footer" />
+</BaseLayout>
+```
+
+```astro
+---
+// src/pages/index.astro
+import {
+  CredentialsSection,
+  PricingSection,
+  PromisesSection,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import {
+  CtaSection,
+  FamilySection,
+  HeroSection,
+  ReviewsSection,
+  ServicesSection,
+} from "../config/variants";
+import Layout from "../layouts/layout.astro";
+---
+
+<Layout title="Hollis Family Plumbing & Repair">
+  <HeroSection />
+  <CredentialsSection />
+  <FamilySection />
+  <ServicesSection featuredOnly />
+  <ReviewsSection />
+  <PricingSection />
+  <PromisesSection />
+  <CtaSection />
+</Layout>
+```
+
+The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
+
+Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-family/server`: `StorySection`, `CommunitySection`, `PricingSection`, `PromisesSection`, `CredentialsSection`, `SpecialsSection`, `AreasListSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `PageHeader`, `ProseSection`, `MessageSection` and `ZipCodesSection`. The ones that show an optional field (`story`, `community`, `pricing`, `guarantees`…) render nothing without it.
+
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the request form.
+
+## Visit request emails
+
+The request form emails the business through Web3Forms. Get an access key on [web3forms.com](https://web3forms.com) and set it in `.env`, or in your host's build settings:
+
+```sh
+WEB3_FORMS_KEY=your-access-key
+```
+
+After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead.
+
+## Languages
+
+A site is English only until `i18n` is set in `astro.config.mjs`:
+
+```js
+i18n: { defaultLocale: "en", locales: ["en", "es"] },
+```
+
+Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `text.yaml`, which falls back to the library's wording for that language. The build fails when a page is missing from a language.
+
+## More
+
+The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-family-demo`, in English. Copying it is the quickest way to start a new site.

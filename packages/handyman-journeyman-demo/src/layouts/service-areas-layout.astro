@@ -1,0 +1,26 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-journeyman/server";
+import {
+  AreasListSection,
+  PageHeader,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+  sectionTitle: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader title={props.heading} intro={props.intro} />
+  <AreasListSection title={props.sectionTitle} />
+  <CtaSection />
+</Layout>

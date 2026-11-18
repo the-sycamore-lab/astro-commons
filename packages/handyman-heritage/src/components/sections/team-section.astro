@@ -1,0 +1,49 @@
+---
+/** The family and the crew from src/content/team.yaml, longest-serving first, in oval portrait frames. */
+import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, getText } from "../../content/server";
+import { Photo, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+}
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.team.title } = Astro.props;
+const team = (await getLocalizedCollection(locale, collectionIds.team))
+  .sort((a, b) => a.data.since - b.data.since)
+  .map((member) => ({
+    ...member.data,
+    brief: `${text.team.portrait} ${member.data.name}`,
+    sinceLabel: `${text.team.since} ${member.data.since}`,
+  }));
+const hasTeam = team.length > 0;
+---
+
+{hasTeam && (
+  <section class="bg-base-200 section">
+    <div class="wrap">
+      <SectionHeading title={title} align="center" />
+      <ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {team.map((member) => (
+          <li class="text-center">
+            <Photo
+              src={member.photo}
+              alt={member.name}
+              brief={member.brief}
+              class="mx-auto aspect-4/5 w-56 rounded-[50%] [&_span]:mx-auto [&_span]:mb-8 [&>div]:rounded-[50%]"
+            />
+            <h3 class="mt-5 font-display text-2xl">{member.name}</h3>
+            <p class="text-lg smallcaps text-base-content/75">{member.role}</p>
+            <p class="text-sm text-base-content/75">{member.sinceLabel}</p>
+            <p class="mx-auto mt-3 max-w-xs text-base-content/80">
+              {member.bio}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

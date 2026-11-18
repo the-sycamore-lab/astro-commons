@@ -1,0 +1,26 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-heritage/server";
+import {
+  GuaranteeSection,
+  PageHeader,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import { CtaSection, ServicesSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  description: string;
+  intro: string;
+  sectionTitle: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader title={props.title} intro={props.intro} />
+  <ServicesSection title={props.sectionTitle} />
+  <GuaranteeSection />
+  <CtaSection />
+</Layout>

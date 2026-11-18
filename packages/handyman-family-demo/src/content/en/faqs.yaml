@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: f1
+  home: true
+  topic: Pricing
+  question: How do you charge?
+  answer: A $65 trip fee, waived if we do the work, then $95 an hour. For common jobs like a water heater flush we have a set price. Either way, we tell you the total before we start.
+
+- id: f2
+  home: true
+  topic: Scheduling
+  question: How soon can you come?
+  answer: Most weeks we can get to you within a day or two. If water is coming through the ceiling or your well has quit, call and we’ll come the same day, evenings included.
+
+- id: f3
+  home: true
+  topic: The family
+  question: Who will actually show up?
+  answer: One of us. We don’t use subcontractors. Ruth will tell you who’s coming when she books the visit.
+
+- id: f4
+  home: true
+  topic: Services
+  question: Do you do jobs that aren’t plumbing?
+  answer: Yes. Megan and Jordan handle doors, drywall, tile, grab bars and the other small repairs that pile up. If it’s more than a few days’ work, we’ll point you to a contractor we trust.
+
+- id: f5
+  topic: Mountain homes
+  question: Do you work on wells and cabins up the mountain?
+  answer: We do, as far as Leicester, Fairview and Black Mountain. Tell us about the driveway when you call, so we bring the right truck.
+
+- id: f6
+  topic: Warranty
+  question: What if the repair fails?
+  answer: Our work is guaranteed for a year. Call us and we’ll come back and fix it at no charge.
+
+- id: f7
+  topic: Payment
+  question: How can I pay?
+  answer: Cash, check or card, when the job is done. We don’t ask for money up front except for special-order parts.

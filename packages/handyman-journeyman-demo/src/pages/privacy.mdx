@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import PrivacyLayout from "../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="Privacy policy"
+>
+
+{company.legalName} collects the details you send through the job ticket form (name, phone, email, address and a description of the job) only to schedule and carry out service. I don’t sell or share them with anyone except the payment provider I use to get paid.
+
+To ask what I hold about you or to have it deleted, email <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+
+Replace this page with the client’s own policy before launch.
+
+</PrivacyLayout>

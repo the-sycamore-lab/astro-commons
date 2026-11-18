@@ -1,0 +1,41 @@
+---
+/** The seal and the firm's name side by side, linking home. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import Seal from "./seal.astro";
+
+interface Props {
+  class?: string;
+  /** "lg" for the sign board, "md" for single-row headers and footers. */
+  size?: "md" | "lg";
+}
+const { class: className = "", size = "md" } = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const homeHref = getRelativeLocaleUrl(locale, "/");
+const large = size === "lg";
+const sealSize = large ? "size-12 sm:size-16" : "size-11";
+const nameSize = large ? "text-2xl sm:text-4xl" : "text-2xl";
+---
+
+<a
+  href={homeHref}
+  class:list={["inline-flex items-center gap-3", className]}
+  aria-label={text.logoHome}
+>
+  <Seal decorative class:list={["shrink-0", sealSize]} />
+  <span class:list={["font-display leading-none font-bold", nameSize]}>
+    {company.logo.text}
+  </span>
+</a>

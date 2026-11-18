@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: r1
+  author: Marisol G.
+  location: Sam Hughes
+  rating: 5
+  source: Google
+  date: 2026-10-21
+  service: Water heater
+  featured: true
+  body: I texted Dana a photo of the puddle under our water heater on a Sunday night. She wrote back Monday at 7 with a price range, came Thursday with the new tank, and the number on the invoice was the number she’d given me. She also showed my teenager where the gas shut-off is, which no plumber has ever done for us.
+
+- id: r2
+  author: Tom and Bea A.
+  location: Catalina Foothills
+  rating: 5
+  source: Google
+  date: 2026-09-03
+  service: Leak repair
+  featured: true
+  body: Two other companies wanted to repipe the whole house. Dana spent an hour finding the one bad joint behind the shower, fixed it through a hole the size of a paperback, and told us the rest of the pipes have years left in it. That honesty is why we’ll call her for everything now.
+
+- id: r3
+  author: Lupe R.
+  location: South Tucson
+  rating: 5
+  source: Google
+  date: 2026-07-15
+  service: Drain clearing
+  featured: true
+  body: She knew my mom’s house from ten years ago, when she was still an apprentice. Cleared the kitchen line, put a camera down it so we could see the roots for ourselves, and didn’t push us into anything. Kind, quick and tidy.
+
+- id: r4
+  author: Chris W.
+  location: Oro Valley
+  rating: 5
+  source: Google
+  date: 2026-05-28
+  service: Water softener
+  body: Our softener hadn’t used salt in a year. Dana fixed it for a fraction of a new one and taught me how to check it myself.
+
+- id: r5
+  author: Andrea N.
+  location: Jefferson Park
+  rating: 5
+  source: Yelp
+  date: 2026-03-12
+  service: Backflow test
+  body: Test done, results filed with the city and in my inbox before lunch. Booked my neighbor the same morning.
+
+- id: r6
+  author: Sam K.
+  location: Midtown
+  rating: 5
+  source: Google
+  date: 2026-01-30
+  service: Gas line
+  body: Ran a gas line out to the patio for our grill, handled the permit, met the inspector. Clear about the price from the first text.

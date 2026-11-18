@@ -1,0 +1,42 @@
+---
+/** The steps of a job from first text to clean-up (process.steps in the wording), numbered. */
+import { getText } from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const { title = text.process.title, intro } = Astro.props;
+const steps = text.process.steps.map((step, index) => ({
+  ...step,
+  number: (index + 1).toLocaleString(locale),
+}));
+const hasSteps = steps.length > 0;
+---
+
+{hasSteps && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ol class="space-y-10">
+        {steps.map((step) => (
+          <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 sm:grid-cols-[3.5rem_1fr]">
+            <span
+              class="font-display text-4xl leading-none text-accent sm:text-5xl"
+              aria-hidden="true"
+            >
+              {step.number}
+            </span>
+            <div>
+              <h3 class="text-xl font-semibold">{step.title}</h3>
+              <p class="mt-1 text-lg text-base-content/75">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

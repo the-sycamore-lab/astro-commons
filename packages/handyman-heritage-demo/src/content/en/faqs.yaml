@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-heritage.
+
+- id: f1
+  home: true
+  topic: Pricing
+  question: Do you charge by the hour?
+  answer: No. After we look at the job, you get a written price for it. You approve it before we start, and that’s what you pay.
+
+- id: f2
+  home: true
+  topic: Family
+  question: Is it really still the Brandt family?
+  answer: Yes. Nora and Kate Brandt, Walter’s granddaughters, own and run the shop, and their father Frank still comes in most mornings. One of them reviews every job before it is billed.
+
+- id: f3
+  home: true
+  topic: Warranty
+  question: What if the repair fails?
+  answer: Our workmanship is guaranteed for two years. If something we fixed fails in that time, we come back and fix it at no charge.
+
+- id: f4
+  home: true
+  topic: Scheduling
+  question: Can you come today?
+  answer: For leaks, backups and no heat, usually yes, and we answer emergency calls day and night. Other work is usually booked within the week.
+
+- id: f5
+  topic: Old houses
+  question: Do you work on old boilers and radiators?
+  answer: It’s a good share of our work. We service hot-water and steam systems of every age and keep plenty of old parts on the shelf.
+
+- id: f6
+  topic: Old houses
+  question: How do I know if I have a lead service line?
+  answer: Look at the pipe coming into the meter. If it is dull gray and a key scratches it shiny, it is likely lead. Call and we’ll check it for free.
+
+- id: f7
+  topic: Pricing
+  question: Is there a fee to come out?
+  answer: There’s a $69 trip charge, which we waive when you go ahead with the work.
+
+- id: f8
+  topic: Staff
+  question: Do you use subcontractors?
+  answer: No. Everyone who works in your home is a Brandt & Daughters employee and licensed in Wisconsin.

@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+
+name: Mike Kowalski Home Repair
+legalName: Kowalski Home Repair LLC
+tagline: One-man home repair for Pittsburgh’s old houses
+description: Pittsburgh handyman for drywall and plaster patches, doors, fixtures, TV mounting and furniture assembly. Flat rates, an honest hourly rate, and one person who does the work.
+founded: 2012
+businessType: HomeAndConstructionBusiness
+logo:
+  text: Kowalski Home Repair
+  mark: MK
+
+owner:
+  name: Mike Kowalski
+  title: Owner, and the one who shows up
+  # portrait: /images/mike.jpg
+  bio: I spent fourteen years as a maintenance carpenter at a hospital in Oakland, fixing everything from fire doors to faucets. In 2012 I bought a van and started doing the same for houses. Most of my work is in the city’s older homes, so I know plaster, settled door frames and hundred-year-old trim. You’ll deal with me from the first phone call to the last screw.
+  credentials:
+    - EPA Lead-Safe Certified Renovator
+    - OSHA 10 construction safety
+    - 25 years on the tools
+
+rates:
+  hourly: $85 / hr
+  minimum: $125
+  tripFee: Free in the city
+  notes:
+    - The minimum covers the first 90 minutes on site.
+    - After that, billed in 15-minute steps.
+    - Materials at cost, receipts on the invoice. I can pick them up, or you can.
+    - Outside city limits, a $25 trip fee.
+    - Card, check or Venmo. No deposit on jobs under $500.
+
+notOffered:
+  - title: Roofs and anything above two stories
+    note: I don’t carry the ladders or the insurance. Call a roofer.
+  - title: New circuits, panels or rewiring
+    note: That’s a licensed electrician’s job in Allegheny County. I swap fixtures on existing boxes.
+  - title: Gas lines, furnaces and water heaters
+    note: Call a licensed plumber or HVAC company.
+  - title: Mold, asbestos and lead abatement
+    note: I work lead-safe, but abatement needs a certified contractor.
+  - title: Full kitchen or bathroom remodels
+    note: Too big for one person. I’m happy to finish the punch list after.
+  - title: Same-day emergencies
+    note: I book about a week out. For a burst pipe, call a plumber first.
+
+contact:
+  phone: (412) 555-0187
+  phoneHref: tel:+14125550187
+  sms: sms:+14125550187
+  email: mike@kowalskirepair.example
+  address:
+    city: Pittsburgh
+    region: PA
+    postalCode: "15201"
+    country: US
+
+hours:
+  - days: Mon–Fri
+    time: 8am–5pm
+  - days: Sat
+    time: Small jobs, by arrangement
+  - days: Sun
+    time: Closed
+
+credentials:
+  license: "PA HIC #PA171234"
+  insured: Insured, $1M general liability
+
+stats:
+  rating: 4.9
+  reviewCount: 212
+  reviewSource: Google
+
+guarantees:
+  - title: The price comes first
+    body: You get a flat rate or an estimate in writing before I start. If the job grows, I stop and ask.
+  - title: I show up when I say
+    body: I give you a day and a two-hour window, and I text when I’m on my way.
+  - title: One year on my work
+    body: If something I fixed fails within a year, I come back and fix it free.
+  - title: Your house stays clean
+    body: Drop cloths down, dust kept in the room, and I take the old parts and packaging with me.
+
+booking:
+  # External scheduler (Jobber, Housecall Pro…). Set a url to show "Book online" buttons.
+  # url: https://…
+  leadTime: Booking about 8 days out
+
+social:
+  google: https://g.page/
+  nextdoor: https://nextdoor.com/

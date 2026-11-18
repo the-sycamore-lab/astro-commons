@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: denver
+  name: Denver
+  county: Denver
+  primary: true
+  zips:
+    - "80202"
+    - "80203"
+    - "80205"
+    - "80206"
+    - "80207"
+    - "80210"
+    - "80211"
+    - "80212"
+    - "80216"
+    - "80218"
+    - "80220"
+    - "80224"
+  blurb: Our warehouse is in Globeville, and a third of the fleet starts the day inside city limits, so most Denver calls get a technician within the hour.
+
+- id: aurora
+  name: Aurora
+  county: Arapahoe
+  zips:
+    - "80010"
+    - "80011"
+    - "80012"
+    - "80014"
+    - "80015"
+    - "80016"
+  blurb: Six trucks are based east of I-225, covering everything from 1960s ranches to new builds around Southlands.
+
+- id: lakewood
+  name: Lakewood
+  county: Jefferson
+  zips:
+    - "80214"
+    - "80215"
+    - "80226"
+    - "80227"
+    - "80228"
+  blurb: Plenty of 1950s and 60s homes with galvanized lines and clay sewers; we repipe and reline here every week.
+
+- id: arvada
+  name: Arvada
+  county: Jefferson
+  zips:
+    - "80002"
+    - "80003"
+    - "80004"
+    - "80005"
+  blurb: From Olde Town to the newer subdivisions off Indiana, Arvada is a short run up I-76 from our warehouse.
+
+- id: westminster
+  name: Westminster
+  county: Adams
+  zips:
+    - "80030"
+    - "80031"
+    - "80234"
+  blurb: Same-day windows most weekdays, including the restaurants and offices along US-36.
+
+- id: thornton
+  name: Thornton
+  county: Adams
+  zips:
+    - "80229"
+    - "80233"
+    - "80241"
+  blurb: Growing fast, and so is our Thornton crew. Tankless installs and sump pumps are the usual calls.
+
+- id: englewood
+  name: Englewood
+  county: Arapahoe
+  zips:
+    - "80110"
+    - "80113"
+  blurb: Older housing stock and plenty of small businesses on Broadway; we handle both.
+
+- id: littleton
+  name: Littleton
+  county: Arapahoe
+  zips:
+    - "80120"
+    - "80122"
+    - "80123"
+    - "80128"
+  blurb: South-metro trucks cover Littleton daily, with backflow testing for HOAs and churches each spring.
+
+- id: wheat-ridge
+  name: Wheat Ridge
+  county: Jefferson
+  zips:
+    - "80033"
+    - "80034"
+  blurb: Ten minutes from the warehouse, and one of our busiest areas for sewer line work.
+
+- id: commerce-city
+  name: Commerce City
+  county: Adams
+  zips:
+    - "80022"
+    - "80640"
+  blurb: Light industrial and warehouse accounts, plus the homes around Reunion.

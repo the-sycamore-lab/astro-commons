@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-heritage.
+
+- id: r1
+  author: Marianne K.
+  location: Bay View
+  rating: 5
+  source: Google
+  date: 2026-10-02
+  service: Boiler
+  featured: true
+  body: Frank Brandt fixed my parents’ boiler in 1985. Last month his daughter Kate fixed mine, in the same house. She knew the radiators by heart before she reached the basement.
+
+- id: r2
+  author: Tom & Alicia R.
+  location: Wauwatosa
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  service: Sewer lateral
+  featured: true
+  body: Nora showed us the camera footage of our clay lateral, gave us three written options and didn’t push the most expensive one. They lined it in a day without touching the yard.
+
+- id: r3
+  author: Darnell W.
+  location: Milwaukee
+  rating: 5
+  source: Google
+  date: 2026-08-21
+  service: Lead service line
+  featured: true
+  body: They handled the city paperwork for our lead line and had the new line in by three. The crew even swept the sidewalk.
+
+- id: r4
+  author: Gretchen S.
+  location: Shorewood
+  rating: 5
+  source: Yelp
+  date: 2026-07-30
+  service: Water heater
+  featured: true
+  body: Water heater died on a Saturday. Deb answered on the second ring and Luis had a new tank in by supper.
+
+- id: r5
+  author: Pete V.
+  location: Cudahy
+  rating: 4
+  source: Google
+  date: 2026-06-18
+  service: Drain cleaning
+  body: Not the cheapest quote I got, but the only one who explained why the floor drain kept backing up. It hasn’t since.
+
+- id: r6
+  author: Hannah L.
+  location: West Allis
+  rating: 5
+  source: Google
+  date: 2026-05-04
+  service: Repiping
+  body: We had them repipe a 1924 bungalow while we lived in it. Water was back on every night and the patches were cleaner than the old plaster.
+
+- id: r7
+  author: Robert J.
+  location: St. Francis
+  rating: 5
+  source: Facebook
+  date: 2026-03-11
+  service: Leak repair
+  body: Found a pinhole leak behind the kitchen wall with one small hole. Fair price, written before they started.

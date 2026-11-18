@@ -1,0 +1,82 @@
+---
+/**
+ * Family variant: "Album". One scrapbook page per person: a tilted snapshot
+ * beside their story, alternating sides down the page. Best for a small
+ * family with longer bios. Renders nothing when team.yaml is empty.
+ */
+import { getText } from "../../content/server";
+import { Photo, SectionHeading } from "../ui";
+import type { FamilyComponentProps } from "./family-component-props";
+import { listFamilyMembers } from "./family-members";
+
+type Props = FamilyComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.family.title, intro = text.family.intro } = Astro.props;
+const members = await listFamilyMembers(locale, text);
+const hasMembers = members.length > 0;
+---
+
+{hasMembers && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="space-y-16 sm:space-y-20">
+        {members.map((member) => (
+          <li class="album-page grid items-center gap-8 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-12">
+            <div class="album-snapshot mx-auto w-full max-w-72 rounded-2xl bg-base-100 p-3 pb-4 shadow-lg">
+              <Photo
+                src={member.photo}
+                alt={member.name}
+                brief={member.brief}
+                class="aspect-4/5 w-full rounded-xl"
+              />
+              {member.relation && (
+                <p class="mt-2 text-center font-hand text-xl">
+                  {member.relation}
+                </p>
+              )}
+            </div>
+            <div class="album-story max-w-xl">
+              <h3 class="font-display text-3xl sm:text-4xl">{member.name}</h3>
+              <p class="mt-1 font-semibold text-primary">
+                {member.role}
+                <span class="font-normal text-base-content/70">
+                  {" "}
+                  {member.since}
+                </span>
+              </p>
+              <p class="mt-4 text-lg text-base-content/85">{member.bio}</p>
+              {member.askLine && (
+                <p class="mt-4 inline-block rounded-full bg-base-200 px-4 py-1.5 font-hand text-lg">
+                  {member.askLine}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .album-snapshot {
+    rotate: -2.5deg;
+  }
+  .album-page:nth-child(even) .album-snapshot {
+    rotate: 2deg;
+  }
+  @media (width >= 40rem) {
+    .album-page:nth-child(even) {
+      grid-template-columns: 1fr minmax(0, 18rem);
+    }
+    .album-page:nth-child(even) .album-snapshot {
+      order: 2;
+    }
+    .album-page:nth-child(even) .album-story {
+      justify-self: end;
+      text-align: right;
+    }
+  }
+</style>

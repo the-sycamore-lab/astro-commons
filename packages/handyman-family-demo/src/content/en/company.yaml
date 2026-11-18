@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-family.
+
+name: Hollis Family Plumbing & Repair
+legalName: Hollis Family Plumbing & Repair, LLC
+tagline: Plumbing and home repairs from one Asheville family since 1998
+description: Leaks, water heaters, well pumps, frozen pipes and the small fixes around the house, done by the Hollis family in Asheville and the towns nearby.
+founded: 1998
+businessType: Plumber
+logo:
+  text: Hollis
+  mark: H
+
+contact:
+  phone: (828) 555-0163
+  phoneHref: tel:+18285550163
+  sms: sms:+18285550163
+  email: hello@hollisfamilyplumbing.example
+  address:
+    street: 418 Haywood Rd
+    city: Asheville
+    region: NC
+    postalCode: "28806"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=West+Asheville,+NC&output=embed
+
+answeredBy: Ruth
+
+hours:
+  - days: Mon–Fri
+    time: 7am–6pm
+  - days: Sat
+    time: 8am–noon
+  - days: Sun
+    time: Emergencies only
+
+emergency:
+  enabled: true
+  label: After-hours emergencies
+  note: Dale or Sam keeps the work phone on the nightstand.
+
+credentials:
+  license: "NC Plumbing Lic. #P1-30218"
+  insured: Insured, $1M liability
+  bonded: true
+
+stats:
+  rating: 4.9
+  reviewCount: 212
+  reviewSource: Google
+
+guarantees:
+  - title: The price comes first
+    body: We tell you what it costs before we start. If we find something else, we stop and ask.
+  - title: If it leaks again, we come back
+    body: Our repairs are guaranteed for a year. Call and one of us will be out at no charge.
+  - title: We leave it tidy
+    body: Boots off or covered, drop cloths down, and the old parts go home with us.
+  - title: We show up when we say
+    body: If we’re running late, Ruth calls you before you have to wonder.
+
+affiliations:
+  - BBB A+
+  - Asheville Area Chamber
+  - Nextdoor Neighborhood Fave
+
+story:
+  title: One truck, one phone, one family
+  body:
+    - Dale Hollis bought a used pickup in the spring of 1998, painted his name on the door himself and started fixing pipes for the neighbors on his street in West Asheville.
+    - Ruth kept the books at the kitchen table until there were too many calls to answer between school pickups, and she has run the office ever since. Both kids grew up riding along on Saturday jobs, and both came back to work in the family business.
+    - We’re still small on purpose. Five of us, two trucks, and a shop on Haywood Road where you can stop in and borrow a pipe wrench.
+  milestones:
+    - year: 1998
+      title: Dale starts with one pickup
+      body: Mostly leaky faucets and frozen pipes that first winter.
+    - year: 2004
+      title: Ruth takes over the phones
+      body: The kitchen table becomes an office.
+    - year: 2012
+      title: Sam gets his plumbing license
+    - year: 2017
+      title: Megan joins for repairs and tile
+    - year: 2021
+      title: Jordan joins the family, then the business
+      body: He married Megan in June and started with us in September.
+    - year: 2024
+      title: A month of restoring water after the storm
+      body: We worked through our neighbors’ wells and lines at cost until everyone had water again.
+
+community:
+  - title: West Asheville Little League
+    when: Every spring
+    body: We’ve sponsored the Hollis Hornets since Sam played second base. Dale still keeps score.
+  - title: Winter pipe class at the library
+    when: First Saturday in November
+    body: An hour on shutting off your water, wrapping pipes and draining an outdoor spigot. Free, with coffee.
+  - title: Free safety checks for seniors
+    when: All year
+    body: Jordan installs grab bars and checks water heater settings for neighbors over 75 at no charge for labor.
+
+pricing:
+  enabled: true
+  items:
+    - label: Trip to your house
+      price: $65
+      note: Waived if we do the work.
+    - label: Labor
+      price: $95 an hour
+      note: Billed by the half hour after the first hour.
+    - label: Water heater flush
+      price: $120
+    - label: Winterize a house or cabin
+      price: $140
+      note: Drain lines, blow out the system, add antifreeze to the traps.
+  note: No overtime on Saturdays, and we never charge to look over someone else’s quote.
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/
+  nextdoor: https://nextdoor.com/

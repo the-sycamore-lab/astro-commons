@@ -1,0 +1,91 @@
+---
+/**
+ * The generations that ran the firm, oldest first, on a ruled line with a
+ * brass marker for each, from story.generations in company.yaml. Renders
+ * nothing without them.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.timeline.title, intro = text.timeline.intro } =
+  Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const generations = (company.story?.generations ?? []).map(
+  (generation, index) => ({
+    ...generation,
+    ordinal: text.timeline.ordinals[index],
+  }),
+);
+const hasGenerations = generations.length > 0;
+---
+
+{hasGenerations && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} align="center" />
+      <ol class="timeline-line relative grid gap-10 md:auto-cols-fr md:grid-flow-col md:gap-8">
+        {generations.map((generation) => (
+          <li class="relative pl-10 md:pt-12 md:pl-0 md:text-center">
+            <span
+              class="absolute top-1 left-0 size-5 rotate-45 border-2 border-base-100 bg-secondary outline outline-secondary md:top-0 md:left-1/2 md:-translate-x-1/2"
+              aria-hidden="true"
+            ></span>
+            {generation.ordinal && (
+              <p class="text-lg smallcaps text-base-content/75">
+                {generation.ordinal}
+              </p>
+            )}
+            <p class="font-display text-4xl font-bold text-primary">
+              {generation.years}
+            </p>
+            <h3 class="mt-2 font-display text-2xl">{generation.name}</h3>
+            {generation.note && (
+              <p class="mx-auto mt-2 max-w-sm text-base-content/80">
+                {generation.note}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<style>
+  /* The rule the markers sit on: down the left on phones, across on wider screens */
+  .timeline-line::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.6rem;
+    border-left: 3px double color-mix(in oklab, currentColor 45%, transparent);
+  }
+  @media (width >= 48rem) {
+    .timeline-line::before {
+      top: 0.55rem;
+      bottom: auto;
+      left: 0;
+      right: 0;
+      border-left: 0;
+      border-top: 3px double color-mix(in oklab, currentColor 45%, transparent);
+    }
+  }
+</style>

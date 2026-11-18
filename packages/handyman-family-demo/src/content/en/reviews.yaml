@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: r1
+  author: Linda F.
+  location: West Asheville
+  rating: 5
+  source: Google
+  date: 2026-10-02
+  service: Water heater
+  featured: true
+  body: Ruth called back within ten minutes and Sam was here after lunch. He showed me the old tank’s rusted bottom, told me the price, and had hot water running by four. He even took the old one away.
+
+- id: r2
+  author: Hank D.
+  location: Candler
+  rating: 5
+  source: Google
+  date: 2026-09-14
+  service: Well pump
+  featured: true
+  body: Our well pump quit on a Sunday. Dale drove up our gravel road in the dark and had us running again before bedtime. Charged us exactly what he said on the phone.
+
+- id: r3
+  author: Aisha R.
+  location: Montford
+  rating: 5
+  source: Nextdoor
+  date: 2026-08-21
+  service: Grab bars
+  featured: true
+  body: Jordan put grab bars in my mother’s bathroom and they actually look nice. He was so patient explaining everything to her. She now asks when “that nice young man” is coming back.
+
+- id: r4
+  author: Tom & Bev K.
+  location: Black Mountain
+  rating: 5
+  source: Google
+  date: 2026-03-03
+  service: Frozen pipes
+  body: Pipes burst in the crawl space of our cabin while we were away. Megan and Sam fixed the line and patched the drywall the same week. It felt like having family take care of it.
+
+- id: r5
+  author: Priscilla W.
+  location: Weaverville
+  rating: 5
+  source: Google
+  date: 2026-01-19
+  service: Drain clearing
+  body: Honest people. Sam could have sold me a whole new drain line and instead showed me on the camera that it was just roots in one spot.
+
+- id: r6
+  author: Marcus T.
+  location: Kenilworth
+  rating: 4
+  source: Google
+  date: 2025-11-30
+  service: Home repairs
+  body: They were booked out a week, which tells you something. Worth the wait. Megan rehung three doors and fixed the stair squeak I’d lived with for years.

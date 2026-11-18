@@ -1,0 +1,157 @@
+@import "tailwindcss";
+/*
+ * The library's own components. Tailwind skips node_modules, so they are listed
+ * here; the client project's files are picked up automatically.
+ * @sycamore-lab/astro-component-variation stays out: dev-only tools must not add utilities to the production CSS.
+ */
+@source "../components";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/*
+ * Colors come from one of ./themes/*.css, imported after this file. Each theme
+ * also sets the headline voice (--display-*) for Fraunces, registered as
+ * `--font-brand-display` by the handymanFamily() integration, with Nunito Sans
+ * (`--font-brand-body`) for everything else.
+ */
+@theme {
+  --font-sans:
+    var(--font-brand-body), ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-brand-display), ui-serif, Georgia, serif;
+}
+
+/* Headlines: soft, slightly wonky Fraunces at a large optical size. */
+@utility font-display {
+  font-family: var(--font-serif);
+  font-weight: var(--display-weight, 560);
+  font-optical-sizing: auto;
+  font-variation-settings:
+    "SOFT" var(--display-soft, 100),
+    "WONK" var(--display-wonk, 1);
+  letter-spacing: var(--display-tracking, -0.015em);
+  line-height: var(--display-leading, 1.05);
+  text-wrap: balance;
+}
+
+/* The family's "signature" voice: Fraunces italic, for sign-offs and names. */
+@utility font-hand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 420;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1;
+  letter-spacing: 0;
+}
+
+/* Section rhythm: one place to control vertical spacing between page sections */
+@utility section {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+@utility wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* A sheet of paper resting on the page: rounded, warm edge, soft lift. */
+@utility paper {
+  background: var(--color-base-100);
+  border: 1px solid
+    color-mix(in oklab, var(--color-base-content) 12%, transparent);
+  border-radius: var(--radius-box);
+  /* Neutral is the darkest ink in both modes, so the lift never glows. */
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--color-neutral) 6%, transparent),
+    0 12px 28px -18px color-mix(in oklab, var(--color-neutral) 45%, transparent);
+}
+
+/*
+ * A tinted band with wavy top and bottom edges, like a strip of torn paper.
+ * Use on a section with its own background (bg-base-200, bg-secondary…).
+ */
+@utility band {
+  --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cpath d='M0 12Q30 2 60 12T120 12V20H0Z'/%3E%3C/svg%3E");
+  --wave-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cpath d='M0 0H120V8Q90 18 60 8T0 8Z'/%3E%3C/svg%3E");
+  mask:
+    var(--wave-top) top left / 120px 20px repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 38px) no-repeat,
+    var(--wave-bottom) bottom left / 120px 20px repeat-x;
+}
+/* Same, wavy along the top only (footers). */
+@utility band-top {
+  --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cpath d='M0 12Q30 2 60 12T120 12V20H0Z'/%3E%3C/svg%3E");
+  mask:
+    var(--wave-top) top left / 120px 20px repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - 19px) no-repeat;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    line-height: 1.65;
+    font-size: 1.0625rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  .prose-family h2 {
+    font-family: var(--font-serif);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1;
+    font-weight: var(--display-weight, 560);
+    font-size: 1.75rem;
+    line-height: 1.15;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-family p {
+    margin-bottom: 1.1rem;
+    max-width: 66ch;
+  }
+  .prose-family ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1.1rem;
+  }
+  .prose-family li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .prose-family li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.7em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--color-secondary);
+  }
+  .prose-family a {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--color-primary);
+    text-underline-offset: 0.25em;
+  }
+}

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-journeyman.
+
+- id: f1
+  home: true
+  topic: Pricing
+  question: Do you charge by the hour or by the job?
+  answer: Both. The common jobs on my price list have a flat rate. Everything else is $85 an hour, with a $125 minimum that covers the first 90 minutes. I tell you which applies before I come.
+
+- id: f2
+  home: true
+  topic: Scheduling
+  question: How soon can you come?
+  answer: I’m usually booked about a week out. If you’re flexible, I sometimes fit small jobs into gaps sooner, so say so on your ticket.
+
+- id: f3
+  home: true
+  topic: Pricing
+  question: Is it worth calling for one small thing?
+  answer: The minimum covers 90 minutes, so it’s worth saving up a few small jobs. Most people send me a list and I work through it in one visit.
+
+- id: f4
+  home: true
+  topic: About me
+  question: Will someone else show up?
+  answer: No. It’s just me. I don’t subcontract, so the person you talk to on the phone is the one who does the work.
+
+- id: f5
+  topic: Materials
+  question: Do I buy the parts or do you?
+  answer: Either way. If I pick them up, you pay what I paid, with the receipt on the invoice. If you’ve already got the fixture or the paint, I just bring the tools.
+
+- id: f6
+  topic: About me
+  question: Are you licensed and insured?
+  answer: I’m registered as a Pennsylvania home improvement contractor (PA HIC #PA171234) and carry $1M in general liability insurance. I’ll email you the certificate if you need it.
+
+- id: f7
+  topic: Warranty
+  question: What if something you fixed breaks again?
+  answer: My work is guaranteed for a year. Call me and I’ll come back and fix it at no charge.
+
+- id: f8
+  topic: Payment
+  question: How do I pay?
+  answer: Card, check or Venmo when the job’s done. I only ask for a deposit on jobs over $500, to cover materials.

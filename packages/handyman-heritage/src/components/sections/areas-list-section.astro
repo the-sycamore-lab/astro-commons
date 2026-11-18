@@ -1,0 +1,93 @@
+---
+/**
+ * The towns the firm serves, in ruled columns like a list painted on the shop
+ * window, the home base marked. With a map embed in company.yaml, the map sits
+ * beside it unless `showMap` is false.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  showMap?: boolean;
+}
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const {
+  title = text.areas.title,
+  intro = text.areas.intro,
+  showMap: showMapProp = true,
+} = Astro.props;
+const showMap = showMapProp && !!company.contact.mapEmbed;
+const mapTitle = text.areas.mapTitle;
+const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
+  (area) => ({
+    name: area.data.name,
+    county: area.data.county,
+    homeLabel: area.data.primary ? text.areas.home : undefined,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/service-areas/${destructureLocalizedId(area.id).id}`,
+    ),
+  }),
+);
+const hasAreas = areas.length > 0;
+---
+
+{hasAreas && (
+  <section class="section">
+    <div
+      class:list={["wrap grid gap-10", showMap && "lg:grid-cols-[1.2fr_1fr]"]}
+    >
+      <div>
+        <SectionHeading title={title} intro={intro} />
+        <ul class="columns-1 gap-10 border-t-4 border-double border-base-content/50 sm:columns-2">
+          {areas.map((area) => (
+            <li class="break-inside-avoid border-b border-base-content/20">
+              <a
+                href={area.href}
+                class="group flex items-baseline justify-between gap-4 py-3"
+              >
+                <span class="font-display text-xl group-hover:underline">
+                  {area.name}
+                </span>
+                {area.homeLabel ? (
+                  <span class="smallcaps text-primary">{area.homeLabel}</span>
+                ) : (
+                  <span class="text-sm text-base-content/70">
+                    {area.county}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {showMap && <iframe
+        title={mapTitle}
+        src={company.contact.mapEmbed}
+        class="min-h-80 w-full border-4 border-double border-base-content/50"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>}
+    </div>
+  </section>
+)}

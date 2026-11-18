@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import PrivacyLayout from "../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="Privacy policy"
+>
+
+{company.legalName} is one person: me. The details you send through the form or by text (name, phone, email, address, photos and a description of the job) are only used to quote, schedule and do the work. I don’t sell or share them, apart from the invoicing service I use to bill you.
+
+To ask what we hold about you or to have it deleted, email <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+
+Replace this page with the client’s own policy before launch.
+
+</PrivacyLayout>

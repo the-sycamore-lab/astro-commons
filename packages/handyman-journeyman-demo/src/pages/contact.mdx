@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ContactLayout from "../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="Contact"
+  heading="Send me a job ticket"
+  intro="Tell me what needs doing and where. I read every ticket at the end of the day and call back the same evening."
+  description={`Call or text ${company.contact.phone}, or send ${company.owner.name} a job ticket online.`}
+/>

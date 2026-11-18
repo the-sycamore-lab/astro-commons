@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-journeyman.
+
+- id: lawrenceville
+  name: Lawrenceville
+  county: Allegheny
+  primary: true
+  zips:
+    - "15201"
+  blurb: I live a few blocks off Butler Street, so Lawrenceville rowhouses are where most of my weeks start.
+
+- id: bloomfield
+  name: Bloomfield
+  county: Allegheny
+  zips:
+    - "15224"
+  blurb: Narrow brick houses, plaster everywhere and doors that have settled for a century. My kind of work.
+
+- id: highland-park
+  name: Highland Park
+  county: Allegheny
+  zips:
+    - "15206"
+  blurb: Big old foursquares with original windows, trim and a lot of doors.
+
+- id: polish-hill
+  name: Polish Hill
+  county: Allegheny
+  zips:
+    - "15219"
+  blurb: Steep streets and steep stairs. I carry a short ladder and park wherever I can.
+
+- id: shadyside
+  name: Shadyside
+  county: Allegheny
+  zips:
+    - "15232"
+  blurb: Apartments and duplexes, lots of mounting, assembly and move-in punch lists.
+
+- id: squirrel-hill
+  name: Squirrel Hill
+  county: Allegheny
+  zips:
+    - "15217"
+  blurb: Plaster repairs, sash windows and TV mounts on brick fireplaces.
+
+- id: regent-square
+  name: Regent Square
+  county: Allegheny
+  zips:
+    - "15218"
+  blurb: Brick colonials and Tudors with original hardware I try hard to save.
+
+- id: millvale
+  name: Millvale
+  county: Allegheny
+  zips:
+    - "15209"
+  blurb: Just over the bridge from Lawrenceville, so no trip fee here either.

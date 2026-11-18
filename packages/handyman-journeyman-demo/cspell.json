@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "import": ["../../cspell.json"],
+  "ignorePaths": ["package-lock.json", ".lighthouse/"],
+  "words": [
+    "autodiscover",
+    "bloomfield",
+    "foursquares",
+    "hannah",
+    "hvac",
+    "jamal",
+    "kowalski",
+    "lawrenceville",
+    "lhci",
+    "lockset",
+    "marguerite",
+    "millvale",
+    "nextdoor",
+    "Priya",
+    "rowhouse",
+    "rowhouses",
+    "shadyside",
+    "spackle",
+    "venmo"
+  ]
+}

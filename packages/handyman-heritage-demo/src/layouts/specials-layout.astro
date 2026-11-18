@@ -1,0 +1,33 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-heritage/server";
+import {
+  CouponsSection,
+  CredentialsSection,
+  getText,
+  PageHeader,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  intro: string;
+  description: string;
+}>;
+const locale = Astro.currentLocale;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(locale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.title}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.specials }]}
+  />
+  <CouponsSection showHeading={false} />
+  <CredentialsSection />
+  <CtaSection />
+</Layout>

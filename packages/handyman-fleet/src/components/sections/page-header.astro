@@ -1,0 +1,27 @@
+---
+/** Header block for inner pages: breadcrumb, H1, intro, then a call button and any buttons in the slot. */
+import { Breadcrumbs, CallButton } from "../ui";
+
+interface Props {
+  title: string;
+  intro?: string;
+  crumbs?: { label: string; href?: string }[];
+}
+const { title, intro, crumbs = [{ label: title }] } = Astro.props;
+---
+
+<section class="border-b border-base-300 bg-base-200">
+  <div class="wrap py-8 sm:py-12">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="mt-3 max-w-4xl font-display text-[clamp(2.5rem,6vw,4.5rem)]">
+      {title}
+    </h1>
+    {intro && (
+      <p class="mt-4 max-w-2xl text-lg text-base-content/80">{intro}</p>
+    )}
+    <div class="mt-6 flex flex-wrap gap-3">
+      <slot />
+      <CallButton class="btn-outline" />
+    </div>
+  </div>
+</section>

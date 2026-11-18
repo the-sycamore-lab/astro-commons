@@ -1,0 +1,73 @@
+---
+/**
+ * Stats variant: a dark ledger. The figures as label-and-value rows beside a
+ * table of credentials (license, insurance, affiliations). Quieter than the
+ * band; suits inner pages and a board hero, which already sets figures large.
+ * Renders nothing when company.yaml has no figures or credentials.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { getCompanyFigures } from "./get-company-figures";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const figures = await getCompanyFigures(locale);
+const { license, insured } = company.credentials ?? {};
+const credentials = [
+  license && { label: text.stats.license, value: license },
+  insured && { label: text.stats.insured, value: insured },
+].filter(Boolean) as { label: string; value: string }[];
+const affiliations = company.affiliations ?? [];
+const hasFigures = figures.length > 0;
+const hasCredentials = credentials.length > 0 || affiliations.length > 0;
+---
+
+{(hasFigures || hasCredentials) && (
+  <section
+    data-theme="dark"
+    class="border-t border-base-300 bg-neutral text-neutral-content"
+    aria-label={text.stats.label}
+  >
+    <div class="wrap grid gap-8 py-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
+      {hasFigures && (
+        <dl class="grid gap-x-8 sm:grid-cols-2">
+          {figures.map((figure) => (
+            <div class="flex items-baseline justify-between gap-4 border-b border-base-300 py-2.5">
+              <dt class="opacity-80">{figure.label}</dt>
+              <dd class="font-figure text-3xl text-primary">{figure.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {hasCredentials && (
+        <div class="text-sm">
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+            {credentials.map((credential) => (
+              <>
+                <dt class="font-label opacity-75">{credential.label}</dt>
+                <dd>{credential.value}</dd>
+              </>
+            ))}
+          </dl>
+          {affiliations.length > 0 && (
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {affiliations.map((affiliation) => (
+                <li class="badge badge-outline">{affiliation}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+)}

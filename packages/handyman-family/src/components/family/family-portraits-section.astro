@@ -1,0 +1,62 @@
+---
+/**
+ * Family variant: "Portraits". Everyone in team.yaml as a big round portrait
+ * in a staggered row, like people standing for a photo, with how they fit in
+ * the family, their job and something to ask them about. The default.
+ * Renders nothing when team.yaml is empty.
+ */
+import { getText } from "../../content/server";
+import { Photo, SectionHeading } from "../ui";
+import type { FamilyComponentProps } from "./family-component-props";
+import { listFamilyMembers } from "./family-members";
+
+type Props = FamilyComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.family.title, intro = text.family.intro } = Astro.props;
+const members = await listFamilyMembers(locale, text);
+const hasMembers = members.length > 0;
+---
+
+{hasMembers && (
+  <section class="bg-base-200 section band">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} align="center" />
+      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-14">
+        {members.map((member) => (
+          <li class="family-portrait w-full max-w-72 text-center sm:w-[calc(50%-2rem)] lg:w-[calc(33.333%-2rem)]">
+            <div class="relative mx-auto w-52 max-w-full">
+              <Photo
+                src={member.photo}
+                alt={member.name}
+                brief={member.brief}
+                class="aspect-square w-full rounded-full ring-8 ring-base-100"
+              />
+              {member.relation && (
+                <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-secondary px-4 py-1 text-sm font-bold whitespace-nowrap text-secondary-content">
+                  {member.relation}
+                </span>
+              )}
+            </div>
+            <h3 class="mt-7 font-display text-2xl">{member.name}</h3>
+            <p class="font-semibold text-primary">{member.role}</p>
+            <p class="text-sm text-base-content/70">{member.since}</p>
+            <p class="mt-3 text-base-content/85">{member.bio}</p>
+            {member.askLine && (
+              <p class="mt-3 font-hand text-lg">{member.askLine}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  /* Stand like a family photo: the middle of each row of three a step lower. */
+  @media (width >= 64rem) {
+    .family-portrait:nth-child(3n + 2) {
+      margin-top: 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import { getText } from "../../content/server";
+
+interface Props {
+  rating: number;
+  class?: string;
+}
+const { rating, class: className = "text-primary" } = Astro.props;
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const filledStarCount = Math.round(rating);
+const label = `${rating.toLocaleString(locale)} ${text.starsLabel}`;
+const starFills = [1, 2, 3, 4, 5].map((position) =>
+  position <= filledStarCount ? "currentColor" : "none",
+);
+---
+
+<span
+  class:list={["inline-flex gap-0.5", className]}
+  role="img"
+  aria-label={label}
+>
+  {starFills.map((fill) => (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      aria-hidden="true"
+      fill={fill}
+      stroke="currentColor"
+      stroke-width="1.6"
+    >
+      <path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8Z" />
+    </svg>
+  ))}
+</span>

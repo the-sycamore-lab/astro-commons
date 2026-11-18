@@ -1,0 +1,14 @@
+export { default as AboutUsSection } from "./about-us-section.astro";
+export { default as AboutUsSectionHeader } from "./about-us-section-header.astro";
+export { default as AreasListSection } from "./areas-list-section.astro";
+export { default as ContactSection } from "./contact-section.astro";
+export { default as CouponsSection } from "./coupons-section.astro";
+export { default as CredentialsSection } from "./credentials-section.astro";
+export { default as FaqSection } from "./faq-section.astro";
+export { default as GuaranteeSection } from "./guarantee-section.astro";
+export { default as MessageSection } from "./message-section.astro";
+export { default as PageHeader } from "./page-header.astro";
+export { default as ProseSection } from "./prose-section.astro";
+export { default as TeamSection } from "./team-section.astro";
+export { default as TimelineSection } from "./timeline-section.astro";
+export { default as ZipCodesSection } from "./zip-codes-section.astro";

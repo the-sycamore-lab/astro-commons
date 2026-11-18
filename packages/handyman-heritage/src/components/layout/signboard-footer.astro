@@ -1,0 +1,179 @@
+---
+/**
+ * Footer variant: a dark sign board. The seal and motto centered over three
+ * ruled columns (services, areas, how to reach the shop) and a legal line.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  listServices,
+  singletonEntryIds,
+} from "../../content/server";
+import { Ornament, Seal } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const services = (await listServices({}, locale)).map((service) => ({
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+  title: service.data.title,
+}));
+const areas = (await getLocalizedCollection(locale, collectionIds.areas))
+  .slice(0, 8)
+  .map((area) => ({
+    href: getRelativeLocaleUrl(
+      locale,
+      `/service-areas/${destructureLocalizedId(area.id).id}`,
+    ),
+    name: area.data.name,
+  }));
+const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
+const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
+const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
+const credentials = [
+  company.credentials?.license,
+  company.credentials?.insured,
+].filter(Boolean);
+const hours = company.hours ?? [];
+const hasCredentials = credentials.length > 0;
+const hasAddress = addressLines.length > 0;
+const hasHours = hours.length > 0;
+const emailHref = `mailto:${company.contact.email}`;
+const year = new Date().getFullYear();
+const legalName = company.legalName ?? company.name;
+// A name ending in "Inc." already closes the sentence.
+const copyrightName = legalName.endsWith(".") ? legalName : `${legalName}.`;
+---
+
+<footer class="bg-neutral text-neutral-content">
+  <div class="wrap pt-14 text-center">
+    <Seal class="mx-auto size-28 text-secondary" />
+    <p class="mt-5 font-display text-3xl font-bold sm:text-4xl">
+      {company.name}
+    </p>
+    <p class="mt-2 font-display text-xl text-neutral-content/80 italic">
+      {text.footer.motto}
+    </p>
+    <Ornament class="mx-auto mt-6 max-w-sm text-secondary" />
+  </div>
+  <div class="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3">
+    <div>
+      <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
+        {text.nav.links.services}
+      </h2>
+      <ul class="mt-4 space-y-2 text-neutral-content/85">
+        {services.map((service) => (
+          <li>
+            <a class="hover:underline" href={service.href}>
+              {service.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
+        {text.nav.links.serviceAreas}
+      </h2>
+      <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/85">
+        {areas.map((area) => (
+          <li>
+            <a class="hover:underline" href={area.href}>
+              {area.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="underline" href={areasHref}>
+            {text.footer.allAreas}
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
+        {text.footer.visit}
+      </h2>
+      <a
+        href={company.contact.phoneHref}
+        class="mt-4 block font-display text-3xl font-bold text-secondary hover:underline"
+      >
+        {company.contact.phone}
+      </a>
+      <a
+        href={emailHref}
+        class="mt-1 block break-all text-neutral-content/85 hover:underline"
+      >
+        {company.contact.email}
+      </a>
+      {hasAddress && (
+        <address class="mt-4 text-neutral-content/85 not-italic">
+          {addressLines.map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </address>
+      )}
+      {hasHours && (
+        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 text-neutral-content/85">
+          {hours.map((entry) => (
+            <>
+              <dt class="smallcaps">{entry.days}</dt>
+              <dd>{entry.time}</dd>
+            </>
+          ))}
+        </dl>
+      )}
+    </div>
+  </div>
+  <div class="border-t-4 border-double border-neutral-content/30">
+    <div class="wrap flex flex-col gap-3 py-5 text-sm text-neutral-content/75 lg:flex-row lg:items-center lg:justify-between">
+      <p>
+        © {year} {copyrightName} {text.footer.rights}
+        {hasCredentials && (
+          <>
+            <br class="sm:hidden" />
+            <span class="sm:ml-2">{credentials.join(". ")}</span>
+          </>
+        )}
+      </p>
+      <ul class="flex flex-wrap gap-x-4 gap-y-1">
+        {socials.map(([name, url]) => (
+          <li>
+            <a href={url} class="capitalize hover:underline" rel="noopener">
+              {name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href={privacyHref} class="hover:underline">
+            {text.footer.privacy}
+          </a>
+        </li>
+        <li>
+          <a href="/sitemap-index.xml" class="hover:underline">
+            {text.footer.sitemap}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>

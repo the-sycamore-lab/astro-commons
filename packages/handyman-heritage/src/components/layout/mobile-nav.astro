@@ -1,0 +1,58 @@
+---
+/** Small-screen menu. Uses <details> so it works without JavaScript. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+import { getNav } from "./nav";
+
+interface Props {
+  /** The breakpoint NavLinks shows from, where this menu hides. */
+  until?: "lg" | "xl";
+}
+const { until = "lg" } = Astro.props;
+const hiddenFrom = until === "xl" ? "xl:hidden" : "lg:hidden";
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const nav = await getNav(locale);
+const callLabel = text.callPhone;
+---
+
+<details class:list={["mobile-nav", hiddenFrom]}>
+  <summary class="btn btn-square list-none btn-ghost" aria-label={text.menu}>
+    <Icon name="menu" />
+  </summary>
+  <div class="absolute inset-x-0 top-full z-40 border-y-4 border-double border-base-content/40 bg-base-100">
+    <ul class="wrap flex flex-col divide-y divide-base-300 py-2">
+      {nav.map((item) => (
+        <li>
+          <a href={item.href} class="block py-3 font-display text-xl">
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li class="py-4">
+        <a href={contact.phoneHref} class="btn w-full btn-primary">
+          <Icon name="phone" size={18} /> {callLabel}
+        </a>
+      </li>
+    </ul>
+  </div>
+</details>
+
+<style>
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

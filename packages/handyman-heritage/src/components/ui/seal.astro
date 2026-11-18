@@ -1,0 +1,99 @@
+---
+/**
+ * The firm's round badge, like a stamp or a door seal: the logo text around
+ * the top, the founding year along the bottom, the initials in the middle.
+ * Drawn in the current text color. Set `decorative` when the name is
+ * written out beside it.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  class?: string;
+  decorative?: boolean;
+}
+const { class: className = "size-40", decorative = false } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { logo },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const topText = logo.text.toLocaleUpperCase(locale);
+const bottomText = text.seal.established.toLocaleUpperCase(locale);
+// A long name is squeezed to fit the half circle; a short one keeps its spacing.
+const topFit =
+  topText.length > 16
+    ? { textLength: 206, lengthAdjust: "spacingAndGlyphs" }
+    : {};
+const markSize = logo.mark.length > 3 ? 26 : 36;
+// Ids only need to be unique on the page, and a page can show several seals.
+const uid = Math.random().toString(36).slice(2, 8);
+const topPathId = `seal-top-${uid}`;
+const bottomPathId = `seal-bottom-${uid}`;
+const role = decorative ? undefined : "img";
+const label = decorative ? undefined : text.seal.label;
+const ariaHidden = decorative ? "true" : undefined;
+---
+
+<svg
+  viewBox="0 0 200 200"
+  class={className}
+  role={role}
+  aria-label={label}
+  aria-hidden={ariaHidden}
+  fill="none"
+  stroke="currentColor"
+>
+  <defs>
+    <path id={topPathId} d="M 31 100 A 69 69 0 0 1 169 100" />
+    <path id={bottomPathId} d="M 19 100 A 81 81 0 0 0 181 100" />
+  </defs>
+  <circle cx="100" cy="100" r="96" stroke-width="2.5" />
+  <circle cx="100" cy="100" r="90" stroke-width="0.8" />
+  <circle cx="100" cy="100" r="58" stroke-width="0.8" />
+  <circle cx="100" cy="100" r="54" stroke-width="2.5" />
+  <path
+    d="M 19 100 l 6 -6 l 6 6 l -6 6 Z M 169 100 l 6 -6 l 6 6 l -6 6 Z"
+    fill="currentColor"
+    stroke="none"
+  />
+  <g
+    fill="currentColor"
+    stroke="none"
+    font-family="var(--font-slab), Georgia, serif"
+    font-weight="700"
+  >
+    <text font-size="15" letter-spacing="2.4">
+      <textPath
+        href={`#${topPathId}`}
+        startOffset="50%"
+        text-anchor="middle"
+        {...topFit}
+      >
+        {topText}
+      </textPath>
+    </text>
+    <text font-size="13" letter-spacing="3">
+      <textPath
+        href={`#${bottomPathId}`}
+        startOffset="50%"
+        text-anchor="middle"
+      >
+        {bottomText}
+      </textPath>
+    </text>
+    <text x="100" y="100" dy="0.35em" font-size={markSize} text-anchor="middle">
+      {logo.mark}
+    </text>
+  </g>
+  <path d="M 72 76 h 56 M 72 124 h 56" stroke-width="0.8" />
+</svg>

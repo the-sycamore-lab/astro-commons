@@ -1,0 +1,184 @@
+/**
+ * The collections in ./collections.ts with what the library adds to them: company
+ * facts, wording packs, sorting. For anything else, use astro:content directly.
+ *
+ * Every getter takes the page's locale and returns that locale's entries, or
+ * the default locale's without one. Entry ids keep their locale: use
+ * `destructureLocalizedId` for the id in a URL.
+ */
+import {
+  defaultLocale,
+  getLocalizedCollection,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import type { CollectionEntry } from "astro:content";
+
+import { collectionIds } from "./collection-ids";
+import type { LocalePack } from "./packs";
+import { getPack } from "./packs";
+import { singletonEntryIds } from "./singleton-entry-ids";
+
+/** The locale's text.yaml over the library's pack for that locale. */
+export async function getText(
+  locale: string = defaultLocale,
+): Promise<LocalePack> {
+  const pack = await getPack(locale);
+  const overrides = (
+    await getLocalizedEntry(locale, collectionIds.text, singletonEntryIds.text)
+  )?.data;
+  return layerText(pack, overrides);
+}
+
+export async function getCompanyYearsInBusiness(
+  locale: string = defaultLocale,
+): Promise<number | undefined> {
+  const company = (
+    await getLocalizedEntry(
+      locale,
+      collectionIds.company,
+      singletonEntryIds.company,
+    )
+  )?.data;
+  return company?.founded
+    ? new Date().getFullYear() - company.founded
+    : undefined;
+}
+
+export async function getCompanyAddressLines(
+  locale: string = defaultLocale,
+): Promise<string[]> {
+  const company = (
+    await getLocalizedEntry(
+      locale,
+      collectionIds.company,
+      singletonEntryIds.company,
+    )
+  )?.data;
+  const address = company.contact.address ?? {};
+  return [
+    address.street,
+    [
+      address.city,
+      [address.region, address.postalCode].filter(Boolean).join(" "),
+    ]
+      .filter(Boolean)
+      .join(", "),
+  ].filter(Boolean) as string[];
+}
+
+export async function listServices(
+  { featuredOnly = false, limit }: ServicesQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.services>[]> {
+  let list = (
+    await getLocalizedCollection(locale, collectionIds.services)
+  ).sort((a, b) => a.data.order - b.data.order);
+  if (featuredOnly) list = list.filter((service) => service.data.featured);
+  return limit ? list.slice(0, limit) : list;
+}
+
+export type ServicesQuery = {
+  featuredOnly?: boolean;
+  limit?: number;
+};
+
+/**
+ * `listServices`, grouped by category in the order of
+ * services/categories.yaml. Categories it doesn't list follow, in the order
+ * their first service appears.
+ */
+export async function listServiceGroups(
+  query: ServicesQuery = {},
+  locale: string = defaultLocale,
+): Promise<ServiceGroup[]> {
+  const services = await listServices(query, locale);
+  const order =
+    (
+      await getLocalizedEntry(
+        locale,
+        collectionIds.serviceCategories,
+        singletonEntryIds.serviceCategories,
+      )
+    )?.data.order ?? [];
+  const categories = [
+    ...new Set(services.map((service) => service.data.category)),
+  ].sort((a, b) => rank(a) - rank(b));
+  return categories.map((category) => ({
+    category,
+    services: services.filter((service) => service.data.category === category),
+  }));
+
+  function rank(category: string): number {
+    const index = order.indexOf(category);
+    return index === -1 ? order.length : index;
+  }
+}
+
+export type ServiceGroup = {
+  category: string;
+  services: CollectionEntry<typeof collectionIds.services>[];
+};
+
+export async function listReviews(
+  { limit, featuredOnly = false }: ReviewsQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.reviews>[]> {
+  let list = (await getLocalizedCollection(locale, collectionIds.reviews)).sort(
+    (a, b) => +b.data.date - +a.data.date,
+  );
+  if (featuredOnly) list = list.filter((review) => review.data.featured);
+  return limit ? list.slice(0, limit) : list;
+}
+
+export type ReviewsQuery = {
+  limit?: number;
+  featuredOnly?: boolean;
+};
+
+/**
+ * The pack with a site's overrides over it, group by group: overriding one key
+ * keeps the rest of its group. A list such as `process.steps` is replaced whole.
+ */
+function layerText<T>(pack: T, overrides: unknown): T {
+  if (!isGroup(pack) || !isGroup(overrides)) {
+    return (overrides ?? pack) as T;
+  }
+  return Object.fromEntries(
+    Object.entries(pack).map(([key, wording]) => [
+      key,
+      layerText(wording, overrides[key]),
+    ]),
+  ) as T;
+}
+
+function isGroup(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * The figures in company.yaml's `rates` that are set, each with its label
+ * from the wording: hourly rate, minimum charge, trip fee.
+ */
+export async function listRates(
+  locale: string = defaultLocale,
+): Promise<RateItem[]> {
+  const [company, text] = await Promise.all([
+    getLocalizedEntry(locale, collectionIds.company, singletonEntryIds.company),
+    getText(locale),
+  ]);
+  const rates = company?.data.rates;
+  const items: (RateItem | undefined)[] = [
+    rates?.hourly
+      ? { label: text.rates.hourly, value: rates.hourly }
+      : undefined,
+    rates?.minimum
+      ? { label: text.rates.minimum, value: rates.minimum }
+      : undefined,
+    rates?.tripFee
+      ? { label: text.rates.tripFee, value: rates.tripFee }
+      : undefined,
+  ];
+  return items.filter((item) => item !== undefined);
+}
+
+export type RateItem = { label: string; value: string };

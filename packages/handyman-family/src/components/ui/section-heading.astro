@@ -1,0 +1,29 @@
+---
+/** Section title with a hand-drawn underline, and an optional intro. */
+import Squiggle from "./squiggle.astro";
+
+interface Props {
+  title: string;
+  intro?: string;
+  align?: "start" | "center";
+  class?: string;
+  as?: "h1" | "h2";
+}
+const {
+  title,
+  intro,
+  align = "start",
+  class: className = "",
+  as: Tag = "h2",
+} = Astro.props;
+const centered = align === "center";
+---
+
+<div
+  class:list={["mb-12 max-w-2xl", centered && "mx-auto text-center", className]}
+>
+  <Tag class="font-display text-4xl sm:text-5xl">{title}</Tag>
+  <Squiggle class:list={["mt-3 text-primary", centered && "mx-auto"]} />
+  {intro && <p class="mt-5 text-lg text-base-content/80">{intro}</p>}
+  <slot />
+</div>

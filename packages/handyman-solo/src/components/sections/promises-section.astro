@@ -1,0 +1,44 @@
+---
+/** The owner's promises on every job (guarantees in company.yaml). Renders nothing without them. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.promises.title, intro = text.promises.intro } =
+  Astro.props;
+const {
+  data: { guarantees = [] },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const hasPromises = guarantees.length > 0;
+---
+
+{hasPromises && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <dl class="space-y-8">
+        {guarantees.map((promise) => (
+          <div class="border-l-2 border-accent pl-5">
+            <dt class="text-xl font-semibold">{promise.title}</dt>
+            <dd class="mt-1 text-lg text-base-content/75">{promise.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+)}

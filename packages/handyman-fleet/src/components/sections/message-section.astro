@@ -1,0 +1,36 @@
+---
+/**
+ * Standalone message page body (404, booking confirmation): the dispatch
+ * status, an H1, the client's wording in the slot, a call button and an
+ * optional link home.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { CallButton, DispatchStatus } from "../ui";
+
+interface Props {
+  title: string;
+  /** Shows a link back to the home page with this label */
+  homeLinkLabel?: string;
+}
+const { title, homeLinkLabel } = Astro.props;
+const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
+---
+
+<section class="section">
+  <div class="wrap max-w-4xl">
+    <DispatchStatus class="text-sm" />
+    <h1 class="mt-4 font-display text-5xl sm:text-7xl">{title}</h1>
+    <div class="mt-5 max-w-xl text-lg text-base-content/80 [&_a]:link">
+      <slot />
+    </div>
+    <div class="mt-8 flex flex-wrap items-center gap-5">
+      <CallButton class="btn-lg btn-primary" />
+      {homeLinkLabel && (
+        <a href={homeHref} class="link">
+          {homeLinkLabel}
+        </a>
+      )}
+    </div>
+  </div>
+</section>

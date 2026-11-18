@@ -1,0 +1,49 @@
+---
+/** The family's promises, from `guarantees` in company.yaml, as a ticked list. Renders nothing without them. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.promises.title, intro = text.promises.intro } =
+  Astro.props;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const promises = company.guarantees ?? [];
+const hasPromises = promises.length > 0;
+---
+
+{hasPromises && (
+  <section class="bg-base-200 section band">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-x-12 gap-y-8 md:grid-cols-2">
+        {promises.map((promise) => (
+          <li class="flex gap-4">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-content">
+              <Icon name="check" size={20} />
+            </span>
+            <div>
+              <h3 class="font-display text-2xl">{promise.title}</h3>
+              <p class="mt-1 text-base-content/80">{promise.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

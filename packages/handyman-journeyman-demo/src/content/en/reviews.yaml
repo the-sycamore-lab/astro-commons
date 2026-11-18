@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. The `service` reads like a
+# line on a punch list. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+
+- id: r1
+  author: Dana P.
+  location: Lawrenceville
+  rating: 5
+  source: Google
+  date: 2026-09-18
+  service: Patched six plaster cracks in the stairwell
+  featured: true
+  body: You can’t find them anymore. He taped off the whole stairwell and vacuumed on his way out.
+
+- id: r2
+  author: Ray S.
+  location: Bloomfield
+  rating: 5
+  source: Google
+  date: 2026-08-30
+  service: Fixed three doors that wouldn’t close
+  featured: true
+  body: Twenty minutes per door, and they all latch now. Charged exactly what he said on the phone.
+
+- id: r3
+  author: Priya N.
+  location: Shadyside
+  rating: 5
+  source: Google
+  date: 2026-08-12
+  service: Mounted a TV over a brick fireplace
+  featured: true
+  body: Two other guys said it couldn’t be done without a stud. Mike used the right anchors and hid the cable in the mortar line.
+
+- id: r4
+  author: Tom & Lena W.
+  location: Highland Park
+  rating: 5
+  source: Google
+  date: 2026-07-25
+  service: Freed four painted-shut windows, new sash cords
+  featured: true
+  body: First time in eight years we can open the bedroom windows. Fair price, and he explained everything.
+
+- id: r5
+  author: Marguerite K.
+  location: Regent Square
+  rating: 5
+  source: Nextdoor
+  date: 2026-07-03
+  service: Half-day honey-do list
+  body: Eleven things on my list. He did ten, and told me the eleventh needed an electrician and gave me a name.
+
+- id: r6
+  author: Jamal R.
+  location: Polish Hill
+  rating: 4
+  source: Google
+  date: 2026-06-14
+  service: Rebuilt a running toilet, new kitchen faucet
+  body: Booked a week and a half out, which was longer than I hoped. The work was great and he texted when he was on the way.
+
+- id: r7
+  author: Hannah B.
+  location: Squirrel Hill
+  rating: 5
+  source: Google
+  date: 2026-05-21
+  service: Built a crib and anchored two dressers
+  body: Done in an hour and a half, boxes gone. He showed me the anti-tip straps so I could check them later.
+
+- id: r8
+  author: Steve O.
+  location: Millvale
+  rating: 5
+  source: Google
+  date: 2026-04-09
+  service: Swapped five light fixtures
+  body: Clean work, and he caught a loose wire in an old box and fixed it before putting the new light up.

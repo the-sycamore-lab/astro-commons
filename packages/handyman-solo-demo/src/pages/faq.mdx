@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import FaqLayout from "../layouts/faq-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<FaqLayout
+  title="Questions"
+  description={`Straight answers about pricing, scheduling and working with ${company.owner.name}.`}
+  sectionTitle="What people ask before they text me"
+/>

@@ -1,0 +1,72 @@
+---
+/**
+ * Reviews variant: every review in one plain column with stars, date and
+ * source, divided by hairlines. For the reviews page, or a site with many
+ * short reviews.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listReviews } from "../../content/server";
+import { SectionHeading, Stars } from "../ui";
+import type { ReviewsComponentProps } from "./reviews-component-props";
+
+type Props = ReviewsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.reviews.listTitle,
+  intro = text.reviews.summary,
+  ...query
+} = Astro.props;
+const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
+const reviews = (await listReviews(query, locale)).map((review) => ({
+  ...review.data,
+  byline: `${review.data.author}, ${review.data.location}`,
+  dateLine: [
+    review.data.date.toLocaleDateString(locale, {
+      month: "long",
+      year: "numeric",
+    }),
+    review.data.source,
+    review.data.service,
+  ]
+    .filter(Boolean)
+    .join(", "),
+}));
+const hasReviews = reviews.length > 0;
+// The rating summary is "" when company.yaml has no rating.
+const summary = intro || undefined;
+const showReadMore = Boolean(query.featuredOnly || query.limit);
+---
+
+{hasReviews && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={summary} />
+      <ul class="divide-y divide-base-300 border-y border-base-300">
+        {reviews.map((review) => (
+          <li class="py-8">
+            <figure>
+              <Stars rating={review.rating} />
+              <blockquote class="mt-3 text-lg">{review.body}</blockquote>
+              <figcaption class="mt-4 text-sm text-base-content/70">
+                <strong class="font-semibold text-base-content">
+                  {review.byline}
+                </strong>
+                <br />
+                {review.dateLine}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      {showReadMore && (
+        <p class="mt-8">
+          <a href={reviewsHref} class="link font-semibold link-primary">
+            {text.reviews.readMore}
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

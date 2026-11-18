@@ -1,0 +1,55 @@
+---
+/**
+ * For each locale's service-areas/[slug].mdx: one page per area in areas.yaml.
+ * An area's blurb replaces the page's intro, and either one ends the description.
+ */
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-family/server";
+import {
+  collectionIds,
+  getLocalizedEntry,
+  getText,
+  PageHeader,
+  PromisesSection,
+  unpackPageLayoutProps,
+  ZipCodesSection,
+} from "@sycamore-lab/astro-handyman-family/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { CtaSection, ReviewsSection, ServicesSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+  servicesTitle: string;
+}>;
+const locale = Astro.currentLocale!;
+const area = await getLocalizedEntry(
+  locale,
+  collectionIds.areas,
+  Astro.params.slug!,
+);
+const { name, zips, blurb } = area.data;
+const props = unpackPageLayoutProps(Astro.props);
+const intro = blurb ?? props.intro;
+const text = await getText(locale);
+const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
+---
+
+<Layout title={props.title} description={`${props.description} ${intro}`}>
+  <PageHeader
+    title={props.heading}
+    intro={intro}
+    crumbs={[
+      { label: text.nav.links.serviceAreas, href: areasHref },
+      { label: name },
+    ]}
+  />
+  <ZipCodesSection zips={zips} />
+  <ServicesSection title={props.servicesTitle} featuredOnly />
+  <ReviewsSection />
+  <PromisesSection />
+  <CtaSection />
+</Layout>

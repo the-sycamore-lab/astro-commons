@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ServicesLayout from "../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="Plumbing & heating services"
+  intro="Repairs, replacements and old-house work across Milwaukee. A written price, approved by you before we start."
+  description={`Every plumbing service ${company.name} offers, with starting prices.`}
+  sectionTitle="Everything we do"
+/>

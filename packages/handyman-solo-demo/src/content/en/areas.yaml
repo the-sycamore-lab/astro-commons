@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: tucson
+  name: Central Tucson
+  county: Pima
+  primary: true
+  zips:
+    - "85701"
+    - "85705"
+    - "85711"
+    - "85712"
+    - "85716"
+    - "85719"
+  blurb: Sam Hughes, Feldman’s, Barrio Viejo, Jefferson Park and the blocks around the university. Most of my week is spent here, in houses with galvanized pipes and very hard water.
+
+- id: catalina-foothills
+  name: Catalina Foothills
+  county: Pima
+  zips:
+    - "85718"
+    - "85750"
+  blurb: Long runs, recirculating pumps and a lot of tankless heaters. I carry the parts for the common ones.
+
+- id: oro-valley
+  name: Oro Valley
+  county: Pima
+  zips:
+    - "85737"
+    - "85755"
+  blurb: Newer homes, mostly PEX, and a lot of water softeners that need a tune-up.
+
+- id: midtown-east
+  name: Midtown and the east side
+  county: Pima
+  zips:
+    - "85710"
+    - "85715"
+    - "85748"
+  blurb: Ranch houses from the sixties and seventies, slab leaks and original cast-iron drains.
+
+- id: south-tucson
+  name: South Tucson
+  county: Pima
+  zips:
+    - "85713"
+    - "85714"
+  blurb: Where I apprenticed. I still get a lot of calls from families I met back then.

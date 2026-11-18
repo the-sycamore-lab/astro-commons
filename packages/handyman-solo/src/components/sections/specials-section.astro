@@ -1,0 +1,59 @@
+---
+/**
+ * Standing discounts from src/content/specials.yaml, as a short list. Renders
+ * nothing when there are no specials.
+ */
+import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, getText } from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  limit?: number;
+  showHeading?: boolean;
+}
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.specials.title, limit, showHeading = false } = Astro.props;
+const allSpecials = await getLocalizedCollection(
+  locale,
+  collectionIds.specials,
+);
+const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
+  (special) => ({
+    ...special.data,
+    expiry:
+      special.data.expires &&
+      `${text.specials.expires} ${special.data.expires}`,
+  }),
+);
+const hasSpecials = specials.length > 0;
+---
+
+{hasSpecials && (
+  <section class="section pt-0">
+    <div class="wrap">
+      {showHeading && (
+        <SectionHeading title={title} intro={text.specials.intro} />
+      )}
+      <ul class="border-t border-base-content/20">
+        {specials.map((special) => (
+          <li class="grid gap-x-8 gap-y-1 border-b border-dashed border-base-content/20 py-7 sm:grid-cols-[9rem_1fr]">
+            <p class="font-display text-3xl">{special.amount}</p>
+            <div>
+              <h3 class="text-xl font-semibold">{special.title}</h3>
+              <p class="mt-1 text-base-content/75">{special.details}</p>
+              {special.expiry && (
+                <p class="mt-2 text-sm text-base-content/65">
+                  {special.expiry}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

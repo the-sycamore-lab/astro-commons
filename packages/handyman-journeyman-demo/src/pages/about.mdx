@@ -1,0 +1,35 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import AboutLayout from "../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("en");
+
+<AboutLayout
+  title="About me"
+  heading={`One person, one van, since ${company.founded}`}
+  intro={`${years} years fixing Pittsburgh houses on my own. You talk to me, and I do the work.`}
+  description={`${company.owner.name}, owner of ${company.name}: a one-person handyman business in Pittsburgh since ${company.founded}.`}
+  ownerTitle={company.owner.name}
+  photoAlt="Mike’s van parked on a Lawrenceville street"
+  photoBrief="The white van with the ladder rack, parked outside a rowhouse"
+  storyTitle="Why I work alone"
+>
+
+I’ve worked for big outfits. The jobs got bigger, the crews got younger and nobody stayed long enough to know the customer. When I went out on my own in {company.founded}, I decided to keep it to one person, so the one you call is the one who comes.
+
+That means I can’t do everything, and I’m upfront about it. I don’t climb roofs, I don’t pull new wiring and I don’t take on remodels. What I do is the long list of small things that make an old house work: doors that close, walls without holes, faucets that don’t drip and shelves that stay up.
+
+I book about a week out, I show up in the window I give you, and I don’t leave until we’ve walked through the job together.
+
+</AboutLayout>

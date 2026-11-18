@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: s1
+  amount: $75 off
+  title: Any repair over $350
+  details: Mention it when you book. One per visit, not with other offers.
+  expires: Dec 31, 2026
+
+- id: s2
+  amount: $250 off
+  title: Tank or tankless water heater
+  details: Installed by Northgate, with permit and haul-away.
+  expires: Jan 31, 2027
+
+- id: s3
+  amount: $99
+  title: Main line drain cleaning
+  details: One accessible clean-out. Camera add-on available.
+  expires: Dec 31, 2026
+
+- id: s4
+  amount: Free
+  title: Sewer camera with any sewer repair
+  details: Footage and a written report, yours to keep.

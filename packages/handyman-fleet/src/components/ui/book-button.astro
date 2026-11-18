@@ -1,0 +1,34 @@
+---
+/** Links to the external scheduler (booking.url in company.yaml), or to the booking form on /contact without one. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = "btn-primary", label } = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const href =
+  company.booking.url || getRelativeLocaleUrl(locale, "/contact") + "#book";
+const buttonText =
+  label ?? (company.booking.url ? text.bookOnline : text.bookVisit);
+---
+
+<a href={href} class:list={["btn", className]}>
+  <Icon name="calendar" size={18} />
+  <span>{buttonText}</span>
+</a>
