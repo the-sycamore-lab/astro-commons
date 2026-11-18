@@ -1,7 +1,6 @@
 ---
 /** For each locale's services/[slug].mdx: one page per service in services/. */
 import {
-  BookButton,
   collectionIds,
   getLocalizedEntry,
   getText,
@@ -34,10 +33,8 @@ const servicesHref = getRelativeLocaleUrl(locale, "/services");
       { label: text.nav.links.services, href: servicesHref },
       { label: title },
     ]}
-  >
-    <BookButton />
-  </PageHeader>
+  />
   <ServiceDetailSection service={service} />
-  <ReviewsSection />
+  <ReviewsSection featuredOnly limit={1} />
   <CtaSection />
 </Layout>

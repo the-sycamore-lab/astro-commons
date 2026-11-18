@@ -6,10 +6,12 @@ const step = z.object({ title: z.string(), body: z.string() });
  * The wording the library's components use: interface labels, headings and
  * button text, and the wording that depends on the trade. Lives in
  * src/content/<locale>/text.yaml. Every key and group can be left out: the
- * trade-neutral wording in the library's locale packs (./packs/) fills it in.
- * The wording is used as written, so company facts such as the name, city or
- * phone number are spelled out. Some keys are a label the component puts
- * beside a value, such as `services.priceFrom` before a service's price.
+ * library's locale packs (./packs/) fill it in, in the owner's first person
+ * ("I"), since a site built on this library speaks for one person.
+ * The wording is used as written, so company facts such as the owner's name,
+ * the city or the phone number are spelled out. Some keys are a label the
+ * component puts beside a value, such as `services.usually` before a
+ * service's price range.
  */
 export const textSchema = z.object({
   nav: z
@@ -35,153 +37,136 @@ export const textSchema = z.object({
   skipToContent: z.string().optional(),
   menu: z.string().optional(),
   logoHome: z.string().optional(),
+  /** The "Text me" button. */
+  textMe: z.string().optional(),
+  /** Spoken label of a link that opens a text to the phone number. */
+  textPhone: z.string().optional(),
+  /** Spoken label of a link that calls the phone number. */
   callPhone: z.string().optional(),
+  /** Short label for calling, e.g. "Call". */
+  callShort: z.string().optional(),
+  /** Label before the phone number, e.g. "Text or call". */
+  textOrCall: z.string().optional(),
   bookOnline: z.string().optional(),
   requestService: z.string().optional(),
-  reviews: z
-    .object({
-      leave: z.string().optional(),
-      grid: z
-        .object({
-          title: z.string().optional(),
-        })
-        .optional(),
-      spotlight: z
-        .object({
-          title: z.string().optional(),
-        })
-        .optional(),
-      readMore: z.string().optional(),
-      readOn: z.string().optional(),
-      date: z.string().optional(),
-    })
-    .optional(),
   switchToDark: z.string().optional(),
   switchToLight: z.string().optional(),
   photoPlaceholder: z.string().optional(),
   starsLabel: z.string().optional(),
-  specials: z
+  availability: z
     .object({
-      seeAll: z.string().optional(),
-      title: z.string().optional(),
-      intro: z.string().optional(),
-      expires: z.string().optional(),
-      claim: z.string().optional(),
+      /** Label before availability.updated, e.g. "Updated". */
+      updated: z.string().optional(),
     })
     .optional(),
-  footer: z
-    .object({
-      years: z.string().optional(),
-      facts: z.string().optional(),
-      allAreas: z.string().optional(),
-      getInTouch: z.string().optional(),
-      rights: z.string().optional(),
-      privacy: z.string().optional(),
-      sitemap: z.string().optional(),
-    })
-    .optional(),
-  ratedValue: z.string().optional(),
-  ratingAverage: z.string().optional(),
-  byNeighbors: z.string().optional(),
-  fromReviews: z.string().optional(),
-  reviewCount: z.string().optional(),
-  onSource: z.string().optional(),
-  yearsServingCity: z.string().optional(),
-  yearsInCity: z.string().optional(),
-  yearsInBusiness: z.string().optional(),
-  licensedEmployees: z.string().optional(),
-  open247: z.string().optional(),
-  sameDayService: z.string().optional(),
-  priceAgreed: z.string().optional(),
   hero: z
     .object({
-      form: z
-        .object({
-          title: z.string().optional(),
-          requestTitle: z.string().optional(),
-        })
-        .optional(),
-      livery: z
-        .object({
-          title: z.string().optional(),
-        })
-        .optional(),
-      picker: z
-        .object({
-          title: z.string().optional(),
-          question: z.string().optional(),
-          zip: z.string().optional(),
-          next: z.string().optional(),
-          ratherTalk: z.string().optional(),
-          photoAlt: z.string().optional(),
-          /** Describes the shot for the hero photo placeholder until a photo is set. */
-          photoBrief: z.string().optional(),
-        })
-        .optional(),
+      title: z.string().optional(),
+      /** The hero's title when company.yaml names no owner. */
+      titleNoOwner: z.string().optional(),
+      intro: z.string().optional(),
+      /** Link to call, shown beside "Text me". */
+      orCall: z.string().optional(),
+      /** Closing line above the signature in HeroNoteSection. */
+      signoff: z.string().optional(),
+      photoAlt: z.string().optional(),
+      /** Describes the shot for the portrait placeholder until a photo is set. */
+      photoBrief: z.string().optional(),
     })
     .optional(),
-  trust: z
+  owner: z
     .object({
+      title: z.string().optional(),
       credentials: z.string().optional(),
-      since: z.string().optional(),
-      stars: z.string().optional(),
     })
     .optional(),
-  ledger: z
+  credentials: z
     .object({
-      facts: z.string().optional(),
-      founded: z.string().optional(),
-      jobs: z.string().optional(),
-      staff: z.string().optional(),
-      averageOf: z.string().optional(),
-      average: z.string().optional(),
-      memberOf: z.string().optional(),
-      familyOwned: z.string().optional(),
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      bonded: z.string().optional(),
     })
     .optional(),
-  cta: z
+  promises: z
     .object({
-      emergency: z
-        .object({
-          title: z.string().optional(),
-          /** CtaEmergencySection's title when emergency service is off. */
-          readyTitle: z.string().optional(),
-          /** CtaEmergencySection's text when emergency service is off. */
-          readyBody: z.string().optional(),
-        })
-        .optional(),
-      split: z
-        .object({
-          emergencyTitle: z.string().optional(),
-          waitTitle: z.string().optional(),
-          emergencyBody: z.string().optional(),
-          bookBody: z.string().optional(),
-        })
-        .optional(),
+      title: z.string().optional(),
+      intro: z.string().optional(),
+    })
+    .optional(),
+  process: z
+    .object({
+      title: z.string().optional(),
+      steps: z.array(step).optional(),
     })
     .optional(),
   services: z
     .object({
       title: z.string().optional(),
-      indexTitle: z.string().optional(),
       seeAll: z.string().optional(),
-      priceFrom: z.string().optional(),
-      priceStartingAt: z.string().optional(),
-      freeEstimate: z.string().optional(),
+      /** Label before a price range in running text, e.g. "Usually". */
+      usually: z.string().optional(),
+      /** Shown instead of a price for a service without priceRange. */
+      priceOnSite: z.string().optional(),
+      /** Says the ranges are typical, not quotes. */
+      note: z.string().optional(),
       detail: z
         .object({
+          price: z.string().optional(),
           signs: z.string().optional(),
           related: z.string().optional(),
-          available247: z.string().optional(),
-          book: z.string().optional(),
+          textAbout: z.string().optional(),
+          textAboutBody: z.string().optional(),
+          /** Follows the service's name in the photo placeholder. */
           photoBrief: z.string().optional(),
         })
         .optional(),
-      categoriesTitle: z.string().optional(),
     })
     .optional(),
-  /** Plural noun phrase for the people on staff, e.g. "licensed plumbers". */
-  staff: z.string().optional(),
+  reviews: z
+    .object({
+      title: z.string().optional(),
+      listTitle: z.string().optional(),
+      /** The rating in a sentence, from company.yaml's stats. */
+      summary: z.string().optional(),
+      leave: z.string().optional(),
+      readMore: z.string().optional(),
+    })
+    .optional(),
+  cta: z
+    .object({
+      textCard: z
+        .object({
+          title: z.string().optional(),
+          intro: z.string().optional(),
+          /** An example of a good first text, shown in a message bubble. */
+          example: z.string().optional(),
+          /** Spoken label for the example bubble. */
+          exampleLabel: z.string().optional(),
+          /** CtaTextCardSection's title without contact.sms. */
+          titleNoText: z.string().optional(),
+          /** CtaTextCardSection's intro without contact.sms. */
+          introNoText: z.string().optional(),
+        })
+        .optional(),
+      plain: z
+        .object({
+          title: z.string().optional(),
+          intro: z.string().optional(),
+          textOrCall: z.string().optional(),
+          /** CtaPlainSection's label above the number without contact.sms. */
+          call: z.string().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  specials: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      /** Label before an expiry date. */
+      expires: z.string().optional(),
+    })
+    .optional(),
   areas: z
     .object({
       title: z.string().optional(),
@@ -192,11 +177,19 @@ export const textSchema = z.object({
     .optional(),
   contact: z
     .object({
-      callOrText: z.string().optional(),
-      sendText: z.string().optional(),
+      textTitle: z.string().optional(),
+      textBody: z.string().optional(),
+      callTitle: z.string().optional(),
+      /** Under "Call" when emergency service is off. */
+      callBody: z.string().optional(),
+      emailTitle: z.string().optional(),
+      emailBody: z.string().optional(),
       hours: z.string().optional(),
-      shop: z.string().optional(),
+      /** Heading over the address. */
+      base: z.string().optional(),
       mapTitle: z.string().optional(),
+      formTitle: z.string().optional(),
+      formIntro: z.string().optional(),
     })
     .optional(),
   faq: z
@@ -205,37 +198,14 @@ export const textSchema = z.object({
       all: z.string().optional(),
     })
     .optional(),
-  financing: z
+  footer: z
     .object({
-      ask: z.string().optional(),
-    })
-    .optional(),
-  guarantees: z
-    .object({
-      title: z.string().optional(),
-      intro: z.string().optional(),
-      photoAlt: z.string().optional(),
-      photoBrief: z.string().optional(),
-    })
-    .optional(),
-  membership: z
-    .object({
-      cancel: z.string().optional(),
-      join: z.string().optional(),
-      body: z.string().optional(),
-    })
-    .optional(),
-  process: z
-    .object({
-      title: z.string().optional(),
-      steps: z.array(step).optional(),
-    })
-    .optional(),
-  team: z
-    .object({
-      title: z.string().optional(),
-      portrait: z.string().optional(),
-      since: z.string().optional(),
+      signoff: z.string().optional(),
+      signoffBody: z.string().optional(),
+      reach: z.string().optional(),
+      hours: z.string().optional(),
+      pages: z.string().optional(),
+      privacy: z.string().optional(),
     })
     .optional(),
   form: z
@@ -247,18 +217,10 @@ export const textSchema = z.object({
       zip: z.string().optional(),
       service: z.string().optional(),
       somethingElse: z.string().optional(),
-      date: z.string().optional(),
-      window: z
-        .object({
-          label: z.string().optional(),
-          any: z.string().optional(),
-          morning: z.string().optional(),
-          afternoon: z.string().optional(),
-          evening: z.string().optional(),
-        })
-        .optional(),
       details: z.string().optional(),
-      smsConsent: z.string().optional(),
+      textBack: z.string().optional(),
+      submit: z.string().optional(),
+      /** Under the form. The phone number in it becomes a link. */
       callback: z.string().optional(),
       notification: z
         .object({

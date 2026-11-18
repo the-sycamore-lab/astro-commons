@@ -1,15 +1,20 @@
 ---
-title: Faucets, toilets & fixtures
-summary: Installation and repair of faucets, toilets, garbage disposals, showers and outdoor spigots.
+title: Faucets, toilets and disposals
+summary: Running toilets, dripping faucets and a new disposal under the sink, usually in one visit.
 category: Repairs
-icon: faucet
-order: 6
+order: 4
 featured: true
-priceFrom: "$129"
+priceRange: "$160–$400"
 signs:
-  - A toilet that runs or rocks
-  - Dripping faucets
-  - A disposal that hums but doesn't spin
+  - A toilet that runs on its own every few minutes
+  - A faucet that drips no matter how hard you turn it
+  - A disposal that hums and doesn’t spin
 ---
 
-Bring your own fixture or pick one from our stock of contractor-grade brands. Either way we install it to code and haul the old one away.
+These are small jobs, and I like them. You can buy the fixture yourself if you’ve picked one out, or I can bring one I trust. Either way the price is for the labor and the small parts, and I’ll tell you up front.
+
+## What the price covers
+
+- Removing the old fixture and hauling it away
+- New supply lines and shut-off valves if yours are seized
+- Checking for leaks before I leave

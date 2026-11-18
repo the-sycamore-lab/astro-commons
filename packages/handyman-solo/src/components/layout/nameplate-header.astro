@@ -1,0 +1,24 @@
+---
+/**
+ * Header variant: the owner's name as the logo, a few quiet links and one
+ * "Text me" button. The default; suits a site that is mostly read top to bottom.
+ */
+import { LanguageSwitcher, Logo, TextButton, ThemeToggle } from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+---
+
+<header class="relative z-30 bg-base-100">
+  <div class="wrap-wide flex items-center justify-between gap-4 py-5 sm:py-7">
+    <Logo />
+    <div class="flex items-center gap-2 sm:gap-6">
+      <NavLinks />
+      <div class="flex items-center gap-1">
+        <LanguageSwitcher />
+        <ThemeToggle />
+      </div>
+      <TextButton class="hidden btn-primary btn-sm sm:inline-flex" />
+      <MobileNav />
+    </div>
+  </div>
+</header>

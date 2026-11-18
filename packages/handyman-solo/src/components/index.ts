@@ -5,6 +5,5 @@ export * from "./layout";
 export * from "./sections";
 export * from "./services";
 export * from "./testimonials";
-export * from "./trust";
 export * from "./ui";
 export * from "./variant-catalog";

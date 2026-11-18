@@ -1,0 +1,43 @@
+---
+/**
+ * How soon the owner can take a new job (availability in company.yaml), with
+ * a coral marker. Renders nothing without it.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  data: { availability },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const updated =
+  availability?.updated &&
+  `${text.availability.updated} ${availability.updated}`;
+---
+
+{availability && (
+  <p class:list={["flex items-baseline gap-3", className]}>
+    <span
+      class="inline-block size-2.5 shrink-0 translate-y-[-0.1em] rounded-full bg-accent ring-4 ring-accent/25"
+      aria-hidden="true"
+    ></span>
+    <span>
+      <strong class="font-semibold">{availability.note}</strong>
+      {updated && <span class="opacity-70"> {updated}</span>}
+    </span>
+  </p>
+)}

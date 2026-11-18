@@ -13,13 +13,13 @@ const text = await getText(Astro.currentLocale);
 {colorMode.toggle && (
   <button
     type="button"
-    class:list={["theme-toggle btn btn-square btn-ghost", className]}
+    class:list={["theme-toggle btn btn-circle btn-ghost btn-sm", className]}
     aria-label={text.switchToDark}
     data-label-dark={text.switchToDark}
     data-label-light={text.switchToLight}
   >
-    <Icon name="moon" size={20} class="mode-icon-moon" />
-    <Icon name="sun" size={20} class="mode-icon-sun" />
+    <Icon name="moon" size={18} class="mode-icon-moon" />
+    <Icon name="sun" size={18} class="mode-icon-sun" />
   </button>
 )}
 

@@ -1,2 +1,3 @@
-export { default as CtaEmergencySection } from "./cta-emergency-section.astro";
-export { default as CtaSplitSection } from "./cta-split-section.astro";
+export * from "./cta-component-props";
+export { default as CtaPlainSection } from "./cta-plain-section.astro";
+export { default as CtaTextCardSection } from "./cta-text-card-section.astro";

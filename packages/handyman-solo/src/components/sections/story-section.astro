@@ -1,0 +1,22 @@
+---
+/**
+ * Long text told in the owner's voice (the about page's story): paragraphs
+ * and `##` headings in the slot, set in the reading column. `signed` adds the
+ * owner's signature at the end.
+ */
+import { Signature } from "../ui";
+
+interface Props {
+  signed?: boolean;
+}
+const { signed = false } = Astro.props;
+---
+
+<section class="section pt-0">
+  <div class="wrap">
+    <div class="prose-letter text-xl leading-relaxed">
+      <slot />
+    </div>
+    {signed && <Signature class="mt-6" />}
+  </div>
+</section>

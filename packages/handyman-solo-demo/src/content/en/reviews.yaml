@@ -4,58 +4,58 @@
 # src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
 
 - id: r1
-  author: Dana P.
-  location: Clintonville
+  author: Marisol G.
+  location: Sam Hughes
   rating: 5
   source: Google
-  date: 2026-08-14
+  date: 2026-10-21
   service: Water heater
   featured: true
-  body: Our water heater died on a Sunday morning. Marcus was here by noon with a new tank on the truck and we had hot water by three. He showed us the price on his tablet before touching anything.
+  body: I texted Dana a photo of the puddle under our water heater on a Sunday night. She wrote back Monday at 7 with a price range, came Thursday with the new tank, and the number on the invoice was the number she’d given me. She also showed my teenager where the gas shut-off is, which no plumber has ever done for us.
 
 - id: r2
-  author: Ray & Elena S.
-  location: Dublin
+  author: Tom and Bea A.
+  location: Catalina Foothills
   rating: 5
   source: Google
-  date: 2026-07-02
-  service: Repipe
+  date: 2026-09-03
+  service: Leak repair
   featured: true
-  body: We dreaded the repipe. The crew covered every floor, cut fewer holes than I expected, and had the water back on every evening. Drywall patches were done before they left.
+  body: Two other companies wanted to repipe the whole house. Dana spent an hour finding the one bad joint behind the shower, fixed it through a hole the size of a paperback, and told us the rest of the pipes have years left in it. That honesty is why we’ll call her for everything now.
 
 - id: r3
-  author: Theo M.
-  location: Hilliard
+  author: Lupe R.
+  location: South Tucson
   rating: 5
-  source: Yelp
-  date: 2026-06-21
-  service: Drain cleaning
-  body: Kitchen sink backed up the night before Thanksgiving prep. They came same day, jetted the line, and showed me the camera footage of the grease they cleared.
+  source: Google
+  date: 2026-07-15
+  service: Drain clearing
+  featured: true
+  body: She knew my mom’s house from ten years ago, when she was still an apprentice. Cleared the kitchen line, put a camera down it so we could see the roots for ourselves, and didn’t push us into anything. Kind, quick and tidy.
 
 - id: r4
-  author: Priya K.
-  location: Westerville
+  author: Chris W.
+  location: Oro Valley
   rating: 5
   source: Google
-  date: 2026-05-30
-  service: Leak repair
-  body: Found a slab leak another company said would need a jackhammer. Fairwater located it to within a foot and rerouted the line through the attic instead.
+  date: 2026-05-28
+  service: Water softener
+  body: Our softener hadn’t used salt in a year. Dana fixed it for a fraction of a new one and taught me how to check it myself.
 
 - id: r5
-  author: Gloria H.
-  location: Upper Arlington
+  author: Andrea N.
+  location: Jefferson Park
   rating: 5
-  source: Angi
-  date: 2026-04-11
-  service: Sewer line
-  featured: true
-  body: They ran a camera, let me watch the footage, and said the line could be lined instead of dug up. Saved us thousands and the yard.
+  source: Yelp
+  date: 2026-03-12
+  service: Backflow test
+  body: Test done, results filed with the city and in my inbox before lunch. Booked my neighbor the same morning.
 
 - id: r6
-  author: Ben O.
-  location: Grove City
-  rating: 4
+  author: Sam K.
+  location: Midtown
+  rating: 5
   source: Google
-  date: 2026-03-08
-  service: Toilet repair
-  body: Arrived at the end of the window rather than the start, but called ahead and the repair was quick and fairly priced.
+  date: 2026-01-30
+  service: Gas line
+  body: Ran a gas line out to the patio for our grill, handled the permit, met the inspector. Clear about the price from the first text.

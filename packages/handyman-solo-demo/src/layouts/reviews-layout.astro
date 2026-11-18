@@ -4,7 +4,7 @@ import {
   getText,
   PageHeader,
   ReviewButton,
-  ReviewsGridSection,
+  ReviewsListSection,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-handyman-solo/server";
 
@@ -30,6 +30,6 @@ const text = await getText(locale);
   >
     <ReviewButton />
   </PageHeader>
-  <ReviewsGridSection title={props.sectionTitle} />
+  <ReviewsListSection title={props.sectionTitle} intro="" />
   <CtaSection />
 </Layout>

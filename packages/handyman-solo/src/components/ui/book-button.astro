@@ -13,7 +13,7 @@ interface Props {
   class?: string;
   label?: string;
 }
-const { class: className = "btn-secondary", label } = Astro.props;
+const { class: className = "btn-outline", label } = Astro.props;
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
   locale,

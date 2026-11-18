@@ -13,6 +13,7 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
     singletonEntryIds.company,
   );
   const { rating, reviewCount, reviewSource } = company.stats ?? {};
+  const { owner } = company;
   return {
     name: company.name,
     city: company.contact.address?.city ?? "",
@@ -24,8 +25,8 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
     rating: rating?.toLocaleString(locale) ?? "",
     reviewCount: reviewCount?.toLocaleString(locale) ?? "",
     reviewSource: reviewSource ?? "",
-    affiliations: company.affiliations?.join(", ") ?? "",
-    membershipName: company.membership?.name ?? "",
+    ownerName: owner?.name ?? "",
+    firstName: owner ? (owner.firstName ?? owner.name.split(" ")[0]) : "",
   };
 }
 
@@ -38,7 +39,7 @@ export interface CompanyFacts {
   rating: string;
   reviewCount: string;
   reviewSource: string;
-  /** Comma-separated. */
-  affiliations: string;
-  membershipName: string;
+  ownerName: string;
+  /** What the site calls the owner, e.g. "Dana". */
+  firstName: string;
 }

@@ -4,92 +4,72 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-solo.
 
-name: Fairwater Plumbing
-legalName: Fairwater Plumbing Co.
-tagline: Family-run plumbers serving Columbus since 1987
-description: Licensed Columbus plumbers for leaks, drains, water heaters and repipes. Upfront pricing, same-day service and 24/7 emergency calls.
-founded: 1987
+name: Dana Reyes Plumbing
+legalName: Dana Reyes Plumbing LLC
+tagline: A licensed plumber in Tucson who works alone
+description: Dana Reyes is a licensed Tucson plumber who works alone. Leaks, drains, water heaters, softeners and backflow tests, with typical prices up front. Text first.
+founded: 2017
 businessType: Plumber
 logo:
-  text: Fairwater
-  mark: FW
+  text: Dana Reyes
+  mark: DR
+
+owner:
+  name: Dana Reyes
+  role: Licensed plumber, and the only one here
+  # portrait: /images/dana.jpg
+  bio: I grew up in Barrio Viejo, apprenticed with a commercial outfit on the south side, and went out on my own in 2017 because I wanted to be the one who explains the job to you. I still am. Every call, quote and repair is mine.
+  credentials:
+    - Arizona ROC licensed plumbing contractor, CR-37
+    - Journeyman plumber since 2011
+    - Certified backflow assembly tester (Tucson Water list)
+    - Factory training for Rinnai and Navien tankless heaters
+  signature: Dana
+
+availability:
+  note: I’m booking about 4 days out.
+  updated: Nov 14
 
 contact:
-  phone: (614) 555-0142
-  phoneHref: tel:+16145550142
-  sms: sms:+16145550142
-  email: service@fairwaterplumbing.example
-  # whatsapp: https://wa.me/16145550142
+  phone: (520) 555-0147
+  phoneHref: tel:+15205550147
+  sms: sms:+15205550147
+  email: dana@danareyesplumbing.example
   address:
-    street: 2180 Harmon Ave
-    city: Columbus
-    region: OH
-    postalCode: "43223"
+    city: Tucson
+    region: AZ
+    postalCode: "85719"
     country: US
   # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Columbus,+OH&output=embed
+  mapEmbed: https://www.google.com/maps?q=Tucson,+AZ&output=embed
 
 hours:
-  - days: Mon–Fri
-    time: 7am–7pm
-  - days: Sat
-    time: 8am–4pm
-  - days: Sun
-    time: Emergency calls only
-
-emergency:
-  enabled: true
-  label: 24/7 emergency service
-  note: A licensed plumber answers the phone, day or night.
+  - days: Mon–Thu
+    time: 7am–4pm
+  - days: Fri
+    time: 7am–noon
+  - days: Sat–Sun
+    time: Off. I read texts Monday morning.
 
 credentials:
-  license: "OH Lic. #PL.48213"
-  insured: Fully insured, $2M liability
+  license: "AZ ROC #312845"
+  insured: Insured, $1M general liability
   bonded: true
 
 stats:
-  rating: 4.9
-  reviewCount: 1840
+  rating: 5
+  reviewCount: 214
   reviewSource: Google
-  jobsCompleted: 62,000+
-  technicians: 34
 
 guarantees:
-  - title: Price before we start
-    body: You approve a written, flat-rate price before any work begins. No hourly meter.
-  - title: 2-year workmanship warranty
-    body: If our repair fails within two years, we come back and fix it free.
-  - title: On-time or $50 off
-    body: We give you a two-hour window and call when we’re on the way.
-  - title: Clean-home promise
-    body: Shoe covers, drop cloths, and we haul away the old parts.
-
-affiliations:
-  - BBB A+
-  - Angi Super Service
-  - PHCC Member
-  - Google Guaranteed
-
-financing:
-  enabled: true
-  headline: Financing from 0% APR
-  body: Spread the cost of a water heater, repipe or sewer line over 12–60 months. Approval in minutes, no impact on your credit score to check.
-
-membership:
-  enabled: true
-  name: Fairwater Care Club
-  price: $14.95/mo
-  perks:
-    - Annual whole-home plumbing inspection
-    - Water heater flush every year
-    - 15% off all repairs
-    - Priority scheduling, no overtime fees
-    - Waived service call fee
-
-# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
-# booking:
-#   url: https://…
+  - title: A firm price before I start
+    body: I text or write it down for you. Once you say yes, it doesn’t change, even if the job takes me longer.
+  - title: My work is covered for a year
+    body: If something I fixed fails in the first twelve months, I come back and fix it again at no charge.
+  - title: I leave it cleaner than I found it
+    body: Drop cloth down, shoes covered, old parts gone with me.
+  - title: I’ll tell you when you don’t need me
+    body: If it’s a five-minute fix you can do yourself, I’ll walk you through it over text.
 
 social:
-  facebook: https://facebook.com/
   google: https://g.page/

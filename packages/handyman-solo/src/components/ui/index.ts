@@ -1,3 +1,4 @@
+export { default as AvailabilityNote } from "./availability-note.astro";
 export { default as BookButton } from "./book-button.astro";
 export { default as Breadcrumbs } from "./breadcrumbs.astro";
 export { default as CallButton } from "./call-button.astro";
@@ -7,5 +8,7 @@ export { default as Logo } from "./logo.astro";
 export { default as Photo } from "./photo.astro";
 export { default as ReviewButton } from "./review-button.astro";
 export { default as SectionHeading } from "./section-heading.astro";
+export { default as Signature } from "./signature.astro";
 export { default as Stars } from "./stars.astro";
+export { default as TextButton } from "./text-button.astro";
 export { default as ThemeToggle } from "./theme-toggle.astro";

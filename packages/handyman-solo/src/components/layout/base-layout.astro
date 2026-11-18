@@ -5,8 +5,8 @@
  * `footer` slots with the variants picked in src/config/variants.ts.
  *
  * Expects the client's layout to import its global.css (which imports the
- * library's styles and a theme), and the brand font registered as
- * `--font-brand` (the handymanSolo() integration does this).
+ * library's styles and a theme), and the fonts registered as `--font-brand`
+ * and `--font-script` (the handymanSolo() integration does this).
  */
 import {
   colorMode,
@@ -68,6 +68,7 @@ const localBusiness = {
       ? { "@type": "AggregateRating", ratingValue: rating, reviewCount }
       : undefined,
   openingHours: company.emergency?.enabled ? "Mo-Su 00:00-23:59" : undefined,
+  founder: company.owner && { "@type": "Person", name: company.owner.name },
   sameAs: Object.values(company.social ?? {}).filter(Boolean),
 };
 ---
@@ -89,6 +90,7 @@ const localBusiness = {
     <meta property="og:url" content={canonical} />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-brand" preload />
+    <Font cssVariable="--font-script" />
     <script
       type="application/ld+json"
       set:html={JSON.stringify(localBusiness)}

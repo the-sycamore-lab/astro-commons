@@ -4,7 +4,7 @@
  *   integrations: [handymanSolo()]
  *
  * It adds Tailwind, MDX (for the src/pages/ files of [slug] routes), the sitemap
- * (without the quote form's /thanks page) and the brand font. It also installs
+ * (without the quote form's /thanks page) and the brand fonts. It also installs
  * the color mode config, the dev variant switcher and the Web3Forms env
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
@@ -37,7 +37,7 @@ export function handymanSolo(
           // would repeat every locale.
           ...(config.i18n ? {} : { i18n: englishOnly }),
           vite: { plugins: [tailwindcss()] },
-          fonts: [brandFont],
+          fonts: [brandFont, signatureFont],
           integrations: [
             mdx(),
             sitemap({
@@ -76,21 +76,36 @@ export * from "@sycamore-lab/astro-component-variation/integration";
 export * from "@sycamore-lab/astro-i18n/integration";
 export * from "@sycamore-lab/astro-web3-forms/integration";
 
-/**
- * One family, two voices: condensed widths for headlines (van-door lettering),
- * normal width for body copy.
- */
-const brandFont: NonNullable<
+type FontFamily = NonNullable<
   AstroUserConfig<
     never,
     never,
     [ReturnType<typeof fontProviders.google>]
   >["fonts"]
->[0] = {
+>[0];
+
+/**
+ * Bricolage Grotesque for everything: its optical-size axis gives headlines a
+ * tighter, more personal cut than the body copy, and the themes pick a width.
+ */
+const brandFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Archivo",
-  weights: ["100 900"],
-  styles: ["normal", "italic"],
-  options: { experimental: { variableAxis: { wdth: [["62", "125"]] } } },
+  name: "Bricolage Grotesque",
+  weights: ["200 800"],
+  styles: ["normal"],
+  options: {
+    experimental: {
+      variableAxis: { opsz: [["12", "96"]], wdth: [["75", "100"]] },
+    },
+  },
   cssVariable: "--font-brand",
+};
+
+/** Caveat, only for the owner's handwritten signature. */
+const signatureFont: FontFamily = {
+  provider: fontProviders.google(),
+  name: "Caveat",
+  weights: ["400 700"],
+  styles: ["normal"],
+  cssVariable: "--font-script",
 };

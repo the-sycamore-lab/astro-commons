@@ -10,10 +10,18 @@ interface Props {
   src?: string;
   alt: string;
   class?: string;
-  /** Describes the shot for the placeholder, e.g. "Technician at a customer's door" */
+  /** Describes the shot for the placeholder, e.g. "Portrait in the work van's doorway" */
   brief?: string;
+  /** Leave the placeholder's caption out, for slots too small to hold it. */
+  noCaption?: boolean;
 }
-const { src, alt, class: className = "", brief } = Astro.props;
+const {
+  src,
+  alt,
+  class: className = "",
+  brief,
+  noCaption = false,
+} = Astro.props;
 const text = await getText(Astro.currentLocale);
 const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
 ---
@@ -31,31 +39,24 @@ const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
     role="img"
     aria-label={alt}
     class:list={[
-      "photo-slot relative flex items-end overflow-hidden bg-base-300 text-base-content/60",
+      "photo-slot relative flex items-end overflow-hidden bg-secondary text-secondary-content",
       className,
     ]}
   >
-    <svg class="absolute inset-0 size-full opacity-40" aria-hidden="true">
-      <defs>
-        <pattern
-          id="pipe-grid"
-          width="48"
-          height="48"
-          patternUnits="userSpaceOnUse"
-        >
-          <path
-            d="M0 24h48M24 0v48"
-            stroke="currentColor"
-            stroke-width="1"
-            fill="none"
-          />
-          <circle cx="24" cy="24" r="4" fill="none" stroke="currentColor" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#pipe-grid)" />
-    </svg>
-    <span class="relative m-3 rounded-field bg-base-100/85 px-2.5 py-1 text-xs">
-      {caption}
-    </span>
+    {!noCaption && (
+      <span class="relative m-4 max-w-[85%] text-sm leading-snug">
+        {caption}
+      </span>
+    )}
   </div>
 )}
+
+<style>
+  .photo-slot {
+    background-image: repeating-linear-gradient(
+      -35deg,
+      transparent 0 14px,
+      color-mix(in oklab, currentColor 10%, transparent) 14px 15px
+    );
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+/**
+ * Reviews variant: a few long reviews set large, one after another, each
+ * signed with the reviewer's name and neighborhood. The default; pass
+ * `featuredOnly` or a `limit` to keep it to two or three.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listReviews } from "../../content/server";
+import { SectionHeading } from "../ui";
+import type { ReviewsComponentProps } from "./reviews-component-props";
+
+type Props = ReviewsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.reviews.title,
+  intro = text.reviews.summary,
+  ...query
+} = Astro.props;
+const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
+const reviews = (await listReviews(query, locale)).map((review) => ({
+  ...review.data,
+  signedBy: [
+    `${review.data.author}, ${review.data.location}.`,
+    review.data.service,
+  ]
+    .filter(Boolean)
+    .join(" "),
+}));
+const hasReviews = reviews.length > 0;
+// The rating summary is "" when company.yaml has no rating.
+const summary = intro || undefined;
+const showReadMore = Boolean(query.featuredOnly || query.limit);
+---
+
+{hasReviews && (
+  <section class="bg-base-200 section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={summary} />
+      <div class="space-y-16">
+        {reviews.map((review) => (
+          <figure>
+            <span
+              class="block font-display text-7xl leading-none text-accent"
+              aria-hidden="true"
+            >
+              “
+            </span>
+            <blockquote class="-mt-4 text-2xl leading-snug sm:text-[1.75rem]">
+              {review.body}
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-4 text-base-content/75">
+              <span
+                class="h-0.5 w-8 shrink-0 bg-accent"
+                aria-hidden="true"
+              ></span>
+              {review.signedBy}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      {showReadMore && (
+        <p class="mt-14">
+          <a href={reviewsHref} class="link font-semibold link-primary">
+            {text.reviews.readMore}
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

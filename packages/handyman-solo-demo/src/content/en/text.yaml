@@ -1,42 +1,20 @@
 # yaml-language-server: $schema=../../../.astro/collections/text.schema.json
 #
 # Wording that depends on the trade, and any change to the interface wording
-# (labels, buttons, headings). Every key has a trade-neutral default and can be
-# left out. The wording is used as written. Field docs:
-# src/content/text-schema.ts in @sycamore-lab/astro-handyman-solo.
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-solo.
 hero:
-  form:
-    title: Plumbing done right, priced up front, finished today.
-    requestTitle: Request a plumber
-  livery:
-    title: Leak, clog or no hot water? A licensed plumber can be at your door today.
-  picker:
-    title: Tell us what’s wrong. We’ll send the right plumber.
-    photoAlt: Fairwater Plumbing plumber at a customer’s front door
-cta:
-  emergency:
-    title: Water where it shouldn’t be? Call now.
-  split:
-    emergencyBody: Burst pipe, sewage backup or no water at all.
-    bookBody: Pick a time that suits you. We’ll confirm by text and send a photo of your plumber before they arrive.
-staff: licensed plumbers
-areas:
-  title: Plumbers across Columbus and nearby
-guarantees:
-  intro: Every job, every plumber. If we don’t keep one of these, tell us and we’ll make it right.
-  photoAlt: Plumber laying a drop cloth before starting work
-  photoBrief: Plumber in shoe covers laying a drop cloth in a kitchen
-membership:
-  body: Catch small problems before they turn into a flooded basement. One yearly visit, and you skip the line whenever something goes wrong.
-process:
-  steps:
-    - title: Call or book online
-      body: A real person answers. We give you a two-hour arrival window.
-    - title: We text when we’re on the way
-      body: With your plumber’s name and photo, so you know who’s at the door.
-    - title: You approve the price
-      body: Your plumber diagnoses the problem and shows you options with flat-rate prices.
-    - title: Fixed, cleaned up, guaranteed
-      body: We test the repair, clean up, and back it with a two-year warranty.
+  intro: I’m a licensed plumber in Tucson, and I work alone. The person who answers your text is the person who shows up, fixes the leak and sweeps up after.
+  photoBrief: Dana outdoors by the work truck, head and shoulders, late-afternoon light
 services:
-  categoriesTitle: Plumbing services
+  title: What I fix, and what it usually costs
+  detail:
+    textAboutBody: Send a photo of the leak, the drain or the label on your water heater, and I’ll tell you whether it’s something I can fix, and roughly what it’ll cost.
+cta:
+  textCard:
+    example: Hi Dana, our water heater is leaking from the bottom. It’s a 50-gallon gas, about 12 years old. Photo attached.
+areas:
+  intro: I stay within about 25 minutes of central Tucson, so you aren’t paying for my drive time. If you’re just outside, text me anyway.
+form:
+  callback: I reply within a few hours, Monday to Friday. If water is coming through the ceiling, shut off the main and call (520) 555-0147.

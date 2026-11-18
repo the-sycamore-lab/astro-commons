@@ -1,4 +1,5 @@
 ---
+/** The business name set as a wordmark (logo.text in company.yaml), linking home. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -7,11 +8,11 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
+
 interface Props {
   class?: string;
-  inverse?: boolean;
 }
-const { class: className = "", inverse = false } = Astro.props;
+const { class: className = "" } = Astro.props;
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
   locale,
@@ -19,26 +20,21 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const homeLabel = text.logoHome;
 const homeHref = getRelativeLocaleUrl(locale, "/");
-const markColors = inverse
-  ? "bg-secondary text-secondary-content"
-  : "bg-primary text-primary-content";
 ---
 
 <a
   href={homeHref}
-  class:list={["inline-flex items-center gap-2.5", className]}
-  aria-label={homeLabel}
+  class:list={[
+    "group inline-flex items-baseline gap-1 font-display text-2xl leading-none",
+    className,
+  ]}
+  aria-label={text.logoHome}
 >
-  <span
-    class:list={[
-      "grid size-10 place-items-center rounded-field font-display text-lg",
-      markColors,
-    ]}
-    aria-hidden="true"
-  >
-    {company.logo.mark}
+  <span class="decoration-accent decoration-2 underline-offset-[0.3em] group-hover:underline">
+    {company.logo.text}
   </span>
-  <span class="font-display text-2xl leading-none">{company.logo.text}</span>
+  <span class="text-accent" aria-hidden="true">
+    .
+  </span>
 </a>

@@ -1,0 +1,49 @@
+---
+/**
+ * Footer variant: one quiet line with the name, phone, license and privacy
+ * link. For a site whose last section already says everything.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Logo } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const license = company.credentials?.license;
+const year = new Date().getFullYear();
+const copyright = `© ${year} ${company.legalName ?? company.name}`;
+const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
+---
+
+<footer class="mt-16 border-t border-base-300">
+  <div class="wrap-wide flex flex-col gap-4 py-10 text-sm md:flex-row md:items-center md:justify-between">
+    <Logo class="text-xl" />
+    <nav aria-label={text.nav.footer}>
+      <ul class="flex flex-wrap gap-x-5 gap-y-1 text-base-content/75">
+        <li>
+          <a href={company.contact.phoneHref} class="link link-hover">
+            {company.contact.phone}
+          </a>
+        </li>
+        {license && <li>{license}</li>}
+        <li>
+          <a href={privacyHref} class="link link-hover">
+            {text.footer.privacy}
+          </a>
+        </li>
+        <li>{copyright}</li>
+      </ul>
+    </nav>
+  </div>
+</footer>

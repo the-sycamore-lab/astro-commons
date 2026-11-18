@@ -13,7 +13,7 @@ interface Props {
   /** Visible label. Defaults to the phone number itself. */
   label?: string;
 }
-const { class: className = "btn-primary", label } = Astro.props;
+const { class: className = "btn-outline", label } = Astro.props;
 const locale = Astro.currentLocale!;
 const {
   data: { contact },

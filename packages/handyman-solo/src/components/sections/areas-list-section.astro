@@ -1,5 +1,8 @@
 ---
-/** Service-area list with optional map. */
+/**
+ * Where the owner works: the areas in areas.yaml as a flowing list of links,
+ * the primary one first, with the map from contact.mapEmbed when `showMap`.
+ */
 import {
   destructureLocalizedId,
   getLocalizedCollection,
@@ -12,10 +15,11 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { Icon, SectionHeading } from "../ui";
+import { SectionHeading } from "../ui";
 
 interface Props {
   title?: string;
+  intro?: string;
   showMap?: boolean;
 }
 
@@ -26,44 +30,48 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const { title = text.areas.title, showMap: showMapProp = true } = Astro.props;
+const {
+  title = text.areas.title,
+  intro = text.areas.intro,
+  showMap: showMapProp = true,
+} = Astro.props;
 const showMap = showMapProp && !!company.contact.mapEmbed;
 const mapTitle = text.areas.mapTitle;
-const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
-  (area) => ({
+const areas = (await getLocalizedCollection(locale, collectionIds.areas))
+  .sort((a, b) => Number(b.data.primary) - Number(a.data.primary))
+  .map((area) => ({
     name: area.data.name,
     href: getRelativeLocaleUrl(
       locale,
       `/service-areas/${destructureLocalizedId(area.id).id}`,
     ),
-  }),
-);
+  }));
+const hasAreas = areas.length > 0;
 ---
 
-<section class="section">
-  <div class:list={["wrap grid gap-10", showMap && "lg:grid-cols-2"]}>
-    <div>
-      <SectionHeading title={title} intro={text.areas.intro} />
-      <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+{hasAreas && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="flex flex-wrap gap-x-7 gap-y-3 text-xl">
         {areas.map((area) => (
           <li>
             <a
               href={area.href}
-              class="flex items-center gap-2 hover:text-primary hover:underline"
+              class="underline decoration-base-content/30 decoration-1 underline-offset-[0.3em] hover:decoration-accent hover:decoration-2"
             >
-              <Icon name="pin" size={18} class="shrink-0 text-primary" />
               {area.name}
             </a>
           </li>
         ))}
       </ul>
+      {showMap && <iframe
+        title={mapTitle}
+        src={company.contact.mapEmbed}
+        class="mt-12 h-80 w-full rounded-box border border-base-300"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>}
     </div>
-    {showMap && <iframe
-      title={mapTitle}
-      src={company.contact.mapEmbed}
-      class="min-h-80 w-full rounded-box border border-base-300"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-    ></iframe>}
-  </div>
-</section>
+  </section>
+)}

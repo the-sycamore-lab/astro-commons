@@ -16,6 +16,7 @@ import type { CollectionEntry } from "astro:content";
 import { collectionIds } from "./collection-ids";
 import type { LocalePack } from "./packs";
 import { getPack } from "./packs";
+import type { Company } from "./schemas";
 import { singletonEntryIds } from "./singleton-entry-ids";
 
 /** The locale's text.yaml over the library's pack for that locale. */
@@ -65,6 +66,30 @@ export async function getCompanyAddressLines(
       .join(", "),
   ].filter(Boolean) as string[];
 }
+
+/**
+ * The owner from company.yaml with `firstName` filled in from their name, or
+ * undefined when the site doesn't name one.
+ */
+export async function getOwner(
+  locale: string = defaultLocale,
+): Promise<Owner | undefined> {
+  const owner = (
+    await getLocalizedEntry(
+      locale,
+      collectionIds.company,
+      singletonEntryIds.company,
+    )
+  )?.data.owner;
+  return (
+    owner && {
+      ...owner,
+      firstName: owner.firstName ?? owner.name.split(" ")[0],
+    }
+  );
+}
+
+export type Owner = NonNullable<Company["owner"]> & { firstName: string };
 
 export async function listServices(
   { featuredOnly = false, limit }: ServicesQuery = {},

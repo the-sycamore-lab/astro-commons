@@ -1,6 +1,9 @@
 ---
-/** Header block for inner pages: breadcrumb, H1, intro, call button. */
-import { Breadcrumbs, CallButton } from "../ui";
+/**
+ * Header block for inner pages: breadcrumb, H1 and intro in the reading
+ * column. Anything in the slot (a button or two) goes under the intro.
+ */
+import { Breadcrumbs } from "../ui";
 
 interface Props {
   title: string;
@@ -8,18 +11,18 @@ interface Props {
   crumbs?: { label: string; href?: string }[];
 }
 const { title, intro, crumbs = [{ label: title }] } = Astro.props;
+const hasActions = Astro.slots.has("default");
 ---
 
-<section class="border-b border-base-300 bg-base-200">
-  <div class="wrap py-10 sm:py-14">
-    <Breadcrumbs items={crumbs} />
-    <h1 class="mt-3 max-w-4xl font-display text-5xl sm:text-6xl">{title}</h1>
-    {intro && (
-      <p class="mt-4 max-w-2xl text-lg text-base-content/75">{intro}</p>
-    )}
-    <div class="mt-6 flex flex-wrap gap-3">
-      <CallButton />
+<section class="wrap pt-6 pb-12 sm:pt-12 sm:pb-16">
+  <Breadcrumbs items={crumbs} />
+  <h1 class="mt-6 font-display text-5xl sm:text-6xl">{title}</h1>
+  {intro && (
+    <p class="mt-5 text-xl leading-relaxed text-base-content/75">{intro}</p>
+  )}
+  {hasActions && (
+    <div class="mt-8 flex flex-wrap gap-3">
       <slot />
     </div>
-  </div>
+  )}
 </section>

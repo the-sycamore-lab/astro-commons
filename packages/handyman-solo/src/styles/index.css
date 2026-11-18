@@ -11,41 +11,74 @@
 
 /*
  * Colors come from one of ./themes/*.css, imported after this file. Each theme
- * also sets a headline voice (--display-*) for one variable font with a width
- * axis (Archivo by default), registered as `--font-brand` by the handymanSolo()
- * integration.
+ * also sets a headline voice (--display-*) for Bricolage Grotesque, a variable
+ * font with weight, width and optical-size axes, registered as `--font-brand`
+ * by the handymanSolo() integration. `--font-hand` (Caveat) is only for the
+ * owner's signature.
  */
 @theme {
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-script), "Segoe Print", "Bradley Hand", cursive;
 }
 
 @utility font-display {
   font-family: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
   font-stretch: var(--display-stretch, 100%);
-  font-weight: var(--display-weight, 800);
-  letter-spacing: var(--display-tracking, -0.01em);
-  line-height: var(--display-leading, 1);
+  font-weight: var(--display-weight, 700);
+  letter-spacing: var(--display-tracking, -0.02em);
+  line-height: var(--display-leading, 1.05);
+  font-optical-sizing: auto;
   text-wrap: balance;
 }
 
-/* Section rhythm: one place to control vertical spacing between page sections */
-@utility section {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+/* A signature or a line written by hand. */
+@utility font-hand {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.1;
 }
+
+/*
+ * Section rhythm: one place to control vertical spacing between page sections.
+ * Generous on purpose: the theme reads like a letter, one thing at a time.
+ */
+@utility section {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+/* The reading column most sections sit in. */
 @utility wrap {
   width: 100%;
-  max-width: 76rem;
+  max-width: 44rem;
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: 1.25rem;
   @media (width >= 40rem) {
-    padding-inline: 1.5rem;
+    padding-inline: 2rem;
   }
+}
+
+/* Wider frame for the header, footer and the hero, which hold two things side by side. */
+@utility wrap-wide {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Arch-topped frame for the owner's portrait. */
+@utility arch {
+  border-radius: 999px 999px var(--radius-box) var(--radius-box);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    font-stretch: 100%;
+    font-size: 106.25%;
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
   }
@@ -57,34 +90,50 @@
   body {
     background: var(--color-base-100);
     color: var(--color-base-content);
-    line-height: 1.6;
+    line-height: 1.65;
   }
   :focus-visible {
-    outline: 3px solid var(--color-primary);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-base-content);
+    outline-offset: 3px;
   }
-  .prose-trade h2 {
+  .prose-letter h2 {
     font-family: var(--font-brand);
     font-stretch: var(--display-stretch);
     font-weight: var(--display-weight);
-    font-size: 1.5rem;
+    letter-spacing: var(--display-tracking);
+    font-size: 1.6rem;
     line-height: 1.15;
-    margin-top: 2.25rem;
+    margin-top: 3rem;
     margin-bottom: 0.75rem;
   }
-  .prose-trade p {
-    margin-bottom: 1rem;
-    max-width: 68ch;
+  .prose-letter h2:first-child {
+    margin-top: 0;
   }
-  .prose-trade ul {
-    list-style: disc;
-    padding-left: 1.25rem;
-    margin-bottom: 1rem;
+  .prose-letter p {
+    margin-bottom: 1.15rem;
   }
-  .prose-trade li {
-    margin-bottom: 0.35rem;
+  .prose-letter ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1.15rem;
   }
-  .prose-trade a {
+  .prose-letter li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .prose-letter li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.72em;
+    width: 0.6rem;
+    height: 2px;
+    background: var(--color-accent);
+  }
+  .prose-letter a {
+    color: var(--color-primary);
     text-decoration-line: underline;
+    text-underline-offset: 0.2em;
   }
 }

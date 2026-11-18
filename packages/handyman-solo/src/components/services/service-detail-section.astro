@@ -1,5 +1,8 @@
 ---
-/** Body of a service page: photo, warning signs, write-up, related services, and a sticky booking card. */
+/**
+ * Body of a service page, in one column: the typical price, when to call,
+ * a photo, the write-up, a "text me about this" card and related services.
+ */
 import {
   destructureLocalizedId,
   getLocalizedCollection,
@@ -14,8 +17,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { QuoteForm } from "../forms";
-import { Icon, Photo } from "../ui";
+import { CallButton, Photo, TextButton } from "../ui";
 
 interface Props {
   service: CollectionEntry<typeof collectionIds.services>;
@@ -31,10 +33,14 @@ const text = await getText(locale);
 const { Content } = await render(service);
 const details = service.data;
 const related = (await getLocalizedCollection(locale, collectionIds.services))
-  .filter(
-    (other) =>
-      other.data.category === details.category && other.id !== service.id,
+  .filter((other) => other.id !== service.id)
+  .sort(
+    (a, b) =>
+      Number(b.data.category === details.category) -
+        Number(a.data.category === details.category) ||
+      a.data.order - b.data.order,
   )
+  .slice(0, 4)
   .map((other) => ({
     href: getRelativeLocaleUrl(
       locale,
@@ -43,75 +49,69 @@ const related = (await getLocalizedCollection(locale, collectionIds.services))
     title: other.data.title,
   }));
 const photoBrief = `${details.title} ${text.services.detail.photoBrief}`;
+const priceLabel = details.priceRange ?? text.services.priceOnSite;
 const hasSigns = details.signs.length > 0;
 const hasRelated = related.length > 0;
-const showEmergency = details.emergency && company.emergency?.enabled;
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
+const emergencyNote = details.emergency && emergency?.note;
 ---
 
-<div class="wrap grid gap-12 py-14 lg:grid-cols-[1.5fr_1fr]">
-  <article>
-    <Photo
-      src={details.image}
-      alt={details.title}
-      brief={photoBrief}
-      class="mb-10 aspect-video w-full rounded-box"
-    />
-    {hasSigns && (
-      <section class="mb-10 rounded-box border-l-4 border-accent bg-base-200 p-6">
-        <h2 class="font-display text-2xl">{text.services.detail.signs}</h2>
-        <ul class="mt-4 space-y-2">
-          {details.signs.map((sign) => (
-            <li class="flex gap-3">
-              <Icon
-                name="alert"
-                size={20}
-                class="mt-0.5 shrink-0 text-accent"
-              />
-              {sign}
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-    <div class="prose-trade text-lg">
-      <Content />
-    </div>
-    {hasRelated && (
-      <section class="mt-12">
-        <h2 class="font-display text-2xl">{text.services.detail.related}</h2>
-        <ul class="mt-4 flex flex-wrap gap-2">
-          {related.map((relatedService) => (
-            <li>
-              <a href={relatedService.href} class="btn btn-outline btn-sm">
-                {relatedService.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-  </article>
-  <aside class="lg:sticky lg:top-24 lg:self-start">
-    <div class="rounded-box border border-base-300 p-6">
-      {details.priceFrom && (
-        <p class="text-base-content/70">
-          {text.services.priceStartingAt}{" "}
-          <strong class="block font-display text-4xl text-base-content">
-            {details.priceFrom}
-          </strong>
-        </p>
-      )}
-      {showEmergency && (
-        <p class="mt-3 flex items-center gap-2 font-semibold text-accent">
-          <Icon name="clock" size={18} /> {text.services.detail.available247}
-        </p>
-      )}
-      <div class="divider"></div>
-      <QuoteForm
-        compact
-        id="service-request"
-        title={text.services.detail.book}
-      />
+<div class="wrap pb-8">
+  <div class="grid gap-6 border-y border-base-content/20 py-6 sm:grid-cols-2 sm:items-end">
+    <dl>
+      <dt class="text-sm text-base-content/70">{text.services.detail.price}</dt>
+      <dd class="mt-1 font-display text-4xl tabular-nums">{priceLabel}</dd>
+    </dl>
+    <p class="text-base-content/75">{text.services.note}</p>
+  </div>
+  {hasSigns && (
+    <section class="mt-14">
+      <h2 class="font-display text-2xl sm:text-3xl">
+        {text.services.detail.signs}
+      </h2>
+      <ul class="mt-5 space-y-3 text-lg">
+        {details.signs.map((sign) => (
+          <li class="flex gap-4">
+            <span
+              class="mt-[0.7em] h-0.5 w-4 shrink-0 bg-accent"
+              aria-hidden="true"
+            ></span>
+            {sign}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <Photo
+    src={details.image}
+    alt={details.title}
+    brief={photoBrief}
+    class="mt-14 aspect-3/2 w-full rounded-box"
+  />
+  <div class="prose-letter mt-14 text-lg">
+    <Content />
+  </div>
+  <aside class="mt-14 rounded-box bg-secondary p-7 text-secondary-content sm:p-10">
+    <h2 class="font-display text-3xl">{text.services.detail.textAbout}</h2>
+    <p class="mt-3 text-lg">{text.services.detail.textAboutBody}</p>
+    {emergencyNote && <p class="mt-3 font-semibold">{emergencyNote}</p>}
+    <div class="mt-6 flex flex-wrap gap-3">
+      <TextButton />
+      <CallButton class="btn-ghost" />
     </div>
   </aside>
+  {hasRelated && (
+    <section class="mt-14">
+      <h2 class="font-display text-2xl">{text.services.detail.related}</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-lg">
+        {related.map((relatedService) => (
+          <li>
+            <a href={relatedService.href} class="link link-primary">
+              {relatedService.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </div>

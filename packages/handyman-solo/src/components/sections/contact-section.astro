@@ -1,5 +1,9 @@
 ---
-/** Contact page body: full request form beside phone, hours, address and map. */
+/**
+ * Contact page body, in one column: the ways to reach the owner in the order
+ * they prefer (text, call, email), the availability note, hours and base,
+ * the map, then the request form for people who'd rather write it down.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -9,7 +13,7 @@ import {
   singletonEntryIds,
 } from "../../content/server";
 import { QuoteForm } from "../forms";
-import { Icon } from "../ui";
+import { AvailabilityNote, CallButton, TextButton } from "../ui";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
@@ -21,54 +25,79 @@ const addressLines = await getCompanyAddressLines(locale);
 const text = await getText(locale);
 const { contact } = company;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
-const emergencyNote = emergency && `${emergency.label}. ${emergency.note}`;
 const hours = company.hours ?? [];
-const showTextUs = Boolean(contact.sms);
 const hasHours = hours.length > 0;
 const hasAddress = addressLines.length > 0;
 const emailHref = `mailto:${contact.email}`;
 const mapTitle = text.contact.mapTitle;
+const methods: ContactMethod[] = [
+  ...(contact.sms
+    ? [
+        {
+          label: text.contact.textTitle,
+          body: text.contact.textBody,
+          kind: "text" as const,
+        },
+      ]
+    : []),
+  {
+    label: text.contact.callTitle,
+    body: emergency ? emergency.note : text.contact.callBody,
+    kind: "call",
+  },
+  {
+    label: text.contact.emailTitle,
+    body: text.contact.emailBody,
+    kind: "email",
+  },
+];
+
+interface ContactMethod {
+  label: string;
+  body: string;
+  kind: "text" | "call" | "email";
+}
 ---
 
-<div class="wrap grid gap-12 py-14 lg:grid-cols-[1.4fr_1fr]">
-  <div class="rounded-box border border-base-300 p-6 sm:p-8">
-    <QuoteForm title={text.requestService} />
-  </div>
-  <aside class="space-y-8">
-    <div>
-      <h2 class="font-display text-2xl">{text.contact.callOrText}</h2>
-      <a
-        href={contact.phoneHref}
-        class="mt-2 block font-display text-4xl text-primary"
-      >
-        {contact.phone}
-      </a>
-      {emergencyNote && (
-        <p class="mt-1 text-base-content/75">{emergencyNote}</p>
-      )}
-      {showTextUs && (
-        <a href={contact.sms} class="btn mt-3 btn-outline btn-sm">
-          <Icon name="message" size={16} /> {text.contact.sendText}
-        </a>
-      )}
-    </div>
+<div class="wrap pb-20">
+  <AvailabilityNote class="mb-12 text-lg" />
+  <ul class="border-t border-base-content/20">
+    {methods.map((method) => (
+      <li class="grid gap-x-8 gap-y-3 border-b border-base-content/20 py-8 sm:grid-cols-[8rem_1fr]">
+        <h2 class="font-display text-3xl">{method.label}</h2>
+        <div>
+          <p class="text-lg text-base-content/75">{method.body}</p>
+          <div class="mt-4">
+            {method.kind === "text" && <TextButton />}
+            {method.kind === "call" && <CallButton />}
+            {method.kind === "email" && (
+              <a href={emailHref} class="link text-lg break-all link-primary">
+                {contact.email}
+              </a>
+            )}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-14 grid gap-10 sm:grid-cols-2">
     {hasHours && (
       <div>
-        <h2 class="font-display text-2xl">{text.contact.hours}</h2>
-        <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+        <h2 class="font-semibold">{text.contact.hours}</h2>
+        <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1">
           {hours.map((entry) => (
             <>
-              <dt class="font-medium">{entry.days}</dt>
+              <dt class="text-base-content/70">{entry.days}</dt>
               <dd>{entry.time}</dd>
             </>
           ))}
         </dl>
       </div>
     )}
-    <div>
-      <h2 class="font-display text-2xl">{text.contact.shop}</h2>
-      {hasAddress && (
-        <address class="mt-2 not-italic">
+    {hasAddress && (
+      <div>
+        <h2 class="font-semibold">{text.contact.base}</h2>
+        <address class="mt-3 not-italic">
           {addressLines.map((line, index) => (
             <>
               {index > 0 && <br />}
@@ -76,17 +105,19 @@ const mapTitle = text.contact.mapTitle;
             </>
           ))}
         </address>
-      )}
-      <a href={emailHref} class="mt-2 block link">
-        {contact.email}
-      </a>
-    </div>
-    {contact.mapEmbed && <iframe
-      title={mapTitle}
-      src={contact.mapEmbed}
-      class="h-64 w-full rounded-box border border-base-300"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-    ></iframe>}
-  </aside>
+      </div>
+    )}
+  </div>
+  {contact.mapEmbed && <iframe
+    title={mapTitle}
+    src={contact.mapEmbed}
+    class="mt-12 h-72 w-full rounded-box border border-base-300"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>}
+  <div class="mt-16 rounded-box border border-base-300 bg-base-200 px-6 py-9 sm:px-10">
+    <h2 class="font-display text-3xl">{text.contact.formTitle}</h2>
+    <p class="mt-2 text-lg text-base-content/75">{text.contact.formIntro}</p>
+    <QuoteForm class="mt-8" />
+  </div>
 </div>

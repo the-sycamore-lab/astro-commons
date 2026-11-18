@@ -1,24 +1,23 @@
 ---
-title: Water heater repair & replacement
-summary: Tank and tankless water heaters repaired, flushed or replaced, usually the same day.
+title: Water heaters
+summary: Tank and tankless heaters repaired, flushed or replaced. Hard water is hard on them here.
 category: Water heaters
-icon: flame
 order: 3
 featured: true
-emergency: true
-priceFrom: "$1,895 installed"
+priceRange: "$1,500–$2,800 installed"
 signs:
-  - Hot water runs out faster than it used to
-  - Rumbling or popping from the tank
-  - Rusty or discolored hot water
-  - Water pooling around the base of the tank
+  - Hot water runs out sooner than it used to
+  - Popping or rumbling from the tank
+  - Water around the base, or rust on the fittings
+  - It’s more than 10 years old and you’ve never had it flushed
 ---
 
-We stock 40- and 50-gallon gas and electric tanks on our trucks, so most replacements are done the day you call. If you're thinking about going tankless, we'll size it to your household and give you an honest comparison of running costs.
+Tucson water leaves a lot of scale in a tank. Sometimes a flush and a new anode rod buy you years; sometimes the tank is done. I’ll tell you which, and I won’t sell you a replacement you don’t need.
 
-## What's included
+When it is time, I bring the new heater the same week, haul the old one away and pull the city permit. If you’re curious about tankless, I’ll give you an honest comparison of running costs for your household, not a sales pitch.
 
-- Removal and disposal of the old heater
-- New expansion tank, shut-off valve and connectors to code
-- Permit and city inspection where required
-- Registration of the manufacturer's warranty
+## What the price covers
+
+- A 40- or 50-gallon gas or electric tank, installed to code
+- New supply lines, valve, and expansion tank where needed
+- Permit, haul-away and a walk-through of the new heater

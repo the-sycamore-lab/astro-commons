@@ -1,26 +1,23 @@
 ---
-title: Leak detection & repair
-summary: We find hidden leaks with acoustic and thermal tools, then fix them without tearing up more wall than we have to.
+title: Leaks and pipe repair
+summary: Dripping supply lines, pinhole leaks in old pipe, and galvanized lines that’s finally given up.
 category: Repairs
-icon: drop
 order: 1
 featured: true
-emergency: true
-priceFrom: "$189"
+priceRange: "$180–$450"
 signs:
-  - Water bill jumped with no change in use
-  - Damp drywall, bubbling paint or a musty smell
-  - The sound of running water when every tap is off
-  - Warm spots on a slab floor
+  - Your water bill jumped and nothing else changed
+  - A warm spot on the floor, or a damp patch on drywall
+  - The meter dial moves when every tap is off
+  - Rust-colored water from one faucet
 ---
 
-Most leaks start small. A pinhole in a copper line or a failed fitting behind a wall can waste thousands of gallons before it shows up as a stain.
+Most leaks I see in central Tucson are in galvanized pipe from the fifties and sixties, or old pipe that hard water has eaten through from the inside. I find the leak before I open anything up, so the hole in your wall is as small as it can be.
 
-Our technicians use acoustic listening gear and thermal imaging to pinpoint the source, so we open one small section of drywall instead of guessing. You get a flat-rate price for the repair before we start, and we patch the access hole when we're done.
+## What the price covers
 
-## What's included
+- Finding the leak, with a pressure test if it’s hidden
+- Cutting out the bad section and replacing it
+- Patching the opening I made, ready for paint
 
-- Full pressure test of the supply lines
-- Pinpoint location with non-invasive tools
-- Repair or replacement of the failed section
-- Photos of the problem and the fix for your insurance claim
+If the pipe is failing in more than one place, I’ll tell you, show you, and give you a separate price for replacing the run. You don’t have to decide that day.

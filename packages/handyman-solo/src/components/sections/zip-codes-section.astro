@@ -1,5 +1,5 @@
 ---
-/** One-line list of the ZIP codes a service area covers. */
+/** One-line list of the ZIP codes a service area covers. Renders nothing without any. */
 
 import { getText } from "../../content/server";
 
@@ -9,7 +9,14 @@ interface Props {
 const { zips } = Astro.props;
 const text = await getText(Astro.currentLocale);
 const hasZips = zips.length > 0;
-const coverage = `${text.areas.zipCodesCovered} ${zips.join(", ")}`;
+const coverage = zips.join(", ");
 ---
 
-{hasZips && <p class="wrap pt-8 text-base-content/70">{coverage}</p>}
+{hasZips && (
+  <p class="wrap text-base-content/70">
+    <span class="font-semibold text-base-content">
+      {text.areas.zipCodesCovered}
+    </span>{" "}
+    {coverage}
+  </p>
+)}

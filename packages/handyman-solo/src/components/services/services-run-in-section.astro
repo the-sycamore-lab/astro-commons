@@ -1,0 +1,62 @@
+---
+/**
+ * Services variant: one short paragraph per service, its name run into the
+ * text in bold and the usual price at the end, like a letter describing the
+ * work. For a handful of services that each need a sentence of context.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServices } from "../../content/server";
+import { SectionHeading } from "../ui";
+import type { ServicesComponentProps } from "./services-component-props";
+
+type Props = ServicesComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.services.title, intro, ...query } = Astro.props;
+const services = (await listServices(query, locale)).map((service) => ({
+  ...service.data,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+  usually:
+    service.data.priceRange &&
+    `${text.services.usually} ${service.data.priceRange}.`,
+}));
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
+const showSeeAll = Boolean(query.featuredOnly || query.limit);
+---
+
+<section class="section">
+  <div class="wrap">
+    <SectionHeading title={title} intro={intro} />
+    <ul class="space-y-6 text-lg">
+      {services.map((service) => (
+        <li>
+          <h3 class="inline font-display text-2xl">
+            <a
+              href={service.href}
+              class="underline decoration-accent decoration-2 underline-offset-[0.2em] hover:decoration-4"
+            >
+              {service.title}
+            </a>
+          </h3>{" "}
+          <p class="inline text-base-content/80">{service.summary}</p>{" "}
+          {service.usually && (
+            <p class="inline font-semibold">{service.usually}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10 text-base-content/70">{text.services.note}</p>
+    {showSeeAll && (
+      <p class="mt-6">
+        <a href={servicesHref} class="link font-semibold link-primary">
+          {text.services.seeAll}
+        </a>
+      </p>
+    )}
+  </div>
+</section>

@@ -4,7 +4,6 @@
 # listed sort last.
 order:
   - Repairs
-  - Drains & sewer
   - Water heaters
-  - Installations
   - Water quality
+  - Installations

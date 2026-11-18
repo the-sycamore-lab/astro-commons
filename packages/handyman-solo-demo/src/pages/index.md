@@ -1,5 +1,5 @@
 ---
 layout: ../layouts/home-layout.astro
-servicesTitle: What we fix
-servicesIntro: Most repairs are done on the first visit. Our trucks carry the parts for the jobs below.
+servicesTitle: What I fix, and what it usually costs
+servicesIntro: Most jobs are done in one visit. I carry the parts for the work below on the truck.
 ---

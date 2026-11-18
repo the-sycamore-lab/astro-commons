@@ -20,17 +20,15 @@ export const {
   Header,
   Footer,
   HeroSection,
-  TrustSection,
   ServicesSection,
   ReviewsSection,
   CtaSection,
 } = defineVariants(catalog, {
   ...defaults,
-  Header: catalog.Header.UtilityHeader, // UtilityHeader | StickyHeader
-  Footer: catalog.Footer.FullFooter, // FullFooter | CompactFooter
-  HeroSection: catalog.HeroSection.HeroFormSection, // HeroLiverySection | HeroFormSection | HeroPickerSection
-  TrustSection: catalog.TrustSection.TrustStripSection, // TrustStripSection | TrustLedgerSection
-  ServicesSection: catalog.ServicesSection.ServicesCardsSection, // ServicesCardsSection | ServicesCategoriesSection | ServicesIndexSection
-  ReviewsSection: catalog.ReviewsSection.ReviewsSpotlightSection, // ReviewsSpotlightSection | ReviewsGridSection
-  CtaSection: catalog.CtaSection.CtaEmergencySection, // CtaEmergencySection | CtaSplitSection
+  Header: catalog.Header.NameplateHeader, // NameplateHeader | LetterheadHeader
+  Footer: catalog.Footer.SignoffFooter, // SignoffFooter | LineFooter
+  HeroSection: catalog.HeroSection.HeroPortraitSection, // HeroPortraitSection | HeroNoteSection
+  ServicesSection: catalog.ServicesSection.ServicesPriceListSection, // ServicesPriceListSection | ServicesRunInSection
+  ReviewsSection: catalog.ReviewsSection.ReviewsLettersSection, // ReviewsLettersSection | ReviewsListSection
+  CtaSection: catalog.CtaSection.CtaTextCardSection, // CtaTextCardSection | CtaPlainSection
 });

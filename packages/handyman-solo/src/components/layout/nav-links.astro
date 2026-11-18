@@ -1,4 +1,5 @@
 ---
+/** The header's few links (see getNav's primaryOnly), shown from md up. */
 import { getText } from "../../content/server";
 import { getNav } from "./nav";
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
 const { class: className = "" } = Astro.props;
 const locale = Astro.currentLocale;
 const text = await getText(locale);
-const nav = await getNav(locale);
+const nav = await getNav(locale, { primaryOnly: true });
 const path = Astro.url.pathname;
 const links = nav.map((item) => {
   const active = path.startsWith(item.href);
@@ -15,17 +16,17 @@ const links = nav.map((item) => {
 });
 ---
 
-<nav aria-label={text.nav.main} class:list={["hidden xl:block", className]}>
-  <ul class="flex items-center gap-1">
+<nav aria-label={text.nav.main} class:list={["hidden md:block", className]}>
+  <ul class="flex items-center gap-6">
     {links.map((item) => (
       <li>
         <a
           href={item.href}
           aria-current={item.current}
           class:list={[
-            "rounded-field px-3 py-2 font-medium whitespace-nowrap hover:bg-base-200",
+            "py-2 whitespace-nowrap underline-offset-[0.35em] hover:underline",
             item.active &&
-              "text-primary underline decoration-2 underline-offset-8",
+              "underline decoration-accent decoration-2 underline-offset-[0.35em]",
           ]}
         >
           {item.label}

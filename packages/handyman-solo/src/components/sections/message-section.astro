@@ -1,11 +1,11 @@
 ---
 /**
  * Standalone message page body (404, form confirmation): H1, the client's
- * wording in the slot, a call button and an optional link home.
+ * wording in the slot, "Text me" and call buttons and an optional link home.
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { CallButton } from "../ui";
+import { CallButton, Signature, TextButton } from "../ui";
 
 interface Props {
   title: string;
@@ -17,14 +17,18 @@ const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
 ---
 
 <section class="wrap section">
-  <h1 class="font-display text-6xl">{title}</h1>
-  <div class="mt-4 max-w-xl text-lg text-base-content/75 [&_a]:link">
+  <h1 class="font-display text-5xl sm:text-6xl">{title}</h1>
+  <div class="prose-letter mt-6 text-xl leading-relaxed text-base-content/80">
     <slot />
   </div>
-  <CallButton class="mt-8 btn-lg btn-primary" />
+  <Signature />
+  <div class="mt-10 flex flex-wrap gap-3">
+    <TextButton class="btn-lg btn-primary" />
+    <CallButton class="btn-ghost btn-lg" />
+  </div>
   {homeLinkLabel && (
-    <p class="mt-6">
-      <a href={homeHref} class="link">
+    <p class="mt-8">
+      <a href={homeHref} class="link link-primary">
         {homeLinkLabel}
       </a>
     </p>

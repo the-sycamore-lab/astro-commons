@@ -1,0 +1,56 @@
+---
+/**
+ * Header variant: centered like the top of a letter, with the name, the
+ * owner's role and phone on one line, and the links below a hairline. For a
+ * site that wants the name to carry more weight than the buttons.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getOwner,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const owner = await getOwner(locale);
+const text = await getText(locale);
+const role = owner?.role;
+const textHref = contact.sms ?? contact.phoneHref;
+const reachLine = `${text.textOrCall} ${contact.phone}`;
+---
+
+<header class="relative z-30 bg-base-100">
+  <div class="wrap-wide flex items-center justify-between gap-4 pt-6 pb-4 md:flex-col md:gap-2 md:pt-10">
+    <Logo class="md:text-4xl" />
+    <p class="hidden text-sm text-base-content/70 md:block">
+      {role && <span>{role}. </span>}
+      <a href={textHref} class="underline-offset-4 hover:underline">
+        {reachLine}
+      </a>
+    </p>
+    <div class="flex items-center gap-1 md:hidden">
+      <LanguageSwitcher />
+      <ThemeToggle />
+      <MobileNav />
+    </div>
+  </div>
+  <div class="wrap-wide hidden md:block">
+    <div class="flex items-center justify-center gap-4 border-y border-base-300 py-1">
+      <NavLinks />
+      <LanguageSwitcher />
+      <ThemeToggle />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,15 @@
+---
+/** The owner's handwritten sign-off (owner.signature in company.yaml). Renders nothing without it. */
+import { getOwner } from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const owner = await getOwner(Astro.currentLocale);
+const signature = owner?.signature;
+---
+
+{signature && (
+  <p class:list={["font-hand text-4xl text-primary", className]}>{signature}</p>
+)}

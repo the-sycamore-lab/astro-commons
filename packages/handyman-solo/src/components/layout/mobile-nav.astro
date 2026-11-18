@@ -1,45 +1,30 @@
 ---
-/** Small-screen menu. Uses <details> so it works without JavaScript. */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { Icon } from "../ui";
+/** Small-screen menu with every page. Uses <details> so it works without JavaScript. */
+import { getText } from "../../content/server";
+import { CallButton, Icon, TextButton } from "../ui";
 import { getNav } from "./nav";
 
 const locale = Astro.currentLocale!;
-const {
-  data: { contact },
-} = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
 const text = await getText(locale);
 const nav = await getNav(locale);
-const callLabel = text.callPhone;
 ---
 
-<details class="mobile-nav xl:hidden">
-  <summary class="btn btn-square list-none btn-ghost" aria-label={text.menu}>
-    <Icon name="menu" />
+<details class="mobile-nav md:hidden">
+  <summary class="btn btn-circle list-none btn-ghost" aria-label={text.menu}>
+    <Icon name="menu" size={22} />
   </summary>
-  <div class="absolute inset-x-0 top-full z-40 border-t border-base-300 bg-base-100 shadow-lg">
-    <ul class="wrap flex flex-col py-3">
+  <div class="absolute inset-x-0 top-full z-40 border-y border-base-300 bg-base-100">
+    <ul class="wrap-wide flex flex-col py-4">
       {nav.map((item) => (
         <li>
-          <a href={item.href} class="block py-3 text-lg font-medium">
+          <a href={item.href} class="block py-2.5 font-display text-2xl">
             {item.label}
           </a>
         </li>
       ))}
-      <li class="py-3">
-        <a href={contact.phoneHref} class="btn w-full btn-primary">
-          <Icon name="phone" size={18} /> {callLabel}
-        </a>
+      <li class="mt-4 flex flex-wrap gap-3 pb-2">
+        <TextButton />
+        <CallButton label={text.callShort} />
       </li>
     </ul>
   </div>
