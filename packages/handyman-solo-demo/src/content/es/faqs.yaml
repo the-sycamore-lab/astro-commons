@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: alone
+  home: true
+  topic: Sobre mí
+  question: ¿De verdad es usted sola?
+  answer: Sí. Contesto los mensajes, hago los presupuestos, hago el trabajo y mando las facturas. Si un trabajo necesita dos personas, como subir un calentador por las escaleras, traigo a un ayudante de confianza y se lo aviso antes.
+
+- id: soon
+  home: true
+  topic: Citas
+  question: ¿Qué tan pronto puede venir?
+  answer: Ahora mismo tengo citas a unos cuatro días. Si hay agua saliendo, escríbame de todas formas. Casi todos los días dejo un poco de espacio para lo urgente, y si no puedo ir le digo a quién llamar.
+
+- id: price
+  home: true
+  topic: Precios
+  question: ¿Cambia el precio una vez que empieza?
+  answer: No. Le doy un precio fijo antes de empezar. Si encuentro otra cosa mientras estoy ahí, me detengo, se lo enseño y usted decide. El precio original sigue igual.
+
+- id: trip
+  home: true
+  topic: Precios
+  question: ¿Cobra por venir?
+  answer: Hay una tarifa de visita de $69, que se descuenta del trabajo si decide hacerlo. Si puedo resolverlo por mensaje, no hay ningún cargo.
+
+- id: emergencies
+  topic: Citas
+  question: ¿Atiende emergencias de noche?
+  answer: No, y prefiero ser honesta con eso. Trabajo de lunes a viernes. Para noches y fines de semana, cierre la llave principal del agua y llame a una empresa de 24 horas. Con gusto reviso su trabajo después.
+
+- id: payment
+  topic: Precios
+  question: ¿Cómo pago?
+  answer: Le mando la factura por mensaje cuando termino. Puede pagar con tarjeta desde el enlace, o con cheque o efectivo en el momento.

@@ -1,0 +1,34 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-fleet/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("zh-hans");
+
+<AboutLayout
+  title="关于我们"
+  heading={`自 ${company.founded} 年起在 Denver 各地派单`}
+  intro={`${years} 年，${company.stats.technicians} 位持证水管工，一个全天候接听的调度中心。`}
+  description={`${company.legalName}：自 ${company.founded} 年起服务家庭和企业的 Denver 水管工。`}
+  photoAlt="Northgate 车队在 Globeville 仓库外排成一列"
+  photoBrief="早上 6:45 的车队，派单前工程车在仓库外排成一列"
+  storyTitle="从两辆工程车到一块调度板"
+>
+
+{company.founded} 年，Dana Okafor 带着两辆工程车、在 Globeville 租了一个车位，创办了 {company.name}。第一位员工不是水管工，而是调度员：这样两辆车都在外面时，每个来电也有人接。
+
+那块调度板后来发展成如今的调度中心，为整个都会区的 {company.stats.technicians} 位持证水管工派单。每位水管工都是 Northgate 的正式员工，在我们自己的车间接受培训，开的工程车里备着当天最可能用到的配件。
+
+接下来是商业业务：需要在下班后修水管的餐厅、物业管理公司和业主协会。如今商业业务占我们工作量的三分之一，有自己的调度台和专线电话。
+
+</AboutLayout>

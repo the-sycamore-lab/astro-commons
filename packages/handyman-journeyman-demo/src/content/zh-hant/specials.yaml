@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-journeyman.
+
+- id: s1
+  amount: $320
+  title: 半天待修清單
+  details: 到府四小時，處理您清單上的任何小工作，材料另計。送出工作單時請附上清單。
+  expires: 2026 年 12 月 31 日
+
+- id: s2
+  amount: 9 折
+  title: 同一條街的鄰居
+  details: 同一個街區的兩戶在同一天預約，兩家都享優惠。請互相提供對方的地址。
+
+- id: s3
+  amount: 折 $25
+  title: 冬季防風密封
+  details: 最多六扇窗和一扇門的防風條與填縫。
+  expires: 2027 年 2 月 28 日

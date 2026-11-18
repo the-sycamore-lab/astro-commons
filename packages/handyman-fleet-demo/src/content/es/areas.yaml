@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Zonas de servicio, una entrada por ciudad o barrio. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-fleet.
+
+- id: denver
+  name: Denver
+  county: Denver
+  primary: true
+  zips:
+    - "80202"
+    - "80203"
+    - "80205"
+    - "80206"
+    - "80207"
+    - "80210"
+    - "80211"
+    - "80212"
+    - "80216"
+    - "80218"
+    - "80220"
+    - "80224"
+  blurb: Nuestro almacén está en Globeville y un tercio de la flota empieza el día dentro de la ciudad, así que la mayoría de las llamadas en Denver reciben a un técnico en menos de una hora.
+
+- id: aurora
+  name: Aurora
+  county: Arapahoe
+  zips:
+    - "80010"
+    - "80011"
+    - "80012"
+    - "80014"
+    - "80015"
+    - "80016"
+  blurb: Seis camiones tienen su base al este de la I-225 y cubren desde casas de una planta de los años sesenta hasta las construcciones nuevas de Southlands.
+
+- id: lakewood
+  name: Lakewood
+  county: Jefferson
+  zips:
+    - "80214"
+    - "80215"
+    - "80226"
+    - "80227"
+    - "80228"
+  blurb: Muchas casas de los años cincuenta y sesenta con tuberías galvanizadas y alcantarillado de barro; aquí cambiamos y revestimos tuberías cada semana.
+
+- id: arvada
+  name: Arvada
+  county: Jefferson
+  zips:
+    - "80002"
+    - "80003"
+    - "80004"
+    - "80005"
+  blurb: Desde Olde Town hasta las urbanizaciones nuevas junto a Indiana, Arvada queda a un corto trayecto por la I-76 desde nuestro almacén.
+
+- id: westminster
+  name: Westminster
+  county: Adams
+  zips:
+    - "80030"
+    - "80031"
+    - "80234"
+  blurb: Franjas el mismo día casi todos los días laborables, también para los restaurantes y oficinas a lo largo de la US-36.
+
+- id: thornton
+  name: Thornton
+  county: Adams
+  zips:
+    - "80229"
+    - "80233"
+    - "80241"
+  blurb: Crece rápido, y nuestro equipo de Thornton también. Las llamadas habituales son instalaciones de calentadores sin tanque y bombas de sumidero.
+
+- id: englewood
+  name: Englewood
+  county: Arapahoe
+  zips:
+    - "80110"
+    - "80113"
+  blurb: Viviendas antiguas y muchos pequeños negocios en Broadway; atendemos a ambos.
+
+- id: littleton
+  name: Littleton
+  county: Arapahoe
+  zips:
+    - "80120"
+    - "80122"
+    - "80123"
+    - "80128"
+  blurb: Los camiones del sur del área metropolitana cubren Littleton a diario, con pruebas de reflujo para asociaciones de propietarios e iglesias cada primavera.
+
+- id: wheat-ridge
+  name: Wheat Ridge
+  county: Jefferson
+  zips:
+    - "80033"
+    - "80034"
+  blurb: A diez minutos del almacén, y una de nuestras zonas con más trabajos de línea de alcantarillado.
+
+- id: commerce-city
+  name: Commerce City
+  county: Adams
+  zips:
+    - "80022"
+    - "80640"
+  blurb: Cuentas de industria ligera y almacenes, además de las casas alrededor de Reunion.

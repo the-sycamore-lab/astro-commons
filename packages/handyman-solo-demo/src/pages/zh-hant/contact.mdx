@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="聯絡我"
+  heading="請先傳簡訊"
+  intro="這是找到我最快的方法，一張照片也能幫我們省下一趟。打電話和寄電子郵件也可以。"
+  description={`傳簡訊或撥打 ${company.contact.phone}，聯絡 Tucson 的持照水電師傅 ${company.owner.name}。`}
+/>

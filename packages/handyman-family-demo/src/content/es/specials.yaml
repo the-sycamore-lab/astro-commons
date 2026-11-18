@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: s1
+  amount: $79
+  title: Revisión de tuberías para el invierno
+  details: Revisamos sus tuberías expuestas, llaves exteriores y la caseta del pozo, y le decimos qué cubrir antes de la primera helada.
+  expires: 31 dic 2026
+
+- id: s2
+  amount: $25 de descuento
+  title: Su primera visita con nosotros
+  details: Bienvenidos, vecinos nuevos. Menciónelo cuando Ruth le dé la cita.
+
+- id: s3
+  amount: 10% de descuento
+  title: Personas mayores, maestros y veteranos
+  details: Todos los días, en cualquier trabajo. No se combina con otras ofertas.

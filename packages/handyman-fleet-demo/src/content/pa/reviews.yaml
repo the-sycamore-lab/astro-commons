@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: r1
+  author: Kendra W.
+  location: Park Hill
+  rating: 5
+  source: Google
+  date: 2026-10-21
+  service: ਵਾਟਰ ਹੀਟਰ
+  featured: true
+  body: ਸਵੇਰੇ 7 ਵਜੇ ਆਨਲਾਈਨ 9–12 ਦਾ ਸਮਾਂ ਬੁੱਕ ਕੀਤਾ। 9:40 ’ਤੇ Luis ਦੀ ਫ਼ੋਟੋ ਵਾਲਾ ਟੈਕਸਟ ਆਇਆ, 11 ਵਜੇ ਤੱਕ ਪੁਰਾਣਾ ਟੈਂਕ ਬਾਹਰ ਸੀ ਅਤੇ ਦੁਪਹਿਰ ਦੇ ਖਾਣੇ ਤੋਂ ਪਹਿਲਾਂ ਗਰਮ ਪਾਣੀ ਆ ਗਿਆ। ਟੈਬਲੇਟ ਵਾਲੀ ਕੀਮਤ ਹੀ ਬਿੱਲ ਵਾਲੀ ਕੀਮਤ ਸੀ।
+
+- id: r2
+  author: Marco D.
+  location: Lakewood
+  rating: 5
+  source: Google
+  date: 2026-09-30
+  service: ਸੀਵਰ ਲਾਈਨ
+  featured: true
+  body: ਉਨ੍ਹਾਂ ਨੇ ਮੈਨੂੰ ਜੜ੍ਹਾਂ ਦੀ ਕੈਮਰਾ ਫ਼ੁਟੇਜ ਵਿਖਾਈ, ਲਿਖਤੀ ਤੌਰ ’ਤੇ ਤਿੰਨ ਵਿਕਲਪ ਦਿੱਤੇ, ਅਤੇ ਸਿਰਫ਼ ਦੋ ਛੋਟੇ ਟੋਇਆਂ ਨਾਲ ਨਵੀਂ ਲਾਈਨ ਪਾ ਦਿੱਤੀ। ਇੱਕ ਹਫ਼ਤੇ ਬਾਅਦ ਵਿਹੜਾ ਪਹਿਲਾਂ ਵਰਗਾ ਲੱਗਦਾ ਸੀ।
+
+- id: r3
+  author: ਫ਼ੈਸਿਲਿਟੀਜ਼, Elm & Ash Kitchen
+  location: RiNo
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  service: ਗ੍ਰੀਸ ਲਾਈਨ ਜੈਟਿੰਗ
+  featured: true
+  body: Northgate ਹਰ ਅੱਠ ਹਫ਼ਤਿਆਂ ਬਾਅਦ ਬੰਦ ਹੋਣ ਤੋਂ ਬਾਅਦ ਸਾਡੀਆਂ ਲਾਈਨਾਂ ਜੈੱਟ ਕਰਦਾ ਹੈ। ਬਦਲਣ ਤੋਂ ਬਾਅਦ ਸਰਵਿਸ ਦੌਰਾਨ ਸਾਡਾ ਕੋਈ ਫ਼ਲੋਰ ਡਰੇਨ ਬੈਕਅੱਪ ਨਹੀਂ ਹੋਇਆ। ਬਿੱਲ ਫ਼ੋਟੋਆਂ ਨਾਲ ਆਉਂਦੇ ਹਨ, ਜੋ ਸਾਡੇ ਮਾਲਕਾਂ ਨੂੰ ਬਹੁਤ ਪਸੰਦ ਹਨ।
+
+- id: r4
+  author: Steph L.
+  location: Arvada
+  rating: 5
+  source: Yelp
+  date: 2026-08-18
+  service: ਜੰਮੀ ਹੋਈ ਪਾਈਪ
+  featured: true
+  body: ਰਾਤ 2 ਵਜੇ ਕ੍ਰੌਲ ਸਪੇਸ ਵਿੱਚ ਪਾਈਪ ਫਟ ਗਈ। ਡਿਸਪੈਚਰ ਨੇ ਫ਼ੋਨ ’ਤੇ ਮੈਨੂੰ ਵਾਲਵ ਬੰਦ ਕਰਨਾ ਸਮਝਾਇਆ ਅਤੇ ਆਨ-ਕਾਲ ਟੈਕਨੀਸ਼ੀਅਨ ਇੱਕ ਘੰਟੇ ਤੋਂ ਪਹਿਲਾਂ ਪਹੁੰਚ ਗਿਆ।
+
+- id: r5
+  author: Ron & Gail T.
+  location: Littleton
+  rating: 4
+  source: Google
+  date: 2026-07-29
+  service: ਰੀਪਾਈਪਿੰਗ
+  body: ਦੋ ਦੀ ਬਜਾਏ ਤਿੰਨ ਦਿਨ ਲੱਗੇ, ਪਰ ਉਨ੍ਹਾਂ ਨੇ ਪਹਿਲੇ ਦਿਨ ਹੀ ਦੱਸ ਦਿੱਤਾ ਸੀ ਅਤੇ ਹਰ ਰਾਤ ਪਾਣੀ ਚਾਲੂ ਰੱਖਿਆ। ਡ੍ਰਾਈਵਾਲ ਦੀ ਮੁਰੰਮਤ ਸਾਫ਼ ਸੀ। ਕੰਮ ਮੁਤਾਬਕ ਵਾਜਬ ਕੀਮਤ।
+
+- id: r6
+  author: Priya N.
+  location: Aurora
+  rating: 5
+  source: Google
+  date: 2026-07-03
+  service: ਡਰੇਨ ਸਫ਼ਾਈ
+  body: ਸਮੇਂ ਦੇ ਅੰਦਰ ਪਹੁੰਚੇ, ਜੁੱਤੀਆਂ ’ਤੇ ਕਵਰ ਪਾਏ, ਮੇਨ ਲਾਈਨ ਸਾਫ਼ ਕੀਤੀ ਅਤੇ ਮੈਨੂੰ ਕੈਮਰਾ ਵਿਖਾਇਆ। Priority Plan ’ਤੇ ਹਾਂ, ਇਸ ਲਈ ਕੋਈ ਡਿਸਪੈਚ ਫ਼ੀਸ ਨਹੀਂ।
+
+- id: r7
+  author: Jordan H., ਪ੍ਰਾਪਰਟੀ ਮੈਨੇਜਰ
+  location: Westminster
+  rating: 5
+  source: Google
+  date: 2026-06-14
+  service: ਬੈਕਫ਼ਲੋ ਟੈਸਟਿੰਗ
+  body: ਛੇ ਪ੍ਰਾਪਰਟੀਆਂ ਵਿੱਚ ਇਕਤਾਲੀ ਅਸੈਂਬਲੀਆਂ, ਸਾਰੀਆਂ ਦੋ ਹਫ਼ਤਿਆਂ ਵਿੱਚ ਟੈਸਟ ਕਰਕੇ Denver Water ਕੋਲ ਫ਼ਾਈਲ ਕੀਤੀਆਂ। ਹੁਣ ਉਹ ਸਾਡੇ ਲਈ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ਾਂ ਦਾ ਹਿਸਾਬ ਰੱਖਦੇ ਹਨ।
+
+- id: r8
+  author: Alicia R.
+  location: Wheat Ridge
+  rating: 5
+  source: Nextdoor
+  date: 2026-05-22
+  service: ਲੀਕ ਦੀ ਖੋਜ
+  body: ਥਰਮਲ ਕੈਮਰੇ ਨਾਲ ਫ਼ਰਸ਼ ਹੇਠਾਂ ਲੀਕ ਲੱਭੀ ਅਤੇ ਪੂਰੇ ਫ਼ਰਸ਼ ਦੀ ਬਜਾਏ ਸਿਰਫ਼ ਇੱਕ ਟਾਈਲ ਖੋਲ੍ਹੀ। ਹਰ ਕਦਮ ਸਮਝਾਇਆ।

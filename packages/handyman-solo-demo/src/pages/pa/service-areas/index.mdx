@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import ServiceAreasLayout from "../../../layouts/service-areas-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServiceAreasLayout
+  title="ਕੰਮ ਦੇ ਇਲਾਕੇ"
+  heading="ਮੈਂ ਕਿੱਥੇ ਕੰਮ ਕਰਦੀ ਹਾਂ"
+  intro={`ਮੈਂ ${company.contact.address.city} ਵਿੱਚ ਰਹਿੰਦੀ ਅਤੇ ਕੰਮ ਕਰਦੀ ਹਾਂ। ਮੇਰਾ ਸਫ਼ਰ ਛੋਟਾ ਤਾਂ ਤੁਹਾਡਾ ਬਿੱਲ ਛੋਟਾ।`}
+  description={`${company.name} ਵੱਲੋਂ ਸੇਵਾ ਦਿੱਤੇ ਜਾਂਦੇ Tucson ਦੇ ਮੁਹੱਲੇ।`}
+  sectionTitle="ਮੁਹੱਲੇ ਜਿੱਥੇ ਮੈਂ ਜਾਂਦੀ ਹਾਂ"
+/>

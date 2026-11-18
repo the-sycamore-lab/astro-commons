@@ -1,0 +1,23 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-family/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-family/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("pa");
+
+<AboutLayout
+  title="ਸਾਡਾ ਪਰਿਵਾਰ"
+  heading="ਅਸੀਂ Hollis ਪਰਿਵਾਰ ਹਾਂ"
+  intro={`ਪੰਜ ਜਣੇ, ਦੋ ਗੱਡੀਆਂ ਅਤੇ Haywood Road ’ਤੇ ਇੱਕ ਦੁਕਾਨ। ਅਸੀਂ ${years} ਸਾਲਾਂ ਤੋਂ ${company.contact.address.city} ਵਿੱਚ ਚੀਜ਼ਾਂ ਠੀਕ ਕਰ ਰਹੇ ਹਾਂ।`}
+  description={`${company.legalName}: ${company.founded} ਤੋਂ ${company.contact.address.city} ਵਿੱਚ ਇੱਕ ਪਰਿਵਾਰਕ ਪਲੰਬਿੰਗ ਅਤੇ ਮੁਰੰਮਤ ਦਾ ਕਾਰੋਬਾਰ।`}
+/>

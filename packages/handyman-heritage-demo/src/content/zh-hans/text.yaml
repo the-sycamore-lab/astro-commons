@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# 跟行业有关的文字，以及对界面文字（标签、按钮、标题）的任何修改。每个键都有
+# 不分行业的默认值，可以省略。文字按原样使用。字段说明：
+# @sycamore-lab/astro-handyman-heritage 中的 src/content/text-schema.ts。
+hero:
+  seal:
+    title: 卡车上写着我们的名字，所以水管一定修好。
+  storefront:
+    title: 自 1962 年起的 Milwaukee 水管工。同一个家族，同一个电话号码。
+    photoAlt: 位于 Kinnickinnic Avenue 的 Brandt & Daughters 店面
+    photoBrief: Kinnickinnic Avenue 的店面，挂着手绘招牌，门前停着一辆卡车
+cta:
+  signboard:
+    title: 哪里漏水了？给店里打电话。
+staff: 持证水管工
+areas:
+  title: 服务 Milwaukee 及周边近郊的水管工
+services:
+  title: 我们修什么，收多少钱
+  ledgerTitle: 水管与供暖，按工种分类
+guarantee:
+  intro: 三代人都把 Brandt 这个名字放在这些活儿上。如果不牢靠，给我们打电话，我们会回来修好。
+team:
+  title: Brandt 一家和团队

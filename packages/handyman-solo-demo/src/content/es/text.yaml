@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-solo.
+hero:
+  intro: Soy plomera con licencia en Tucson y trabajo sola. Quien contesta su mensaje es quien llega, arregla la fuga y barre al terminar.
+  photoBrief: Dana al aire libre junto a la camioneta de trabajo, de medio cuerpo, con luz de media tarde
+credentials:
+  title: Con licencia, asegurada, y cada trabajo lo hago yo
+services:
+  title: Lo que arreglo y lo que suele costar
+  detail:
+    textAboutBody: Mándeme una foto de la fuga, del desagüe o de la etiqueta de su calentador, y le digo si puedo arreglarlo y cuánto costaría más o menos.
+cta:
+  textCard:
+    example: Hola Dana, nuestro calentador de agua gotea por abajo. Es de gas, de 50 galones, y tiene unos 12 años. Le mando una foto.
+areas:
+  intro: Trabajo a unos 25 minutos del centro de Tucson como máximo, así no paga mi tiempo de manejo. Si vive un poco más lejos, escríbame de todas formas.
+form:
+  callback: Respondo en unas horas, de lunes a viernes. Si entra agua por el techo, cierre la llave principal y llame al (520) 555-0147.

@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="Servicios de plomería y calefacción"
+  intro="Reparaciones, cambios y trabajos en casas antiguas en todo Milwaukee. Un precio por escrito, aprobado por usted antes de empezar."
+  description={`Todos los servicios de plomería que ofrece ${company.name}, con precios de partida.`}
+  sectionTitle="Todo lo que hacemos"
+/>

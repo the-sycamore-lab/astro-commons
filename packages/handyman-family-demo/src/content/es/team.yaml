@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# The family, in the order they stand in the photo. Every entry needs a unique
+# `id`. Field docs: src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: dale
+  order: 1
+  name: Dale Hollis
+  relation: Papá
+  role: Fundador, maestro plomero
+  since: 1998
+  bio: Empezó el negocio con una camioneta y una caja de herramientas. Todavía atiende las llamadas de bombas de pozo, porque le gusta el viaje a las colinas.
+  askAbout: los pozos de las granjas antiguas
+
+- id: ruth
+  order: 2
+  name: Ruth Hollis
+  relation: Mamá
+  role: Oficina y citas
+  since: 2004
+  bio: La voz del teléfono y quien nos mantiene puntuales. Recordará su nombre y el de su perro.
+  askAbout: su huerto de tomates
+
+- id: sam
+  order: 3
+  name: Sam Hollis
+  relation: Hijo de Dale y Ruth
+  role: Plomero con licencia
+  since: 2012
+  bio: Se encarga de calentadores de agua y cambios de tubería. Creció en los trabajos de los sábados con su papá y obtuvo su licencia a los 24 años.
+  askAbout: los calentadores de agua sin tanque
+
+- id: megan
+  order: 4
+  name: Megan Hollis Pike
+  relation: Hija de Dale y Ruth
+  role: Reparaciones, azulejos y carpintería
+  since: 2017
+  bio: Arregla lo que no son tuberías. Puertas que se atoran, escaleras que crujen, azulejos rotos y la pared después de una fuga.
+  askAbout: las escaleras que crujen
+
+- id: jordan
+  order: 5
+  name: Jordan Pike
+  relation: Yerno
+  role: Reparaciones, baños más seguros
+  since: 2021
+  bio: Fue paramédico diez años antes de casarse con Megan. Ahora hace más seguros los baños de las personas que antes llevaba al hospital.
+  askAbout: barras de apoyo que no parecen de hospital

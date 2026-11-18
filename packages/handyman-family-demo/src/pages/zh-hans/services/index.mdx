@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="我们修什么"
+  intro="以水管维修为主，也做家里慢慢攒下来的小维修。明码标价，开工前就告诉您。"
+  description={`${company.name} 承接的所有水管和维修工作，以及常规价格。`}
+  sectionTitle="我们的全部服务"
+/>

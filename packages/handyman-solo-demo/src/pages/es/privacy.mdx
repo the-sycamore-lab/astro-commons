@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="Aviso de privacidad"
+>
+
+{company.legalName} es una sola persona: yo. Los datos que manda por el formulario o por mensaje (nombre, teléfono, correo, dirección, fotos y la descripción del trabajo) solo se usan para cotizar, agendar y hacer el trabajo. No los vendo ni los comparto, salvo con el servicio de facturación que uso para cobrarle.
+
+Para saber qué datos tenemos sobre usted o pedir que se borren, escriba a <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+
+Reemplace esta página con el aviso de privacidad del cliente antes de publicar.
+
+</PrivacyLayout>

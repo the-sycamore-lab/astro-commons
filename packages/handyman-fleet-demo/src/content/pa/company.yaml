@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-fleet.
+
+name: Northgate Plumbing & Drain
+legalName: Northgate Plumbing & Drain LLC
+tagline: ਘਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਲਈ Denver ਦੇ ਡਿਸਪੈਚ-ਅਧਾਰਤ ਪਲੰਬਰ
+description: ਡਰੇਨ, ਸੀਵਰ ਲਾਈਨਾਂ, ਵਾਟਰ ਹੀਟਰ ਅਤੇ ਵਪਾਰਕ ਸੇਵਾ ਲਈ Denver ਦੇ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ। ਆਨਲਾਈਨ ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ ਬੁੱਕ ਕਰੋ, ਕੰਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਪੱਕੀ ਕੀਮਤ ਲਓ।
+founded: 2004
+businessType: Plumber
+logo:
+  text: Northgate
+  mark: NG
+  subtext: Plumbing & Drain
+
+contact:
+  phone: (303) 555-0164
+  phoneHref: tel:+13035550164
+  sms: sms:+13035550164
+  email: dispatch@northgateplumbing.example
+  address:
+    street: 4850 Brighton Blvd
+    city: Denver
+    region: CO
+    postalCode: "80216"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=Denver,+CO&output=embed
+
+hours:
+  - days: ਸੋਮ–ਸ਼ੁੱਕਰ
+    time: ਸਵੇਰੇ 7 – ਰਾਤ 8
+  - days: ਸ਼ਨੀ
+    time: ਸਵੇਰੇ 8 – ਸ਼ਾਮ 5
+  - days: ਐਤ
+    time: ਸਿਰਫ਼ ਐਮਰਜੈਂਸੀ ਡਿਸਪੈਚ
+
+emergency:
+  enabled: true
+  label: 24/7 ਐਮਰਜੈਂਸੀ ਡਿਸਪੈਚ
+  note: ਦਿਨ ਹੋਵੇ ਜਾਂ ਰਾਤ ਡਿਸਪੈਚਰ ਜਵਾਬ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਆਨ-ਕਾਲ ਟਰੱਕ ਘੰਟੇ ਦੇ ਅੰਦਰ ਨਿਕਲ ਪੈਂਦਾ ਹੈ।
+
+credentials:
+  license: "Colorado Master Plumber Lic. #MP.0412987"
+  insured: $5M ਤੱਕ ਬੀਮਾ, ਵਪਾਰਕ ਵਾਹਨ ਅਤੇ ਦੇਣਦਾਰੀ
+  bonded: true
+
+stats:
+  rating: 4.8
+  reviewCount: 3260
+  reviewSource: Google
+  jobsCompleted: 118,000+
+  technicians: 42
+
+dispatch:
+  enabled: true
+  techsOnRoad: 38
+  averageArrival: 52 ਮਿੰਟ
+  jobsThisYear: "14,200"
+  windows:
+    - label: ਤੜਕੇ
+      time: ਸਵੇਰੇ 7–9
+    - label: ਸਵੇਰ
+      time: ਸਵੇਰੇ 9 – ਦੁਪਹਿਰ 12
+    - label: ਦੁਪਹਿਰ
+      time: ਦੁਪਹਿਰ 12 – ਸ਼ਾਮ 4
+    - label: ਸ਼ਾਮ
+      time: ਸ਼ਾਮ 4–8
+    - label: ਸ਼ਨੀਵਾਰ
+      time: ਸਵੇਰੇ 8 – ਸ਼ਾਮ 5
+
+guarantees:
+  - title: ਪੱਕੀ ਕੀਮਤ, ਪਹਿਲਾਂ ਮਨਜ਼ੂਰੀ
+    body: ਤੁਹਾਡਾ ਟੈਕਨੀਸ਼ੀਅਨ ਟੈਬਲੇਟ ’ਤੇ ਲਿਖਤੀ ਕੀਮਤ ਦਿੰਦਾ ਹੈ। ਕੋਈ ਵੀ ਕੰਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਮਨਜ਼ੂਰ ਕਰਦੇ ਹੋ, ਅਤੇ ਉਹੀ ਕੀਮਤ ਰਹਿੰਦੀ ਹੈ।
+  - title: ਸਮੇਂ ਸਿਰ, ਨਹੀਂ ਤਾਂ $75 ਦੀ ਛੋਟ
+    body: ਤੁਹਾਨੂੰ ਦੋ ਘੰਟਿਆਂ ਦਾ ਸਮਾਂ ਅਤੇ ਪਹੁੰਚਣ ਦੇ ਲਾਈਵ ਅੰਦਾਜ਼ੇ ਵਾਲਾ ਟੈਕਸਟ ਮਿਲਦਾ ਹੈ। ਬਿਨਾਂ ਦੱਸੇ ਦੇਰੀ ਹੋਵੇ ਤਾਂ $75 ਘੱਟ।
+  - title: ਕਾਰੀਗਰੀ ’ਤੇ ਤਿੰਨ ਸਾਲ ਦੀ ਵਾਰੰਟੀ
+    body: ਜੇ ਸਾਡੀ ਮੁਰੰਮਤ ਤਿੰਨ ਸਾਲਾਂ ਵਿੱਚ ਫੇਲ੍ਹ ਹੋ ਜਾਵੇ, ਤਾਂ ਦੁਬਾਰਾ ਆਉਣਾ ਅਤੇ ਠੀਕ ਕਰਨਾ ਸਾਡੇ ਜ਼ਿੰਮੇ।
+  - title: ਪਿਛੋਕੜ-ਜਾਂਚੇ ਕਰਮਚਾਰੀ
+    body: ਹਰ ਟੈਕਨੀਸ਼ੀਅਨ Northgate ਦਾ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਕਰਮਚਾਰੀ ਹੈ, ਡਰੱਗ-ਟੈਸਟ ਕੀਤਾ ਹੋਇਆ ਅਤੇ ਨਿਸ਼ਾਨ ਵਾਲੇ ਟਰੱਕ ਵਿੱਚ।
+
+affiliations:
+  - BBB A+
+  - PHCC Colorado
+  - Denver Metro Chamber
+  - NATE-ਪ੍ਰਮਾਣਿਤ ਟੈਕਨੀਸ਼ੀਅਨ
+
+financing:
+  enabled: true
+  headline: ਵੱਡੀਆਂ ਮੁਰੰਮਤਾਂ ਲਈ ਫ਼ਾਈਨੈਂਸਿੰਗ
+  body: ਵਾਟਰ ਹੀਟਰ, ਸੀਵਰ ਲਾਈਨਾਂ ਅਤੇ ਰੀਪਾਈਪਿੰਗ ਦਾ ਭੁਗਤਾਨ ਕਿਸ਼ਤਾਂ ਵਿੱਚ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਆਪਣੀ ਦਰ ਜਾਂਚਣ ਵਿੱਚ ਦੋ ਮਿੰਟ ਲੱਗਦੇ ਹਨ ਅਤੇ ਤੁਹਾਡੇ ਕ੍ਰੈਡਿਟ ਸਕੋਰ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪੈਂਦਾ।
+  terms:
+    - term: 12 ਮਹੀਨੇ
+      rate: 0% APR
+      note: ਨਕਦ ਦੇ ਬਰਾਬਰ, ਮਨਜ਼ੂਰ ਕ੍ਰੈਡਿਟ ’ਤੇ
+    - term: 36 ਮਹੀਨੇ
+      rate: 7.99% APR
+      note: ਪੱਕੀ ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤ
+    - term: 60 ਮਹੀਨੇ
+      rate: 9.99% APR
+      note: $5,000 ਤੋਂ ਵੱਧ ਦੇ ਕੰਮਾਂ ਲਈ
+
+membership:
+  enabled: true
+  name: Northgate Priority Plan
+  price: $19/ਮਹੀਨਾ
+  perks:
+    - ਪੂਰੇ ਘਰ ਦੀ ਸਾਲਾਨਾ ਪਲੰਬਿੰਗ ਜਾਂਚ
+    - ਵਾਟਰ ਹੀਟਰ ਦੀ ਫ਼ਲੱਸ਼ਿੰਗ ਅਤੇ ਐਨੋਡ ਜਾਂਚ
+    - ਡਿਸਪੈਚ ਕਤਾਰ ਵਿੱਚ ਸਭ ਤੋਂ ਅੱਗੇ, ਉਸੇ ਦਿਨ
+    - ਕੰਮਕਾਜੀ ਸਮੇਂ ਤੋਂ ਬਾਅਦ ਜਾਂ ਹਫ਼ਤੇ ਦੇ ਅੰਤ ’ਤੇ ਕੋਈ ਵਾਧੂ ਖ਼ਰਚਾ ਨਹੀਂ
+    - ਹਰ ਮੁਰੰਮਤ ’ਤੇ 15% ਛੋਟ
+    - $89 ਡਿਸਪੈਚ ਫ਼ੀਸ ਮੁਆਫ਼
+
+commercial:
+  enabled: true
+  headline: ਇੱਕ ਵਪਾਰਕ ਡੈਸਕ ਜੋ ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ ਖੁੱਲ੍ਹਾ ਰੱਖਦਾ ਹੈ
+  body: ਰੈਸਟੋਰੈਂਟਾਂ, ਪ੍ਰਾਪਰਟੀ ਮੈਨੇਜਰਾਂ ਅਤੇ ਫ਼ੈਸਿਲਿਟੀ ਟੀਮਾਂ ਨੂੰ ਆਪਣਾ ਡਿਸਪੈਚਰ, ਨਿਰਧਾਰਤ ਮੇਨਟੇਨੈਂਸ ਅਤੇ ਕੰਮਕਾਜੀ ਸਮੇਂ ਤੋਂ ਬਾਅਦ ਦੀਆਂ ਟੀਮਾਂ ਮਿਲਦੀਆਂ ਹਨ, ਤਾਂ ਜੋ ਪਲੰਬਿੰਗ ਦਾ ਕੰਮ ਉਦੋਂ ਹੋਵੇ ਜਦੋਂ ਤੁਹਾਡੇ ਦਰਵਾਜ਼ੇ ਬੰਦ ਹੋਣ।
+  sectors:
+    - ਰੈਸਟੋਰੈਂਟ ਅਤੇ ਰਸੋਈਆਂ
+    - ਮਲਟੀਫ਼ੈਮਿਲੀ ਅਤੇ HOAs
+    - ਪ੍ਰਾਪਰਟੀ ਮੈਨੇਜਰ
+    - ਰਿਟੇਲ ਅਤੇ ਦਫ਼ਤਰ
+    - ਸਕੂਲ ਅਤੇ ਚਰਚ
+    - ਹਲਕਾ ਉਦਯੋਗ
+  points:
+    - title: ਇੱਕ ਖਾਤਾ, ਹਰ ਸਾਈਟ
+      body: ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਥਾਵਾਂ ਲਈ ਇੱਕੋ ਖਾਤਾ ਅਤੇ ਡਿਸਪੈਚਰ, ਹਰ ਪਤੇ ਦੇ ਕੰਮਾਂ ਦੇ ਇਤਿਹਾਸ ਸਮੇਤ।
+    - title: ਰਾਤ ਅਤੇ ਹਫ਼ਤੇ ਦੇ ਅੰਤ ਦੀਆਂ ਟੀਮਾਂ
+      body: ਜੈਟਿੰਗ, ਬੈਕਫ਼ਲੋ ਟੈਸਟਿੰਗ ਅਤੇ ਮੁਰੰਮਤਾਂ ਰਾਤ ਨੂੰ ਨਿਰਧਾਰਤ, ਤਾਂ ਜੋ ਪਲੰਬਿੰਗ ਲਈ ਤੁਹਾਨੂੰ ਬੰਦ ਨਾ ਕਰਨਾ ਪਵੇ।
+    - title: Net-30 ਬਿਲਿੰਗ
+      body: PO ਨੰਬਰਾਂ, ਫ਼ੋਟੋਆਂ ਅਤੇ ਟੈਕਨੀਸ਼ੀਅਨ ਨੋਟਸ ਵਾਲੇ ਬਿੱਲ, ਜੋ ਤੁਹਾਡੀ ਅਕਾਊਂਟਸ ਟੀਮ ਫ਼ਾਈਲ ਕਰ ਸਕੇ।
+    - title: ਰੋਕਥਾਮ ਵਾਲੀ ਮੇਨਟੇਨੈਂਸ
+      body: ਗ੍ਰੀਸ ਲਾਈਨ ਜੈਟਿੰਗ, ਬੈਕਫ਼ਲੋ ਸਰਟੀਫ਼ਿਕੇਸ਼ਨ ਅਤੇ ਵਾਟਰ ਹੀਟਰ ਸੇਵਾ, ਸਾਡੇ ਵੱਲੋਂ ਰੱਖੇ ਕੈਲੰਡਰ ਮੁਤਾਬਕ।
+  phone: (303) 555-0177
+  phoneHref: tel:+13035550177
+
+# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
+# booking:
+#   url: https://…
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/

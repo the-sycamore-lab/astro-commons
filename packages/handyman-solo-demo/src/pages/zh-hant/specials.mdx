@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import SpecialsLayout from "../../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="小小優惠"
+  intro="不用列印，也不用剪優惠券。第一封簡訊提一下，我就從價格裡扣掉。每次到府限用一項。"
+  description={`${company.name} 在 Tucson 的常態優惠。`}
+/>

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# ਕਾਰੋਬਾਰ ਬਾਰੇ ਸੱਚੀ ਜਾਣਕਾਰੀ। ਵਿਕਲਪਿਕ ਫੀਲਡਾਂ ਹਟਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ; ਜੋ ਉਨ੍ਹਾਂ ਨੂੰ
+# ਦਿਖਾਉਂਦਾ ਹੈ, ਉਹ ਵੀ ਫਿਰ ਹਟ ਜਾਂਦਾ ਹੈ। ਫੀਲਡਾਂ ਦੀ ਜਾਣਕਾਰੀ: @sycamore-lab/astro-handyman-heritage
+# ਵਿੱਚ src/content/schemas.ts।
+
+name: Brandt & Daughters Plumbing
+legalName: Brandt & Daughters Plumbing, Inc.
+tagline: Milwaukee ਦੇ ਘਰਾਂ ਲਈ ਪਲੰਬਿੰਗ ਅਤੇ ਹੀਟਿੰਗ
+description: Milwaukee ਦੇ ਤੀਜੀ ਪੀੜ੍ਹੀ ਦੇ ਪਲੰਬਰ, ਪੁਰਾਣੇ ਘਰਾਂ ਅਤੇ ਨਵੀਆਂ ਸਮੱਸਿਆਵਾਂ ਲਈ। ਲੀਕ, ਨਾਲੀਆਂ, ਵਾਟਰ ਹੀਟਰ, ਬੋਇਲਰ ਅਤੇ ਸਿੱਕੇ ਦੀਆਂ ਸਰਵਿਸ ਲਾਈਨਾਂ, 1962 ਤੋਂ Brandt ਦੇ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਮੁਲਾਜ਼ਮਾਂ ਵੱਲੋਂ।
+founded: 1962
+businessType: Plumber
+logo:
+  text: Brandt & Daughters
+  mark: B&D
+
+contact:
+  phone: (414) 555-0162
+  phoneHref: tel:+14145550162
+  sms: sms:+14145550162
+  email: shop@brandtanddaughters.example
+  address:
+    street: 2716 S. Kinnickinnic Ave
+    city: Milwaukee
+    region: WI
+    postalCode: "53207"
+    country: US
+  # ਕਲਾਇੰਟ ਦੇ ਆਪਣੇ embed URL ਨਾਲ ਬਦਲੋ
+  mapEmbed: https://www.google.com/maps?q=Bay+View,+Milwaukee,+WI&output=embed
+
+hours:
+  - days: ਸੋਮ–ਸ਼ੁੱਕਰ
+    time: ਸਵੇਰੇ 7 ਵਜੇ – ਸ਼ਾਮ 5:30 ਵਜੇ
+  - days: ਸ਼ਨੀ
+    time: ਸਵੇਰੇ 8 ਵਜੇ – ਦੁਪਹਿਰ 12 ਵਜੇ
+  - days: ਐਤ
+    time: ਸਿਰਫ਼ ਐਮਰਜੈਂਸੀ, ਫ਼ੋਨ ਰਾਹੀਂ
+
+emergency:
+  enabled: true
+  label: ਐਮਰਜੈਂਸੀ ਕਾਲਾਂ ਦਿਨ-ਰਾਤ ਸੁਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ
+  note: ਕੰਮ ਦੇ ਸਮੇਂ ਤੋਂ ਬਾਅਦ, ਫ਼ੋਨ ਸਾਡੇ ਪਰਿਵਾਰ ਦੇ ਕਿਸੇ ਘਰ ਵਿੱਚ ਵੱਜਦਾ ਹੈ।
+
+credentials:
+  license: "WI Master Plumber Lic. #MP-40517"
+  insured: ਬੀਮਾਸ਼ੁਦਾ, $2M ਜਨਰਲ ਲਾਇਬਿਲਟੀ
+  bonded: true
+
+stats:
+  rating: 4.9
+  reviewCount: 612
+  reviewSource: Google
+  technicians: 9
+
+guarantees:
+  - title: ਸਾਡੇ ਕੰਮ ’ਤੇ ਦੋ ਸਾਲ ਦੀ ਗਰੰਟੀ
+    body: ਜੇ ਸਾਡੀ ਕੀਤੀ ਮੁਰੰਮਤ ਦੋ ਸਾਲਾਂ ਦੇ ਅੰਦਰ ਖ਼ਰਾਬ ਹੋ ਜਾਵੇ, ਤਾਂ ਅਸੀਂ ਵਾਪਸ ਆ ਕੇ ਮੁਫ਼ਤ ਠੀਕ ਕਰਦੇ ਹਾਂ, ਪੁਰਜ਼ੇ ਅਤੇ ਮਜ਼ਦੂਰੀ ਸਮੇਤ।
+  - title: ਔਜ਼ਾਰ ਚੁੱਕਣ ਤੋਂ ਪਹਿਲਾਂ ਕੀਮਤ
+    body: ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਲਿਖਤੀ ਕੀਮਤ ਮਿਲਦੀ ਹੈ। ਜੇ ਕੰਮ ਵੱਡਾ ਨਿਕਲੇ, ਤਾਂ ਅਸੀਂ ਰੁਕ ਕੇ ਪਹਿਲਾਂ ਤੁਹਾਡੇ ਤੋਂ ਪੁੱਛਦੇ ਹਾਂ।
+  - title: ਤੁਹਾਡੇ ਦਰਵਾਜ਼ੇ ’ਤੇ Brandt ਦਾ ਆਪਣਾ ਮੁਲਾਜ਼ਮ
+    body: ਕੋਈ ਸਬ-ਕੰਟਰੈਕਟਰ ਨਹੀਂ। ਤੁਹਾਡੇ ਘਰ ਵਿੱਚ ਕੰਮ ਕਰਨ ਵਾਲਾ ਹਰ ਵਿਅਕਤੀ ਸਾਡਾ ਆਪਣਾ ਮੁਲਾਜ਼ਮ ਹੈ ਅਤੇ Wisconsin ਵਿੱਚ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਹੈ।
+  - title: ਜਿਵੇਂ ਮਿਲਿਆ, ਉਵੇਂ ਹੀ ਛੱਡਦੇ ਹਾਂ
+    body: ਫ਼ਰਸ਼ ’ਤੇ ਕੱਪੜੇ ਵਿਛਾਉਂਦੇ ਹਾਂ, ਪੁਰਾਣੇ ਪੁਰਜ਼ੇ ਨਾਲ ਲੈ ਜਾਂਦੇ ਹਾਂ, ਅਤੇ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਬੇਸਮੈਂਟ ਸਾਫ਼ ਕਰ ਦਿੰਦੇ ਹਾਂ।
+
+affiliations:
+  - PHCC of Wisconsin
+  - Bay View Business Association
+  - BBB A+
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/
+
+story:
+  signedBy: Nora & Kate Brandt
+  generations:
+    - name: Walter Brandt
+      years: 1962–1989
+      note: Kinnickinnic Avenue ਉੱਤੇ ਇੱਕ ਟਰੱਕ ਨਾਲ ਦੁਕਾਨ ਖੋਲ੍ਹੀ, ਅਤੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ਆਪਣਾ ਨਾਮ ਲਿਖਵਾਇਆ।
+    - name: Frank Brandt
+      years: 1989–2016
+      note: ਬੋਇਲਰ ਅਤੇ ਹੀਟਿੰਗ ਦਾ ਕੰਮ ਜੋੜਿਆ, ਅਤੇ ਜਦੋਂ ਧੀਆਂ ਨੇ ਲਾਇਸੈਂਸ ਲਏ ਤਾਂ ਫ਼ਰਮ ਦਾ ਨਾਮ ਬਦਲ ਦਿੱਤਾ।
+    - name: Nora & Kate Brandt
+      years: 2016–ਹੁਣ ਤੱਕ
+      note: ਹੁਣ ਦੁਕਾਨ ਚਲਾਉਂਦੀਆਂ ਹਨ, ਅਜੇ ਵੀ ਫ਼ੋਨ ਆਪ ਚੁੱਕਦੀਆਂ ਹਨ, ਅਤੇ ਬਿੱਲ ਬਣਨ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਕੰਮ ਆਪ ਜਾਂਚਦੀਆਂ ਹਨ।

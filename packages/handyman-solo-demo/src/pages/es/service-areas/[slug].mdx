@@ -1,0 +1,27 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-solo/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-solo/server";
+import { getAreaPageStaticPaths } from "@sycamore-lab/astro-handyman-solo/server";
+
+import ServiceAreaLayout from "../../../layouts/service-area-layout.astro";
+
+export const getStaticPaths = () => getAreaPageStaticPaths("es");
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("es");
+
+<ServiceAreaLayout
+  title={`Plomera en ${props.area.name}, ${company.contact.address.region}`}
+  heading={`Plomería en ${props.area.name}`}
+  intro={`Llevo ${years} años trabajando en ${props.area.name}. Siempre la misma persona, y un precio fijo antes de empezar.`}
+  description={`${company.owner.name}, plomera con licencia que trabaja en ${props.area.name}, condado de ${props.area.county}.`}
+  servicesTitle={`Lo que arreglo en ${props.area.name}`}
+/>

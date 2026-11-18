@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="Contacte al taller"
+  heading="Llame, escriba o pase por el taller"
+  intro="Llame para la respuesta más rápida. O envíe el formulario y le devolvemos la llamada el mismo día hábil para fijar una hora."
+  description={`Llame al ${company.contact.phone} o solicite un plomero en línea.`}
+/>

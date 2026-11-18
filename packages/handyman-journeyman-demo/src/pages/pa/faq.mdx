@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import FaqLayout from "../../layouts/faq-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<FaqLayout
+  title="ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ"
+  description={`ਰੇਟ, ਸਮੇਂ ਅਤੇ ਗਰੰਟੀ ਬਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ, ${company.owner.name} ਵੱਲੋਂ।`}
+  sectionTitle="ਰੇਟ, ਸਮਾਂ ਅਤੇ ਮੇਰੇ ਕੰਮ ਦਾ ਢੰਗ"
+/>

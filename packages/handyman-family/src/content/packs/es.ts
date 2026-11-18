@@ -146,6 +146,7 @@ export async function es(locale: string): Promise<LocalePack> {
       intro: "Mencione la oferta cuando llame. Una por visita.",
       expires: "Válida hasta",
       claim: "Llame para usarla",
+      promo: "{amount} {title}.",
     },
     areas: {
       title: city ? `Alrededor de ${city}` : "Dónde trabajamos",

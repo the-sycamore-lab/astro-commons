@@ -41,7 +41,7 @@ export default defineConfig([
     // A locale pack is one function holding a table of wording, so it's
     // as long as the table.
     name: "handyman-heritage/locale-packs",
-    files: ["src/content/packs/en.ts", "src/content/packs/es.ts"],
+    files: ["src/content/packs/{en,es,zh-hant,zh-hans,pa}.ts"],
     rules: {
       "max-lines-per-function": "off",
     },

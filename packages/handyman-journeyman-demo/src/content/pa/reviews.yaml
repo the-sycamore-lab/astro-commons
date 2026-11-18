@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. The `service` reads like a
+# line on a punch list. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+
+- id: r1
+  author: Dana P.
+  location: Lawrenceville
+  rating: 5
+  source: Google
+  date: 2026-09-18
+  service: ਪੌੜੀਆਂ ਵਾਲੀ ਥਾਂ ਵਿੱਚ ਪਲਸਤਰ ਦੀਆਂ ਛੇ ਤਰੇੜਾਂ ਭਰੀਆਂ
+  featured: true
+  body: ਹੁਣ ਉਹ ਲੱਭਦੀਆਂ ਹੀ ਨਹੀਂ। ਉਨ੍ਹਾਂ ਨੇ ਪੂਰੀ ਪੌੜੀਆਂ ਵਾਲੀ ਥਾਂ ਢਕੀ ਅਤੇ ਜਾਂਦੇ ਹੋਏ ਵੈਕਿਊਮ ਵੀ ਕੀਤਾ।
+
+- id: r2
+  author: Ray S.
+  location: Bloomfield
+  rating: 5
+  source: Google
+  date: 2026-08-30
+  service: ਤਿੰਨ ਦਰਵਾਜ਼ੇ ਠੀਕ ਕੀਤੇ ਜੋ ਬੰਦ ਨਹੀਂ ਹੁੰਦੇ ਸਨ
+  featured: true
+  body: ਹਰ ਦਰਵਾਜ਼ੇ ’ਤੇ ਵੀਹ ਮਿੰਟ, ਅਤੇ ਹੁਣ ਸਾਰੇ ਠੀਕ ਬੰਦ ਹੁੰਦੇ ਹਨ। ਪੈਸੇ ਬਿਲਕੁਲ ਉਨੇ ਹੀ ਲਏ ਜਿੰਨੇ ਫ਼ੋਨ ’ਤੇ ਦੱਸੇ ਸਨ।
+
+- id: r3
+  author: Priya N.
+  location: Shadyside
+  rating: 5
+  source: Google
+  date: 2026-08-12
+  service: ਇੱਟਾਂ ਦੀ ਅੰਗੀਠੀ ਉੱਤੇ TV ਲਗਾਇਆ
+  featured: true
+  body: ਦੋ ਹੋਰ ਬੰਦਿਆਂ ਨੇ ਕਿਹਾ ਸੀ ਕਿ ਲੱਕੜ ਦੇ ਥੰਮ੍ਹ ਤੋਂ ਬਿਨਾਂ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ। Mike ਨੇ ਸਹੀ ਐਂਕਰ ਵਰਤੇ ਅਤੇ ਤਾਰ ਨੂੰ ਇੱਟਾਂ ਦੇ ਜੋੜ ਵਿੱਚ ਲੁਕਾ ਦਿੱਤਾ।
+
+- id: r4
+  author: Tom & Lena W.
+  location: Highland Park
+  rating: 5
+  source: Google
+  date: 2026-07-25
+  service: ਪੇਂਟ ਨਾਲ ਜਾਮ ਚਾਰ ਖਿੜਕੀਆਂ ਖੋਲ੍ਹੀਆਂ, ਨਵੀਆਂ ਰੱਸੀਆਂ ਪਾਈਆਂ
+  featured: true
+  body: ਅੱਠ ਸਾਲਾਂ ਵਿੱਚ ਪਹਿਲੀ ਵਾਰ ਅਸੀਂ ਬੈੱਡਰੂਮ ਦੀਆਂ ਖਿੜਕੀਆਂ ਖੋਲ੍ਹ ਸਕਦੇ ਹਾਂ। ਵਾਜਬ ਰੇਟ, ਅਤੇ ਉਨ੍ਹਾਂ ਨੇ ਸਭ ਕੁਝ ਸਮਝਾਇਆ।
+
+- id: r5
+  author: Marguerite K.
+  location: Regent Square
+  rating: 5
+  source: Nextdoor
+  date: 2026-07-03
+  service: ਅੱਧੇ ਦਿਨ ਦੀ ਘਰੇਲੂ ਕੰਮਾਂ ਦੀ ਲਿਸਟ
+  body: ਮੇਰੀ ਲਿਸਟ ਵਿੱਚ ਗਿਆਰਾਂ ਕੰਮ ਸਨ। ਉਨ੍ਹਾਂ ਨੇ ਦਸ ਕੀਤੇ, ਅਤੇ ਦੱਸਿਆ ਕਿ ਗਿਆਰ੍ਹਵੇਂ ਲਈ ਇਲੈਕਟ੍ਰੀਸ਼ਨ ਚਾਹੀਦਾ ਹੈ, ਨਾਲੇ ਇੱਕ ਨਾਮ ਵੀ ਦਿੱਤਾ।
+
+- id: r6
+  author: Jamal R.
+  location: Polish Hill
+  rating: 4
+  source: Google
+  date: 2026-06-14
+  service: ਚੱਲਦੀ ਰਹਿੰਦੀ ਟਾਇਲਟ ਦੀ ਮੁਰੰਮਤ, ਰਸੋਈ ਦੀ ਨਵੀਂ ਟੂਟੀ
+  body: ਬੁਕਿੰਗ ਡੇਢ ਹਫ਼ਤਾ ਅੱਗੇ ਦੀ ਮਿਲੀ, ਜੋ ਮੇਰੀ ਉਮੀਦ ਤੋਂ ਲੰਮੀ ਸੀ। ਕੰਮ ਬਹੁਤ ਵਧੀਆ ਸੀ ਅਤੇ ਰਸਤੇ ਵਿੱਚ ਹੁੰਦਿਆਂ ਉਨ੍ਹਾਂ ਨੇ ਮੈਸੇਜ ਕੀਤਾ।
+
+- id: r7
+  author: Hannah B.
+  location: Squirrel Hill
+  rating: 5
+  source: Google
+  date: 2026-05-21
+  service: ਬੱਚੇ ਦਾ ਪੰਘੂੜਾ ਜੋੜਿਆ ਅਤੇ ਦੋ ਡ੍ਰੈਸਰ ਕੰਧ ਨਾਲ ਬੰਨ੍ਹੇ
+  body: ਡੇਢ ਘੰਟੇ ਵਿੱਚ ਪੂਰਾ, ਡੱਬੇ ਵੀ ਲੈ ਗਏ। ਉਨ੍ਹਾਂ ਨੇ ਮੈਨੂੰ ਡਿੱਗਣ ਤੋਂ ਰੋਕਣ ਵਾਲੇ ਪਟੇ ਵਿਖਾਏ ਤਾਂ ਜੋ ਮੈਂ ਬਾਅਦ ਵਿੱਚ ਚੈੱਕ ਕਰ ਸਕਾਂ।
+
+- id: r8
+  author: Steve O.
+  location: Millvale
+  rating: 5
+  source: Google
+  date: 2026-04-09
+  service: ਪੰਜ ਲਾਈਟ ਫਿਟਿੰਗਾਂ ਬਦਲੀਆਂ
+  body: ਸਾਫ਼-ਸੁਥਰਾ ਕੰਮ, ਅਤੇ ਇੱਕ ਪੁਰਾਣੇ ਬਕਸੇ ਵਿੱਚ ਢਿੱਲੀ ਤਾਰ ਫੜ ਕੇ ਨਵੀਂ ਲਾਈਟ ਲਗਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਠੀਕ ਕਰ ਦਿੱਤੀ।

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# 关于这家公司的事实。可选字段可以删除，显示它们的内容也会随之省略。
+# 字段说明：@sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
+
+name: Brandt & Daughters Plumbing
+legalName: Brandt & Daughters Plumbing, Inc.
+tagline: 为 Milwaukee 家庭提供水管与供暖服务
+description: Milwaukee 三代传承的水管工，专修老房子和新问题。漏水、下水道、热水器、锅炉和铅制入户水管，自 1962 年起由持证的 Brandt 自家员工完成。
+founded: 1962
+businessType: Plumber
+logo:
+  text: Brandt & Daughters
+  mark: B&D
+
+contact:
+  phone: (414) 555-0162
+  phoneHref: tel:+14145550162
+  sms: sms:+14145550162
+  email: shop@brandtanddaughters.example
+  address:
+    street: 2716 S. Kinnickinnic Ave
+    city: Milwaukee
+    region: WI
+    postalCode: "53207"
+    country: US
+  # 换成客户自己的嵌入地图网址
+  mapEmbed: https://www.google.com/maps?q=Bay+View,+Milwaukee,+WI&output=embed
+
+hours:
+  - days: 周一至周五
+    time: 上午7点–下午5:30
+  - days: 周六
+    time: 上午8点–中午12点
+  - days: 周日
+    time: 紧急情况请来电
+
+emergency:
+  enabled: true
+  label: 紧急来电，日夜都有人接
+  note: 下班以后，电话会转到我们家里。
+
+credentials:
+  license: "WI Master Plumber Lic. #MP-40517"
+  insured: 已投保，200万美元一般责任险
+  bonded: true
+
+stats:
+  rating: 4.9
+  reviewCount: 612
+  reviewSource: Google
+  technicians: 9
+
+guarantees:
+  - title: 施工保修两年
+    body: 我们修过的地方两年内出了问题，我们上门免费重修，零件和人工都不收钱。
+  - title: 先报价，再动手
+    body: 开工前您会拿到书面报价。如果活儿比预想的大，我们会先停下来问您。
+  - title: 上门的都是 Brandt 自己的员工
+    body: 绝不转包。在您家里干活的每个人都在我们的工资单上，并持有 Wisconsin 执照。
+  - title: 走时和来时一样干净
+    body: 先铺好防护布，旧零件全部带走，离开前把地下室打扫干净。
+
+affiliations:
+  - PHCC of Wisconsin
+  - Bay View Business Association
+  - BBB A+
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/
+
+story:
+  signedBy: Nora & Kate Brandt
+  generations:
+    - name: Walter Brandt
+      years: 1962–1989
+      note: 在 Kinnickinnic Avenue 开了这家店，只有一辆卡车，车门上漆着他自己的名字。
+    - name: Frank Brandt
+      years: 1989–2016
+      note: 增加了锅炉和供暖业务，女儿们考到执照后，把公司改了名。
+    - name: Nora & Kate Brandt
+      years: 2016–至今
+      note: 如今由她们经营这家店，仍然亲自接电话，每单活儿开账单前仍要亲自检查。

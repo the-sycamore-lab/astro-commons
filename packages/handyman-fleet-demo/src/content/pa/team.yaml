@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# Team members. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: dana
+  name: Dana Okafor
+  role: ਸੰਸਥਾਪਕ ਅਤੇ ਮਾਸਟਰ ਪਲੰਬਰ
+  since: 2004
+  bio: ਦੋ ਟਰੱਕਾਂ ਅਤੇ Globeville ਵਿੱਚ ਕਿਰਾਏ ਦੀ ਇੱਕ ਥਾਂ ਨਾਲ Northgate ਸ਼ੁਰੂ ਕੀਤੀ। ਅੱਜ ਵੀ ਹਫ਼ਤੇ ਵਿੱਚ ਇੱਕ ਵਾਰ ਕਿਸੇ ਨਵੇਂ ਟੈਕਨੀਸ਼ੀਅਨ ਨਾਲ ਜਾਂਦੀ ਹੈ।
+
+- id: luis
+  name: Luis Archuleta
+  role: ਫ਼ੀਲਡ ਆਪ੍ਰੇਸ਼ਨਜ਼ ਮੈਨੇਜਰ
+  since: 2009
+  bio: ਫਲੀਟ, ਗੋਦਾਮ ਅਤੇ ਟ੍ਰੇਨਿੰਗ ਪ੍ਰੋਗਰਾਮ ਚਲਾਉਂਦੇ ਹਨ। ਜਾਣਦੇ ਹਨ ਕਿ ਕਿਹੜੇ ਟਰੱਕ ਵਿੱਚ ਕਿਹੜਾ ਪੁਰਜ਼ਾ ਹੈ।
+
+- id: renee
+  name: Renée Marsh
+  role: ਡਿਸਪੈਚ ਮੁਖੀ
+  since: 2014
+  bio: ਸਾਡਾ ਰੂਟਿੰਗ ਬੋਰਡ ਅਤੇ ਗਾਹਕਾਂ ਨੂੰ ਮਿਲਣ ਵਾਲੇ ਟੈਕਸਟ ਅਪਡੇਟ ਬਣਾਏ। ਰਾਤ 2 ਵਜੇ ਤੁਸੀਂ ਸ਼ਾਇਦ ਉਨ੍ਹਾਂ ਦੀ ਹੀ ਆਵਾਜ਼ ਸੁਣੋਗੇ।
+
+- id: sam
+  name: Sam Whitfield
+  role: ਵਪਾਰਕ ਖਾਤਿਆਂ ਦੇ ਮੈਨੇਜਰ
+  since: 2018
+  bio: ਰੈਸਟੋਰੈਂਟਾਂ, ਪ੍ਰਾਪਰਟੀ ਮੈਨੇਜਰਾਂ ਅਤੇ HOAs ਦੀ ਦੇਖਭਾਲ ਕਰਦੇ ਹਨ, ਅਤੇ ਹਰ ਬੈਕਫ਼ਲੋ ਦੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਕੈਲੰਡਰ ’ਤੇ ਰੱਖਦੇ ਹਨ।

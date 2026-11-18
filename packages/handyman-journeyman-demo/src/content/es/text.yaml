@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Textos que dependen del negocio, y cualquier cambio a los textos de la interfaz
+# (etiquetas, botones, títulos). Cada clave tiene un valor por defecto y se puede
+# omitir. Los textos se usan tal como están escritos. Documentación de los campos:
+# src/content/text-schema.ts en @sycamore-lab/astro-handyman-journeyman.
+hero:
+  ticket:
+    title: Los trabajos pequeños de su lista, bien hechos.
+    intro: Soy Mike. Arreglo yeso, puertas, instalaciones y el resto de la lista en las casas antiguas de Pittsburgh. Le doy el precio antes de empezar y limpio antes de irme.
+  rates:
+    intro: Sin facturas sorpresa. Tarifa fija para los trabajos que hago cada semana, $85 la hora para todo lo demás, y le digo cuál aplica por teléfono.
+owner:
+  portraitBrief: Mike con ropa de trabajo en un porche de Lawrenceville, con la bolsa de herramientas a sus pies
+cta:
+  stamp:
+    title: ¿Tiene una lista? Mándemela.
+    intro: Mándeme por mensaje una foto de lo que hay que arreglar. Le llamo esa misma tarde con un precio y el primer día libre.
+  tearOff:
+    title: Manitas para casas antiguas.
+    intro: Puertas que se atoran, yeso agrietado, repisas por colgar, muebles por armar. Tome un número.
+areas:
+  title: Dónde trabajo en Pittsburgh y alrededores
+contact:
+  pickUp: Casi siempre estoy arriba de una escalera y puede que no conteste. Deje un mensaje o escríbame, y le llamo esa misma tarde.

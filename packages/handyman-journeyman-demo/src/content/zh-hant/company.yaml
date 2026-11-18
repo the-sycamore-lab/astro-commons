@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+
+name: Mike Kowalski Home Repair
+legalName: Kowalski Home Repair LLC
+tagline: 匹茲堡老房子的一人居家修繕
+description: 匹茲堡的修繕師傅，承接石膏板與灰泥牆修補、門、燈具衛浴、電視壁掛和家具組裝。定價透明、時薪實在，從頭到尾都是同一個人施工。
+founded: 2012
+businessType: HomeAndConstructionBusiness
+logo:
+  text: Kowalski Home Repair
+  mark: MK
+
+owner:
+  name: Mike Kowalski
+  title: 老闆，也是到府施工的人
+  # portrait: /images/mike.jpg
+  bio: 我在 Oakland 一家醫院當了十四年的維修木工，從防火門到水龍頭什麼都修。2012 年我買了一輛廂型車，開始幫一般住家做同樣的事。我的工作大多在市區的老房子，所以灰泥牆、下沉的門框和百年的飾條我都熟。從第一通電話到最後一顆螺絲，您接觸的都是我本人。
+  credentials:
+    - EPA Lead-Safe Certified Renovator（含鉛安全認證）
+    - OSHA 10 營建安全訓練
+    - 25 年實作經驗
+
+rates:
+  hourly: $85 / 小時
+  minimum: $125
+  tripFee: 市區內免費
+  notes:
+    - 最低收費包含到場的前 90 分鐘。
+    - 之後每 15 分鐘計費一次。
+    - 材料照成本收費，收據附在帳單上。可以由我代買，也可以您自己買。
+    - 市區範圍外加收 $25 車馬費。
+    - 可刷卡、開支票或用 Venmo。$500 以下的工作不收訂金。
+
+notOffered:
+  - title: 屋頂與三樓以上的高處
+    note: 我沒有那種梯子，也沒有相應的保險。請找屋頂師傅。
+  - title: 新增迴路、配電盤或重新配線
+    note: 在 Allegheny County，這是持照電工的工作。我只在既有的接線盒上更換燈具。
+  - title: 瓦斯管、暖氣爐和熱水器
+    note: 請找持照水電師傅或冷暖空調公司。
+  - title: 黴菌、石棉與鉛的清除
+    note: 我施工時遵守含鉛安全規範，但清除工作需要有認證的承包商。
+  - title: 整間廚房或浴室翻修
+    note: 一個人做不來。不過翻修後的收尾清單我很樂意接。
+  - title: 當天急修
+    note: 我的行程大約排到一週後。水管爆裂請先找水電師傅。
+
+contact:
+  phone: (412) 555-0187
+  phoneHref: tel:+14125550187
+  sms: sms:+14125550187
+  email: mike@kowalskirepair.example
+  address:
+    city: Pittsburgh
+    region: PA
+    postalCode: "15201"
+    country: US
+
+hours:
+  - days: 週一至週五
+    time: 上午 8 點至下午 5 點
+  - days: 週六
+    time: 小型工作，另行約定
+  - days: 週日
+    time: 休息
+
+credentials:
+  license: "PA HIC #PA171234"
+  insured: 已投保，一般責任險 $1M
+
+stats:
+  rating: 4.9
+  reviewCount: 212
+  reviewSource: Google
+
+guarantees:
+  - title: 先報價再動工
+    body: 開工前您會拿到書面的定價或估價。如果工作範圍變大，我會先停下來問您。
+  - title: 說幾點到就幾點到
+    body: 我會給您日期和兩小時的時段，出發時傳簡訊通知您。
+  - title: 施工保固一年
+    body: 我修好的東西一年內出問題，我免費回來修。
+  - title: 家裡保持乾淨
+    body: 先鋪防塵布，灰塵不出房間，舊零件和包裝材料我一併帶走。
+
+booking:
+  # External scheduler (Jobber, Housecall Pro…). Set a url to show "Book online" buttons.
+  # url: https://…
+  leadTime: 目前預約約需等 8 天
+
+social:
+  google: https://g.page/
+  nextdoor: https://nextdoor.com/

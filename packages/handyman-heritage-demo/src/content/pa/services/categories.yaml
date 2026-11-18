@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../.astro/collections/serviceCategories.schema.json
+#
+# ਸੇਵਾ ਫ਼ਾਈਲਾਂ ਵਿੱਚ `category` ਮੁੱਲਾਂ ਦਾ ਕ੍ਰਮ। ਜੋ ਸ਼੍ਰੇਣੀਆਂ ਇੱਥੇ ਨਹੀਂ ਹਨ, ਉਹ
+# ਆਖ਼ਰ ਵਿੱਚ ਆਉਂਦੀਆਂ ਹਨ।
+order:
+  - ਮੁਰੰਮਤ
+  - ਨਾਲੀਆਂ ਅਤੇ ਸੀਵਰ
+  - ਵਾਟਰ ਹੀਟਰ ਅਤੇ ਹੀਟਿੰਗ
+  - ਪੁਰਾਣੇ ਘਰਾਂ ਦਾ ਕੰਮ

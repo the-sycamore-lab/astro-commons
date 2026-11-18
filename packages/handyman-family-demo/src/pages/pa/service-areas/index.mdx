@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import ServiceAreasLayout from "../../../layouts/service-areas-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServiceAreasLayout
+  title="ਅਸੀਂ ਕਿੱਥੇ ਕੰਮ ਕਰਦੇ ਹਾਂ"
+  heading="ਅਸੀਂ ਕਿੱਥੇ ਕੰਮ ਕਰਦੇ ਹਾਂ"
+  intro={`ਸਾਡੀ ਦੁਕਾਨ West ${company.contact.address.city} ਵਿੱਚ ਹੈ। ਅਸੀਂ Buncombe County ਅਤੇ Henderson ਦੇ ਕੁਝ ਹਿੱਸੇ ਵਿੱਚ ਕੰਮ ਕਰਦੇ ਹਾਂ, ਪਹਾੜੀ ਸੜਕਾਂ ਉੱਤੇ ਵੀ।`}
+  description={`${company.name} ਵੱਲੋਂ ਸੇਵਾ ਦਿੱਤੇ ਜਾਂਦੇ ਸ਼ਹਿਰ ਅਤੇ ਇਲਾਕੇ।`}
+  sectionTitle="ਸ਼ਹਿਰ ਅਤੇ ਇਲਾਕੇ"
+/>

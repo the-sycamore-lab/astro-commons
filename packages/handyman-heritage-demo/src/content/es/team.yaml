@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# Miembros del equipo. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-heritage.
+
+- id: nora
+  name: Nora Brandt
+  role: Maestra plomera, copropietaria
+  since: 2004
+  bio: Nieta de Walter. Empezó barriendo el taller a los catorce años y hoy cotiza ella misma cada trabajo de drenaje y de cambio de tubería.
+
+- id: kate
+  name: Kate Brandt
+  role: Maestra plomera, copropietaria
+  since: 2007
+  bio: Lleva el área de calefacción y forma a los aprendices. A ella hay que preguntarle por una caldera de los años veinte.
+
+- id: frank
+  name: Frank Brandt
+  role: Segunda generación, semijubilado
+  since: 1974
+  bio: Todavía viene casi todas las mañanas, y todavía sabe qué sótanos de Bay View se inundan primero.
+
+- id: luis
+  name: Luis Ortega
+  role: Plomero oficial principal
+  since: 2011
+  bio: Calentadores de agua y líneas de servicio de plomo. Ha cambiado más acometidas en Milwaukee que nadie en el equipo.
+
+- id: deb
+  name: Deb Kowalski
+  role: Gerente de oficina
+  since: 1998
+  bio: La voz del teléfono desde hace veinticinco años. Lleva la agenda y se acuerda de la casa de cada cliente.
+
+- id: sam
+  name: Sam Brandt-Reyes
+  role: Aprendiz
+  since: 2024
+  bio: El hijo de Kate, en su segundo año del programa estatal de aprendices. Quizás la cuarta generación.

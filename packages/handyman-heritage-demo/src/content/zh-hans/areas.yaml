@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# 服务区域，每个城市或社区一条。每条都需要唯一的 `id`。字段说明：
+# @sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
+
+- id: bay-view
+  name: Bay View
+  county: Milwaukee
+  primary: true
+  zips:
+    - "53207"
+    - "53235"
+  blurb: 我们的店从 1962 年起就开在 Kinnickinnic Avenue。Bay View 的大多数来电，一小时内就有水管工上门。
+
+- id: milwaukee
+  name: Milwaukee
+  county: Milwaukee
+  zips:
+    - "53202"
+    - "53204"
+    - "53211"
+    - "53212"
+    - "53215"
+    - "53221"
+  blurb: 从 East Side 的双拼房到南区的平房，这座城市的房子和里面的管道，我们都熟。
+
+- id: wauwatosa
+  name: Wauwatosa
+  county: Milwaukee
+  zips:
+    - "53213"
+    - "53226"
+  blurb: Tosa 那些 1920 年代的老房子还用着原装锅炉和陶土排污管，问题不少，我们也一直很忙。
+
+- id: west-allis
+  name: West Allis
+  county: Milwaukee
+  zips:
+    - "53214"
+    - "53219"
+    - "53227"
+
+- id: shorewood
+  name: Shorewood
+  county: Milwaukee
+  zips:
+    - "53211"
+  blurb: 我们在 Shorewood 的活儿，大部分是铅制入户水管和蒸汽暖气片。
+
+- id: whitefish-bay
+  name: Whitefish Bay
+  county: Milwaukee
+  zips:
+    - "53217"
+
+- id: cudahy
+  name: Cudahy
+  county: Milwaukee
+  zips:
+    - "53110"
+
+- id: st-francis
+  name: St. Francis
+  county: Milwaukee
+  zips:
+    - "53235"
+
+- id: greenfield
+  name: Greenfield
+  county: Milwaukee
+  zips:
+    - "53220"
+    - "53221"
+    - "53228"
+
+- id: south-milwaukee
+  name: South Milwaukee
+  county: Milwaukee
+  zips:
+    - "53172"

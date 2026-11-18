@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../.astro/collections/serviceCategories.schema.json
+#
+# Orden de los valores de `category` de los archivos de servicios. Las categorías
+# que no aparecen van al final.
+order:
+  - Desagües y alcantarillado
+  - Calentadores de agua
+  - Fugas y tuberías
+  - Comercial

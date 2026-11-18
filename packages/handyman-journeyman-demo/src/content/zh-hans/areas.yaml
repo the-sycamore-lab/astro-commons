@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Service areas, one entry per city or neighborhood. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-journeyman.
+
+- id: lawrenceville
+  name: Lawrenceville
+  county: Allegheny
+  primary: true
+  zips:
+    - "15201"
+  blurb: 我家离 Butler Street 只隔几个街区，所以我每周的活儿大多从 Lawrenceville 的联排老房开始。
+
+- id: bloomfield
+  name: Bloomfield
+  county: Allegheny
+  zips:
+    - "15224"
+  blurb: 窄窄的红砖房，满屋的灰泥墙，门框沉降了一百年。正是我拿手的活儿。
+
+- id: highland-park
+  name: Highland Park
+  county: Allegheny
+  zips:
+    - "15206"
+  blurb: 方方正正的大老房子，原装的窗户、线条，还有很多扇门。
+
+- id: polish-hill
+  name: Polish Hill
+  county: Allegheny
+  zips:
+    - "15219"
+  blurb: 街道陡，楼梯也陡。我带一架短梯，哪儿有空位就停哪儿。
+
+- id: shadyside
+  name: Shadyside
+  county: Allegheny
+  zips:
+    - "15232"
+  blurb: 公寓和双拼房居多，常做挂装、组装和入住前的维修清单。
+
+- id: squirrel-hill
+  name: Squirrel Hill
+  county: Allegheny
+  zips:
+    - "15217"
+  blurb: 修补灰泥墙、上下推拉窗，还有在砖砌壁炉上挂电视。
+
+- id: regent-square
+  name: Regent Square
+  county: Allegheny
+  zips:
+    - "15218"
+  blurb: 红砖殖民式和都铎式老房子，原装五金我会尽量保留。
+
+- id: millvale
+  name: Millvale
+  county: Allegheny
+  zips:
+    - "15209"
+  blurb: 从 Lawrenceville 过桥就到，所以这里同样不收上门费。

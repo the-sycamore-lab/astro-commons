@@ -1,0 +1,35 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-solo/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-solo/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("pa");
+
+<AboutLayout
+  title="ਮੇਰੇ ਬਾਰੇ"
+  heading="ਮੈਂ Dana ਹਾਂ। ਪਲੰਬਿੰਗ ਮੈਂ ਕਰਦੀ ਹਾਂ।"
+  intro={`${company.contact.address.city} ਵਿੱਚ ${years} ਸਾਲਾਂ ਤੋਂ ਆਪਣਾ ਕੰਮ, ਅਤੇ ਸੇਲਜ਼ ਟੀਮ ਰੱਖਣ ਦਾ ਕੋਈ ਇਰਾਦਾ ਨਹੀਂ।`}
+  description={`${company.owner.name}, ਇੱਕ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ਜੋ ${company.founded} ਤੋਂ ${company.contact.address.city} ਵਿੱਚ ਇਕੱਲੀ ਕੰਮ ਕਰ ਰਹੀ ਹੈ।`}
+>
+
+ਮੈਂ {company.founded} ਵਿੱਚ ਇੱਕ ਪੁਰਾਣੇ ਟਰੱਕ, ਇੱਕ ਕੇਬਲ ਮਸ਼ੀਨ ਅਤੇ ਆਪਣੇ-ਆਪ ਨਾਲ ਕੀਤੇ ਇੱਕ ਵਾਅਦੇ ਨਾਲ {company.name} ਸ਼ੁਰੂ ਕੀਤੀ: ਲੋਕਾਂ ਨੂੰ ਇਹ ਦੱਸਣ ਵਾਲੀ ਕਿ ਕੀ ਖ਼ਰਾਬ ਹੈ ਅਤੇ ਕਿੰਨਾ ਖ਼ਰਚਾ ਆਵੇਗਾ, ਹਮੇਸ਼ਾ ਮੈਂ ਹੀ ਹੋਵਾਂਗੀ।
+
+ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਮੈਂ ਦੱਖਣੀ ਪਾਸੇ ਦੀ ਇੱਕ ਕਮਰਸ਼ੀਅਲ ਕੰਪਨੀ ਨਾਲ ਛੇ ਸਾਲ ਕੰਮ ਕੀਤਾ। ਮੈਂ ਬਹੁਤ ਕੁਝ ਸਿੱਖਿਆ, ਪਰ ਇਹ ਵੀ ਦੇਖਿਆ ਕਿ ਘਰਾਂ ਦੇ ਮਾਲਕਾਂ ਨੂੰ ਉਹ ਲੋਕ ਬੇਲੋੜੀਆਂ ਚੀਜ਼ਾਂ ਵੇਚਦੇ ਸਨ ਜਿਨ੍ਹਾਂ ਨੇ ਕਦੇ ਉਹਨਾਂ ਦਾ ਘਰ ਦੇਖਿਆ ਵੀ ਨਹੀਂ ਸੀ। ਇਕੱਲੇ ਕੰਮ ਕਰਨ ਨਾਲ ਇਹ ਮਸਲਾ ਹੱਲ ਹੋ ਜਾਂਦਾ ਹੈ। ਸਮੱਸਿਆ ਮੈਂ ਦੇਖਦੀ ਹਾਂ, ਕੀਮਤ ਮੈਂ ਦੱਸਦੀ ਹਾਂ, ਅਤੇ ਕੰਮ ਮੈਂ ਕਰਦੀ ਹਾਂ।
+
+## ਇੱਕ ਇਨਸਾਨ ਨਾਲ ਕੰਮ ਕਰਨ ਦਾ ਕੀ ਮਤਲਬ ਹੈ
+
+ਇਸ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਮੈਂ ਰਾਤ ਦੇ ਦੋ ਵਜੇ ਨਹੀਂ ਆ ਸਕਦੀ, ਅਤੇ ਮੈਂ ਇਸ ਦਾ ਦਿਖਾਵਾ ਨਹੀਂ ਕਰਾਂਗੀ। ਇਸ ਦਾ ਇਹ ਵੀ ਮਤਲਬ ਹੈ ਕਿ ਤੁਹਾਨੂੰ ਕਦੇ ਇਹ ਨਹੀਂ ਸੋਚਣਾ ਪਵੇਗਾ ਕਿ ਦਰਵਾਜ਼ੇ ’ਤੇ ਕੌਣ ਹੈ, ਕਦੇ ਕਿਸੇ ਡਿਸਪੈਚਰ ਨੂੰ ਆਪਣੀ ਗੱਲ ਦੁਹਰਾਉਣੀ ਨਹੀਂ ਪਵੇਗੀ, ਅਤੇ ਜਿਸ ਨੇ ਕੀਮਤ ਦੱਸੀ ਸੀ, ਉਹੀ ਕੁਝ ਗ਼ਲਤ ਹੋਣ ’ਤੇ ਜਵਾਬ ਦੇਵੇਗੀ।
+
+ਜਦੋਂ ਮੈਂ ਕਿਸੇ ਸਿੰਕ ਦੇ ਹੇਠਾਂ ਨਹੀਂ ਹੁੰਦੀ, ਤਾਂ ਅਕਸਰ ਸ਼ਨੀਵਾਰ ਨੂੰ Mercado ਵਿੱਚ ਜਾਂ ਸਾਈਕਲ ’ਤੇ Loop ’ਤੇ ਹੁੰਦੀ ਹਾਂ।
+
+</AboutLayout>

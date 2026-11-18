@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../.astro/collections/areas.schema.json
+#
+# Zonas de servicio, una entrada por ciudad o vecindario. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-heritage.
+
+- id: bay-view
+  name: Bay View
+  county: Milwaukee
+  primary: true
+  zips:
+    - "53207"
+    - "53235"
+  blurb: El taller está en Kinnickinnic Avenue desde 1962. A la mayoría de las llamadas de Bay View les llega un plomero en menos de una hora.
+
+- id: milwaukee
+  name: Milwaukee
+  county: Milwaukee
+  zips:
+    - "53202"
+    - "53204"
+    - "53211"
+    - "53212"
+    - "53215"
+    - "53221"
+  blurb: De los dúplex del East Side a los bungalós del sur de la ciudad, conocemos las casas de Milwaukee y sus tuberías.
+
+- id: wauwatosa
+  name: Wauwatosa
+  county: Milwaukee
+  zips:
+    - "53213"
+    - "53226"
+  blurb: Las casas de los años veinte de Tosa conservan sus calderas y sus acometidas de barro originales, y eso nos mantiene ocupados.
+
+- id: west-allis
+  name: West Allis
+  county: Milwaukee
+  zips:
+    - "53214"
+    - "53219"
+    - "53227"
+
+- id: shorewood
+  name: Shorewood
+  county: Milwaukee
+  zips:
+    - "53211"
+  blurb: Las líneas de servicio de plomo y los radiadores de vapor son la mayor parte de nuestro trabajo en Shorewood.
+
+- id: whitefish-bay
+  name: Whitefish Bay
+  county: Milwaukee
+  zips:
+    - "53217"
+
+- id: cudahy
+  name: Cudahy
+  county: Milwaukee
+  zips:
+    - "53110"
+
+- id: st-francis
+  name: St. Francis
+  county: Milwaukee
+  zips:
+    - "53235"
+
+- id: greenfield
+  name: Greenfield
+  county: Milwaukee
+  zips:
+    - "53220"
+    - "53221"
+    - "53228"
+
+- id: south-milwaukee
+  name: South Milwaukee
+  county: Milwaukee
+  zips:
+    - "53172"

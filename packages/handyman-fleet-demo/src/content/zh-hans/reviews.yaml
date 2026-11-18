@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: r1
+  author: Kendra W.
+  location: Park Hill
+  rating: 5
+  source: Google
+  date: 2026-10-21
+  service: 热水器
+  featured: true
+  body: 早上 7 点在网上约了 9–12 点的时段。9:40 收到带 Luis 照片的短信，11 点旧热水器就拆走了，午饭前就有热水了。平板上报的价和发票上的一模一样。
+
+- id: r2
+  author: Marco D.
+  location: Lakewood
+  rating: 5
+  source: Google
+  date: 2026-09-30
+  service: 排污管
+  featured: true
+  body: 他们给我看了树根的摄像头画面，给了三个书面方案，只挖了两个小坑就用胀管法换了新管。一周后院子就跟原来一样了。
+
+- id: r3
+  author: Elm & Ash Kitchen 设施部
+  location: RiNo
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  service: 隔油管道清洗
+  featured: true
+  body: Northgate 每八周在我们打烊后冲洗一次管道。换了他们以后，营业时间再也没有地漏返水。发票附照片，老板们很满意。
+
+- id: r4
+  author: Steph L.
+  location: Arvada
+  rating: 5
+  source: Yelp
+  date: 2026-08-18
+  service: 冻裂水管
+  featured: true
+  body: 凌晨 2 点地下爬行空间里的水管裂了。调度员在电话里一步步教我关总阀，值班技师不到一小时就到了。
+
+- id: r5
+  author: Ron & Gail T.
+  location: Littleton
+  rating: 4
+  source: Google
+  date: 2026-07-29
+  service: 全屋换管
+  body: 原定两天，做了三天，但第一天就告诉我们了，而且每天晚上都恢复供水。石膏板修补得很干净。这个活儿价格公道。
+
+- id: r6
+  author: Priya N.
+  location: Aurora
+  rating: 5
+  source: Google
+  date: 2026-07-03
+  service: 下水道疏通
+  body: 在约定时段内到达，穿上鞋套，疏通了主管道，还给我看了摄像头画面。我是 Priority Plan 会员，所以没收上门费。
+
+- id: r7
+  author: Jordan H.，物业经理
+  location: Westminster
+  rating: 5
+  source: Google
+  date: 2026-06-14
+  service: 防回流检测
+  body: 六处物业共四十一套装置，两周内全部检测完并报备 Denver Water。现在到期日也由他们替我们跟踪。
+
+- id: r8
+  author: Alicia R.
+  location: Wheat Ridge
+  rating: 5
+  source: Nextdoor
+  date: 2026-05-22
+  service: 漏水检测
+  body: 用热成像仪找到了地板下的漏点，只撬开一块瓷砖，而不是整个地面。每一步都解释得清清楚楚。

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# 常見問題。每筆都需要一個不重複的 `id`。欄位說明：
+# @sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
+
+- id: f1
+  home: true
+  topic: 價格
+  question: 你們是按小時收費嗎？
+  answer: 不是。我們看過現場後，會給您這件工程的書面報價。您同意後才開工，最後就照那個價錢收費。
+
+- id: f2
+  home: true
+  topic: 家族
+  question: 現在真的還是 Brandt 家在經營嗎？
+  answer: 是的。Walter 的孫女 Nora 和 Kate Brandt 擁有並經營這家店，她們的父親 Frank 大多數早上也還會進店裡。每件工程請款前，都由她們其中一人親自檢查。
+
+- id: f3
+  home: true
+  topic: 保固
+  question: 修好之後又壞了怎麼辦？
+  answer: 我們的施工品質保固兩年。這段期間內，我們修過的地方若出問題，會回來免費修好。
+
+- id: f4
+  home: true
+  topic: 預約
+  question: 今天可以來嗎？
+  answer: 漏水、排水倒灌和暖氣不熱，通常可以，緊急來電日夜都有人接。其他工程通常一週內就能排到。
+
+- id: f5
+  topic: 老房子
+  question: 你們會修老鍋爐和暖氣片嗎？
+  answer: 這是我們很大一部分的工作。各種年份的熱水和蒸汽系統我們都能保養，架上也備有不少老零件。
+
+- id: f6
+  topic: 老房子
+  question: 怎麼知道我家是不是鉛製進水管？
+  answer: 看看接進水錶的那段管子。如果是暗灰色，用鑰匙一刮就發亮，很可能就是鉛管。打電話給我們，我們免費幫您檢查。
+
+- id: f7
+  topic: 價格
+  question: 到府要收費嗎？
+  answer: 到府費為 $69，若您決定請我們施工，這筆費用就免收。
+
+- id: f8
+  topic: 員工
+  question: 你們會轉包給其他人嗎？
+  answer: 不會。進您家施工的每一個人，都是 Brandt & Daughters 的員工，並持有 Wisconsin 州執照。

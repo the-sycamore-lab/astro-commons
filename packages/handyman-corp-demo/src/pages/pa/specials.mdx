@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-corp/server";
+
+import SpecialsLayout from "../../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="ਖ਼ਾਸ ਪੇਸ਼ਕਸ਼ਾਂ ਅਤੇ ਕੂਪਨ"
+  intro="ਕਾਲ ਕਰਦੇ ਜਾਂ ਆਨਲਾਈਨ ਬੁੱਕ ਕਰਦੇ ਸਮੇਂ ਪੇਸ਼ਕਸ਼ ਦਾ ਜ਼ਿਕਰ ਕਰੋ। ਹਰ ਫੇਰੀ ’ਤੇ ਇੱਕ ਕੂਪਨ, ਹੋਰ ਪੇਸ਼ਕਸ਼ਾਂ ਨਾਲ ਲਾਗੂ ਨਹੀਂ।"
+  description={`${company.name} ਵੱਲੋਂ ਪਲੰਬਿੰਗ ਦੇ ਮੌਜੂਦਾ ਕੂਪਨ ਅਤੇ ਪੇਸ਼ਕਸ਼ਾਂ।`}
+/>

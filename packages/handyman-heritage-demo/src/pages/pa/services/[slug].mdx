@@ -1,0 +1,7 @@
+---
+layout: ../../../layouts/service-layout.astro
+---
+
+import { getServicePageStaticPaths } from "@sycamore-lab/astro-handyman-heritage/server";
+
+export const getStaticPaths = () => getServicePageStaticPaths("pa");

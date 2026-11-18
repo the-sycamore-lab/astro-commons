@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: r1
+  author: Marisol G.
+  location: Sam Hughes
+  rating: 5
+  source: Google
+  date: 2026-10-21
+  service: Calentador de agua
+  featured: true
+  body: Le mandé a Dana una foto del charco debajo de nuestro calentador un domingo en la noche. Me contestó el lunes a las 7 con un rango de precio, vino el jueves con el tanque nuevo, y la cantidad de la factura era la misma que me había dado. Además le enseñó a mi hijo adolescente dónde está la llave del gas, algo que ningún plomero había hecho por nosotros.
+
+- id: r2
+  author: Tom y Bea A.
+  location: Catalina Foothills
+  rating: 5
+  source: Google
+  date: 2026-09-03
+  service: Reparación de fugas
+  featured: true
+  body: Otras dos empresas querían cambiar toda la tubería de la casa. Dana pasó una hora buscando la única unión mala detrás de la regadera, la arregló por un hoyo del tamaño de un libro de bolsillo y nos dijo que al resto de la tubería le quedan años. Por esa honestidad ahora la llamamos para todo.
+
+- id: r3
+  author: Lupe R.
+  location: South Tucson
+  rating: 5
+  source: Google
+  date: 2026-07-15
+  service: Destape de desagües
+  featured: true
+  body: Conocía la casa de mi mamá de hace diez años, cuando todavía era aprendiz. Destapó la línea de la cocina, metió una cámara para que viéramos las raíces con nuestros propios ojos y no nos presionó a nada. Amable, rápida y limpia.
+
+- id: r4
+  author: Chris W.
+  location: Oro Valley
+  rating: 5
+  source: Google
+  date: 2026-05-28
+  service: Suavizador de agua
+  body: Nuestro suavizador no había usado sal en un año. Dana lo arregló por una fracción de lo que cuesta uno nuevo y me enseñó a revisarlo yo mismo.
+
+- id: r5
+  author: Andrea N.
+  location: Jefferson Park
+  rating: 5
+  source: Yelp
+  date: 2026-03-12
+  service: Prueba de contraflujo
+  body: Prueba hecha, resultados registrados con la ciudad y en mi correo antes de la comida. Esa misma mañana le hice cita a mi vecino.
+
+- id: r6
+  author: Sam K.
+  location: Midtown
+  rating: 5
+  source: Google
+  date: 2026-01-30
+  service: Línea de gas
+  body: Instaló una línea de gas hasta el patio para nuestro asador, sacó el permiso y atendió al inspector. Clara con el precio desde el primer mensaje.

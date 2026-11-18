@@ -28,6 +28,16 @@
   text-wrap: balance;
 }
 
+/*
+ * The headline voice is set tight for Latin letters. Gurmukhi's vowel signs
+ * sit above and below the letters, so its lines need more room and no
+ * negative tracking. Outside any layer, so it wins over the utility.
+ */
+.font-display:lang(pa) {
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
 /* Section rhythm: one place to control vertical spacing between page sections */
 @utility section {
   padding-block: clamp(3.5rem, 7vw, 6.5rem);

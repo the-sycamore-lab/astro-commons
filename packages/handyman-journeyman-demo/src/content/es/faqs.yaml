@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Preguntas frecuentes. Cada entrada necesita un `id` único. Documentación de los
+# campos: src/content/schemas.ts en @sycamore-lab/astro-handyman-journeyman.
+
+- id: f1
+  home: true
+  topic: Precios
+  question: ¿Cobra por hora o por trabajo?
+  answer: Las dos cosas. Los trabajos comunes de mi lista de precios tienen tarifa fija. Todo lo demás es a $85 la hora, con un mínimo de $125 que cubre los primeros 90 minutos. Le digo cuál aplica antes de ir.
+
+- id: f2
+  home: true
+  topic: Agenda
+  question: ¿Qué tan pronto puede venir?
+  answer: Normalmente tengo la agenda llena como a una semana. Si usted tiene flexibilidad, a veces meto trabajos pequeños en huecos antes, así que dígalo en su orden.
+
+- id: f3
+  home: true
+  topic: Precios
+  question: ¿Vale la pena llamar por una sola cosa pequeña?
+  answer: El mínimo cubre 90 minutos, así que conviene juntar varios trabajos pequeños. Casi todos me mandan una lista y la resuelvo en una sola visita.
+
+- id: f4
+  home: true
+  topic: Sobre mí
+  question: ¿Va a venir otra persona?
+  answer: No. Solo yo. No subcontrato, así que la persona con la que habla por teléfono es la que hace el trabajo.
+
+- id: f5
+  topic: Materiales
+  question: ¿Compro yo las piezas o las compra usted?
+  answer: Como prefiera. Si las compro yo, paga lo que pagué, con el recibo en la factura. Si ya tiene la lámpara o la pintura, solo llevo las herramientas.
+
+- id: f6
+  topic: Sobre mí
+  question: ¿Tiene licencia y seguro?
+  answer: Estoy registrado como contratista de mejoras para el hogar en Pensilvania (PA HIC #PA171234) y tengo un seguro de responsabilidad civil general de $1M. Le envío el certificado por correo si lo necesita.
+
+- id: f7
+  topic: Garantía
+  question: ¿Y si algo que arregló se vuelve a romper?
+  answer: Mi trabajo tiene garantía de un año. Llámeme y vuelvo a arreglarlo sin costo.
+
+- id: f8
+  topic: Pago
+  question: ¿Cómo pago?
+  answer: Con tarjeta, cheque o Venmo cuando termino el trabajo. Solo pido depósito en trabajos de más de $500, para cubrir los materiales.

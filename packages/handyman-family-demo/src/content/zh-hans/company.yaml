@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-family.
+
+name: Hollis Family Plumbing & Repair
+legalName: Hollis Family Plumbing & Repair, LLC
+tagline: 自 1998 年起，Asheville 一家人经营的水管与居家维修
+description: 漏水、热水器、井用水泵、水管冻结，还有家里大大小小的维修，由 Hollis 一家人在 Asheville 及周边城镇为您服务。
+founded: 1998
+businessType: Plumber
+logo:
+  text: Hollis
+  mark: H
+
+contact:
+  phone: (828) 555-0163
+  phoneHref: tel:+18285550163
+  sms: sms:+18285550163
+  email: hello@hollisfamilyplumbing.example
+  address:
+    street: 418 Haywood Rd
+    city: Asheville
+    region: NC
+    postalCode: "28806"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=West+Asheville,+NC&output=embed
+
+answeredBy: Ruth
+
+hours:
+  - days: 周一至周五
+    time: 早上 7 点至下午 6 点
+  - days: 周六
+    time: 早上 8 点至中午
+  - days: 周日
+    time: 仅限紧急情况
+
+emergency:
+  enabled: true
+  label: 非营业时间紧急服务
+  note: Dale 或 Sam 睡觉时都把工作手机放在床头。
+
+credentials:
+  license: "NC 管道工执照 #P1-30218"
+  insured: 已投保，责任险 $1M
+  bonded: true
+
+stats:
+  rating: 4.9
+  reviewCount: 212
+  reviewSource: Google
+
+guarantees:
+  - title: 先说价格
+    body: 开工前就告诉您要花多少钱。如果发现别的问题，我们会先停下来问您。
+  - title: 再漏水，我们就再来
+    body: 我们的维修保修一年。打个电话，我们免费上门处理。
+  - title: 收拾干净再走
+    body: 脱鞋或套上鞋套、铺好防尘布，换下来的旧配件我们带走。
+  - title: 说几点到就几点到
+    body: 如果会晚到，Ruth 会在您开始着急之前先给您打电话。
+
+affiliations:
+  - BBB A+
+  - Asheville Area Chamber
+  - Nextdoor Neighborhood Fave
+
+story:
+  title: 一辆皮卡、一部电话、一家人
+  body:
+    - 1998 年春天，Dale Hollis 买了一辆二手皮卡，自己在车门上漆上名字，开始给 West Asheville 同一条街的邻居修水管。
+    - Ruth 原本在厨房餐桌上记账，后来接送孩子的间隙电话多到接不过来，从那以后就由她管办公室。两个孩子从小周六就跟着出去干活，长大后也都回到了家里的生意。
+    - 我们有意保持小规模。五个人、两辆车，还有 Haywood Road 上的一间店，您随时可以进来借一把管钳。
+  milestones:
+    - year: 1998
+      title: Dale 开着一辆皮卡起家
+      body: 第一个冬天，大多是漏水的水龙头和冻住的水管。
+    - year: 2004
+      title: Ruth 接手电话
+      body: 厨房餐桌变成了办公室。
+    - year: 2012
+      title: Sam 考取管道工执照
+    - year: 2017
+      title: Megan 加入，负责维修和瓷砖
+    - year: 2021
+      title: Jordan 先成了家人，再加入生意
+      body: 他六月娶了 Megan，九月开始跟我们一起干。
+    - year: 2024
+      title: 风暴过后，花了一个月帮大家恢复供水
+      body: 我们按成本价处理邻居们的水井和管道，直到家家户户重新通水。
+
+community:
+  - title: West Asheville 少儿棒球联盟
+    when: 每年春天
+    body: 从 Sam 打二垒那时起，我们就一直赞助 Hollis Hornets。Dale 到现在还在帮忙记分。
+  - title: 图书馆冬季水管课
+    when: 每年 11 月第一个周六
+    body: 一小时教您怎么关总阀、包扎水管和排空室外水龙头。免费，还有咖啡。
+  - title: 老人免费安全检查
+    when: 全年
+    body: Jordan 为 75 岁以上的邻居安装扶手、检查热水器设置，不收人工费。
+
+pricing:
+  enabled: true
+  items:
+    - label: 上门费
+      price: $65
+      note: 由我们施工就免收。
+    - label: 人工费
+      price: 每小时 $95
+      note: 第一小时之后按半小时计。
+    - label: 热水器冲洗
+      price: $120
+    - label: 住宅或小木屋防冻
+      price: $140
+      note: 排空管道、吹干系统，并在存水弯里加防冻液。
+  note: 周六不加价，帮您看别家的报价也从不收费。
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/
+  nextdoor: https://nextdoor.com/

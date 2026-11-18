@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Ofertas y cupones. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-fleet.
+
+- id: s1
+  amount: $75 de descuento
+  title: Cualquier reparación de más de $350
+  details: Menciónelo al reservar. Uno por visita, no combinable con otras ofertas.
+  expires: 31 dic 2026
+
+- id: s2
+  amount: $250 de descuento
+  title: Calentador de agua con o sin tanque
+  details: Instalado por Northgate, con permiso y retiro del equipo viejo.
+  expires: 31 ene 2027
+
+- id: s3
+  amount: $99
+  title: Limpieza de la línea principal de desagüe
+  details: Un registro accesible. Inspección con cámara disponible como extra.
+  expires: 31 dic 2026
+
+- id: s4
+  amount: Gratis
+  title: Cámara de alcantarillado con cualquier reparación de alcantarillado
+  details: Video y un informe por escrito para que se los quede.

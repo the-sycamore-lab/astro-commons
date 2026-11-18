@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# The family, in the order they stand in the photo. Every entry needs a unique
+# `id`. Field docs: src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: dale
+  order: 1
+  name: Dale Hollis
+  relation: 爸爸
+  role: 創辦人，資深水電師傅
+  since: 1998
+  bio: 靠一台小貨車和一個工具箱起家。井水泵浦的案子到現在還是他接，因為他喜歡開車上山。
+  askAbout: 老農舍的水井
+
+- id: ruth
+  order: 2
+  name: Ruth Hollis
+  relation: 媽媽
+  role: 辦公室與預約
+  since: 2004
+  bio: 電話裡的聲音，也是讓大家準時的人。她會記得您的名字，還有您家狗狗的名字。
+  askAbout: 她的番茄園
+
+- id: sam
+  order: 3
+  name: Sam Hollis
+  relation: Dale 和 Ruth 的兒子
+  role: 持照水電師傅
+  since: 2012
+  bio: 負責熱水器和管線更新。從小星期六就跟著爸爸出工，24 歲拿到執照。
+  askAbout: 即熱式熱水器
+
+- id: megan
+  order: 4
+  name: Megan Hollis Pike
+  relation: Dale 和 Ruth 的女兒
+  role: 修繕、磁磚與木工
+  since: 2017
+  bio: 水管以外的東西都歸她修。卡住的門、會吱吱叫的樓梯、裂掉的磁磚，還有漏水過後的牆面。
+  askAbout: 會吱吱叫的樓梯
+
+- id: jordan
+  order: 5
+  name: Jordan Pike
+  relation: 女婿
+  role: 修繕師傅，浴室安全改善
+  since: 2021
+  bio: 娶 Megan 之前當了十年救護員。現在他幫以前送去醫院的那些人，把浴室變得更安全。
+  askAbout: 看起來不像醫院的扶手

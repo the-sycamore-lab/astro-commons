@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-corp.
+
+name: Fairwater Plumbing
+legalName: Fairwater Plumbing Co.
+tagline: 自 1987 年起服务 Columbus 的家族水管维修公司
+description: Columbus 持证水管师傅，处理漏水、下水道堵塞、热水器和全屋换管。价格提前说清，当天上门，24 小时应急服务。
+founded: 1987
+businessType: Plumber
+logo:
+  text: Fairwater
+  mark: FW
+
+contact:
+  phone: (614) 555-0142
+  phoneHref: tel:+16145550142
+  sms: sms:+16145550142
+  email: service@fairwaterplumbing.example
+  # whatsapp: https://wa.me/16145550142
+  address:
+    street: 2180 Harmon Ave
+    city: Columbus
+    region: OH
+    postalCode: "43223"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=Columbus,+OH&output=embed
+
+hours:
+  - days: 周一至周五
+    time: 上午 7 点–晚上 7 点
+  - days: 周六
+    time: 上午 8 点–下午 4 点
+  - days: 周日
+    time: 仅受理紧急来电
+
+emergency:
+  enabled: true
+  label: 24 小时应急服务
+  note: 无论白天黑夜，都由持证水管师傅亲自接听电话。
+
+credentials:
+  license: "俄亥俄州执照 #PL.48213"
+  insured: 全额投保，责任险 $2M
+  bonded: true
+
+stats:
+  rating: 4.9
+  reviewCount: 1840
+  reviewSource: Google
+  jobsCompleted: 62,000+
+  technicians: 34
+
+guarantees:
+  - title: 开工前先报价
+    body: 任何工作开始前，您都会先确认一份书面的一口价。不按小时计费。
+  - title: 施工质保 2 年
+    body: 我们修好的地方如果两年内出问题，我们免费上门返修。
+  - title: 准时上门，否则立减 $50
+    body: 我们会给您一个两小时的上门时间段，出发时也会提前打电话。
+  - title: 整洁承诺
+    body: 穿鞋套、铺防护布，拆下的旧零件我们带走。
+
+affiliations:
+  - BBB A+
+  - Angi Super Service
+  - PHCC Member
+  - Google Guaranteed
+
+financing:
+  enabled: true
+  headline: 分期付款低至 0% 年利率
+  body: 热水器、全屋换管或排污管工程的费用，可分 12–60 个月支付。几分钟即可审批，查询额度不影响您的信用评分。
+
+membership:
+  enabled: true
+  name: Fairwater Care Club
+  price: $14.95/月
+  perks:
+    - 每年一次全屋管道检查
+    - 每年一次热水器冲洗保养
+    - 所有维修享 85 折
+    - 优先安排，免加班费
+    - 免上门费
+
+# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
+# booking:
+#   url: https://…
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/

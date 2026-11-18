@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="隱私權政策"
+>
+
+{company.legalName} 只有一個人：我。您透過表單或簡訊提供的資料（姓名、電話、電子郵件、地址、照片和工作說明），只會用來報價、安排時間和施工。我不會出售或分享這些資料，只有我用來開帳單的請款服務會用到。
+
+如果想知道我們保存了您哪些資料，或要求刪除，請寄信到 <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>。
+
+正式上線前，請把這一頁換成客戶自己的隱私權政策。
+
+</PrivacyLayout>

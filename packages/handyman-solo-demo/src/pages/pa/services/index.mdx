@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="ਸੇਵਾਵਾਂ ਅਤੇ ਕੀਮਤਾਂ"
+  intro="ਮੇਰੇ ਸਾਰੇ ਕੰਮ, ਆਮ ਖ਼ਰਚੇ ਸਮੇਤ। ਕੰਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਪੱਕੀ ਕੀਮਤ ਮਿਲਦੀ ਹੈ, ਅਤੇ ਉਹ ਬਦਲਦੀ ਨਹੀਂ।"
+  description={`Tucson ਵਿੱਚ ${company.name} ਦੀਆਂ ਪਲੰਬਿੰਗ ਸੇਵਾਵਾਂ ਅਤੇ ਆਮ ਕੀਮਤਾਂ।`}
+  sectionTitle="ਮੇਰੇ ਸਾਰੇ ਕੰਮ"
+/>

@@ -1,0 +1,27 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-fleet/server";
+import { getAreaPageStaticPaths } from "@sycamore-lab/astro-handyman-fleet/server";
+
+import ServiceAreaLayout from "../../../layouts/service-area-layout.astro";
+
+export const getStaticPaths = () => getAreaPageStaticPaths("pa");
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("pa");
+
+<ServiceAreaLayout
+  title={`${props.area.name}, ${company.contact.address.region} ਵਿੱਚ ਪਲੰਬਰ`}
+  heading={`${props.area.name} ਵਿੱਚ ਪਲੰਬਰ`}
+  intro={`${company.name} ${years} ਸਾਲਾਂ ਤੋਂ ${props.area.name} ਦੇ ਘਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਦੀ ਸੇਵਾ ਕਰ ਰਹੀ ਹੈ। ਉਸੇ ਦਿਨ ਦੇ ਸਮੇਂ, ਪੱਕੀਆਂ ਕੀਮਤਾਂ ਅਤੇ ਹਰ ਕਾਲ ’ਤੇ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ।`}
+  description={`${props.area.name}, ${props.area.county} ਕਾਊਂਟੀ ਵਿੱਚ ਸੇਵਾ ਦੇਣ ਵਾਲੇ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ।`}
+  servicesTitle={`${props.area.name} ਵਿੱਚ ਪਲੰਬਿੰਗ ਸੇਵਾਵਾਂ`}
+/>

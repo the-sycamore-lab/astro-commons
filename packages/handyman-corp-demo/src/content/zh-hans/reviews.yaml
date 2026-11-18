@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-corp.
+
+- id: r1
+  author: Dana P.
+  location: Clintonville
+  rating: 5
+  source: Google
+  date: 2026-08-14
+  service: 热水器
+  featured: true
+  body: 我们家热水器周日早上坏了。Marcus 中午前就到了，车上带着新的水箱，下午三点就有热水了。他动手前先在平板上给我们看了价格。
+
+- id: r2
+  author: Ray & Elena S.
+  location: Dublin
+  rating: 5
+  source: Google
+  date: 2026-07-02
+  service: 全屋换管
+  featured: true
+  body: 我们本来很怕换管。结果施工队把每层地板都盖好了，开的洞比我想的少，每天傍晚都恢复供水。走之前连石膏板都补好了。
+
+- id: r3
+  author: Theo M.
+  location: Hilliard
+  rating: 5
+  source: Yelp
+  date: 2026-06-21
+  service: 疏通下水道
+  body: 感恩节备菜前一晚，厨房水槽堵了。他们当天就来了，用高压水枪冲通了管道，还给我看了清出油污的摄像画面。
+
+- id: r4
+  author: Priya K.
+  location: Westerville
+  rating: 5
+  source: Google
+  date: 2026-05-30
+  service: 漏水维修
+  body: 另一家公司说地面下的漏水得用电镐砸开。Fairwater 把漏点精确定位到一英尺以内，改从阁楼重新走管。
+
+- id: r5
+  author: Gloria H.
+  location: Upper Arlington
+  rating: 5
+  source: Angi
+  date: 2026-04-11
+  service: 排污管
+  featured: true
+  body: 他们用摄像头检查了管道，让我看了画面，说可以做内衬修复，不用开挖。帮我们省了好几千美元，院子也保住了。
+
+- id: r6
+  author: Ben O.
+  location: Grove City
+  rating: 4
+  source: Google
+  date: 2026-03-08
+  service: 马桶维修
+  body: 到达时间是在预约时间段的末尾而不是开头，不过提前打了电话，维修很快，价格也公道。

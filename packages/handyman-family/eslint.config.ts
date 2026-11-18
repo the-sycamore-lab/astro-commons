@@ -30,6 +30,7 @@ export default defineConfig([
             "hero-blob",
             "hero-snapshot",
             "hero-tape",
+            "language-switcher",
             "letter-sheet",
             "letter-snapshot",
             "logo-mark",
@@ -53,7 +54,13 @@ export default defineConfig([
     // A locale pack is one function holding a table of wording, so it's
     // as long as the table.
     name: "handyman-family/locale-packs",
-    files: ["src/content/packs/en.ts", "src/content/packs/es.ts"],
+    files: [
+      "src/content/packs/en.ts",
+      "src/content/packs/es.ts",
+      "src/content/packs/pa.ts",
+      "src/content/packs/zh-hans.ts",
+      "src/content/packs/zh-hant.ts",
+    ],
     rules: {
       "max-lines-per-function": "off",
     },

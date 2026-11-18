@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="联系"
+  heading="给我提交一张工单"
+  intro="告诉我要干什么、在哪儿。每张工单我都会在收工后看，当天晚上回电。"
+  description={`拨打或发短信至 ${company.contact.phone}，或在线给 ${company.owner.name} 提交工单。`}
+/>

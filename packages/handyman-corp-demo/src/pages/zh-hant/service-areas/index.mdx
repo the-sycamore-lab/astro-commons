@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-corp/server";
+
+import ServiceAreasLayout from "../../../layouts/service-areas-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServiceAreasLayout
+  title="服務區域"
+  heading="我們的服務範圍"
+  intro={`我們的工程車以 ${company.contact.address.city} 為據點，每天跑遍周邊各郡。`}
+  description={`${company.name} 服務的城鎮與社區。`}
+  sectionTitle="服務城鎮"
+/>

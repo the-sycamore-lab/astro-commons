@@ -5,6 +5,12 @@ import { defineConfig } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   site: "https://example-hollisplumbing.com",
+  // Each non-default language has its pages in src/pages/<locale>/ and its
+  // content in src/content/<locale>/.
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "es", "zh-hant", "zh-hans", "pa"],
+  },
   integrations: [
     handymanFamily({
       // Also registers the brand fonts (Fraunces and Nunito Sans).

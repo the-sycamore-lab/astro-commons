@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a trade-neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-fleet.
+hero:
+  booking:
+    title: ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ ਚੁਣੋ। ਅਸੀਂ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ ਭੇਜਾਂਗੇ।
+  board:
+    title: ਚਾਲੀ ਪਲੰਬਰ, ਇੱਕ ਡਿਸਪੈਚ ਡੈਸਕ, ਅਤੇ ਇੱਕ ਟਰੱਕ ਪਹਿਲਾਂ ਹੀ ਨੇੜੇ।
+stats:
+  technicians: ਸਟਾਫ਼ ਵਿੱਚ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ
+areas:
+  title: ਪੂਰੇ Denver ਮੈਟਰੋ ਵਿੱਚ ਕਵਰੇਜ
+cta:
+  dispatch:
+    title: ਪਾਣੀ ਉੱਥੇ ਹੈ ਜਿੱਥੇ ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ? ਡਿਸਪੈਚ ਹੁਣੇ ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ।
+  lines:
+    residentialBody: ਆਨਲਾਈਨ ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ ਚੁਣੋ। ਅਸੀਂ ਟੈਕਸਟ ਰਾਹੀਂ ਪੱਕਾ ਕਰਦੇ ਹਾਂ ਅਤੇ ਪਹੁੰਚਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਡੇ ਪਲੰਬਰ ਦੀ ਫ਼ੋਟੋ ਭੇਜਦੇ ਹਾਂ।
+process:
+  steps:
+    - title: ਤੁਸੀਂ ਸਮਾਂ ਬੁੱਕ ਕਰਦੇ ਹੋ
+      body: ਆਨਲਾਈਨ ਜਾਂ ਫ਼ੋਨ ’ਤੇ। ਡਿਸਪੈਚ 15 ਮਿੰਟਾਂ ਵਿੱਚ ਸਮਾਂ ਪੱਕਾ ਕਰਦਾ ਹੈ।
+    - title: ਸਭ ਤੋਂ ਨੇੜਲਾ ਟਰੱਕ ਲਗਾਇਆ ਜਾਂਦਾ ਹੈ
+      body: ਅਸੀਂ ਥਾਂ ਅਤੇ ਹੁਨਰ ਮੁਤਾਬਕ ਭੇਜਦੇ ਹਾਂ, ਤਾਂ ਜੋ ਤੁਹਾਡਾ ਪਲੰਬਰ ਟਰੱਕ ਵਿੱਚ ਸਹੀ ਪੁਰਜ਼ਿਆਂ ਨਾਲ ਪਹੁੰਚੇ।
+    - title: ਰਸਤੇ ਵਿੱਚ ਹੋਣ ’ਤੇ ਅਸੀਂ ਟੈਕਸਟ ਕਰਦੇ ਹਾਂ
+      body: ਤੁਹਾਡੇ ਪਲੰਬਰ ਦੇ ਨਾਮ, ਫ਼ੋਟੋ ਅਤੇ ਪਹੁੰਚਣ ਦੇ ਲਾਈਵ ਅੰਦਾਜ਼ੇ ਨਾਲ।
+    - title: ਤੁਸੀਂ ਪੱਕੀ ਕੀਮਤ ਮਨਜ਼ੂਰ ਕਰਦੇ ਹੋ
+      body: ਕੰਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਲਿਖਤੀ ਵਿਕਲਪ। ਉਸੇ ਵਿਜ਼ਿਟ ਵਿੱਚ ਠੀਕ, ਜਾਂਚਿਆ ਅਤੇ ਸਾਫ਼।

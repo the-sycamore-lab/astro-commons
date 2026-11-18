@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Reseñas de clientes. Cada entrada necesita un `id` único. El `service` se lee
+# como una línea de una lista de pendientes. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-journeyman.
+
+- id: r1
+  author: Dana P.
+  location: Lawrenceville
+  rating: 5
+  source: Google
+  date: 2026-09-18
+  service: Parchó seis grietas de yeso en la escalera
+  featured: true
+  body: Ya no se encuentran. Cubrió toda la escalera con cinta y pasó la aspiradora al irse.
+
+- id: r2
+  author: Ray S.
+  location: Bloomfield
+  rating: 5
+  source: Google
+  date: 2026-08-30
+  service: Arregló tres puertas que no cerraban
+  featured: true
+  body: Veinte minutos por puerta, y ahora todas cierran. Cobró exactamente lo que dijo por teléfono.
+
+- id: r3
+  author: Priya N.
+  location: Shadyside
+  rating: 5
+  source: Google
+  date: 2026-08-12
+  service: Montó un televisor sobre una chimenea de ladrillo
+  featured: true
+  body: Otros dos me dijeron que no se podía sin un montante. Mike usó los anclajes correctos y escondió el cable en la junta de mortero.
+
+- id: r4
+  author: Tom & Lena W.
+  location: Highland Park
+  rating: 5
+  source: Google
+  date: 2026-07-25
+  service: Liberó cuatro ventanas selladas con pintura, cuerdas nuevas
+  featured: true
+  body: Por primera vez en ocho años podemos abrir las ventanas del dormitorio. Precio justo, y nos explicó todo.
+
+- id: r5
+  author: Marguerite K.
+  location: Regent Square
+  rating: 5
+  source: Nextdoor
+  date: 2026-07-03
+  service: Lista de pendientes de medio día
+  body: Once cosas en mi lista. Hizo diez, y me dijo que la número once necesitaba un electricista y me dio un nombre.
+
+- id: r6
+  author: Jamal R.
+  location: Polish Hill
+  rating: 4
+  source: Google
+  date: 2026-06-14
+  service: Reparó un inodoro que goteaba, llave nueva en la cocina
+  body: La cita fue a semana y media, más de lo que esperaba. El trabajo quedó muy bien y me escribió cuando venía en camino.
+
+- id: r7
+  author: Hannah B.
+  location: Squirrel Hill
+  rating: 5
+  source: Google
+  date: 2026-05-21
+  service: Armó una cuna y fijó dos cómodas a la pared
+  body: Listo en hora y media, y sin cajas. Me enseñó las correas antivuelco para que yo pudiera revisarlas después.
+
+- id: r8
+  author: Steve O.
+  location: Millvale
+  rating: 5
+  source: Google
+  date: 2026-04-09
+  service: Cambió cinco lámparas
+  body: Trabajo limpio, y encontró un cable suelto en una caja vieja y lo arregló antes de poner la lámpara nueva.

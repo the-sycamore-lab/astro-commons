@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-journeyman.
+
+- id: s1
+  amount: $320
+  title: ਅੱਧੇ ਦਿਨ ਦੀ ਘਰੇਲੂ ਕੰਮਾਂ ਦੀ ਲਿਸਟ
+  details: ਤੁਹਾਡੀ ਲਿਸਟ ਦੇ ਕਿਸੇ ਵੀ ਛੋਟੇ ਕੰਮ ਲਈ ਚਾਰ ਘੰਟੇ, ਸਮਾਨ ਵੱਖਰਾ। ਲਿਸਟ ਪਰਚੀ ਨਾਲ ਭੇਜੋ।
+  expires: 31 ਦਸੰਬਰ 2026
+
+- id: s2
+  amount: 10% ਛੋਟ
+  title: ਇੱਕੋ ਗਲੀ ਦੇ ਗੁਆਂਢੀ
+  details: ਇੱਕੋ ਬਲਾਕ ਦੇ ਦੋ ਘਰ ਇੱਕੋ ਦਿਨ ਲਈ ਬੁੱਕ ਕਰੋ, ਦੋਵਾਂ ਦੀ ਬੱਚਤ। ਇੱਕ-ਦੂਜੇ ਦਾ ਪਤਾ ਦੱਸ ਦਿਓ।
+
+- id: s3
+  amount: $25 ਛੋਟ
+  title: ਸਰਦੀਆਂ ਲਈ ਹਵਾ ਬੰਦ ਕਰਨਾ
+  details: ਛੇ ਖਿੜਕੀਆਂ ਅਤੇ ਇੱਕ ਦਰਵਾਜ਼ੇ ਤੱਕ ਵੈਦਰਸਟ੍ਰਿਪਿੰਗ ਅਤੇ ਕੌਕ।
+  expires: 28 ਫ਼ਰਵਰੀ 2027

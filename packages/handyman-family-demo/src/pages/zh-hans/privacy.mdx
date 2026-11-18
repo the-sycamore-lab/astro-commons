@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-family/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="隐私政策"
+>
+
+{company.legalName} 只会把您通过表单提交的信息（姓名、电话、电子邮箱、地址和工作描述）用于安排和完成工作。我们不会出售或分享这些信息，唯一的例外是我们经营所用的支付和预约服务。
+
+如需查询我们保存的您的信息，或要求删除，请发邮件至 <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>。
+
+正式上线前，请用客户自己的隐私政策替换本页。
+
+</PrivacyLayout>

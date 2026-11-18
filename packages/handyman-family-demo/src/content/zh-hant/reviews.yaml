@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: r1
+  author: Linda F.
+  location: West Asheville
+  rating: 5
+  source: Google
+  date: 2026-10-02
+  service: 熱水器
+  featured: true
+  body: Ruth 十分鐘內就回電，Sam 吃完午飯就到了。他讓我看舊水桶生鏽的底部，告訴我價錢，四點就有熱水了。連舊的都幫我載走。
+
+- id: r2
+  author: Hank D.
+  location: Candler
+  rating: 5
+  source: Google
+  date: 2026-09-14
+  service: 井水泵浦
+  featured: true
+  body: 我們家的井水泵浦在星期天壞了。Dale 摸黑開上我們的碎石路，睡覺前就讓水恢復了。收費跟他在電話裡講的一模一樣。
+
+- id: r3
+  author: Aisha R.
+  location: Montford
+  rating: 5
+  source: Nextdoor
+  date: 2026-08-21
+  service: 安全扶手
+  featured: true
+  body: Jordan 在我媽媽的浴室裝了扶手，看起來真的很好看。他很有耐心地跟她解釋每一件事。現在她常問「那個好心的年輕人」什麼時候再來。
+
+- id: r4
+  author: Tom & Bev K.
+  location: Black Mountain
+  rating: 5
+  source: Google
+  date: 2026-03-03
+  service: 水管結凍
+  body: 我們不在的時候，小木屋地板下的水管爆了。Megan 和 Sam 同一個星期就把管線修好，牆面也補好了。感覺就像有家人幫忙照顧一樣。
+
+- id: r5
+  author: Priscilla W.
+  location: Weaverville
+  rating: 5
+  source: Google
+  date: 2026-01-19
+  service: 排水管疏通
+  body: 很誠實的一家人。Sam 大可以賣我一整條新的排水管，結果他用攝影機讓我看，只是某一處有樹根而已。
+
+- id: r6
+  author: Marcus T.
+  location: Kenilworth
+  rating: 4
+  source: Google
+  date: 2025-11-30
+  service: 居家修繕
+  body: 他們的預約排到一週後，這就說明了一切。值得等。Megan 重新裝了三扇門，還修好了我忍了好幾年的樓梯吱吱聲。

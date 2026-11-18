@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="隱私權政策"
+>
+
+{company.legalName} 透過表單蒐集您提供的資料（姓名、電話、電子郵件、地址和工程說明），僅用於安排及執行服務。除了我們經營業務所使用的付款和排程服務商之外，我們不會將這些資料出售或提供給第三方。
+
+如想查詢我們保存了哪些您的資料，或要求刪除，請寄信至 <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>。
+
+上線前，請將本頁換成客戶自己的隱私權政策。
+
+</PrivacyLayout>

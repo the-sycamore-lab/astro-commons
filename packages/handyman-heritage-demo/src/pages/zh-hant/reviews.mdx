@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ReviewsLayout from "../../layouts/reviews-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ReviewsLayout
+  title="顧客評價"
+  description={`${company.stats.reviewCount.toLocaleString("zh-hant")} 則評價，平均 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。`}
+  intro={`${company.stats.reviewCount.toLocaleString("zh-hant")} 則評價，平均 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。以下是最近的幾則，都是顧客的原話。`}
+  sectionTitle="最新評價"
+/>

@@ -11,9 +11,9 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | Package                                   | Folder                 | What it is                                                                                                                          |
 | ----------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `@sycamore-lab/astro-handyman-corp`       | `handyman-corp`        | The template library: sections, layouts, content schemas, wording packs, themes and the `handymanCorp()` integration                |
-| `handyman-corp-demo`                      | `handyman-corp-demo`   | A complete client project (Fairwater Plumbing, English and Spanish). New client projects start as a copy of it                      |
+| `handyman-corp-demo`                      | `handyman-corp-demo`   | A complete client project (Fairwater Plumbing, in five languages). New client projects start as a copy of it                        |
 | `@sycamore-lab/astro-handyman-<name>`     | `handyman-<name>`      | The other template libraries (`fleet`, `family`, `heritage`, `solo`, `journeyman`), same entries, own design; see [Themes](#themes) |
-| `handyman-<name>-demo`                    | `handyman-<name>-demo` | A complete English-only client project for each of them                                                                             |
+| `handyman-<name>-demo`                    | `handyman-<name>-demo` | A complete client project for each of them, in the same five languages                                                              |
 | `@sycamore-lab/astro-i18n`                | `i18n`                 | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale                 |
 | `@sycamore-lab/astro-component-variation` | `component-variation`  | `defineVariants` and the dev-only variant switcher                                                                                  |
 | `@sycamore-lab/astro-color-mode`          | `color-mode`           | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config                              |
@@ -26,16 +26,16 @@ Every `handyman-*` library depends on `i18n`, `component-variation`, `color-mode
 
 ## Themes
 
-Every template library targets handyman and plumbing businesses and has the same technical shape: the `./integration`, `./content`, `./server`, `./client` and `./styles` entries, a `handyman<Name>()` integration that registers its fonts, collections and schemas, `en` and `es` wording packs, a variant `catalog` with `defaults`, and color themes, each a `light` and `dark` daisyUI pair. What differs is the design, the catalog's slots and sections, and the optional schema fields a kind of business needs. Each library's README lists its catalog.
+Every template library targets handyman and plumbing businesses and has the same technical shape: the `./integration`, `./content`, `./server`, `./client` and `./styles` entries, a `handyman<Name>()` integration that registers its fonts, collections and schemas, `en`, `es`, `zh-hant`, `zh-hans` and `pa` wording packs, a variant `catalog` with `defaults`, and color themes, each a `light` and `dark` daisyUI pair. What differs is the design, the catalog's slots and sections, and the optional schema fields a kind of business needs. Each library's README lists its catalog.
 
-| Business                      | Library               | Look                                                                          | Color themes, default first      | Demo                                               |
-| ----------------------------- | --------------------- | ----------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------------- |
-| Medium, professional plumbers | `handyman-corp`       | Van-door lettering, form-led hero, trust strip, memberships and financing     | `livery`, `copper`, `clearwater` | Fairwater Plumbing, Columbus (English and Spanish) |
-| Medium, professional plumbers | `handyman-fleet`      | Dispatch desk: booking-first hero, live stats, residential/commercial lines   | `dispatch`, `switchboard`        | Northgate Plumbing & Drain, Denver                 |
-| Family practice               | `handyman-family`     | Warm and neighborly: family photo, meet-the-family, community, plain prices   | `hearth`, `porch`                | Hollis Family Plumbing & Repair, Asheville         |
-| Family practice               | `handyman-heritage`   | Sign-painter craft: seal, price board, generations timeline, signed guarantee | `bottle-green`, `oxblood`        | Brandt & Daughters Plumbing, Milwaukee             |
-| Solo practice                 | `handyman-solo`       | First person: portrait intro, price ranges, text-me call to action            | `ocotillo`, `porchlight`         | Dana Reyes Plumbing, Tucson                        |
-| Solo practice                 | `handyman-journeyman` | Work order: job-ticket form, rate card, punch-list reviews, what I don't do   | `carbon`, `blueprint`            | Mike Kowalski Home Repair, Pittsburgh              |
+| Business                      | Library               | Look                                                                          | Color themes, default first      | Demo                                       |
+| ----------------------------- | --------------------- | ----------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------ |
+| Medium, professional plumbers | `handyman-corp`       | Van-door lettering, form-led hero, trust strip, memberships and financing     | `livery`, `copper`, `clearwater` | Fairwater Plumbing, Columbus               |
+| Medium, professional plumbers | `handyman-fleet`      | Dispatch desk: booking-first hero, live stats, residential/commercial lines   | `dispatch`, `switchboard`        | Northgate Plumbing & Drain, Denver         |
+| Family practice               | `handyman-family`     | Warm and neighborly: family photo, meet-the-family, community, plain prices   | `hearth`, `porch`                | Hollis Family Plumbing & Repair, Asheville |
+| Family practice               | `handyman-heritage`   | Sign-painter craft: seal, price board, generations timeline, signed guarantee | `bottle-green`, `oxblood`        | Brandt & Daughters Plumbing, Milwaukee     |
+| Solo practice                 | `handyman-solo`       | First person: portrait intro, price ranges, text-me call to action            | `ocotillo`, `porchlight`         | Dana Reyes Plumbing, Tucson                |
+| Solo practice                 | `handyman-journeyman` | Work order: job-ticket form, rate card, punch-list reviews, what I don't do   | `carbon`, `blueprint`            | Mike Kowalski Home Repair, Pittsburgh      |
 
 Each demo has the same Nx targets as `handyman-corp-demo` below: `npx nx run handyman-solo-demo:run`, `npx nx build handyman-fleet-demo`, and so on. A new client project starts as a copy of the demo of the library it uses.
 
@@ -98,7 +98,7 @@ packages/
         collections.ts       every collection, with its loader and schema
         schemas.ts           the collections' data shapes and field docs
         text-schema.ts    the shape of text.yaml, grouped by area
-        packs/               the library's wording per language (en, es)
+        packs/               the library's wording per language (en, es, zh-hant, zh-hans, pa)
         queries.ts           getters over the collections: getText, listServices, listReviews, …
         content.ts, server.ts   the folder's barrels, one per entry
       styles/
@@ -310,16 +310,16 @@ integrations: [handymanCorp({ colorMode: { default: "system", toggle: true } })]
 
 ### Languages
 
-A site is English only until `i18n` is set in `astro.config.mjs` ([Astro's i18n routing](https://docs.astro.build/en/guides/internationalization/)). The demo has English and Spanish:
+A site is English only until `i18n` is set in `astro.config.mjs` ([Astro's i18n routing](https://docs.astro.build/en/guides/internationalization/)). Every demo has English, Spanish, Traditional Chinese, Simplified Chinese and Punjabi:
 
 ```js
-i18n: { defaultLocale: "en", locales: ["en", "es"] },
+i18n: { defaultLocale: "en", locales: ["en", "es", "zh-hant", "zh-hans", "pa"] },
 ```
 
-- **Pages.** Each page has a file per language: `src/pages/about.md` for English at the site root, `src/pages/es/about.md` for Spanish under `/es/`. Layouts are shared by every language. Set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well, and move its files to `src/pages/en/`. The build fails if a page is missing from a language (the dev server only warns). `404.md` is English only, because Astro serves one 404 page for the whole site.
+- **Pages.** Each page has a file per language: `src/pages/about.md` for English at the site root, `src/pages/es/about.md` for Spanish under `/es/`. Locale tags are lowercase (`zh-hant`, not `zh-Hant`): Astro builds links in lowercase, so a mixed-case page folder isn't found on a case-sensitive host. Layouts are shared by every language. Set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well, and move its files to `src/pages/en/`. The build fails if a page is missing from a language (the dev server only warns). `404.md` is English only, because Astro serves one 404 page for the whole site.
 - **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and each folder is complete: a language only shows the entries and fields in its own files. Nothing falls back to English, so `es/company.yaml` repeats the phone number, and an entry missing from `es/` doesn't exist in Spanish.
 - **Reading content.** Entry ids are `<locale>/<id>`. Read one with `getLocalizedEntry(locale, collectionIds.services, "fixtures")`, read a collection with `getLocalizedCollection(locale, collectionIds.services)`, use `destructureLocalizedId(entry.id).id` for an id in a URL, and get a page's locale from `Astro.currentLocale`.
-- **Wording.** `text.yaml` is the one exception to complete folders: it falls back to the library's pack for that language (`getText(locale)`). The library ships English and Spanish; other languages fall back to English until a pack is added in `packages/handyman-corp/src/content/packs/` or the client writes their own `text.yaml`.
+- **Wording.** `text.yaml` is the one exception to complete folders: it falls back to the library's pack for that language (`getText(locale)`). Each library ships English, Spanish, Traditional Chinese, Simplified Chinese and Punjabi (`pa` is written in Gurmukhi); other languages fall back to English until a pack is added in `packages/handyman-corp/src/content/packs/` or the client writes their own `text.yaml`.
 - **Links.** Use Astro's `getRelativeLocaleUrl(locale, "/services")` from `astro:i18n`.
 - **SEO.** Each page gets `lang`, hreflang links to its other languages, and a matching sitemap. Headers link to the current page in the other languages (`LanguageSwitcher`). Both skip the 404 page.
 

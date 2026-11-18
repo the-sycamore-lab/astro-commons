@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-solo.
+hero:
+  intro: ਮੈਂ Tucson ਦੀ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ਹਾਂ, ਅਤੇ ਇਕੱਲੀ ਕੰਮ ਕਰਦੀ ਹਾਂ। ਜੋ ਤੁਹਾਡੇ ਮੈਸੇਜ ਦਾ ਜਵਾਬ ਦਿੰਦੀ ਹੈ, ਉਹੀ ਆਉਂਦੀ ਹੈ, ਲੀਕ ਠੀਕ ਕਰਦੀ ਹੈ ਅਤੇ ਬਾਅਦ ਵਿੱਚ ਸਫ਼ਾਈ ਕਰਦੀ ਹੈ।
+  photoBrief: Dana ਬਾਹਰ ਕੰਮ ਵਾਲੇ ਟਰੱਕ ਕੋਲ, ਸਿਰ ਅਤੇ ਮੋਢਿਆਂ ਦੀ ਤਸਵੀਰ, ਢਲਦੀ ਦੁਪਹਿਰ ਦੀ ਰੋਸ਼ਨੀ
+services:
+  title: ਮੈਂ ਕੀ ਠੀਕ ਕਰਦੀ ਹਾਂ, ਅਤੇ ਆਮ ਤੌਰ ’ਤੇ ਕਿੰਨਾ ਖ਼ਰਚਾ ਆਉਂਦਾ ਹੈ
+  detail:
+    textAboutBody: ਲੀਕ, ਡਰੇਨ ਜਾਂ ਵਾਟਰ ਹੀਟਰ ਦੇ ਲੇਬਲ ਦੀ ਫੋਟੋ ਭੇਜੋ, ਅਤੇ ਮੈਂ ਦੱਸ ਦਿਆਂਗੀ ਕਿ ਕੀ ਮੈਂ ਇਸ ਨੂੰ ਠੀਕ ਕਰ ਸਕਦੀ ਹਾਂ, ਅਤੇ ਲਗਭਗ ਕਿੰਨਾ ਖ਼ਰਚਾ ਆਵੇਗਾ।
+cta:
+  textCard:
+    example: ਹੈਲੋ Dana ਜੀ, ਸਾਡਾ ਵਾਟਰ ਹੀਟਰ ਹੇਠਾਂ ਤੋਂ ਲੀਕ ਕਰ ਰਿਹਾ ਹੈ। ਇਹ 50 ਗੈਲਨ ਦਾ ਗੈਸ ਵਾਲਾ ਹੈ, ਲਗਭਗ 12 ਸਾਲ ਪੁਰਾਣਾ। ਫੋਟੋ ਨਾਲ ਭੇਜੀ ਹੈ।
+areas:
+  intro: ਮੈਂ ਕੇਂਦਰੀ Tucson ਤੋਂ ਲਗਭਗ 25 ਮਿੰਟ ਦੇ ਅੰਦਰ ਹੀ ਕੰਮ ਕਰਦੀ ਹਾਂ, ਇਸ ਲਈ ਤੁਹਾਨੂੰ ਮੇਰੇ ਸਫ਼ਰ ਦੇ ਸਮੇਂ ਦੇ ਪੈਸੇ ਨਹੀਂ ਦੇਣੇ ਪੈਂਦੇ। ਜੇ ਤੁਸੀਂ ਥੋੜ੍ਹਾ ਬਾਹਰ ਹੋ, ਤਾਂ ਵੀ ਮੈਸੇਜ ਕਰੋ।
+form:
+  callback: ਸੋਮਵਾਰ ਤੋਂ ਸ਼ੁੱਕਰਵਾਰ, ਮੈਂ ਕੁਝ ਘੰਟਿਆਂ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦੀ ਹਾਂ। ਜੇ ਛੱਤ ਵਿੱਚੋਂ ਪਾਣੀ ਆ ਰਿਹਾ ਹੈ, ਤਾਂ ਮੇਨ ਵਾਲਵ ਬੰਦ ਕਰੋ ਅਤੇ (520) 555-0147 ’ਤੇ ਕਾਲ ਕਰੋ।

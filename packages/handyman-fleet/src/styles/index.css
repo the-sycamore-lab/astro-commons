@@ -100,7 +100,8 @@
     outline-offset: 2px;
   }
   .prose-dispatch h2 {
-    font-family: var(--display-family, var(--font-condensed));
+    font-family:
+      var(--display-family, var(--font-condensed)), ui-sans-serif, sans-serif;
     font-weight: var(--display-weight, 700);
     font-size: 1.75rem;
     line-height: 1.1;

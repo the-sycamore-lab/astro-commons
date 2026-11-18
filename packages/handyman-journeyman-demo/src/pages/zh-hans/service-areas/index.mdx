@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ServiceAreasLayout from "../../../layouts/service-areas-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServiceAreasLayout
+  title="服务区域"
+  heading="服务区域"
+  intro={`我的大本营在 Lawrenceville，服务 ${company.contact.address.city} 的 East End 和沿河一带的社区。市区内不收上门费。`}
+  description={`${company.name} 服务的匹兹堡社区。`}
+  sectionTitle="我服务的社区"
+/>

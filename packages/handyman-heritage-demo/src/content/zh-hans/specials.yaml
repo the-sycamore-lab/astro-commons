@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# 优惠和优惠券。每条都需要唯一的 `id`。字段说明：
+# @sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
+
+- id: boiler-tuneup
+  amount: $129
+  title: 秋季锅炉保养
+  details: 在天冷之前清洁锅炉、做安全检查，并给每个暖气片放气。
+  expires: 2026年12月15日
+
+- id: water-heater
+  amount: 减 $150
+  title: 更换热水器
+  details: 储水式或即热式，由我们自己的水管工安装，旧水箱帮您运走。
+  expires: 2026年12月31日
+
+- id: neighbors
+  amount: 9折
+  title: 老年人和退伍军人
+  details: 天天有效，任何维修都适用。来电时说一声就行。

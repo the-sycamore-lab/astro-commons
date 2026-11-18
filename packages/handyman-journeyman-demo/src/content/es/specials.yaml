@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Ofertas y cupones. Cada entrada necesita un `id` único. Documentación de los
+# campos: src/content/schemas.ts en @sycamore-lab/astro-handyman-journeyman.
+
+- id: s1
+  amount: $320
+  title: Lista de pendientes de medio día
+  details: Cuatro horas en su casa para cualquier trabajo pequeño de su lista, materiales aparte. Mande la lista con su orden.
+  expires: 31 dic 2026
+
+- id: s2
+  amount: 10% de descuento
+  title: Vecinos de la misma calle
+  details: Reserven dos casas de la misma cuadra para el mismo día y los dos ahorran. Mencionen la dirección del otro.
+
+- id: s3
+  amount: $25 de descuento
+  title: Sellado contra corrientes de invierno
+  details: Burletes y sellador en hasta seis ventanas y una puerta.
+  expires: 28 feb 2027

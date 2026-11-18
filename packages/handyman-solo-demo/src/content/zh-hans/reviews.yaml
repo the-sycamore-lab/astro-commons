@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-solo.
+
+- id: r1
+  author: Marisol G.
+  location: Sam Hughes
+  rating: 5
+  source: Google
+  date: 2026-10-21
+  service: 热水器
+  featured: true
+  body: 一个周日晚上，我给 Dana 发了一张热水器底下积水的照片。她周一早上 7 点就回复了价格区间，周四带着新水箱来了，账单上的数字和她当初说的一模一样。她还教我家上中学的孩子燃气总阀在哪儿，从来没有哪个师傅为我们做过这件事。
+
+- id: r2
+  author: Tom 和 Bea A.
+  location: Catalina Foothills
+  rating: 5
+  source: Google
+  date: 2026-09-03
+  service: 漏水维修
+  featured: true
+  body: 另外两家公司都要把整栋房子的水管换掉。Dana 花了一个小时，找到淋浴间后面唯一坏掉的接头，只开了一个口袋书大小的洞就修好了，还告诉我们其余的水管还能用好多年。就冲这份实在，我们以后什么活都找她。
+
+- id: r3
+  author: Lupe R.
+  location: South Tucson
+  rating: 5
+  source: Google
+  date: 2026-07-15
+  service: 下水道疏通
+  featured: true
+  body: 十年前她还是学徒的时候就来过我妈家。她把厨房的下水管疏通了，还放摄像头下去让我们亲眼看到树根，一点都没有推销别的东西。和气、麻利、干净。
+
+- id: r4
+  author: Chris W.
+  location: Oro Valley
+  rating: 5
+  source: Google
+  date: 2026-05-28
+  service: 软水机
+  body: 我们的软水机一年都没消耗盐了。Dana 只花了买新机器的一小部分钱就修好了，还教我怎么自己检查。
+
+- id: r5
+  author: Andrea N.
+  location: Jefferson Park
+  rating: 5
+  source: Yelp
+  date: 2026-03-12
+  service: 防回流测试
+  body: 测试做完，结果午饭前就报给了市政府，也发到了我的邮箱。我当天上午就帮邻居也约上了。
+
+- id: r6
+  author: Sam K.
+  location: Midtown
+  rating: 5
+  source: Google
+  date: 2026-01-30
+  service: 燃气管道
+  body: 给我们的烧烤炉接了一条燃气管到露台，办许可、陪检查都包了。从第一条短信起，价格就说得清清楚楚。

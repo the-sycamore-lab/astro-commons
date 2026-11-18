@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. The `service` reads like a
+# line on a punch list. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+
+- id: r1
+  author: Dana P.
+  location: Lawrenceville
+  rating: 5
+  source: Google
+  date: 2026-09-18
+  service: 修补楼梯间六道灰泥裂缝
+  featured: true
+  body: 现在完全找不到裂缝在哪儿。他把整个楼梯间都贴好了保护，走之前还用吸尘器打扫干净。
+
+- id: r2
+  author: Ray S.
+  location: Bloomfield
+  rating: 5
+  source: Google
+  date: 2026-08-30
+  service: 修好三扇关不上的门
+  featured: true
+  body: 每扇门二十分钟，现在都能关严了。收费跟电话里说的一模一样。
+
+- id: r3
+  author: Priya N.
+  location: Shadyside
+  rating: 5
+  source: Google
+  date: 2026-08-12
+  service: 在砖砌壁炉上方挂电视
+  featured: true
+  body: 另外两个师傅都说没有龙骨就装不了。Mike 用了合适的膨胀螺栓，还把线藏进了砖缝里。
+
+- id: r4
+  author: Tom & Lena W.
+  location: Highland Park
+  rating: 5
+  source: Google
+  date: 2026-07-25
+  service: 打开四扇被油漆粘死的窗户，换新窗绳
+  featured: true
+  body: 八年来第一次能打开卧室的窗户。价格公道，而且每一步都讲得很清楚。
+
+- id: r5
+  author: Marguerite K.
+  location: Regent Square
+  rating: 5
+  source: Nextdoor
+  date: 2026-07-03
+  service: 半天杂活清单
+  body: 我的清单上有十一件事。他干了十件，第十一件他说得找电工，还给我推荐了一个人。
+
+- id: r6
+  author: Jamal R.
+  location: Polish Hill
+  rating: 4
+  source: Google
+  date: 2026-06-14
+  service: 修好一直流水的马桶，换新厨房水龙头
+  body: 预约要等一周半，比我希望的久。不过活儿干得很好，出发时也发了短信。
+
+- id: r7
+  author: Hannah B.
+  location: Squirrel Hill
+  rating: 5
+  source: Google
+  date: 2026-05-21
+  service: 组装婴儿床，固定两个五斗柜
+  body: 一个半小时就弄完了，纸箱也带走了。他还给我看了防倾倒固定带，方便我以后自己检查。
+
+- id: r8
+  author: Steve O.
+  location: Millvale
+  rating: 5
+  source: Google
+  date: 2026-04-09
+  service: 更换五盏灯具
+  body: 活儿干得很干净，而且他发现旧接线盒里有根松了的电线，先修好才装新灯。

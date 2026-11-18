@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# Miembros del equipo. Cada entrada necesita un `id` único. Documentación de los campos:
+# src/content/schemas.ts en @sycamore-lab/astro-handyman-fleet.
+
+- id: dana
+  name: Dana Okafor
+  role: Fundadora y maestra plomera
+  since: 2004
+  bio: Fundó Northgate con dos camiones y un local alquilado en Globeville. Todavía sale una vez por semana con un técnico nuevo.
+
+- id: luis
+  name: Luis Archuleta
+  role: Gerente de operaciones de campo
+  since: 2009
+  bio: Dirige la flota, el almacén y el programa de formación. Sabe qué camión lleva qué pieza.
+
+- id: renee
+  name: Renée Marsh
+  role: Jefa de despacho
+  since: 2014
+  bio: Creó nuestro tablero de rutas y los mensajes que reciben los clientes. La voz que lo más probable es que oiga a las 2am.
+
+- id: sam
+  name: Sam Whitfield
+  role: Gerente de cuentas comerciales
+  since: 2018
+  bio: Atiende a restaurantes, administradores de propiedades y asociaciones de propietarios, y tiene cada fecha de prueba de reflujo en el calendario.

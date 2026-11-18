@@ -29,6 +29,15 @@
 }
 
 /*
+ * Gurmukhi stacks vowel signs above and below the letters, which collide
+ * between lines at the display leading. Outside any layer, so it beats the text-size
+ * utilities' own line-height.
+ */
+:lang(pa) .font-display {
+  line-height: 1.3;
+}
+
+/*
  * Small-caps label, the way a sign painter letters "Est." or "Licensed": real
  * small caps, tracked a little. Used for labels that name the value beside it.
  */

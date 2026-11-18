@@ -1,0 +1,22 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="ਪਲੰਬਰ ਬੁੱਕ ਕਰੋ"
+  heading="ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ ਬੁੱਕ ਕਰੋ"
+  intro="ਹੇਠਾਂ ਸਮਾਂ ਚੁਣੋ ਅਤੇ ਡਿਸਪੈਚ 15 ਮਿੰਟਾਂ ਵਿੱਚ ਇਸ ਨੂੰ ਪੱਕਾ ਕਰਦਾ ਹੈ। ਕਿਸੇ ਵੀ ਜ਼ਰੂਰੀ ਕੰਮ ਲਈ ਕਾਲ ਕਰੋ: ਆਨ-ਕਾਲ ਟਰੱਕ ਘੰਟੇ ਦੇ ਅੰਦਰ ਨਿਕਲ ਪੈਂਦਾ ਹੈ।"
+  bookingTitle="ਤੁਹਾਡੀ ਬੁਕਿੰਗ"
+  description={`ਆਨਲਾਈਨ ਪਲੰਬਰ ਬੁੱਕ ਕਰੋ ਜਾਂ ਡਿਸਪੈਚ ਨੂੰ ${company.contact.phone} ’ਤੇ ਕਾਲ ਕਰੋ।`}
+/>

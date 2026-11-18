@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../.astro/collections/team.schema.json
+#
+# The family, in the order they stand in the photo. Every entry needs a unique
+# `id`. Field docs: src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: dale
+  order: 1
+  name: Dale Hollis
+  relation: ਪਿਤਾ ਜੀ
+  role: ਬਾਨੀ, ਮਾਸਟਰ ਪਲੰਬਰ
+  since: 1998
+  bio: ਇੱਕ ਪਿਕਅੱਪ ਅਤੇ ਇੱਕ ਔਜ਼ਾਰਾਂ ਦੇ ਡੱਬੇ ਨਾਲ ਕਾਰੋਬਾਰ ਸ਼ੁਰੂ ਕੀਤਾ। ਅੱਜ ਵੀ ਖੂਹ ਦੇ ਪੰਪ ਵਾਲੇ ਕੰਮ ਆਪ ਹੀ ਲੈਂਦੇ ਹਨ, ਕਿਉਂਕਿ ਪਹਾੜੀਆਂ ਵੱਲ ਗੱਡੀ ਚਲਾਉਣਾ ਉਹਨਾਂ ਨੂੰ ਚੰਗਾ ਲੱਗਦਾ ਹੈ।
+  askAbout: ਪੁਰਾਣੇ ਫ਼ਾਰਮ-ਹਾਊਸਾਂ ਦੇ ਖੂਹ
+
+- id: ruth
+  order: 2
+  name: Ruth Hollis
+  relation: ਮਾਤਾ ਜੀ
+  role: ਦਫ਼ਤਰ ਅਤੇ ਸਮਾਂ-ਸਾਰਣੀ
+  since: 2004
+  bio: ਫ਼ੋਨ ’ਤੇ ਸੁਣਨ ਵਾਲੀ ਆਵਾਜ਼, ਅਤੇ ਜੋ ਸਾਨੂੰ ਸਮੇਂ ਸਿਰ ਰੱਖਦੇ ਹਨ। ਉਹਨਾਂ ਨੂੰ ਤੁਹਾਡਾ ਨਾਮ ਵੀ ਯਾਦ ਰਹੇਗਾ ਅਤੇ ਤੁਹਾਡੇ ਕੁੱਤੇ ਦਾ ਵੀ।
+  askAbout: ਉਹਨਾਂ ਦਾ ਟਮਾਟਰਾਂ ਦਾ ਬਗ਼ੀਚਾ
+
+- id: sam
+  order: 3
+  name: Sam Hollis
+  relation: Dale ਅਤੇ Ruth ਦਾ ਪੁੱਤਰ
+  role: ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ
+  since: 2012
+  bio: ਵਾਟਰ ਹੀਟਰ ਅਤੇ ਨਵੀਆਂ ਪਾਈਪਾਂ ਪਾਉਣ ਦਾ ਕੰਮ ਸੰਭਾਲਦੇ ਹਨ। ਬਚਪਨ ਤੋਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਪਿਤਾ ਜੀ ਨਾਲ ਕੰਮ ’ਤੇ ਜਾਂਦੇ ਸਨ ਅਤੇ 24 ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਲਾਇਸੈਂਸ ਲਿਆ।
+  askAbout: ਬਿਨਾਂ ਟੈਂਕ ਵਾਲੇ ਵਾਟਰ ਹੀਟਰ
+
+- id: megan
+  order: 4
+  name: Megan Hollis Pike
+  relation: Dale ਅਤੇ Ruth ਦੀ ਧੀ
+  role: ਮੁਰੰਮਤ, ਟਾਈਲਾਂ ਅਤੇ ਤਰਖਾਣੀ
+  since: 2017
+  bio: ਪਾਈਪਾਂ ਤੋਂ ਇਲਾਵਾ ਸਭ ਕੁਝ ਠੀਕ ਕਰਦੇ ਹਨ। ਅੜਨ ਵਾਲੇ ਦਰਵਾਜ਼ੇ, ਚੀਂ-ਚੀਂ ਕਰਦੀਆਂ ਪੌੜੀਆਂ, ਟੁੱਟੀਆਂ ਟਾਈਲਾਂ, ਅਤੇ ਲੀਕ ਤੋਂ ਬਾਅਦ ਦੀ ਕੰਧ।
+  askAbout: ਚੀਂ-ਚੀਂ ਕਰਦੀਆਂ ਪੌੜੀਆਂ
+
+- id: jordan
+  order: 5
+  name: Jordan Pike
+  relation: ਜਵਾਈ
+  role: ਹੈਂਡੀਮੈਨ, ਸੁਰੱਖਿਅਤ ਬਾਥਰੂਮ
+  since: 2021
+  bio: Megan ਨਾਲ ਵਿਆਹ ਤੋਂ ਪਹਿਲਾਂ ਦਸ ਸਾਲ ਪੈਰਾਮੈਡਿਕ ਰਹੇ। ਹੁਣ ਉਹਨਾਂ ਲੋਕਾਂ ਦੇ ਬਾਥਰੂਮ ਸੁਰੱਖਿਅਤ ਬਣਾਉਂਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਨੂੰ ਪਹਿਲਾਂ ਹਸਪਤਾਲ ਲੈ ਕੇ ਜਾਂਦੇ ਸਨ।
+  askAbout: ਗ੍ਰੈਬ ਬਾਰ ਜੋ ਹਸਪਤਾਲ ਵਰਗੇ ਨਾ ਲੱਗਣ

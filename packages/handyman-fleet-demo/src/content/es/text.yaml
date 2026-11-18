@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Textos que dependen del oficio, y cualquier cambio a los textos de la interfaz
+# (etiquetas, botones, encabezados). Cada clave tiene un valor por defecto neutral
+# y se puede omitir. Los textos se usan tal como están escritos. Documentación de los campos:
+# src/content/text-schema.ts en @sycamore-lab/astro-handyman-fleet.
+hero:
+  booking:
+    title: Elija una franja de llegada. Le enviamos un plomero con licencia.
+  board:
+    title: Cuarenta plomeros, un solo despacho y un camión que ya está cerca.
+stats:
+  technicians: Plomeros con licencia en plantilla
+areas:
+  title: Cobertura en toda el área metropolitana de Denver
+cta:
+  dispatch:
+    title: ¿Agua donde no debería haber? El despacho está contestando ahora.
+  lines:
+    residentialBody: Elija una franja de llegada en línea. Confirmamos por mensaje y le enviamos la foto de su plomero antes de que llegue.
+process:
+  steps:
+    - title: Usted reserva una franja
+      body: En línea o por teléfono. El despacho confirma la hora en 15 minutos.
+    - title: Asignamos el camión más cercano
+      body: Asignamos por ubicación y especialidad, para que su plomero llegue con las piezas correctas a bordo.
+    - title: Le avisamos cuando va en camino
+      body: Con el nombre y la foto de su plomero, y una hora de llegada estimada en tiempo real.
+    - title: Usted aprueba un precio fijo
+      body: Opciones por escrito antes de empezar. Reparado, probado y limpio en la misma visita.

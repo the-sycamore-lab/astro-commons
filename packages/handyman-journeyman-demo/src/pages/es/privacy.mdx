@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="Política de privacidad"
+>
+
+{company.legalName} recoge los datos que usted envía en el formulario de orden de trabajo (nombre, teléfono, correo, dirección y una descripción del trabajo) solo para agendar y realizar el servicio. No los vendo ni los comparto con nadie, salvo con el proveedor de pagos que uso para cobrar.
+
+Para preguntar qué datos tengo sobre usted o para pedir que los borre, escriba a <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+
+Reemplace esta página con la política del propio cliente antes de publicar el sitio.
+
+</PrivacyLayout>

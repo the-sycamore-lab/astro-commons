@@ -7,14 +7,17 @@
 import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getText } from "../../content/server";
+import { collectionIds, fillWording, getText } from "../../content/server";
 
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
 const [offer] = await getLocalizedCollection(locale, collectionIds.specials);
 const promo =
   offer &&
-  `${offer.data.amount} ${offer.data.title.toLocaleLowerCase(locale)}.`;
+  fillWording(text.specials.promo, {
+    amount: offer.data.amount,
+    title: offer.data.title.toLocaleLowerCase(locale),
+  });
 const specialsHref = getRelativeLocaleUrl(locale, "/specials");
 ---
 

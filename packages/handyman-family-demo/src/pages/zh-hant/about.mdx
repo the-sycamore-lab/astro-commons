@@ -1,0 +1,23 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-family/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-family/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("zh-hant");
+
+<AboutLayout
+  title="我們一家人"
+  heading="我們是 Hollis 一家"
+  intro={`五個人、兩台車，還有 Haywood Road 上的一間店。我們在 ${company.contact.address.city} 一帶修東西已經 ${years} 年了。`}
+  description={`${company.legalName}：自 ${company.founded} 年起在 ${company.contact.address.city} 經營的家庭水電修繕行。`}
+/>

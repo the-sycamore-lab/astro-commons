@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording in the family's own voice, and any change to the interface wording
+# (labels, buttons, headings). Every key has a neutral default and can be
+# left out. The wording is used as written. Field docs:
+# src/content/text-schema.ts in @sycamore-lab/astro-handyman-family.
+hero:
+  photo:
+    title: ਅਸੀਂ Hollis ਪਰਿਵਾਰ ਹਾਂ। Asheville ਵਿੱਚ ਜੋ ਵੀ ਲੀਕ ਹੋਵੇ, ਟਪਕੇ ਜਾਂ ਅੜ ਜਾਵੇ, ਅਸੀਂ ਠੀਕ ਕਰਦੇ ਹਾਂ।
+    photoAlt: Hollis ਪਰਿਵਾਰ Haywood Road ਵਾਲੀ ਆਪਣੀ ਦੁਕਾਨ ਦੀਆਂ ਮੂਹਰਲੀਆਂ ਪੌੜੀਆਂ ’ਤੇ
+    photoBrief: Dale, Ruth, Sam, Megan ਅਤੇ Jordan ਦੁਕਾਨ ਦੀਆਂ ਪੌੜੀਆਂ ’ਤੇ, ਪਿੱਛੇ ਪੁਰਾਣਾ ਪਿਕਅੱਪ ਖੜ੍ਹਾ
+  letter:
+    title: Hollis ਪਰਿਵਾਰ ਵੱਲੋਂ ਇੱਕ ਚਿੱਠੀ
+    body:
+      - ਅਸੀਂ 1998 ਤੋਂ Asheville ਵਿੱਚ ਪਾਈਪਾਂ ਠੀਕ ਕਰ ਰਹੇ ਹਾਂ। ਸ਼ੁਰੂਆਤ Dale ਅਤੇ ਇੱਕ ਪਿਕਅੱਪ ਨਾਲ ਹੋਈ ਸੀ, ਅਤੇ ਹੁਣ ਅਸੀਂ ਪੰਜ ਜਣੇ ਹਾਂ।
+      - ਜਦੋਂ ਤੁਸੀਂ ਫ਼ੋਨ ਕਰਦੇ ਹੋ, Ruth ਚੁੱਕਦੇ ਹਨ। ਜਦੋਂ ਅਸੀਂ ਆਉਂਦੇ ਹਾਂ, ਤਾਂ ਸਾਡੇ ਵਿੱਚੋਂ ਹੀ ਕੋਈ ਆਉਂਦਾ ਹੈ, ਕੋਈ ਅਜਨਬੀ ਨਹੀਂ। ਅਸੀਂ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕੀਮਤ ਦੱਸਦੇ ਹਾਂ, ਅਤੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ਬੂਟ ਲਾਹ ਦਿੰਦੇ ਹਾਂ।
+      - ਜੇ ਸਾਡੀ ਠੀਕ ਕੀਤੀ ਕੋਈ ਚੀਜ਼ ਫਿਰ ਖ਼ਰਾਬ ਹੋਵੇ, ਤਾਂ ਫ਼ੋਨ ਕਰੋ। ਅਸੀਂ Haywood Road ’ਤੇ ਬਿਲਕੁਲ ਨੇੜੇ ਹੀ ਹਾਂ।
+family:
+  intro: ਅਸੀਂ ਪੰਜ ਜਣੇ ਹਾਂ, ਸਾਰੇ ਕਿਸੇ ਨਾ ਕਿਸੇ ਤਰ੍ਹਾਂ ਰਿਸ਼ਤੇਦਾਰ। ਇਹ ਉਹ ਹਨ ਜੋ ਫ਼ੋਨ ਚੁੱਕਣਗੇ ਅਤੇ ਤੁਹਾਡਾ ਦਰਵਾਜ਼ਾ ਖੜਕਾਉਣਗੇ।
+cta:
+  card:
+    title: ਕੁਝ ਟਪਕ ਰਿਹਾ ਹੈ, ਅੜਿਆ ਹੋਇਆ ਹੈ ਜਾਂ ਠੀਕ ਨਹੀਂ ਚੱਲ ਰਿਹਾ?
+  band:
+    title: ਅਸੀਂ Haywood Road ’ਤੇ ਬਿਲਕੁਲ ਨੇੜੇ ਹੀ ਹਾਂ।
+services:
+  title: ਅਸੀਂ ਕਿਸ ਚੀਜ਼ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੇ ਹਾਂ

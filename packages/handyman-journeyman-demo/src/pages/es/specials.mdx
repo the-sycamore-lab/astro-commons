@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import SpecialsLayout from "../../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="Ofertas"
+  intro="Mencione la oferta al llamar o al enviar su orden. Una por visita, no se combina con otras ofertas."
+  description={`Ofertas vigentes de ${company.name} en Pittsburgh.`}
+/>

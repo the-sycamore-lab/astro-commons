@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/specials.schema.json
+#
+# Specials and coupons. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-family.
+
+- id: s1
+  amount: $79
+  title: 冬季水管检查
+  details: 我们会检查外露的水管、室外水龙头和井房，告诉您第一次霜冻前该包扎哪些地方。
+  expires: 2026 年 12 月 31 日
+
+- id: s2
+  amount: 减 $25
+  title: 第一次找我们
+  details: 欢迎新邻居。Ruth 帮您预约时提一句就行。
+
+- id: s3
+  amount: 九折
+  title: 老人、教师和退伍军人
+  details: 每天、任何活儿都适用。不与其他优惠同享。

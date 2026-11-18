@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="聯絡我們"
+  heading="來電、寫信，或到店裡坐坐"
+  intro="打電話最快。您也可以填寫表單，我們會在同一個工作天回電，跟您約時間。"
+  description={`請撥 ${company.contact.phone}，或線上預約水電師傅。`}
+/>

@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+#
+# What is true about the business. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-handyman-family.
+
+name: Hollis Family Plumbing & Repair
+legalName: Hollis Family Plumbing & Repair, LLC
+tagline: Plomería y reparaciones del hogar de una familia de Asheville desde 1998
+description: Fugas, calentadores de agua, bombas de pozo, tuberías congeladas y los pequeños arreglos de la casa, hechos por la familia Hollis en Asheville y los pueblos cercanos.
+founded: 1998
+businessType: Plumber
+logo:
+  text: Hollis
+  mark: H
+
+contact:
+  phone: (828) 555-0163
+  phoneHref: tel:+18285550163
+  sms: sms:+18285550163
+  email: hello@hollisfamilyplumbing.example
+  address:
+    street: 418 Haywood Rd
+    city: Asheville
+    region: NC
+    postalCode: "28806"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=West+Asheville,+NC&output=embed
+
+answeredBy: Ruth
+
+hours:
+  - days: lun–vie
+    time: 7–18 h
+  - days: sáb
+    time: 8–12 h
+  - days: dom
+    time: Solo emergencias
+
+emergency:
+  enabled: true
+  label: Emergencias fuera de horario
+  note: Dale o Sam tienen el teléfono del trabajo en la mesita de noche.
+
+credentials:
+  license: "Licencia de plomería de NC n.º P1-30218"
+  insured: Asegurados, responsabilidad civil de $1M
+  bonded: true
+
+stats:
+  rating: 4.9
+  reviewCount: 212
+  reviewSource: Google
+
+guarantees:
+  - title: Primero, el precio
+    body: Le decimos cuánto cuesta antes de empezar. Si encontramos algo más, paramos y le preguntamos.
+  - title: Si vuelve a gotear, volvemos
+    body: Nuestras reparaciones tienen garantía de un año. Llame y uno de nosotros irá sin costo.
+  - title: Lo dejamos todo limpio
+    body: Botas fuera o cubiertas, lonas en el piso, y las piezas viejas se van con nosotros.
+  - title: Llegamos cuando decimos
+    body: Si vamos tarde, Ruth le llama antes de que tenga que preguntarse dónde estamos.
+
+affiliations:
+  - BBB A+
+  - Asheville Area Chamber
+  - Nextdoor Neighborhood Fave
+
+story:
+  title: Una camioneta, un teléfono, una familia
+  body:
+    - Dale Hollis compró una camioneta usada en la primavera de 1998, pintó él mismo su nombre en la puerta y empezó a arreglar tuberías para los vecinos de su calle en West Asheville.
+    - Ruth llevaba las cuentas en la mesa de la cocina hasta que hubo demasiadas llamadas para atender entre la salida de la escuela y la casa, y desde entonces dirige la oficina. Los dos hijos crecieron acompañando a su papá en los trabajos de los sábados, y los dos volvieron a trabajar en el negocio familiar.
+    - Seguimos siendo pequeños a propósito. Somos cinco, con dos camionetas y un taller en Haywood Road donde puede pasar a pedir prestada una llave de tubo.
+  milestones:
+    - year: 1998
+      title: Dale empieza con una camioneta
+      body: Sobre todo grifos que goteaban y tuberías congeladas ese primer invierno.
+    - year: 2004
+      title: Ruth se encarga de los teléfonos
+      body: La mesa de la cocina se convierte en oficina.
+    - year: 2012
+      title: Sam obtiene su licencia de plomero
+    - year: 2017
+      title: Megan se une para reparaciones y azulejos
+    - year: 2021
+      title: Jordan se une a la familia, y luego al negocio
+      body: Se casó con Megan en junio y empezó con nosotros en septiembre.
+    - year: 2024
+      title: Un mes devolviendo el agua después de la tormenta
+      body: Trabajamos en los pozos y tuberías de nuestros vecinos a precio de costo hasta que todos volvieron a tener agua.
+
+community:
+  - title: Liga infantil de béisbol de West Asheville
+    when: Cada primavera
+    body: Patrocinamos a los Hollis Hornets desde que Sam jugaba de segunda base. Dale todavía lleva el marcador.
+  - title: Clase de tuberías de invierno en la biblioteca
+    when: Primer sábado de noviembre
+    body: Una hora sobre cómo cerrar el agua, cubrir tuberías y vaciar una llave exterior. Gratis, con café.
+  - title: Revisiones de seguridad gratis para personas mayores
+    when: Todo el año
+    body: Jordan instala barras de apoyo y revisa la temperatura del calentador para vecinos mayores de 75 años sin cobrar la mano de obra.
+
+pricing:
+  enabled: true
+  items:
+    - label: Visita a su casa
+      price: $65
+      note: No se cobra si hacemos el trabajo.
+    - label: Mano de obra
+      price: $95 la hora
+      note: Por medias horas después de la primera hora.
+    - label: Lavado del calentador de agua
+      price: $120
+    - label: Preparar una casa o cabaña para el invierno
+      price: $140
+      note: Vaciar las tuberías, purgar el sistema y poner anticongelante en los sifones.
+  note: Sin recargo los sábados, y nunca cobramos por revisar el presupuesto de otra empresa.
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/
+  nextdoor: https://nextdoor.com/

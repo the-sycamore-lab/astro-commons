@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# Customer reviews. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-corp.
+
+- id: r1
+  author: Dana P.
+  location: Clintonville
+  rating: 5
+  source: Google
+  date: 2026-08-14
+  service: ਵਾਟਰ ਹੀਟਰ
+  featured: true
+  body: ਸਾਡਾ ਵਾਟਰ ਹੀਟਰ ਐਤਵਾਰ ਸਵੇਰੇ ਬੰਦ ਹੋ ਗਿਆ। Marcus ਦੁਪਹਿਰ ਤੱਕ ਟਰੱਕ ’ਤੇ ਨਵੀਂ ਟੈਂਕੀ ਲੈ ਕੇ ਪਹੁੰਚ ਗਿਆ ਅਤੇ ਤਿੰਨ ਵਜੇ ਤੱਕ ਗਰਮ ਪਾਣੀ ਆ ਗਿਆ। ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਹੱਥ ਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਉਸ ਨੇ ਸਾਨੂੰ ਟੈਬਲੇਟ ’ਤੇ ਕੀਮਤ ਦਿਖਾਈ।
+
+- id: r2
+  author: Ray & Elena S.
+  location: Dublin
+  rating: 5
+  source: Google
+  date: 2026-07-02
+  service: ਪਾਈਪਾਂ ਬਦਲਣਾ
+  featured: true
+  body: ਸਾਨੂੰ ਪਾਈਪਾਂ ਬਦਲਵਾਉਣ ਤੋਂ ਡਰ ਲੱਗਦਾ ਸੀ। ਟੀਮ ਨੇ ਹਰ ਫ਼ਰਸ਼ ਢਕਿਆ, ਮੇਰੀ ਉਮੀਦ ਤੋਂ ਘੱਟ ਛੇਕ ਕੀਤੇ, ਅਤੇ ਹਰ ਸ਼ਾਮ ਪਾਣੀ ਚਾਲੂ ਕਰ ਦਿੱਤਾ। ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਡ੍ਰਾਈਵਾਲ ਦੀ ਮੁਰੰਮਤ ਵੀ ਕਰ ਗਏ।
+
+- id: r3
+  author: Theo M.
+  location: Hilliard
+  rating: 5
+  source: Yelp
+  date: 2026-06-21
+  service: ਡਰੇਨ ਦੀ ਸਫ਼ਾਈ
+  body: Thanksgiving ਦੀ ਤਿਆਰੀ ਤੋਂ ਇੱਕ ਰਾਤ ਪਹਿਲਾਂ ਰਸੋਈ ਦਾ ਸਿੰਕ ਬੰਦ ਹੋ ਗਿਆ। ਉਹ ਉਸੇ ਦਿਨ ਆਏ, ਪਾਣੀ ਦੇ ਪ੍ਰੈਸ਼ਰ ਨਾਲ ਲਾਈਨ ਸਾਫ਼ ਕੀਤੀ, ਅਤੇ ਕੱਢੀ ਗਈ ਚਿਕਨਾਈ ਦੀ ਕੈਮਰਾ ਫੁਟੇਜ ਮੈਨੂੰ ਦਿਖਾਈ।
+
+- id: r4
+  author: Priya K.
+  location: Westerville
+  rating: 5
+  source: Google
+  date: 2026-05-30
+  service: ਲੀਕ ਦੀ ਮੁਰੰਮਤ
+  body: ਫ਼ਰਸ਼ ਹੇਠਾਂ ਲੀਕ ਲਈ ਇੱਕ ਹੋਰ ਕੰਪਨੀ ਨੇ ਕਿਹਾ ਸੀ ਕਿ ਜੈਕਹੈਮਰ ਲੱਗੇਗਾ। Fairwater ਨੇ ਇਸ ਨੂੰ ਇੱਕ ਫੁੱਟ ਦੇ ਅੰਦਰ ਲੱਭ ਲਿਆ ਅਤੇ ਲਾਈਨ ਨੂੰ ਅਟਾਰੀ ਰਾਹੀਂ ਘੁਮਾ ਦਿੱਤਾ।
+
+- id: r5
+  author: Gloria H.
+  location: Upper Arlington
+  rating: 5
+  source: Angi
+  date: 2026-04-11
+  service: ਸੀਵਰ ਲਾਈਨ
+  featured: true
+  body: ਉਨ੍ਹਾਂ ਨੇ ਕੈਮਰਾ ਚਲਾਇਆ, ਮੈਨੂੰ ਫੁਟੇਜ ਦੇਖਣ ਦਿੱਤੀ, ਅਤੇ ਦੱਸਿਆ ਕਿ ਲਾਈਨ ਨੂੰ ਪੁੱਟਣ ਦੀ ਥਾਂ ਅੰਦਰੋਂ ਲਾਈਨਿੰਗ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਸਾਡੇ ਹਜ਼ਾਰਾਂ ਡਾਲਰ ਅਤੇ ਵਿਹੜਾ ਦੋਵੇਂ ਬਚ ਗਏ।
+
+- id: r6
+  author: Ben O.
+  location: Grove City
+  rating: 4
+  source: Google
+  date: 2026-03-08
+  service: ਟਾਇਲਟ ਦੀ ਮੁਰੰਮਤ
+  body: ਦਿੱਤੇ ਸਮੇਂ ਦੀ ਸ਼ੁਰੂਆਤ ਦੀ ਥਾਂ ਅਖ਼ੀਰ ਵਿੱਚ ਪਹੁੰਚੇ, ਪਰ ਪਹਿਲਾਂ ਫ਼ੋਨ ਕਰ ਦਿੱਤਾ ਸੀ ਅਤੇ ਮੁਰੰਮਤ ਜਲਦੀ ਤੇ ਵਾਜਬ ਕੀਮਤ ’ਤੇ ਹੋਈ।

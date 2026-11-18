@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="水管服務"
+  intro="服務整個 Denver 都會區的住家與商業水管工程。一口價，經您確認後才開工。"
+  description={`${company.name} 提供的所有水管服務與起價。`}
+  sectionTitle="所有服務項目"
+/>

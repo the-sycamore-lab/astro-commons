@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the business, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out. The
+# wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-journeyman.
+hero:
+  ticket:
+    title: ਤੁਹਾਡੀ ਲਿਸਟ ਦੇ ਛੋਟੇ ਕੰਮ, ਸਹੀ ਢੰਗ ਨਾਲ।
+    intro: ਮੈਂ Mike ਹਾਂ। ਮੈਂ Pittsburgh ਦੇ ਪੁਰਾਣੇ ਘਰਾਂ ਵਿੱਚ ਪਲਸਤਰ, ਦਰਵਾਜ਼ੇ, ਫਿਟਿੰਗਾਂ ਅਤੇ ਲਿਸਟ ਦੇ ਬਾਕੀ ਕੰਮ ਠੀਕ ਕਰਦਾ ਹਾਂ। ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਰੇਟ ਦੱਸਦਾ ਹਾਂ, ਅਤੇ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਸਫ਼ਾਈ ਕਰਦਾ ਹਾਂ।
+  rates:
+    intro: ਕੋਈ ਅਚਾਨਕ ਬਿੱਲ ਨਹੀਂ। ਜੋ ਕੰਮ ਮੈਂ ਹਰ ਹਫ਼ਤੇ ਕਰਦਾ ਹਾਂ ਉਨ੍ਹਾਂ ਦਾ ਪੱਕਾ ਰੇਟ, ਬਾਕੀ ਸਭ $85 ਪ੍ਰਤੀ ਘੰਟਾ, ਅਤੇ ਕਿਹੜਾ ਲੱਗੇਗਾ ਇਹ ਮੈਂ ਫ਼ੋਨ ’ਤੇ ਦੱਸ ਦਿੰਦਾ ਹਾਂ।
+owner:
+  portraitBrief: Mike ਕੰਮ ਵਾਲੇ ਕੱਪੜਿਆਂ ਵਿੱਚ Lawrenceville ਦੇ ਇੱਕ ਵਰਾਂਡੇ ’ਤੇ, ਪੈਰਾਂ ਕੋਲ ਔਜ਼ਾਰਾਂ ਦਾ ਬੈਗ
+cta:
+  stamp:
+    title: ਕੰਮਾਂ ਦੀ ਲਿਸਟ ਹੈ? ਭੇਜ ਦਿਓ।
+    intro: ਜੋ ਠੀਕ ਕਰਨਾ ਹੈ ਉਸਦੀ ਫੋਟੋ ਮੈਸੇਜ ਕਰੋ। ਮੈਂ ਉਸੇ ਸ਼ਾਮ ਰੇਟ ਅਤੇ ਪਹਿਲੇ ਖ਼ਾਲੀ ਦਿਨ ਨਾਲ ਵਾਪਸ ਕਾਲ ਕਰਦਾ ਹਾਂ।
+  tearOff:
+    title: ਪੁਰਾਣੇ ਘਰਾਂ ਦਾ ਮਾਹਰ।
+    intro: ਅੜਦੇ ਦਰਵਾਜ਼ੇ, ਤਰੇੜਾਂ ਵਾਲਾ ਪਲਸਤਰ, ਟੰਗਣ ਵਾਲੀਆਂ ਸ਼ੈਲਫ਼ਾਂ, ਜੋੜਨ ਵਾਲਾ ਫਰਨੀਚਰ। ਨੰਬਰ ਲੈ ਜਾਓ।
+areas:
+  title: Pittsburgh ਦੇ ਆਲੇ-ਦੁਆਲੇ ਮੈਂ ਕਿੱਥੇ ਕੰਮ ਕਰਦਾ ਹਾਂ
+contact:
+  pickUp: ਮੈਂ ਅਕਸਰ ਪੌੜੀ ’ਤੇ ਹੁੰਦਾ ਹਾਂ, ਇਸ ਲਈ ਸ਼ਾਇਦ ਫ਼ੋਨ ਨਾ ਚੁੱਕ ਸਕਾਂ। ਮੈਸੇਜ ਛੱਡੋ ਜਾਂ ਟੈਕਸਟ ਕਰੋ, ਮੈਂ ਉਸੇ ਸ਼ਾਮ ਵਾਪਸ ਕਾਲ ਕਰਾਂਗਾ।

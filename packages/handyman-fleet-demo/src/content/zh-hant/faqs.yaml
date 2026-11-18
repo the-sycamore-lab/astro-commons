@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-fleet.
+
+- id: f1
+  home: true
+  topic: 預約時段
+  question: 到府時段怎麼安排？
+  answer: 預約時您選一個兩到四小時的時段。派工中心 15 分鐘內確認，師傅出發時您會收到簡訊，附上師傅的名字、照片和即時預估抵達時間。
+
+- id: f2
+  home: true
+  topic: 價格
+  question: 你們是按小時收費嗎？
+  answer: 不是。檢查完後，師傅會在平板上給您書面的一口價方案。您在開工前選定一個，就算工程拖得比較久，價格也不變。
+
+- id: f3
+  home: true
+  topic: 價格
+  question: 派車要收費嗎？
+  answer: 出車費是 $89，如果您決定維修就免收。Priority Plan 會員一律不收。
+
+- id: f4
+  home: true
+  topic: 商業客戶
+  question: 可以在我們店家打烊後施工嗎？
+  answer: 可以。商業帳戶的預排工程可以安排在夜間和週末，費率不變，您不必停業。緊急叫修全天候由值班團隊處理。
+
+- id: f5
+  topic: 預約時段
+  question: 如果你們遲到呢？
+  answer: 如果我們超過時段才到、又沒先傳簡訊通知，帳單直接折抵 $75。這種情況不常發生。
+
+- id: f6
+  topic: 保固
+  question: 你們提供什麼保固？
+  answer: 施工品質保固三年，另外還有零件和設備的原廠保固。我們修過的地方若出問題，免費修好。
+
+- id: f7
+  topic: 商業客戶
+  question: 可以月結嗎？
+  answer: 通過審核的商業帳戶可月結 30 天，每張發票都附採購單號、照片和備註。
+
+- id: f8
+  topic: 價格
+  question: 可以分期付款嗎？
+  answer: 可以，適用熱水器、汙水管和全屋換管等較大的工程。方案從 12 個月年利率 0% 到 60 個月不等，需通過信用審核。

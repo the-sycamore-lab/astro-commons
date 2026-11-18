@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Wording that depends on the trade, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-handyman-solo.
+hero:
+  intro: 我是 Tucson 的持证水暖师傅，一个人干。回您短信的人，就是上门、修好漏水、最后帮您打扫干净的人。
+  photoBrief: Dana 在户外的工作车旁，半身照，傍晚的光线
+services:
+  title: 我修些什么，一般多少钱
+  detail:
+    textAboutBody: 拍一张漏水处、下水口或热水器铭牌的照片发给我，我会告诉您我能不能修，以及大概要多少钱。
+cta:
+  textCard:
+    example: Dana 您好，我们的热水器底部漏水了。是 50 加仑的燃气热水器，用了大约 12 年，附上照片。
+areas:
+  intro: 我只接 Tucson 市中心大约 25 分钟车程以内的活，所以您不用为我的路上时间买单。如果您住得稍远一点，也可以发短信问问。
+form:
+  callback: 周一到周五，我会在几个小时内回复。如果水从天花板渗下来，请先关掉总阀门，再拨打 (520) 555-0147。

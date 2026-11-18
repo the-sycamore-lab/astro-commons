@@ -1,7 +1,9 @@
 ---
 /**
  * Links to the current page in the site's other locales, each named in its
- * own language. Renders nothing on 404 and 500 pages or a single-locale site.
+ * own language: side by side for one or two, in a dropdown named after the
+ * current language for more. Renders nothing on 404 and 500 pages or a
+ * single-locale site.
  */
 import {
   hasAlternates,
@@ -11,6 +13,7 @@ import {
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getText } from "../../content/server";
+import Icon from "./icon.astro";
 
 interface Props {
   class?: string;
@@ -29,6 +32,10 @@ const others = hasAlternates(Astro.routePattern)
       }))
   : [];
 const hasOthers = others.length > 0;
+/** More links than this don't fit beside the nav, so they go in a dropdown. */
+const maxInline = 2;
+const isDropdown = others.length > maxInline;
+const currentLabel = languageName(locale);
 
 function languageName(language: string): string {
   const name = new Intl.DisplayNames([language], { type: "language" }).of(
@@ -41,19 +48,42 @@ function languageName(language: string): string {
 
 {hasOthers && (
   <nav aria-label={text.nav.language} class={className}>
-    <ul class="flex items-center gap-1">
-      {others.map((alternate) => (
-        <li>
-          <a
-            href={alternate.href}
-            hreflang={alternate.locale}
-            lang={alternate.locale}
-            class="btn btn-ghost btn-sm"
-          >
-            {alternate.label}
-          </a>
-        </li>
-      ))}
-    </ul>
+    {isDropdown ? (
+      <details class="dropdown dropdown-end">
+        <summary class="btn list-none btn-ghost whitespace-nowrap btn-sm [&::-webkit-details-marker]:hidden">
+          <span lang={locale}>{currentLabel}</span>
+          <Icon name="chevron" size={14} class="rotate-90" />
+        </summary>
+        <ul class="menu dropdown-content z-40 mt-2 w-max rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">
+          {others.map((alternate) => (
+            <li>
+              <a
+                href={alternate.href}
+                hreflang={alternate.locale}
+                lang={alternate.locale}
+                class="whitespace-nowrap"
+              >
+                {alternate.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ) : (
+      <ul class="flex items-center gap-1">
+        {others.map((alternate) => (
+          <li>
+            <a
+              href={alternate.href}
+              hreflang={alternate.locale}
+              lang={alternate.locale}
+              class="btn btn-ghost whitespace-nowrap btn-sm"
+            >
+              {alternate.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </nav>
 )}

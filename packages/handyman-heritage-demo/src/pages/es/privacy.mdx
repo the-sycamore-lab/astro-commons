@@ -1,0 +1,26 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout
+  title="Política de privacidad"
+>
+
+{company.legalName} recopila los datos que usted envía por nuestros formularios (nombre, teléfono, correo electrónico, dirección y una descripción del trabajo) solo para agendar y realizar el servicio. No los vendemos ni los compartimos con terceros, salvo con los proveedores de pagos y de agenda que usamos para operar el negocio.
+
+Para saber qué datos tenemos sobre usted o pedir que los borremos, escriba a <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+
+Reemplace esta página por la política del propio cliente antes del lanzamiento.
+
+</PrivacyLayout>

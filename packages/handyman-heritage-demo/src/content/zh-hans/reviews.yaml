@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../.astro/collections/reviews.schema.json
+#
+# 客户评价。每条都需要唯一的 `id`。字段说明：
+# @sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
+
+- id: r1
+  author: Marianne K.
+  location: Bay View
+  rating: 5
+  source: Google
+  date: 2026-10-02
+  service: 锅炉
+  featured: true
+  body: 1985 年，Frank Brandt 修好了我父母家的锅炉。上个月，他女儿 Kate 在同一栋房子里修好了我的锅炉。她还没走到地下室，就已经对那些暖气片了如指掌。
+
+- id: r2
+  author: Tom & Alicia R.
+  location: Wauwatosa
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  service: 排污管
+  featured: true
+  body: Nora 给我们看了陶土排污管的摄像画面，给了三个书面方案，也没有硬推最贵的那个。他们一天就做好了内衬，院子一点没挖。
+
+- id: r3
+  author: Darnell W.
+  location: Milwaukee
+  rating: 5
+  source: Google
+  date: 2026-08-21
+  service: 铅制入户水管
+  featured: true
+  body: 换铅管要跟市政府打交道的文件都是他们办的，下午三点前新管子就接好了。工人们连人行道都扫干净了。
+
+- id: r4
+  author: Gretchen S.
+  location: Shorewood
+  rating: 5
+  source: Yelp
+  date: 2026-07-30
+  service: 热水器
+  featured: true
+  body: 热水器周六坏了。电话响第二声 Deb 就接了，晚饭前 Luis 就装好了新水箱。
+
+- id: r5
+  author: Pete V.
+  location: Cudahy
+  rating: 4
+  source: Google
+  date: 2026-06-18
+  service: 疏通下水道
+  body: 不是我拿到的最便宜的报价，但只有他们讲清楚了地漏为什么老是倒灌。从那以后再也没倒灌过。
+
+- id: r6
+  author: Hannah L.
+  location: West Allis
+  rating: 5
+  source: Google
+  date: 2026-05-04
+  service: 更换水管
+  body: 我们住在一栋 1924 年的平房里，请他们边住边换了全屋水管。每天晚上都能来水，补过的墙面比原来的灰泥还平整。
+
+- id: r7
+  author: Robert J.
+  location: St. Francis
+  rating: 5
+  source: Facebook
+  date: 2026-03-11
+  service: 漏水维修
+  body: 只开了一个小洞，就找到了厨房墙后面的针孔漏点。价格公道，开工前就写好了。

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-handyman-journeyman.
+
+- id: f1
+  home: true
+  topic: 价格
+  question: 你是按小时收费还是按活儿收费？
+  answer: 两种都有。价目表上的常见活儿是一口价，其他的每小时 $85，最低收费 $125，包含前 90 分钟。用哪种，我上门前会先告诉您。
+
+- id: f2
+  home: true
+  topic: 预约
+  question: 最快什么时候能来？
+  answer: 我的日程通常排到一周后。如果您时间灵活，我有时能把小活儿插到空档里早点来，请在工单上注明。
+
+- id: f3
+  home: true
+  topic: 价格
+  question: 只有一件小事，值得叫你来吗？
+  answer: 最低收费包含 90 分钟，所以攒几件小活儿再叫我更划算。大多数客户会发一份清单给我，我一次上门全部搞定。
+
+- id: f4
+  home: true
+  topic: 关于我
+  question: 会不会派别人来？
+  answer: 不会，就我一个人。我不转包，电话里跟您聊的人就是来干活的人。
+
+- id: f5
+  topic: 材料
+  question: 零件是我买还是你买？
+  answer: 都可以。如果我代买，您按我买的价钱付，收据附在发票上。如果您已经买好了灯具或油漆，我只带工具来。
+
+- id: f6
+  topic: 关于我
+  question: 你有注册和保险吗？
+  answer: 我是宾夕法尼亚州注册的家装承包商（PA HIC #PA171234），并投保了 $1M 的一般责任险。需要的话，我可以把保险凭证发邮件给您。
+
+- id: f7
+  topic: 质保
+  question: 修好的东西又坏了怎么办？
+  answer: 我的活儿质保一年。给我打电话，我会回来免费修好。
+
+- id: f8
+  topic: 付款
+  question: 怎么付款？
+  answer: 完工后可刷卡、开支票或用 Venmo。只有 $500 以上的活儿我才收定金，用来买材料。

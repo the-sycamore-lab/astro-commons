@@ -1,0 +1,34 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getCompanyYearsInBusiness,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-handyman-heritage/server";
+
+import AboutLayout from "../../layouts/about-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const years = await getCompanyYearsInBusiness("es");
+
+<AboutLayout
+  title="Nuestra historia"
+  heading={`Tres generaciones de Brandt desde ${company.founded}`}
+  intro={`${years} años en Kinnickinnic Avenue, ${company.stats.technicians} plomeros con licencia y el mismo apellido en cada camioneta.`}
+  description={`${company.legalName}: una empresa familiar de plomería de Milwaukee desde ${company.founded}.`}
+  photoAlt="Walter Brandt junto a la primera camioneta, 1962"
+  photoBrief="Foto de archivo de Walter Brandt y la primera camioneta rotulada frente al taller"
+  storyTitle="Una camioneta, un nombre en la puerta"
+>
+
+Walter Brandt abrió {company.name} en {company.founded} como Brandt Plumbing, con una camioneta, un local en Kinnickinnic Avenue y su nombre pintado en la puerta por un rotulista de la misma calle. A cada cliente le decía el precio antes de empezar, y contestaba el teléfono él mismo: en el taller de día y en su casa de noche.
+
+Su hijo Frank tomó las riendas en 1989, sumó calderas y calefacción, y conservó el número de teléfono. Cuando sus hijas Nora y Kate obtuvieron las dos su licencia de maestra plomera, mandó a repintar el letrero: Brandt & Daughters.
+
+Hoy Nora y Kate dirigen el taller, con nueve plomeros con licencia en la nómina y Frank casi todas las mañanas con su café y sus opiniones. Una de las dos hermanas todavía revisa cada trabajo antes de cobrarlo, y el teléfono de fuera de horario todavía suena en la casa de alguna de ellas.
+
+</AboutLayout>

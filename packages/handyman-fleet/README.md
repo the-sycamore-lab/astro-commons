@@ -15,7 +15,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Offers.** Specials as tear-off tickets with a promo bar, a membership plan compared perk by perk, and financing with a table of terms.
 - **Branding.** Two themes, `dispatch` (navy and safety orange) and `switchboard` (graphite and teal), each with light and dark mode; Barlow and Barlow Condensed; seven slots of swappable section variants.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
-- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English and Spanish wording is included.
+- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. Wording is included in English, Spanish, Traditional Chinese (`zh-hant`), Simplified Chinese (`zh-hans`) and Punjabi (`pa`).
 
 ## Install
 
@@ -183,11 +183,16 @@ After a request, the visitor is sent to the site's `/thanks` page, at the `site`
 A site is English only until `i18n` is set in `astro.config.mjs`:
 
 ```js
-i18n: { defaultLocale: "en", locales: ["en", "es"] },
+i18n: {
+  defaultLocale: "en",
+  locales: ["en", "es", "zh-hant", "zh-hans", "pa"],
+},
 ```
+
+Write locale tags in lowercase (`zh-hant`, not `zh-Hant`): Astro names page folders as written but builds links in lowercase. Other Chinese tags (`zh`, `zh-tw`, `zh-cn`…) get the matching Chinese wording.
 
 Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `text.yaml`, which falls back to the library's wording for that language. The build fails when a page is missing from a language.
 
 ## More
 
-The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-fleet-demo` (a Denver plumbing company), in English. The library ships English and Spanish wording. Copying it is the quickest way to start a new site.
+The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has the full guide, and a complete example site in `packages/handyman-fleet-demo` (a Denver plumbing company), in English, Spanish, Traditional Chinese, Simplified Chinese and Punjabi. The library ships wording in all five languages. Copying it is the quickest way to start a new site.

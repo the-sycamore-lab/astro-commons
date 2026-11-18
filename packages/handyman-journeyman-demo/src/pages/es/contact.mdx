@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+
+import ContactLayout from "../../layouts/contact-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ContactLayout
+  title="Contacto"
+  heading="Envíeme una orden de trabajo"
+  intro="Dígame qué hay que hacer y dónde. Leo cada orden al final del día y llamo esa misma tarde."
+  description={`Llame o escriba al ${company.contact.phone}, o envíe a ${company.owner.name} una orden de trabajo en línea.`}
+/>

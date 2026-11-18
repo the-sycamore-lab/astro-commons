@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import ServicesLayout from "../../../layouts/services-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ServicesLayout
+  title="服務項目與價格"
+  intro="我做的所有工作，以及一般的價格。開工前您會拿到確定的價格，而且不會變。"
+  description={`${company.name} 在 Tucson 的水電服務項目與一般價格。`}
+  sectionTitle="我做的所有工作"
+/>

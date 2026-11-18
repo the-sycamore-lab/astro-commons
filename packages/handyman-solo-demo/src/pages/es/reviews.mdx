@@ -1,0 +1,21 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import ReviewsLayout from "../../layouts/reviews-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<ReviewsLayout
+  title="Reseñas"
+  description={`Promedio de ${company.stats.rating.toLocaleString("es")} estrellas en ${company.stats.reviewCount.toLocaleString("es")} reseñas.`}
+  intro={`${company.stats.rating.toLocaleString("es")} estrellas en ${company.stats.reviewCount.toLocaleString("es")} reseñas. Aquí están, de la más reciente a la más antigua y sin editar.`}
+  sectionTitle="Lo que escribió la gente"
+/>

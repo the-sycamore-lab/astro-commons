@@ -1,0 +1,20 @@
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-solo/server";
+
+import SpecialsLayout from "../../layouts/specials-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<SpecialsLayout
+  title="ਥੋੜ੍ਹੀਆਂ ਛੋਟਾਂ"
+  intro="ਕੁਝ ਪ੍ਰਿੰਟ ਕਰਨ ਜਾਂ ਕੱਟਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਪਹਿਲੇ ਮੈਸੇਜ ਵਿੱਚ ਦੱਸ ਦਿਓ, ਮੈਂ ਕੀਮਤ ਵਿੱਚੋਂ ਘਟਾ ਦਿਆਂਗੀ। ਹਰ ਫੇਰੀ ’ਤੇ ਇੱਕ।"
+  description={`Tucson ਵਿੱਚ ${company.name} ਦੀਆਂ ਪੱਕੀਆਂ ਛੋਟਾਂ।`}
+/>
