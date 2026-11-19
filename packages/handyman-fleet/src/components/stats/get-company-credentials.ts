@@ -1,9 +1,11 @@
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
 
 import type { Company } from "../../content/server";
 import {
   collectionIds,
-  fillWording,
   getText,
   singletonEntryIds,
 } from "../../content/server";
@@ -38,6 +40,35 @@ export async function getCompanyCredentials(
     }),
   );
   return { ratings, ...listCredentials(company, text) };
+}
+
+export interface CompanyCredentials {
+  ratings: PlatformRating[];
+  /** License, insurance and bond, each a label and its value. */
+  facts: CredentialFact[];
+  /** Certifications, affiliations and guarantees, each a labelled list. */
+  lists: CredentialList[];
+}
+
+export interface PlatformRating {
+  platform: string;
+  score: number;
+  scoreLabel: string;
+  /** "3,260 reviews", when the platform's count is set. */
+  countLabel?: string;
+  /** The business's profile on the platform, to check the score. */
+  href?: string;
+}
+
+export interface CredentialFact {
+  label: string;
+  value: string;
+}
+
+export interface CredentialList {
+  label: string;
+  icon: string;
+  items: string[];
 }
 
 /** The license, insurance and bond as facts; certifications, affiliations and guarantees as lists. */
@@ -78,33 +109,4 @@ function listCredentials(
     facts: facts.filter((fact): fact is CredentialFact => Boolean(fact)),
     lists: lists.filter((list) => list.items.length > 0),
   };
-}
-
-export interface CompanyCredentials {
-  ratings: PlatformRating[];
-  /** License, insurance and bond, each a label and its value. */
-  facts: CredentialFact[];
-  /** Certifications, affiliations and guarantees, each a labelled list. */
-  lists: CredentialList[];
-}
-
-export interface PlatformRating {
-  platform: string;
-  score: number;
-  scoreLabel: string;
-  /** "3,260 reviews", when the platform's count is set. */
-  countLabel?: string;
-  /** The business's profile on the platform, to check the score. */
-  href?: string;
-}
-
-export interface CredentialFact {
-  label: string;
-  value: string;
-}
-
-export interface CredentialList {
-  label: string;
-  icon: string;
-  items: string[];
 }

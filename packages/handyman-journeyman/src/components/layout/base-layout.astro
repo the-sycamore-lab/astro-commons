@@ -46,7 +46,7 @@ const fullTitle = title
     : company.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const address = company.contact.address;
-const leadRating = company.ratings.at(0);
+const leadRating = company.ratings[0];
 
 const localBusiness = {
   "@context": "https://schema.org",

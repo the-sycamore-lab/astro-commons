@@ -14,7 +14,6 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import type { ServiceLine } from "../../content/server";
 import {
   collectionIds,
-  getLeadRating,
   getText,
   listServices,
   singletonEntryIds,
@@ -33,7 +32,7 @@ const { data: company } = await getLocalizedEntry(
 const text = await getText(locale);
 const { title = text.hero.board.title } = Astro.props;
 const dispatch = company.dispatch?.enabled ? company.dispatch : undefined;
-const leadRating = await getLeadRating(locale);
+const leadRating = company.ratings[0];
 const figures = [
   dispatch?.techsOnRoad != null && {
     value: dispatch.techsOnRoad.toLocaleString(locale),

@@ -27,7 +27,7 @@ const { title = text.hero.seal.title } = Astro.props;
 const kicker = text.hero.seal.kicker;
 const generations = company.story?.generations ?? [];
 const hasGenerations = generations.length > 0;
-const leadRating = company.ratings.at(0);
+const leadRating = company.ratings[0];
 const ratingText = [
   text.reviews.average,
   leadRating?.count != null && text.reviews.fromReviews,

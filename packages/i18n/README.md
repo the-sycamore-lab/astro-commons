@@ -81,6 +81,16 @@ const slug = destructureLocalizedId(drains.id).id; // "drains"
 ---
 ```
 
+## Wording with placeholders
+
+`fillWording` fills a wording string's `{placeholder}`s from an object, so each language can put the value where its grammar wants it. A placeholder with no value is left as written, so a missing value shows up in review.
+
+```ts
+import { fillWording } from "@sycamore-lab/astro-i18n/server";
+
+fillWording(text.reviewCount, { count: (3260).toLocaleString(locale) }); // "3,260 reviews"
+```
+
 ## Pages in every locale
 
 Each page has a file per locale: `src/pages/about.astro` and `src/pages/es/about.astro`. The integration fails the build when a page is missing from a locale, and the dev server warns. The 404 and 500 pages are left out, since Astro serves them once for the whole site.

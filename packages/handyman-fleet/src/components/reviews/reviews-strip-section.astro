@@ -4,9 +4,15 @@
  * title row with the average score. Takes less height than the board; suits
  * service and area pages.
  */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getLeadRating, getText, listReviews } from "../../content/server";
+import {
+  collectionIds,
+  getText,
+  listReviews,
+  singletonEntryIds,
+} from "../../content/server";
 import { SectionHeading, Stars } from "../ui";
 import type { ReviewsComponentProps } from "./reviews-component-props";
 
@@ -23,7 +29,12 @@ const reviews = (await listReviews(query, locale)).map((review) => ({
     year: "numeric",
   })} ${text.reviews.date} ${review.data.source}`,
 }));
-const leadRating = await getLeadRating(locale);
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const leadRating = company.ratings[0];
 const intro = leadRating
   ? `${[
       text.ratingAverage,

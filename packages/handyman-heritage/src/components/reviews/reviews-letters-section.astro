@@ -41,7 +41,7 @@ const reviews = (await listReviews({ limit, ...query }, locale)).map(
       .join(", "),
   }),
 );
-const leadRating = company.ratings.at(0);
+const leadRating = company.ratings[0];
 const summary = leadRating
   ? [
       text.reviews.average,

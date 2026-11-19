@@ -1,8 +1,17 @@
-import { getLeadRating } from "@sycamore-lab/astro-handyman-fleet/server";
+import {
+  collectionIds,
+  singletonEntryIds,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-handyman-fleet/server";
 
 import ReviewsLayout from "../../layouts/reviews-layout.astro";
 
-export const rating = await getLeadRating("pa");
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const rating = entry.data.ratings[0];
 export const score = rating?.score.toLocaleString("pa");
 export const count = rating?.count?.toLocaleString("pa");
 

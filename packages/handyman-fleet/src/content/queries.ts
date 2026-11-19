@@ -6,7 +6,6 @@
  * the default locale's without one. Entry ids keep their locale: use
  * `destructureLocalizedId` for the id in a URL.
  */
-import type { Rating } from "@sycamore-lab/astro-business-schemas/content";
 import {
   defaultLocale,
   getLocalizedCollection,
@@ -44,20 +43,6 @@ export async function getCompanyYearsInBusiness(
   return company?.founded
     ? new Date().getFullYear() - company.founded
     : undefined;
-}
-
-/** The rating to lead with: the first of company.yaml `ratings`, if any. */
-export async function getLeadRating(
-  locale: string = defaultLocale,
-): Promise<Rating | undefined> {
-  const company = (
-    await getLocalizedEntry(
-      locale,
-      collectionIds.company,
-      singletonEntryIds.company,
-    )
-  )?.data;
-  return company?.ratings[0];
 }
 
 export async function getCompanyAddressLines(

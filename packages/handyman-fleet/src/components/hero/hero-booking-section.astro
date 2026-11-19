@@ -9,7 +9,6 @@ import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
-  getLeadRating,
   getText,
   singletonEntryIds,
 } from "../../content/server";
@@ -27,7 +26,7 @@ const { data: company } = await getLocalizedEntry(
 );
 const text = await getText(locale);
 const { title = text.hero.booking.title } = Astro.props;
-const leadRating = await getLeadRating(locale);
+const leadRating = company.ratings[0];
 const ratingText = [
   text.ratingAverage,
   leadRating?.count != null && text.fromReviews,

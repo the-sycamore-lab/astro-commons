@@ -4,13 +4,14 @@
  * snapshot of the family, captioned with everyone's first names (team.yaml
  * order, left to right). Best when the family is the reason people call.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
-  fillWording,
   getFamilyNames,
-  getLeadRating,
   getText,
   singletonEntryIds,
 } from "../../content/server";
@@ -35,7 +36,7 @@ const caption =
 const answeredLine =
   company.answeredBy &&
   fillWording(text.header.answeredBy, { name: company.answeredBy });
-const leadRating = await getLeadRating(locale);
+const leadRating = company.ratings[0];
 const ratingText =
   leadRating?.count != null ? text.hero.photo.ratingWithCount : text.ratedValue;
 ---

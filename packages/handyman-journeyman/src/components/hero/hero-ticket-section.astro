@@ -28,7 +28,7 @@ const { title = text.hero.ticket.title, intro = text.hero.ticket.intro } =
   Astro.props;
 const rates = await listRates(locale);
 const hasRates = rates.length > 0;
-const leadRating = company.ratings.at(0);
+const leadRating = company.ratings[0];
 const ratingLine =
   leadRating &&
   [text.ratedValue, text.onSource, leadRating.count != null && text.fromReviews]

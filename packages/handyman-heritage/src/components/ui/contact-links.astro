@@ -5,7 +5,10 @@
  * email. The `lead` channel goes first in the lead style; the others follow.
  * Renders nothing when every channel is excluded or unset.
  */
-import type { ContactChannel } from "@sycamore-lab/astro-business-schemas/server";
+import type {
+  ContactChannel,
+  ContactLink,
+} from "@sycamore-lab/astro-business-schemas/server";
 import { listContactLinks } from "@sycamore-lab/astro-business-schemas/server";
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -42,13 +45,12 @@ const {
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const labels: Record<ContactChannel, string> = {
+const labels: Record<Exclude<ContactChannel, "other">, string> = {
   call: text.contactLinks.call,
   text: text.contactLinks.text,
   whatsapp: text.contactLinks.whatsapp,
   messenger: text.contactLinks.messenger,
   instagram: text.contactLinks.instagram,
-  other: "",
   email: text.contactLinks.email,
 };
 const icons: Record<ContactChannel, string> = {
@@ -68,7 +70,7 @@ const links = listContactLinks(contact, {
   .map((link) => ({
     href: link.href,
     icon: icons[link.channel],
-    label: link.label ?? labels[link.channel],
+    label: getLabel(link),
     style: link.channel === lead ? leadClass : buttonClass,
     rel: isExternal(link.href) ? "noopener" : undefined,
   }));
@@ -77,6 +79,10 @@ const hasLinks = links.length > 0;
 /** Web links open a messaging platform; tel:, sms: and mailto: stay on the device. */
 function isExternal(href: string): boolean {
   return href.startsWith("http");
+}
+
+function getLabel(link: ContactLink): string {
+  return link.channel === "other" ? (link.label ?? "") : labels[link.channel];
 }
 ---
 

@@ -3,11 +3,13 @@
  * Contact page body: the request form on paper, beside the phone (and who
  * answers it) with the other ways to message the family, hours, address and map.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
-  fillWording,
   getCompanyAddressLines,
   getText,
   singletonEntryIds,

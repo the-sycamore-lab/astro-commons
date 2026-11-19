@@ -1,5 +1,7 @@
+import { fillWording } from "@sycamore-lab/astro-i18n/server";
+
 import type { getText } from "../../content/server";
-import { fillWording, listTeam } from "../../content/server";
+import { listTeam } from "../../content/server";
 
 /** team.yaml in order, with the lines both family variants print. */
 export async function listFamilyMembers(

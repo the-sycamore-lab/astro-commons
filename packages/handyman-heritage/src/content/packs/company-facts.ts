@@ -4,7 +4,8 @@ import { collectionIds } from "../collection-ids";
 import { singletonEntryIds } from "../singleton-entry-ids";
 /**
  * A locale's company.yaml as it reads in a sentence, numbers already
- * formatted for the locale. A fact the company leaves out is "".
+ * formatted for the locale. A fact the company leaves out is "". The rating
+ * facts are the lead rating's, the first of `ratings`.
  */
 export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
   const { data: company } = await getLocalizedEntry(
@@ -12,7 +13,7 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
     collectionIds.company,
     singletonEntryIds.company,
   );
-  const leadRating = company.ratings.at(0);
+  const leadRating = company.ratings[0];
   return {
     name: company.name,
     city: company.contact.address?.city ?? "",
@@ -35,7 +36,6 @@ export interface CompanyFacts {
   phone: string;
   years: string;
   founded: string;
-  /** The lead rating's (`ratings[0]`) score, review count and platform. */
   rating: string;
   reviewCount: string;
   reviewSource: string;

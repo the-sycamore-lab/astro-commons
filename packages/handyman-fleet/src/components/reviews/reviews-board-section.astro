@@ -9,7 +9,6 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
-  getLeadRating,
   getText,
   listReviews,
   singletonEntryIds,
@@ -34,7 +33,7 @@ const reviews = (await listReviews(query, locale)).map((review) => ({
     year: "numeric",
   })} ${text.reviews.date} ${review.data.source}`,
 }));
-const leadRating = await getLeadRating(locale);
+const leadRating = company.ratings[0];
 const ratingLabel = leadRating?.score.toLocaleString(locale);
 const countLabel = [
   leadRating?.count != null && text.reviewCount,

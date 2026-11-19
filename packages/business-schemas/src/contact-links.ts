@@ -1,21 +1,5 @@
 import type { Contact } from "./contact";
 
-/** A way to start a conversation, ready to render as a button or link. */
-export interface ContactLink {
-  channel: ContactChannel;
-  href: string;
-  /** The platform's name, for channels in `contact.messaging`. */
-  label?: string;
-}
-
-export type ContactChannel =
-  "call" | "email" | "instagram" | "messenger" | "other" | "text" | "whatsapp";
-
-export interface ContactLinkOptions {
-  /** Message to prefill in WhatsApp, e.g. "Hi, I'd like a quote". */
-  whatsappText?: string;
-}
-
 /**
  * Every way to reach the business that `contact` sets, in the order call,
  * text, WhatsApp, Messenger, Instagram, other platforms, email. A channel
@@ -61,4 +45,20 @@ export function getWhatsAppHref(number: string, text?: string): string {
   const digits = number.replaceAll(/\D/g, "");
   const query = text ? `?text=${encodeURIComponent(text)}` : "";
   return `https://wa.me/${digits}${query}`;
+}
+
+/** A way to start a conversation, ready to render as a button or link. */
+export interface ContactLink {
+  channel: ContactChannel;
+  href: string;
+  /** The platform's name, for channels in `contact.messaging`. */
+  label?: string;
+}
+
+export type ContactChannel =
+  "call" | "email" | "instagram" | "messenger" | "other" | "text" | "whatsapp";
+
+export interface ContactLinkOptions {
+  /** Message to prefill in WhatsApp, e.g. "Hi, I'd like a quote". */
+  whatsappText?: string;
 }

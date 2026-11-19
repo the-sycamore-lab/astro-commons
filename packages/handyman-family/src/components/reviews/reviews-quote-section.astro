@@ -7,7 +7,6 @@ import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
-  getLeadRating,
   getText,
   listReviews,
   singletonEntryIds,
@@ -31,7 +30,7 @@ const [leadReview, ...otherReviews] = reviews.map((review) => ({
   signedBy: `${review.data.author}, ${review.data.location}`,
 }));
 const secondaryReviews = otherReviews.slice(0, 2);
-const leadRating = await getLeadRating(locale);
+const leadRating = company.ratings[0];
 const reviewsUrl = leadRating?.url ?? company.social?.google;
 ---
 
