@@ -1,5 +1,8 @@
 import { z } from "astro/zod";
 
+import { contactLinksTextSchema } from "./contact-links-text-schema";
+import { credentialsTextSchema } from "./credentials-text-schema";
+
 const step = z.object({ title: z.string(), body: z.string() });
 
 /**
@@ -59,28 +62,7 @@ export const textSchema = z.object({
       licensed: z.string().optional(),
     })
     .optional(),
-  credentials: z
-    .object({
-      title: z.string().optional(),
-      intro: z.string().optional(),
-      /** Typed along the top of the credentials sheet. */
-      sheet: z.string().optional(),
-      ratings: z.string().optional(),
-      /** Follows a platform's review count: "212 reviews". */
-      reviews: z.string().optional(),
-      license: z.string().optional(),
-      insured: z.string().optional(),
-      /** The label of the cell that says the business is bonded. */
-      bond: z.string().optional(),
-      bonded: z.string().optional(),
-      inBusiness: z.string().optional(),
-      /** How long the business has been going, from `founded`: "14 years, since 2012". */
-      years: z.string().optional(),
-      certifications: z.string().optional(),
-      affiliations: z.string().optional(),
-      guarantees: z.string().optional(),
-    })
-    .optional(),
+  credentials: credentialsTextSchema.optional(),
   hero: z
     .object({
       ticket: z
@@ -228,18 +210,7 @@ export const textSchema = z.object({
     })
     .optional(),
   /** The label of each button `ContactLinks` shows, by channel. */
-  contactLinks: z
-    .object({
-      call: z.string().optional(),
-      text: z.string().optional(),
-      whatsapp: z.string().optional(),
-      messenger: z.string().optional(),
-      instagram: z.string().optional(),
-      email: z.string().optional(),
-      /** Prefilled in the WhatsApp chat the button opens. */
-      whatsappMessage: z.string().optional(),
-    })
-    .optional(),
+  contactLinks: contactLinksTextSchema.optional(),
   faq: z
     .object({
       title: z.string().optional(),

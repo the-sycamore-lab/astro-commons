@@ -1,5 +1,7 @@
 import { z } from "astro/zod";
 
+import { contactLinksTextSchema } from "./contact-links-text-schema";
+
 const step = z.object({ title: z.string(), body: z.string() });
 
 /**
@@ -217,18 +219,7 @@ export const textSchema = z.object({
     })
     .optional(),
   /** Labels of the buttons that start a conversation; other platforms use their `label` from company.yaml. */
-  contactLinks: z
-    .object({
-      call: z.string().optional(),
-      text: z.string().optional(),
-      whatsapp: z.string().optional(),
-      messenger: z.string().optional(),
-      instagram: z.string().optional(),
-      email: z.string().optional(),
-      /** Prefilled in the WhatsApp chat the button opens. */
-      whatsappMessage: z.string().optional(),
-    })
-    .optional(),
+  contactLinks: contactLinksTextSchema.optional(),
   faq: z
     .object({
       title: z.string().optional(),
