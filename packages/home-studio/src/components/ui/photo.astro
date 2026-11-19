@@ -1,0 +1,50 @@
+---
+/**
+ * A screenshot or photo. Pass `src` once the client supplies the image; until
+ * then a placeholder drawn as a browser window says which shot belongs here.
+ */
+import { getText } from "../../content/server";
+
+interface Props {
+  src?: string;
+  alt: string;
+  class?: string;
+  /** Describes the shot for the placeholder, e.g. "Booking page on a phone" */
+  brief?: string;
+}
+const { src, alt, class: className = "", brief } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const shot = brief ?? alt;
+---
+
+{src ? (
+  <img
+    src={src}
+    alt={alt}
+    class:list={["object-cover", className]}
+    loading="lazy"
+    decoding="async"
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={[
+      "flex flex-col overflow-hidden border hairline bg-base-200 text-left text-base-content/55",
+      className,
+    ]}
+  >
+    <span
+      class="flex shrink-0 gap-1.5 border-b hairline px-3 py-2.5"
+      aria-hidden="true"
+    >
+      <span class="size-2 rounded-full border border-current" />
+      <span class="size-2 rounded-full border border-current" />
+      <span class="size-2 rounded-full border border-current" />
+    </span>
+    <span class="flex flex-1 flex-col justify-end gap-1 p-4" aria-hidden="true">
+      <span class="label-mono">{text.photoPlaceholder}</span>
+      <span class="max-w-sm text-sm text-base-content/70">{shot}</span>
+    </span>
+  </div>
+)}

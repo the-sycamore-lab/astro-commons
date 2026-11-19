@@ -7,6 +7,7 @@ A site built with it is a small project that fills in the company's details in Y
 ## What it covers
 
 - **Lead capture.** Click-to-call buttons, a quote request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, a text-us link and an embedded map.
+- **Past works.** A portfolio of finished jobs, one Markdown file each in `works/`: photos (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written job cards for jobs with no media. `WorksSection` shows them as cards on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` tells each job's story on `/works`.
 - **Trust.** Reviews, license and insurance credentials, years in business, guarantees, affiliations and team bios.
 - **Offers.** Specials and coupons with a promo bar, a membership plan and financing.
 - **Branding.** Three themes, each with light and dark mode, and seven slots of swappable section variants.
@@ -49,7 +50,7 @@ export { collections } from "@sycamore-lab/astro-handyman-corp/content";
 @import "@sycamore-lab/astro-handyman-corp/styles/themes/livery.css"; /* or copper.css, clearwater.css */
 ```
 
-**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/` and per past job in `works/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
 
 **5. Pick the variants** of the sections that come in more than one style:
 
@@ -133,7 +134,7 @@ The sections read the company's details themselves. Most take props such as `tit
 
 Sections with a single style, such as `FaqSection` and `GuaranteesSection` above, are imported straight from `@sycamore-lab/astro-handyman-corp/server`.
 
-The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
 
 ## Quote request emails
 

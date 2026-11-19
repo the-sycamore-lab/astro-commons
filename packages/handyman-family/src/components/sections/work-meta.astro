@@ -1,0 +1,50 @@
+---
+/** A job's date, service and area, each with a small icon and left out when unset. */
+import { Icon } from "../ui";
+import type { WorkView } from "./work-views";
+
+interface Props {
+  work: WorkView;
+  class?: string;
+}
+const { work, class: className = "" } = Astro.props;
+const hasMeta = Boolean(work.dateLabel || work.service || work.area);
+---
+
+{hasMeta && (
+  <ul
+    class:list={[
+      "flex flex-wrap gap-x-5 gap-y-1 text-sm text-base-content/75",
+      className,
+    ]}
+  >
+    {work.dateLabel && (
+      <li class="flex items-center gap-1.5">
+        <Icon name="calendar" size={16} class="text-secondary" />
+        <time datetime={work.dateTime}>{work.dateLabel}</time>
+      </li>
+    )}
+    {work.service && (
+      <li class="flex items-center gap-1.5">
+        <Icon name="wrench" size={16} class="text-secondary" />
+        <a
+          href={work.service.href}
+          class="font-semibold text-primary decoration-wavy underline-offset-4 hover:underline"
+        >
+          {work.service.title}
+        </a>
+      </li>
+    )}
+    {work.area && (
+      <li class="flex items-center gap-1.5">
+        <Icon name="pin" size={16} class="text-secondary" />
+        <a
+          href={work.area.href}
+          class="decoration-primary decoration-wavy underline-offset-4 hover:underline"
+        >
+          {work.area.name}
+        </a>
+      </li>
+    )}
+  </ul>
+)}

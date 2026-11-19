@@ -24,6 +24,7 @@ export const textSchema = z.object({
           faq: text,
           contact: text,
           home: text,
+          works: text,
         })
         .optional(),
       main: text,
@@ -140,6 +141,19 @@ export const textSchema = z.object({
           photoBrief: text,
         })
         .optional(),
+    })
+    .optional(),
+  works: z
+    .object({
+      title: text,
+      intro: text,
+      seeAll: text,
+      readStory: text,
+      /** WorksSection's title on a service page. */
+      serviceTitle: text,
+      /** WorksSection's title on an area page. */
+      areaTitle: text,
+      play: text,
     })
     .optional(),
   reviews: z

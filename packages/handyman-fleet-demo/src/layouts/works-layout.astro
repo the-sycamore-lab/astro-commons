@@ -1,0 +1,35 @@
+---
+/** The works page: every past job, with its photos, videos and notes. */
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-fleet/server";
+import {
+  BookButton,
+  getText,
+  PageHeader,
+  unpackPageLayoutProps,
+  WorksListSection,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import { CtaSection, ReviewsSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  description: string;
+  intro: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(Astro.currentLocale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.title}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.works }]}
+  >
+    <BookButton class="btn-primary" />
+  </PageHeader>
+  <WorksListSection />
+  <ReviewsSection limit={4} />
+  <CtaSection />
+</Layout>

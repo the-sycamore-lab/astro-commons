@@ -8,6 +8,7 @@ import {
   TestimonialsSection,
   unpackPageLayoutProps,
   UseCasesSection,
+  WorksSection,
 } from "@sycamore-lab/astro-home-studio/server";
 
 import { CtaSection, HeroSection, ServicesSection } from "../config";
@@ -29,6 +30,7 @@ const props = unpackPageLayoutProps(Astro.props);
     title={props.servicesTitle}
     intro={props.servicesIntro}
   />
+  <WorksSection limit={4} />
   <UseCasesSection featuredOnly seeAll />
   <ProcessSection />
   <TestimonialsSection featuredOnly limit={2} />

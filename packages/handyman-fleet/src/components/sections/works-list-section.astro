@@ -1,0 +1,70 @@
+---
+/**
+ * The works page: every job in src/content/works/ as a logged ticket. The
+ * title, date, service, area and summary on the left; all its photos and
+ * videos and the story of the job on the right, or a written log entry when it
+ * has no media. Each job is anchored by its id. Renders nothing when there are
+ * no jobs.
+ */
+import { render } from "astro:content";
+
+import { listWorks } from "../../content/server";
+import { WorkMedia } from "../ui";
+import WorkMeta from "./work-meta.astro";
+import { getWorkViews } from "./work-views";
+
+const locale = Astro.currentLocale!;
+const works = await Promise.all(
+  (await getWorkViews(await listWorks({}, locale), locale)).map(
+    async (work) => ({
+      ...work,
+      Content: (await render(work.entry)).Content,
+      hasBody: Boolean(work.entry.body?.trim()),
+      hasMedia: work.media.length > 0,
+      mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "",
+      /** A job with no media reads as a written log entry. */
+      bodyClass:
+        work.media.length > 0
+          ? "mt-8"
+          : "rounded-box border-l-4 border-primary bg-base-200 p-6 sm:p-8",
+    }),
+  ),
+);
+const hasWorks = works.length > 0;
+---
+
+{hasWorks && (
+  <section class="section">
+    <div class="wrap">
+      {works.map((work) => (
+        <article
+          id={work.slug}
+          class="grid scroll-mt-28 gap-6 border-t border-base-300 py-10 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[20rem_1fr] lg:gap-12"
+        >
+          <header class="lg:sticky lg:top-6 lg:self-start">
+            <h2 class="font-display text-3xl sm:text-4xl">{work.title}</h2>
+            <WorkMeta
+              work={work}
+              class="mt-4 border-y border-base-300 py-3 lg:flex-col"
+            />
+            <p class="mt-4 text-lg text-base-content/80">{work.summary}</p>
+          </header>
+          <div>
+            {work.hasMedia && (
+              <div class:list={["grid gap-6", work.mediaGrid]}>
+                {work.media.map((item) => (
+                  <WorkMedia item={item} />
+                ))}
+              </div>
+            )}
+            {work.hasBody && (
+              <div class:list={["prose-dispatch text-lg", work.bodyClass]}>
+                <work.Content />
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

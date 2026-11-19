@@ -24,6 +24,7 @@ export async function es(locale: string): Promise<LocalePack> {
         faq: "Preguntas",
         contact: "Reservar y contacto",
         home: "Inicio",
+        works: "Registro de trabajos",
       },
       main: "Principal",
       footer: "Pie de página",
@@ -128,6 +129,16 @@ export async function es(locale: string): Promise<LocalePack> {
         priceStartingAt: "Desde",
         offeredFor: "Disponible para",
       },
+    },
+    works: {
+      title: "Del registro de trabajos",
+      intro:
+        "Órdenes cerradas de los últimos meses: lo que encontró el técnico, lo que hizo y fotos desde el camión.",
+      seeAll: "Ver el registro completo",
+      readStory: "Leer las notas del trabajo",
+      serviceTitle: "Trabajos registrados de este servicio",
+      areaTitle: "Trabajos recientes en esta zona",
+      play: "Reproducir video",
     },
     commercial: {
       accounts: "Llamar al despacho comercial",

@@ -28,6 +28,7 @@ export async function pa(locale: string): Promise<LocalePack> {
         faq: "ਸਵਾਲ",
         contact: "ਸੰਪਰਕ",
         home: "ਮੁੱਖ ਪੰਨਾ",
+        works: "ਮੇਰੇ ਕੀਤੇ ਕੰਮ",
       },
       main: "ਮੁੱਖ",
       footer: "ਫੁੱਟਰ",
@@ -113,6 +114,16 @@ export async function pa(locale: string): Promise<LocalePack> {
           "ਸਮੱਸਿਆ ਦੀ ਫੋਟੋ ਭੇਜੋ, ਅਤੇ ਜਵਾਬ ਵਿੱਚ ਪਤਾ ਲੱਗ ਜਾਵੇਗਾ ਕਿ ਇਹ ਮੇਰੇ ਵੱਸ ਦਾ ਕੰਮ ਹੈ ਜਾਂ ਨਹੀਂ, ਅਤੇ ਲਗਭਗ ਕਿੰਨਾ ਖ਼ਰਚਾ ਆਵੇਗਾ।",
         photoBrief: "ਕੰਮ ਚੱਲਦੇ ਹੋਏ",
       },
+    },
+    works: {
+      title: "ਹਾਲ ਹੀ ਵਿੱਚ ਕੀਤੇ ਮੇਰੇ ਕੰਮ",
+      intro:
+        "ਹਾਲੀਆ ਕੰਮਾਂ ਦੇ ਕੁਝ ਨੋਟ, ਦਿਨ ਦੇ ਅਖ਼ੀਰ ’ਤੇ ਲਿਖੇ ਹੋਏ, ਅਤੇ ਜਦੋਂ ਯਾਦ ਰਿਹਾ ਤਾਂ ਫੋਟੋਆਂ ਸਮੇਤ।",
+      seeAll: "ਮੇਰੇ ਸਾਰੇ ਕੰਮ ਵੇਖੋ",
+      readStory: "ਮੇਰੇ ਨੋਟ ਪੜ੍ਹੋ",
+      serviceTitle: "ਇਸ ਵਰਗੇ ਮੇਰੇ ਕੀਤੇ ਕੰਮ",
+      areaTitle: "ਨੇੜੇ-ਤੇੜੇ ਮੇਰੇ ਕੀਤੇ ਕੰਮ",
+      play: "ਵੀਡੀਓ ਚਲਾਓ",
     },
     reviews: {
       title: "ਉਹਨਾਂ ਦੇ ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ",

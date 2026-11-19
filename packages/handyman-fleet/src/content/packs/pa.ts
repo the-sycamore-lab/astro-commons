@@ -24,6 +24,7 @@ export async function pa(locale: string): Promise<LocalePack> {
         faq: "ਸਵਾਲ-ਜਵਾਬ",
         contact: "ਬੁਕਿੰਗ ਅਤੇ ਸੰਪਰਕ",
         home: "ਮੁੱਖ ਪੰਨਾ",
+        works: "ਕੰਮਾਂ ਦਾ ਰਿਕਾਰਡ",
       },
       main: "ਮੁੱਖ",
       footer: "ਫੁੱਟਰ",
@@ -127,6 +128,16 @@ export async function pa(locale: string): Promise<LocalePack> {
         priceStartingAt: "ਸ਼ੁਰੂਆਤੀ ਕੀਮਤ",
         offeredFor: "ਕਿਨ੍ਹਾਂ ਲਈ",
       },
+    },
+    works: {
+      title: "ਕੰਮਾਂ ਦੇ ਰਿਕਾਰਡ ਵਿੱਚੋਂ",
+      intro:
+        "ਪਿਛਲੇ ਕੁਝ ਮਹੀਨਿਆਂ ਦੇ ਪੂਰੇ ਹੋਏ ਕੰਮ: ਟੈਕਨੀਸ਼ੀਅਨ ਨੂੰ ਕੀ ਮਿਲਿਆ, ਉਸ ਨੇ ਕੀ ਕੀਤਾ, ਅਤੇ ਟਰੱਕ ਤੋਂ ਖਿੱਚੀਆਂ ਫ਼ੋਟੋਆਂ।",
+      seeAll: "ਕੰਮਾਂ ਦਾ ਪੂਰਾ ਰਿਕਾਰਡ ਵੇਖੋ",
+      readStory: "ਕੰਮ ਦੇ ਨੋਟ ਪੜ੍ਹੋ",
+      serviceTitle: "ਇਸ ਸੇਵਾ ਦੇ ਦਰਜ ਕੰਮ",
+      areaTitle: "ਇਸ ਖੇਤਰ ਦੇ ਹਾਲੀਆ ਕੰਮ",
+      play: "ਵੀਡੀਓ ਚਲਾਓ",
     },
     commercial: {
       accounts: "ਵਪਾਰਕ ਡੈਸਕ ਨੂੰ ਕਾਲ ਕਰੋ",

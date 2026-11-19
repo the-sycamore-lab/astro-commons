@@ -1,0 +1,54 @@
+---
+/**
+ * Past jobs from src/content/works/, as notes down the reading column between
+ * rules: the job's first photo or video beside its title and summary, or a
+ * written note card when it has none. Pass `service` or `area` (an id) for the
+ * jobs linked to it. Renders nothing when there are no jobs to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listWorks } from "../../content/server";
+import { SectionHeading } from "../ui";
+import WorkNote from "./work-note.astro";
+import { getWorkViews } from "./work-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  /** Only the jobs linked to this service id. */
+  service?: string;
+  /** Only the jobs linked to this area id. */
+  area?: string;
+  limit?: number;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.works.title,
+  intro = text.works.intro,
+  ...query
+} = Astro.props;
+const works = await getWorkViews(await listWorks(query, locale), locale);
+const hasWorks = works.length > 0;
+const worksHref = getRelativeLocaleUrl(locale, "/works");
+---
+
+{hasWorks && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="border-y border-base-content/20">
+        {works.map((work) => (
+          <li class="border-b border-dashed border-base-content/20 py-8 last:border-b-0">
+            <WorkNote work={work} />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6">
+        <a href={worksHref} class="link font-semibold link-primary">
+          {text.works.seeAll}
+        </a>
+      </p>
+    </div>
+  </section>
+)}

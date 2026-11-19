@@ -8,6 +8,7 @@ A site built with it is a small project that fills in the company's details in Y
 
 - **Lead capture.** "Text me" as the main button (an `sms:` link), calling second, a short request form emailed through [Web3Forms](https://web3forms.com), an optional "Book a time" link and an embedded map.
 - **The owner.** A portrait intro ("Hi, I'm Dana"), an about-the-owner section with bio and credentials, a handwritten signature and an availability note ("I'm booking about 4 days out").
+- **Past works.** Notes from finished jobs, one Markdown file each in `works/`: photos (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written note cards for jobs with no media. `WorksSection` lists them down the reading column on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` tells each job's story on `/works`.
 - **Trust.** Long-form reviews, license, insurance and bond, the owner's certifications, and their promises on every job.
 - **Prices.** Each service shows its typical price range, with a note that the firm price comes before the work.
 - **Branding.** Two themes (`ocotillo` and `porchlight`), each with light and dark mode, and six slots of swappable section variants.
@@ -57,7 +58,7 @@ Each theme file defines daisyUI's `light` and `dark` themes and a headline voice
 
 `handymanSolo()` registers Bricolage Grotesque (weight, width and optical-size axes) as `--font-brand` for everything, and Caveat as `--font-script`, used only for the owner's signature.
 
-**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/` and per past job in `works/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
 
 Two optional fields in `company.yaml` are what make the site personal:
 
@@ -166,9 +167,9 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-solo/server`: `PageHeader`, `HowIWorkSection`, `CredentialsSection`, `OwnerSection`, `StorySection` (the owner's story in the page's own words, optionally `signed`), `PromisesSection`, `SpecialsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `ProseSection` and `MessageSection`. The UI blocks include `TextButton`, `CallButton`, `AvailabilityNote`, `Signature` and `Photo`.
+Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-solo/server`: `PageHeader`, `HowIWorkSection`, `CredentialsSection`, `OwnerSection`, `StorySection` (the owner's story in the page's own words, optionally `signed`), `PromisesSection`, `SpecialsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `ProseSection` and `MessageSection`. The UI blocks include `TextButton`, `CallButton`, `AvailabilityNote`, `Signature`, `Photo` and `WorkMedia`.
 
-The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
 
 ## Quote request emails
 

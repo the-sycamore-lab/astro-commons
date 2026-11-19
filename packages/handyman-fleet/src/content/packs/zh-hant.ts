@@ -24,6 +24,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         faq: "常見問題",
         contact: "預約與聯絡",
         home: "首頁",
+        works: "施工紀錄",
       },
       main: "主選單",
       footer: "頁尾",
@@ -126,6 +127,16 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         priceStartingAt: "起價",
         offeredFor: "適用對象",
       },
+    },
+    works: {
+      title: "近期施工紀錄",
+      intro:
+        "最近幾個月結案的案件：技師發現了什麼、怎麼處理，還有從工程車上拍的照片。",
+      seeAll: "查看完整施工紀錄",
+      readStory: "閱讀施工筆記",
+      serviceTitle: "這項服務的施工紀錄",
+      areaTitle: "這個地區的近期案件",
+      play: "播放影片",
     },
     commercial: {
       accounts: "撥打商業服務專線",

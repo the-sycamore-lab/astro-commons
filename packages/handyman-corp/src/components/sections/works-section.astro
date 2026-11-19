@@ -1,0 +1,69 @@
+---
+/**
+ * Portfolio cards from src/content/works/: the job's first photo or video, or a
+ * written job card when it has none. Pass `service` or `area` (an id) for the
+ * jobs linked to it. Renders nothing when there are no jobs to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listWorks } from "../../content/server";
+import { Icon, SectionHeading, WorkMedia } from "../ui";
+import WorkMeta from "./work-meta.astro";
+import { getWorkViews } from "./work-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  /** Only the jobs linked to this service id. */
+  service?: string;
+  /** Only the jobs linked to this area id. */
+  area?: string;
+  limit?: number;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.works.title, intro, ...query } = Astro.props;
+const works = await getWorkViews(await listWorks(query, locale), locale);
+const hasWorks = works.length > 0;
+const worksHref = getRelativeLocaleUrl(locale, "/works");
+---
+
+{hasWorks && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {works.map((work) => (
+          <li class="flex flex-col">
+            {work.cover ? (
+              <WorkMedia
+                item={work.cover}
+                class="aspect-4/3 w-full"
+                hideCaption
+              />
+            ) : (
+              <div class="flex aspect-4/3 flex-col justify-between rounded-box border-t-4 border-primary bg-base-200 p-6">
+                <Icon name="wrench" size={32} class="text-primary" />
+                <p class="font-display text-2xl leading-snug">{work.summary}</p>
+              </div>
+            )}
+            <h3 class="mt-4 font-display text-2xl">
+              <a href={work.href} class="hover:underline">
+                {work.title}
+              </a>
+            </h3>
+            <WorkMeta work={work} class="mt-1" />
+            {work.cover && (
+              <p class="mt-2 text-base-content/75">{work.summary}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8">
+        <a href={worksHref} class="link font-semibold">
+          {text.works.seeAll}
+        </a>
+      </p>
+    </div>
+  </section>
+)}

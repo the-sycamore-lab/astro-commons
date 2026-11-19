@@ -1,0 +1,97 @@
+---
+/**
+ * One photo or video of a past job, with its caption set as a form's field
+ * note. A self-hosted video loads nothing until played; an embedded one shows
+ * its poster and a play button, and loads the player only on click.
+ */
+import type { WorkMedia } from "@sycamore-lab/astro-business-schemas/content";
+
+import { getText } from "../../content/server";
+import Icon from "./icon.astro";
+import Photo from "./photo.astro";
+
+interface Props {
+  item: WorkMedia;
+  /** Sizes the photo, video or player, e.g. "aspect-video w-full". */
+  class?: string;
+  /** Leave the caption out, e.g. on a small card. */
+  hideCaption?: boolean;
+}
+const {
+  item,
+  class: className = "aspect-video w-full",
+  hideCaption = false,
+} = Astro.props;
+const caption = hideCaption ? undefined : item.caption;
+const text = await getText(Astro.currentLocale);
+const playLabel =
+  item.type === "embed" ? `${text.works.play}: ${item.title}` : "";
+const embedSrc =
+  item.type === "embed"
+    ? `${item.url}${item.url.includes("?") ? "&" : "?"}autoplay=1`
+    : "";
+---
+
+<figure>
+  {item.type === "image" && (
+    <Photo src={item.src} alt={item.alt} class={className} />
+  )}
+  {item.type === "video" && (
+    <video
+      src={item.src}
+      poster={item.poster}
+      controls
+      preload="none"
+      playsinline
+      class:list={[
+        "border border-base-content/25 bg-base-300 object-cover",
+        className,
+      ]}
+    />
+  )}
+  {item.type === "embed" && (
+    <div class:list={["relative overflow-hidden bg-base-300", className]}>
+      <button
+        type="button"
+        data-work-embed
+        class="group absolute inset-0 size-full cursor-pointer"
+        data-src={embedSrc}
+        data-title={item.title}
+        aria-label={playLabel}
+      >
+        <Photo
+          src={item.poster}
+          alt={item.title}
+          class="absolute inset-0 size-full"
+        />
+        <span class="absolute inset-0 grid place-items-center">
+          <span class="grid size-16 place-items-center border-2 border-base-content bg-accent text-accent-content shadow-[4px_4px_0_0_var(--color-base-content)] group-hover:-translate-y-0.5 group-hover:shadow-[6px_6px_0_0_var(--color-base-content)] motion-safe:transition">
+            <Icon name="play" size={28} class="translate-x-0.5" />
+          </span>
+        </span>
+      </button>
+    </div>
+  )}
+  {caption && <figcaption class="mt-2 field-label">{caption}</figcaption>}
+</figure>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    "[data-work-embed]",
+  )) {
+    button.addEventListener(
+      "click",
+      () => {
+        const player = document.createElement("iframe");
+        player.src = button.dataset.src ?? "";
+        player.title = button.dataset.title ?? "";
+        player.allow = "autoplay; fullscreen; picture-in-picture";
+        player.allowFullscreen = true;
+        player.className = "absolute inset-0 size-full";
+        button.replaceWith(player);
+        player.focus();
+      },
+      { once: true },
+    );
+  }
+</script>

@@ -20,6 +20,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         services: "服務項目",
+        works: "施工實例",
         specials: "優惠活動",
         serviceAreas: "服務地區",
         reviews: "顧客評價",
@@ -124,6 +125,15 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       intro: "來電時請告知優惠內容。每次到府限用一項。",
       expires: "有效期限至",
       claim: "來電使用優惠",
+    },
+    works: {
+      title: "我們的施工紀錄",
+      intro: "從我們家的施工簿裡挑出的幾件工作，附當天拍的照片。",
+      seeAll: "翻閱完整的施工紀錄",
+      readStory: "閱讀施工經過",
+      serviceTitle: "類似的施工實例",
+      areaTitle: "附近的施工實例",
+      play: "播放影片",
     },
     cta: {
       signboard: {

@@ -6,6 +6,7 @@ import {
   FaqSection,
   HowIWorkSection,
   unpackPageLayoutProps,
+  WorksSection,
 } from "@sycamore-lab/astro-handyman-solo/server";
 
 import {
@@ -30,6 +31,7 @@ const props = unpackPageLayoutProps(Astro.props);
     title={props.servicesTitle}
     intro={props.servicesIntro}
   />
+  <WorksSection limit={3} />
   <ReviewsSection featuredOnly limit={2} />
   <HowIWorkSection />
   <CredentialsSection />

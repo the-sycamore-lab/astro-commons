@@ -10,4 +10,6 @@ export { default as PromisesSection } from "./promises-section.astro";
 export { default as ProseSection } from "./prose-section.astro";
 export { default as SpecialsSection } from "./specials-section.astro";
 export { default as StorySection } from "./story-section.astro";
+export { default as WorksListSection } from "./works-list-section.astro";
+export { default as WorksSection } from "./works-section.astro";
 export { default as ZipCodesSection } from "./zip-codes-section.astro";

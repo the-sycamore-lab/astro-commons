@@ -12,3 +12,5 @@ export { default as ProseSection } from "./prose-section.astro";
 export { default as TestimonialsSection } from "./testimonials-section.astro";
 export { default as UseCaseDetailSection } from "./use-case-detail-section.astro";
 export { default as UseCasesSection } from "./use-cases-section.astro";
+export { default as WorksListSection } from "./works-list-section.astro";
+export { default as WorksSection } from "./works-section.astro";

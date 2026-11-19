@@ -124,6 +124,30 @@ export type ReviewsQuery = {
 };
 
 /**
+ * Past jobs, featured first, then newest first; undated jobs last. `service`
+ * and `area` keep the jobs linked to that service or area id (without locale).
+ */
+export async function listWorks(
+  { service, area, limit }: WorksQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.works>[]> {
+  let list = (await getLocalizedCollection(locale, collectionIds.works)).sort(
+    (a, b) =>
+      Number(b.data.featured) - Number(a.data.featured) ||
+      (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
+  );
+  if (service) list = list.filter((work) => work.data.service === service);
+  if (area) list = list.filter((work) => work.data.area === area);
+  return limit ? list.slice(0, limit) : list;
+}
+
+export type WorksQuery = {
+  service?: string;
+  area?: string;
+  limit?: number;
+};
+
+/**
  * The pack with a site's overrides over it, group by group: overriding one key
  * keeps the rest of its group. A list such as `process.steps` is replaced whole.
  */

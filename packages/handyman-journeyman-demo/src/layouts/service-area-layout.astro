@@ -11,6 +11,7 @@ import {
   GuaranteesSection,
   PageHeader,
   unpackPageLayoutProps,
+  WorksSection,
   ZipCodesSection,
 } from "@sycamore-lab/astro-handyman-journeyman/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -49,6 +50,11 @@ const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
   />
   <ZipCodesSection zips={zips} />
   <ServicesSection title={props.servicesTitle} featuredOnly />
+  <WorksSection
+    area={Astro.params.slug}
+    title={text.works.areaTitle}
+    limit={3}
+  />
   <ReviewsSection limit={3} />
   <GuaranteesSection />
   <CtaSection />

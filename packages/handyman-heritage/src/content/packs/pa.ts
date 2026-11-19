@@ -27,6 +27,7 @@ export async function pa(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         services: "ਸੇਵਾਵਾਂ",
+        works: "ਕੀਤੇ ਕੰਮ",
         specials: "ਖ਼ਾਸ ਪੇਸ਼ਕਸ਼ਾਂ",
         serviceAreas: "ਸੇਵਾ ਖੇਤਰ",
         reviews: "ਸਮੀਖਿਆਵਾਂ",
@@ -134,6 +135,15 @@ export async function pa(locale: string): Promise<LocalePack> {
       intro: "ਫ਼ੋਨ ਕਰਦੇ ਸਮੇਂ ਪੇਸ਼ਕਸ਼ ਦਾ ਜ਼ਿਕਰ ਕਰੋ। ਹਰ ਫੇਰੀ 'ਤੇ ਇੱਕ।",
       expires: "ਆਖ਼ਰੀ ਮਿਤੀ:",
       claim: "ਲੈਣ ਲਈ ਫ਼ੋਨ ਕਰੋ",
+    },
+    works: {
+      title: "ਸਾਡੀ ਕੰਮ ਦੀ ਵਹੀ ਵਿੱਚੋਂ",
+      intro: "ਪਰਿਵਾਰ ਦੀ ਵਹੀ ਵਿੱਚੋਂ ਕੁਝ ਕੰਮ, ਉਸ ਦਿਨ ਖਿੱਚੀਆਂ ਫ਼ੋਟੋਆਂ ਸਮੇਤ।",
+      seeAll: "ਪੂਰੀ ਵਹੀ ਵੇਖੋ",
+      readStory: "ਕੰਮ ਦਾ ਵੇਰਵਾ ਪੜ੍ਹੋ",
+      serviceTitle: "ਇਸ ਵਰਗੇ ਕੰਮ, ਸਾਡੀ ਵਹੀ ਵਿੱਚੋਂ",
+      areaTitle: "ਨੇੜੇ ਕੀਤੇ ਕੰਮ",
+      play: "ਵੀਡੀਓ ਚਲਾਓ",
     },
     cta: {
       signboard: {

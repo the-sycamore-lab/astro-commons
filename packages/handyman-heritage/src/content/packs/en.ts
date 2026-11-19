@@ -30,6 +30,7 @@ export async function en(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         services: "Services",
+        works: "Past jobs",
         specials: "Specials",
         serviceAreas: "Service areas",
         reviews: "Reviews",
@@ -135,6 +136,16 @@ export async function en(locale: string): Promise<LocalePack> {
       intro: "Mention the offer when you call. One per visit.",
       expires: "Good through",
       claim: "Call to claim",
+    },
+    works: {
+      title: "From the job book",
+      intro:
+        "A few jobs from the family’s book, with the photos we took on the day.",
+      seeAll: "Open the whole job book",
+      readStory: "Read the job notes",
+      serviceTitle: "Jobs like this one, from our book",
+      areaTitle: "Jobs we’ve done nearby",
+      play: "Play video",
     },
     cta: {
       signboard: {

@@ -26,6 +26,7 @@ export async function pa(locale: string): Promise<LocalePack> {
         faq: "ਸਵਾਲ-ਜਵਾਬ",
         contact: "ਸੰਪਰਕ",
         home: "ਮੁੱਖ ਪੰਨਾ",
+        works: "ਸਾਡਾ ਕੰਮ",
       },
       main: "ਮੁੱਖ",
       footer: "ਫੁੱਟਰ",
@@ -147,6 +148,15 @@ export async function pa(locale: string): Promise<LocalePack> {
         photoBrief: "ਦਾ ਕੰਮ ਚੱਲਦਾ ਹੋਇਆ",
       },
       categoriesTitle: "ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ",
+    },
+    works: {
+      title: "ਹਾਲੀਆ ਕੰਮ",
+      intro: "ਕੁਝ ਕੰਮ ਜੋ ਅਸੀਂ ਹਾਲ ਹੀ ਵਿੱਚ ਪੂਰੇ ਕੀਤੇ, ਉਸ ਦਿਨ ਦੀਆਂ ਫ਼ੋਟੋਆਂ ਸਮੇਤ।",
+      seeAll: "ਸਾਡਾ ਸਾਰਾ ਕੰਮ ਵੇਖੋ",
+      readStory: "ਪੜ੍ਹੋ ਕਿ ਕਿਵੇਂ ਹੋਇਆ",
+      serviceTitle: "ਇਸ ਵਰਗੇ ਕੰਮ",
+      areaTitle: "ਨੇੜੇ ਦੇ ਹਾਲੀਆ ਕੰਮ",
+      play: "ਵੀਡੀਓ ਚਲਾਓ",
     },
     staff: "ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਟੈਕਨੀਸ਼ੀਅਨ",
     areas: {

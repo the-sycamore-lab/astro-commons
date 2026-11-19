@@ -1,0 +1,73 @@
+---
+/**
+ * Selected client projects from src/content/works/, as cards: the project's
+ * first screenshot or video, or a written card (the summary in the display
+ * face) when it has none. Pass `service` (an id) for the projects linked to
+ * it. Renders nothing when there are no projects to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { WorksQuery } from "../../content/server";
+import { getText, listWorks } from "../../content/server";
+import { Icon, SectionHeading, WorkMedia } from "../ui";
+import WorkMeta from "./work-meta.astro";
+import { getWorkViews } from "./work-views";
+
+type Props = WorksQuery & {
+  title?: string;
+  intro?: string;
+};
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.works.title, intro, ...query } = Astro.props;
+const works = await getWorkViews(await listWorks(query, locale), locale);
+const hasWorks = works.length > 0;
+const worksHref = getRelativeLocaleUrl(locale, "/works");
+---
+
+{hasWorks && (
+  <section class="border-t hairline section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-x-8 gap-y-16 md:grid-cols-2">
+        {works.map((work) => (
+          <li class="flex flex-col">
+            {work.cover ? (
+              <WorkMedia
+                item={work.cover}
+                class="aspect-16/10 w-full"
+                hideCaption
+              />
+            ) : (
+              <div class="flex aspect-16/10 flex-col justify-between rounded-box border hairline bg-base-200 p-7 sm:p-10">
+                <Icon name={work.icon} size={28} />
+                <p class="max-w-md font-display text-2xl sm:text-3xl">
+                  {work.summary}
+                </p>
+              </div>
+            )}
+            <div class="relative mt-6">
+              <WorkMeta work={work} class="relative z-10" />
+              <h3 class="mt-3 font-display text-3xl">
+                <a href={work.href} class="after:absolute after:inset-0">
+                  {work.title}
+                </a>
+              </h3>
+              {work.cover && (
+                <p class="mt-3 max-w-lg text-base-content/70">{work.summary}</p>
+              )}
+              <span class="mt-5 inline-block font-medium" aria-hidden="true">
+                {text.works.readStory} →
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-14">
+        <a href={worksHref} class="link font-medium link-hover">
+          {text.works.seeAll} <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </div>
+  </section>
+)}

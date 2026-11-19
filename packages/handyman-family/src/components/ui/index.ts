@@ -10,3 +10,4 @@ export { default as SectionHeading } from "./section-heading.astro";
 export { default as Squiggle } from "./squiggle.astro";
 export { default as Stars } from "./stars.astro";
 export { default as ThemeToggle } from "./theme-toggle.astro";
+export { default as WorkMedia } from "./work-media.astro";

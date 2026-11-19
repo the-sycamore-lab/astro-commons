@@ -7,6 +7,7 @@ import {
   PricingSection,
   PromisesSection,
   unpackPageLayoutProps,
+  WorksSection,
 } from "@sycamore-lab/astro-handyman-family/server";
 
 import {
@@ -29,6 +30,7 @@ const props = unpackPageLayoutProps(Astro.props);
   <CredentialsSection />
   <FamilySection />
   <ServicesSection featuredOnly intro={props.servicesIntro} />
+  <WorksSection limit={3} />
   <ReviewsSection featuredOnly />
   <PricingSection />
   <PromisesSection />

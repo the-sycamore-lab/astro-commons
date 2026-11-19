@@ -1,0 +1,79 @@
+---
+/**
+ * Past jobs from src/content/works/ as tickets on the board: the job's first
+ * photo or video, or a written log entry when it has none, then the title,
+ * summary and the date, service and area. Pass `service` or `area` (an id) for
+ * the jobs linked to it. Renders nothing when there are no jobs to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listWorks } from "../../content/server";
+import { Icon, SectionHeading, WorkMedia } from "../ui";
+import WorkMeta from "./work-meta.astro";
+import { getWorkViews } from "./work-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  /** Only the jobs linked to this service id. */
+  service?: string;
+  /** Only the jobs linked to this area id. */
+  area?: string;
+  limit?: number;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.works.title, intro, ...query } = Astro.props;
+const works = await getWorkViews(await listWorks(query, locale), locale);
+const hasWorks = works.length > 0;
+const worksHref = getRelativeLocaleUrl(locale, "/works");
+---
+
+{hasWorks && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro}>
+        <a href={worksHref} class="mt-3 inline-block link font-semibold">
+          {text.works.seeAll}
+        </a>
+      </SectionHeading>
+      <ul class="board sm:grid-cols-2 lg:grid-cols-3">
+        {works.map((work) => (
+          <li class="flex flex-col bg-base-100">
+            {work.cover ? (
+              <WorkMedia
+                item={work.cover}
+                class="aspect-4/3 w-full"
+                hideCaption
+              />
+            ) : (
+              <div class="flex aspect-4/3 flex-col justify-between gap-4 border-b border-base-300 bg-base-200 p-5 sm:p-6">
+                <span class="grid size-11 place-items-center rounded-field bg-primary text-primary-content">
+                  <Icon name="wrench" size={24} />
+                </span>
+                <p class="font-display text-2xl">{work.summary}</p>
+              </div>
+            )}
+            <div class="flex flex-1 flex-col gap-2 p-5 sm:p-6">
+              <h3 class="font-display text-2xl">
+                <a href={work.href} class="hover:underline">
+                  {work.title}
+                </a>
+              </h3>
+              {work.cover && <p class="text-base-content/80">{work.summary}</p>}
+              <div class="mt-auto flex flex-col gap-3 pt-2">
+                <WorkMeta
+                  work={work}
+                  class="border-t border-base-300 pt-3 text-sm"
+                />
+                <a href={work.href} class="link text-sm font-semibold">
+                  {text.works.readStory}
+                </a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
