@@ -4,11 +4,12 @@
   "import": ["../../cspell.json"],
   "ignorePaths": ["package-lock.json", ".lighthouse/"],
   "words": [
+    "AIGA",
     "autodiscover",
     "businessconnect",
     "compártele",
-    "cómpralo",
     "configurarlas",
+    "cómpralo",
     "Fresha",
     "haldenstudio",
     "lanternphysio",
@@ -23,6 +24,7 @@
     "protégelo",
     "reclámalo",
     "Resy",
+    "Upwork",
     "verifícalo",
     "WCAG",
     "yourbusiness"

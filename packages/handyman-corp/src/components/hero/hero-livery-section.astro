@@ -26,7 +26,7 @@ const { data: company } = await getLocalizedEntry(
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
 const text = await getText(locale);
 const { title = text.hero.livery.title } = Astro.props;
-const { rating, reviewCount } = company.stats ?? {};
+const leadRating = company.ratings[0];
 const city = company.contact.address?.city;
 const years = yearsInBusiness;
 const tenure = years
@@ -38,13 +38,14 @@ const availability = company.emergency?.enabled
   ? text.open247
   : text.sameDayService;
 const callLabel = text.callPhone;
-const showRating = rating != null;
 const ratingText =
-  rating != null
-    ? [rating.toLocaleString(locale), reviewCount != null && text.fromReviews]
-        .filter(Boolean)
-        .join(" ")
-    : undefined;
+  leadRating &&
+  [
+    leadRating.score.toLocaleString(locale),
+    leadRating.count != null && text.fromReviews,
+  ]
+    .filter(Boolean)
+    .join(" ");
 ---
 
 <section class="hero-livery relative overflow-hidden bg-primary text-primary-content">
@@ -64,9 +65,9 @@ const ratingText =
         {tenure && <li>{tenure}</li>}
       </ul>
       <div class="flex flex-wrap items-center gap-4">
-        {showRating && (
+        {leadRating && (
           <span class="flex flex-wrap items-center gap-2 text-sm">
-            <Stars rating={rating} /> {ratingText}
+            <Stars rating={leadRating.score} /> {ratingText}
           </span>
         )}
         <BookButton class="btn-secondary" />

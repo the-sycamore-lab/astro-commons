@@ -62,10 +62,19 @@ export async function en(locale: string): Promise<LocalePack> {
       jobsThisYear: "Jobs completed this year",
       technicians: "Licensed technicians on staff",
       rating: "Average rating",
-      ratingOf: `From ${reviewCount} reviews`,
       founded: "Dispatching since",
       license: "License",
       insured: "Insurance",
+    },
+    credentials: {
+      label: "Credentials",
+      ratings: "Ratings on review sites",
+      reviewCount: "{count} reviews",
+      bonded: "Surety bond",
+      bondedYes: "Bonded",
+      certifications: "Certifications",
+      affiliations: "Member of",
+      guarantees: "Guarantees",
     },
     hero: {
       booking: {
@@ -216,6 +225,15 @@ export async function en(locale: string): Promise<LocalePack> {
       office: "Office and warehouse",
       email: "Email",
       mapTitle: `Map to ${name}`,
+    },
+    contactLinks: {
+      call: "Call dispatch",
+      text: "Text us",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Email us",
+      whatsappMessage: `Hi ${name}, I’d like to book a visit.`,
     },
     faq: {
       title: "Questions dispatch hears a lot",

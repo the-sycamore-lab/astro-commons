@@ -8,11 +8,11 @@ A site built with it is a small project that fills in the company's details in Y
 
 ## What it covers
 
-- **Booking.** A booking form with arrival windows and a residential / commercial switch, emailed through [Web3Forms](https://web3forms.com), in the hero, on service pages and as its own section; "Book online" buttons for an external scheduler, click-to-call, a text-us link and an embedded map.
+- **Booking and calls to action.** The booking form and the dispatch phone lead: a form with arrival windows and a residential / commercial switch, emailed through [Web3Forms](https://web3forms.com) (or opening the visitor's email app without a key), in the hero, on service pages and as its own section, and "Book online" buttons for an external scheduler. Every other channel `contact` sets follows as its own button with an icon (`ContactLinks`): text, WhatsApp with a prefilled message, Messenger, Instagram, any other platform in `contact.messaging`, and email, in the CTA sections and beside the booking form on the contact page.
 - **Dispatch figures.** Technicians on the road, average arrival time and jobs this year, from `dispatch` in `company.yaml`, in the header, hero and stats sections.
 - **Service lines.** Services tagged residential, commercial or both, shown in category tabs or a directory, a services menu in the header, and a commercial section with sectors, account terms and its own phone desk.
 - **Past works.** A job log of finished work, one Markdown file each in `works/`: photos (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written log entries for jobs with no media. `WorksSection` shows them as tickets on a ruled board on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` logs each job with all its media and notes on `/works`.
-- **Trust.** Reviews, license and insurance credentials, years in business, guarantees, affiliations and team bios.
+- **Credentials.** The stats sections, near the top of the home page and on the services and contact pages, set a row per review platform in `ratings` (score, stars, review count and a link to the profile to check it) beside a board of the license, insurance, bond, certifications, affiliations and guarantees, with the year the company started in the figures. Reviews show their author, rating, source and date; team bios on the about page.
 - **Offers.** Specials as tear-off tickets with a promo bar, a membership plan compared perk by perk, and financing with a table of terms.
 - **Branding.** Two themes, `dispatch` (navy and safety orange) and `switchboard` (graphite and teal), each with light and dark mode; Barlow and Barlow Condensed; seven slots of swappable section variants.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
@@ -82,15 +82,15 @@ export const {
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
-| Slot              | Variants (default first)                          |
-| ----------------- | ------------------------------------------------- |
-| `Header`          | `DispatchHeader`, `MegaMenuHeader`                |
-| `Footer`          | `DirectoryFooter`, `SlimFooter`                   |
-| `HeroSection`     | `HeroBookingSection`, `HeroBoardSection`          |
-| `StatsSection`    | `StatsBandSection`, `StatsLedgerSection`          |
-| `ServicesSection` | `ServicesTabsSection`, `ServicesDirectorySection` |
-| `ReviewsSection`  | `ReviewsBoardSection`, `ReviewsStripSection`      |
-| `CtaSection`      | `CtaDispatchSection`, `CtaLinesSection`           |
+| Slot              | Variants (default first)                                                    |
+| ----------------- | --------------------------------------------------------------------------- |
+| `Header`          | `DispatchHeader`, `MegaMenuHeader`                                          |
+| `Footer`          | `DirectoryFooter`, `SlimFooter`                                             |
+| `HeroSection`     | `HeroBookingSection`, `HeroBoardSection`                                    |
+| `StatsSection`    | `StatsBandSection`, `StatsLedgerSection` (figures, ratings and credentials) |
+| `ServicesSection` | `ServicesTabsSection`, `ServicesDirectorySection`                           |
+| `ReviewsSection`  | `ReviewsBoardSection`, `ReviewsStripSection`                                |
+| `CtaSection`      | `CtaDispatchSection`, `CtaLinesSection`                                     |
 
 Sections with a single style: `BookingSection`, `CommercialSection`, `ProcessSection`, `GuaranteesSection`, `MembershipSection`, `FinancingSection`, `CouponsSection`, `AreasCoverageSection`, `FaqSection`, `TeamSection`, `WorksSection`, `WorksListSection`, `ContactSection`, `ServiceDetailSection`, `ZipCodesSection`, `AboutUsSection`, `ProseSection`, `MessageSection`, `PageHeader` and `PromoBar`.
 
@@ -159,6 +159,9 @@ Sections with a single style, such as `CommercialSection` and `FaqSection` above
 
 On top of the usual company, services, areas, reviews, FAQs, team and specials, these optional fields drive the dispatch-desk sections. Each element that shows one is left out when it is unset.
 
+- `company.yaml` `ratings`: `{ platform, score, count, url }` per review platform, the one to lead with first. The lead rating also feeds the hero, the reviews sections and the `AggregateRating` structured data.
+- `company.yaml` `credentials`: `license`, `insured`, `bonded` and `certifications`; with `founded`, `affiliations` and `guarantees`, the stats sections' credentials board.
+- `company.yaml` `contact`: `sms`, `whatsapp` (digits), `messenger` (Facebook page), `instagram` (handle) and `messaging` (`{ label, url }`, e.g. Telegram), each one a `ContactLinks` button.
 - `company.yaml` `dispatch`: `enabled`, `techsOnRoad`, `averageArrival`, `jobsThisYear` and the arrival `windows` the booking form offers (`{ label, time }`; morning, afternoon and evening without them).
 - `company.yaml` `commercial`: `enabled`, `headline`, `body`, `sectors`, `points` (`{ title, body }`) and an optional `phone` / `phoneHref` for the commercial desk.
 - `company.yaml` `financing.terms`: `{ term, rate, note }` rows for the financing table.

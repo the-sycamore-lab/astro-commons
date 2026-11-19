@@ -6,6 +6,7 @@
 export * from "./components";
 export * from "./content/server";
 export * from "./paths";
+export * from "@sycamore-lab/astro-business-schemas/server";
 export * from "@sycamore-lab/astro-color-mode/server";
 export * from "@sycamore-lab/astro-component-variation/server";
 export * from "@sycamore-lab/astro-i18n/server";

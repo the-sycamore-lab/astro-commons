@@ -7,6 +7,7 @@ import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
+  getLeadRating,
   getText,
   listReviews,
   singletonEntryIds,
@@ -30,8 +31,8 @@ const [leadReview, ...otherReviews] = reviews.map((review) => ({
   signedBy: `${review.data.author}, ${review.data.location}`,
 }));
 const secondaryReviews = otherReviews.slice(0, 2);
-const rating = company.stats?.rating;
-const googleUrl = company.social?.google;
+const leadRating = await getLeadRating(locale);
+const reviewsUrl = leadRating?.url ?? company.social?.google;
 ---
 
 {leadReview && (
@@ -53,13 +54,13 @@ const googleUrl = company.social?.google;
           {leadReview.signedBy}
         </figcaption>
       </figure>
-      {rating != null && (
+      {leadRating && (
         <p class="mt-8 flex flex-wrap items-center justify-center gap-2 font-semibold">
-          <Stars rating={rating} /> {text.reviews.summary}
+          <Stars rating={leadRating.score} /> {text.reviews.summary}
         </p>
       )}
-      {googleUrl && (
-        <a href={googleUrl} class="btn mt-6 btn-outline" rel="noopener">
+      {reviewsUrl && (
+        <a href={reviewsUrl} class="btn mt-6 btn-outline" rel="noopener">
           {text.reviews.readOn}
         </a>
       )}

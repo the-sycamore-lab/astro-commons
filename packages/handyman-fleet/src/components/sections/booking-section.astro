@@ -1,8 +1,9 @@
 ---
 /**
  * The booking form as a section of its own (anchor #book): the full,
- * three-step form beside a dark panel with the dispatch number and the text-us
- * link. Book buttons link here when company.yaml has no booking.url.
+ * three-step form beside a dark panel with the dispatch number and every
+ * other way to reach dispatch that company.yaml contact sets (text, WhatsApp,
+ * Messenger, Instagram, other platforms, email). Book buttons link here when company.yaml has no booking.url.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -12,7 +13,7 @@ import {
   singletonEntryIds,
 } from "../../content/server";
 import { BookingForm } from "../forms";
-import { DispatchStatus, Icon, SectionHeading } from "../ui";
+import { ContactLinks, DispatchStatus, SectionHeading } from "../ui";
 
 interface Props {
   title?: string;
@@ -52,12 +53,7 @@ const emergency = company.emergency?.enabled ? company.emergency : undefined;
           {contact.phone}
         </a>
         {emergency && <p class="mt-2 text-sm opacity-80">{emergency.note}</p>}
-        {contact.sms && (
-          <a href={contact.sms} class="btn mt-5 btn-outline btn-sm">
-            <Icon name="message" size={16} />
-            {text.contact.sendText}
-          </a>
-        )}
+        <ContactLinks exclude={["call"]} small class="mt-5" />
       </aside>
     </div>
   </div>

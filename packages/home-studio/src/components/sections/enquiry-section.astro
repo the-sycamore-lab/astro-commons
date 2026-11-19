@@ -12,7 +12,7 @@ import {
   singletonEntryIds,
 } from "../../content/server";
 import { EnquiryForm } from "../forms";
-import { BookButton } from "../ui";
+import { BookButton, ContactLinks } from "../ui";
 
 interface Props {
   title?: string;
@@ -86,6 +86,10 @@ const emailHref = `mailto:${contact.email}`;
           </dl>
         </div>
       )}
+      <ContactLinks
+        title={text.contactLinks.title}
+        exclude={["call", "email"]}
+      />
       <div class="rounded-box bg-base-200 p-6">
         <h2 class="font-display text-2xl">{text.contact.bookTitle}</h2>
         <p class="mt-2 text-sm text-base-content/70">{text.contact.bookBody}</p>

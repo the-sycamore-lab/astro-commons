@@ -1,5 +1,11 @@
 ---
-/** Trust variant: single band of credentials and affiliations under the hero. */
+/**
+ * Trust variant: one band of proof under the hero, like the badges on a
+ * service van's door: a score per review platform (linked, so visitors can
+ * check it), license, insurance, bonding and years, certifications and
+ * affiliations, and the guarantees by name. Each is left out when unset; the
+ * band renders nothing when all are.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -7,7 +13,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { Icon } from "../ui";
+import { Icon, Stars } from "../ui";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
@@ -16,47 +22,109 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const { license, insured } = company.credentials ?? {};
-const { rating, reviewCount } = company.stats ?? {};
+const {
+  license,
+  insured,
+  bonded,
+  certifications = [],
+} = company.credentials ?? {};
+const ratings = company.ratings.map((rating) => ({
+  ...rating,
+  scoreLabel: rating.score.toLocaleString(locale),
+  countLabel:
+    rating.count != null &&
+    `${rating.count.toLocaleString(locale)} ${text.trust.reviews}`,
+  rel: rating.url ? "noopener" : undefined,
+  /** A link to the profile when there is one, so the score can be checked. */
+  Element: (rating.url ? "a" : "div") as "a" | "div",
+}));
 const items = [
   license && { icon: "shield", text: license },
   insured && { icon: "check", text: insured },
-  company.founded && {
-    icon: "clock",
-    text: text.trust.since,
-  },
-  rating && {
-    icon: "star",
-    text: [text.trust.stars, reviewCount && text.reviewCount]
-      .filter(Boolean)
-      .join(", "),
-  },
+  bonded && { icon: "check", text: text.trust.bonded },
+  company.founded && { icon: "clock", text: text.trust.since },
 ].filter(Boolean) as { icon: string; text: string }[];
-const affiliations = company.affiliations ?? [];
+const badges = [...certifications, ...(company.affiliations ?? [])];
+const guarantees = (company.guarantees ?? []).map(
+  (guarantee) => guarantee.title,
+);
+const hasRatings = ratings.length > 0;
 const hasItems = items.length > 0;
-const hasAffiliations = affiliations.length > 0;
+const hasBadges = badges.length > 0;
+const hasGuarantees = guarantees.length > 0;
+const hasAny = hasRatings || hasItems || hasBadges || hasGuarantees;
 ---
 
-{(hasItems || hasAffiliations) && (
+{hasAny && (
   <section
     class="border-b border-base-300 bg-base-100"
     aria-label={text.trust.credentials}
   >
-    {hasItems && (
-      <ul class="wrap grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((item) => (
-          <li class="flex items-center gap-3 font-medium">
-            <Icon name={item.icon} class="shrink-0 text-primary" /> {item.text}
-          </li>
-        ))}
-      </ul>
-    )}
-    {hasAffiliations && (
-      <ul class:list={["wrap flex flex-wrap gap-2 pb-6", !hasItems && "pt-6"]}>
-        {affiliations.map((affiliation) => (
-          <li class="badge badge-outline badge-lg">{affiliation}</li>
-        ))}
-      </ul>
-    )}
+    <div class="wrap space-y-6 py-6">
+      {hasRatings && (
+        <ul
+          class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          aria-label={text.trust.ratings}
+        >
+          {ratings.map(({ Element, ...rating }) => (
+            <li>
+              <Element
+                href={rating.url}
+                rel={rating.rel}
+                class="group flex h-full items-center gap-4 rounded-box border border-base-300 px-4 py-3 hover:border-primary"
+              >
+                <span class="font-display text-4xl leading-none text-primary">
+                  {rating.scoreLabel}
+                </span>
+                <span class="flex flex-col gap-0.5 text-sm">
+                  <Stars rating={rating.score} />
+                  <span>
+                    <strong class="group-hover:underline">
+                      {rating.platform}
+                    </strong>
+                    {rating.countLabel && (
+                      <span class="text-base-content/70">
+                        {" "}
+                        · {rating.countLabel}
+                      </span>
+                    )}
+                  </span>
+                </span>
+              </Element>
+            </li>
+          ))}
+        </ul>
+      )}
+      {hasItems && (
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item) => (
+            <li class="flex items-center gap-3 font-medium">
+              <Icon name={item.icon} class="shrink-0 text-primary" />
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      )}
+      {hasBadges && (
+        <ul class="flex flex-wrap gap-2" aria-label={text.trust.certifications}>
+          {badges.map((badge) => (
+            <li class="badge badge-outline badge-lg">{badge}</li>
+          ))}
+        </ul>
+      )}
+      {hasGuarantees && (
+        <ul
+          class="flex flex-wrap gap-x-6 gap-y-2 border-t border-base-300 pt-5 text-sm"
+          aria-label={text.trust.guarantees}
+        >
+          {guarantees.map((guarantee) => (
+            <li class="flex items-center gap-2">
+              <Icon name="shield" size={18} class="shrink-0 text-secondary" />
+              {guarantee}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   </section>
 )}

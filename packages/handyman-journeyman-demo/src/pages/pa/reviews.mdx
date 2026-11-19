@@ -12,10 +12,21 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const rating = company.ratings[0];
+export const score = rating?.score.toLocaleString("pa");
+export const count = rating?.count?.toLocaleString("pa");
+export const hasSummary = score !== undefined && count !== undefined;
 
 <ReviewsLayout
   title="ਗਾਹਕਾਂ ਦੇ ਰਿਵਿਊ"
-  description={`${company.stats.reviewCount.toLocaleString("pa")} ਰਿਵਿਊਆਂ ਤੋਂ ਔਸਤ ${company.stats.rating.toLocaleString("pa")} ਸਟਾਰ।`}
-  intro={`${company.stats.reviewCount.toLocaleString("pa")} ਰਿਵਿਊਆਂ ਤੋਂ ${company.stats.rating.toLocaleString("pa")} ਸਟਾਰ। ਇਹ ਕੁਝ ਤਾਜ਼ਾ ਰਿਵਿਊ ਹਨ, ਜਿਵੇਂ ਲਿਖੇ ਗਏ।`}
+  description={
+    hasSummary
+      ? `${count} ਰਿਵਿਊਆਂ ਤੋਂ ਔਸਤ ${score} ਸਟਾਰ।`
+      : "ਗਾਹਕ ਕੰਮ ਬਾਰੇ ਕੀ ਕਹਿੰਦੇ ਹਨ।"
+  }
+  intro={
+    (hasSummary ? `${count} ਰਿਵਿਊਆਂ ਤੋਂ ${score} ਸਟਾਰ। ` : "") +
+    "ਇਹ ਕੁਝ ਤਾਜ਼ਾ ਰਿਵਿਊ ਹਨ, ਜਿਵੇਂ ਲਿਖੇ ਗਏ।"
+  }
   sectionTitle="ਤਾਜ਼ਾ ਰਿਵਿਊ"
 />

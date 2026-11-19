@@ -6,10 +6,10 @@ A site built with it is a small project that fills in the company's details in Y
 
 ## What it covers
 
-- **Lead capture.** Click-to-call buttons, a quote request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, a text-us link and an embedded map.
+- **Calls to action.** The phone lettered large, with a button for every other way to reach the shop beside it (text, WhatsApp, Messenger, Instagram, any other messaging platform, email), a quote request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons and an embedded map. `ContactLinks` builds the buttons from `contact` in `company.yaml`; calling leads.
 - **The family.** A timeline of the generations that ran the firm, a workmanship guarantee signed by the current owners, the seal with the founding year, and team bios.
 - **Past works.** The family's job book: one Markdown file per finished job in `works/`, with photos mounted like plates (before/after pairs included), self-hosted or embedded videos that load nothing until played, and jobs with no photos written on a ruled ledger page. `WorksSection` shows them as framed cards on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` tells each job's story on `/works`.
-- **Trust.** Reviews, license, insurance and bond, ratings and memberships.
+- **Credentials.** `CredentialsSection` puts the firm's papers between double rules, near the top of the home page and on the contact and services pages: a plaque per review platform (score, stars, review count, linked to the profile), license, insurance, bond, years in business, certifications, memberships and guarantees. Signed customer reviews, each with its rating, source and date.
 - **Offers.** Specials as tear-off tickets, with a promo bar.
 - **Branding.** Two themes, each with light and dark mode, and six slots of swappable section variants. Zilla Slab for headlines and Source Sans 3 for text, loaded by the integration.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
@@ -60,7 +60,31 @@ Each file defines daisyUI's `light` and `dark` themes. The fonts are the same in
 
 **4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/` and per past job in `works/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
 
-`company.yaml` takes a `story` for the family behind the firm, which `TimelineSection`, `HeroSealSection` and `GuaranteeSection` show. Leave it out and they leave the family out:
+Optional fields in `company.yaml` that sections show or leave out:
+
+| Field                                                            | Shown by                                                    |
+| ---------------------------------------------------------------- | ----------------------------------------------------------- |
+| `ratings` (platform, score, count, url; the first one leads)     | `CredentialsSection`, the hero seal, review summaries, SEO  |
+| `credentials` (license, insured, bonded, certifications)         | `CredentialsSection`, footers                               |
+| `founded`, `affiliations`, `guarantees`                          | `CredentialsSection`, the seal, `GuaranteeSection`          |
+| `contact.sms`, `whatsapp`, `messenger`, `instagram`, `messaging` | `ContactLinks`, in the CTA sections and on the contact page |
+
+```yaml
+ratings:
+  - platform: Google
+    score: 4.9
+    count: 612
+    url: https://g.page/your-business
+contact:
+  whatsapp: "14145550162" # digits only
+  messenger: your-page # the Facebook page username
+  instagram: your_handle
+  messaging:
+    - label: Telegram
+      url: https://t.me/your_handle
+```
+
+`company.yaml` also takes a `story` for the family behind the firm, which `TimelineSection`, `HeroSealSection` and `GuaranteeSection` show. Leave it out and they leave the family out:
 
 ```yaml
 founded: 1962 # lettered on the seal: "Est. 1962"
@@ -170,7 +194,7 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-heritage/server`: `PageHeader`, `CredentialsSection`, `TimelineSection`, `GuaranteeSection`, `WorksSection`, `WorksListSection`, `TeamSection`, `CouponsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection` (with `AboutUsSectionHeader`, opening on a drop capital), `ProseSection` and `MessageSection`. `PromoBar` goes above the header. The `Seal` and `Ornament` UI blocks are there for a client's own components.
+Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-heritage/server`: `PageHeader`, `CredentialsSection`, `TimelineSection`, `GuaranteeSection`, `WorksSection`, `WorksListSection`, `TeamSection`, `CouponsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection` (with `AboutUsSectionHeader`, opening on a drop capital), `ProseSection` and `MessageSection`. `PromoBar` goes above the header. The `Seal`, `Ornament` and `ContactLinks` UI blocks are there for a client's own components.
 
 The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
 

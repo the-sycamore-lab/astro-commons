@@ -12,7 +12,7 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
     collectionIds.company,
     singletonEntryIds.company,
   );
-  const { rating, reviewCount, reviewSource } = company.stats ?? {};
+  const leadRating = company.ratings.at(0);
   return {
     name: company.name,
     city: company.contact.address?.city ?? "",
@@ -21,9 +21,9 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
       ? (new Date().getFullYear() - company.founded).toString()
       : "",
     founded: company.founded?.toString() ?? "",
-    rating: rating?.toLocaleString(locale) ?? "",
-    reviewCount: reviewCount?.toLocaleString(locale) ?? "",
-    reviewSource: reviewSource ?? "",
+    rating: leadRating?.score.toLocaleString(locale) ?? "",
+    reviewCount: leadRating?.count?.toLocaleString(locale) ?? "",
+    reviewSource: leadRating?.platform ?? "",
     affiliations: company.affiliations?.join(", ") ?? "",
     generations: company.story?.generations.length ?? 0,
   };
@@ -35,6 +35,7 @@ export interface CompanyFacts {
   phone: string;
   years: string;
   founded: string;
+  /** The lead rating's (`ratings[0]`) score, review count and platform. */
   rating: string;
   reviewCount: string;
   reviewSource: string;

@@ -31,6 +31,7 @@ export async function es(locale: string): Promise<LocalePack> {
     switchToLight: "Cambiar a modo claro",
     readMore: "Leer más",
     photoPlaceholder: "Captura:",
+    stars: "{score} de 5 estrellas",
     hero: {
       title:
         "Sitios web y herramientas que ayudan a crecer a los pequeños negocios.",
@@ -122,6 +123,29 @@ export async function es(locale: string): Promise<LocalePack> {
     },
     testimonials: {
       title: "Lo que dicen nuestros clientes",
+    },
+    credentials: {
+      title: "Por qué confían en nosotros",
+      reviewCount: "{count} reseñas",
+      platformLink: "Reseñas en {platform}",
+      experience: "Experiencia",
+      years: "{years} años en el oficio",
+      certifications: "Certificaciones",
+      affiliations: "Miembros de",
+      insurance: "Seguro",
+      bonded: "Con fianza",
+      license: "Licencia",
+      guarantees: "Nuestros compromisos",
+    },
+    contactLinks: {
+      title: "O escríbenos directamente",
+      call: "Llamar",
+      text: "SMS",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Correo",
+      whatsappMessage: `Hola, ${name}. Me gustaría hablar de un proyecto.`,
     },
     cta: {
       band: {

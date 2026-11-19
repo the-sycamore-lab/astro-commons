@@ -1,0 +1,95 @@
+---
+/**
+ * Every way to message the business that company.yaml `contact` sets, one
+ * button each with its icon: call, text, WhatsApp (with the prefilled
+ * `contactLinks.whatsappMessage`), Messenger, Instagram, any other platform in
+ * `contact.messaging`, and email. Renders nothing when every channel is
+ * excluded or unset.
+ */
+import type { ContactChannel } from "@sycamore-lab/astro-business-schemas/server";
+import { listContactLinks } from "@sycamore-lab/astro-business-schemas/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  /** The channel to put first, as a primary button. */
+  lead?: ContactChannel;
+  /** Channels shown elsewhere on the section, e.g. a phone number set large. */
+  exclude?: ContactChannel[];
+  /** Classes for every button but the lead. */
+  buttonClass?: string;
+  small?: boolean;
+}
+const {
+  class: className = "",
+  lead,
+  exclude = [],
+  buttonClass = "btn-outline",
+  small = false,
+} = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const icons: Record<ContactChannel, string> = {
+  call: "phone",
+  text: "message",
+  whatsapp: "whatsapp",
+  messenger: "messenger",
+  instagram: "instagram",
+  other: "chat",
+  email: "mail",
+};
+const external = new Set<ContactChannel>([
+  "whatsapp",
+  "messenger",
+  "instagram",
+  "other",
+]);
+const links = listContactLinks(contact, {
+  whatsappText: text.contactLinks.whatsappMessage,
+})
+  .filter((link) => !exclude.includes(link.channel))
+  .sort((a, b) => Number(b.channel === lead) - Number(a.channel === lead))
+  .map((link) => ({
+    href: link.href,
+    icon: icons[link.channel],
+    label:
+      link.channel === "other"
+        ? (link.label ?? "")
+        : text.contactLinks[link.channel],
+    rel: external.has(link.channel) ? "noopener" : undefined,
+    buttonClasses: [
+      "btn",
+      link.channel === lead ? "btn-primary" : buttonClass,
+      small && "btn-sm",
+    ],
+  }));
+const hasLinks = links.length > 0;
+const iconSize = small ? 16 : 18;
+---
+
+{hasLinks && (
+  <ul class:list={["flex flex-wrap gap-2", className]}>
+    {links.map((link) => (
+      <li>
+        <a href={link.href} rel={link.rel} class:list={link.buttonClasses}>
+          <Icon name={link.icon} size={iconSize} />
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

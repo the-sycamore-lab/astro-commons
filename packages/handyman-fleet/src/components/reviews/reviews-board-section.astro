@@ -9,6 +9,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
   collectionIds,
+  getLeadRating,
   getText,
   listReviews,
   singletonEntryIds,
@@ -33,16 +34,15 @@ const reviews = (await listReviews(query, locale)).map((review) => ({
     year: "numeric",
   })} ${text.reviews.date} ${review.data.source}`,
 }));
-const { rating, reviewCount, reviewSource } = company.stats ?? {};
-const showRating = rating != null;
-const ratingLabel = rating?.toLocaleString(locale);
+const leadRating = await getLeadRating(locale);
+const ratingLabel = leadRating?.score.toLocaleString(locale);
 const countLabel = [
-  reviewCount != null && text.reviewCount,
-  reviewSource && text.onSource,
+  leadRating?.count != null && text.reviewCount,
+  leadRating && text.onSource,
 ]
   .filter(Boolean)
   .join(" ");
-const googleUrl = company.social?.google;
+const googleUrl = leadRating?.url ?? company.social?.google;
 const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const onReviewsPage = Astro.url.pathname.startsWith(reviewsHref);
 const hasReviews = reviews.length > 0;
@@ -53,10 +53,10 @@ const hasReviews = reviews.length > 0;
     <div class="wrap grid gap-8 lg:grid-cols-[18rem_1fr] lg:gap-12">
       <div class="lg:sticky lg:top-6 lg:self-start">
         <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-        {showRating && (
+        {leadRating && (
           <div class="mt-6 border-t border-base-300 pt-5">
             <p class="font-figure text-8xl">{ratingLabel}</p>
-            <Stars rating={rating} class="mt-1" />
+            <Stars rating={leadRating.score} class="mt-1" />
             {countLabel && (
               <p class="mt-2 text-base-content/75">{countLabel}</p>
             )}

@@ -1,7 +1,8 @@
 ---
 /**
  * Call-to-action variant: a band with the phone number stamped big across it,
- * and the text and email options beside. Pick it to close a page on the phone.
+ * and every other way to reach the business beside it (text, messaging apps,
+ * email, booking). Pick it to close a page on the phone.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -10,7 +11,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { BookButton, Icon } from "../ui";
+import { BookButton, ContactLinks } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -25,7 +26,6 @@ const {
   collectionIds.company,
   singletonEntryIds.company,
 );
-const emailHref = `mailto:${contact.email}`;
 ---
 
 <section class="border-y-2 border-base-content bg-base-200">
@@ -33,23 +33,10 @@ const emailHref = `mailto:${contact.email}`;
     <div>
       <h2 class="max-w-[18ch] font-display text-4xl sm:text-5xl">{title}</h2>
       <p class="mt-4 max-w-xl text-lg text-base-content/80">{intro}</p>
-      <ul class="mt-6 flex flex-wrap gap-3">
-        {contact.sms && (
-          <li>
-            <a href={contact.sms} class="btn btn-outline">
-              <Icon name="message" size={18} /> {text.contact.sendText}
-            </a>
-          </li>
-        )}
-        <li>
-          <a href={emailHref} class="btn btn-outline">
-            <Icon name="mail" size={18} /> {text.cta.stamp.email}
-          </a>
-        </li>
-        <li>
-          <BookButton class="btn-ghost underline underline-offset-4" />
-        </li>
-      </ul>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <ContactLinks exclude={["call"]} />
+        <BookButton class="btn-ghost underline underline-offset-4" />
+      </div>
     </div>
     <a
       href={contact.phoneHref}

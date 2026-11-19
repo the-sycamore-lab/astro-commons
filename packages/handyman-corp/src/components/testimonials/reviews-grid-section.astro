@@ -1,5 +1,6 @@
 ---
 /** Reviews variant: masonry-style wall of review cards with source and service. */
+import type { Rating } from "@sycamore-lab/astro-business-schemas/server";
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -31,18 +32,14 @@ const reviews = (await listReviews(query, locale)).map((review) => ({
     year: "numeric",
   })} ${text.reviews.date} ${review.data.source}`,
 }));
-const { rating, reviewCount, reviewSource } = company.stats ?? {};
-const intro =
-  rating != null ? summarizeRating(reviewCount, reviewSource) : undefined;
+const leadRating = company.ratings[0];
+const intro = leadRating && summarizeRating(leadRating);
 
-function summarizeRating(
-  reviewCount: number | undefined,
-  reviewSource: string | undefined,
-): string {
+function summarizeRating(rating: Rating): string {
   const parts = [
     text.ratingAverage,
-    reviewCount != null && text.fromReviews,
-    reviewSource && text.onSource,
+    rating.count != null && text.fromReviews,
+    text.onSource,
   ];
   return `${parts.filter(Boolean).join(" ")}.`;
 }

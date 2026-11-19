@@ -1,5 +1,8 @@
 ---
-/** Contact page body: the request form on paper, beside the phone (and who answers it), hours, address and map. */
+/**
+ * Contact page body: the request form on paper, beside the phone (and who
+ * answers it) with the other ways to message the family, hours, address and map.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -10,7 +13,7 @@ import {
   singletonEntryIds,
 } from "../../content/server";
 import { QuoteForm } from "../forms";
-import { Icon } from "../ui";
+import { ContactLinks } from "../ui";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
@@ -27,7 +30,6 @@ const answeredLine =
   company.answeredBy &&
   fillWording(text.header.answeredBy, { name: company.answeredBy });
 const hours = company.hours ?? [];
-const showTextUs = Boolean(contact.sms);
 const hasHours = hours.length > 0;
 const hasAddress = addressLines.length > 0;
 const emailHref = `mailto:${contact.email}`;
@@ -51,11 +53,11 @@ const mapTitle = text.contact.mapTitle;
       {emergencyNote && (
         <p class="mt-2 text-base-content/80">{emergencyNote}</p>
       )}
-      {showTextUs && (
-        <a href={contact.sms} class="btn mt-4 btn-outline btn-sm">
-          <Icon name="message" size={16} /> {text.contact.sendText}
-        </a>
-      )}
+      <ContactLinks
+        exclude={["call", "email"]}
+        class="mt-4"
+        buttonClass="btn-outline btn-sm"
+      />
     </div>
     {hasHours && (
       <div>

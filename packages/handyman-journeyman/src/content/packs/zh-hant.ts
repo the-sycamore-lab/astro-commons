@@ -15,6 +15,8 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     reviewSource,
     ownerFirstName,
     hourly,
+    years,
+    founded,
   } = await getCompanyFacts(locale);
   return {
     nav: {
@@ -52,6 +54,23 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     },
     stamp: {
       licensed: "合法登記・已投保",
+    },
+    credentials: {
+      title: "先查查我",
+      intro:
+        "讓人進家門之前，先查一查。我能出示的都在這裡，每一項都附上連結，您可以自己查證。",
+      sheet: "存檔證照",
+      ratings: "評分",
+      reviews: "則評價",
+      license: "執照號碼",
+      insured: "保險",
+      bond: "保證金",
+      bonded: "已投保保證金",
+      inBusiness: "從業",
+      years: years ? `${years} 年，自 ${founded} 年起` : "",
+      certifications: "認證",
+      affiliations: "所屬公會",
+      guarantees: "保證",
     },
     hero: {
       ticket: {
@@ -131,7 +150,6 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         title: "有一張待修清單？傳給我吧。",
         intro:
           "趁我工作空檔來電或傳簡訊，或拍張要修的地方傳給我。當天就會回覆您。",
-        email: "用電子郵件傳照片",
       },
       tearOff: {
         title: "大小雜修，交給我。",
@@ -155,6 +173,18 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       hours: "工作時間",
       based: "據點位於",
       mapTitle: `${name} 服務地點地圖`,
+      message: "或傳訊息給我",
+    },
+    contactLinks: {
+      call: "打電話",
+      text: "傳簡訊",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "寄電子郵件",
+      whatsappMessage: ownerFirstName
+        ? `${ownerFirstName}，您好，我有個工作想請您做：`
+        : "您好，我有個工作想請您做：",
     },
     faq: {
       title: "大家常問我的問題",

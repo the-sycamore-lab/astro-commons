@@ -34,6 +34,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     switchToLight: "切换到浅色模式",
     readMore: "了解更多",
     photoPlaceholder: "截图：",
+    stars: "{score} 星（满分 5 星）",
     hero: {
       title: "帮助小企业成长的网站和工具。",
       intro: city
@@ -121,6 +122,29 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     },
     testimonials: {
       title: "客户评价",
+    },
+    credentials: {
+      title: "客户为什么信任我们",
+      reviewCount: "{count} 条评价",
+      platformLink: "查看 {platform} 上的评价",
+      experience: "经验",
+      years: "从业 {years} 年",
+      certifications: "认证",
+      affiliations: "所属机构",
+      insurance: "保险",
+      bonded: "已投保履约保证",
+      license: "执照",
+      guarantees: "我们的承诺",
+    },
+    contactLinks: {
+      title: "或直接联系我们",
+      call: "打电话",
+      text: "发短信",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "发邮件",
+      whatsappMessage: `您好，${name}，我想聊聊一个项目。`,
     },
     cta: {
       band: {

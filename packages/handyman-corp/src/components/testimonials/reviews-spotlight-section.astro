@@ -24,17 +24,11 @@ const { data: company } = await getLocalizedEntry(
 const reviews = await listReviews({ featuredOnly: true, ...query }, locale);
 const [leadReview, ...otherReviews] = reviews;
 const secondaryReviews = otherReviews.slice(0, 2);
-const { rating, reviewCount, reviewSource } = company.stats ?? {};
-const showRating = rating != null;
-const ratingLabel = rating != null ? rating.toLocaleString(locale) : undefined;
-const showReviewCount = reviewCount != null;
-const reviewCountLabel = [
-  reviewCount != null && text.reviewCount,
-  reviewSource && text.onSource,
-]
-  .filter(Boolean)
-  .join(" ");
-const googleUrl = company.social?.google;
+const leadRating = company.ratings[0];
+const ratingLabel = leadRating?.score.toLocaleString(locale);
+const showReviewCount = leadRating?.count != null;
+const reviewCountLabel = `${text.reviewCount} ${text.onSource}`;
+const googleUrl = leadRating?.url ?? company.social?.google;
 const readOnLabel = text.reviews.readOn;
 ---
 
@@ -42,10 +36,10 @@ const readOnLabel = text.reviews.readOn;
   <div class="wrap grid gap-12 lg:grid-cols-[1fr_2fr]">
     <div>
       <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-      {showRating && (
+      {leadRating && (
         <>
           <p class="mt-6 font-display text-7xl text-primary">{ratingLabel}</p>
-          <Stars rating={rating} class="mt-2" />
+          <Stars rating={leadRating.score} class="mt-2" />
         </>
       )}
       {showReviewCount && (

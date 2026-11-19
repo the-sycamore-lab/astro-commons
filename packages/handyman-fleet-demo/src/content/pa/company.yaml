@@ -19,6 +19,12 @@ contact:
   phone: (303) 555-0164
   phoneHref: tel:+13035550164
   sms: sms:+13035550164
+  whatsapp: "13035550164"
+  messenger: northgateplumbing
+  instagram: northgateplumbing
+  messaging:
+    - label: Telegram
+      url: https://t.me/northgateplumbing
   email: dispatch@northgateplumbing.example
   address:
     street: 4850 Brighton Blvd
@@ -46,11 +52,26 @@ credentials:
   license: "Colorado Master Plumber Lic. #MP.0412987"
   insured: $5M ਤੱਕ ਬੀਮਾ, ਵਪਾਰਕ ਵਾਹਨ ਅਤੇ ਦੇਣਦਾਰੀ
   bonded: true
+  certifications:
+    - NATE-ਪ੍ਰਮਾਣਿਤ ਟੈਕਨੀਸ਼ੀਅਨ
+    - EPA Lead-Safe ਪ੍ਰਮਾਣਿਤ ਫਰਮ
+    - ASSE 5110 ਬੈਕਫਲੋ ਟੈਸਟਰ
+
+ratings:
+  - platform: Google
+    score: 4.8
+    count: 3260
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.6
+    count: 412
+    url: https://www.yelp.com/
+  - platform: Angi
+    score: 4.9
+    count: 890
+    url: https://www.angi.com/
 
 stats:
-  rating: 4.8
-  reviewCount: 3260
-  reviewSource: Google
   jobsCompleted: 118,000+
   technicians: 42
 
@@ -85,7 +106,6 @@ affiliations:
   - BBB A+
   - PHCC Colorado
   - Denver Metro Chamber
-  - NATE-ਪ੍ਰਮਾਣਿਤ ਟੈਕਨੀਸ਼ੀਅਨ
 
 financing:
   enabled: true

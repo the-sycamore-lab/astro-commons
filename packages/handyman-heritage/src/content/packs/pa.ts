@@ -81,12 +81,12 @@ export async function pa(locale: string): Promise<LocalePack> {
       bonded: "ਬਾਂਡ",
       bondedValue: "ਬਾਂਡਡ",
       rating: "ਰੇਟਿੰਗ",
-      ratingValue: [
-        reviewSource && `${reviewSource} 'ਤੇ`,
-        rating && `5 ਵਿੱਚੋਂ ${rating}`,
-      ]
-        .filter(Boolean)
-        .join(" "),
+      reviewCount: "{count} ਸਮੀਖਿਆਵਾਂ",
+      verify: "{platform} 'ਤੇ ਵੇਖੋ",
+      years: "ਕਾਰੋਬਾਰ ਵਿੱਚ",
+      yearsValue: years ? `${years} ਸਾਲ` : "",
+      certifications: "ਸਰਟੀਫਿਕੇਸ਼ਨ",
+      guarantees: "ਗਾਰੰਟੀਆਂ",
       memberOf: "ਮੈਂਬਰ",
     },
     timeline: {
@@ -176,10 +176,18 @@ export async function pa(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "ਫ਼ੋਨ ਜਾਂ ਮੈਸੇਜ ਕਰੋ",
-      sendText: "ਮੈਸੇਜ ਭੇਜੋ",
       hours: "ਦੁਕਾਨ ਦਾ ਸਮਾਂ",
       shop: "ਦੁਕਾਨ",
       mapTitle: `${name} ਤੱਕ ਪਹੁੰਚਣ ਦਾ ਨਕਸ਼ਾ`,
+    },
+    contactLinks: {
+      call: `${phone} 'ਤੇ ਕਾਲ ਕਰੋ`,
+      text: "ਮੈਸੇਜ ਭੇਜੋ",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "ਈਮੇਲ ਭੇਜੋ",
+      whatsappMessage: `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}, ਮੈਂ ਇੱਕ ਕੰਮ ਬਾਰੇ ਜਾਣਕਾਰੀ ਲੈਣੀ ਹੈ।`,
     },
     faq: {
       title: "ਸਵਾਲ ਜੋ ਅਸੀਂ ਅਕਸਰ ਸੁਣਦੇ ਹਾਂ",

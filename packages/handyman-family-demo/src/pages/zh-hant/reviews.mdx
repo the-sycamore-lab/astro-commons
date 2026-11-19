@@ -12,10 +12,11 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const rating = company.ratings[0];
 
 <ReviewsLayout
   title="鄰居怎麼說"
-  description={`${company.stats.reviewCount.toLocaleString("zh-hant")} 位鄰居，平均 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。`}
-  intro={`${company.stats.reviewCount.toLocaleString("zh-hant")} 位鄰居給了 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。以下是幾則最新的評論，一字未改。`}
+  description={`${rating.count.toLocaleString("zh-hant")} 位鄰居，平均 ${rating.score.toLocaleString("zh-hant")} 顆星。`}
+  intro={`${rating.count.toLocaleString("zh-hant")} 位鄰居給了 ${rating.score.toLocaleString("zh-hant")} 顆星。以下是幾則最新的評論，一字未改。`}
   sectionTitle="最新留言"
 />

@@ -1,6 +1,7 @@
 ---
 import type { PageLayoutProps } from "@sycamore-lab/astro-home-studio/server";
 import {
+  CredentialsSection,
   EnquirySection,
   getText,
   PageHeader,
@@ -26,4 +27,5 @@ const text = await getText(Astro.currentLocale);
     crumbs={[{ label: text.nav.links.contact }]}
   />
   <EnquirySection />
+  <CredentialsSection />
 </Layout>

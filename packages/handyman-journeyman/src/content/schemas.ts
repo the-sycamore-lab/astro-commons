@@ -10,7 +10,9 @@
  */
 import {
   contactSchema,
+  credentialsSchema,
   hoursSchema,
+  ratingsSchema,
   socialSchema,
 } from "@sycamore-lab/astro-business-schemas/content";
 import { z } from "astro/zod";
@@ -59,20 +61,11 @@ export const companySchema = z.object({
   notOffered: z.array(notOfferedSchema).default([]),
   contact: contactSchema,
   hours: hoursSchema.optional(),
-  credentials: z
-    .object({
-      license: z.string().optional(),
-      insured: z.string().optional(),
-      bonded: z.boolean().optional(),
-    })
-    .optional(),
-  stats: z
-    .object({
-      rating: z.number().optional(),
-      reviewCount: z.number().optional(),
-      reviewSource: z.string().optional(),
-    })
-    .optional(),
+  credentials: credentialsSchema.optional(),
+  /** Ratings on review platforms, the one to lead with first. */
+  ratings: ratingsSchema,
+  /** Trade associations and memberships, one line each, e.g. "Member, Builders Guild of Western PA". */
+  affiliations: z.array(z.string()).default([]),
   guarantees: z
     .array(z.object({ title: z.string(), body: z.string() }))
     .optional(),

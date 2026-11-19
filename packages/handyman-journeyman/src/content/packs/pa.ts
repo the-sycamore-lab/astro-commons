@@ -15,6 +15,8 @@ export async function pa(locale: string): Promise<LocalePack> {
     reviewSource,
     ownerFirstName,
     hourly,
+    years,
+    founded,
   } = await getCompanyFacts(locale);
   return {
     nav: {
@@ -52,6 +54,23 @@ export async function pa(locale: string): Promise<LocalePack> {
     },
     stamp: {
       licensed: "ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਅਤੇ ਬੀਮਾਸ਼ੁਦਾ",
+    },
+    credentials: {
+      title: "ਪਹਿਲਾਂ ਮੇਰੀ ਜਾਂਚ ਕਰੋ",
+      intro:
+        "ਕਿਸੇ ਨੂੰ ਘਰ ਅੰਦਰ ਆਉਣ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਉਸ ਬਾਰੇ ਪਤਾ ਕਰੋ। ਜੋ ਕੁਝ ਮੈਂ ਦਿਖਾ ਸਕਦਾ ਹਾਂ ਉਹ ਸਭ ਇੱਥੇ ਹੈ, ਜਾਂਚਣ ਲਈ ਲਿੰਕਾਂ ਸਮੇਤ।",
+      sheet: "ਦਰਜ ਯੋਗਤਾਵਾਂ",
+      ratings: "ਰੇਟਿੰਗਾਂ",
+      reviews: "ਰਿਵਿਊ",
+      license: "ਲਾਇਸੈਂਸ ਨੰ.",
+      insured: "ਬੀਮਾ",
+      bond: "ਬਾਂਡ",
+      bonded: "ਬਾਂਡਡ",
+      inBusiness: "ਕੰਮ ਵਿੱਚ",
+      years: years ? `${years} ਸਾਲ, ${founded} ਤੋਂ` : "",
+      certifications: "ਸਰਟੀਫ਼ਿਕੇਸ਼ਨ",
+      affiliations: "ਮੈਂਬਰ",
+      guarantees: "ਗਰੰਟੀ",
     },
     hero: {
       ticket: {
@@ -135,7 +154,6 @@ export async function pa(locale: string): Promise<LocalePack> {
         title: "ਕੰਮਾਂ ਦੀ ਲਿਸਟ ਹੈ? ਭੇਜ ਦਿਓ।",
         intro:
           "ਕੰਮਾਂ ਦੇ ਵਿਚਕਾਰ ਮੈਨੂੰ ਕਾਲ ਜਾਂ ਮੈਸੇਜ ਕਰੋ, ਜਾਂ ਜੋ ਠੀਕ ਕਰਨਾ ਹੈ ਉਸਦੀ ਫੋਟੋ ਭੇਜੋ। ਮੈਂ ਉਸੇ ਦਿਨ ਜਵਾਬ ਦਿੰਦਾ ਹਾਂ।",
-        email: "ਫੋਟੋ ਈਮੇਲ ਕਰੋ",
       },
       tearOff: {
         title: "ਛੋਟੇ ਕੰਮਾਂ ਦਾ ਮਾਹਰ।",
@@ -163,6 +181,18 @@ export async function pa(locale: string): Promise<LocalePack> {
       hours: "ਕੰਮ ਦੇ ਘੰਟੇ",
       based: "ਟਿਕਾਣਾ",
       mapTitle: `${name} ਕਿੱਥੇ ਕੰਮ ਕਰਦਾ ਹੈ, ਇਸਦਾ ਨਕਸ਼ਾ`,
+      message: "ਜਾਂ ਮੈਨੂੰ ਮੈਸੇਜ ਕਰੋ",
+    },
+    contactLinks: {
+      call: "ਕਾਲ ਕਰੋ",
+      text: "ਮੈਸੇਜ ਭੇਜੋ",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "ਈਮੇਲ ਕਰੋ",
+      whatsappMessage: ownerFirstName
+        ? `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${ownerFirstName} ਜੀ, ਮੇਰੇ ਕੋਲ ਤੁਹਾਡੇ ਲਈ ਇੱਕ ਕੰਮ ਹੈ: `
+        : "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ, ਮੇਰੇ ਕੋਲ ਤੁਹਾਡੇ ਲਈ ਇੱਕ ਕੰਮ ਹੈ: ",
     },
     faq: {
       title: "ਲੋਕ ਮੈਨੂੰ ਕੀ ਪੁੱਛਦੇ ਹਨ",

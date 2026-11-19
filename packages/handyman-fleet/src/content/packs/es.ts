@@ -59,10 +59,19 @@ export async function es(locale: string): Promise<LocalePack> {
       jobsThisYear: "Trabajos completados este año",
       technicians: "Técnicos con licencia en plantilla",
       rating: "Calificación promedio",
-      ratingOf: `De ${reviewCount} reseñas`,
       founded: "Despachando desde",
       license: "Licencia",
       insured: "Seguro",
+    },
+    credentials: {
+      label: "Credenciales",
+      ratings: "Calificaciones en sitios de reseñas",
+      reviewCount: "{count} reseñas",
+      bonded: "Fianza",
+      bondedYes: "Afianzados",
+      certifications: "Certificaciones",
+      affiliations: "Miembros de",
+      guarantees: "Garantías",
     },
     hero: {
       booking: {
@@ -215,6 +224,15 @@ export async function es(locale: string): Promise<LocalePack> {
       office: "Oficina y almacén",
       email: "Correo electrónico",
       mapTitle: `Mapa para llegar a ${name}`,
+    },
+    contactLinks: {
+      call: "Llamar al despacho",
+      text: "Enviar un mensaje",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Escribir un correo",
+      whatsappMessage: `Hola, ${name}: quisiera reservar una visita.`,
     },
     faq: {
       title: "Preguntas que el despacho oye a menudo",

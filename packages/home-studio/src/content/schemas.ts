@@ -10,7 +10,9 @@
  */
 import {
   contactSchema,
+  credentialsSchema,
   hoursSchema,
+  ratingsSchema,
 } from "@sycamore-lab/astro-business-schemas/content";
 import { z } from "astro/zod";
 
@@ -23,6 +25,7 @@ export const companySchema = z.object({
   /** One line under the name, used in the page title and the hero's eyebrow. */
   tagline: z.string().optional(),
   description: z.string(),
+  /** The year the studio opened. CredentialsSection shows the years in business. */
   founded: z.number().optional(),
   /** schema.org type, e.g. "ProfessionalService", "MarketingAgency"… */
   businessType: z.string().default("ProfessionalService"),
@@ -50,6 +53,18 @@ export const companySchema = z.object({
   principles: z.array(point).default([]),
   /** Names of clients, set in type by ClientsSection. */
   clients: z.array(z.string()).default([]),
+  /**
+   * The studio's score on each review platform (Google, Clutch, Upwork…), the
+   * one to lead with first. Shown by CredentialsSection; the first also feeds
+   * the structured data's AggregateRating.
+   */
+  ratings: ratingsSchema,
+  /** Insurance, license and certifications (e.g. "Google Partner"). */
+  credentials: credentialsSchema.optional(),
+  /** Organizations the studio belongs to, e.g. "AIGA Portland". */
+  affiliations: z.array(z.string()).default([]),
+  /** Promises the studio makes to every client, shown by CredentialsSection. */
+  guarantees: z.array(point).default([]),
   /**
    * The call visitors can book from /book. `embed` is a scheduler's embed URL
    * (Cal.com, Calendly, TidyCal…) shown in the page; `url` is its booking page,
@@ -130,6 +145,12 @@ export const testimonialSchema = z.object({
   author: z.string(),
   role: z.string().optional(),
   company: z.string().optional(),
+  /** The client's score, 1 to 5, shown as stars. */
+  rating: z.number().min(1).max(5).optional(),
+  /** Where the review was left, e.g. "Google", "Clutch". */
+  source: z.string().optional(),
+  /** When the review was left, e.g. 2025-03-14. */
+  date: z.coerce.date().optional(),
   featured: z.boolean().default(false),
 });
 

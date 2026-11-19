@@ -126,6 +126,12 @@ export const textSchema = z.object({
       credentials: z.string().optional(),
       since: z.string().optional(),
       stars: z.string().optional(),
+      bonded: z.string().optional(),
+      /** Put after a platform's review count, e.g. "1,840 reviews". */
+      reviews: z.string().optional(),
+      ratings: z.string().optional(),
+      certifications: z.string().optional(),
+      guarantees: z.string().optional(),
     })
     .optional(),
   ledger: z
@@ -134,8 +140,6 @@ export const textSchema = z.object({
       founded: z.string().optional(),
       jobs: z.string().optional(),
       staff: z.string().optional(),
-      averageOf: z.string().optional(),
-      average: z.string().optional(),
       memberOf: z.string().optional(),
       familyOwned: z.string().optional(),
     })
@@ -207,10 +211,22 @@ export const textSchema = z.object({
   contact: z
     .object({
       callOrText: z.string().optional(),
-      sendText: z.string().optional(),
       hours: z.string().optional(),
       shop: z.string().optional(),
       mapTitle: z.string().optional(),
+    })
+    .optional(),
+  /** Labels of the buttons that start a conversation; other platforms use their `label` from company.yaml. */
+  contactLinks: z
+    .object({
+      call: z.string().optional(),
+      text: z.string().optional(),
+      whatsapp: z.string().optional(),
+      messenger: z.string().optional(),
+      instagram: z.string().optional(),
+      email: z.string().optional(),
+      /** Prefilled in the WhatsApp chat the button opens. */
+      whatsappMessage: z.string().optional(),
     })
     .optional(),
   faq: z

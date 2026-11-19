@@ -2,6 +2,7 @@
 /**
  * Call-to-action variant: the flyer on the hardware-store corkboard, with
  * tear-off tabs of the phone number along its bottom edge (one already taken).
+ * The other ways to reach the business sit under the number as small buttons.
  * Pick it for a friendly, neighborhood close.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -11,6 +12,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
+import { ContactLinks } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -46,6 +48,7 @@ const tabs = Array.from({ length: 8 }, (_, index) => ({
         >
           {contact.phone}
         </a>
+        <ContactLinks exclude={["call"]} small class="mt-8 justify-center" />
       </div>
       <a
         href={contact.phoneHref}

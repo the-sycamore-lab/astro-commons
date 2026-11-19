@@ -9,6 +9,7 @@ import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
+  getLeadRating,
   getText,
   singletonEntryIds,
 } from "../../content/server";
@@ -26,12 +27,11 @@ const { data: company } = await getLocalizedEntry(
 );
 const text = await getText(locale);
 const { title = text.hero.booking.title } = Astro.props;
-const { rating, reviewCount, reviewSource } = company.stats ?? {};
-const showRating = rating != null;
+const leadRating = await getLeadRating(locale);
 const ratingText = [
   text.ratingAverage,
-  reviewCount != null && text.fromReviews,
-  reviewSource && text.onSource,
+  leadRating?.count != null && text.fromReviews,
+  text.onSource,
 ]
   .filter(Boolean)
   .join(" ");
@@ -62,9 +62,9 @@ const hasPoints = points.length > 0;
       )}
       <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-10">
         <CallButton class="btn-outline" />
-        {showRating && (
+        {leadRating && (
           <p class="flex flex-wrap items-center gap-2 text-sm">
-            <Stars rating={rating} />
+            <Stars rating={leadRating.score} />
             {ratingText}
           </p>
         )}

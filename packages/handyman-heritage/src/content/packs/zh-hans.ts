@@ -71,12 +71,12 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       bonded: "保证金",
       bondedValue: "已缴纳履约保证金",
       rating: "评分",
-      ratingValue: [
-        reviewSource && `${reviewSource} 上`,
-        rating && `${rating} 分（满分 5 分）`,
-      ]
-        .filter(Boolean)
-        .join(" "),
+      reviewCount: "{count} 条评价",
+      verify: "到 {platform} 查看",
+      years: "经营年数",
+      yearsValue: years ? `${years} 年` : "",
+      certifications: "认证",
+      guarantees: "保证",
       memberOf: "所属组织",
     },
     timeline: {
@@ -162,10 +162,18 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "来电或发短信",
-      sendText: "发送短信",
       hours: "营业时间",
       shop: "店面",
       mapTitle: `前往 ${name} 的地图`,
+    },
+    contactLinks: {
+      call: `拨打 ${phone}`,
+      text: "发送短信",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "发送邮件",
+      whatsappMessage: `您好，${name}，我想咨询一项维修工作。`,
     },
     faq: {
       title: "常被问到的问题",

@@ -10,6 +10,7 @@ import {
   collectionIds,
   fillWording,
   getFamilyNames,
+  getLeadRating,
   getText,
   singletonEntryIds,
 } from "../../content/server";
@@ -34,10 +35,9 @@ const caption =
 const answeredLine =
   company.answeredBy &&
   fillWording(text.header.answeredBy, { name: company.answeredBy });
-const { rating, reviewCount } = company.stats ?? {};
-const showRating = rating != null;
+const leadRating = await getLeadRating(locale);
 const ratingText =
-  reviewCount != null ? text.hero.photo.ratingWithCount : text.ratedValue;
+  leadRating?.count != null ? text.hero.photo.ratingWithCount : text.ratedValue;
 ---
 
 <section class="relative overflow-hidden">
@@ -58,9 +58,9 @@ const ratingText =
           {answeredLine}
         </p>
       )}
-      {showRating && (
+      {leadRating && (
         <p class="mt-8 flex flex-wrap items-center gap-2 text-sm font-semibold">
-          <Stars rating={rating} /> {ratingText}
+          <Stars rating={leadRating.score} /> {ratingText}
         </p>
       )}
     </div>

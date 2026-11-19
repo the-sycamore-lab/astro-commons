@@ -7,14 +7,23 @@
   author: Marta Ferro
   role: Dueña
   company: Ferro & Vine
+  rating: 5
+  source: Google
+  date: 2025-09-12
   featured: true
 - id: lantern-physio
   quote: Me explicaron cada paso sin hacerme sentir lento. Ahora aparecemos cuando buscan “fisioterapia cerca de mí” en nuestro barrio, y los pacientes nuevos lo mencionan.
   author: Sam Okafor
   role: Gerente de la clínica
   company: Lantern Physio
+  rating: 5
+  source: Clutch
+  date: 2025-04-03
   featured: true
 - id: oak-street
   quote: Presupuesto pequeño, plan claro y terminado en la fecha que dijeron. Los pedidos anticipados en línea pagaron el proyecto en dos meses.
   author: Lea Brandt
   company: Oak Street Bakery
+  rating: 5
+  source: Google
+  date: 2024-11-20

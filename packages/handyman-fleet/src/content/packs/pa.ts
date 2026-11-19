@@ -59,10 +59,19 @@ export async function pa(locale: string): Promise<LocalePack> {
       jobsThisYear: "ਇਸ ਸਾਲ ਪੂਰੇ ਕੀਤੇ ਕੰਮ",
       technicians: "ਸਟਾਫ਼ ਵਿੱਚ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਟੈਕਨੀਸ਼ੀਅਨ",
       rating: "ਔਸਤ ਰੇਟਿੰਗ",
-      ratingOf: `${reviewCount} ਸਮੀਖਿਆਵਾਂ ਤੋਂ`,
       founded: "ਡਿਸਪੈਚ ਦੀ ਸ਼ੁਰੂਆਤ",
       license: "ਲਾਇਸੈਂਸ",
       insured: "ਬੀਮਾ",
+    },
+    credentials: {
+      label: "ਪ੍ਰਮਾਣ ਪੱਤਰ",
+      ratings: "ਸਮੀਖਿਆ ਸਾਈਟਾਂ ’ਤੇ ਰੇਟਿੰਗ",
+      reviewCount: "{count} ਸਮੀਖਿਆਵਾਂ",
+      bonded: "ਬੌਂਡ",
+      bondedYes: "ਬੌਂਡਡ",
+      certifications: "ਸਰਟੀਫਿਕੇਸ਼ਨ",
+      affiliations: "ਮੈਂਬਰਸ਼ਿਪ",
+      guarantees: "ਗਾਰੰਟੀਆਂ",
     },
     hero: {
       booking: {
@@ -214,6 +223,15 @@ export async function pa(locale: string): Promise<LocalePack> {
       office: "ਦਫ਼ਤਰ ਅਤੇ ਗੋਦਾਮ",
       email: "ਈਮੇਲ",
       mapTitle: `${name} ਤੱਕ ਦਾ ਨਕਸ਼ਾ`,
+    },
+    contactLinks: {
+      call: "ਡਿਸਪੈਚ ਨੂੰ ਕਾਲ ਕਰੋ",
+      text: "ਟੈਕਸਟ ਭੇਜੋ",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "ਈਮੇਲ ਕਰੋ",
+      whatsappMessage: `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}, ਮੈਨੂੰ ਇੱਕ ਵਿਜ਼ਿਟ ਬੁੱਕ ਕਰਨੀ ਹੈ।`,
     },
     faq: {
       title: "ਸਵਾਲ ਜੋ ਡਿਸਪੈਚ ਅਕਸਰ ਸੁਣਦਾ ਹੈ",

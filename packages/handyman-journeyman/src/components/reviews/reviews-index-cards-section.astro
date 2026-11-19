@@ -35,7 +35,7 @@ const reviews = (await listReviews(query, locale)).map((review) => ({
     year: "numeric",
   })} ${text.reviews.date} ${review.data.source}`,
 }));
-const intro = summarizeRating(text, company.stats);
+const intro = summarizeRating(text, company.ratings.at(0));
 const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const hasReviews = reviews.length > 0;
 const onReviewsPage = Astro.url.pathname.startsWith(reviewsHref);

@@ -11,6 +11,8 @@ A site built with it is a small project that fills in the studio's details in YA
 - **Past works.** A portfolio of client projects, one Markdown file each in `works/`: screenshots (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written cards for projects with no media, such as a consulting engagement. `WorksSection` shows them as cards on the home page and, filtered by `service`, on service pages; `WorksListSection` tells each project's story on `/works`.
 - **Use cases.** One page per kind of business the studio knows well (restaurants, booking systems), with what it sets up and the service it is part of.
 - **Client guides.** Long-form how-tos (buying a domain, getting listed on Google Maps and Yelp), with reading time, updated date and an offer to do it for the client.
+- **Credentials.** `CredentialsSection` shows the studio's score on each review platform (Google, Clutch, Upwork…) with stars, review count and a link to the profile, years in business, certifications ("Google Partner"), affiliations, insurance, license and guarantees, each only when set. Testimonials can carry a rating, source and date.
+- **Calls to action.** Every page leads to the enquiry form or "Book a call". `ContactLinks` follows them in the CTA sections and on the contact page with a button for every other channel `contact` sets: call, text, WhatsApp (with a prefilled message), Messenger, Instagram, any other platform in `messaging`, and email.
 - **Enquiries.** A project form (service, budget, timeline, message) emailed through [Web3Forms](https://web3forms.com).
 - **Appointments.** A `/book` page with what to expect and the studio's scheduler (Cal.com, Calendly…), embedded or linked.
 - **SEO.** Static HTML, canonical and Open Graph tags, `ProfessionalService` and `FAQPage` structured data and a sitemap.
@@ -88,6 +90,33 @@ enquiry:
 
 Without `embed` or `url`, `/book` asks visitors to email a few times. Without `budgets` or `timelines`, that form field is left out.
 
+Credentials and contact channels are optional too; `CredentialsSection` renders nothing when none of these is set, and `ContactLinks` drops every channel that is unset:
+
+```yaml
+founded: 2019 # shown as years in business
+ratings: # the first also feeds the structured data's AggregateRating
+  - { platform: Google, score: 4.9, count: 47, url: https://g.page/r/… }
+  - { platform: Clutch, score: 5, count: 12 }
+credentials:
+  insured: Professional liability insured, $1M
+  license: … # as it should read
+  bonded: false
+  certifications: [Google Partner, Shopify Partner]
+affiliations: [AIGA Portland]
+guarantees:
+  - {
+      title: Fixed price,
+      body: The price in your proposal is the price you pay.,
+    }
+contact:
+  sms: sms:+15035550182
+  whatsapp: "15035550182" # digits only
+  messenger: your.page # Facebook page username
+  instagram: your.handle
+  messaging:
+    - { label: Signal, url: https://signal.me/#p/+15035550182 }
+```
+
 **5. Pick the variants** of the sections that come in more than one style:
 
 ```ts
@@ -105,13 +134,13 @@ export const { Header, Footer, HeroSection, ServicesSection, CtaSection } =
   });
 ```
 
-| Slot              | Variants (default first)                                                                                        |
-| ----------------- | --------------------------------------------------------------------------------------------------------------- |
-| `Header`          | `BarHeader` (logo, links, "Book a call"), `CenteredHeader` (logo centered over the links)                       |
-| `HeroSection`     | `HeroLogoSection` (large centered logo, headline, both buttons), `HeroStatementSection` (headline and an index) |
-| `ServicesSection` | `ServicesIndexSection` (numbered rows), `ServicesGridSection` (cards with deliverables)                         |
-| `CtaSection`      | `CtaBandSection` (inverted band), `CtaSplitSection` (write to us or talk to us, side by side)                   |
-| `Footer`          | `ColumnsFooter` (statement, studio, pages, guides, social), `LineFooter` (one line)                             |
+| Slot              | Variants (default first)                                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `Header`          | `BarHeader` (logo, links, "Book a call"), `CenteredHeader` (logo centered over the links)                                   |
+| `HeroSection`     | `HeroLogoSection` (large centered logo, headline, both buttons), `HeroStatementSection` (headline and an index)             |
+| `ServicesSection` | `ServicesIndexSection` (numbered rows), `ServicesGridSection` (cards with deliverables)                                     |
+| `CtaSection`      | `CtaBandSection` (inverted band), `CtaSplitSection` (write to us or talk to us, side by side); both end with `ContactLinks` |
+| `Footer`          | `ColumnsFooter` (statement, studio, pages, guides, social), `LineFooter` (one line)                                         |
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
@@ -142,6 +171,7 @@ type Props = BaseLayoutProps;
 // src/pages/index.astro
 import {
   ClientsSection,
+  CredentialsSection,
   FaqSection,
   GuidesSection,
   ProcessSection,
@@ -157,6 +187,7 @@ import Layout from "../layouts/layout.astro";
 <Layout>
   <HeroSection />
   <ClientsSection />
+  <CredentialsSection />
   <ServicesSection featuredOnly seeAll />
   <WorksSection limit={4} />
   <UseCasesSection featuredOnly seeAll />
@@ -170,7 +201,7 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the studio's details themselves. Most take `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-home-studio/server`: `PageHeader`, `ClientsSection`, `ProcessSection`, `PrinciplesSection`, `TestimonialsSection`, `UseCasesSection`, `GuidesSection`, `WorksSection`, `WorksListSection` (the works page), `FaqSection`, `EnquirySection` (the contact page), `AppointmentSection` (the booking page), `ServiceDetailSection`, `UseCaseDetailSection`, `GuideArticleSection`, `ProseSection` and `MessageSection`. The UI blocks include `EnquireButton`, `BookButton`, `Logo`, `LogoMark`, `Icon`, `Photo` (a labelled placeholder until `src` is set) and `WorkMedia`. `getServicePageStaticPaths`, `getUseCasePageStaticPaths` and `getGuidePageStaticPaths` give the `[slug]` pages their paths.
+Sections with a single style are imported straight from `@sycamore-lab/astro-home-studio/server`: `PageHeader`, `ClientsSection`, `CredentialsSection` (ratings, credentials and guarantees: on the home, services and contact pages), `ProcessSection`, `PrinciplesSection`, `TestimonialsSection`, `UseCasesSection`, `GuidesSection`, `WorksSection`, `WorksListSection` (the works page), `FaqSection`, `EnquirySection` (the contact page), `AppointmentSection` (the booking page), `ServiceDetailSection`, `UseCaseDetailSection`, `GuideArticleSection`, `ProseSection` and `MessageSection`. The UI blocks include `EnquireButton`, `BookButton`, `ContactLinks` (a button per contact channel; takes `title`, `lead`, `exclude` and `buttonClass`), `Stars`, `Logo`, `LogoMark`, `Icon`, `Photo` (a labelled placeholder until `src` is set) and `WorkMedia`. `getServicePageStaticPaths`, `getUseCasePageStaticPaths` and `getGuidePageStaticPaths` give the `[slug]` pages their paths.
 
 The header, footer and buttons link to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/use-cases`, `/guides`, `/about`, `/faq`, `/contact`, `/book` and `/privacy`, plus `/thanks` for the enquiry form.
 

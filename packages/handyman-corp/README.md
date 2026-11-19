@@ -6,9 +6,9 @@ A site built with it is a small project that fills in the company's details in Y
 
 ## What it covers
 
-- **Lead capture.** Click-to-call buttons, a quote request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, a text-us link and an embedded map.
+- **Calls to action.** The quote request form (emailed through [Web3Forms](https://web3forms.com)) and the phone number lead; "Book online" buttons and a `ContactLinks` row follow with every other channel `contact` sets in `company.yaml`: text, WhatsApp (with a prefilled message), Messenger, Instagram, any platform listed in `messaging`, and email. They show in the CTA sections and on the contact page, beside an embedded map.
 - **Past works.** A portfolio of finished jobs, one Markdown file each in `works/`: photos (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written job cards for jobs with no media. `WorksSection` shows them as cards on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` tells each job's story on `/works`.
-- **Trust.** Reviews, license and insurance credentials, years in business, guarantees, affiliations and team bios.
+- **Credentials.** The trust sections (`TrustSection`, under the hero and on the services and contact pages) show a score, stars and review count for each platform in `ratings`, linked so visitors can check it, plus license, insured, bonded, certifications (`credentials`), years in business (`founded`), `affiliations` and the `guarantees` by name. The first rating leads in the hero, review summaries and structured data. Reviews with author, rating, source and date, and team bios.
 - **Offers.** Specials and coupons with a promo bar, a membership plan and financing.
 - **Branding.** Three themes, each with light and dark mode, and seven slots of swappable section variants.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
@@ -50,7 +50,7 @@ export { collections } from "@sycamore-lab/astro-handyman-corp/content";
 @import "@sycamore-lab/astro-handyman-corp/styles/themes/livery.css"; /* or copper.css, clearwater.css */
 ```
 
-**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/` and per past job in `works/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/` and per past job in `works/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too. That includes `ratings`, `credentials`, `affiliations`, `guarantees` and the contact channels (`sms`, `whatsapp`, `messenger`, `instagram`, `messaging`).
 
 **5. Pick the variants** of the sections that come in more than one style:
 

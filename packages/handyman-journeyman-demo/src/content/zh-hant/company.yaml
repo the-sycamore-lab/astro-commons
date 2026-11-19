@@ -54,6 +54,12 @@ contact:
   phoneHref: tel:+14125550187
   sms: sms:+14125550187
   email: mike@kowalskirepair.example
+  whatsapp: "14125550187"
+  messenger: mike.home.repair
+  instagram: mike.home.repair
+  messaging:
+    - label: Telegram
+      url: https://t.me/mike_home_repair
   address:
     city: Pittsburgh
     region: PA
@@ -71,11 +77,28 @@ hours:
 credentials:
   license: "PA HIC #PA171234"
   insured: 已投保，一般責任險 $1M
+  bonded: true
+  certifications:
+    - EPA 含鉛安全認證企業
+    - 認證居家無障礙改造專家（CAPS）
 
-stats:
-  rating: 4.9
-  reviewCount: 212
-  reviewSource: Google
+ratings:
+  - platform: Google
+    score: 4.9
+    count: 212
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.8
+    count: 64
+    url: https://www.yelp.com/
+  - platform: Nextdoor
+    score: 5
+    count: 38
+    url: https://nextdoor.com/
+
+affiliations:
+  - BBB 認證企業
+  - Allegheny 修繕師傅公會會員
 
 guarantees:
   - title: 先報價再動工

@@ -12,10 +12,21 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const rating = company.ratings[0];
+export const score = rating?.score.toLocaleString("zh-hant");
+export const count = rating?.count?.toLocaleString("zh-hant");
+export const hasSummary = score !== undefined && count !== undefined;
 
 <ReviewsLayout
   title="客戶評價"
-  description={`${company.stats.reviewCount.toLocaleString("zh-hant")} 則評價，平均 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。`}
-  intro={`${company.stats.reviewCount.toLocaleString("zh-hant")} 則評價，平均 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。以下是最近幾則，原文照登。`}
+  description={
+    hasSummary
+      ? `${count} 則評價，平均 ${score} 顆星。`
+      : "客戶對我工作的評價。"
+  }
+  intro={
+    (hasSummary ? `${count} 則評價，平均 ${score} 顆星。` : "") +
+    "以下是最近幾則，原文照登。"
+  }
   sectionTitle="最新評價"
 />

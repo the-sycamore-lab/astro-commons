@@ -2,6 +2,7 @@
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-journeyman/server";
 import {
   AreasListSection,
+  CredentialsSection,
   FaqSection,
   NotOfferedSection,
   OwnerSection,
@@ -27,6 +28,7 @@ const props = unpackPageLayoutProps(Astro.props);
 
 <Layout>
   <HeroSection />
+  <CredentialsSection />
   <ServicesSection
     featuredOnly
     title={props.servicesTitle}

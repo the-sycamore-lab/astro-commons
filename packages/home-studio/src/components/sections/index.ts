@@ -1,5 +1,6 @@
 export { default as AppointmentSection } from "./appointment-section.astro";
 export { default as ClientsSection } from "./clients-section.astro";
+export { default as CredentialsSection } from "./credentials-section.astro";
 export { default as EnquirySection } from "./enquiry-section.astro";
 export { default as FaqSection } from "./faq-section.astro";
 export { default as GuideArticleSection } from "./guide-article-section.astro";

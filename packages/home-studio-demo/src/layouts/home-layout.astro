@@ -2,6 +2,7 @@
 import type { PageLayoutProps } from "@sycamore-lab/astro-home-studio/server";
 import {
   ClientsSection,
+  CredentialsSection,
   FaqSection,
   GuidesSection,
   ProcessSection,
@@ -24,6 +25,7 @@ const props = unpackPageLayoutProps(Astro.props);
 <Layout>
   <HeroSection />
   <ClientsSection />
+  <CredentialsSection />
   <ServicesSection
     featuredOnly
     seeAll

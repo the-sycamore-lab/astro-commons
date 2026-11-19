@@ -1,44 +1,44 @@
 ---
 /**
  * Stats variant: the company's figures as one ruled band of large numbers,
- * with the license, insurance and affiliations in a line beneath. The default,
- * under a booking hero. Renders nothing when company.yaml has no figures or
- * credentials.
+ * then a row per review platform (score, stars, count, a link to check it)
+ * and a ruled board of credentials: license, insurance, bond, certifications,
+ * affiliations and guarantees. The default, under a booking hero, and on the
+ * pages where a visitor decides (services, contact). Renders nothing when
+ * company.yaml has no figures, ratings or credentials.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { Icon } from "../ui";
+import { getText } from "../../content/server";
+import { Icon, Stars } from "../ui";
+import { getCompanyCredentials } from "./get-company-credentials";
 import { getCompanyFigures } from "./get-company-figures";
 
 const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
 const text = await getText(locale);
 const figures = await getCompanyFigures(locale);
-const credentials = [
-  company.credentials?.license,
-  company.credentials?.insured,
-  ...(company.affiliations ?? []),
-].filter(Boolean);
+const { ratings, facts, lists } = await getCompanyCredentials(locale);
+const ratingCells = ratings.map((rating) => ({
+  ...rating,
+  rel: rating.href ? "noopener" : undefined,
+  /** A link to the profile when there is one, so the score can be checked. */
+  Element: (rating.href ? "a" : "div") as "a" | "div",
+}));
 const hasFigures = figures.length > 0;
-const hasCredentials = credentials.length > 0;
+const hasRatings = ratings.length > 0;
+const hasCredentials = facts.length > 0 || lists.length > 0;
+const hasAnything = hasFigures || hasRatings || hasCredentials;
 const columns =
   figures.length > 4
-    ? "grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
+    ? figures.length === 5
+      ? "grid-cols-2 md:grid-cols-3 xl:grid-cols-5"
+      : "grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
     : "grid-cols-2 lg:grid-cols-4";
+const ratingColumns =
+  ratings.length > 2 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2";
 ---
 
-{(hasFigures || hasCredentials) && (
+{hasAnything && (
   <section class="bg-base-100" aria-label={text.stats.label}>
-    <div class="wrap py-10 lg:py-12">
+    <div class="wrap flex flex-col gap-5 py-10 lg:py-12">
       {hasFigures && (
         <dl class:list={["board", columns]}>
           {figures.map((figure) => (
@@ -56,20 +56,76 @@ const columns =
           ))}
         </dl>
       )}
-      {hasCredentials && (
+      {hasRatings && (
         <ul
-          class:list={[
-            "flex flex-wrap gap-x-6 gap-y-2 text-sm text-base-content/80",
-            hasFigures && "mt-5",
-          ]}
+          class:list={["board", ratingColumns]}
+          aria-label={text.credentials.ratings}
         >
-          {credentials.map((credential) => (
-            <li class="flex items-center gap-2">
-              <Icon name="shield" size={16} class="text-secondary" />
-              {credential}
+          {ratingCells.map(({ Element, ...rating }) => (
+            <li class="bg-base-200">
+              <Element
+                href={rating.href}
+                rel={rating.rel}
+                class="flex h-full items-center gap-4 p-4 sm:p-5"
+              >
+                <span class="font-figure text-5xl">{rating.scoreLabel}</span>
+                <span class="flex min-w-0 flex-col gap-1">
+                  <Stars rating={rating.score} />
+                  <span class="flex flex-wrap items-baseline gap-x-2 text-sm">
+                    <span class="font-label text-base">{rating.platform}</span>
+                    {rating.countLabel && (
+                      <span class="text-base-content/75">
+                        {rating.countLabel}
+                      </span>
+                    )}
+                  </span>
+                </span>
+                {rating.href && (
+                  <Icon
+                    name="arrow"
+                    size={18}
+                    class="ml-auto shrink-0 text-secondary"
+                  />
+                )}
+              </Element>
             </li>
           ))}
         </ul>
+      )}
+      {hasCredentials && (
+        <dl
+          class="board text-sm sm:grid-cols-2 lg:grid-cols-3"
+          aria-label={text.credentials.label}
+        >
+          {facts.map((fact) => (
+            <div class="p-4 sm:p-5">
+              <dt class="flex items-center gap-2 font-label text-base-content/75">
+                <Icon name="shield" size={16} class="text-secondary" />
+                {fact.label}
+              </dt>
+              <dd class="mt-1 text-base font-medium">{fact.value}</dd>
+            </div>
+          ))}
+          {lists.map((list) => (
+            <div class="p-4 sm:p-5">
+              <dt class="font-label text-base-content/75">{list.label}</dt>
+              <dd class="mt-1">
+                <ul class="grid gap-1">
+                  {list.items.map((item) => (
+                    <li class="flex gap-2">
+                      <Icon
+                        name={list.icon}
+                        size={16}
+                        class="mt-0.5 shrink-0 text-secondary"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
       )}
     </div>
   </section>

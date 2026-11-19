@@ -4,15 +4,9 @@
  * band, each slightly askew, signed with the neighbor's name and
  * neighborhood. The default.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import {
-  collectionIds,
-  getText,
-  listReviews,
-  singletonEntryIds,
-} from "../../content/server";
+import { getLeadRating, getText, listReviews } from "../../content/server";
 import { SectionHeading, Stars } from "../ui";
 import type { ReviewsComponentProps } from "./reviews-component-props";
 
@@ -21,11 +15,6 @@ type Props = ReviewsComponentProps;
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
 const { title = text.reviews.notes.title, ...query } = Astro.props;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
 const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const reviews = (await listReviews(query, locale)).map((review) => ({
   ...review.data,
@@ -36,11 +25,12 @@ const reviews = (await listReviews(query, locale)).map((review) => ({
       month: "long",
       year: "numeric",
     }),
+    review.data.source,
   ]
     .filter(Boolean)
     .join(", "),
 }));
-const hasRating = company.stats?.rating != null;
+const hasRating = (await getLeadRating(locale)) != null;
 const intro = hasRating ? text.reviews.summary : undefined;
 const isReviewsPage = Astro.url.pathname.startsWith(reviewsHref);
 const hasReviews = reviews.length > 0;

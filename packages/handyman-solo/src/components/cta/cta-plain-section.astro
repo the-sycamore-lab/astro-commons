@@ -1,8 +1,9 @@
 ---
 /**
  * CTA variant: no box, just a closing line and the phone number set large,
- * for texting or calling. For pages that are already busy, or a theme with
- * louder headlines.
+ * for texting or calling, with a row of buttons for the other channels
+ * contact sets. For pages that are already busy, or a theme with louder
+ * headlines.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -11,7 +12,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { AvailabilityNote } from "../ui";
+import { AvailabilityNote, ContactLinks } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -45,6 +46,7 @@ const reachLine = hasText ? text.cta.plain.textOrCall : text.cta.plain.call;
       >
         {contact.phone}
       </a>
+      <ContactLinks class="mt-8" exclude={["text", "call"]} />
       <AvailabilityNote class="mt-10" />
     </div>
   </div>

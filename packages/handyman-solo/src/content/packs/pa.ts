@@ -11,6 +11,8 @@ export async function pa(locale: string): Promise<LocalePack> {
     name,
     city,
     phone,
+    years,
+    founded,
     rating,
     reviewCount,
     reviewSource,
@@ -72,6 +74,11 @@ export async function pa(locale: string): Promise<LocalePack> {
       intro:
         "ਕੋਈ ਸਬ-ਕੰਟਰੈਕਟਰ ਨਹੀਂ, ਅਤੇ ਕੋਈ ਅਜਿਹਾ ਬੰਦਾ ਨਹੀਂ ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਮਿਲੇ ਨਾ ਹੋਵੋ। ਮੇਰੇ ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਇਹ ਸਭ ਜਾਂਚ ਸਕਦੇ ਹੋ।",
       bonded: "ਬਾਂਡਡ",
+      ratingCount: "{platform} ਉੱਤੇ {count} ਸਮੀਖਿਆਵਾਂ",
+      ratingOn: "{platform} ਉੱਤੇ",
+      years: years ? `${founded} ਤੋਂ ਕਾਰੋਬਾਰ ਵਿੱਚ, ${years} ਸਾਲ` : "",
+      memberOf: "ਮੈਂਬਰ",
+      promises: "ਹਰ ਕੰਮ ਉੱਤੇ ਵਾਅਦਾ",
     },
     promises: {
       title: "ਹਰ ਕੰਮ ’ਤੇ ਮੇਰਾ ਵਾਅਦਾ",
@@ -187,6 +194,20 @@ export async function pa(locale: string): Promise<LocalePack> {
       mapTitle: `${name} ਤੱਕ ਦਾ ਨਕਸ਼ਾ`,
       formTitle: "ਲਿਖ ਕੇ ਦੱਸਣਾ ਪਸੰਦ ਹੈ?",
       formIntro: "ਇਹ ਭਰੋ, ਮੇਰੇ ਵੱਲੋਂ ਮੈਸੇਜ ਜਾਂ ਕਾਲ ਆ ਜਾਵੇਗੀ।",
+      messageTitle: "ਐਪ",
+      messageBody:
+        "ਜੇ ਤੁਸੀਂ ਕੋਈ ਐਪ ਵਰਤਣਾ ਪਸੰਦ ਕਰੋ, ਤਾਂ ਉੱਥੇ ਵੀ ਕੰਮਾਂ ਦੇ ਵਿਚਕਾਰ ਜਵਾਬ ਆ ਜਾਵੇਗਾ।",
+    },
+    contactLinks: {
+      call: "ਕਾਲ ਕਰੋ",
+      text: "ਮੈਸੇਜ ਕਰੋ",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "ਈਮੇਲ",
+      whatsappMessage: firstName
+        ? `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${firstName} ਜੀ, ਮੈਨੂੰ ਤੁਹਾਡੀ ਵੈੱਬਸਾਈਟ ਮਿਲੀ ਅਤੇ ਮੇਰਾ ਇੱਕ ਸਵਾਲ ਹੈ।`
+        : "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ, ਮੈਨੂੰ ਤੁਹਾਡੀ ਵੈੱਬਸਾਈਟ ਮਿਲੀ ਅਤੇ ਮੇਰਾ ਇੱਕ ਸਵਾਲ ਹੈ।",
     },
     faq: {
       title: "ਕੁਝ ਸਿੱਧੇ-ਸਾਦੇ ਜਵਾਬ",

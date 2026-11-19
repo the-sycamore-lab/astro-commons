@@ -4,7 +4,7 @@
  * a sentence on what happens next. For visitors who need to choose.
  */
 import { getText } from "../../content/server";
-import { BookButton, EnquireButton } from "../ui";
+import { BookButton, ContactLinks, EnquireButton } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -32,5 +32,6 @@ const { title = text.cta.split.title, intro } = Astro.props;
         <BookButton class="mt-auto self-start btn-outline" />
       </div>
     </div>
+    <ContactLinks class="mt-8" title={text.contactLinks.title} />
   </div>
 </section>

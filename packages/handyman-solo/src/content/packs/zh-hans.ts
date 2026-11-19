@@ -10,6 +10,8 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     name,
     city,
     phone,
+    years,
+    founded,
     rating,
     reviewCount,
     reviewSource,
@@ -71,6 +73,11 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       intro:
         "不转包，也不会派您没见过的人来。我上门之前，您可以先核实这些信息。",
       bonded: "已办理履约担保",
+      ratingCount: "{platform} 上 {count} 条评价",
+      ratingOn: "来自 {platform}",
+      years: years ? `${founded} 年开业，已经 ${years} 年` : "",
+      memberOf: "所属协会",
+      promises: "每份工作的承诺",
     },
     promises: {
       title: "每个活，我都这样承诺",
@@ -182,6 +189,19 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       mapTitle: `${name} 位置地图`,
       formTitle: "更想写下来？",
       formIntro: "填好这张表，我会用短信或电话回复您。",
+      messageTitle: "消息",
+      messageBody: "如果您更习惯用聊天软件，我在工作间隙也会回复。",
+    },
+    contactLinks: {
+      call: "打电话",
+      text: "发短信",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "电子邮件",
+      whatsappMessage: firstName
+        ? `${firstName}您好，我在您的网站上看到您，想咨询一下。`
+        : "您好，我在您的网站上看到您，想咨询一下。",
     },
     faq: {
       title: "几个实在的回答",

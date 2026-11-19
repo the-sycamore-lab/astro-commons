@@ -6,10 +6,11 @@ A site built with it is a small project that fills in the company's details in Y
 
 ## What it covers
 
-- **Lead capture.** Click-to-call and text buttons, a numbered job ticket emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, how far out the calendar is booked, and an embedded map.
+- **Calls to action.** The phone leads, with a numbered job ticket emailed through [Web3Forms](https://web3forms.com) (or the visitor's email app without a key) beside it. Every other channel the company sets follows as its own button: text, WhatsApp with a prefilled message, Messenger, Instagram, any other messaging platform, and email. Plus "Book online" buttons, how far out the calendar is booked, and an embedded map.
 - **Prices.** A rate card (hourly rate, minimum charge, trip fee and the fine print), and a flat rate with a note on what it covers for each service.
 - **Past works.** Finished jobs as closed work orders, one Markdown file each in `works/`: photos (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written job cards, the summary filled in on ruled lines, for jobs with no media. `WorksSection` shows them as tickets on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` tells each job's story on `/works`.
-- **Trust.** The owner's portrait, story and credentials, a license stamp, short punch-list reviews, plain-words terms, and a list of the jobs the business turns down with who to call instead.
+- **Credentials.** A credentials sheet on the home, services and contact pages: the score, stars and review count on each review platform with a link to check it, the license, insurance, bond, years in business, certifications, affiliations and guarantees, under a license stamp.
+- **Trust.** The owner's portrait, story and credentials, short punch-list reviews with their author, stars, source and date, plain-words terms, and a list of the jobs the business turns down with who to call instead.
 - **Offers.** Specials as claim tickets, with a promo bar.
 - **Branding.** Two themes, each with light and dark mode, and six slots of swappable section variants.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data with the founder, and a sitemap.
@@ -63,6 +64,35 @@ The integration registers IBM Plex Sans (`--font-brand`, headlines and copy, wit
 What this library adds to a usual company file, all optional:
 
 ```yaml
+contact:
+  phone: (412) 555-0187
+  phoneHref: tel:+14125550187
+  email: mike@kowalskirepair.example
+  sms: sms:+14125550187 # each of these adds a button
+  whatsapp: "14125550187"
+  messenger: mike.home.repair
+  instagram: mike.home.repair
+  messaging:
+    - label: Telegram
+      url: https://t.me/mike_home_repair
+ratings: # the first one leads: the hero, review headings and structured data use it
+  - platform: Google
+    score: 4.9
+    count: 212
+    url: https://g.page/…
+  - platform: Yelp
+    score: 4.8
+    count: 64
+credentials:
+  license: "PA HIC #PA171234"
+  insured: Insured, $1M general liability
+  bonded: true
+  certifications: [EPA Lead-Safe Certified Firm]
+founded: 2012
+affiliations: [BBB Accredited Business]
+guarantees:
+  - title: One year on my work
+    body: If something I fixed fails within a year, I come back and fix it free.
 owner:
   name: Dan Miller
   title: Owner, and the one who shows up
@@ -113,9 +143,9 @@ export const {
 | `HeroSection`     | `HeroTicketSection` (default): headline and rates on grid paper beside the job ticket. `HeroRateCardSection`: headline and owner beside a stamped rate card |
 | `ServicesSection` | `ServicesRateCardSection` (default): a price list by category with dotted leaders. `ServicesTagsSection`: a punched hang tag per job                        |
 | `ReviewsSection`  | `ReviewsPunchListSection` (default): checked lines on a signed-off punch list. `ReviewsIndexCardsSection`: ruled index cards                                |
-| `CtaSection`      | `CtaStampSection` (default): the phone number stamped across a band. `CtaTearOffSection`: a flyer with tear-off phone tabs                                  |
+| `CtaSection`      | `CtaStampSection` (default): the phone number stamped across a band, the other channels beside it. `CtaTearOffSection`: a flyer with tear-off phone tabs    |
 
-Sections with one style: `PageHeader`, `OwnerSection`, `RatesSection`, `NotOfferedSection`, `ProcessSection`, `GuaranteesSection`, `AreasListSection`, `ZipCodesSection`, `CouponsSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `AboutUsSection` (with `AboutUsSectionHeader`), `ProseSection` and `MessageSection`. The UI folder adds `Stamp`, `RateList`, `WorkMedia` and the `TicketForm`.
+Sections with one style: `PageHeader`, `CredentialsSection`, `OwnerSection`, `RatesSection`, `NotOfferedSection`, `ProcessSection`, `GuaranteesSection`, `AreasListSection`, `ZipCodesSection`, `CouponsSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `AboutUsSection` (with `AboutUsSectionHeader`), `ProseSection` and `MessageSection`. The UI folder adds `Stamp`, `RateList`, `WorkMedia`, `ContactLinks` (a button per contact channel, with `lead` and `exclude` props) and the `TicketForm`.
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
@@ -149,6 +179,7 @@ type Props = BaseLayoutProps;
 ---
 // src/pages/index.astro
 import {
+  CredentialsSection,
   FaqSection,
   OwnerSection,
   RatesSection,
@@ -165,6 +196,7 @@ import Layout from "../layouts/layout.astro";
 
 <Layout title="Miller Home Repair">
   <HeroSection />
+  <CredentialsSection />
   <ServicesSection />
   <RatesSection />
   <ReviewsSection />

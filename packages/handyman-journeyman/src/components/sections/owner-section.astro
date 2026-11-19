@@ -29,6 +29,10 @@ const { title = owner?.name } = Astro.props;
 const portraitAlt = owner && `${text.owner.portrait} ${owner.name}`;
 const credentials = owner?.credentials ?? [];
 const hasCredentials = credentials.length > 0;
+const hasStamp = !!(
+  company.credentials?.license ?? company.credentials?.insured
+);
+const showCredentials = hasCredentials || hasStamp;
 ---
 
 {owner && (
@@ -48,27 +52,29 @@ const hasCredentials = credentials.length > 0;
             {owner.bio}
           </p>
         )}
-        <div class="mt-8 flex flex-col gap-8 border-t-2 border-base-content pt-6 sm:flex-row sm:items-start sm:justify-between">
-          {hasCredentials && (
-            <div>
-              <h3 class="field-label">{text.owner.credentials}</h3>
-              <ul class="mt-3 space-y-2">
-                {credentials.map((credential) => (
-                  <li class="flex gap-3">
-                    <span
-                      class="mt-1 grid size-5 shrink-0 place-items-center border-2 border-base-content text-primary"
-                      aria-hidden="true"
-                    >
-                      <Icon name="check" size={14} />
-                    </span>
-                    {credential}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <Stamp class="shrink-0 self-start sm:mt-4 sm:mr-4" />
-        </div>
+        {showCredentials && (
+          <div class="mt-8 flex flex-col gap-8 border-t-2 border-base-content pt-6 sm:flex-row sm:items-start sm:justify-between">
+            {hasCredentials && (
+              <div>
+                <h3 class="field-label">{text.owner.credentials}</h3>
+                <ul class="mt-3 space-y-2">
+                  {credentials.map((credential) => (
+                    <li class="flex gap-3">
+                      <span
+                        class="mt-1 grid size-5 shrink-0 place-items-center border-2 border-base-content text-primary"
+                        aria-hidden="true"
+                      >
+                        <Icon name="check" size={14} />
+                      </span>
+                      {credential}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <Stamp class="shrink-0 self-start sm:mt-4 sm:mr-4" />
+          </div>
+        )}
       </div>
     </div>
   </section>

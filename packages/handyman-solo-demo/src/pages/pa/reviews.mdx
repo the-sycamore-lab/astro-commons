@@ -12,10 +12,11 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const rating = company.ratings[0];
 
 <ReviewsLayout
   title="ਸਮੀਖਿਆਵਾਂ"
-  description={`${company.stats.reviewCount.toLocaleString("pa")} ਸਮੀਖਿਆਵਾਂ ਦੀ ਔਸਤ ${company.stats.rating.toLocaleString("pa")} ਸਟਾਰ।`}
-  intro={`${company.stats.reviewCount.toLocaleString("pa")} ਸਮੀਖਿਆਵਾਂ ਦੀ ਔਸਤ ${company.stats.rating.toLocaleString("pa")} ਸਟਾਰ। ਇਹ ਰਹੀਆਂ ਸਾਰੀਆਂ, ਸਭ ਤੋਂ ਨਵੀਆਂ ਪਹਿਲਾਂ ਅਤੇ ਬਿਨਾਂ ਕਿਸੇ ਬਦਲਾਅ ਦੇ।`}
+  description={`${rating.count.toLocaleString("pa")} ਸਮੀਖਿਆਵਾਂ ਦੀ ਔਸਤ ${rating.score.toLocaleString("pa")} ਸਟਾਰ।`}
+  intro={`${rating.count.toLocaleString("pa")} ਸਮੀਖਿਆਵਾਂ ਦੀ ਔਸਤ ${rating.score.toLocaleString("pa")} ਸਟਾਰ। ਇਹ ਰਹੀਆਂ ਸਾਰੀਆਂ, ਸਭ ਤੋਂ ਨਵੀਆਂ ਪਹਿਲਾਂ ਅਤੇ ਬਿਨਾਂ ਕਿਸੇ ਬਦਲਾਅ ਦੇ।`}
   sectionTitle="ਲੋਕਾਂ ਨੇ ਕੀ ਲਿਖਿਆ"
 />

@@ -28,14 +28,10 @@ const { title = text.hero.ticket.title, intro = text.hero.ticket.intro } =
   Astro.props;
 const rates = await listRates(locale);
 const hasRates = rates.length > 0;
-const { rating, reviewCount, reviewSource } = company.stats ?? {};
+const leadRating = company.ratings.at(0);
 const ratingLine =
-  rating != null &&
-  [
-    text.ratedValue,
-    reviewSource && text.onSource,
-    reviewCount && text.fromReviews,
-  ]
+  leadRating &&
+  [text.ratedValue, text.onSource, leadRating.count != null && text.fromReviews]
     .filter(Boolean)
     .join(" ");
 const ticketHref = "#hero-request";
@@ -68,7 +64,7 @@ const ticketHref = "#hero-request";
         <Stamp />
         {ratingLine && (
           <p class="flex flex-wrap items-center gap-2 text-sm">
-            <Stars rating={rating} />
+            <Stars rating={leadRating.score} />
             <span>{ratingLine}</span>
           </p>
         )}

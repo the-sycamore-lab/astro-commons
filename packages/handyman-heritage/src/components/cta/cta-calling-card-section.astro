@@ -1,7 +1,8 @@
 ---
 /**
  * CTA variant: the firm's calling card, as if handed over at the door:
- * seal, name, phone, address and email on a small ruled card.
+ * seal, name, phone, address and email on a small ruled card, with a
+ * button for each way to reach the firm under it, calling first.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -11,7 +12,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { BookButton, CallButton, Seal } from "../ui";
+import { BookButton, ContactLinks, Seal } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -57,8 +58,8 @@ const emailHref = `mailto:${company.contact.email}`;
         </a>
       </div>
     </div>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <CallButton class="btn-primary" label={text.callPhone} />
+    <div class="mt-8 flex flex-col items-center gap-3">
+      <ContactLinks class="justify-center" exclude={["email"]} />
       <BookButton />
     </div>
   </div>

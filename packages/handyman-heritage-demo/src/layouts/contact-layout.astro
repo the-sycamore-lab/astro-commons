@@ -2,6 +2,7 @@
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-heritage/server";
 import {
   ContactSection,
+  CredentialsSection,
   getText,
   PageHeader,
   unpackPageLayoutProps,
@@ -27,4 +28,5 @@ const text = await getText(locale);
     crumbs={[{ label: text.nav.links.contact }]}
   />
   <ContactSection />
+  <CredentialsSection />
 </Layout>

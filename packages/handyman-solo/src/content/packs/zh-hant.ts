@@ -10,6 +10,8 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     name,
     city,
     phone,
+    years,
+    founded,
     rating,
     reviewCount,
     reviewSource,
@@ -71,6 +73,11 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       intro:
         "不轉包，也不會派您沒見過的人來。我上門之前，您可以先查證這些資料。",
       bonded: "已投保履約保證",
+      ratingCount: "{platform} 上 {count} 則評價",
+      ratingOn: "來自 {platform}",
+      years: years ? `${founded} 年開業，已經 ${years} 年` : "",
+      memberOf: "所屬協會",
+      promises: "每份工作的承諾",
     },
     promises: {
       title: "每件工作，我都這樣承諾",
@@ -182,6 +189,19 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       mapTitle: `${name} 位置地圖`,
       formTitle: "比較想用寫的？",
       formIntro: "填好這張表，我會用簡訊或電話回覆您。",
+      messageTitle: "訊息",
+      messageBody: "如果您比較習慣用通訊軟體，我在工作空檔也會回覆。",
+    },
+    contactLinks: {
+      call: "打電話",
+      text: "傳簡訊",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "電子郵件",
+      whatsappMessage: firstName
+        ? `${firstName}您好，我在您的網站上看到您，想請教一下。`
+        : "您好，我在您的網站上看到您，想請教一下。",
     },
     faq: {
       title: "幾個老實的回答",

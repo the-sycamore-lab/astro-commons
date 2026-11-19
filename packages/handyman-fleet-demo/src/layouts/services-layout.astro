@@ -9,7 +9,7 @@ import {
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-handyman-fleet/server";
 
-import { CtaSection, ServicesSection } from "../config";
+import { CtaSection, ServicesSection, StatsSection } from "../config";
 import Layout from "./layout.astro";
 
 type Props = PageLayoutProps<{
@@ -30,6 +30,7 @@ const text = await getText(locale);
     crumbs={[{ label: text.nav.links.services }]}
   />
   <ServicesSection title={props.sectionTitle} />
+  <StatsSection />
   <CommercialSection />
   <ProcessSection />
   <FinancingSection />

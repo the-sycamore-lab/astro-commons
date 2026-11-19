@@ -12,7 +12,8 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
     collectionIds.company,
     singletonEntryIds.company,
   );
-  const { rating, reviewCount, reviewSource } = company.stats ?? {};
+  // The lead rating, as getLeadRating in ../queries reads it.
+  const leadRating = company.ratings[0];
   const { owner } = company;
   return {
     name: company.name,
@@ -22,9 +23,9 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
       ? (new Date().getFullYear() - company.founded).toString()
       : "",
     founded: company.founded?.toString() ?? "",
-    rating: rating?.toLocaleString(locale) ?? "",
-    reviewCount: reviewCount?.toLocaleString(locale) ?? "",
-    reviewSource: reviewSource ?? "",
+    rating: leadRating?.score.toLocaleString(locale) ?? "",
+    reviewCount: leadRating?.count?.toLocaleString(locale) ?? "",
+    reviewSource: leadRating?.platform ?? "",
     ownerName: owner?.name ?? "",
     firstName: owner ? (owner.firstName ?? owner.name.split(" ")[0]) : "",
   };
@@ -36,8 +37,10 @@ export interface CompanyFacts {
   phone: string;
   years: string;
   founded: string;
+  /** The lead rating's score: the first of company.yaml's `ratings`. */
   rating: string;
   reviewCount: string;
+  /** The lead rating's platform, e.g. "Google". */
   reviewSource: string;
   ownerName: string;
   /** What the site calls the owner, e.g. "Dana". */
