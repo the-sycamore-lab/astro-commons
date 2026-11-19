@@ -22,6 +22,7 @@ export const textSchema = z.object({
       faq: key(),
       contact: key(),
       home: key(),
+      works: key(),
     }),
     main: key(),
     footer: key(),
@@ -127,6 +128,17 @@ export const textSchema = z.object({
       priceStartingAt: key(),
       offeredFor: key(),
     }),
+  }),
+  works: group({
+    title: key(),
+    intro: key(),
+    seeAll: key(),
+    readStory: key(),
+    /** WorksSection's title on a service page. */
+    serviceTitle: key(),
+    /** WorksSection's title on an area page. */
+    areaTitle: key(),
+    play: key(),
   }),
   commercial: group({
     accounts: key(),

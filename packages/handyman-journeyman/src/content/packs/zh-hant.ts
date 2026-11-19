@@ -27,6 +27,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         faq: "常見問題",
         contact: "聯絡",
         home: "首頁",
+        works: "完工實例",
       },
       main: "主選單",
       footer: "頁尾",
@@ -97,6 +98,15 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         book: "為這項工作填單",
         photoBrief: "施工前後",
       },
+    },
+    works: {
+      title: "完工工單",
+      intro: "我最近完成的幾張工單，附當天拍的照片。",
+      seeAll: "查看我所有的完工實例",
+      readStory: "查看完整工單",
+      serviceTitle: "我做過的類似工作",
+      areaTitle: "我在附近做過的工作",
+      play: "播放影片",
     },
     reviews: {
       leave: "給我留個評價",

@@ -18,6 +18,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         contact: "联系我们",
         book: "预约通话",
         home: "首页",
+        works: "作品",
       },
       main: "主导航",
       footer: "页脚",
@@ -32,6 +33,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     switchToDark: "切换到深色模式",
     switchToLight: "切换到浅色模式",
     readMore: "了解更多",
+    photoPlaceholder: "截图：",
     hero: {
       title: "帮助小企业成长的网站和工具。",
       intro: city
@@ -78,6 +80,15 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         askBody: "这是我们为客户提供的{service}服务的一部分。",
         askBodyNoService: "我们每周都在为客户做这件事。告诉我们您需要什么。",
       },
+    },
+    works: {
+      title: "精选作品",
+      intro:
+        "我们最近为本地商家完成的几个项目：他们需要什么、我们做了什么，以及最后的效果。",
+      seeAll: "全部项目",
+      readStory: "阅读项目详情",
+      serviceTitle: "类似的项目",
+      play: "播放视频",
     },
     process: {
       title: "我们的工作方式",

@@ -18,6 +18,7 @@ export async function en(locale: string): Promise<LocalePack> {
         contact: "Contact",
         book: "Book a call",
         home: "Home",
+        works: "Work",
       },
       main: "Main",
       footer: "Footer",
@@ -32,6 +33,7 @@ export async function en(locale: string): Promise<LocalePack> {
     switchToDark: "Switch to dark mode",
     switchToLight: "Switch to light mode",
     readMore: "Read more",
+    photoPlaceholder: "Screenshot:",
     hero: {
       title: "Websites and tools that help small businesses grow.",
       intro: city
@@ -80,6 +82,15 @@ export async function en(locale: string): Promise<LocalePack> {
         askBodyNoService:
           "We do this for our clients every week. Tell us what you need.",
       },
+    },
+    works: {
+      title: "Selected work",
+      intro:
+        "A few recent projects for local businesses: what they needed, what we built, and how it turned out.",
+      seeAll: "All projects",
+      readStory: "Read the project",
+      serviceTitle: "Projects like this",
+      play: "Play video",
     },
     process: {
       title: "How we work",

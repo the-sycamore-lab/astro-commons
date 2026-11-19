@@ -8,6 +8,7 @@ A site built with it is a small project that fills in the company's details in Y
 
 - **Lead capture.** Click-to-call buttons, a quote request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, a text-us link and an embedded map.
 - **The family.** A timeline of the generations that ran the firm, a workmanship guarantee signed by the current owners, the seal with the founding year, and team bios.
+- **Past works.** The family's job book: one Markdown file per finished job in `works/`, with photos mounted like plates (before/after pairs included), self-hosted or embedded videos that load nothing until played, and jobs with no photos written on a ruled ledger page. `WorksSection` shows them as framed cards on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` tells each job's story on `/works`.
 - **Trust.** Reviews, license, insurance and bond, ratings and memberships.
 - **Offers.** Specials as tear-off tickets, with a promo bar.
 - **Branding.** Two themes, each with light and dark mode, and six slots of swappable section variants. Zilla Slab for headlines and Source Sans 3 for text, loaded by the integration.
@@ -57,7 +58,7 @@ export { collections } from "@sycamore-lab/astro-handyman-heritage/content";
 
 Each file defines daisyUI's `light` and `dark` themes. The fonts are the same in both: a theme changes colors only.
 
-**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/` and per past job in `works/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
 
 `company.yaml` takes a `story` for the family behind the firm, which `TimelineSection`, `HeroSealSection` and `GuaranteeSection` show. Leave it out and they leave the family out:
 
@@ -169,9 +170,9 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-heritage/server`: `PageHeader`, `CredentialsSection`, `TimelineSection`, `GuaranteeSection`, `TeamSection`, `CouponsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection` (with `AboutUsSectionHeader`, opening on a drop capital), `ProseSection` and `MessageSection`. `PromoBar` goes above the header. The `Seal` and `Ornament` UI blocks are there for a client's own components.
+Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-heritage/server`: `PageHeader`, `CredentialsSection`, `TimelineSection`, `GuaranteeSection`, `WorksSection`, `WorksListSection`, `TeamSection`, `CouponsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection` (with `AboutUsSectionHeader`, opening on a drop capital), `ProseSection` and `MessageSection`. `PromoBar` goes above the header. The `Seal` and `Ornament` UI blocks are there for a client's own components.
 
-The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
 
 ## Quote request emails
 

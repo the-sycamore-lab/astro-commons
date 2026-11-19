@@ -20,6 +20,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         services: "服务项目",
+        works: "施工案例",
         specials: "优惠活动",
         serviceAreas: "服务区域",
         reviews: "客户评价",
@@ -124,6 +125,15 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       intro: "来电时请说明优惠内容。每次上门限用一项。",
       expires: "有效期至",
       claim: "来电领取优惠",
+    },
+    works: {
+      title: "我们的施工记录",
+      intro: "从我们家的施工簿里挑出的几件活，附当天拍的照片。",
+      seeAll: "翻阅全部施工记录",
+      readStory: "阅读施工经过",
+      serviceTitle: "类似的施工案例",
+      areaTitle: "附近的施工案例",
+      play: "播放视频",
     },
     cta: {
       signboard: {

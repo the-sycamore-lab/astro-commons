@@ -29,6 +29,7 @@ export async function en(locale: string): Promise<LocalePack> {
         faq: "FAQ",
         contact: "Contact",
         home: "Home",
+        works: "Our work",
       },
       main: "Main",
       footer: "Footer",
@@ -149,6 +150,16 @@ export async function en(locale: string): Promise<LocalePack> {
         photoBrief: "in progress",
       },
       categoriesTitle: "Our services",
+    },
+    works: {
+      title: "Recent jobs",
+      intro:
+        "A few of the jobs we’ve finished lately, with photos from the day.",
+      seeAll: "See all our work",
+      readStory: "Read how it went",
+      serviceTitle: "Jobs like this one",
+      areaTitle: "Recent jobs nearby",
+      play: "Play video",
     },
     staff: "licensed technicians",
     areas: {

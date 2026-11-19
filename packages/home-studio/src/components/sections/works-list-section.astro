@@ -1,0 +1,78 @@
+---
+/**
+ * The works page: every project in src/content/works/, numbered, with all its
+ * screenshots and videos and the story of the project. A project with no
+ * media reads as a written card. Each project is anchored by its id. Renders
+ * nothing when there are no projects.
+ */
+import { render } from "astro:content";
+
+import { listWorks } from "../../content/server";
+import { Icon, WorkMedia } from "../ui";
+import WorkMeta from "./work-meta.astro";
+import { getWorkViews } from "./work-views";
+
+const locale = Astro.currentLocale!;
+const works = await Promise.all(
+  (await getWorkViews(await listWorks({}, locale), locale)).map(
+    async (work, index) => ({
+      ...work,
+      number: String(index + 1).padStart(2, "0"),
+      Content: (await render(work.entry)).Content,
+      hasBody: Boolean(work.entry.body?.trim()),
+      hasMedia: work.media.length > 0,
+      mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "",
+    }),
+  ),
+);
+const hasWorks = works.length > 0;
+---
+
+{hasWorks && (
+  <section class="wrap pb-24">
+    <ol class="space-y-24 sm:space-y-32">
+      {works.map((work) => (
+        <li
+          id={work.slug}
+          class="grid scroll-mt-8 gap-8 border-t hairline pt-8 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16"
+        >
+          <div class="flex flex-wrap items-baseline gap-x-5 gap-y-3 lg:flex-col">
+            <span class="label-mono text-base-content/50">{work.number}</span>
+            <WorkMeta work={work} class="lg:flex-col" />
+          </div>
+          <article class="min-w-0">
+            <h2 class="max-w-3xl font-display text-4xl sm:text-5xl">
+              {work.title}
+            </h2>
+            {work.hasMedia ? (
+              <>
+                <p class="mt-5 max-w-2xl text-lg text-base-content/70">
+                  {work.summary}
+                </p>
+                <div
+                  class:list={["mt-10 grid gap-x-6 gap-y-8", work.mediaGrid]}
+                >
+                  {work.media.map((item) => (
+                    <WorkMedia item={item} />
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div class="mt-8 rounded-box border hairline bg-base-200 p-7 sm:p-12">
+                <Icon name={work.icon} size={28} />
+                <p class="mt-8 max-w-2xl font-display text-2xl sm:text-3xl">
+                  {work.summary}
+                </p>
+              </div>
+            )}
+            {work.hasBody && (
+              <div class="prose-studio mt-10 max-w-2xl text-lg">
+                <work.Content />
+              </div>
+            )}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

@@ -12,3 +12,4 @@ export { default as Signature } from "./signature.astro";
 export { default as Stars } from "./stars.astro";
 export { default as TextButton } from "./text-button.astro";
 export { default as ThemeToggle } from "./theme-toggle.astro";
+export { default as WorkMedia } from "./work-media.astro";

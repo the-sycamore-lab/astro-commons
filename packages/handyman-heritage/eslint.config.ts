@@ -22,6 +22,8 @@ export default defineConfig([
           whitelist: [
             "certificate",
             "hero-seal",
+            "ledger-page",
+            "ledger-sheet",
             "mobile-nav",
             "mode-icon-moon",
             "mode-icon-sun",
@@ -32,6 +34,7 @@ export default defineConfig([
             "story",
             "theme-toggle",
             "timeline-line",
+            "work-meta",
           ],
         },
       ],

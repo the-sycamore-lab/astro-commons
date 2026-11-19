@@ -1,0 +1,36 @@
+---
+/** A project's date and service, as small mono labels, each left out when unset. */
+import type { WorkView } from "./work-views";
+
+interface Props {
+  work: WorkView;
+  class?: string;
+}
+const { work, class: className = "" } = Astro.props;
+const hasMeta = Boolean(work.dateLabel || work.service);
+---
+
+{hasMeta && (
+  <ul
+    class:list={[
+      "flex flex-wrap gap-x-5 gap-y-1.5 label-mono text-base-content/55",
+      className,
+    ]}
+  >
+    {work.dateLabel && (
+      <li>
+        <time datetime={work.dateTime}>{work.dateLabel}</time>
+      </li>
+    )}
+    {work.service && (
+      <li>
+        <a
+          href={work.service.href}
+          class="link text-base-content link-hover underline-offset-4"
+        >
+          {work.service.title}
+        </a>
+      </li>
+    )}
+  </ul>
+)}

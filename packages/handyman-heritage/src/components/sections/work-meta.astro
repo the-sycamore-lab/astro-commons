@@ -1,0 +1,57 @@
+---
+/** A job's date, service and area in small caps, divided by lozenges, each left out when unset. */
+import type { WorkView } from "./work-views";
+
+interface Props {
+  work: WorkView;
+  class?: string;
+}
+const { work, class: className = "" } = Astro.props;
+const hasMeta = Boolean(work.dateLabel || work.service || work.area);
+---
+
+{hasMeta && (
+  <ul
+    class:list={[
+      "work-meta flex flex-wrap items-center gap-x-3 gap-y-1 smallcaps text-base-content/75",
+      className,
+    ]}
+  >
+    {work.dateLabel && (
+      <li>
+        <time datetime={work.dateTime}>{work.dateLabel}</time>
+      </li>
+    )}
+    {work.service && (
+      <li>
+        <a
+          href={work.service.href}
+          class="text-primary underline-offset-4 hover:underline"
+        >
+          {work.service.title}
+        </a>
+      </li>
+    )}
+    {work.area && (
+      <li>
+        <a href={work.area.href} class="underline-offset-4 hover:underline">
+          {work.area.name}
+        </a>
+      </li>
+    )}
+  </ul>
+)}
+
+<style>
+  /* A small brass lozenge between the facts, like the timeline's markers */
+  .work-meta > li + li::before {
+    content: "";
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline-end: 0.75rem;
+    vertical-align: 0.15em;
+    rotate: 45deg;
+    background: var(--color-secondary);
+  }
+</style>

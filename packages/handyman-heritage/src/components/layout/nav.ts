@@ -1,18 +1,21 @@
 import { defaultLocale } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getText } from "../../content/server";
+import { getText, listWorks } from "../../content/server";
 
-/** Main navigation: the standard pages. */
+/** Main navigation: the standard pages. The works page only once there are works. */
 export async function getNav(
   locale: string = defaultLocale,
 ): Promise<NavItem[]> {
   const text = await getText(locale);
-  return standardPages.map((page) => ({
-    label: text.nav.links[page.label],
-    href: getRelativeLocaleUrl(locale, page.path),
-    path: page.path,
-  }));
+  const hasWorks = (await listWorks({ limit: 1 }, locale)).length > 0;
+  return standardPages
+    .filter((page) => hasWorks || page.label !== "works")
+    .map((page) => ({
+      label: text.nav.links[page.label],
+      href: getRelativeLocaleUrl(locale, page.path),
+      path: page.path,
+    }));
 }
 
 export type NavItem = {
@@ -28,6 +31,7 @@ const standardPages: {
   path: string;
 }[] = [
   { label: "services", path: "/services" },
+  { label: "works", path: "/works" },
   { label: "specials", path: "/specials" },
   { label: "serviceAreas", path: "/service-areas" },
   { label: "reviews", path: "/reviews" },

@@ -7,6 +7,7 @@ import {
   getText,
   PageHeader,
   ServiceDetailSection,
+  WorksSection,
 } from "@sycamore-lab/astro-handyman-heritage/server";
 import type { MDXLayoutProps } from "astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -38,6 +39,11 @@ const servicesHref = getRelativeLocaleUrl(locale, "/services");
     <BookButton />
   </PageHeader>
   <ServiceDetailSection service={service} />
+  <WorksSection
+    service={Astro.params.slug}
+    title={text.works.serviceTitle}
+    limit={3}
+  />
   <ReviewsSection limit={3} />
   <CtaSection />
 </Layout>

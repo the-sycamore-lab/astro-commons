@@ -16,6 +16,7 @@ export const textSchema = z.object({
         .object({
           services: z.string().optional(),
           specials: z.string().optional(),
+          works: z.string().optional(),
           serviceAreas: z.string().optional(),
           reviews: z.string().optional(),
           about: z.string().optional(),
@@ -145,6 +146,19 @@ export const textSchema = z.object({
       intro: z.string().optional(),
       expires: z.string().optional(),
       claim: z.string().optional(),
+    })
+    .optional(),
+  works: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      seeAll: z.string().optional(),
+      readStory: z.string().optional(),
+      /** WorksSection's title on a service page. */
+      serviceTitle: z.string().optional(),
+      /** WorksSection's title on an area page. */
+      areaTitle: z.string().optional(),
+      play: z.string().optional(),
     })
     .optional(),
   cta: z

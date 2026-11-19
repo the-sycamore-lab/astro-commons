@@ -1,7 +1,7 @@
 {
   "name": "@sycamore-lab/astro-business-schemas",
   "version": "0.1.0",
-  "description": "Zod schemas for the facts most business sites hold: contact details, address, opening hours and social profiles.",
+  "description": "Zod schemas for the facts most business sites hold: contact details, address, opening hours, social profiles and past works.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",

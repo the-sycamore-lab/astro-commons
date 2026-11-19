@@ -1,0 +1,69 @@
+---
+/**
+ * The works page: every job in src/content/works/ as a closed work order, with
+ * all its photos and videos and the story of the job. A job with no media has
+ * its summary filled in on ruled lines, as a written job card. Each job is
+ * anchored by its id. Renders nothing when there are no jobs.
+ */
+import { render } from "astro:content";
+
+import { listWorks } from "../../content/server";
+import { WorkMedia } from "../ui";
+import WorkMeta from "./work-meta.astro";
+import { getWorkViews } from "./work-views";
+
+const locale = Astro.currentLocale!;
+const works = await Promise.all(
+  (await getWorkViews(await listWorks({}, locale), locale)).map(
+    async (work) => ({
+      ...work,
+      Content: (await render(work.entry)).Content,
+      hasBody: Boolean(work.entry.body?.trim()),
+      hasMedia: work.media.length > 0,
+      mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "max-w-3xl",
+    }),
+  ),
+);
+const hasWorks = works.length > 0;
+---
+
+{hasWorks && (
+  <section class="section">
+    <div class="wrap space-y-14 sm:space-y-20">
+      {works.map((work) => (
+        <article
+          id={work.slug}
+          class="scroll-mt-28 border-2 border-base-content bg-base-100 shadow-[8px_8px_0_0_var(--color-accent)]"
+        >
+          <header class="grid gap-2 border-b-2 border-base-content p-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-baseline lg:gap-8">
+            <h2 class="font-display text-3xl sm:text-4xl">{work.title}</h2>
+            <WorkMeta work={work} class="lg:justify-end" />
+          </header>
+          <div class="px-4 py-6 sm:px-6 sm:py-8">
+            {work.hasMedia ? (
+              <p class="max-w-3xl text-lg text-base-content/80">
+                {work.summary}
+              </p>
+            ) : (
+              <p class="max-w-3xl border border-base-content/30 ruled px-3 pt-9.5 pb-px text-xl leading-8 text-secondary [--rule:2rem]">
+                {work.summary}
+              </p>
+            )}
+            {work.hasMedia && (
+              <div class:list={["mt-8 grid gap-6", work.mediaGrid]}>
+                {work.media.map((item) => (
+                  <WorkMedia item={item} />
+                ))}
+              </div>
+            )}
+            {work.hasBody && (
+              <div class="prose-trade mt-8 max-w-3xl text-lg">
+                <work.Content />
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

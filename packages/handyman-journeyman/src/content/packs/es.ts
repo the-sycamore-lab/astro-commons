@@ -27,6 +27,7 @@ export async function es(locale: string): Promise<LocalePack> {
         faq: "Preguntas",
         contact: "Contacto",
         home: "Inicio",
+        works: "Trabajos hechos",
       },
       main: "Principal",
       footer: "Pie de página",
@@ -100,6 +101,15 @@ export async function es(locale: string): Promise<LocalePack> {
         book: "Orden para este trabajo",
         photoBrief: "antes y después",
       },
+    },
+    works: {
+      title: "Trabajos terminados",
+      intro: "Algunas órdenes que cerré hace poco, con fotos del día.",
+      seeAll: "Ver todos mis trabajos",
+      readStory: "Leer la orden completa",
+      serviceTitle: "Trabajos como este que he hecho",
+      areaTitle: "Trabajos que hice en la zona",
+      play: "Reproducir video",
     },
     reviews: {
       leave: "Déjeme una reseña",

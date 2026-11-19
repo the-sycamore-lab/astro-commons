@@ -18,6 +18,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         contact: "聯絡我們",
         book: "預約通話",
         home: "首頁",
+        works: "作品",
       },
       main: "主選單",
       footer: "頁尾",
@@ -32,6 +33,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     switchToDark: "切換為深色模式",
     switchToLight: "切換為淺色模式",
     readMore: "閱讀更多",
+    photoPlaceholder: "截圖：",
     hero: {
       title: "幫助小型企業成長的網站與工具。",
       intro: city
@@ -79,6 +81,15 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         askBody: "這是我們為客戶提供的「{service}」服務內容之一。",
         askBodyNoService: "我們每週都在幫客戶處理這件事。告訴我們您需要什麼。",
       },
+    },
+    works: {
+      title: "精選作品",
+      intro:
+        "我們最近為在地店家完成的幾個專案：他們需要什麼、我們做了什麼，以及最後的成果。",
+      seeAll: "所有專案",
+      readStory: "閱讀專案經過",
+      serviceTitle: "類似的專案",
+      play: "播放影片",
     },
     process: {
       title: "我們的合作方式",

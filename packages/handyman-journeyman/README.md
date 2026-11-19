@@ -8,6 +8,7 @@ A site built with it is a small project that fills in the company's details in Y
 
 - **Lead capture.** Click-to-call and text buttons, a numbered job ticket emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, how far out the calendar is booked, and an embedded map.
 - **Prices.** A rate card (hourly rate, minimum charge, trip fee and the fine print), and a flat rate with a note on what it covers for each service.
+- **Past works.** Finished jobs as closed work orders, one Markdown file each in `works/`: photos (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written job cards, the summary filled in on ruled lines, for jobs with no media. `WorksSection` shows them as tickets on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` tells each job's story on `/works`.
 - **Trust.** The owner's portrait, story and credentials, a license stamp, short punch-list reviews, plain-words terms, and a list of the jobs the business turns down with who to call instead.
 - **Offers.** Specials as claim tickets, with a promo bar.
 - **Branding.** Two themes, each with light and dark mode, and six slots of swappable section variants.
@@ -57,7 +58,7 @@ Each theme file defines daisyUI's `light` and `dark` themes, a headline voice (`
 
 The integration registers IBM Plex Sans (`--font-brand`, headlines and copy, with its width axis) and IBM Plex Mono (`--font-ticket`, field labels, prices and phone numbers).
 
-**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/` and per past job in `works/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
 
 What this library adds to a usual company file, all optional:
 
@@ -114,7 +115,7 @@ export const {
 | `ReviewsSection`  | `ReviewsPunchListSection` (default): checked lines on a signed-off punch list. `ReviewsIndexCardsSection`: ruled index cards                                |
 | `CtaSection`      | `CtaStampSection` (default): the phone number stamped across a band. `CtaTearOffSection`: a flyer with tear-off phone tabs                                  |
 
-Sections with one style: `PageHeader`, `OwnerSection`, `RatesSection`, `NotOfferedSection`, `ProcessSection`, `GuaranteesSection`, `AreasListSection`, `ZipCodesSection`, `CouponsSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection` (with `AboutUsSectionHeader`), `ProseSection` and `MessageSection`. The UI folder adds `Stamp`, `RateList` and the `TicketForm`.
+Sections with one style: `PageHeader`, `OwnerSection`, `RatesSection`, `NotOfferedSection`, `ProcessSection`, `GuaranteesSection`, `AreasListSection`, `ZipCodesSection`, `CouponsSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `AboutUsSection` (with `AboutUsSectionHeader`), `ProseSection` and `MessageSection`. The UI folder adds `Stamp`, `RateList`, `WorkMedia` and the `TicketForm`.
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
@@ -177,7 +178,7 @@ The sections read the company's details themselves. Most take props such as `tit
 
 Sections with a single style, such as `FaqSection` and `OwnerSection` above, are imported straight from `@sycamore-lab/astro-handyman-journeyman/server`.
 
-The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the job ticket form.
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the job ticket form.
 
 ## Job ticket emails
 

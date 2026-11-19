@@ -27,6 +27,7 @@ export async function es(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         services: "Servicios",
+        works: "Trabajos realizados",
         specials: "Ofertas",
         serviceAreas: "Zonas de servicio",
         reviews: "Reseñas",
@@ -134,6 +135,16 @@ export async function es(locale: string): Promise<LocalePack> {
       intro: "Mencione la oferta al llamar. Una por visita.",
       expires: "Válida hasta el",
       claim: "Llame para aprovecharla",
+    },
+    works: {
+      title: "Del libro de trabajos",
+      intro:
+        "Algunos trabajos del libro de la familia, con las fotos que tomamos ese día.",
+      seeAll: "Ver el libro de trabajos completo",
+      readStory: "Leer las notas del trabajo",
+      serviceTitle: "Trabajos como este, de nuestro libro",
+      areaTitle: "Trabajos que hicimos cerca",
+      play: "Reproducir video",
     },
     cta: {
       signboard: {

@@ -11,4 +11,6 @@ export { default as PageHeader } from "./page-header.astro";
 export { default as ProseSection } from "./prose-section.astro";
 export { default as TeamSection } from "./team-section.astro";
 export { default as TimelineSection } from "./timeline-section.astro";
+export { default as WorksListSection } from "./works-list-section.astro";
+export { default as WorksSection } from "./works-section.astro";
 export { default as ZipCodesSection } from "./zip-codes-section.astro";

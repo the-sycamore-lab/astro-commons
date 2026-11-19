@@ -8,6 +8,7 @@ A site built with it is a small project that fills in the studio's details in YA
 
 - **Branding.** The studio's SVG logo, painted in the theme's ink so one file works in light and dark mode. Two monochrome themes (`graphite` and `paper`), each with light and dark mode, and five slots of swappable section variants. Principles ("professional, innovative, down to earth"), client names and testimonials.
 - **Services.** One Markdown page per service, with its price, timeline and deliverables, and an enquiry button that opens the form with that service chosen.
+- **Past works.** A portfolio of client projects, one Markdown file each in `works/`: screenshots (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written cards for projects with no media, such as a consulting engagement. `WorksSection` shows them as cards on the home page and, filtered by `service`, on service pages; `WorksListSection` tells each project's story on `/works`.
 - **Use cases.** One page per kind of business the studio knows well (restaurants, booking systems), with what it sets up and the service it is part of.
 - **Client guides.** Long-form how-tos (buying a domain, getting listed on Google Maps and Yelp), with reading time, updated date and an offer to do it for the client.
 - **Enquiries.** A project form (service, budget, timeline, message) emailed through [Web3Forms](https://web3forms.com).
@@ -58,7 +59,7 @@ Each theme file defines daisyUI's `light` and `dark` themes and a headline voice
 
 `homeStudio()` registers Geist as `--font-brand`, Geist Mono as `--font-brand-mono` (small labels) and Instrument Serif as `--font-brand-serif`.
 
-**4. Describe the studio** in `src/content/en/`: the company's details in `company.yaml`, one Markdown file per entry in `services/`, `use-cases/` and `guides/`, and the lists `testimonials.yaml` and `faqs.yaml`. Optional fields can be left out: whatever displays them, from a label to a whole section, is then left out too.
+**4. Describe the studio** in `src/content/en/`: the company's details in `company.yaml`, one Markdown file per entry in `services/`, `use-cases/`, `guides/` and `works/` (past projects), and the lists `testimonials.yaml` and `faqs.yaml`. Optional fields can be left out: whatever displays them, from a label to a whole section, is then left out too.
 
 The logo is an SVG in `public/`:
 
@@ -146,6 +147,7 @@ import {
   ProcessSection,
   TestimonialsSection,
   UseCasesSection,
+  WorksSection,
 } from "@sycamore-lab/astro-home-studio/server";
 
 import { CtaSection, HeroSection, ServicesSection } from "../config";
@@ -156,6 +158,7 @@ import Layout from "../layouts/layout.astro";
   <HeroSection />
   <ClientsSection />
   <ServicesSection featuredOnly seeAll />
+  <WorksSection limit={4} />
   <UseCasesSection featuredOnly seeAll />
   <ProcessSection />
   <TestimonialsSection featuredOnly limit={2} />
@@ -167,9 +170,9 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the studio's details themselves. Most take `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-home-studio/server`: `PageHeader`, `ClientsSection`, `ProcessSection`, `PrinciplesSection`, `TestimonialsSection`, `UseCasesSection`, `GuidesSection`, `FaqSection`, `EnquirySection` (the contact page), `AppointmentSection` (the booking page), `ServiceDetailSection`, `UseCaseDetailSection`, `GuideArticleSection`, `ProseSection` and `MessageSection`. The UI blocks include `EnquireButton`, `BookButton`, `Logo`, `LogoMark` and `Icon`. `getServicePageStaticPaths`, `getUseCasePageStaticPaths` and `getGuidePageStaticPaths` give the `[slug]` pages their paths.
+Sections with a single style are imported straight from `@sycamore-lab/astro-home-studio/server`: `PageHeader`, `ClientsSection`, `ProcessSection`, `PrinciplesSection`, `TestimonialsSection`, `UseCasesSection`, `GuidesSection`, `WorksSection`, `WorksListSection` (the works page), `FaqSection`, `EnquirySection` (the contact page), `AppointmentSection` (the booking page), `ServiceDetailSection`, `UseCaseDetailSection`, `GuideArticleSection`, `ProseSection` and `MessageSection`. The UI blocks include `EnquireButton`, `BookButton`, `Logo`, `LogoMark`, `Icon`, `Photo` (a labelled placeholder until `src` is set) and `WorkMedia`. `getServicePageStaticPaths`, `getUseCasePageStaticPaths` and `getGuidePageStaticPaths` give the `[slug]` pages their paths.
 
-The header, footer and buttons link to the standard pages, so a site needs each of them: `/services`, `/use-cases`, `/guides`, `/about`, `/faq`, `/contact`, `/book` and `/privacy`, plus `/thanks` for the enquiry form.
+The header, footer and buttons link to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/use-cases`, `/guides`, `/about`, `/faq`, `/contact`, `/book` and `/privacy`, plus `/thanks` for the enquiry form.
 
 ## Enquiry emails
 

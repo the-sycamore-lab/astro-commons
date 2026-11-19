@@ -11,6 +11,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Booking.** A booking form with arrival windows and a residential / commercial switch, emailed through [Web3Forms](https://web3forms.com), in the hero, on service pages and as its own section; "Book online" buttons for an external scheduler, click-to-call, a text-us link and an embedded map.
 - **Dispatch figures.** Technicians on the road, average arrival time and jobs this year, from `dispatch` in `company.yaml`, in the header, hero and stats sections.
 - **Service lines.** Services tagged residential, commercial or both, shown in category tabs or a directory, a services menu in the header, and a commercial section with sectors, account terms and its own phone desk.
+- **Past works.** A job log of finished work, one Markdown file each in `works/`: photos (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written log entries for jobs with no media. `WorksSection` shows them as tickets on a ruled board on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` logs each job with all its media and notes on `/works`.
 - **Trust.** Reviews, license and insurance credentials, years in business, guarantees, affiliations and team bios.
 - **Offers.** Specials as tear-off tickets with a promo bar, a membership plan compared perk by perk, and financing with a table of terms.
 - **Branding.** Two themes, `dispatch` (navy and safety orange) and `switchboard` (graphite and teal), each with light and dark mode; Barlow and Barlow Condensed; seven slots of swappable section variants.
@@ -53,7 +54,7 @@ export { collections } from "@sycamore-lab/astro-handyman-fleet/content";
 @import "@sycamore-lab/astro-handyman-fleet/styles/themes/dispatch.css"; /* or switchboard.css */
 ```
 
-**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/` and per past job in `works/`. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
 
 **5. Pick the variants** of the sections that come in more than one style:
 
@@ -91,7 +92,7 @@ On the dev server, a button on each of these sections cycles through its variant
 | `ReviewsSection`  | `ReviewsBoardSection`, `ReviewsStripSection`      |
 | `CtaSection`      | `CtaDispatchSection`, `CtaLinesSection`           |
 
-Sections with a single style: `BookingSection`, `CommercialSection`, `ProcessSection`, `GuaranteesSection`, `MembershipSection`, `FinancingSection`, `CouponsSection`, `AreasCoverageSection`, `FaqSection`, `TeamSection`, `ContactSection`, `ServiceDetailSection`, `ZipCodesSection`, `AboutUsSection`, `ProseSection`, `MessageSection`, `PageHeader` and `PromoBar`.
+Sections with a single style: `BookingSection`, `CommercialSection`, `ProcessSection`, `GuaranteesSection`, `MembershipSection`, `FinancingSection`, `CouponsSection`, `AreasCoverageSection`, `FaqSection`, `TeamSection`, `WorksSection`, `WorksListSection`, `ContactSection`, `ServiceDetailSection`, `ZipCodesSection`, `AboutUsSection`, `ProseSection`, `MessageSection`, `PageHeader` and `PromoBar`.
 
 **6. Stack sections into pages.**
 
@@ -164,7 +165,7 @@ On top of the usual company, services, areas, reviews, FAQs, team and specials, 
 - `company.yaml` `logo.subtext`: a second line under the name.
 - `services/*.md` `lines`: `residential`, `commercial` or both (default `residential`).
 
-The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact` (with a `BookingSection`, which book buttons link to as `/contact#book`), plus `/thanks` for the booking form.
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact` (with a `BookingSection`, which book buttons link to as `/contact#book`), plus `/thanks` for the booking form.
 
 The `handymanFleet()` integration registers the two fonts, Barlow (`--font-brand`) and Barlow Condensed (`--font-condensed`). A theme picks which one sets headlines.
 

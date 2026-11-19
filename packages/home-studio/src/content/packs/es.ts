@@ -15,6 +15,7 @@ export async function es(locale: string): Promise<LocalePack> {
         contact: "Contacto",
         book: "Agendar llamada",
         home: "Inicio",
+        works: "Proyectos",
       },
       main: "Principal",
       footer: "Pie de página",
@@ -29,6 +30,7 @@ export async function es(locale: string): Promise<LocalePack> {
     switchToDark: "Cambiar a modo oscuro",
     switchToLight: "Cambiar a modo claro",
     readMore: "Leer más",
+    photoPlaceholder: "Captura:",
     hero: {
       title:
         "Sitios web y herramientas que ayudan a crecer a los pequeños negocios.",
@@ -78,6 +80,15 @@ export async function es(locale: string): Promise<LocalePack> {
         askBodyNoService:
           "Lo hacemos para nuestros clientes cada semana. Cuéntanos qué necesitas.",
       },
+    },
+    works: {
+      title: "Proyectos seleccionados",
+      intro:
+        "Algunos proyectos recientes para negocios locales: qué necesitaban, qué construimos y cómo resultó.",
+      seeAll: "Todos los proyectos",
+      readStory: "Leer el proyecto",
+      serviceTitle: "Proyectos como este",
+      play: "Reproducir video",
     },
     process: {
       title: "Cómo trabajamos",

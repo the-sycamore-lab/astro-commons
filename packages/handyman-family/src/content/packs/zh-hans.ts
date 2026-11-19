@@ -28,6 +28,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         faq: "常见问题",
         contact: "联系我们",
         home: "首页",
+        works: "做过的工程",
       },
       main: "主导航",
       footer: "页脚",
@@ -118,6 +119,15 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         priceNote: "开工前我们会先跟您确认价格。",
         photoBrief: "施工中",
       },
+    },
+    works: {
+      title: "帮邻居做过的工程",
+      intro: "最近做过的几项工程，附上当天拍的照片，还有我们到场时看到的情况。",
+      seeAll: "查看全部工程",
+      readStory: "看看经过",
+      serviceTitle: "我们做过的类似工程",
+      areaTitle: "我们在附近做过的工程",
+      play: "播放视频",
     },
     reviews: {
       leave: "给我们写评价",

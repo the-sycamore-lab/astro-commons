@@ -24,6 +24,7 @@ export const textSchema = z.object({
           contact: z.string().optional(),
           book: z.string().optional(),
           home: z.string().optional(),
+          works: z.string().optional(),
         })
         .optional(),
       main: z.string().optional(),
@@ -43,6 +44,8 @@ export const textSchema = z.object({
   switchToLight: z.string().optional(),
   /** Link from a card to its page. */
   readMore: z.string().optional(),
+  /** Before the alt text on a screenshot or photo that has no `src` yet. */
+  photoPlaceholder: z.string().optional(),
   hero: z
     .object({
       title: z.string().optional(),
@@ -103,6 +106,19 @@ export const textSchema = z.object({
           askBodyNoService: z.string().optional(),
         })
         .optional(),
+    })
+    .optional(),
+  works: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      seeAll: z.string().optional(),
+      /** Link from a project's card to its story on /works. */
+      readStory: z.string().optional(),
+      /** WorksSection's title on a service page. */
+      serviceTitle: z.string().optional(),
+      /** Spoken label of an embedded video's play button, before its title. */
+      play: z.string().optional(),
     })
     .optional(),
   process: z

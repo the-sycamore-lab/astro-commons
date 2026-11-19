@@ -10,6 +10,7 @@
  * folder per locale in astro.config.mjs's `i18n` (en/ without it). Entry ids are
  * "<locale>/<id>", and nothing falls back to another locale.
  */
+import { workSchema } from "@sycamore-lab/astro-business-schemas/content";
 import { localizedFile, localizedGlob } from "@sycamore-lab/astro-i18n/content";
 import { defineCollection } from "astro:content";
 
@@ -63,5 +64,11 @@ export const collections = {
   [collectionIds.specials]: defineCollection({
     loader: localizedFile("specials.yaml"),
     schema: specialSchema,
+  }),
+  // One Markdown file per past job in works/, the story of the job as its body.
+  // `service` and `area` are the ids of a service file and an areas.yaml entry.
+  [collectionIds.works]: defineCollection({
+    loader: localizedGlob({ base: "works", pattern: "**/*.md" }),
+    schema: workSchema,
   }),
 };

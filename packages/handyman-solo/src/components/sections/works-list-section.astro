@@ -1,0 +1,78 @@
+---
+/**
+ * The works page: every job in src/content/works/ down the reading column,
+ * with all its photos and videos and the story of the job in the owner's
+ * words. A job with no media is a written note card. Each job is anchored by
+ * its id. Renders nothing when there are no jobs.
+ */
+import { render } from "astro:content";
+
+import { listWorks } from "../../content/server";
+import { WorkMedia } from "../ui";
+import WorkMeta from "./work-meta.astro";
+import { getWorkViews } from "./work-views";
+
+const locale = Astro.currentLocale!;
+const works = await Promise.all(
+  (await getWorkViews(await listWorks({}, locale), locale)).map(
+    async (work) => ({
+      ...work,
+      Content: (await render(work.entry)).Content,
+      hasBody: Boolean(work.entry.body?.trim()),
+      hasMedia: work.media.length > 0,
+      mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "",
+      // With an odd count, the first photo runs the full width.
+      mediaItems: work.media.map((item, index) => ({
+        item,
+        span:
+          work.media.length > 1 && work.media.length % 2 === 1 && index === 0
+            ? "sm:col-span-2"
+            : "",
+      })),
+      /** A job with no media reads as a written note card. */
+      cardClass:
+        work.media.length > 0 ? "" : "rounded-box bg-base-200 p-7 sm:p-10",
+    }),
+  ),
+);
+const hasWorks = works.length > 0;
+---
+
+{hasWorks && (
+  <section class="section pt-0">
+    <div class="wrap">
+      <div class="border-t border-base-content/20">
+        {works.map((work) => (
+          <div class="border-b border-dashed border-base-content/20 py-14 last:border-b-0">
+            <article
+              id={work.slug}
+              class:list={["scroll-mt-8", work.cardClass]}
+            >
+              <WorkMeta work={work} />
+              <h2 class="mt-3 font-display text-3xl sm:text-4xl">
+                {work.title}
+              </h2>
+              <p class="mt-4 text-xl leading-relaxed text-base-content/75">
+                {work.summary}
+              </p>
+              {work.hasMedia && (
+                <div class:list={["mt-8 grid gap-6", work.mediaGrid]}>
+                  {work.mediaItems.map((media) => (
+                    <div class={media.span}>
+                      <WorkMedia item={media.item} />
+                    </div>
+                  ))}
+                </div>
+              )}
+              {work.hasBody && (
+                <div class="prose-letter mt-8 text-lg">
+                  <work.Content />
+                </div>
+              )}
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,40 @@
+---
+/** A job's date, service and area, each left out when unset. */
+import type { WorkView } from "./work-views";
+
+interface Props {
+  work: WorkView;
+  class?: string;
+}
+const { work, class: className = "" } = Astro.props;
+const hasMeta = Boolean(work.dateLabel || work.service || work.area);
+---
+
+{hasMeta && (
+  <ul
+    class:list={[
+      "flex flex-wrap gap-x-4 gap-y-1 text-sm text-base-content/70",
+      className,
+    ]}
+  >
+    {work.dateLabel && (
+      <li>
+        <time datetime={work.dateTime}>{work.dateLabel}</time>
+      </li>
+    )}
+    {work.service && (
+      <li>
+        <a href={work.service.href} class="link text-primary link-hover">
+          {work.service.title}
+        </a>
+      </li>
+    )}
+    {work.area && (
+      <li>
+        <a href={work.area.href} class="link link-hover">
+          {work.area.name}
+        </a>
+      </li>
+    )}
+  </ul>
+)}

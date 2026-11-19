@@ -24,6 +24,7 @@ export const textSchema = z.object({
           faq: z.string().optional(),
           contact: z.string().optional(),
           home: z.string().optional(),
+          works: z.string().optional(),
         })
         .optional(),
       main: z.string().optional(),
@@ -178,6 +179,19 @@ export const textSchema = z.object({
         })
         .optional(),
       categoriesTitle: z.string().optional(),
+    })
+    .optional(),
+  works: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+      seeAll: z.string().optional(),
+      readStory: z.string().optional(),
+      /** WorksSection's title on a service page. */
+      serviceTitle: z.string().optional(),
+      /** WorksSection's title on an area page. */
+      areaTitle: z.string().optional(),
+      play: z.string().optional(),
     })
     .optional(),
   /** Plural noun phrase for the people on staff, e.g. "licensed plumbers". */

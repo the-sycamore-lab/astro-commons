@@ -1,0 +1,101 @@
+---
+/**
+ * Finished jobs from src/content/works/, each a closed work order: the date,
+ * job and area along the top, the first photo or video clipped on, and a
+ * tear-off link to the whole story. A job with no media is a written job card,
+ * its summary filled in on the ticket's ruled lines. Pass `service` or `area`
+ * (an id) for the jobs linked to it. Cards in a row share their header, media
+ * and body rows, so the photos line up. Renders nothing when there are no jobs.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listWorks } from "../../content/server";
+import { Icon, SectionHeading, WorkMedia } from "../ui";
+import WorkMeta from "./work-meta.astro";
+import { getWorkViews } from "./work-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  /** Only the jobs linked to this service id. */
+  service?: string;
+  /** Only the jobs linked to this area id. */
+  area?: string;
+  limit?: number;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.works.title, intro, ...query } = Astro.props;
+const works = (await getWorkViews(await listWorks(query, locale), locale)).map(
+  (work) => ({
+    ...work,
+    // The header row is drawn only when it has a date, job or area in it.
+    metaClass:
+      work.dateLabel || work.service || work.area
+        ? "border-b-2 border-base-content px-4 py-2"
+        : "",
+  }),
+);
+const hasWorks = works.length > 0;
+const worksHref = getRelativeLocaleUrl(locale, "/works");
+---
+
+{hasWorks && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {works.map((work) => (
+          <li class="row-span-4 grid grid-rows-subgrid gap-y-0 border-2 border-base-content bg-base-100 shadow-[6px_6px_0_0_var(--color-accent)]">
+            <div class={work.metaClass}>
+              <WorkMeta work={work} />
+            </div>
+            <div class="px-3 pt-3">
+              {work.cover ? (
+                <WorkMedia
+                  item={work.cover}
+                  class="aspect-4/3 w-full"
+                  hideCaption
+                />
+              ) : (
+                <div class="flex aspect-4/3 flex-col border border-base-content/30 ruled px-3 pt-9.5 [--rule:2rem]">
+                  <p class="text-lg leading-8 text-secondary">{work.summary}</p>
+                  <span
+                    class="mt-auto mb-3 grid size-7 place-items-center border-2 border-base-content text-primary"
+                    aria-hidden="true"
+                  >
+                    <Icon name="check" size={18} />
+                  </span>
+                </div>
+              )}
+            </div>
+            <div class="flex-1 px-4 pt-4 pb-5">
+              <h3 class="font-display text-2xl">
+                <a href={work.href} class="hover:underline">
+                  {work.title}
+                </a>
+              </h3>
+              {work.cover && (
+                <p class="mt-2 text-base-content/80">{work.summary}</p>
+              )}
+            </div>
+            <p class="px-4 py-3 perforated">
+              <a
+                href={work.href}
+                class="inline-flex items-center gap-2 font-medium hover:underline"
+              >
+                {text.works.readStory}
+                <Icon name="arrow" size={18} class="text-primary" />
+              </a>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10">
+        <a href={worksHref} class="link font-medium">
+          {text.works.seeAll}
+        </a>
+      </p>
+    </div>
+  </section>
+)}

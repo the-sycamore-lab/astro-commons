@@ -24,6 +24,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         faq: "常见问题",
         contact: "预约与联系",
         home: "首页",
+        works: "工单记录",
       },
       main: "主菜单",
       footer: "页脚",
@@ -126,6 +127,16 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         priceStartingAt: "起价",
         offeredFor: "适用对象",
       },
+    },
+    works: {
+      title: "近期工单记录",
+      intro:
+        "最近几个月完结的工单：技师发现了什么、怎么处理的，还有从工程车上拍的照片。",
+      seeAll: "查看全部工单记录",
+      readStory: "阅读施工记录",
+      serviceTitle: "这项服务的工单记录",
+      areaTitle: "这个区域的近期工单",
+      play: "播放视频",
     },
     commercial: {
       accounts: "拨打商业服务专线",

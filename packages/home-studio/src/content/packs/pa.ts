@@ -18,6 +18,7 @@ export async function pa(locale: string): Promise<LocalePack> {
         contact: "ਸੰਪਰਕ",
         book: "ਕਾਲ ਬੁੱਕ ਕਰੋ",
         home: "ਮੁੱਖ ਪੰਨਾ",
+        works: "ਸਾਡਾ ਕੰਮ",
       },
       main: "ਮੁੱਖ",
       footer: "ਫੁੱਟਰ",
@@ -32,6 +33,7 @@ export async function pa(locale: string): Promise<LocalePack> {
     switchToDark: "ਡਾਰਕ ਮੋਡ ’ਤੇ ਜਾਓ",
     switchToLight: "ਲਾਈਟ ਮੋਡ ’ਤੇ ਜਾਓ",
     readMore: "ਹੋਰ ਪੜ੍ਹੋ",
+    photoPlaceholder: "ਸਕ੍ਰੀਨਸ਼ਾਟ:",
     hero: {
       title: "ਵੈੱਬਸਾਈਟਾਂ ਅਤੇ ਟੂਲ ਜੋ ਛੋਟੇ ਕਾਰੋਬਾਰਾਂ ਨੂੰ ਵਧਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।",
       intro: city
@@ -80,6 +82,15 @@ export async function pa(locale: string): Promise<LocalePack> {
         askBodyNoService:
           "ਅਸੀਂ ਇਹ ਹਰ ਹਫ਼ਤੇ ਆਪਣੇ ਗਾਹਕਾਂ ਲਈ ਕਰਦੇ ਹਾਂ। ਸਾਨੂੰ ਦੱਸੋ ਕਿ ਤੁਹਾਨੂੰ ਕੀ ਚਾਹੀਦਾ ਹੈ।",
       },
+    },
+    works: {
+      title: "ਚੋਣਵਾਂ ਕੰਮ",
+      intro:
+        "ਸਥਾਨਕ ਕਾਰੋਬਾਰਾਂ ਲਈ ਕੁਝ ਹਾਲੀਆ ਪ੍ਰੋਜੈਕਟ: ਉਹਨਾਂ ਨੂੰ ਕੀ ਚਾਹੀਦਾ ਸੀ, ਅਸੀਂ ਕੀ ਬਣਾਇਆ, ਅਤੇ ਨਤੀਜਾ ਕੀ ਨਿਕਲਿਆ।",
+      seeAll: "ਸਾਰੇ ਪ੍ਰੋਜੈਕਟ",
+      readStory: "ਪ੍ਰੋਜੈਕਟ ਬਾਰੇ ਪੜ੍ਹੋ",
+      serviceTitle: "ਇਸ ਵਰਗੇ ਪ੍ਰੋਜੈਕਟ",
+      play: "ਵੀਡੀਓ ਚਲਾਓ",
     },
     process: {
       title: "ਅਸੀਂ ਕਿਵੇਂ ਕੰਮ ਕਰਦੇ ਹਾਂ",

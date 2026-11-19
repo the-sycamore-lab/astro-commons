@@ -10,6 +10,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Their story.** How the business started and its milestones (`story` in `company.yaml`), and where the family turns up off the clock (`community`).
 - **Honest prices.** A plain price list of trip fee, hourly rate and common jobs (`pricing`), usual starting prices on every service, and neighbor deals with a promo bar.
 - **Lead capture.** Click-to-call buttons naming who usually picks up (`answeredBy`), a visit request form emailed through [Web3Forms](https://web3forms.com), "Book online" buttons, a text-us link and an embedded map.
+- **Past works.** A scrapbook of finished jobs for neighbors, one Markdown file each in `works/`: photos taped in like snapshots (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written job cards on ruled paper for jobs with no media. `WorksSection` shows them as cards on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` tells each job's story on `/works`.
 - **Trust.** Neighbor reviews, license and insurance stamps, years in business, promises and affiliations.
 - **Branding.** Two themes, Hearth (cream, terracotta, sage) and Porch (sky blue, sunflower), each with light and dark mode; Fraunces headlines with its soft and wonky axes over Nunito Sans; seven slots of swappable section variants.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
@@ -53,7 +54,7 @@ export { collections } from "@sycamore-lab/astro-handyman-family/content";
 @import "@sycamore-lab/astro-handyman-family/styles/themes/hearth.css"; /* or porch.css */
 ```
 
-**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/`. The family goes in `team.yaml`, in the order they stand in the photo. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
+**4. Describe the business** in YAML and Markdown files in `src/content/en/`: the company's details in `company.yaml`, lists such as `reviews.yaml` and `faqs.yaml`, and one Markdown file per service in `services/` and per past job in `works/`. The family goes in `team.yaml`, in the order they stand in the photo. Optional fields can be left out: whatever displays them, from a badge to a whole section, is then left out too.
 
 **5. Pick the variants** of the sections that come in more than one style:
 
@@ -150,9 +151,9 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-family/server`: `StorySection`, `CommunitySection`, `PricingSection`, `PromisesSection`, `CredentialsSection`, `SpecialsSection`, `AreasListSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `PageHeader`, `ProseSection`, `MessageSection` and `ZipCodesSection`. The ones that show an optional field (`story`, `community`, `pricing`, `guarantees`…) render nothing without it.
+Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-family/server`: `StorySection`, `CommunitySection`, `PricingSection`, `PromisesSection`, `CredentialsSection`, `SpecialsSection`, `AreasListSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `PageHeader`, `ProseSection`, `MessageSection` and `ZipCodesSection`. The ones that show an optional field (`story`, `community`, `pricing`, `guarantees`…) render nothing without it.
 
-The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the request form.
+The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the request form.
 
 ## Visit request emails
 
