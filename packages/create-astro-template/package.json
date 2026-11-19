@@ -1,0 +1,34 @@
+{
+  "name": "@sycamore-lab/create-astro-template",
+  "version": "0.1.0",
+  "description": "Create a client project from one of the Sycamore Lab themes: npm init @sycamore-lab/astro-template.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",
+    "directory": "packages/create-astro-template"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "create-astro-template": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.spec.*",
+    "templates"
+  ],
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@sycamore-lab/eslint-config": "^0.1.1",
+    "@types/node": "^24.10.1",
+    "eslint": "^10.12.0",
+    "vitest": "^5.1.0"
+  }
+}

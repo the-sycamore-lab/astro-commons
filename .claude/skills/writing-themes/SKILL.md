@@ -100,3 +100,6 @@ Every way a visitor can start a conversation, each its own button or link, each 
 - `npx nx fix <theme>` and `npx nx check <theme>` (and the same for the demo) pass, and
   `npx nx lighthouse <theme>-demo` reports no regression from the theme it was copied from.
 - The theme's README "What it covers" names all four features, and lists its catalog and optional fields.
+- `create-astro-template` picks the demo up on its own (`npx nx test create-astro-template` creates a project from
+  it); add the theme to the table in `packages/create-astro-template/README.md`, and give the library's
+  `package.json` a `description` that tells it apart, since `--help` lists it.

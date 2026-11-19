@@ -8,21 +8,22 @@ Each client gets their own small project that installs the library, fills in the
 
 This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everything lives in `packages/`:
 
-| Package                                   | Folder                 | What it is                                                                                                                                                                                      |
-| ----------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@sycamore-lab/astro-handyman-corp`       | `handyman-corp`        | The template library: sections, layouts, content schemas, wording packs, themes and the `handymanCorp()` integration                                                                            |
-| `handyman-corp-demo`                      | `handyman-corp-demo`   | A complete client project (Fairwater Plumbing, in five languages). New client projects start as a copy of it                                                                                    |
-| `@sycamore-lab/astro-handyman-<name>`     | `handyman-<name>`      | The other template libraries (`fleet`, `family`, `heritage`, `solo`, `journeyman`), same entries, own design; see [Themes](#themes)                                                             |
-| `handyman-<name>-demo`                    | `handyman-<name>-demo` | A complete client project for each of them, in the same five languages                                                                                                                          |
-| `@sycamore-lab/astro-home-studio`         | `home-studio`          | A template library for service studios (web agencies, consultancies): services, use cases, client guides, enquiries and bookings                                                                |
-| `home-studio-demo`                        | `home-studio-demo`     | A complete client project for it (Halden Studio, a web studio in Portland), in the same five languages                                                                                          |
-| `@sycamore-lab/astro-i18n`                | `i18n`                 | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale                                                                             |
-| `@sycamore-lab/astro-component-variation` | `component-variation`  | `defineVariants` and the dev-only variant switcher                                                                                                                                              |
-| `@sycamore-lab/astro-color-mode`          | `color-mode`           | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config                                                                                          |
-| `@sycamore-lab/astro-web3-forms`          | `web3-forms`           | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                                                                                              |
-| `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`     | `singleton()`, a content loader that reads one YAML file as a single entry                                                                                                                      |
-| `@sycamore-lab/astro-page-layout`         | `page-layout`          | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page                                                                                       |
-| `@sycamore-lab/astro-business-schemas`    | `business-schemas`     | Zod schemas for the facts most business sites hold (`contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`, `workSchema`, `ratingsSchema`, `credentialsSchema`) and `listContactLinks` |
+| Package                                   | Folder                  | What it is                                                                                                                                                                                      |
+| ----------------------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@sycamore-lab/astro-handyman-corp`       | `handyman-corp`         | The template library: sections, layouts, content schemas, wording packs, themes and the `handymanCorp()` integration                                                                            |
+| `handyman-corp-demo`                      | `handyman-corp-demo`    | A complete client project (Fairwater Plumbing, in five languages). New client projects start as a copy of it                                                                                    |
+| `@sycamore-lab/astro-handyman-<name>`     | `handyman-<name>`       | The other template libraries (`fleet`, `family`, `heritage`, `solo`, `journeyman`), same entries, own design; see [Themes](#themes)                                                             |
+| `handyman-<name>-demo`                    | `handyman-<name>-demo`  | A complete client project for each of them, in the same five languages                                                                                                                          |
+| `@sycamore-lab/astro-home-studio`         | `home-studio`           | A template library for service studios (web agencies, consultancies): services, use cases, client guides, enquiries and bookings                                                                |
+| `home-studio-demo`                        | `home-studio-demo`      | A complete client project for it (Halden Studio, a web studio in Portland), in the same five languages                                                                                          |
+| `@sycamore-lab/astro-i18n`                | `i18n`                  | Per-locale content loaders and getters, locale paths, `HreflangLinks`, and a check that every page has every locale                                                                             |
+| `@sycamore-lab/astro-component-variation` | `component-variation`   | `defineVariants` and the dev-only variant switcher                                                                                                                                              |
+| `@sycamore-lab/astro-color-mode`          | `color-mode`            | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config                                                                                          |
+| `@sycamore-lab/astro-web3-forms`          | `web3-forms`            | The Web3Forms access key: its env variable, `web3FormsKey` and `Web3FormsKeyInput`                                                                                                              |
+| `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`      | `singleton()`, a content loader that reads one YAML file as a single entry                                                                                                                      |
+| `@sycamore-lab/astro-page-layout`         | `page-layout`           | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page                                                                                       |
+| `@sycamore-lab/astro-business-schemas`    | `business-schemas`      | Zod schemas for the facts most business sites hold (`contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`, `workSchema`, `ratingsSchema`, `credentialsSchema`) and `listContactLinks` |
+| `@sycamore-lab/create-astro-template`     | `create-astro-template` | `npm init @sycamore-lab/astro-template`: creates a client project from a demo, with the theme and client details given as flags                                                                 |
 
 Every `handyman-*` library, and `home-studio`, depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about the template libraries or each other, and can be used by any Astro site.
 
@@ -41,7 +42,7 @@ Every template library targets handyman and plumbing businesses and has the same
 
 `home-studio` has the same technical shape for a different kind of business: a small service studio, such as a web agency or a marketing or business consultancy. Its `homeStudio()` integration and collections cover services, use cases (restaurants, booking systems), client guides (buying a domain, getting listed on maps), testimonials, a project enquiry form and a `/book` page for a scheduler. Its look is monochrome, with a landing page built around the studio's SVG logo, in two themes: `graphite` (default) and `paper`. Like the handyman libraries, it ships the five wording packs, and its demo, Halden Studio, Portland, is in all five languages. See [its README](packages/home-studio/README.md).
 
-Each demo has the same Nx targets as `handyman-corp-demo` below: `npx nx run handyman-solo-demo:run`, `npx nx build handyman-fleet-demo`, and so on. A new client project starts as a copy of the demo of the library it uses.
+Each demo has the same Nx targets as `handyman-corp-demo` below: `npx nx run handyman-solo-demo:run`, `npx nx build handyman-fleet-demo`, and so on. A new client project starts as a copy of the demo of the library it uses, made by `create-astro-template` (see [Starting a client project](#starting-a-client-project)).
 
 ## Getting started
 
@@ -117,6 +118,7 @@ packages/
   singleton-loader/          template-agnostic
   page-layout/               template-agnostic
   business-schemas/          template-agnostic
+  create-astro-template/     `npm init @sycamore-lab/astro-template`; its build copies every *-demo into templates/
 nx.json                      task caching and dependencies
 project.json                 the root's own check and fix
 cspell.json                  spell-check dictionary (English and Spanish)
@@ -187,10 +189,19 @@ What the library covers:
 
 ## Starting a client project
 
-1. Copy `packages/handyman-corp-demo/` into a new repository.
-2. Delete its `project.json`, which only Nx reads, and add the commands you need to `package.json` as scripts (`astro dev --host`, `astro build`, `astro check`).
-3. Fill in `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Set `site` and the `handymanCorp()` options in `astro.config.mjs`. Pick a theme in `src/styles/global.css`.
-4. Edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
+1. Create the project from the theme's demo, giving the client's details as flags:
+
+   ```sh
+   npm init @sycamore-lab/astro-template acme-plumbing -- \
+     --theme handyman-corp --name "Acme Plumbing" --site https://acmeplumbing.com \
+     --phone "(614) 555-0100" --email hello@acmeplumbing.com --city Columbus --region OH \
+     --locales en,es --color-theme copper
+   ```
+
+   It copies the demo without its Nx and Lighthouse files, adds `npm run dev`, `build`, `preview`, `check` and `fix`, keeps only the languages in `--locales`, and writes the name, site, contact details and color theme into the config and every `company.yaml`. `--help` lists the themes and every flag; see [its README](packages/create-astro-template/README.md).
+
+2. Fill in `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Everything but the facts given as flags is still the demo's wording. Set the `handymanCorp()` options in `astro.config.mjs`.
+3. Edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
 
 A client project owns only these files:
 
@@ -408,7 +419,7 @@ The library is built so a trade-specific layer (for example a plumbing library o
 
 ## Releasing
 
-Client projects can't install these packages from a Git tag, because npm can't install a subfolder of a repository. The packages have to be published to a registry, and that isn't set up yet. Each package publishes only `src/` (`files` in its `package.json`), as raw TypeScript and `.astro` source that the client's Astro build compiles.
+Client projects can't install these packages from a Git tag, because npm can't install a subfolder of a repository. The packages have to be published to a registry, and that isn't set up yet. Each package publishes only `src/` (`files` in its `package.json`), as raw TypeScript and `.astro` source that the client's Astro build compiles. `create-astro-template` is the exception: it publishes compiled JavaScript and a copy of every demo, made by its `build` target, which `nx release publish` runs first.
 
 ## Open decisions
 
