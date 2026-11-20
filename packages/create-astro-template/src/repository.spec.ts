@@ -29,12 +29,16 @@ describe("cloneRepository", () => {
     expect(await listThemes(clone)).toContain("handyman-solo");
   });
 
-  it("checks out what a theme needs, and nothing else", async () => {
+  it("checks out the theme's demo, and nothing else", async () => {
     await checkoutTheme(clone, "handyman-solo");
     const theme = await describeTheme(clone, "handyman-solo");
     expect(theme.library).toBe("@sycamore-lab/astro-handyman-solo");
-    expect(theme.colorThemes).toEqual(["ocotillo", "porchlight"]);
-    expect(theme.demo.companyName).toBe("Dana Reyes Plumbing");
+    expect(theme.libraryVersion).toMatch(/^\d+\.\d+\.\d+/u);
+    expect(theme.demo.companyName).not.toBe("");
+    expect(existsSync(path.join(clone, "packages/handyman-solo-demo"))).toBe(
+      true,
+    );
+    expect(existsSync(path.join(clone, "packages/handyman-solo"))).toBe(false);
     expect(existsSync(path.join(clone, "packages/handyman-corp-demo"))).toBe(
       false,
     );

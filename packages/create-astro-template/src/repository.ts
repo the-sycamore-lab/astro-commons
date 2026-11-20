@@ -18,7 +18,10 @@ export async function cloneRepository(
       "--depth=1",
       "--filter=blob:none",
       "--sparse",
+      // With Git for Windows' default of true, files would be checked out with CRLF and fail `prettier --check`.
+      "--config=core.autocrlf=false",
       ...branch,
+      "--",
       url,
       directory,
     ],
@@ -45,20 +48,20 @@ export async function listThemes(repoDir: string): Promise<string[]> {
     .toSorted();
 }
 
-/** Checks out what creating a project from `theme` reads: its demo, and its library's package.json and color themes. */
+/** Checks out the theme's demo, the only folder creating a project copies. */
 export async function checkoutTheme(
   repoDir: string,
   theme: string,
 ): Promise<void> {
-  await git(
-    [
-      "sparse-checkout",
-      "set",
-      `packages/${theme}-demo`,
-      `packages/${theme}/src/styles/themes`,
-    ],
-    repoDir,
-  );
+  await git(["sparse-checkout", "set", `packages/${theme}-demo`], repoDir);
+}
+
+/** A file at HEAD, checked out or not. */
+export async function readCommittedFile(
+  repoDir: string,
+  file: string,
+): Promise<string> {
+  return git(["show", `HEAD:${file}`], repoDir);
 }
 
 const execGit = promisify(execFile);

@@ -1,129 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import type { CompanyDetails } from "./options.ts";
 import {
-  phoneLink,
   replaceAllStrings,
-  setAstroLocales,
-  setAstroSite,
-  setColorTheme,
-  setCompanyDetails,
+  replaceInMarkdown,
+  replaceInYaml,
 } from "./transforms.ts";
-
-const config = `export default defineConfig({
-  site: "https://example-plumbing.com",
-  // Each locale other than English has its pages in src/pages/<locale>/.
-  i18n: {
-    defaultLocale: "en",
-    locales: ["en", "es", "zh-hant", "zh-hans", "pa"],
-  },
-  integrations: [handymanCorp()],
-});
-`;
-
-const noDetails: CompanyDetails = {
-  name: "Acme Plumbing",
-  site: undefined,
-  phone: undefined,
-  email: undefined,
-  city: undefined,
-  region: undefined,
-};
-
-describe("setAstroLocales", () => {
-  it("keeps the given locales", () => {
-    expect(setAstroLocales(config, ["en", "es"])).toContain(
-      'locales: ["en", "es"],',
-    );
-  });
-
-  it("removes i18n and its comment for the default locale alone", () => {
-    expect(setAstroLocales(config, ["en"])).toBe(`export default defineConfig({
-  site: "https://example-plumbing.com",
-  integrations: [handymanCorp()],
-});
-`);
-  });
-});
-
-describe("setAstroSite", () => {
-  it("replaces site", () => {
-    expect(setAstroSite(config, "https://acme.com")).toContain(
-      'site: "https://acme.com",',
-    );
-  });
-});
-
-describe("setColorTheme", () => {
-  it("swaps the theme file", () => {
-    const css = `@import "@sycamore-lab/astro-handyman-corp/styles";
-@import "@sycamore-lab/astro-handyman-corp/styles/themes/livery.css";
-`;
-    expect(setColorTheme(css, "@sycamore-lab/astro-handyman-corp", "copper"))
-      .toBe(`@import "@sycamore-lab/astro-handyman-corp/styles";
-@import "@sycamore-lab/astro-handyman-corp/styles/themes/copper.css";
-`);
-  });
-});
-
-describe("setCompanyDetails", () => {
-  const yaml = `# Comment kept
-name: Fairwater Plumbing
-contact:
-  phone: (614) 555-0100
-  phoneHref: tel:+16145550100
-  email: hello@example.com
-  address:
-    city: Columbus
-    region: OH
-  mapEmbed: https://www.google.com/maps?q=Columbus&output=embed
-`;
-
-  it("sets the fields it has and keeps comments", () => {
-    expect(
-      setCompanyDetails(yaml, {
-        name: "Acme Plumbing",
-        site: undefined,
-        phone: "(512) 555-0199",
-        email: "hi@acme.com",
-        city: "Austin",
-        region: "TX",
-      }),
-    ).toBe(`# Comment kept
-name: Acme Plumbing
-contact:
-  phone: (512) 555-0199
-  phoneHref: tel:+15125550199
-  email: hi@acme.com
-  address:
-    city: Austin
-    region: TX
-  mapEmbed: https://www.google.com/maps?q=Austin%2C%20TX&output=embed
-`);
-  });
-
-  it("adds no field the file leaves out", () => {
-    expect(
-      setCompanyDetails(yaml, { ...noDetails, phone: "(512) 555-0199" }),
-    ).not.toContain("sms");
-  });
-
-  it("leaves fields without a value as they are", () => {
-    expect(setCompanyDetails(yaml, noDetails)).toBe(
-      yaml.replace("Fairwater Plumbing", "Acme Plumbing"),
-    );
-  });
-});
-
-describe("phoneLink", () => {
-  it("adds +1 to a 10-digit number", () => {
-    expect(phoneLink("tel", "(512) 555-0199")).toBe("tel:+15125550199");
-  });
-
-  it("keeps an international number", () => {
-    expect(phoneLink("sms", "+44 20 7946 0958")).toBe("sms:+442079460958");
-  });
-});
 
 describe("replaceAllStrings", () => {
   it("replaces the longest match first", () => {
@@ -134,5 +15,83 @@ describe("replaceAllStrings", () => {
     expect(
       replaceAllStrings("Dana Reyes Plumbing, ask for Dana.", replacements),
     ).toBe("Acme Plumbing, ask for Sam.");
+  });
+
+  it("reads keys literally", () => {
+    expect(
+      replaceAllStrings(
+        "Brandt & Daughters (est. 1952)",
+        new Map([["(est. 1952)", "x"]]),
+      ),
+    ).toBe("Brandt & Daughters x");
+  });
+});
+
+describe("replaceInYaml", () => {
+  const yaml = `# Comment kept
+name: Fairwater Plumbing
+legalName: Fairwater Plumbing Co.
+description: Fairwater Plumbing has served Columbus since 1987.
+hours:
+  - days: Mon–Fri
+    time: 7am–6pm
+`;
+  const replacements = new Map([["Fairwater Plumbing", "Acme Plumbing"]]);
+
+  it("replaces in values, keeps comments and removes the given keys", () => {
+    expect(replaceInYaml(yaml, replacements, ["legalName"]))
+      .toBe(`# Comment kept
+name: Acme Plumbing
+description: Acme Plumbing has served Columbus since 1987.
+hours:
+  - days: Mon–Fri
+    time: 7am–6pm
+`);
+  });
+
+  it("quotes a name that would not be valid plain YAML", () => {
+    const edited = replaceInYaml(
+      yaml,
+      new Map([["Fairwater Plumbing", "Acme: Plumbing #1"]]),
+    );
+    expect(edited).toContain('name: "Acme: Plumbing #1"');
+  });
+});
+
+describe("replaceInMarkdown", () => {
+  const replacements = new Map([["Fairwater Plumbing", "Acme: Pipes"]]);
+
+  it("keeps frontmatter valid and replaces in the body as written", () => {
+    expect(
+      replaceInMarkdown(
+        `---
+layout: ../layouts/works-layout.astro
+description: Recent jobs by Fairwater Plumbing.
+---
+
+Fairwater Plumbing started in 1987.
+`,
+        replacements,
+      ),
+    ).toBe(`---
+layout: ../layouts/works-layout.astro
+description: "Recent jobs by Acme: Pipes."
+---
+
+Acme: Pipes started in 1987.
+`);
+  });
+
+  it("leaves frontmatter without the name untouched", () => {
+    const page = "---\ntitle:   Odd   spacing\n---\nFairwater Plumbing\n";
+    expect(replaceInMarkdown(page, replacements)).toBe(
+      "---\ntitle:   Odd   spacing\n---\nAcme: Pipes\n",
+    );
+  });
+
+  it("handles a page without frontmatter", () => {
+    expect(replaceInMarkdown("By Fairwater Plumbing", replacements)).toBe(
+      "By Acme: Pipes",
+    );
   });
 });

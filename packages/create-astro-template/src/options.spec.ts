@@ -1,75 +1,66 @@
 import { describe, expect, it } from "vitest";
 
-import type { CreateOptions } from "./options.ts";
-import { parseCommandLine, resolveOptions, resolveTheme } from "./options.ts";
+import { parseCommandLine, resolveTheme } from "./options.ts";
 import { defaultRepository } from "./repository.ts";
-import type { ThemeTemplate } from "./theme.ts";
 
-const theme: ThemeTemplate = {
-  name: "handyman-solo",
-  library: "@sycamore-lab/astro-handyman-solo",
-  libraryVersion: "0.1.0",
-  colorThemes: ["ocotillo", "porchlight"],
-  defaultLocale: "en",
-  locales: ["en", "es", "zh-hant", "zh-hans", "pa"],
-  demo: {
-    packageName: "handyman-solo-demo",
-    companyName: "Dana Reyes Plumbing",
-    site: "https://example-danareyesplumbing.com",
-  },
-};
+const required = ["--name", "Acme Plumbing", "--theme", "handyman-solo"];
 
-function parseOptions(argv: readonly string[]): CreateOptions | undefined {
-  const commandLine = parseCommandLine(argv);
-  if (!commandLine) {
-    return undefined;
-  }
-  resolveTheme(commandLine, ["handyman-corp", "handyman-solo"]);
-  return resolveOptions(commandLine, theme);
-}
-
-const required = ["acme-site", "--theme", "handyman-solo", "--name", "Acme"];
-
-describe("parseOptions", () => {
-  it("defaults to every locale and the first color theme", () => {
-    const options = parseOptions(required);
-    expect(options?.locales).toEqual(["en", "es", "zh-hant", "zh-hans", "pa"]);
-    expect(options?.colorTheme).toBe("ocotillo");
-    expect(options?.packageName).toBe("acme-site");
+describe("parseCommandLine", () => {
+  it("names the directory and package after the company by default", () => {
+    const commandLine = parseCommandLine(required);
+    expect(commandLine?.directory).toBe("acme-plumbing");
+    expect(commandLine?.packageName).toBe("acme-plumbing");
   });
 
-  it("clones the default repository unless --repo is given", () => {
-    expect(parseCommandLine(required)?.repository).toBe(defaultRepository);
+  it("takes the directory as the one positional argument", () => {
+    const commandLine = parseCommandLine(["sites/Acme Site", ...required]);
+    expect(commandLine?.directory).toBe("sites/Acme Site");
+    expect(commandLine?.packageName).toBe("acme-site");
+  });
+
+  it("drops accents from the package name", () => {
     expect(
-      parseCommandLine([...required, "--repo", "git@example.com:a/b.git"])
-        ?.repository,
-    ).toBe("git@example.com:a/b.git");
+      parseCommandLine(["--name", "Café Ñu", "--theme", "home-studio"])
+        ?.packageName,
+    ).toBe("cafe-nu");
   });
 
-  it("keeps locales in the theme's order", () => {
-    const options = parseOptions([...required, "--locales", "es, EN"]);
-    expect(options?.locales).toEqual(["en", "es"]);
+  it("clones the default repository and branch unless told otherwise", () => {
+    expect(parseCommandLine(required)).toMatchObject({
+      repository: defaultRepository,
+      ref: undefined,
+    });
+    expect(
+      parseCommandLine([
+        ...required,
+        "--repo",
+        "git@github.com:a/b.git",
+        "--ref",
+        "v1",
+      ]),
+    ).toMatchObject({ repository: "git@github.com:a/b.git", ref: "v1" });
   });
 
   it("returns undefined for --help", () => {
-    expect(parseOptions(["--help"])).toBeUndefined();
-  });
-
-  it("keeps only the origin of --site", () => {
-    const options = parseOptions([...required, "--site", "https://acme.com/"]);
-    expect(options?.company.site).toBe("https://acme.com");
+    expect(parseCommandLine(["--help"])).toBeUndefined();
   });
 
   it.each([
-    [["acme-site", "--name", "Acme"], /--theme is required/u],
-    [["acme-site", "--theme", "nope", "--name", "Acme"], /Unknown theme/u],
-    [["--theme", "handyman-solo", "--name", "Acme"], /directory/u],
-    [["acme-site", "--theme", "handyman-solo"], /--name is required/u],
-    [[...required, "--color-theme", "livery"], /no color theme "livery"/u],
-    [[...required, "--locales", "es,fr"], /no fr wording/u],
-    [[...required, "--locales", "es"], /must include the default locale/u],
-    [[...required, "--site", "acme.com"], /full URL/u],
+    [["--theme", "handyman-solo"], /--name is required/u],
+    [["--name", "Acme"], /--theme is required/u],
+    [["a", "b", ...required], /Unexpected arguments: b/u],
+    [[...required, "--repo=--upload-pack=touch x"], /repository URL/u],
+    [[...required, "--site", "https://acme.com"], /Unknown option '--site'/u],
   ])("rejects %j", (argv, message) => {
-    expect(() => parseOptions(argv)).toThrow(message);
+    expect(() => parseCommandLine(argv)).toThrow(message);
+  });
+});
+
+describe("resolveTheme", () => {
+  it("lists the repository's themes for an unknown one", () => {
+    const commandLine = parseCommandLine(["--name", "Acme", "--theme", "nope"]);
+    expect(() =>
+      resolveTheme(commandLine!, ["handyman-corp", "home-studio"]),
+    ).toThrow("Pick one of: handyman-corp, home-studio.");
   });
 });

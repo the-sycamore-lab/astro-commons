@@ -82,7 +82,7 @@ async function writeCspellConfig(
   const words = new Set([
     ...(root.words as string[]),
     ...(demo.words as string[]),
-    ...(options.company.name.match(/\p{L}{2,}/gu) ?? []),
+    ...(options.name.match(/\p{L}{2,}/gu) ?? []),
   ]);
   const standalone = {
     $schema: root.$schema,
@@ -107,8 +107,8 @@ node_modules/
 .DS_Store
 `;
 
-function formatReadme({ company, theme, colorTheme }: CreateOptions): string {
-  return `# ${company.name}
+function formatReadme({ name, theme }: CreateOptions): string {
+  return `# ${name}
 
 A site built on [\`${theme.library}\`](https://www.npmjs.com/package/${theme.library}), created with \`npm init @sycamore-lab/astro-template\` from the \`${theme.name}\` demo.
 
@@ -122,14 +122,15 @@ A site built on [\`${theme.library}\`](https://www.npmjs.com/package/${theme.lib
 
 ## What to fill in
 
-The project starts as a copy of the demo, with the company name, contact details, site and languages set. Everything else is still the demo's wording.
+The project starts as a copy of the demo with the company name set. Everything else is still the demo's: contact details, site, wording and photos.
 
-- \`src/content/<locale>/company.yaml\`: what is true about the business. Optional fields can be deleted; whatever shows them is then left out.
+- \`astro.config.mjs\`: \`site\`, and the languages in \`i18n\`. A language you drop also drops its folders in \`src/content/\` and \`src/pages/\`.
+- \`src/content/<locale>/company.yaml\`: what is true about the business: contact details, address, hours, credentials. Optional fields can be deleted; whatever shows them is then left out.
 - \`src/content/<locale>/\`: the other collections (services, areas, reviews, FAQs, team…), and \`text.yaml\` for wording.
 - \`src/pages/\`: one Markdown or MDX file per page and language.
 - \`src/layouts/\`: the library sections each page stacks.
 - \`src/config/variants.ts\`: which variant each swappable section uses.
-- \`src/styles/global.css\`: the color theme, now ${colorTheme} (also: ${theme.colorThemes.filter((name) => name !== colorTheme).join(", ")}).
+- \`src/styles/global.css\`: the color theme, one of the files in the library's \`src/styles/themes/\`.
 - \`.env\`: \`WEB3_FORMS_KEY\`, see \`.env.example\`.
 - \`public/\`: favicon and client photos.
 

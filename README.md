@@ -23,7 +23,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`      | `singleton()`, a content loader that reads one YAML file as a single entry                                                                                                                      |
 | `@sycamore-lab/astro-page-layout`         | `page-layout`           | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page                                                                                       |
 | `@sycamore-lab/astro-business-schemas`    | `business-schemas`      | Zod schemas for the facts most business sites hold (`contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`, `workSchema`, `ratingsSchema`, `credentialsSchema`) and `listContactLinks` |
-| `@sycamore-lab/create-astro-template`     | `create-astro-template` | `npm init @sycamore-lab/astro-template`: clones this repository and copies a demo as a client project, with the theme and client details given as flags                                         |
+| `@sycamore-lab/create-astro-template`     | `create-astro-template` | `npm init @sycamore-lab/astro-template`: clones this repository and copies a demo as a client project, given the theme and the client's name                                                    |
 
 Every `handyman-*` library, and `home-studio`, depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about the template libraries or each other, and can be used by any Astro site.
 
@@ -189,19 +189,16 @@ What the library covers:
 
 ## Starting a client project
 
-1. Create the project from the theme's demo, giving the client's details as flags:
+1. Create the project from the theme's demo:
 
    ```sh
-   npm init @sycamore-lab/astro-template acme-plumbing -- \
-     --theme handyman-corp --name "Acme Plumbing" --site https://acmeplumbing.com \
-     --phone "(614) 555-0100" --email hello@acmeplumbing.com --city Columbus --region OH \
-     --locales en,es --color-theme copper
+   npm init @sycamore-lab/astro-template -- --name "Acme Plumbing" --theme handyman-corp
    ```
 
-   It clones this repository with your own git access (shallow, and only the theme's folders), copies the demo without its Nx and Lighthouse files, adds `npm run dev`, `build`, `preview`, `check` and `fix`, keeps only the languages in `--locales`, and writes the name, site, contact details and color theme into the config and every `company.yaml`. `--ref` copies from a branch or tag instead of the default branch, and `--help` lists every flag; see [its README](packages/create-astro-template/README.md).
+   It clones this repository with your own git access (shallow, and only the theme's demo), copies the demo into `acme-plumbing/` without its Nx and Lighthouse files, adds `npm run dev`, `build`, `preview`, `check` and `fix`, and puts the client's name wherever the demo company's appears. `--repo` and `--ref` clone another remote, branch or tag; see [its README](packages/create-astro-template/README.md).
 
-2. Fill in `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Everything but the facts given as flags is still the demo's wording. Set the `handymanCorp()` options in `astro.config.mjs`.
-3. Edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
+2. Set `site`, and `i18n` for the client's languages, in `astro.config.mjs`, and delete the folders in `src/content/` and `src/pages/` of the languages you drop. Fill in `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Everything but the name is still the demo's: contact details, facts and wording. Set the `handymanCorp()` options in `astro.config.mjs`.
+3. Pick a color theme in `src/styles/global.css`, and edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
 
 A client project owns only these files:
 

@@ -5,100 +5,109 @@ import type { CreateOptions } from "./options.ts";
 import { monorepoOnlyFiles, writeStandaloneFiles } from "./project-files.ts";
 import {
   replaceAllStrings,
-  setAstroLocales,
-  setAstroSite,
-  setColorTheme,
-  setCompanyDetails,
+  replaceInMarkdown,
+  replaceInYaml,
 } from "./transforms.ts";
 import { UsageError } from "./usage-error.ts";
 
-/** Copies the theme's demo from a checkout of the repository into `options.directory`, as a standalone project with the client's details. */
+/**
+ * Copies the theme's demo from a clone of the repository into `options.directory`, as a standalone project
+ * under the client's name. On failure, removes what it wrote, so the command can be run again.
+ */
 export async function createProject(
   options: CreateOptions,
   repoDir: string,
 ): Promise<void> {
   const target = path.resolve(options.directory);
-  await ensureEmpty(target);
-  await cp(
-    path.join(repoDir, "packages", options.theme.demo.packageName),
-    target,
-    {
-      recursive: true,
-      filter: (source) => !monorepoOnlyFiles.has(path.basename(source)),
-    },
-  );
-  await writeStandaloneFiles(target, repoDir, options);
-  await removeUnusedLocales(target, options);
-  await replaceDemoValues(target, options);
-  await editFile(target, "astro.config.mjs", (config) =>
-    editAstroConfig(config, options),
-  );
-  await editFile(target, "src/styles/global.css", (css) =>
-    setColorTheme(css, options.theme.library, options.colorTheme),
-  );
-  await editCompanyFiles(target, options);
-}
-
-export async function ensureEmpty(target: string): Promise<void> {
-  const entries = await readdir(target).catch(() => []);
-  if (entries.length > 0) {
-    throw new UsageError(`${target} already exists and is not empty.`);
+  const existed = await ensureEmpty(target);
+  try {
+    await cp(
+      path.join(repoDir, "packages", options.theme.demo.packageName),
+      target,
+      {
+        recursive: true,
+        filter: (source) => !monorepoOnlyFiles.has(path.basename(source)),
+      },
+    );
+    await writeStandaloneFiles(target, repoDir, options);
+    await replaceDemoValues(target, options);
+  } catch (error) {
+    await removeWritten(target, existed);
+    throw error;
   }
 }
 
-async function removeUnusedLocales(
-  target: string,
-  options: CreateOptions,
-): Promise<void> {
-  const unused = options.theme.locales.filter(
-    (locale) => !options.locales.includes(locale),
-  );
-  const folders = unused.flatMap((locale) => [
-    path.join(target, "src/content", locale),
-    path.join(target, "src/pages", locale),
-  ]);
+/** Fails unless `target` is missing or an empty directory. Returns whether it exists. */
+export async function ensureEmpty(target: string): Promise<boolean> {
+  const entries = await readdir(target).catch((error: unknown) => {
+    if (isErrorCode(error, "ENOENT")) {
+      return undefined;
+    }
+    throw new UsageError(
+      `Cannot create the project in ${target}: ${String(error)}`,
+    );
+  });
+  if (entries !== undefined && entries.length > 0) {
+    throw new UsageError(`${target} already exists and is not empty.`);
+  }
+  return entries !== undefined;
+}
+
+/** Empties a directory that was empty before, such as the current one, rather than removing it. */
+async function removeWritten(target: string, existed: boolean): Promise<void> {
+  if (!existed) {
+    await rm(target, { recursive: true, force: true });
+    return;
+  }
+  const entries = await readdir(target);
   await Promise.all(
-    folders.map((folder) => rm(folder, { recursive: true, force: true })),
+    entries.map((entry) =>
+      rm(path.join(target, entry), { recursive: true, force: true }),
+    ),
   );
 }
 
+/**
+ * Puts the client's name and package name wherever the demo's appear. The demo's legal name is removed, since
+ * it would otherwise turn into a made-up entity ("Acme LLC"). All other facts, contact details included, are
+ * still the demo's.
+ */
 async function replaceDemoValues(
   target: string,
   options: CreateOptions,
 ): Promise<void> {
   const { demo } = options.theme;
   const replacements = new Map([
-    [demo.companyName, options.company.name],
+    [demo.companyName, options.name],
     [demo.packageName, options.packageName],
   ]);
-  if (options.company.site !== undefined) {
-    replacements.set(demo.site, options.company.site);
-  }
   const files = await listTextFiles(target);
   await Promise.all(
     files.map((file) =>
-      editFile(target, file, (text) => replaceAllStrings(text, replacements)),
+      editFile(target, file, (text) => {
+        if (isYaml(file)) {
+          return editYaml(file, text, replacements);
+        }
+        return isMarkdown(file)
+          ? replaceInMarkdown(text, replacements)
+          : replaceAllStrings(text, replacements);
+      }),
     ),
   );
 }
 
-function editAstroConfig(config: string, options: CreateOptions): string {
-  const { site } = options.company;
-  const withLocales = setAstroLocales(config, options.locales);
-  return site === undefined ? withLocales : setAstroSite(withLocales, site);
-}
-
-async function editCompanyFiles(
-  target: string,
-  options: CreateOptions,
-): Promise<void> {
-  await Promise.all(
-    options.locales.map((locale) =>
-      editFile(target, `src/content/${locale}/company.yaml`, (yaml) =>
-        setCompanyDetails(yaml, options.company),
-      ),
-    ),
-  );
+/** Only re-serializes a YAML file that needs a change, so the others keep their exact formatting. */
+function editYaml(
+  file: string,
+  text: string,
+  replacements: ReadonlyMap<string, string>,
+): string {
+  const removeKeys =
+    path.basename(file) === "company.yaml" ? ["legalName"] : [];
+  const needsEdit =
+    [...replacements.keys()].some((key) => text.includes(key)) ||
+    removeKeys.some((key) => new RegExp(`^${key}:`, "mu").test(text));
+  return needsEdit ? replaceInYaml(text, replacements, removeKeys) : text;
 }
 
 async function listTextFiles(target: string): Promise<string[]> {
@@ -115,6 +124,14 @@ async function listTextFiles(target: string): Promise<string[]> {
 
 function isTextFile(fileName: string): boolean {
   return textExtensions.has(path.extname(fileName)) || fileName.startsWith(".");
+}
+
+function isMarkdown(fileName: string): boolean {
+  return [".md", ".mdx"].includes(path.extname(fileName));
+}
+
+function isYaml(fileName: string): boolean {
+  return [".yaml", ".yml"].includes(path.extname(fileName));
 }
 
 const textExtensions = new Set([
@@ -143,4 +160,8 @@ async function editFile(
   if (edited !== text) {
     await writeFile(filePath, edited);
   }
+}
+
+function isErrorCode(error: unknown, code: string): boolean {
+  return error instanceof Error && "code" in error && error.code === code;
 }

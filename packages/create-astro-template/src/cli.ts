@@ -32,6 +32,9 @@ async function main(argv: readonly string[]): Promise<void> {
     return;
   }
   await ensureEmpty(path.resolve(commandLine.directory));
+  process.stdout.write(
+    `Cloning ${commandLine.repository}${formatRef(commandLine)}…\n`,
+  );
   const options = await withClone(async (repoDir) => {
     const resolved = await readRepository(commandLine, repoDir);
     await createProject(resolved, repoDir);
@@ -53,41 +56,57 @@ async function readRepository(
   commandLine: CommandLine,
   repoDir: string,
 ): Promise<CreateOptions> {
-  const ref = commandLine.ref === undefined ? "" : ` at ${commandLine.ref}`;
-  process.stdout.write(`Cloning ${commandLine.repository}${ref}…\n`);
   await cloneRepository(commandLine.repository, commandLine.ref, repoDir).catch(
     (error: unknown) => {
       throw new UsageError(
-        `Could not clone ${commandLine.repository}${ref}. It needs git, and access to the repository.\n${gitMessage(error)}`,
+        `Could not clone ${commandLine.repository}${formatRef(commandLine)}. It needs git, and read access to the repository.\n${gitMessage(error)}`,
       );
     },
   );
-  const theme = resolveTheme(commandLine, await listThemes(repoDir));
-  await checkoutTheme(repoDir, theme);
-  return resolveOptions(commandLine, await describeTheme(repoDir, theme));
+  try {
+    const theme = resolveTheme(commandLine, await listThemes(repoDir));
+    await checkoutTheme(repoDir, theme);
+    return resolveOptions(commandLine, await describeTheme(repoDir, theme));
+  } catch (error) {
+    if (error instanceof UsageError) {
+      throw error;
+    }
+    throw new UsageError(
+      `Could not read the theme from the clone.\n${gitMessage(error)}`,
+    );
+  }
+}
+
+function formatRef(commandLine: CommandLine): string {
+  return commandLine.ref === undefined ? "" : ` at ${commandLine.ref}`;
 }
 
 function formatNextSteps(options: CreateOptions): string {
   const relative =
     path.relative(process.cwd(), path.resolve(options.directory)) || ".";
   return [
-    `Created ${options.company.name} from ${options.theme.name} (${options.colorTheme}) in ${relative}, in ${options.locales.join(", ")}.`,
+    `Created ${options.name} from the ${options.theme.name} demo in ${relative}.`,
     "",
     "Next:",
     `  cd ${relative}`,
     "  npm install",
     "  npm run dev",
     "",
-    "Then fill in src/content/<locale>/ and the pages in src/pages/: they still hold the demo's wording.",
+    "Then replace the demo's facts and wording: the site and languages in astro.config.mjs, src/content/<locale>/ and src/pages/ (see README.md).",
     "",
   ].join("\n");
 }
 
+/** git's own message, or why git could not run at all. */
 function gitMessage(error: unknown): string {
-  if (error instanceof Error && "stderr" in error) {
-    return String(error.stderr).trim();
+  if (!(error instanceof Error)) {
+    return String(error);
   }
-  return String(error);
+  if ("code" in error && error.code === "ENOENT") {
+    return "git is not installed, or not on the PATH.";
+  }
+  const stderr = "stderr" in error ? String(error.stderr).trim() : "";
+  return stderr || error.message;
 }
 
 function isParseArgsError(error: unknown): error is Error {

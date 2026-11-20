@@ -1,60 +1,6 @@
-import { parseDocument } from "yaml";
+import { parseDocument, visit } from "yaml";
 
-import type { CompanyDetails } from "./options.ts";
-
-/** Sets `i18n.locales` in astro.config.mjs, or removes `i18n` when only the default locale is left. */
-export function setAstroLocales(
-  config: string,
-  locales: readonly string[],
-): string {
-  if (locales.length === 1) {
-    return config.replace(i18nBlock, "");
-  }
-  const list = locales.map((locale) => `"${locale}"`).join(", ");
-  return config.replace(localesList, `$1[${list}]`);
-}
-
-export function setAstroSite(config: string, site: string): string {
-  return config.replace(siteLine, `$1"${site}"`);
-}
-
-/** Points global.css at another of the library's color theme files. */
-export function setColorTheme(
-  css: string,
-  library: string,
-  colorTheme: string,
-): string {
-  const themeImport = new RegExp(
-    `(@import "${escapeRegExp(library)}/styles/themes/)[^"]+(\\.css")`,
-    "u",
-  );
-  return css.replace(themeImport, `$1${colorTheme}$2`);
-}
-
-/** Writes the company's details into company.yaml, keeping its comments, and only the fields it already has. */
-export function setCompanyDetails(
-  yaml: string,
-  company: CompanyDetails,
-): string {
-  const document = parseDocument(yaml);
-  const fields: readonly (readonly [readonly string[], string | undefined])[] =
-    [
-      [["name"], company.name],
-      [["contact", "phone"], company.phone],
-      [["contact", "phoneHref"], phoneLink("tel", company.phone)],
-      [["contact", "sms"], phoneLink("sms", company.phone)],
-      [["contact", "email"], company.email],
-      [["contact", "address", "city"], company.city],
-      [["contact", "address", "region"], company.region],
-      [["contact", "mapEmbed"], mapEmbed(company)],
-    ];
-  for (const [keys, value] of fields) {
-    if (value !== undefined && document.hasIn(keys)) {
-      document.setIn(keys, value);
-    }
-  }
-  return document.toString({ lineWidth: 0 });
-}
+import { UsageError } from "./usage-error.ts";
 
 /** Replaces every occurrence of each key with its value, longest key first so a name inside another isn't replaced twice. */
 export function replaceAllStrings(
@@ -71,34 +17,53 @@ export function replaceAllStrings(
   return text.replace(pattern, (match) => replacements.get(match) ?? match);
 }
 
-/** `tel:` or `sms:` link for a displayed phone number. A 10-digit number without a country code is taken as North American. */
-export function phoneLink(
-  scheme: "tel" | "sms",
-  phone: string | undefined,
-): string | undefined {
-  if (phone === undefined) {
-    return undefined;
+/**
+ * `replaceAllStrings` inside a YAML file's string values, so a replacement such as a name with `: ` in it
+ * stays valid YAML. Keeps comments. Removes any key in `removeKeys` from the top-level map.
+ */
+export function replaceInYaml(
+  yaml: string,
+  replacements: ReadonlyMap<string, string>,
+  removeKeys: readonly string[] = [],
+): string {
+  const document = parseDocument(yaml);
+  visit(document, {
+    Scalar(_key, node) {
+      if (typeof node.value === "string") {
+        node.value = replaceAllStrings(node.value, replacements);
+      }
+    },
+  });
+  for (const key of removeKeys) {
+    document.delete(key);
   }
-  const digits = phone.replaceAll(/\D/gu, "");
-  const international = phone.trim().startsWith("+");
-  const number =
-    !international && digits.length === 10 ? `+1${digits}` : `+${digits}`;
-  return `${scheme}:${number}`;
+  if (document.errors.length > 0) {
+    throw new UsageError(
+      `Could not edit a YAML file: ${document.errors[0]?.message}`,
+    );
+  }
+  return document.toString({ lineWidth: 0 });
 }
 
-/** The `i18n` property and the comment line above it. */
-const i18nBlock =
-  /\n(?:[ \t]*\/\/[^\n]*\n)?[ \t]*i18n: \{[\s\S]*?\n[ \t]*\},(?=\n)/u;
-const localesList = /(\blocales:\s*)\[[^\]]*\]/u;
-const siteLine = /(\bsite:\s*)"[^"]*"/u;
-
-function mapEmbed(company: CompanyDetails): string | undefined {
-  if (company.city === undefined) {
-    return undefined;
+/** `replaceAllStrings` for a Markdown or MDX page, through `replaceInYaml` for its frontmatter. */
+export function replaceInMarkdown(
+  markdown: string,
+  replacements: ReadonlyMap<string, string>,
+): string {
+  const frontmatter = frontmatterPattern.exec(markdown);
+  if (!frontmatter) {
+    return replaceAllStrings(markdown, replacements);
   }
-  const place = [company.city, company.region].filter(Boolean).join(", ");
-  return `https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`;
+  const [whole, open = "", yaml = "", close = ""] = frontmatter;
+  const body = markdown.slice(whole.length);
+  const edited =
+    replaceAllStrings(yaml, replacements) === yaml
+      ? yaml
+      : replaceInYaml(yaml, replacements);
+  return `${open}${edited}${close}${replaceAllStrings(body, replacements)}`;
 }
+
+const frontmatterPattern = /^(---\r?\n)([\s\S]*?\r?\n)(---(?:\r?\n|$))/u;
 
 function escapeRegExp(text: string): string {
   return text.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`);
