@@ -1,7 +1,7 @@
 {
   "name": "@sycamore-lab/astro-handyman-family",
   "version": "0.1.0",
-  "description": "Astro sections, layouts and content schemas for small home-service business sites.",
+  "description": "Astro sections, layouts and content schemas for warm, neighborly family-run home-service businesses.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",
