@@ -6,22 +6,10 @@
   "targets": {
     "build": {
       "executor": "nx:run-commands",
-      "inputs": [
-        "default",
-        "{workspaceRoot}/cspell.json",
-        "{workspaceRoot}/package.json",
-        "{workspaceRoot}/packages/*/package.json",
-        "{workspaceRoot}/packages/*-demo/**/*",
-        "{workspaceRoot}/packages/*/src/styles/themes/*.css"
-      ],
-      "outputs": ["{projectRoot}/dist", "{projectRoot}/templates"],
+      "outputs": ["{projectRoot}/dist"],
       "options": {
         "cwd": "{projectRoot}",
-        "commands": [
-          "rm -rf dist && tsc -p tsconfig.build.json",
-          "node scripts/build-templates.ts"
-        ],
-        "parallel": false
+        "command": "rm -rf dist && tsc -p tsconfig.build.json"
       }
     },
     "check": {
@@ -40,7 +28,7 @@
           },
           {
             "prefix": "format",
-            "command": "prettier --check --ignore-path ../../.prettierignore --ignore-path .gitignore ."
+            "command": "prettier --check --ignore-path ../../.prettierignore ."
           },
           {
             "prefix": "spelling",
@@ -51,7 +39,6 @@
     },
     "test": {
       "executor": "nx:run-commands",
-      "dependsOn": ["build"],
       "options": {
         "cwd": "{projectRoot}",
         "command": "vitest run"
@@ -69,7 +56,7 @@
           },
           {
             "prefix": "format",
-            "command": "prettier --write --ignore-path ../../.prettierignore --ignore-path .gitignore ."
+            "command": "prettier --write --ignore-path ../../.prettierignore ."
           }
         ]
       }

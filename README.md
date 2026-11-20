@@ -23,7 +23,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`      | `singleton()`, a content loader that reads one YAML file as a single entry                                                                                                                      |
 | `@sycamore-lab/astro-page-layout`         | `page-layout`           | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page                                                                                       |
 | `@sycamore-lab/astro-business-schemas`    | `business-schemas`      | Zod schemas for the facts most business sites hold (`contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`, `workSchema`, `ratingsSchema`, `credentialsSchema`) and `listContactLinks` |
-| `@sycamore-lab/create-astro-template`     | `create-astro-template` | `npm init @sycamore-lab/astro-template`: creates a client project from a demo, with the theme and client details given as flags                                                                 |
+| `@sycamore-lab/create-astro-template`     | `create-astro-template` | `npm init @sycamore-lab/astro-template`: clones this repository and copies a demo as a client project, with the theme and client details given as flags                                         |
 
 Every `handyman-*` library, and `home-studio`, depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about the template libraries or each other, and can be used by any Astro site.
 
@@ -118,7 +118,7 @@ packages/
   singleton-loader/          template-agnostic
   page-layout/               template-agnostic
   business-schemas/          template-agnostic
-  create-astro-template/     `npm init @sycamore-lab/astro-template`; its build copies every *-demo into templates/
+  create-astro-template/     `npm init @sycamore-lab/astro-template`: clones this repository and copies a *-demo
 nx.json                      task caching and dependencies
 project.json                 the root's own check and fix
 cspell.json                  spell-check dictionary (English and Spanish)
@@ -198,7 +198,7 @@ What the library covers:
      --locales en,es --color-theme copper
    ```
 
-   It copies the demo without its Nx and Lighthouse files, adds `npm run dev`, `build`, `preview`, `check` and `fix`, keeps only the languages in `--locales`, and writes the name, site, contact details and color theme into the config and every `company.yaml`. `--help` lists the themes and every flag; see [its README](packages/create-astro-template/README.md).
+   It clones this repository with your own git access (shallow, and only the theme's folders), copies the demo without its Nx and Lighthouse files, adds `npm run dev`, `build`, `preview`, `check` and `fix`, keeps only the languages in `--locales`, and writes the name, site, contact details and color theme into the config and every `company.yaml`. `--ref` copies from a branch or tag instead of the default branch, and `--help` lists every flag; see [its README](packages/create-astro-template/README.md).
 
 2. Fill in `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Everything but the facts given as flags is still the demo's wording. Set the `handymanCorp()` options in `astro.config.mjs`.
 3. Edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
@@ -419,7 +419,7 @@ The library is built so a trade-specific layer (for example a plumbing library o
 
 ## Releasing
 
-Client projects can't install these packages from a Git tag, because npm can't install a subfolder of a repository. The packages have to be published to a registry, and that isn't set up yet. Each package publishes only `src/` (`files` in its `package.json`), as raw TypeScript and `.astro` source that the client's Astro build compiles. `create-astro-template` is the exception: it publishes compiled JavaScript and a copy of every demo, made by its `build` target, which `nx release publish` runs first.
+Client projects can't install these packages from a Git tag, because npm can't install a subfolder of a repository. The packages have to be published to a registry, and that isn't set up yet. Each package publishes only `src/` (`files` in its `package.json`), as raw TypeScript and `.astro` source that the client's Astro build compiles. `create-astro-template` is the exception: it publishes compiled JavaScript, made by its `build` target, which `nx release publish` runs first. It holds no demos: it copies them from the repository when it runs, so a project gets the demo as it is on the default branch (or `--ref`), whatever version of `create-astro-template` is installed.
 
 ## Open decisions
 

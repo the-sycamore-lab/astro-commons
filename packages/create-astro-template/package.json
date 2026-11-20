@@ -1,7 +1,7 @@
 {
   "name": "@sycamore-lab/create-astro-template",
   "version": "0.1.0",
-  "description": "Create a client project from one of the Sycamore Lab themes: npm init @sycamore-lab/astro-template.",
+  "description": "Create a client project from one of the Sycamore Lab themes, copied from the repository at run time: npm init @sycamore-lab/astro-template.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",
@@ -19,8 +19,7 @@
   },
   "files": [
     "dist",
-    "!dist/**/*.spec.*",
-    "templates"
+    "!dist/**/*.spec.*"
   ],
   "dependencies": {
     "yaml": "^2.9.1"

@@ -1,15 +1,14 @@
 import path from "node:path";
 import { parseArgs } from "node:util";
 
-import type { TemplateManifest, ThemeTemplate } from "./manifest.ts";
-import { findTheme } from "./manifest.ts";
+import { defaultRepository } from "./repository.ts";
+import type { ThemeTemplate } from "./theme.ts";
 import { UsageError } from "./usage-error.ts";
 
-/** Reads the command line. Returns `undefined` when it asks for `--help`. */
-export function parseOptions(
+/** Reads the command line. Returns `undefined` when it asks for `--help`. Checks that need the theme come later, in `resolveTheme` and `resolveOptions`, once the repository is cloned. */
+export function parseCommandLine(
   argv: readonly string[],
-  manifest: TemplateManifest,
-): CreateOptions | undefined {
+): CommandLine | undefined {
   const { values, positionals } = parseArgs({
     args: [...argv],
     options: optionSpecs,
@@ -19,14 +18,15 @@ export function parseOptions(
   if (values.help) {
     return undefined;
   }
-  const theme = requireTheme(manifest, values.theme);
   const directory = requireDirectory(positionals);
   return {
     directory,
-    theme,
+    theme: requireValue("theme", values.theme),
+    repository: values.repo ?? defaultRepository,
+    ref: values.ref,
     packageName: values["package-name"] ?? toPackageName(directory),
-    colorTheme: readColorTheme(theme, values["color-theme"]),
-    locales: readLocales(theme, values.locales),
+    colorTheme: values["color-theme"],
+    locales: values.locales,
     company: {
       name: requireValue("name", values.name),
       site: values.site === undefined ? undefined : readSite(values.site),
@@ -38,35 +38,66 @@ export function parseOptions(
   };
 }
 
-export function formatHelp(manifest: TemplateManifest): string {
-  const themes = manifest.themes.map(
-    (theme) =>
-      `  ${theme.name.padEnd(22)}${theme.description}\n${"".padEnd(24)}color themes: ${theme.colorThemes.join(", ")}`,
-  );
-  return [
-    "Create a client project from one of the themes.",
-    "",
-    "Usage:",
-    "  npm init @sycamore-lab/astro-template <directory> -- --theme <theme> --name <company> [options]",
-    "",
-    "Options:",
-    "  --theme <theme>          Required. One of the themes below",
-    "  --name <company>         Required. The client's company name",
-    "  --site <url>             The site's address, such as https://example.com",
-    "  --phone <number>         Phone number as displayed, such as (520) 555-0147",
-    "  --email <address>        Contact email",
-    "  --city <city>            City of the business",
-    "  --region <region>        State or region, such as AZ",
-    "  --locales <list>         Comma-separated languages to keep (default: all of the theme's)",
-    "  --color-theme <name>     One of the theme's color themes (default: its first)",
-    "  --package-name <name>    package.json name (default: from the directory)",
-    "  -h, --help               Show this help",
-    "",
-    "Themes:",
-    ...themes,
-    "",
-  ].join("\n");
+/** Checks the command line's theme against the themes the repository has. */
+export function resolveTheme(
+  commandLine: CommandLine,
+  themes: readonly string[],
+): string {
+  if (!themes.includes(commandLine.theme)) {
+    throw new UsageError(
+      `Unknown theme "${commandLine.theme}". Pick one of: ${themes.join(", ")}.`,
+    );
+  }
+  return commandLine.theme;
 }
+
+export function resolveOptions(
+  commandLine: CommandLine,
+  theme: ThemeTemplate,
+): CreateOptions {
+  return {
+    directory: commandLine.directory,
+    theme,
+    packageName: commandLine.packageName,
+    colorTheme: readColorTheme(theme, commandLine.colorTheme),
+    locales: readLocales(theme, commandLine.locales),
+    company: commandLine.company,
+  };
+}
+
+export const help = `Create a client project from one of the themes in the astro-commons repository.
+
+Usage:
+  npm init @sycamore-lab/astro-template <directory> -- --theme <theme> --name <company> [options]
+
+Clones the repository with git (your own GitHub access applies) and copies the theme's demo.
+
+Options:
+  --theme <theme>          Required. A theme in the repository, such as handyman-solo or home-studio
+  --name <company>         Required. The client's company name
+  --site <url>             The site's address, such as https://example.com
+  --phone <number>         Phone number as displayed, such as (520) 555-0147
+  --email <address>        Contact email
+  --city <city>            City of the business
+  --region <region>        State or region, such as AZ
+  --locales <list>         Comma-separated languages to keep (default: all of the theme's)
+  --color-theme <name>     One of the theme's color themes (default: the demo's)
+  --package-name <name>    package.json name (default: from the directory)
+  --repo <url>             Repository to clone (default: ${defaultRepository})
+  --ref <branch-or-tag>    Branch or tag to copy from (default: the repository's default branch)
+  -h, --help               Show this help
+`;
+
+export type CommandLine = {
+  readonly directory: string;
+  readonly theme: string;
+  readonly repository: string;
+  readonly ref: string | undefined;
+  readonly packageName: string;
+  readonly colorTheme: string | undefined;
+  readonly locales: string | undefined;
+  readonly company: CompanyDetails;
+};
 
 export type CreateOptions = {
   readonly directory: string;
@@ -98,6 +129,8 @@ const optionSpecs = {
   locales: { type: "string" },
   "color-theme": { type: "string" },
   "package-name": { type: "string" },
+  repo: { type: "string" },
+  ref: { type: "string" },
   help: { type: "boolean", short: "h" },
 } as const;
 
@@ -107,18 +140,6 @@ function requireValue(flag: string, value: string | undefined): string {
     throw new UsageError(`--${flag} is required.`);
   }
   return trimmed;
-}
-
-function requireTheme(
-  manifest: TemplateManifest,
-  name: string | undefined,
-): ThemeTemplate {
-  const names = manifest.themes.map((theme) => theme.name).join(", ");
-  const theme = findTheme(manifest, requireValue("theme", name));
-  if (!theme) {
-    throw new UsageError(`Unknown theme "${name}". Pick one of: ${names}.`);
-  }
-  return theme;
 }
 
 function requireDirectory(positionals: readonly string[]): string {

@@ -7,12 +7,13 @@ import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { createProject } from "./create-project.ts";
-import { readManifest } from "./manifest.ts";
-import { parseOptions } from "./options.ts";
+import { parseCommandLine, resolveOptions, resolveTheme } from "./options.ts";
+import { listThemes } from "./repository.ts";
+import { describeTheme } from "./theme.ts";
 
-// Built by the `build` target, which `test` depends on.
-const templatesDir = fileURLToPath(new URL("../templates", import.meta.url));
-const manifest = await readManifest(templatesDir);
+// This checkout stands in for the clone: it has every package checked out.
+const repoDir = fileURLToPath(new URL("../../..", import.meta.url));
+const themes = await listThemes(repoDir);
 
 describe("createProject", () => {
   let parent = "";
@@ -28,21 +29,37 @@ describe("createProject", () => {
     extra: readonly string[] = [],
   ): Promise<CreatedProject> {
     const directory = path.join(parent, "acme-site");
-    const options = parseOptions(
-      [directory, "--theme", theme, "--name", "Acme Plumbing", ...extra],
-      manifest,
-    );
-    if (!options) {
-      throw new Error("Expected options");
+    const commandLine = parseCommandLine([
+      directory,
+      "--theme",
+      theme,
+      "--name",
+      "Acme Plumbing",
+      ...extra,
+    ]);
+    if (!commandLine) {
+      throw new Error("Expected a command line");
     }
-    await createProject(options, templatesDir);
+    const name = resolveTheme(commandLine, themes);
+    const options = resolveOptions(
+      commandLine,
+      await describeTheme(repoDir, name),
+    );
+    await createProject(options, repoDir);
     return {
       read: (file: string) => readFile(path.join(directory, file), "utf8"),
       exists: (file: string) => existsSync(path.join(directory, file)),
     };
   }
 
-  it.each(manifest.themes.map((theme) => theme.name))(
+  it("finds every theme", () => {
+    expect(themes).toEqual(
+      expect.arrayContaining(["handyman-corp", "handyman-solo", "home-studio"]),
+    );
+    expect(themes).not.toContain("i18n");
+  });
+
+  it.each(themes)(
     "creates a %s project with the client's details",
     async (theme) => {
       const project = await create(theme, [
@@ -74,6 +91,7 @@ describe("createProject", () => {
       };
       expect(pkg.name).toBe("acme-site");
       expect(await project.read("cspell.json")).toContain('"Acme"');
+      expect(project.exists("lighthouserc.json")).toBe(false);
     },
   );
 

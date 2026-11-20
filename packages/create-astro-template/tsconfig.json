@@ -12,6 +12,6 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["src", "scripts"],
-  "exclude": ["dist", "templates"]
+  "include": ["src"],
+  "exclude": ["dist"]
 }

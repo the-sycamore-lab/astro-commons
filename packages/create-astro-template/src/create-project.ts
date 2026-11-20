@@ -1,8 +1,8 @@
-import { cp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { cp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { gitignoreFileName } from "./manifest.ts";
 import type { CreateOptions } from "./options.ts";
+import { monorepoOnlyFiles, writeStandaloneFiles } from "./project-files.ts";
 import {
   replaceAllStrings,
   setAstroLocales,
@@ -12,20 +12,22 @@ import {
 } from "./transforms.ts";
 import { UsageError } from "./usage-error.ts";
 
-/** Copies the theme's template into `options.directory` and fills in the client's details. */
+/** Copies the theme's demo from a checkout of the repository into `options.directory`, as a standalone project with the client's details. */
 export async function createProject(
   options: CreateOptions,
-  templatesDir: string,
+  repoDir: string,
 ): Promise<void> {
   const target = path.resolve(options.directory);
   await ensureEmpty(target);
-  await cp(path.join(templatesDir, options.theme.name), target, {
-    recursive: true,
-  });
-  await rename(
-    path.join(target, gitignoreFileName),
-    path.join(target, ".gitignore"),
+  await cp(
+    path.join(repoDir, "packages", options.theme.demo.packageName),
+    target,
+    {
+      recursive: true,
+      filter: (source) => !monorepoOnlyFiles.has(path.basename(source)),
+    },
   );
+  await writeStandaloneFiles(target, repoDir, options);
   await removeUnusedLocales(target, options);
   await replaceDemoValues(target, options);
   await editFile(target, "astro.config.mjs", (config) =>
@@ -35,12 +37,9 @@ export async function createProject(
     setColorTheme(css, options.theme.library, options.colorTheme),
   );
   await editCompanyFiles(target, options);
-  await editFile(target, "cspell.json", (cspell) =>
-    addSpellingWords(cspell, options.company.name),
-  );
 }
 
-async function ensureEmpty(target: string): Promise<void> {
+export async function ensureEmpty(target: string): Promise<void> {
   const entries = await readdir(target).catch(() => []);
   if (entries.length > 0) {
     throw new UsageError(`${target} already exists and is not empty.`);
@@ -100,13 +99,6 @@ async function editCompanyFiles(
       ),
     ),
   );
-}
-
-/** So `cspell` passes on the company name in a fresh project. */
-function addSpellingWords(cspell: string, companyName: string): string {
-  const words = companyName.match(/\p{L}{2,}/gu) ?? [];
-  const entries = words.map((word) => `    ${JSON.stringify(word)},\n`);
-  return cspell.replace(/("words": \[\n)/u, `$1${entries.join("")}`);
 }
 
 async function listTextFiles(target: string): Promise<string[]> {
