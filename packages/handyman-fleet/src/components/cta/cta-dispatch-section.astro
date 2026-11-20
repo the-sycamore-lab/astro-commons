@@ -1,8 +1,10 @@
 ---
 /**
  * CTA variant: a dark band with the dispatch status, the phone number set as
- * large as the page allows, and the book button. The default. Says "call now"
- * with emergency service on, "ready when you are" without.
+ * large as the page allows, and the book button; the other ways to reach
+ * dispatch (text, WhatsApp, Messenger…) follow as small buttons, each shown
+ * when company.yaml contact sets it. The default. Says "call now" with
+ * emergency service on, "ready when you are" without.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -11,7 +13,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { BookButton, DispatchStatus } from "../ui";
+import { BookButton, ContactLinks, DispatchStatus } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -42,6 +44,7 @@ const {
       >
         {company.contact.phone}
       </a>
+      <ContactLinks exclude={["call"]} small class="mt-6" />
     </div>
     <BookButton class="btn-lg btn-primary lg:mb-4" />
   </div>

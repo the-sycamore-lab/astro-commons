@@ -7,14 +7,23 @@
   author: Marta Ferro
   role: Owner
   company: Ferro & Vine
+  rating: 5
+  source: Google
+  date: 2025-09-12
   featured: true
 - id: lantern-physio
   quote: They explained every step without making me feel slow. We rank for “physio near me” in our neighborhood now, and new patients mention it.
   author: Sam Okafor
   role: Clinic manager
   company: Lantern Physio
+  rating: 5
+  source: Clutch
+  date: 2025-04-03
   featured: true
 - id: oak-street
   quote: Small budget, clear plan, done on the date they said. The online pre-order paid for the project in two months.
   author: Lea Brandt
   company: Oak Street Bakery
+  rating: 5
+  source: Google
+  date: 2024-11-20

@@ -18,6 +18,12 @@ contact:
   phone: (414) 555-0162
   phoneHref: tel:+14145550162
   sms: sms:+14145550162
+  whatsapp: "14145550162"
+  messenger: brandtanddaughters
+  instagram: brandtanddaughters
+  messaging:
+    - label: Telegram
+      url: https://t.me/
   email: shop@brandtanddaughters.example
   address:
     street: 2716 S. Kinnickinnic Ave
@@ -45,11 +51,26 @@ credentials:
   license: "WI Master Plumber Lic. #MP-40517"
   insured: Insured, $2M general liability
   bonded: true
+  certifications:
+    - EPA Lead-Safe Certified
+    - Wisconsin Backflow Prevention Tester
+    - Medical Gas Installer (ASSE 6010)
+
+ratings:
+  - platform: Google
+    score: 4.9
+    count: 612
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.8
+    count: 138
+    url: https://www.yelp.com/
+  - platform: BBB
+    score: 4.7
+    count: 41
+    url: https://www.bbb.org/
 
 stats:
-  rating: 4.9
-  reviewCount: 612
-  reviewSource: Google
   technicians: 9
 
 guarantees:

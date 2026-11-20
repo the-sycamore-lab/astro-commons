@@ -27,18 +27,12 @@ const { data: company } = await getLocalizedEntry(
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
 const text = await getText(locale);
 const { title = text.hero.form.title } = Astro.props;
-const { rating, reviewCount, reviewSource } = company.stats ?? {};
-const showRating = rating != null;
+const leadRating = company.ratings[0];
 const ratingText =
-  rating != null
-    ? [
-        text.ratedValue,
-        reviewCount != null && text.byNeighbors,
-        reviewSource && text.onSource,
-      ]
-        .filter(Boolean)
-        .join(" ")
-    : undefined;
+  leadRating &&
+  [text.ratedValue, leadRating.count != null && text.byNeighbors, text.onSource]
+    .filter(Boolean)
+    .join(" ");
 const city = company.contact.address?.city;
 const years = yearsInBusiness;
 const points = [
@@ -52,9 +46,9 @@ const emergency = company.emergency?.enabled ? company.emergency : undefined;
 <section class="bg-base-200">
   <div class="wrap grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
     <div>
-      {showRating && (
+      {leadRating && (
         <p class="flex items-center gap-2 text-sm">
-          <Stars rating={rating} /> {ratingText}
+          <Stars rating={leadRating.score} /> {ratingText}
         </p>
       )}
       <h1 class="mt-4 font-display text-5xl sm:text-6xl lg:text-7xl">

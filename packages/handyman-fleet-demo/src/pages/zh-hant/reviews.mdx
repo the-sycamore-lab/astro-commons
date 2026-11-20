@@ -11,11 +11,13 @@ export const entry = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-export const company = entry.data;
+export const rating = entry.data.ratings[0];
+export const score = rating?.score.toLocaleString("zh-hant");
+export const count = rating?.count?.toLocaleString("zh-hant");
 
 <ReviewsLayout
   title="客戶評價"
-  description={`${company.stats.reviewCount.toLocaleString("zh-hant")} 則評價，平均 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。`}
-  intro={`${company.stats.reviewCount.toLocaleString("zh-hant")} 則評價，平均 ${company.stats.rating.toLocaleString("zh-hant")} 顆星。以下是住家和商家最近的評價，未經修改。`}
+  description={`${count} 則評價，平均 ${score} 顆星。`}
+  intro={`${count} 則評價，平均 ${score} 顆星。以下是住家和商家最近的評價，未經修改。`}
   sectionTitle="最新評價"
 />

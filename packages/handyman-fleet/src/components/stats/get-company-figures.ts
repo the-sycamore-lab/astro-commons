@@ -9,7 +9,8 @@ import {
 /**
  * The company's figures as the stats sections show them, each worded for the
  * locale and left out when company.yaml doesn't set it: the dispatch figures
- * first, then staff, rating and founding year.
+ * first, then staff and founding year. Ratings have their own row, from
+ * `getCompanyCredentials`.
  */
 export async function getCompanyFigures(locale: string): Promise<Figure[]> {
   const { data: company } = await getLocalizedEntry(
@@ -19,7 +20,7 @@ export async function getCompanyFigures(locale: string): Promise<Figure[]> {
   );
   const text = await getText(locale);
   const dispatch = company.dispatch?.enabled ? company.dispatch : undefined;
-  const { rating, reviewCount, technicians } = company.stats ?? {};
+  const technicians = company.stats?.technicians;
   const figures: (Figure | false | undefined | "")[] = [
     dispatch?.techsOnRoad != null && {
       value: dispatch.techsOnRoad.toLocaleString(locale),
@@ -36,11 +37,6 @@ export async function getCompanyFigures(locale: string): Promise<Figure[]> {
     technicians != null && {
       value: technicians.toLocaleString(locale),
       label: text.stats.technicians,
-    },
-    rating != null && {
-      value: rating.toLocaleString(locale),
-      label: text.stats.rating,
-      note: reviewCount != null ? text.stats.ratingOf : undefined,
     },
     company.founded != null && {
       value: String(company.founded),

@@ -20,6 +20,14 @@ contact:
   phone: (503) 555-0182
   phoneHref: tel:+15035550182
   email: hello@example-haldenstudio.com
+  # Each channel set here gets its own button; delete one to drop it.
+  sms: sms:+15035550182
+  whatsapp: "15035550182"
+  messenger: example.haldenstudio
+  instagram: example.haldenstudio
+  messaging:
+    - label: Signal
+      url: https://signal.me/#p/+15035550182
   address:
     street: 2045 SE Division St, Suite 3
     city: Portland
@@ -47,6 +55,39 @@ clients:
   - Oak Street Bakery
   - Northpaw Grooming
   - Marrow Kitchen
+
+# Scores on review platforms, the one to lead with first. Each links to the profile so visitors can check it.
+ratings:
+  - platform: Google
+    score: 4.9
+    count: 47
+    url: https://g.page/r/example-halden-studio/review
+  - platform: Clutch
+    score: 5
+    count: 12
+    url: https://clutch.co/profile/example-halden-studio
+  - platform: Upwork
+    score: 4.8
+    count: 23
+
+credentials:
+  insured: 已投保职业责任险，保额 100 万美元
+  certifications:
+    - Google Partner
+    - Shopify Partner
+    - Google Analytics Certified
+
+affiliations:
+  - AIGA Portland
+  - Portland Business Alliance
+
+guarantees:
+  - title: 固定价格
+    body: 方案上的价格就是您支付的价格。额外的工作开始前都会先报价。
+  - title: 一切归您所有
+    body: 从第一天起，域名、网站、内容和账户都登记在您的名下。
+  - title: 30 天免费修复
+    body: 上线后 30 天内，凡是没有按约定运行的地方，我们免费修好。
 
 booking:
   # A scheduler's booking page. Set `embed` instead (or as well) to show the scheduler in the page.

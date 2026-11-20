@@ -41,17 +41,16 @@ const reviews = (await listReviews({ limit, ...query }, locale)).map(
       .join(", "),
   }),
 );
-const { rating, reviewCount, reviewSource } = company.stats ?? {};
-const summary =
-  rating != null
-    ? [
-        text.reviews.average,
-        reviewCount != null && text.reviews.fromReviews,
-        reviewSource && text.reviews.onSource,
-      ]
-        .filter(Boolean)
-        .join(" ")
-    : undefined;
+const leadRating = company.ratings[0];
+const summary = leadRating
+  ? [
+      text.reviews.average,
+      leadRating.count != null && text.reviews.fromReviews,
+      text.reviews.onSource,
+    ]
+      .filter(Boolean)
+      .join(" ")
+  : undefined;
 const hasReviews = reviews.length > 0;
 ---
 

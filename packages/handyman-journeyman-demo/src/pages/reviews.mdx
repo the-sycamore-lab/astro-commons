@@ -12,10 +12,21 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const rating = company.ratings[0];
+export const score = rating?.score.toLocaleString("en");
+export const count = rating?.count?.toLocaleString("en");
+export const hasSummary = score !== undefined && count !== undefined;
 
 <ReviewsLayout
   title="Customer reviews"
-  description={`${company.stats.rating.toLocaleString("en")}-star average from ${company.stats.reviewCount.toLocaleString("en")} reviews.`}
-  intro={`${company.stats.rating.toLocaleString("en")} stars from ${company.stats.reviewCount.toLocaleString("en")} reviews. Here are some recent ones, as written.`}
+  description={
+    hasSummary
+      ? `${score}-star average from ${count} reviews.`
+      : "What customers say about the work."
+  }
+  intro={
+    (hasSummary ? `${score} stars from ${count} reviews. ` : "") +
+    "Here are some recent ones, as written."
+  }
   sectionTitle="Recent reviews"
 />

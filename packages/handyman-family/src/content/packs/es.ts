@@ -73,9 +73,9 @@ export async function es(locale: string): Promise<LocalePack> {
     credentials: {
       label: "Licencias y credenciales",
       since: founded ? `Negocio familiar desde ${founded}` : "Negocio familiar",
-      rating: reviewCount
-        ? `${rating} estrellas de ${reviewCount} vecinos`
-        : `${rating} estrellas`,
+      reviewCount: "{count} reseñas",
+      bonded: "Afianzados",
+      promises: "Lo que prometemos",
     },
     family: {
       title: "Conozca a la familia",
@@ -168,7 +168,6 @@ export async function es(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "Llame o escriba",
-      sendText: "Envíenos un mensaje",
       hours: "Cuándo abrimos",
       visit: "Visítenos",
       mapTitle: `Mapa a ${name}`,
@@ -176,6 +175,16 @@ export async function es(locale: string): Promise<LocalePack> {
     faq: {
       title: "Preguntas que nos hacen",
       all: "Ver todas las preguntas",
+    },
+    contactLinks: {
+      call: "Llámenos",
+      text: "Envíenos un mensaje",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Escríbanos un correo",
+      whatsappMessage:
+        "¡Hola! Quisiera preguntar por una reparación en mi casa.",
     },
     footer: {
       thanks: years

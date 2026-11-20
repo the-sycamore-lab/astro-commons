@@ -60,10 +60,22 @@ export const textSchema = z.object({
     jobsThisYear: key(),
     technicians: key(),
     rating: key(),
-    ratingOf: key(),
     founded: key(),
     license: key(),
     insured: key(),
+  }),
+  /** Labels in the stats sections' ratings row and credentials board. */
+  credentials: group({
+    label: key(),
+    ratings: key(),
+    /** Beside each platform's score; `{count}` is its number of reviews. */
+    reviewCount: key(),
+    bonded: key(),
+    /** The value beside `bonded` when credentials.bonded is true. */
+    bondedYes: key(),
+    certifications: key(),
+    affiliations: key(),
+    guarantees: key(),
   }),
   hero: group({
     booking: group({
@@ -196,6 +208,17 @@ export const textSchema = z.object({
     office: key(),
     email: key(),
     mapTitle: key(),
+  }),
+  /** Buttons of ContactLinks, one per channel in company.yaml contact. */
+  contactLinks: group({
+    call: key(),
+    text: key(),
+    whatsapp: key(),
+    messenger: key(),
+    instagram: key(),
+    email: key(),
+    /** The message WhatsApp opens with, ready to send. */
+    whatsappMessage: key(),
   }),
   faq: group({
     title: key(),

@@ -1,8 +1,10 @@
 ---
 /**
  * CTA variant: a colored card that says texting is the quickest way in, with
- * an example text in a message bubble, "Text me", a call link and the
- * availability note. The default. Without contact.sms it asks for a call.
+ * an example text in a message bubble, "Text me", a call link, smaller
+ * buttons for the other channels contact sets (WhatsApp, Messenger, email…)
+ * and the availability note. The default. Without contact.sms it asks for a
+ * call.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -11,7 +13,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { AvailabilityNote, CallButton, TextButton } from "../ui";
+import { AvailabilityNote, CallButton, ContactLinks, TextButton } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -61,6 +63,11 @@ const {
           <CallButton class="border-0 btn-accent btn-lg" />
         )}
       </div>
+      <ContactLinks
+        class="mt-5"
+        exclude={["text", "call"]}
+        buttonClass="btn-ghost btn-sm border-primary-content/40 text-primary-content hover:bg-primary-content/10"
+      />
       <AvailabilityNote class="mt-9" />
     </div>
   </div>

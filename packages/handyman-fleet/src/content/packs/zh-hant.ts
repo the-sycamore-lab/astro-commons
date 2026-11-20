@@ -59,10 +59,19 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       jobsThisYear: "今年完成的案件",
       technicians: "在職持證技師",
       rating: "平均評分",
-      ratingOf: `共 ${reviewCount} 則評價`,
       founded: "派工始於",
       license: "執照",
       insured: "保險",
+    },
+    credentials: {
+      label: "資質",
+      ratings: "評價網站評分",
+      reviewCount: "{count} 則評價",
+      bonded: "保證金",
+      bondedYes: "已擔保",
+      certifications: "認證",
+      affiliations: "所屬協會",
+      guarantees: "服務保證",
     },
     hero: {
       booking: {
@@ -213,6 +222,15 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       office: "辦公室與倉庫",
       email: "電子郵件",
       mapTitle: `${name} 位置地圖`,
+    },
+    contactLinks: {
+      call: "致電派工中心",
+      text: "傳簡訊",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "寄電子郵件",
+      whatsappMessage: `您好，${name}，我想預約到府服務。`,
     },
     faq: {
       title: "派工中心常被問到的問題",

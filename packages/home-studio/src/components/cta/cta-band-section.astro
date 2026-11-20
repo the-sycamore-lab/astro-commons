@@ -4,7 +4,7 @@
  * ways to start. The default; the strongest contrast on the page.
  */
 import { getText } from "../../content/server";
-import { BookButton, EnquireButton } from "../ui";
+import { BookButton, ContactLinks, EnquireButton } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -25,5 +25,10 @@ const { title = text.cta.band.title, intro = text.cta.band.intro } =
         <BookButton class="border-neutral-content/40 btn-outline text-neutral-content btn-lg hover:border-neutral-content hover:bg-neutral-content hover:text-neutral" />
       </div>
     </div>
+    <ContactLinks
+      class="mt-12 border-t border-neutral-content/20 pt-8"
+      buttonClass="border-neutral-content/30 btn-outline text-neutral-content hover:border-neutral-content hover:bg-neutral-content hover:text-neutral"
+      title={text.contactLinks.title}
+    />
   </div>
 </section>

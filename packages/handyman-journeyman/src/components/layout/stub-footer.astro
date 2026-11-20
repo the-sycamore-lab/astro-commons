@@ -49,10 +49,15 @@ const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const owner = company.owner;
 const ownerLine = owner && [owner.name, owner.title].filter(Boolean).join(", ");
 const credentials = [
-  company.credentials?.license,
-  company.credentials?.insured,
-  ...(owner?.credentials ?? []),
-].filter(Boolean);
+  ...new Set(
+    [
+      company.credentials?.license,
+      company.credentials?.insured,
+      ...(company.credentials?.certifications ?? []),
+      ...(owner?.credentials ?? []),
+    ].filter(Boolean),
+  ),
+];
 const hours = company.hours ?? [];
 const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;

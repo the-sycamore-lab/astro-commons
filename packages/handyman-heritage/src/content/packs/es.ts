@@ -81,12 +81,12 @@ export async function es(locale: string): Promise<LocalePack> {
       bonded: "Fianza",
       bondedValue: "Afianzados",
       rating: "Calificación",
-      ratingValue: [
-        rating && `${rating} de 5`,
-        reviewSource && `en ${reviewSource}`,
-      ]
-        .filter(Boolean)
-        .join(" "),
+      reviewCount: "{count} reseñas",
+      verify: "Compruébelo en {platform}",
+      years: "En el oficio",
+      yearsValue: years ? `${years} años` : "",
+      certifications: "Certificaciones",
+      guarantees: "Garantías",
       memberOf: "Miembros de",
     },
     timeline: {
@@ -174,10 +174,18 @@ export async function es(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "Llame o escriba",
-      sendText: "Enviar un mensaje",
       hours: "Horario del taller",
       shop: "El taller",
       mapTitle: `Mapa para llegar a ${name}`,
+    },
+    contactLinks: {
+      call: `Llamar al ${phone}`,
+      text: "Enviar un mensaje",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Escribir un correo",
+      whatsappMessage: `Hola, ${name}: quisiera consultar por un trabajo.`,
     },
     faq: {
       title: "Preguntas frecuentes",

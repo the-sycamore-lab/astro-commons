@@ -7,6 +7,8 @@ export async function es(locale: string): Promise<LocalePack> {
     name,
     city,
     phone,
+    years,
+    founded,
     rating,
     reviewCount,
     reviewSource,
@@ -68,6 +70,11 @@ export async function es(locale: string): Promise<LocalePack> {
       intro:
         "Sin subcontratistas ni desconocidos. Esto es lo que puede comprobar antes de que vaya a su casa.",
       bonded: "Con fianza",
+      ratingCount: "{count} reseñas en {platform}",
+      ratingOn: "en {platform}",
+      years: years ? `${years} años en el negocio, desde ${founded}` : "",
+      memberOf: "Miembro de",
+      promises: "Prometido en cada trabajo",
     },
     promises: {
       title: "Lo que prometo en cada trabajo",
@@ -182,6 +189,20 @@ export async function es(locale: string): Promise<LocalePack> {
       mapTitle: `Mapa para llegar a ${name}`,
       formTitle: "¿Prefiere escribirlo?",
       formIntro: "Llene esto y le devuelvo un mensaje o una llamada.",
+      messageTitle: "Aplicaciones",
+      messageBody:
+        "Si prefiere una aplicación, también contesto ahí, entre trabajos.",
+    },
+    contactLinks: {
+      call: "Llamar",
+      text: "Mensaje",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Correo",
+      whatsappMessage: firstName
+        ? `Hola ${firstName}, encontré su sitio web y tengo una pregunta.`
+        : "Hola, encontré su sitio web y tengo una pregunta.",
     },
     faq: {
       title: "Algunas respuestas honestas",

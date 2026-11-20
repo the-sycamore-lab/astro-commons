@@ -1,18 +1,21 @@
 ---
 /**
  * CTA variant: "Card". A big rounded terracotta card inviting a call, naming
- * who picks up (`answeredBy` in company.yaml) and the after-hours line when
- * emergency service is on. The default.
+ * who picks up (`answeredBy` in company.yaml), with the other ways to reach
+ * the family (text, WhatsApp, messages, email) as smaller buttons and the
+ * after-hours line when emergency service is on. The default.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
-  fillWording,
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { BookButton, CallButton } from "../ui";
+import { BookButton, CallButton, ContactLinks } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -48,6 +51,11 @@ const emergencyLine = emergency && `${emergency.label}. ${emergency.note}`;
           <CallButton class="border-0 bg-base-100 text-base-content btn-lg hover:bg-base-200" />
           <BookButton class="border-current btn-outline text-current btn-lg" />
         </div>
+        <ContactLinks
+          exclude={["call"]}
+          class="mt-4"
+          buttonClass="border-current btn-outline text-current btn-sm"
+        />
         {emergencyLine && (
           <p class="mt-6 font-hand text-xl opacity-95">{emergencyLine}</p>
         )}

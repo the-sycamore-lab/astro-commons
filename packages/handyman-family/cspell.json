@@ -2,5 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
   "version": "0.2",
   "import": ["../../cspell.json"],
-  "words": ["Encuéntrenos", "Fraunces", "Nunito", "opsz", "Pregúntenos"]
+  "words": [
+    "Encuéntrenos",
+    "Fraunces",
+    "instagram",
+    "Nunito",
+    "opsz",
+    "Pregúntenos"
+  ]
 }

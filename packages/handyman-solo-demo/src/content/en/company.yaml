@@ -34,6 +34,12 @@ contact:
   phone: (520) 555-0147
   phoneHref: tel:+15205550147
   sms: sms:+15205550147
+  whatsapp: "15205550147"
+  messenger: danareyesplumbing
+  instagram: danareyesplumbing
+  messaging:
+    - label: Telegram
+      url: https://t.me/danareyesplumbing
   email: dana@danareyesplumbing.example
   address:
     city: Tucson
@@ -55,11 +61,28 @@ credentials:
   license: "AZ ROC #312845"
   insured: Insured, $1M general liability
   bonded: true
+  certifications:
+    - EPA Lead-Safe Certified
+    - Medical gas installer, ASSE 6010
 
-stats:
-  rating: 5
-  reviewCount: 214
-  reviewSource: Google
+# The first rating leads: the reviews' summary and structured data use it.
+ratings:
+  - platform: Google
+    score: 5
+    count: 214
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.9
+    count: 38
+    url: https://www.yelp.com/
+  - platform: Nextdoor
+    score: 5
+    count: 27
+    url: https://nextdoor.com/
+
+affiliations:
+  - Plumbing-Heating-Cooling Contractors Association (PHCC)
+  - Southern Arizona Home Builders Association
 
 guarantees:
   - title: A firm price before I start

@@ -2,14 +2,32 @@ import { z } from "astro/zod";
 
 import { addressSchema } from "./address";
 
+/** A messaging platform not covered by its own field, e.g. { label: Telegram, url: https://t.me/… }. */
+export const messagingChannelSchema = z.object({
+  /** The platform's name as the button says it, e.g. "Telegram". */
+  label: z.string(),
+  /** The link that opens a conversation with the business. */
+  url: z.string(),
+});
+
 export const contactSchema = z.object({
   phone: z.string(),
+  /** The phone's `tel:` link, e.g. tel:+16145550142. */
   phoneHref: z.string(),
   email: z.string(),
+  /** The `sms:` link texts go to, e.g. sms:+16145550142. Set it to show "Text" buttons. */
   sms: z.string().optional(),
+  /** The WhatsApp number in international format, digits only, e.g. 16145550142. Set it to show WhatsApp buttons. */
   whatsapp: z.string().optional(),
+  /** The Facebook page's username, for a https://m.me/<page> Messenger link. */
+  messenger: z.string().optional(),
+  /** The Instagram handle without @, for a https://ig.me/m/<handle> direct-message link. */
+  instagram: z.string().optional(),
+  /** Any other platform the business answers messages on. */
+  messaging: z.array(messagingChannelSchema).default([]),
   address: addressSchema.optional(),
   mapEmbed: z.string().optional(),
 });
 
 export type Contact = z.output<typeof contactSchema>;
+export type MessagingChannel = z.output<typeof messagingChannelSchema>;

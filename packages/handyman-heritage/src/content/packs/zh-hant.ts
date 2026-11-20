@@ -71,12 +71,12 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       bonded: "保證金",
       bondedValue: "已投保履約保證",
       rating: "評分",
-      ratingValue: [
-        reviewSource && `${reviewSource} 上`,
-        rating && `${rating} 分（滿分 5 分）`,
-      ]
-        .filter(Boolean)
-        .join(" "),
+      reviewCount: "{count} 則評價",
+      verify: "到 {platform} 查看",
+      years: "經營年數",
+      yearsValue: years ? `${years} 年` : "",
+      certifications: "認證",
+      guarantees: "保證",
       memberOf: "所屬組織",
     },
     timeline: {
@@ -162,10 +162,18 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "來電或傳簡訊",
-      sendText: "傳送簡訊",
       hours: "營業時間",
       shop: "店面",
       mapTitle: `前往 ${name} 的地圖`,
+    },
+    contactLinks: {
+      call: `撥打 ${phone}`,
+      text: "傳送簡訊",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "寄送電子郵件",
+      whatsappMessage: `您好，${name}，我想詢問一項維修工作。`,
     },
     faq: {
       title: "常聽到的問題",

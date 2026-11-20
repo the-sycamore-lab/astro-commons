@@ -83,8 +83,17 @@ export const textSchema = z.object({
       insured: z.string().optional(),
       bonded: z.string().optional(),
       bondedValue: z.string().optional(),
+      /** Names the list of review-platform ratings, for screen readers. */
       rating: z.string().optional(),
-      ratingValue: z.string().optional(),
+      /** Under a platform's score, e.g. "{count} reviews". */
+      reviewCount: z.string().optional(),
+      /** The link to a platform's profile, e.g. "Check on {platform}". */
+      verify: z.string().optional(),
+      years: z.string().optional(),
+      /** How long the business has run, e.g. "64 years". */
+      yearsValue: z.string().optional(),
+      certifications: z.string().optional(),
+      guarantees: z.string().optional(),
       memberOf: z.string().optional(),
     })
     .optional(),
@@ -201,10 +210,22 @@ export const textSchema = z.object({
   contact: z
     .object({
       callOrText: z.string().optional(),
-      sendText: z.string().optional(),
       hours: z.string().optional(),
       shop: z.string().optional(),
       mapTitle: z.string().optional(),
+    })
+    .optional(),
+  /** The buttons that start a conversation (`ContactLinks`), one per channel. */
+  contactLinks: z
+    .object({
+      call: z.string().optional(),
+      text: z.string().optional(),
+      whatsapp: z.string().optional(),
+      messenger: z.string().optional(),
+      instagram: z.string().optional(),
+      email: z.string().optional(),
+      /** Prefilled in the visitor's WhatsApp message. */
+      whatsappMessage: z.string().optional(),
     })
     .optional(),
   faq: z

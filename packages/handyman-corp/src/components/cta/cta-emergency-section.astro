@@ -1,5 +1,5 @@
 ---
-/** CTA variant: full-width emergency band with call and book buttons. */
+/** CTA variant: full-width emergency band with call and book buttons, then every other way to get in touch. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -7,7 +7,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { BookButton, CallButton } from "../ui";
+import { BookButton, CallButton, ContactLinks } from "../ui";
 
 interface Props {
   title?: string;
@@ -34,9 +34,16 @@ const {
       <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
       <p class="mt-2 text-lg opacity-90">{body}</p>
     </div>
-    <div class="flex flex-wrap gap-3">
-      <CallButton class="border-0 bg-base-100 text-base-content btn-lg" />
-      <BookButton class="border-current btn-outline text-accent-content btn-lg" />
+    <div class="flex flex-col gap-3 lg:items-end">
+      <div class="flex flex-wrap gap-3">
+        <CallButton class="border-0 bg-base-100 text-base-content btn-lg" />
+        <BookButton class="border-current btn-outline text-accent-content btn-lg" />
+      </div>
+      <ContactLinks
+        exclude={["call"]}
+        buttonClass="border-current btn-outline text-accent-content btn-sm"
+        class="lg:justify-end"
+      />
     </div>
   </div>
 </section>

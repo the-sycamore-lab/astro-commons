@@ -18,6 +18,12 @@ contact:
   phone: (828) 555-0163
   phoneHref: tel:+18285550163
   sms: sms:+18285550163
+  whatsapp: "18285550163"
+  messenger: hollisfamilyplumbing
+  instagram: hollisfamilyplumbing
+  messaging:
+    - label: Telegram
+      url: https://t.me/hollisfamilyplumbing
   email: hello@hollisfamilyplumbing.example
   address:
     street: 418 Haywood Rd
@@ -47,11 +53,24 @@ credentials:
   license: "NC ਪਲੰਬਿੰਗ ਲਾਇਸੈਂਸ #P1-30218"
   insured: ਬੀਮਾਸ਼ੁਦਾ, $1M ਦੇਣਦਾਰੀ
   bonded: true
+  certifications:
+    - ਬੈਕਫ਼ਲੋ ਰੋਕਥਾਮ ਦੇ ਪ੍ਰਮਾਣਿਤ ਟੈਸਟਰ
+    - EPA ਲੈੱਡ-ਸੇਫ਼ ਪ੍ਰਮਾਣਿਤ
+    - Navien ਟੈਂਕਲੈੱਸ ਦੇ ਪ੍ਰਮਾਣਿਤ ਇੰਸਟਾਲਰ
 
-stats:
-  rating: 4.9
-  reviewCount: 212
-  reviewSource: Google
+ratings:
+  - platform: Google
+    score: 4.9
+    count: 212
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.8
+    count: 67
+    url: https://www.yelp.com/
+  - platform: Angi
+    score: 4.9
+    count: 41
+    url: https://www.angi.com/
 
 guarantees:
   - title: ਕੀਮਤ ਪਹਿਲਾਂ

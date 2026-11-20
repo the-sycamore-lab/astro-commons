@@ -34,6 +34,7 @@ export async function en(locale: string): Promise<LocalePack> {
     switchToLight: "Switch to light mode",
     readMore: "Read more",
     photoPlaceholder: "Screenshot:",
+    stars: "{score} out of 5 stars",
     hero: {
       title: "Websites and tools that help small businesses grow.",
       intro: city
@@ -123,6 +124,29 @@ export async function en(locale: string): Promise<LocalePack> {
     },
     testimonials: {
       title: "From our clients",
+    },
+    credentials: {
+      title: "Why clients trust us",
+      reviewCount: "{count} reviews",
+      platformLink: "Reviews on {platform}",
+      experience: "Experience",
+      years: "{years} years in business",
+      certifications: "Certifications",
+      affiliations: "Member of",
+      insurance: "Insurance",
+      bonded: "Bonded",
+      license: "License",
+      guarantees: "Our promises",
+    },
+    contactLinks: {
+      title: "Or reach us directly",
+      call: "Call",
+      text: "Text",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Email",
+      whatsappMessage: `Hi ${name}, I’d like to talk about a project.`,
     },
     cta: {
       band: {

@@ -1,0 +1,94 @@
+---
+/**
+ * Every way to start a conversation that company.yaml's `contact` sets, each
+ * its own button with an icon: call, text, WhatsApp, Messenger, Instagram, the
+ * platforms in `contact.messaging`, email. The `lead` channel goes first as
+ * the primary button; `exclude` drops channels the caller already shows.
+ * Renders nothing when no channel is left.
+ */
+import type {
+  ContactChannel,
+  ContactLink,
+} from "@sycamore-lab/astro-business-schemas/server";
+import { listContactLinks } from "@sycamore-lab/astro-business-schemas/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  /** The channel shown first, as the primary button. */
+  lead?: ContactChannel;
+  exclude?: ContactChannel[];
+  /** Smaller buttons, for a sidebar. */
+  small?: boolean;
+}
+const {
+  class: className = "",
+  lead,
+  exclude = [],
+  small = false,
+} = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const icons: Record<ContactChannel, string> = {
+  call: "phone",
+  text: "message",
+  whatsapp: "whatsapp",
+  messenger: "messenger",
+  instagram: "instagram",
+  other: "chat",
+  email: "mail",
+};
+const links = listContactLinks(contact, {
+  whatsappText: text.contactLinks.whatsappMessage,
+})
+  .filter((link) => !exclude.includes(link.channel))
+  .sort((a, b) => Number(b.channel === lead) - Number(a.channel === lead))
+  .map((link) => ({
+    href: link.href,
+    icon: icons[link.channel],
+    label: labelFor(link),
+    style: link.channel === lead ? "btn-primary" : "btn-outline",
+    rel: link.href.startsWith("http") ? "noopener" : undefined,
+  }));
+const hasLinks = links.length > 0;
+const iconSize = small ? 16 : 18;
+const sizeClass = small ? "btn-sm" : undefined;
+
+/** A platform in `contact.messaging` is named by its own label. */
+function labelFor(link: ContactLink): string {
+  return link.channel === "other"
+    ? (link.label ?? "")
+    : text.contactLinks[link.channel];
+}
+---
+
+{hasLinks && (
+  <ul class:list={["flex flex-wrap gap-3", className]}>
+    {links.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          class:list={["btn", link.style, sizeClass]}
+          rel={link.rel}
+        >
+          <Icon name={link.icon} size={iconSize} />
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

@@ -46,7 +46,7 @@ const fullTitle = title
     : company.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const address = company.contact.address;
-const { rating, reviewCount } = company.stats ?? {};
+const leadRating = company.ratings[0];
 
 const localBusiness = {
   "@context": "https://schema.org",
@@ -64,10 +64,13 @@ const localBusiness = {
     postalCode: address.postalCode,
     addressCountry: address.country,
   },
-  aggregateRating:
-    rating && reviewCount
-      ? { "@type": "AggregateRating", ratingValue: rating, reviewCount }
-      : undefined,
+  aggregateRating: leadRating?.count
+    ? {
+        "@type": "AggregateRating",
+        ratingValue: leadRating.score,
+        reviewCount: leadRating.count,
+      }
+    : undefined,
   openingHours: company.emergency?.enabled ? "Mo-Su 00:00-23:59" : undefined,
   sameAs: Object.values(company.social ?? {}).filter(Boolean),
 };

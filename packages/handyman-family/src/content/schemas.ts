@@ -9,7 +9,9 @@
  */
 import {
   contactSchema,
+  credentialsSchema,
   hoursSchema,
+  ratingsSchema,
   socialSchema,
 } from "@sycamore-lab/astro-business-schemas/content";
 import { z } from "astro/zod";
@@ -32,20 +34,11 @@ export const companySchema = z.object({
   emergency: z
     .object({ enabled: z.boolean(), label: z.string(), note: z.string() })
     .optional(),
-  credentials: z
-    .object({
-      license: z.string().optional(),
-      insured: z.string().optional(),
-      bonded: z.boolean().optional(),
-    })
-    .optional(),
-  stats: z
-    .object({
-      rating: z.number().optional(),
-      reviewCount: z.number().optional(),
-      reviewSource: z.string().optional(),
-    })
-    .optional(),
+  /** License, insurance, bonding and certifications. Shown by CredentialsSection and the footers. */
+  credentials: credentialsSchema.optional(),
+  /** Ratings on review platforms, the one to lead with first: it is the one the hero, reviews and structured data show. */
+  ratings: ratingsSchema,
+  /** Promises the family makes on every job. Shown by PromisesSection and CredentialsSection. */
   guarantees: z
     .array(z.object({ title: z.string(), body: z.string() }))
     .optional(),

@@ -75,9 +75,9 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     credentials: {
       label: "執照與資格",
       since: founded ? `自 ${founded} 年起家庭經營` : "家庭經營",
-      rating: reviewCount
-        ? `${reviewCount} 位鄰居給予 ${rating} 顆星`
-        : `${rating} 顆星`,
+      reviewCount: "{count} 則評論",
+      bonded: "已擔保",
+      promises: "我們的承諾",
     },
     family: {
       title: "認識我們一家人",
@@ -166,7 +166,6 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "來電或傳簡訊",
-      sendText: "傳簡訊給我們",
       hours: "營業時間",
       visit: "歡迎來店",
       mapTitle: `前往 ${name} 的地圖`,
@@ -174,6 +173,15 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     faq: {
       title: "大家常問的問題",
       all: "查看所有問題",
+    },
+    contactLinks: {
+      call: "打電話",
+      text: "傳簡訊給我們",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "寄電子郵件",
+      whatsappMessage: "您好！我想詢問家裡的維修。",
     },
     footer: {
       thanks: years ? `謝謝您這 ${years} 年來的信任。` : "謝謝您的光臨。",

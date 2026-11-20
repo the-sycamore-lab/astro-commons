@@ -1,7 +1,8 @@
 ---
 /**
  * CTA variant: a painted sign board with the phone number lettered large in
- * brass. With emergency service on, the emergency note is its text.
+ * brass, and the other ways to reach the shop as buttons under it. With
+ * emergency service on, the emergency note is its text.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -10,7 +11,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { BookButton, Seal } from "../ui";
+import { BookButton, ContactLinks, Seal } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -42,7 +43,12 @@ const {
       >
         {company.contact.phone}
       </a>
-      <div class="mt-8">
+      <div class="mt-8 flex flex-col items-center gap-3">
+        <ContactLinks
+          class="justify-center"
+          exclude={["call"]}
+          buttonClass="border-current btn-outline text-current"
+        />
         <BookButton class="border-current btn-outline text-current" />
       </div>
     </div>

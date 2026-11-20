@@ -84,7 +84,11 @@ export const textSchema = z.object({
     .object({
       label: text,
       since: text,
-      rating: text,
+      /** Under a platform's score; `{count}` is the rating's `count`. */
+      reviewCount: text,
+      bonded: text,
+      /** Heading over the guarantees' titles. */
+      promises: text,
     })
     .optional(),
   family: z
@@ -206,7 +210,6 @@ export const textSchema = z.object({
   contact: z
     .object({
       callOrText: text,
-      sendText: text,
       hours: text,
       visit: text,
       mapTitle: text,
@@ -216,6 +219,19 @@ export const textSchema = z.object({
     .object({
       title: text,
       all: text,
+    })
+    .optional(),
+  /** Button labels of ContactLinks, one per channel; other platforms use their `label` in company.yaml. */
+  contactLinks: z
+    .object({
+      call: text,
+      text: text,
+      whatsapp: text,
+      messenger: text,
+      instagram: text,
+      email: text,
+      /** Prefilled in the visitor's WhatsApp when they tap the button. */
+      whatsappMessage: text,
     })
     .optional(),
   footer: z

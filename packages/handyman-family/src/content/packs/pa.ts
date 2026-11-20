@@ -79,9 +79,9 @@ export async function pa(locale: string): Promise<LocalePack> {
       since: founded
         ? `${founded} ਤੋਂ ਪਰਿਵਾਰ ਵੱਲੋਂ ਚਲਾਇਆ ਜਾਂਦਾ`
         : "ਪਰਿਵਾਰ ਵੱਲੋਂ ਚਲਾਇਆ ਜਾਂਦਾ",
-      rating: reviewCount
-        ? `${reviewCount} ਗੁਆਂਢੀਆਂ ਵੱਲੋਂ ${rating} ਸਟਾਰ`
-        : `${rating} ਸਟਾਰ`,
+      reviewCount: "{count} ਰੀਵਿਊ",
+      bonded: "ਬੌਂਡਡ",
+      promises: "ਸਾਡੇ ਵਾਅਦੇ",
     },
     family: {
       title: "ਪਰਿਵਾਰ ਨੂੰ ਮਿਲੋ",
@@ -173,7 +173,6 @@ export async function pa(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "ਫ਼ੋਨ ਜਾਂ ਮੈਸੇਜ ਕਰੋ",
-      sendText: "ਸਾਨੂੰ ਮੈਸੇਜ ਭੇਜੋ",
       hours: "ਅਸੀਂ ਕਦੋਂ ਖੁੱਲ੍ਹੇ ਹੁੰਦੇ ਹਾਂ",
       visit: "ਸਾਡੇ ਕੋਲ ਆਓ",
       mapTitle: `${name} ਤੱਕ ਦਾ ਨਕਸ਼ਾ`,
@@ -181,6 +180,15 @@ export async function pa(locale: string): Promise<LocalePack> {
     faq: {
       title: "ਲੋਕ ਸਾਨੂੰ ਕੀ ਪੁੱਛਦੇ ਹਨ",
       all: "ਸਾਰੇ ਸਵਾਲ ਵੇਖੋ",
+    },
+    contactLinks: {
+      call: "ਫ਼ੋਨ ਕਰੋ",
+      text: "ਸਾਨੂੰ ਮੈਸੇਜ ਭੇਜੋ",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "ਈਮੇਲ ਕਰੋ",
+      whatsappMessage: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਘਰ ਦੀ ਮੁਰੰਮਤ ਬਾਰੇ ਪੁੱਛਣਾ ਸੀ।",
     },
     footer: {
       thanks: years

@@ -1,7 +1,7 @@
 ---
 /**
  * CTA variant: "Band". A sage band with wavy edges, a short centered line and
- * the phone number. Quieter than the card; suits pages that end on a form.
+ * the phone number, then the other ways to reach the family as small buttons. Quieter than the card; suits pages that end on a form.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -10,7 +10,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { BookButton, Icon } from "../ui";
+import { BookButton, ContactLinks, Icon } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -41,5 +41,10 @@ const { title = text.cta.band.title, body = text.cta.band.body } = Astro.props;
     <div class="mt-8">
       <BookButton class="border-0 bg-base-100 text-base-content hover:bg-base-200" />
     </div>
+    <ContactLinks
+      exclude={["call"]}
+      class="mt-4 justify-center"
+      buttonClass="border-current btn-outline text-current btn-sm"
+    />
   </div>
 </section>

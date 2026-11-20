@@ -1,5 +1,5 @@
 ---
-/** CTA variant: two panels, "it's urgent" (call) vs "it can wait" (book). */
+/** CTA variant: two panels, "it's urgent" (call) vs "it can wait" (book, text or message). */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -7,7 +7,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { BookButton, CallButton } from "../ui";
+import { BookButton, CallButton, ContactLinks } from "../ui";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
@@ -35,5 +35,10 @@ const emergencyNote = company.emergency?.note
     <h2 class="font-display text-4xl">{text.cta.split.waitTitle}</h2>
     <p class="mt-3 max-w-md text-lg opacity-90">{text.cta.split.bookBody}</p>
     <BookButton class="mt-6 btn-lg btn-secondary" />
+    <ContactLinks
+      exclude={["call"]}
+      buttonClass="border-current btn-outline text-primary-content"
+      class="mt-6"
+    />
   </div>
 </section>

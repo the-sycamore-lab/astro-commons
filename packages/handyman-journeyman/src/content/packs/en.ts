@@ -16,6 +16,8 @@ export async function en(locale: string): Promise<LocalePack> {
     reviewSource,
     ownerFirstName,
     hourly,
+    years,
+    founded,
   } = await getCompanyFacts(locale);
   return {
     nav: {
@@ -53,6 +55,23 @@ export async function en(locale: string): Promise<LocalePack> {
     },
     stamp: {
       licensed: "Licensed & insured",
+    },
+    credentials: {
+      title: "Check me out first",
+      intro:
+        "Before you let anyone into your house, look them up. Here is everything I can show you, with links to check it.",
+      sheet: "Credentials on file",
+      ratings: "Ratings",
+      reviews: "reviews",
+      license: "License no.",
+      insured: "Insurance",
+      bond: "Bond",
+      bonded: "Bonded",
+      inBusiness: "In business",
+      years: years ? `${years} years, since ${founded}` : "",
+      certifications: "Certifications",
+      affiliations: "Member of",
+      guarantees: "Guaranteed",
     },
     hero: {
       ticket: {
@@ -137,7 +156,6 @@ export async function en(locale: string): Promise<LocalePack> {
         title: "Got a list? Send it over.",
         intro:
           "Call or text me between jobs, or send a photo of what needs fixing. I'll get back to you the same day.",
-        email: "Email a photo",
       },
       tearOff: {
         title: "Handy with the small stuff.",
@@ -163,6 +181,18 @@ export async function en(locale: string): Promise<LocalePack> {
       hours: "Working hours",
       based: "Based in",
       mapTitle: `Map of where ${name} works`,
+      message: "Or message me",
+    },
+    contactLinks: {
+      call: "Call",
+      text: "Text me",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Email me",
+      whatsappMessage: ownerFirstName
+        ? `Hi ${ownerFirstName}, I have a job for you: `
+        : "Hi, I have a job for you: ",
     },
     faq: {
       title: "Questions people ask me",

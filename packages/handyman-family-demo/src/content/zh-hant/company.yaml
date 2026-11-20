@@ -18,6 +18,12 @@ contact:
   phone: (828) 555-0163
   phoneHref: tel:+18285550163
   sms: sms:+18285550163
+  whatsapp: "18285550163"
+  messenger: hollisfamilyplumbing
+  instagram: hollisfamilyplumbing
+  messaging:
+    - label: Telegram
+      url: https://t.me/hollisfamilyplumbing
   email: hello@hollisfamilyplumbing.example
   address:
     street: 418 Haywood Rd
@@ -47,11 +53,24 @@ credentials:
   license: "NC 水電執照 #P1-30218"
   insured: 已投保，責任險 $1M
   bonded: true
+  certifications:
+    - 防逆流裝置認證檢測員
+    - EPA 鉛安全認證
+    - Navien 即熱式熱水器認證安裝商
 
-stats:
-  rating: 4.9
-  reviewCount: 212
-  reviewSource: Google
+ratings:
+  - platform: Google
+    score: 4.9
+    count: 212
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.8
+    count: 67
+    url: https://www.yelp.com/
+  - platform: Angi
+    score: 4.9
+    count: 41
+    url: https://www.angi.com/
 
 guarantees:
   - title: 先講價錢

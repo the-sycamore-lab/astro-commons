@@ -59,10 +59,19 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       jobsThisYear: "今年完成的工单",
       technicians: "在职持证技师",
       rating: "平均评分",
-      ratingOf: `共 ${reviewCount} 条评价`,
       founded: "调度始于",
       license: "执照",
       insured: "保险",
+    },
+    credentials: {
+      label: "资质",
+      ratings: "评价网站评分",
+      reviewCount: "{count} 条评价",
+      bonded: "保证金",
+      bondedYes: "已担保",
+      certifications: "认证",
+      affiliations: "所属协会",
+      guarantees: "服务保证",
     },
     hero: {
       booking: {
@@ -213,6 +222,15 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       office: "办公室和仓库",
       email: "电子邮箱",
       mapTitle: `${name} 位置地图`,
+    },
+    contactLinks: {
+      call: "致电调度中心",
+      text: "发短信",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "发邮件",
+      whatsappMessage: `您好，${name}，我想预约上门服务。`,
     },
     faq: {
       title: "调度中心常被问到的问题",

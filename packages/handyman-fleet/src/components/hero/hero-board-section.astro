@@ -32,7 +32,7 @@ const { data: company } = await getLocalizedEntry(
 const text = await getText(locale);
 const { title = text.hero.board.title } = Astro.props;
 const dispatch = company.dispatch?.enabled ? company.dispatch : undefined;
-const { rating } = company.stats ?? {};
+const leadRating = company.ratings[0];
 const figures = [
   dispatch?.techsOnRoad != null && {
     value: dispatch.techsOnRoad.toLocaleString(locale),
@@ -46,8 +46,8 @@ const figures = [
     value: dispatch.jobsThisYear,
     label: text.stats.jobsThisYear,
   },
-  rating != null && {
-    value: rating.toLocaleString(locale),
+  leadRating && {
+    value: leadRating.score.toLocaleString(locale),
     label: text.stats.rating,
   },
 ].filter(Boolean) as { value: string; label: string }[];

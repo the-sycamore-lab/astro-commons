@@ -86,6 +86,16 @@ export const textSchema = z.object({
       title: z.string().optional(),
       intro: z.string().optional(),
       bonded: z.string().optional(),
+      /** Under a platform's score, e.g. "214 reviews on {platform}". `{count}` and `{platform}` are filled in. */
+      ratingCount: z.string().optional(),
+      /** Under a platform's score without a review count, e.g. "on {platform}". */
+      ratingOn: z.string().optional(),
+      /** Years in business, from company.yaml's founded. */
+      years: z.string().optional(),
+      /** Heading over company.yaml's affiliations. */
+      memberOf: z.string().optional(),
+      /** Heading over the titles of company.yaml's guarantees. */
+      promises: z.string().optional(),
     })
     .optional(),
   promises: z
@@ -140,7 +150,7 @@ export const textSchema = z.object({
     .object({
       title: z.string().optional(),
       listTitle: z.string().optional(),
-      /** The rating in a sentence, from company.yaml's stats. */
+      /** The lead rating in a sentence, from the first of company.yaml's ratings. */
       summary: z.string().optional(),
       leave: z.string().optional(),
       readMore: z.string().optional(),
@@ -204,6 +214,22 @@ export const textSchema = z.object({
       mapTitle: z.string().optional(),
       formTitle: z.string().optional(),
       formIntro: z.string().optional(),
+      /** Heading over the messaging apps (WhatsApp, Messenger…), when contact sets any. */
+      messageTitle: z.string().optional(),
+      messageBody: z.string().optional(),
+    })
+    .optional(),
+  /** Labels of the ContactLinks buttons, one per channel. */
+  contactLinks: z
+    .object({
+      call: z.string().optional(),
+      text: z.string().optional(),
+      whatsapp: z.string().optional(),
+      messenger: z.string().optional(),
+      instagram: z.string().optional(),
+      email: z.string().optional(),
+      /** The message a WhatsApp link opens with, ready to send. */
+      whatsappMessage: z.string().optional(),
     })
     .optional(),
   faq: z

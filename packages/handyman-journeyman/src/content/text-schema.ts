@@ -1,5 +1,8 @@
 import { z } from "astro/zod";
 
+import { contactLinksTextSchema } from "./contact-links-text-schema";
+import { credentialsTextSchema } from "./credentials-text-schema";
+
 const step = z.object({ title: z.string(), body: z.string() });
 
 /**
@@ -59,6 +62,7 @@ export const textSchema = z.object({
       licensed: z.string().optional(),
     })
     .optional(),
+  credentials: credentialsTextSchema.optional(),
   hero: z
     .object({
       ticket: z
@@ -169,7 +173,6 @@ export const textSchema = z.object({
         .object({
           title: z.string().optional(),
           intro: z.string().optional(),
-          email: z.string().optional(),
         })
         .optional(),
       tearOff: z
@@ -202,8 +205,12 @@ export const textSchema = z.object({
       hours: z.string().optional(),
       based: z.string().optional(),
       mapTitle: z.string().optional(),
+      /** Above the buttons for texting and messaging apps. */
+      message: z.string().optional(),
     })
     .optional(),
+  /** The label of each button `ContactLinks` shows, by channel. */
+  contactLinks: contactLinksTextSchema.optional(),
   faq: z
     .object({
       title: z.string().optional(),

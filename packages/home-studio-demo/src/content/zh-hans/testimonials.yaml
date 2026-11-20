@@ -7,14 +7,23 @@
   author: Marta Ferro
   role: 店主
   company: Ferro & Vine
+  rating: 5
+  source: Google
+  date: 2025-09-12
   featured: true
 - id: lantern-physio
   quote: 每一步他们都解释得很清楚，从来不让我觉得自己笨。现在在我们这一带搜“附近的理疗”，我们排在前面，新病人也会提到这一点。
   author: Sam Okafor
   role: 诊所经理
   company: Lantern Physio
+  rating: 5
+  source: Clutch
+  date: 2025-04-03
   featured: true
 - id: oak-street
   quote: 预算不多，计划清楚，按说好的日期完成。光是线上预订，两个月就把项目费用赚回来了。
   author: Lea Brandt
   company: Oak Street Bakery
+  rating: 5
+  source: Google
+  date: 2024-11-20

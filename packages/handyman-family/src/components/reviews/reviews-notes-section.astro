@@ -21,11 +21,6 @@ type Props = ReviewsComponentProps;
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
 const { title = text.reviews.notes.title, ...query } = Astro.props;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
 const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const reviews = (await listReviews(query, locale)).map((review) => ({
   ...review.data,
@@ -36,11 +31,17 @@ const reviews = (await listReviews(query, locale)).map((review) => ({
       month: "long",
       year: "numeric",
     }),
+    review.data.source,
   ]
     .filter(Boolean)
     .join(", "),
 }));
-const hasRating = company.stats?.rating != null;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const hasRating = company.ratings.length > 0;
 const intro = hasRating ? text.reviews.summary : undefined;
 const isReviewsPage = Astro.url.pathname.startsWith(reviewsHref);
 const hasReviews = reviews.length > 0;

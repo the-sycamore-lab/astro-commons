@@ -19,6 +19,12 @@ contact:
   phone: (303) 555-0164
   phoneHref: tel:+13035550164
   sms: sms:+13035550164
+  whatsapp: "13035550164"
+  messenger: northgateplumbing
+  instagram: northgateplumbing
+  messaging:
+    - label: Telegram
+      url: https://t.me/northgateplumbing
   email: dispatch@northgateplumbing.example
   address:
     street: 4850 Brighton Blvd
@@ -46,11 +52,26 @@ credentials:
   license: "科羅拉多州水管技師執照（Master Plumber）#MP.0412987"
   insured: 保額 500 萬美元，含商用車險與責任險
   bonded: true
+  certifications:
+    - NATE 認證技師
+    - EPA 鉛安全認證企業
+    - ASSE 5110 防回流檢測員
+
+ratings:
+  - platform: Google
+    score: 4.8
+    count: 3260
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.6
+    count: 412
+    url: https://www.yelp.com/
+  - platform: Angi
+    score: 4.9
+    count: 890
+    url: https://www.angi.com/
 
 stats:
-  rating: 4.8
-  reviewCount: 3260
-  reviewSource: Google
   jobsCompleted: 118,000+
   technicians: 42
 
@@ -85,7 +106,6 @@ affiliations:
   - BBB A+
   - PHCC Colorado
   - Denver Metro Chamber
-  - NATE 認證技師
 
 financing:
   enabled: true

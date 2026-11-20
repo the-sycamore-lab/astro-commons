@@ -34,6 +34,7 @@ export async function pa(locale: string): Promise<LocalePack> {
     switchToLight: "ਲਾਈਟ ਮੋਡ ’ਤੇ ਜਾਓ",
     readMore: "ਹੋਰ ਪੜ੍ਹੋ",
     photoPlaceholder: "ਸਕ੍ਰੀਨਸ਼ਾਟ:",
+    stars: "5 ਵਿੱਚੋਂ {score} ਤਾਰੇ",
     hero: {
       title: "ਵੈੱਬਸਾਈਟਾਂ ਅਤੇ ਟੂਲ ਜੋ ਛੋਟੇ ਕਾਰੋਬਾਰਾਂ ਨੂੰ ਵਧਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।",
       intro: city
@@ -124,6 +125,29 @@ export async function pa(locale: string): Promise<LocalePack> {
     },
     testimonials: {
       title: "ਸਾਡੇ ਗਾਹਕਾਂ ਵੱਲੋਂ",
+    },
+    credentials: {
+      title: "ਗਾਹਕ ਸਾਡੇ ’ਤੇ ਭਰੋਸਾ ਕਿਉਂ ਕਰਦੇ ਹਨ",
+      reviewCount: "{count} ਸਮੀਖਿਆਵਾਂ",
+      platformLink: "{platform} ’ਤੇ ਸਮੀਖਿਆਵਾਂ",
+      experience: "ਤਜਰਬਾ",
+      years: "{years} ਸਾਲਾਂ ਤੋਂ ਕਾਰੋਬਾਰ ਵਿੱਚ",
+      certifications: "ਪ੍ਰਮਾਣ-ਪੱਤਰ",
+      affiliations: "ਮੈਂਬਰਸ਼ਿਪ",
+      insurance: "ਬੀਮਾ",
+      bonded: "ਬਾਂਡਡ",
+      license: "ਲਾਇਸੈਂਸ",
+      guarantees: "ਸਾਡੇ ਵਾਅਦੇ",
+    },
+    contactLinks: {
+      title: "ਜਾਂ ਸਾਡੇ ਨਾਲ ਸਿੱਧਾ ਸੰਪਰਕ ਕਰੋ",
+      call: "ਕਾਲ ਕਰੋ",
+      text: "ਮੈਸੇਜ ਭੇਜੋ",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "ਈਮੇਲ ਕਰੋ",
+      whatsappMessage: `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}, ਮੈਂ ਇੱਕ ਪ੍ਰੋਜੈਕਟ ਬਾਰੇ ਗੱਲ ਕਰਨੀ ਹੈ।`,
     },
     cta: {
       band: {

@@ -15,6 +15,8 @@ export async function es(locale: string): Promise<LocalePack> {
     reviewSource,
     ownerFirstName,
     hourly,
+    years,
+    founded,
   } = await getCompanyFacts(locale);
   return {
     nav: {
@@ -52,6 +54,23 @@ export async function es(locale: string): Promise<LocalePack> {
     },
     stamp: {
       licensed: "Con licencia y seguro",
+    },
+    credentials: {
+      title: "Compruébelo antes",
+      intro:
+        "Antes de dejar entrar a alguien en su casa, infórmese. Aquí está todo lo que puedo mostrarle, con enlaces para comprobarlo.",
+      sheet: "Credenciales en archivo",
+      ratings: "Calificaciones",
+      reviews: "reseñas",
+      license: "N.º de licencia",
+      insured: "Seguro",
+      bond: "Fianza",
+      bonded: "Afianzado",
+      inBusiness: "En el oficio",
+      years: years ? `${years} años, desde ${founded}` : "",
+      certifications: "Certificaciones",
+      affiliations: "Miembro de",
+      guarantees: "Garantizado",
     },
     hero: {
       ticket: {
@@ -135,7 +154,6 @@ export async function es(locale: string): Promise<LocalePack> {
         title: "¿Tiene una lista? Yo me encargo.",
         intro:
           "Llámeme o escríbame entre trabajos, o mande una foto de lo que hay que arreglar. Le respondo el mismo día.",
-        email: "Enviar una foto",
       },
       tearOff: {
         title: "Manitas para lo pequeño.",
@@ -161,6 +179,18 @@ export async function es(locale: string): Promise<LocalePack> {
       hours: "Horario de trabajo",
       based: "Con base en",
       mapTitle: `Mapa de dónde trabaja ${name}`,
+      message: "O escríbame",
+    },
+    contactLinks: {
+      call: "Llamar",
+      text: "Envíeme un mensaje",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Escríbame un correo",
+      whatsappMessage: ownerFirstName
+        ? `Hola ${ownerFirstName}, tengo un trabajo para usted: `
+        : "Hola, tengo un trabajo para usted: ",
     },
     faq: {
       title: "Lo que me preguntan",

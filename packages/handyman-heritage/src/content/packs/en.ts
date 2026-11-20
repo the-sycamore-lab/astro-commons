@@ -82,12 +82,12 @@ export async function en(locale: string): Promise<LocalePack> {
       bonded: "Bond",
       bondedValue: "Bonded",
       rating: "Rating",
-      ratingValue: [
-        rating && `${rating} of 5`,
-        reviewSource && `on ${reviewSource}`,
-      ]
-        .filter(Boolean)
-        .join(" "),
+      reviewCount: "{count} reviews",
+      verify: "Check on {platform}",
+      years: "In business",
+      yearsValue: years ? `${years} years` : "",
+      certifications: "Certifications",
+      guarantees: "Guarantees",
       memberOf: "Member of",
     },
     timeline: {
@@ -176,10 +176,18 @@ export async function en(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "Call or text",
-      sendText: "Send a text",
       hours: "Shop hours",
       shop: "The shop",
       mapTitle: `Map to ${name}`,
+    },
+    contactLinks: {
+      call: `Call ${phone}`,
+      text: "Send a text",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Email the shop",
+      whatsappMessage: `Hello ${name}, I’d like to ask about a job.`,
     },
     faq: {
       title: "Questions we hear a lot",

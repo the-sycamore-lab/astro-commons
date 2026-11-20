@@ -76,9 +76,9 @@ export async function en(locale: string): Promise<LocalePack> {
     credentials: {
       label: "Licenses and credentials",
       since: founded ? `Family-run since ${founded}` : "Family-run",
-      rating: reviewCount
-        ? `${rating} stars from ${reviewCount} neighbors`
-        : `${rating} stars`,
+      reviewCount: "{count} reviews",
+      bonded: "Bonded",
+      promises: "What we promise",
     },
     family: {
       title: "Meet the family",
@@ -168,7 +168,6 @@ export async function en(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "Call or text",
-      sendText: "Send us a text",
       hours: "When we’re open",
       visit: "Stop by",
       mapTitle: `Map to ${name}`,
@@ -176,6 +175,15 @@ export async function en(locale: string): Promise<LocalePack> {
     faq: {
       title: "Questions people ask us",
       all: "See all the questions",
+    },
+    contactLinks: {
+      call: "Call us",
+      text: "Send us a text",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "Email us",
+      whatsappMessage: "Hello! I’d like to ask about a repair at my house.",
     },
     footer: {
       thanks: years

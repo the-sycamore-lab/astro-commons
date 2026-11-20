@@ -11,11 +11,13 @@ export const entry = await getLocalizedEntry(
   collectionIds.company,
   singletonEntryIds.company,
 );
-export const company = entry.data;
+export const rating = entry.data.ratings[0];
+export const score = rating?.score.toLocaleString("pa");
+export const count = rating?.count?.toLocaleString("pa");
 
 <ReviewsLayout
   title="ਗਾਹਕਾਂ ਦੀਆਂ ਸਮੀਖਿਆਵਾਂ"
-  description={`${company.stats.reviewCount.toLocaleString("pa")} ਸਮੀਖਿਆਵਾਂ ਤੋਂ ਔਸਤ ${company.stats.rating.toLocaleString("pa")} ਸਟਾਰ।`}
-  intro={`${company.stats.reviewCount.toLocaleString("pa")} ਸਮੀਖਿਆਵਾਂ ਤੋਂ ${company.stats.rating.toLocaleString("pa")} ਸਟਾਰ। ਹੇਠਾਂ ਹਾਲੀਆ ਸਮੀਖਿਆਵਾਂ ਹਨ, ਘਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਤੋਂ, ਬਿਨਾਂ ਕਿਸੇ ਬਦਲਾਅ ਦੇ।`}
+  description={`${count} ਸਮੀਖਿਆਵਾਂ ਤੋਂ ਔਸਤ ${score} ਸਟਾਰ।`}
+  intro={`${count} ਸਮੀਖਿਆਵਾਂ ਤੋਂ ${score} ਸਟਾਰ। ਹੇਠਾਂ ਹਾਲੀਆ ਸਮੀਖਿਆਵਾਂ ਹਨ, ਘਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਤੋਂ, ਬਿਨਾਂ ਕਿਸੇ ਬਦਲਾਅ ਦੇ।`}
   sectionTitle="ਹਾਲੀਆ ਸਮੀਖਿਆਵਾਂ"
 />

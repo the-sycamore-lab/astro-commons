@@ -4,11 +4,13 @@
  * snapshot of the family, captioned with everyone's first names (team.yaml
  * order, left to right). Best when the family is the reason people call.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
-  fillWording,
   getFamilyNames,
   getText,
   singletonEntryIds,
@@ -34,10 +36,9 @@ const caption =
 const answeredLine =
   company.answeredBy &&
   fillWording(text.header.answeredBy, { name: company.answeredBy });
-const { rating, reviewCount } = company.stats ?? {};
-const showRating = rating != null;
+const leadRating = company.ratings[0];
 const ratingText =
-  reviewCount != null ? text.hero.photo.ratingWithCount : text.ratedValue;
+  leadRating?.count != null ? text.hero.photo.ratingWithCount : text.ratedValue;
 ---
 
 <section class="relative overflow-hidden">
@@ -58,9 +59,9 @@ const ratingText =
           {answeredLine}
         </p>
       )}
-      {showRating && (
+      {leadRating && (
         <p class="mt-8 flex flex-wrap items-center gap-2 text-sm font-semibold">
-          <Stars rating={rating} /> {ratingText}
+          <Stars rating={leadRating.score} /> {ratingText}
         </p>
       )}
     </div>

@@ -34,6 +34,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     switchToLight: "切換為淺色模式",
     readMore: "閱讀更多",
     photoPlaceholder: "截圖：",
+    stars: "{score} 顆星（滿分 5 顆星）",
     hero: {
       title: "幫助小型企業成長的網站與工具。",
       intro: city
@@ -122,6 +123,29 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     },
     testimonials: {
       title: "客戶怎麼說",
+    },
+    credentials: {
+      title: "客戶為什麼信任我們",
+      reviewCount: "{count} 則評論",
+      platformLink: "查看 {platform} 上的評論",
+      experience: "經驗",
+      years: "從業 {years} 年",
+      certifications: "認證",
+      affiliations: "所屬組織",
+      insurance: "保險",
+      bonded: "已投保履約保證",
+      license: "執照",
+      guarantees: "我們的承諾",
+    },
+    contactLinks: {
+      title: "或直接聯絡我們",
+      call: "打電話",
+      text: "傳簡訊",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "寄電子郵件",
+      whatsappMessage: `您好，${name}，我想聊聊一個專案。`,
     },
     cta: {
       band: {

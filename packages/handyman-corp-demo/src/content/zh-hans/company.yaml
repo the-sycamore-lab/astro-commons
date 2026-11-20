@@ -19,7 +19,12 @@ contact:
   phoneHref: tel:+16145550142
   sms: sms:+16145550142
   email: service@fairwaterplumbing.example
-  # whatsapp: https://wa.me/16145550142
+  whatsapp: "16145550142"
+  messenger: fairwaterplumbing
+  instagram: fairwaterplumbing
+  messaging:
+    - label: Telegram
+      url: https://t.me/fairwaterplumbing
   address:
     street: 2180 Harmon Ave
     city: Columbus
@@ -46,11 +51,27 @@ credentials:
   license: "俄亥俄州执照 #PL.48213"
   insured: 全额投保，责任险 $2M
   bonded: true
+  certifications:
+    - EPA 铅安全认证
+    - 防回流装置认证
+    - Rinnai 金牌安装商
+
+# Scores on review platforms; the first one leads in the hero and review summaries.
+ratings:
+  - platform: Google
+    score: 4.9
+    count: 1840
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.7
+    count: 312
+    url: https://www.yelp.com/
+  - platform: Angi
+    score: 4.8
+    count: 526
+    url: https://www.angi.com/
 
 stats:
-  rating: 4.9
-  reviewCount: 1840
-  reviewSource: Google
   jobsCompleted: 62,000+
   technicians: 34
 

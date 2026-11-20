@@ -47,6 +47,7 @@ const fullTitle = title
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const address = company.contact.address;
 const logoUrl = company.logo.svg && new URL(company.logo.svg, Astro.site).href;
+const leadRating = company.ratings[0];
 
 const organization = {
   "@context": "https://schema.org",
@@ -64,6 +65,12 @@ const organization = {
     addressRegion: address.region,
     postalCode: address.postalCode,
     addressCountry: address.country,
+  },
+  aggregateRating: leadRating && {
+    "@type": "AggregateRating",
+    ratingValue: leadRating.score,
+    bestRating: 5,
+    reviewCount: leadRating.count,
   },
   sameAs: company.social.map((profile) => profile.url),
 };

@@ -1,6 +1,7 @@
 ---
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-solo/server";
 import {
+  CredentialsSection,
   HowIWorkSection,
   PageHeader,
   unpackPageLayoutProps,
@@ -21,6 +22,7 @@ const props = unpackPageLayoutProps(Astro.props);
 <Layout title={props.title} description={props.description}>
   <PageHeader title={props.title} intro={props.intro} />
   <ServicesSection title={props.sectionTitle} />
+  <CredentialsSection />
   <HowIWorkSection />
   <CtaSection />
 </Layout>

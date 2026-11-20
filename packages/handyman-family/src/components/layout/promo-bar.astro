@@ -4,10 +4,13 @@
  * src/content/specials.yaml). Renders nothing when there are no specials.
  * Place it above the header in the client's layout.
  */
-import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
+import {
+  fillWording,
+  getLocalizedCollection,
+} from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, fillWording, getText } from "../../content/server";
+import { collectionIds, getText } from "../../content/server";
 
 const locale = Astro.currentLocale!;
 const text = await getText(locale);

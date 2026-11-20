@@ -9,7 +9,9 @@
  */
 import {
   contactSchema,
+  credentialsSchema,
   hoursSchema,
+  ratingsSchema,
   socialSchema,
 } from "@sycamore-lab/astro-business-schemas/content";
 import { z } from "astro/zod";
@@ -64,18 +66,15 @@ export const companySchema = z.object({
   emergency: z
     .object({ enabled: z.boolean(), label: z.string(), note: z.string() })
     .optional(),
-  credentials: z
-    .object({
-      license: z.string().optional(),
-      insured: z.string().optional(),
-      bonded: z.boolean().optional(),
-    })
-    .optional(),
+  /** License, insurance, bond and certifications, shown by CredentialsSection. */
+  credentials: credentialsSchema.optional(),
+  /**
+   * The score on each review platform, the one to lead with first. The first
+   * one is the rating in the reviews' summary and the structured data.
+   */
+  ratings: ratingsSchema,
   stats: z
     .object({
-      rating: z.number().optional(),
-      reviewCount: z.number().optional(),
-      reviewSource: z.string().optional(),
       jobsCompleted: z.string().optional(),
     })
     .optional(),
@@ -83,6 +82,7 @@ export const companySchema = z.object({
   guarantees: z
     .array(z.object({ title: z.string(), body: z.string() }))
     .optional(),
+  /** Trade associations and memberships, e.g. "Tucson Plumbing Contractors Association". */
   affiliations: z.array(z.string()).optional(),
   /** External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set it to show "Book online" buttons. */
   booking: z.object({ url: z.string().optional() }).prefault({}),

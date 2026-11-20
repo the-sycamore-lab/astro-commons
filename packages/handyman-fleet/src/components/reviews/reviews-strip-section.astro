@@ -21,26 +21,29 @@ type Props = ReviewsComponentProps;
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
 const { title = text.reviews.title, ...query } = Astro.props;
+const reviews = (await listReviews(query, locale)).map((review) => ({
+  ...review.data,
+  byline: [review.data.author, review.data.location].join(", "),
+  dateLine: `${review.data.date.toLocaleDateString(locale, {
+    month: "short",
+    year: "numeric",
+  })} ${text.reviews.date} ${review.data.source}`,
+}));
 const { data: company } = await getLocalizedEntry(
   locale,
   collectionIds.company,
   singletonEntryIds.company,
 );
-const reviews = (await listReviews(query, locale)).map((review) => ({
-  ...review.data,
-  byline: [review.data.author, review.data.location].join(", "),
-}));
-const { rating, reviewCount, reviewSource } = company.stats ?? {};
-const intro =
-  rating != null
-    ? `${[
-        text.ratingAverage,
-        reviewCount != null && text.fromReviews,
-        reviewSource && text.onSource,
-      ]
-        .filter(Boolean)
-        .join(" ")}.`
-    : undefined;
+const leadRating = company.ratings[0];
+const intro = leadRating
+  ? `${[
+      text.ratingAverage,
+      leadRating.count != null && text.fromReviews,
+      text.onSource,
+    ]
+      .filter(Boolean)
+      .join(" ")}.`
+  : undefined;
 const reviewsHref = getRelativeLocaleUrl(locale, "/reviews");
 const hasReviews = reviews.length > 0;
 ---
@@ -67,6 +70,7 @@ const hasReviews = reviews.length > 0;
               {review.service && (
                 <span class="block text-base-content/70">{review.service}</span>
               )}
+              <span class="block text-base-content/70">{review.dateLine}</span>
             </p>
           </li>
         ))}

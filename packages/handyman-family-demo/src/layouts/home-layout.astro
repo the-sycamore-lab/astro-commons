@@ -27,7 +27,7 @@ const props = unpackPageLayoutProps(Astro.props);
 
 <Layout>
   <HeroSection />
-  <CredentialsSection />
+  <CredentialsSection hideGuarantees />
   <FamilySection />
   <ServicesSection featuredOnly intro={props.servicesIntro} />
   <WorksSection limit={3} />

@@ -8,6 +8,7 @@ import {
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-handyman-fleet/server";
 
+import { StatsSection } from "../config";
 import Layout from "./layout.astro";
 
 type Props = PageLayoutProps<{
@@ -29,5 +30,6 @@ const text = await getText(locale);
     crumbs={[{ label: text.nav.links.contact }]}
   />
   <BookingSection title={props.bookingTitle} />
+  <StatsSection />
   <ContactSection />
 </Layout>

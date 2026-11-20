@@ -9,7 +9,9 @@
  */
 import {
   contactSchema,
+  credentialsSchema,
   hoursSchema,
+  ratingsSchema,
   socialSchema,
 } from "@sycamore-lab/astro-business-schemas/content";
 import { z } from "astro/zod";
@@ -41,25 +43,21 @@ export const companySchema = z.object({
   emergency: z
     .object({ enabled: z.boolean(), label: z.string(), note: z.string() })
     .optional(),
-  credentials: z
-    .object({
-      license: z.string().optional(),
-      insured: z.string().optional(),
-      bonded: z.boolean().optional(),
-    })
-    .optional(),
+  /** License, insurance, bond and certifications, shown by `CredentialsSection`. */
+  credentials: credentialsSchema.optional(),
+  /** The business's rating on each review platform, the one to lead with first. */
+  ratings: ratingsSchema,
   stats: z
     .object({
-      rating: z.number().optional(),
-      reviewCount: z.number().optional(),
-      reviewSource: z.string().optional(),
       jobsCompleted: z.string().optional(),
       technicians: z.number().optional(),
     })
     .optional(),
+  /** Promises to the customer. `CredentialsSection` lists their titles; `GuaranteeSection` shows them in full. */
   guarantees: z
     .array(z.object({ title: z.string(), body: z.string() }))
     .optional(),
+  /** Trade associations and memberships, e.g. "Bay View Business Association". */
   affiliations: z.array(z.string()).optional(),
   /** External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set it to show "Book online" buttons. */
   booking: z.object({ url: z.string().optional() }).prefault({}),

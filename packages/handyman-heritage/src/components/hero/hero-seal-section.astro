@@ -27,12 +27,11 @@ const { title = text.hero.seal.title } = Astro.props;
 const kicker = text.hero.seal.kicker;
 const generations = company.story?.generations ?? [];
 const hasGenerations = generations.length > 0;
-const { rating, reviewCount, reviewSource } = company.stats ?? {};
-const showRating = rating != null;
+const leadRating = company.ratings[0];
 const ratingText = [
   text.reviews.average,
-  reviewCount != null && text.reviews.fromReviews,
-  reviewSource && text.reviews.onSource,
+  leadRating?.count != null && text.reviews.fromReviews,
+  text.reviews.onSource,
 ]
   .filter(Boolean)
   .join(" ");
@@ -69,9 +68,9 @@ const ratingText = [
       <div class="hero-seal rounded-full fascia p-3 sm:p-4">
         <Seal class="size-64 text-secondary sm:size-80" />
       </div>
-      {showRating && (
+      {leadRating && (
         <p class="flex flex-wrap items-center justify-center gap-2 text-center">
-          <Stars rating={rating} /> {ratingText}
+          <Stars rating={leadRating.score} /> {ratingText}
         </p>
       )}
     </div>

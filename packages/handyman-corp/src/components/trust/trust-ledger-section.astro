@@ -1,5 +1,10 @@
 ---
-/** Trust variant: company figures as a ledger, plus affiliations. For firms with numbers to show. */
+/**
+ * Trust variant: company figures as a ledger, a score per review platform
+ * (linked, so visitors can check it), then credentials, affiliations and the
+ * guarantees by name. For firms with numbers to show. Each is left out when
+ * unset; the ledger renders nothing when all are.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -8,6 +13,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
+import { Icon, Stars } from "../ui";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
@@ -17,8 +23,13 @@ const { data: company } = await getLocalizedEntry(
 );
 const yearsInBusiness = await getCompanyYearsInBusiness(locale);
 const text = await getText(locale);
-const { rating, reviewCount, jobsCompleted, technicians } = company.stats ?? {};
-const { license, insured } = company.credentials ?? {};
+const { jobsCompleted, technicians } = company.stats ?? {};
+const {
+  license,
+  insured,
+  bonded,
+  certifications = [],
+} = company.credentials ?? {};
 const affiliations = company.affiliations ?? [];
 const figures = [
   company.founded && {
@@ -30,19 +41,33 @@ const figures = [
     value: String(technicians),
     label: capitalize(`${text.staff} ${text.ledger.staff}`),
   },
-  rating && {
-    value: `${rating.toLocaleString(locale)}/5`,
-    label: reviewCount ? text.ledger.averageOf : text.ledger.average,
-  },
 ].filter(Boolean) as { value: string; label: string }[];
+const ratings = company.ratings.map((rating) => ({
+  ...rating,
+  scoreLabel: `${rating.score.toLocaleString(locale)}/5`,
+  countLabel:
+    rating.count != null &&
+    `${rating.count.toLocaleString(locale)} ${text.trust.reviews}`,
+  rel: rating.url ? "noopener" : undefined,
+  /** A link to the profile when there is one, so the score can be checked. */
+  Element: (rating.url ? "a" : "div") as "a" | "div",
+}));
 const facts = [
   license && `${license}.`,
   insured && `${insured}.`,
+  bonded && `${text.trust.bonded}.`,
+  certifications.length > 0 && `${certifications.join(", ")}.`,
   affiliations.length > 0 && text.ledger.memberOf,
   yearsInBusiness && text.ledger.familyOwned,
 ].filter(Boolean);
+const guarantees = (company.guarantees ?? []).map(
+  (guarantee) => guarantee.title,
+);
 const hasFigures = figures.length > 0;
+const hasRatings = ratings.length > 0;
 const hasFacts = facts.length > 0;
+const hasGuarantees = guarantees.length > 0;
+const hasAny = hasFigures || hasRatings || hasFacts || hasGuarantees;
 const factsText = facts.join(" ");
 
 function capitalize(value: string): string {
@@ -50,12 +75,12 @@ function capitalize(value: string): string {
 }
 ---
 
-{(hasFigures || hasFacts) && (
+{hasAny && (
   <section
     class="bg-neutral text-neutral-content"
     aria-label={text.ledger.facts}
   >
-    <div class="wrap py-10">
+    <div class="wrap space-y-8 py-10">
       {hasFigures && (
         <dl class="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
           {figures.map((figure) => (
@@ -68,12 +93,46 @@ function capitalize(value: string): string {
           ))}
         </dl>
       )}
-      {hasFacts && (
-        <p
-          class:list={["text-sm text-neutral-content/70", hasFigures && "mt-8"]}
+      {hasRatings && (
+        <ul
+          class="grid gap-x-8 gap-y-6 border-t border-neutral-content/15 pt-8 sm:grid-cols-2 lg:grid-cols-4"
+          aria-label={text.trust.ratings}
         >
-          {factsText}
-        </p>
+          {ratings.map(({ Element, ...rating }) => (
+            <li>
+              <Element
+                href={rating.url}
+                rel={rating.rel}
+                class="group flex flex-col border-l-4 border-secondary pl-4"
+              >
+                <span class="font-display text-4xl sm:text-5xl">
+                  {rating.scoreLabel}
+                </span>
+                <Stars rating={rating.score} class="mt-1" />
+                <span class="mt-1 text-sm text-neutral-content/70">
+                  <strong class="text-neutral-content group-hover:underline">
+                    {rating.platform}
+                  </strong>
+                  {rating.countLabel && <span> · {rating.countLabel}</span>}
+                </span>
+              </Element>
+            </li>
+          ))}
+        </ul>
+      )}
+      {hasFacts && <p class="text-sm text-neutral-content/70">{factsText}</p>}
+      {hasGuarantees && (
+        <ul
+          class="flex flex-wrap gap-x-6 gap-y-2 text-sm"
+          aria-label={text.trust.guarantees}
+        >
+          {guarantees.map((guarantee) => (
+            <li class="flex items-center gap-2">
+              <Icon name="shield" size={18} class="shrink-0 text-secondary" />
+              {guarantee}
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   </section>

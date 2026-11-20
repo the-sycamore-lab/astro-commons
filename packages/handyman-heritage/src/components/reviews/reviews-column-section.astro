@@ -34,7 +34,7 @@ const [leadReview, ...otherReviews] = reviews.map((review) => ({
 }));
 const shortReviews = otherReviews.slice(0, 3);
 const hasShortReviews = shortReviews.length > 0;
-const googleUrl = company.social?.google;
+const reviewsUrl = company.ratings[0]?.url ?? company.social?.google;
 ---
 
 {leadReview && (
@@ -78,8 +78,8 @@ const googleUrl = company.social?.google;
           </ul>
         </>
       )}
-      {googleUrl && (
-        <a href={googleUrl} class="btn mt-12 btn-outline" rel="noopener">
+      {reviewsUrl && (
+        <a href={reviewsUrl} class="btn mt-12 btn-outline" rel="noopener">
           {text.reviews.readOn}
         </a>
       )}

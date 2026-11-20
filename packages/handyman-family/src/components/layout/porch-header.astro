@@ -4,11 +4,13 @@
  * hours, the phone number and who usually picks up (`answeredBy` in
  * company.yaml), then the logo, links and a call button. The default.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
-  fillWording,
   getText,
   singletonEntryIds,
 } from "../../content/server";

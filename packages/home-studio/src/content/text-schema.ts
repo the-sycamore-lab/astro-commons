@@ -46,6 +46,8 @@ export const textSchema = z.object({
   readMore: z.string().optional(),
   /** Before the alt text on a screenshot or photo that has no `src` yet. */
   photoPlaceholder: z.string().optional(),
+  /** Spoken label of a row of stars. `{score}` is the rating, e.g. 4.9. */
+  stars: z.string().optional(),
   hero: z
     .object({
       title: z.string().optional(),
@@ -142,6 +144,44 @@ export const textSchema = z.object({
   testimonials: z
     .object({
       title: z.string().optional(),
+    })
+    .optional(),
+  credentials: z
+    .object({
+      title: z.string().optional(),
+      /** Under a platform's score. `{count}` is the number of reviews. */
+      reviewCount: z.string().optional(),
+      /** The link to a platform's profile. `{platform}` is its name. */
+      platformLink: z.string().optional(),
+      /** Label before the years in business. */
+      experience: z.string().optional(),
+      /** `{years}` is the number of years since company.founded. */
+      years: z.string().optional(),
+      certifications: z.string().optional(),
+      /** Label before company.affiliations. */
+      affiliations: z.string().optional(),
+      /** Label before credentials.insured and bonded. */
+      insurance: z.string().optional(),
+      /** Shown when credentials.bonded is true. */
+      bonded: z.string().optional(),
+      license: z.string().optional(),
+      /** Heading over company.guarantees. */
+      guarantees: z.string().optional(),
+    })
+    .optional(),
+  /** The buttons for each way to reach the studio (ContactLinks). */
+  contactLinks: z
+    .object({
+      /** Over the buttons, after the main calls to action. */
+      title: z.string().optional(),
+      call: z.string().optional(),
+      text: z.string().optional(),
+      whatsapp: z.string().optional(),
+      messenger: z.string().optional(),
+      instagram: z.string().optional(),
+      email: z.string().optional(),
+      /** Prefilled in the WhatsApp chat the button opens. */
+      whatsappMessage: z.string().optional(),
     })
     .optional(),
   cta: z

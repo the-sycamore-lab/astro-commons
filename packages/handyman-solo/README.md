@@ -6,10 +6,10 @@ A site built with it is a small project that fills in the company's details in Y
 
 ## What it covers
 
-- **Lead capture.** "Text me" as the main button (an `sms:` link), calling second, a short request form emailed through [Web3Forms](https://web3forms.com), an optional "Book a time" link and an embedded map.
+- **Calls to action.** "Text me" as the main button (an `sms:` link), calling second, then a button for every other channel the business answers on: WhatsApp (with a prefilled message), Messenger, Instagram, any other app (Telegram…) and email. A short request form emailed through [Web3Forms](https://web3forms.com), an optional "Book a time" link and an embedded map.
 - **The owner.** A portrait intro ("Hi, I'm Dana"), an about-the-owner section with bio and credentials, a handwritten signature and an availability note ("I'm booking about 4 days out").
 - **Past works.** Notes from finished jobs, one Markdown file each in `works/`: photos (before/after pairs included), self-hosted or embedded videos that load nothing until played, and written note cards for jobs with no media. `WorksSection` lists them down the reading column on the home page and, filtered by `service` or `area`, on service and area pages; `WorksListSection` tells each job's story on `/works`.
-- **Trust.** Long-form reviews, license, insurance and bond, the owner's certifications, and their promises on every job.
+- **Credentials.** The score on each review platform (Google, Yelp, Nextdoor…) with stars, review count and a link to check it, license, insurance and bond, years in business, certifications, affiliations and the owner's promises on every job, near the top of the home page and again on the services and contact pages. Long-form reviews with author, rating, source and date.
 - **Prices.** Each service shows its typical price range, with a note that the firm price comes before the work.
 - **Branding.** Two themes (`ocotillo` and `porchlight`), each with light and dark mode, and six slots of swappable section variants.
 - **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
@@ -78,6 +78,37 @@ availability:
   updated: Nov 14
 ```
 
+The credentials and the ways to get in touch are optional too:
+
+```yaml
+contact:
+  sms: sms:+15205550147 # "Text me" buttons
+  whatsapp: "15205550147" # digits only
+  messenger: danareyesplumbing # Facebook page username
+  instagram: danareyesplumbing
+  messaging:
+    - label: Telegram
+      url: https://t.me/danareyesplumbing
+
+credentials:
+  license: "AZ ROC #312845"
+  insured: Insured, $1M general liability
+  bonded: true
+  certifications:
+    - EPA Lead-Safe Certified
+
+ratings: # the first one leads, in the reviews' summary and structured data
+  - platform: Google
+    score: 5
+    count: 214
+    url: https://g.page/
+
+affiliations:
+  - Plumbing-Heating-Cooling Contractors Association (PHCC)
+```
+
+`CredentialsSection` shows whichever of these, plus `founded`, the owner's credentials and the titles of `guarantees`, are set, and renders nothing when none are (pass `noPromises` where a `PromisesSection` already lists the guarantees). Each channel left out of `contact` drops its button.
+
 Without `owner`, the hero greets visitors with the business name and the portrait, owner section and signature are left out. Without `availability`, the note is left out. A service's `priceRange` (`"$180–$450"`) is its typical price; without it the service reads "Priced on site". The `team` and `specials` collections stay available, but no section needs them.
 
 **5. Pick the variants** of the sections that come in more than one style:
@@ -103,14 +134,14 @@ export const {
 });
 ```
 
-| Slot              | Variants (default first)                                                                |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| `Header`          | `NameplateHeader` (name as logo, a few links, "Text me"), `LetterheadHeader` (centered) |
-| `HeroSection`     | `HeroPortraitSection` (arch portrait, "Hi, I'm …"), `HeroNoteSection` (a signed note)   |
-| `ServicesSection` | `ServicesPriceListSection` (price list), `ServicesRunInSection` (one paragraph each)    |
-| `ReviewsSection`  | `ReviewsLettersSection` (a few long quotes), `ReviewsListSection` (every review)        |
-| `CtaSection`      | `CtaTextCardSection` (example text in a bubble), `CtaPlainSection` (big number)         |
-| `Footer`          | `SignoffFooter` (signed sign-off, contact, hours, pages), `LineFooter` (one line)       |
+| Slot              | Variants (default first)                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `Header`          | `NameplateHeader` (name as logo, a few links, "Text me"), `LetterheadHeader` (centered)                                  |
+| `HeroSection`     | `HeroPortraitSection` (arch portrait, "Hi, I'm …"), `HeroNoteSection` (a signed note)                                    |
+| `ServicesSection` | `ServicesPriceListSection` (price list), `ServicesRunInSection` (one paragraph each)                                     |
+| `ReviewsSection`  | `ReviewsLettersSection` (a few long quotes), `ReviewsListSection` (every review)                                         |
+| `CtaSection`      | `CtaTextCardSection` (example text in a bubble), `CtaPlainSection` (big number); both add buttons for the other channels |
+| `Footer`          | `SignoffFooter` (signed sign-off, contact, hours, pages), `LineFooter` (one line)                                        |
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
@@ -156,10 +187,10 @@ import Layout from "../layouts/layout.astro";
 
 <Layout>
   <HeroSection />
+  <CredentialsSection />
   <ServicesSection featuredOnly />
   <ReviewsSection featuredOnly limit={2} />
   <HowIWorkSection />
-  <CredentialsSection />
   <FaqSection homeOnly />
   <CtaSection />
 </Layout>
@@ -167,7 +198,7 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-solo/server`: `PageHeader`, `HowIWorkSection`, `CredentialsSection`, `OwnerSection`, `StorySection` (the owner's story in the page's own words, optionally `signed`), `PromisesSection`, `SpecialsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `ProseSection` and `MessageSection`. The UI blocks include `TextButton`, `CallButton`, `AvailabilityNote`, `Signature`, `Photo` and `WorkMedia`.
+Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-solo/server`: `PageHeader`, `HowIWorkSection`, `CredentialsSection`, `OwnerSection`, `StorySection` (the owner's story in the page's own words, optionally `signed`), `PromisesSection`, `SpecialsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `ProseSection` and `MessageSection`. The UI blocks include `TextButton`, `CallButton`, `ContactLinks` (a button per channel `contact` sets, with `lead` and `exclude` props), `AvailabilityNote`, `Signature`, `Photo` and `WorkMedia`.
 
 The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
 

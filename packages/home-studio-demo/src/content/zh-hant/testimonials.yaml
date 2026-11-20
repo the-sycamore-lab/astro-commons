@@ -7,14 +7,23 @@
   author: Marta Ferro
   role: 老闆
   company: Ferro & Vine
+  rating: 5
+  source: Google
+  date: 2025-09-12
   featured: true
 - id: lantern-physio
   quote: 他們把每一步都解釋得很清楚，從來不讓我覺得自己跟不上。現在在我們這一區搜尋「附近的物理治療」，我們都排得上，新病患也會提到這件事。
   author: Sam Okafor
   role: 診所經理
   company: Lantern Physio
+  rating: 5
+  source: Clutch
+  date: 2025-04-03
   featured: true
 - id: oak-street
   quote: 預算不多，計畫清楚，而且在說好的日期完成。光是線上預購，兩個月就把專案費用賺回來了。
   author: Lea Brandt
   company: Oak Street Bakery
+  rating: 5
+  source: Google
+  date: 2024-11-20

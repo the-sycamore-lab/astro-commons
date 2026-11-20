@@ -1,7 +1,8 @@
 ---
 /**
- * CTA variant: two panels, one per service line. Homes book a window; businesses
- * call the commercial desk (commercial.phone in company.yaml, or the main
+ * CTA variant: two panels, one per service line. Homes book a window, or reach
+ * dispatch on any channel company.yaml contact sets; businesses call the
+ * commercial desk (commercial.phone in company.yaml, or the main
  * number). Without an enabled commercial line, only the residential panel shows,
  * full width.
  */
@@ -12,7 +13,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { BookButton, Icon } from "../ui";
+import { BookButton, ContactLinks, Icon } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
@@ -39,6 +40,7 @@ const commercialHref = commercial?.phoneHref ?? company.contact.phoneHref;
     <h2 class="mt-4 font-display text-4xl">{title}</h2>
     <p class="mt-3 max-w-md text-lg text-base-content/80">{body}</p>
     <BookButton class="mt-6 btn-lg btn-primary" />
+    <ContactLinks small class="mt-5" />
   </div>
   {commercial && (
     <div

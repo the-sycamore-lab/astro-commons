@@ -1,5 +1,8 @@
 ---
-/** Contact page body: the full request form in a ruled frame beside phone, hours, the shop's address and a map. */
+/**
+ * Contact page body: the full request form in a ruled frame beside the phone
+ * and every other way to reach the shop, hours, the shop's address and a map.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -9,7 +12,7 @@ import {
   singletonEntryIds,
 } from "../../content/server";
 import { QuoteForm } from "../forms";
-import { Icon } from "../ui";
+import { ContactLinks } from "../ui";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
@@ -23,7 +26,6 @@ const { contact } = company;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const emergencyNote = emergency && `${emergency.label}. ${emergency.note}`;
 const hours = company.hours ?? [];
-const showTextUs = Boolean(contact.sms);
 const hasHours = hours.length > 0;
 const hasAddress = addressLines.length > 0;
 const emailHref = `mailto:${contact.email}`;
@@ -48,11 +50,11 @@ const mapTitle = text.contact.mapTitle;
       {emergencyNote && (
         <p class="mt-1 text-base-content/80">{emergencyNote}</p>
       )}
-      {showTextUs && (
-        <a href={contact.sms} class="btn mt-3 btn-outline btn-sm">
-          <Icon name="message" size={16} /> {text.contact.sendText}
-        </a>
-      )}
+      <ContactLinks
+        class="mt-4"
+        exclude={["call", "email"]}
+        buttonClass="btn-outline btn-sm"
+      />
     </div>
     {hasHours && (
       <div class="py-6">

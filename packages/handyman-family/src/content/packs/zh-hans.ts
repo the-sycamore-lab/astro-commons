@@ -75,9 +75,9 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     credentials: {
       label: "执照与资质",
       since: founded ? `自 ${founded} 年起家庭经营` : "家庭经营",
-      rating: reviewCount
-        ? `${reviewCount} 位邻居给出 ${rating} 星`
-        : `${rating} 星`,
+      reviewCount: "{count} 条评价",
+      bonded: "已担保",
+      promises: "我们的承诺",
     },
     family: {
       title: "认识我们一家人",
@@ -166,7 +166,6 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     },
     contact: {
       callOrText: "来电或发短信",
-      sendText: "给我们发短信",
       hours: "营业时间",
       visit: "欢迎到店",
       mapTitle: `前往 ${name} 的地图`,
@@ -174,6 +173,15 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     faq: {
       title: "大家常问的问题",
       all: "查看全部问题",
+    },
+    contactLinks: {
+      call: "打电话",
+      text: "给我们发短信",
+      whatsapp: "WhatsApp",
+      messenger: "Messenger",
+      instagram: "Instagram",
+      email: "发邮件",
+      whatsappMessage: "您好！我想咨询一下家里的维修。",
     },
     footer: {
       thanks: years ? `感谢您这 ${years} 年来的信任。` : "感谢您的光临。",
