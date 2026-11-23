@@ -18,34 +18,16 @@
     }
   },
   "release": {
+    "projects": [
+      "packages/*",
+      "!*demo*",
+      "!handyman-*",
+      "!home-studio",
+      "!create-astro-template"
+    ],
     "version": {
       "preVersionCommand": "npx nx run-many -t check",
       "git": { "tag": false }
-    },
-    "groups": {
-      "main": {
-        "projects": [
-          "packages/*",
-          "!*demo*",
-          "!handyman-*",
-          "!home-studio",
-          "!create-astro-template"
-        ],
-        "projectsRelationship": "independent"
-      },
-      "demo": {
-        "projects": ["*demo*"],
-        "projectsRelationship": "fixed"
-      },
-      "wip": {
-        "projects": [
-          "handyman-*",
-          "home-studio",
-          "create-astro-template",
-          "!*demo*"
-        ],
-        "projectsRelationship": "fixed"
-      }
     }
   },
   "analytics": false
