@@ -38,7 +38,12 @@
         "projectsRelationship": "fixed"
       },
       "wip": {
-        "projects": ["handyman-*", "home-studio", "create-astro-template"],
+        "projects": [
+          "handyman-*",
+          "home-studio",
+          "create-astro-template",
+          "!*demo*"
+        ],
         "projectsRelationship": "fixed"
       }
     }
