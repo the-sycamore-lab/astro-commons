@@ -18,7 +18,13 @@
     }
   },
   "release": {
-    "projects": ["packages/*", "!*demo*", "!handyman-*", "!home-studio"],
+    "projects": [
+      "packages/*",
+      "!*demo*",
+      "!handyman-*",
+      "!home-studio",
+      "!create-astro-template"
+    ],
     "projectsRelationship": "independent",
     "version": {
       "preVersionCommand": "npx nx run-many -t check",
