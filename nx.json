@@ -18,7 +18,7 @@
     }
   },
   "release": {
-    "projects": ["packages/*", "!*demo*"],
+    "projects": ["packages/*", "!*demo*", "!handyman-*", "!home-studio"],
     "projectsRelationship": "independent",
     "version": {
       "preVersionCommand": "npx nx run-many -t check",
