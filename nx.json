@@ -20,10 +20,7 @@
   "release": {
     "projects": [
       "packages/*",
-      "!*demo*",
-      "!handyman-*",
-      "!home-studio",
-      "!create-astro-template"
+      "!*demo*"
     ],
     "projectsRelationship": "independent",
     "version": {
