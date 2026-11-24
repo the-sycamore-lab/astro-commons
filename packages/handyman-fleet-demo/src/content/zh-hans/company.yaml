@@ -4,36 +4,10 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-fleet.
 
-name: Northgate Plumbing & Drain
-legalName: Northgate Plumbing & Drain LLC
 tagline: Denver 由调度中心统一派单的水管工，服务家庭和企业
 description: Denver 持证水管工，承接下水道疏通、排污管、热水器和商业维修。在线预约到达时段，开工前先报一口价。
-founded: 2004
-businessType: Plumber
 logo:
-  text: Northgate
-  mark: NG
   subtext: 管道与疏通
-
-contact:
-  phone: (303) 555-0164
-  phoneHref: tel:+13035550164
-  sms: sms:+13035550164
-  whatsapp: "13035550164"
-  messenger: northgateplumbing
-  instagram: northgateplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/northgateplumbing
-  email: dispatch@northgateplumbing.example
-  address:
-    street: 4850 Brighton Blvd
-    city: Denver
-    region: CO
-    postalCode: "80216"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Denver,+CO&output=embed
 
 hours:
   - days: 周一至周五
@@ -51,35 +25,14 @@ emergency:
 credentials:
   license: "科罗拉多州水管工大师执照 #MP.0412987"
   insured: 投保额度 $5M，含商用车辆险和责任险
-  bonded: true
   certifications:
     - NATE 认证技师
     - EPA 铅安全认证企业
     - ASSE 5110 防回流检测员
 
-ratings:
-  - platform: Google
-    score: 4.8
-    count: 3260
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.6
-    count: 412
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 890
-    url: https://www.angi.com/
-
-stats:
-  jobsCompleted: 118,000+
-  technicians: 42
-
 dispatch:
   enabled: true
-  techsOnRoad: 38
   averageArrival: 52 分钟
-  jobsThisYear: "14,200"
   windows:
     - label: 清早
       time: 7:00–9:00
@@ -102,11 +55,6 @@ guarantees:
   - title: 员工均经背景审查
     body: 每位技师都是 Northgate 的持证正式员工，通过药检，开带标识的工程车上门。
 
-affiliations:
-  - BBB A+
-  - PHCC Colorado
-  - Denver Metro Chamber
-
 financing:
   enabled: true
   headline: 大额维修可分期
@@ -124,7 +72,6 @@ financing:
 
 membership:
   enabled: true
-  name: Northgate Priority Plan
   price: $19/月
   perks:
     - 每年一次全屋管道检查
@@ -154,13 +101,3 @@ commercial:
       body: 发票附采购单号、照片和技师备注，方便您的财务团队归档。
     - title: 预防性维护
       body: 隔油管道清洗、防回流认证和热水器保养，我们按日程表替您安排。
-  phone: (303) 555-0177
-  phoneHref: tel:+13035550177
-
-# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
-# booking:
-#   url: https://…
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/

@@ -4,37 +4,8 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-family.
 
-name: Hollis Family Plumbing & Repair
-legalName: Hollis Family Plumbing & Repair, LLC
 tagline: 自 1998 年起，Asheville 一家人经营的水管与居家维修
 description: 漏水、热水器、井用水泵、水管冻结，还有家里大大小小的维修，由 Hollis 一家人在 Asheville 及周边城镇为您服务。
-founded: 1998
-businessType: Plumber
-logo:
-  text: Hollis
-  mark: H
-
-contact:
-  phone: (828) 555-0163
-  phoneHref: tel:+18285550163
-  sms: sms:+18285550163
-  whatsapp: "18285550163"
-  messenger: hollisfamilyplumbing
-  instagram: hollisfamilyplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/hollisfamilyplumbing
-  email: hello@hollisfamilyplumbing.example
-  address:
-    street: 418 Haywood Rd
-    city: Asheville
-    region: NC
-    postalCode: "28806"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=West+Asheville,+NC&output=embed
-
-answeredBy: Ruth
 
 hours:
   - days: 周一至周五
@@ -52,25 +23,10 @@ emergency:
 credentials:
   license: "NC 管道工执照 #P1-30218"
   insured: 已投保，责任险 $1M
-  bonded: true
   certifications:
     - 防回流装置认证测试员
     - EPA 铅安全认证
     - Navien 即热式热水器认证安装商
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 212
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 67
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 41
-    url: https://www.angi.com/
 
 guarantees:
   - title: 先说价格
@@ -81,11 +37,6 @@ guarantees:
     body: 脱鞋或套上鞋套、铺好防尘布，换下来的旧配件我们带走。
   - title: 说几点到就几点到
     body: 如果会晚到，Ruth 会在您开始着急之前先给您打电话。
-
-affiliations:
-  - BBB A+
-  - Asheville Area Chamber
-  - Nextdoor Neighborhood Fave
 
 story:
   title: 一辆皮卡、一部电话、一家人
@@ -137,8 +88,3 @@ pricing:
       price: $140
       note: 排空管道、吹干系统，并在存水弯里加防冻液。
   note: 周六不加价，帮您看别家的报价也从不收费。
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/
-  nextdoor: https://nextdoor.com/

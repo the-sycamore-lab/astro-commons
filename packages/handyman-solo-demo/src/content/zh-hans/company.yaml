@@ -4,18 +4,10 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-solo.
 
-name: Dana Reyes Plumbing
-legalName: Dana Reyes Plumbing LLC
 tagline: Tucson 的持证水暖师傅，一个人从头干到尾
 description: Dana Reyes 是 Tucson 的持证水暖师傅，一个人接活、一个人施工。漏水、下水道、热水器、软水机和防回流测试，常见价格提前公开。请先发短信。
-founded: 2017
-businessType: Plumber
-logo:
-  text: Dana Reyes
-  mark: DR
 
 owner:
-  name: Dana Reyes
   role: 持证水暖师傅，也是这里唯一的师傅
   # portrait: /images/dana.jpg
   bio: 我在 Barrio Viejo 长大，在南区一家商用水暖公司当学徒，2017 年出来单干，因为我想亲自给客户讲清楚要做什么。现在也还是这样。每个电话、每份报价、每次维修，都是我自己来。
@@ -24,30 +16,10 @@ owner:
     - 2011 年起取得水暖技工资格
     - 认证防回流装置检测员（列入 Tucson Water 名单）
     - Rinnai 和 Navien 即热式热水器原厂培训
-  signature: Dana
 
 availability:
   note: 目前大约能预约 4 天后。
   updated: 11月14日
-
-contact:
-  phone: (520) 555-0147
-  phoneHref: tel:+15205550147
-  sms: sms:+15205550147
-  whatsapp: "15205550147"
-  messenger: danareyesplumbing
-  instagram: danareyesplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/danareyesplumbing
-  email: dana@danareyesplumbing.example
-  address:
-    city: Tucson
-    region: AZ
-    postalCode: "85719"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Tucson,+AZ&output=embed
 
 hours:
   - days: 周一至周四
@@ -58,31 +30,10 @@ hours:
     time: 休息。周一早上看短信。
 
 credentials:
-  license: "AZ ROC #312845"
   insured: 已投保，一般责任险 $1M
-  bonded: true
   certifications:
     - EPA 含铅涂料安全施工认证
     - ASSE 6010 医用气体安装认证
-
-# The first rating leads: the reviews' summary and structured data use it.
-ratings:
-  - platform: Google
-    score: 5
-    count: 214
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.9
-    count: 38
-    url: https://www.yelp.com/
-  - platform: Nextdoor
-    score: 5
-    count: 27
-    url: https://nextdoor.com/
-
-affiliations:
-  - Plumbing-Heating-Cooling Contractors Association (PHCC)
-  - Southern Arizona Home Builders Association
 
 guarantees:
   - title: 开工前给您确定的价格
@@ -93,6 +44,3 @@ guarantees:
     body: 地上铺好防护布，鞋子套上鞋套，旧零件我带走。
   - title: 不需要我的时候，我会直说
     body: 如果是您自己五分钟就能搞定的小问题，我会发短信一步一步教您。
-
-social:
-  google: https://g.page/

@@ -1,32 +1,7 @@
 # yaml-language-server: $schema=../../../.astro/collections/company.schema.json
 
-name: Fairwater Plumbing
-legalName: Fairwater Plumbing Co.
 tagline: Plomeros familiares al servicio de Columbus desde 1987
 description: Plomeros con licencia en Columbus para fugas, desagües, calentadores de agua y cambio de tuberías. Precios por adelantado, servicio el mismo día y emergencias 24/7.
-founded: 1987
-businessType: Plumber
-logo:
-  text: Fairwater
-  mark: FW
-contact:
-  phone: (614) 555-0142
-  phoneHref: tel:+16145550142
-  sms: sms:+16145550142
-  email: service@fairwaterplumbing.example
-  whatsapp: "16145550142"
-  messenger: fairwaterplumbing
-  instagram: fairwaterplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/fairwaterplumbing
-  address:
-    street: 2180 Harmon Ave
-    city: Columbus
-    region: OH
-    postalCode: "43223"
-    country: US
-  mapEmbed: https://www.google.com/maps?q=Columbus,+OH&output=embed
 hours:
   - days: Lun–Vie
     time: 7am–7pm
@@ -41,28 +16,13 @@ emergency:
 credentials:
   license: "Lic. de Ohio #PL.48213"
   insured: Totalmente asegurados, responsabilidad civil de $2M
-  bonded: true
   certifications:
     - Certificación EPA Lead-Safe
     - Certificación en prevención de reflujo
     - Instalador Rinnai Gold
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 1840
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.7
-    count: 312
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.8
-    count: 526
-    url: https://www.angi.com/
 
 stats:
   jobsCompleted: Más de 62,000
-  technicians: 34
 guarantees:
   - title: Precio antes de empezar
     body: Usted aprueba un precio fijo por escrito antes de cualquier trabajo. Sin cobro por hora.
@@ -72,11 +32,6 @@ guarantees:
     body: Le damos una ventana de dos horas y le llamamos cuando vamos en camino.
   - title: Promesa de hogar limpio
     body: Cubrezapatos, lonas protectoras, y nos llevamos las piezas viejas.
-affiliations:
-  - BBB A+
-  - Angi Super Service
-  - PHCC Member
-  - Google Guaranteed
 financing:
   enabled: true
   headline: Financiamiento desde 0% APR
@@ -91,6 +46,3 @@ membership:
     - 15% de descuento en todas las reparaciones
     - Prioridad en la agenda, sin cargos por horas extra
     - Sin cargo por visita de servicio
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/

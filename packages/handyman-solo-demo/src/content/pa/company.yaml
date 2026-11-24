@@ -4,18 +4,10 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-solo.
 
-name: Dana Reyes Plumbing
-legalName: Dana Reyes Plumbing LLC
 tagline: Tucson ਦੀ ਇੱਕ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ, ਜੋ ਇਕੱਲੀ ਕੰਮ ਕਰਦੀ ਹੈ
 description: Dana Reyes, Tucson ਦੀ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ਹੈ ਜੋ ਇਕੱਲੀ ਕੰਮ ਕਰਦੀ ਹੈ। ਲੀਕਾਂ, ਡਰੇਨਾਂ, ਵਾਟਰ ਹੀਟਰ, ਸਾਫ਼ਟਨਰ ਅਤੇ ਬੈਕਫ਼ਲੋ ਟੈਸਟ, ਆਮ ਕੀਮਤਾਂ ਪਹਿਲਾਂ ਹੀ ਦੱਸੀਆਂ। ਪਹਿਲਾਂ ਮੈਸੇਜ ਕਰੋ।
-founded: 2017
-businessType: Plumber
-logo:
-  text: Dana Reyes
-  mark: DR
 
 owner:
-  name: Dana Reyes
   role: ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ, ਅਤੇ ਇੱਥੇ ਇਕੱਲੀ
   # portrait: /images/dana.jpg
   bio: ਮੈਂ Barrio Viejo ਵਿੱਚ ਵੱਡੀ ਹੋਈ, ਦੱਖਣੀ ਪਾਸੇ ਦੀ ਇੱਕ ਕਮਰਸ਼ੀਅਲ ਕੰਪਨੀ ਨਾਲ ਕੰਮ ਸਿੱਖਿਆ, ਅਤੇ 2017 ਵਿੱਚ ਆਪਣਾ ਕੰਮ ਸ਼ੁਰੂ ਕੀਤਾ ਕਿਉਂਕਿ ਮੈਂ ਚਾਹੁੰਦੀ ਸੀ ਕਿ ਤੁਹਾਨੂੰ ਕੰਮ ਮੈਂ ਆਪ ਸਮਝਾਵਾਂ। ਅੱਜ ਵੀ ਇਹੀ ਕਰਦੀ ਹਾਂ। ਹਰ ਕਾਲ, ਹਰ ਕੀਮਤ ਅਤੇ ਹਰ ਮੁਰੰਮਤ ਮੇਰੀ ਆਪਣੀ ਹੈ।
@@ -24,30 +16,10 @@ owner:
     - 2011 ਤੋਂ ਜਰਨੀਮੈਨ ਪਲੰਬਰ
     - ਸਰਟੀਫ਼ਾਈਡ ਬੈਕਫ਼ਲੋ ਅਸੈਂਬਲੀ ਟੈਸਟਰ (Tucson Water ਦੀ ਸੂਚੀ ਵਿੱਚ)
     - Rinnai ਅਤੇ Navien ਟੈਂਕ-ਰਹਿਤ ਹੀਟਰਾਂ ਦੀ ਫ਼ੈਕਟਰੀ ਸਿਖਲਾਈ
-  signature: Dana
 
 availability:
   note: ਇਸ ਵੇਲੇ ਲਗਭਗ 4 ਦਿਨ ਬਾਅਦ ਦੀ ਬੁਕਿੰਗ ਮਿਲ ਰਹੀ ਹੈ।
   updated: 14 ਨਵੰਬਰ
-
-contact:
-  phone: (520) 555-0147
-  phoneHref: tel:+15205550147
-  sms: sms:+15205550147
-  whatsapp: "15205550147"
-  messenger: danareyesplumbing
-  instagram: danareyesplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/danareyesplumbing
-  email: dana@danareyesplumbing.example
-  address:
-    city: Tucson
-    region: AZ
-    postalCode: "85719"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Tucson,+AZ&output=embed
 
 hours:
   - days: ਸੋਮ–ਵੀਰ
@@ -58,31 +30,10 @@ hours:
     time: ਛੁੱਟੀ। ਮੈਸੇਜ ਸੋਮਵਾਰ ਸਵੇਰੇ ਪੜ੍ਹਦੀ ਹਾਂ।
 
 credentials:
-  license: "AZ ROC #312845"
   insured: ਬੀਮਾ-ਸ਼ੁਦਾ, $1M ਜਨਰਲ ਲਾਇਬਿਲਿਟੀ
-  bonded: true
   certifications:
     - EPA ਲੈੱਡ-ਸੇਫ਼ ਸਰਟੀਫਾਈਡ
     - ASSE 6010 ਮੈਡੀਕਲ ਗੈਸ ਇੰਸਟਾਲਰ
-
-# The first rating leads: the reviews' summary and structured data use it.
-ratings:
-  - platform: Google
-    score: 5
-    count: 214
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.9
-    count: 38
-    url: https://www.yelp.com/
-  - platform: Nextdoor
-    score: 5
-    count: 27
-    url: https://nextdoor.com/
-
-affiliations:
-  - Plumbing-Heating-Cooling Contractors Association (PHCC)
-  - Southern Arizona Home Builders Association
 
 guarantees:
   - title: ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੱਕੀ ਕੀਮਤ
@@ -93,6 +44,3 @@ guarantees:
     body: ਫ਼ਰਸ਼ ’ਤੇ ਕੱਪੜਾ, ਜੁੱਤੀਆਂ ’ਤੇ ਕਵਰ, ਅਤੇ ਪੁਰਾਣੇ ਪੁਰਜ਼ੇ ਮੇਰੇ ਨਾਲ ਜਾਂਦੇ ਹਨ।
   - title: ਜਦੋਂ ਤੁਹਾਨੂੰ ਮੇਰੀ ਲੋੜ ਨਾ ਹੋਵੇ, ਮੈਂ ਦੱਸ ਦਿੰਦੀ ਹਾਂ
     body: ਜੇ ਇਹ ਪੰਜ ਮਿੰਟ ਦਾ ਕੰਮ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪ ਕਰ ਸਕਦੇ ਹੋ, ਤਾਂ ਮੈਂ ਮੈਸੇਜ ਰਾਹੀਂ ਕਦਮ-ਦਰ-ਕਦਮ ਸਮਝਾ ਦਿੰਦੀ ਹਾਂ।
-
-social:
-  google: https://g.page/

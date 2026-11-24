@@ -4,35 +4,8 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-heritage.
 
-name: Brandt & Daughters Plumbing
-legalName: Brandt & Daughters Plumbing, Inc.
 tagline: Plumbing & heating for Milwaukee homes
 description: Third-generation Milwaukee plumbers for old houses and new problems. Leaks, drains, water heaters, boilers and lead service lines, done by licensed Brandt employees since 1962.
-founded: 1962
-businessType: Plumber
-logo:
-  text: Brandt & Daughters
-  mark: B&D
-
-contact:
-  phone: (414) 555-0162
-  phoneHref: tel:+14145550162
-  sms: sms:+14145550162
-  whatsapp: "14145550162"
-  messenger: brandtanddaughters
-  instagram: brandtanddaughters
-  messaging:
-    - label: Telegram
-      url: https://t.me/
-  email: shop@brandtanddaughters.example
-  address:
-    street: 2716 S. Kinnickinnic Ave
-    city: Milwaukee
-    region: WI
-    postalCode: "53207"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Bay+View,+Milwaukee,+WI&output=embed
 
 hours:
   - days: Mon–Fri
@@ -48,30 +21,11 @@ emergency:
   note: After hours, the phone rings at one of our houses.
 
 credentials:
-  license: "WI Master Plumber Lic. #MP-40517"
   insured: Insured, $2M general liability
-  bonded: true
   certifications:
     - EPA Lead-Safe Certified
     - Wisconsin Backflow Prevention Tester
     - Medical Gas Installer (ASSE 6010)
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 612
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 138
-    url: https://www.yelp.com/
-  - platform: BBB
-    score: 4.7
-    count: 41
-    url: https://www.bbb.org/
-
-stats:
-  technicians: 9
 
 guarantees:
   - title: Two years on our work
@@ -83,17 +37,7 @@ guarantees:
   - title: We leave it as we found it
     body: Drop cloths down, old parts hauled away, and the basement swept before we go.
 
-affiliations:
-  - PHCC of Wisconsin
-  - Bay View Business Association
-  - BBB A+
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/
-
 story:
-  signedBy: Nora & Kate Brandt
   generations:
     - name: Walter Brandt
       years: 1962–1989

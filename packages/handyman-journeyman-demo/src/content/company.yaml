@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../../.astro/collections/company.schema.json
+#
+# What is true about the business in every language: names, phone numbers,
+# addresses, links. Each language's own company.yaml is laid over this file key
+# by key, so a key written in both takes the language's value.
+
+name: Mike Kowalski Home Repair
+legalName: Kowalski Home Repair LLC
+founded: 2012
+businessType: HomeAndConstructionBusiness
+logo:
+  text: Kowalski Home Repair
+  mark: MK
+
+owner:
+  name: Mike Kowalski
+
+rates:
+  minimum: $125
+
+contact:
+  phone: (412) 555-0187
+  phoneHref: tel:+14125550187
+  sms: sms:+14125550187
+  email: mike@kowalskirepair.example
+  whatsapp: "14125550187"
+  messenger: mike.home.repair
+  instagram: mike.home.repair
+  messaging:
+    - label: Telegram
+      url: https://t.me/mike_home_repair
+  address:
+    city: Pittsburgh
+    region: PA
+    postalCode: "15201"
+    country: US
+
+credentials:
+  license: "PA HIC #PA171234"
+  bonded: true
+
+ratings:
+  - platform: Google
+    score: 4.9
+    count: 212
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.8
+    count: 64
+    url: https://www.yelp.com/
+  - platform: Nextdoor
+    score: 5
+    count: 38
+    url: https://nextdoor.com/
+
+social:
+  google: https://g.page/
+  nextdoor: https://nextdoor.com/

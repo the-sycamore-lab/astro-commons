@@ -4,18 +4,10 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-journeyman.
 
-name: Mike Kowalski Home Repair
-legalName: Kowalski Home Repair LLC
 tagline: 匹兹堡老房子的一人家庭维修
 description: 匹兹堡的维修师傅，承接石膏板和灰泥墙修补、门、灯具洁具、电视挂装和家具组装。一口价明码标价，按小时收费也实在，从头到尾都是同一个人干活。
-founded: 2012
-businessType: HomeAndConstructionBusiness
-logo:
-  text: Kowalski Home Repair
-  mark: MK
 
 owner:
-  name: Mike Kowalski
   title: 老板，也是上门干活的人
   # portrait: /images/mike.jpg
   bio: 我在 Oakland 一家医院当了十四年维修木工，从防火门到水龙头什么都修。2012 年我买了一辆面包车，开始给普通住户干同样的活儿。我的活儿大多在市里的老房子，所以灰泥墙、沉降的门框和上百年的木线条我都熟。从第一个电话到最后一颗螺丝，跟您打交道的都是我本人。
@@ -26,7 +18,6 @@ owner:
 
 rates:
   hourly: $85 / 小时
-  minimum: $125
   tripFee: 市区内免费
   notes:
     - 最低收费包含到场后的前 90 分钟。
@@ -49,23 +40,6 @@ notOffered:
   - title: 当天急修
     note: 我的日程大约排到一周后。水管爆了请先找水管工。
 
-contact:
-  phone: (412) 555-0187
-  phoneHref: tel:+14125550187
-  sms: sms:+14125550187
-  email: mike@kowalskirepair.example
-  whatsapp: "14125550187"
-  messenger: mike.home.repair
-  instagram: mike.home.repair
-  messaging:
-    - label: Telegram
-      url: https://t.me/mike_home_repair
-  address:
-    city: Pittsburgh
-    region: PA
-    postalCode: "15201"
-    country: US
-
 hours:
   - days: 周一至周五
     time: 上午 8 点至下午 5 点
@@ -75,26 +49,10 @@ hours:
     time: 休息
 
 credentials:
-  license: "PA HIC #PA171234"
   insured: 已投保，一般责任险 $1M
-  bonded: true
   certifications:
     - EPA 含铅安全认证企业
     - 认证居家养老改造专家（CAPS）
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 212
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 64
-    url: https://www.yelp.com/
-  - platform: Nextdoor
-    score: 5
-    count: 38
-    url: https://nextdoor.com/
 
 affiliations:
   - BBB 认证企业
@@ -114,7 +72,3 @@ booking:
   # External scheduler (Jobber, Housecall Pro…). Set a url to show "Book online" buttons.
   # url: https://…
   leadTime: 目前预约大约要等 8 天
-
-social:
-  google: https://g.page/
-  nextdoor: https://nextdoor.com/

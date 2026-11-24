@@ -4,18 +4,10 @@
 # que los muestra se omite. Documentación de los campos: src/content/schemas.ts
 # en @sycamore-lab/astro-handyman-journeyman.
 
-name: Mike Kowalski Home Repair
-legalName: Kowalski Home Repair LLC
 tagline: Reparaciones a cargo de una sola persona para las casas antiguas de Pittsburgh
 description: Manitas en Pittsburgh para parches de tablaroca y yeso, puertas, instalaciones, montaje de televisores y armado de muebles. Tarifas fijas, una tarifa por hora honesta y una sola persona que hace el trabajo.
-founded: 2012
-businessType: HomeAndConstructionBusiness
-logo:
-  text: Kowalski Home Repair
-  mark: MK
 
 owner:
-  name: Mike Kowalski
   title: Dueño, y el que se presenta a trabajar
   # portrait: /images/mike.jpg
   bio: Pasé catorce años como carpintero de mantenimiento en un hospital de Oakland, arreglando de todo, desde puertas cortafuego hasta llaves de agua. En 2012 compré una camioneta y empecé a hacer lo mismo en casas. Casi todo mi trabajo es en las casas antiguas de la ciudad, así que conozco el yeso, los marcos de puerta asentados y las molduras de cien años. Usted trata conmigo desde la primera llamada hasta el último tornillo.
@@ -26,7 +18,6 @@ owner:
 
 rates:
   hourly: $85 / hora
-  minimum: $125
   tripFee: Gratis dentro de la ciudad
   notes:
     - El mínimo cubre los primeros 90 minutos en el lugar.
@@ -49,23 +40,6 @@ notOffered:
   - title: Emergencias el mismo día
     note: Mi agenda va como a una semana. Si se rompe un tubo, llame primero a un plomero.
 
-contact:
-  phone: (412) 555-0187
-  phoneHref: tel:+14125550187
-  sms: sms:+14125550187
-  email: mike@kowalskirepair.example
-  whatsapp: "14125550187"
-  messenger: mike.home.repair
-  instagram: mike.home.repair
-  messaging:
-    - label: Telegram
-      url: https://t.me/mike_home_repair
-  address:
-    city: Pittsburgh
-    region: PA
-    postalCode: "15201"
-    country: US
-
 hours:
   - days: Lun–Vie
     time: 8am–5pm
@@ -75,26 +49,10 @@ hours:
     time: Cerrado
 
 credentials:
-  license: "PA HIC #PA171234"
   insured: Asegurado, $1M de responsabilidad civil general
-  bonded: true
   certifications:
     - Empresa certificada EPA Lead-Safe
     - Especialista certificado en adaptación para envejecer en casa (CAPS)
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 212
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 64
-    url: https://www.yelp.com/
-  - platform: Nextdoor
-    score: 5
-    count: 38
-    url: https://nextdoor.com/
 
 affiliations:
   - Empresa acreditada por el BBB
@@ -114,7 +72,3 @@ booking:
   # Agenda externa (Jobber, Housecall Pro…). Ponga una url para mostrar los botones "Reservar en línea".
   # url: https://…
   leadTime: Agenda a unos 8 días
-
-social:
-  google: https://g.page/
-  nextdoor: https://nextdoor.com/

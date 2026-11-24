@@ -4,37 +4,8 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-family.
 
-name: Hollis Family Plumbing & Repair
-legalName: Hollis Family Plumbing & Repair, LLC
 tagline: Plomería y reparaciones del hogar de una familia de Asheville desde 1998
 description: Fugas, calentadores de agua, bombas de pozo, tuberías congeladas y los pequeños arreglos de la casa, hechos por la familia Hollis en Asheville y los pueblos cercanos.
-founded: 1998
-businessType: Plumber
-logo:
-  text: Hollis
-  mark: H
-
-contact:
-  phone: (828) 555-0163
-  phoneHref: tel:+18285550163
-  sms: sms:+18285550163
-  whatsapp: "18285550163"
-  messenger: hollisfamilyplumbing
-  instagram: hollisfamilyplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/hollisfamilyplumbing
-  email: hello@hollisfamilyplumbing.example
-  address:
-    street: 418 Haywood Rd
-    city: Asheville
-    region: NC
-    postalCode: "28806"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=West+Asheville,+NC&output=embed
-
-answeredBy: Ruth
 
 hours:
   - days: lun–vie
@@ -52,25 +23,10 @@ emergency:
 credentials:
   license: "Licencia de plomería de NC n.º P1-30218"
   insured: Asegurados, responsabilidad civil de $1M
-  bonded: true
   certifications:
     - Certificados en pruebas de prevención de reflujo
     - Certificados por la EPA en trabajo seguro con plomo
     - Instaladores certificados de calentadores sin tanque Navien
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 212
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 67
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 41
-    url: https://www.angi.com/
 
 guarantees:
   - title: Primero, el precio
@@ -81,11 +37,6 @@ guarantees:
     body: Botas fuera o cubiertas, lonas en el piso, y las piezas viejas se van con nosotros.
   - title: Llegamos cuando decimos
     body: Si vamos tarde, Ruth le llama antes de que tenga que preguntarse dónde estamos.
-
-affiliations:
-  - BBB A+
-  - Asheville Area Chamber
-  - Nextdoor Neighborhood Fave
 
 story:
   title: Una camioneta, un teléfono, una familia
@@ -137,8 +88,3 @@ pricing:
       price: $140
       note: Vaciar las tuberías, purgar el sistema y poner anticongelante en los sifones.
   note: Sin recargo los sábados, y nunca cobramos por revisar el presupuesto de otra empresa.
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/
-  nextdoor: https://nextdoor.com/

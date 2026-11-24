@@ -3,35 +3,8 @@
 # 關於這家公司的事實。選填欄位可以刪除；顯示該欄位的內容也會一併省略。
 # 欄位說明：@sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
 
-name: Brandt & Daughters Plumbing
-legalName: Brandt & Daughters Plumbing, Inc.
 tagline: Milwaukee 住家的水電與暖氣
 description: Milwaukee 第三代水電師傅，專修老房子，也處理新問題。漏水、排水、熱水器、鍋爐和鉛製進水管，自 1962 年起由領有執照的 Brandt 員工親自施工。
-founded: 1962
-businessType: Plumber
-logo:
-  text: Brandt & Daughters
-  mark: B&D
-
-contact:
-  phone: (414) 555-0162
-  phoneHref: tel:+14145550162
-  sms: sms:+14145550162
-  whatsapp: "14145550162"
-  messenger: brandtanddaughters
-  instagram: brandtanddaughters
-  messaging:
-    - label: Telegram
-      url: https://t.me/
-  email: shop@brandtanddaughters.example
-  address:
-    street: 2716 S. Kinnickinnic Ave
-    city: Milwaukee
-    region: WI
-    postalCode: "53207"
-    country: US
-  # 請換成客戶的地圖嵌入網址
-  mapEmbed: https://www.google.com/maps?q=Bay+View,+Milwaukee,+WI&output=embed
 
 hours:
   - days: 週一至週五
@@ -47,30 +20,11 @@ emergency:
   note: 下班時間，電話會轉到我們其中一家人的家裡。
 
 credentials:
-  license: "WI Master Plumber Lic. #MP-40517"
   insured: 已投保，200 萬美元公共意外責任險
-  bonded: true
   certifications:
     - EPA 鉛安全認證
     - 威斯康辛州回流防止測試員
     - 醫用氣體安裝員（ASSE 6010）
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 612
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 138
-    url: https://www.yelp.com/
-  - platform: BBB
-    score: 4.7
-    count: 41
-    url: https://www.bbb.org/
-
-stats:
-  technicians: 9
 
 guarantees:
   - title: 施工保固兩年
@@ -82,17 +36,7 @@ guarantees:
   - title: 收工後恢復原狀
     body: 先鋪好防塵布，舊零件帶走，地下室掃乾淨我們才離開。
 
-affiliations:
-  - PHCC of Wisconsin
-  - Bay View Business Association
-  - BBB A+
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/
-
 story:
-  signedBy: Nora & Kate Brandt
   generations:
     - name: Walter Brandt
       years: 1962–1989

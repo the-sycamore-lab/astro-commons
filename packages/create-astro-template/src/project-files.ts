@@ -137,7 +137,8 @@ A site built on [\`${theme.library}\`](https://www.npmjs.com/package/${theme.lib
 The project starts as a copy of the demo with the company name set. Everything else is still the demo's: contact details, site, wording and photos.
 
 - \`astro.config.mjs\`: \`site\`, and the languages in \`i18n\`. A language you drop also drops its folders in \`src/content/\` and \`src/pages/\`.
-- \`src/content/<locale>/company.yaml\`: what is true about the business: contact details, address, hours, credentials. Optional fields can be deleted; whatever shows them is then left out.
+- \`src/content/company.yaml\`: what is true about the business in every language: name, contact details, address. Optional fields can be deleted; whatever shows them is then left out.
+- \`src/content/<locale>/company.yaml\`: the rest, in each language: tagline, hours, credentials. It is laid over the file above key by key.
 - \`src/content/<locale>/\`: the other collections (services, areas, reviews, FAQs, team…), and \`text.yaml\` for wording.
 - \`src/pages/\`: one Markdown or MDX file per page and language.
 - \`src/layouts/\`: the library sections each page stacks.

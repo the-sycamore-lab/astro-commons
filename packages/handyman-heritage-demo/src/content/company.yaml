@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../.astro/collections/company.schema.json
+#
+# What is true about the business in every language: names, phone numbers,
+# addresses, links. Each language's own company.yaml is laid over this file key
+# by key, so a key written in both takes the language's value.
+
+name: Brandt & Daughters Plumbing
+legalName: Brandt & Daughters Plumbing, Inc.
+founded: 1962
+businessType: Plumber
+logo:
+  text: Brandt & Daughters
+  mark: B&D
+
+contact:
+  phone: (414) 555-0162
+  phoneHref: tel:+14145550162
+  sms: sms:+14145550162
+  whatsapp: "14145550162"
+  messenger: brandtanddaughters
+  instagram: brandtanddaughters
+  messaging:
+    - label: Telegram
+      url: https://t.me/
+  email: shop@brandtanddaughters.example
+  address:
+    street: 2716 S. Kinnickinnic Ave
+    city: Milwaukee
+    region: WI
+    postalCode: "53207"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=Bay+View,+Milwaukee,+WI&output=embed
+
+credentials:
+  license: "WI Master Plumber Lic. #MP-40517"
+  bonded: true
+
+ratings:
+  - platform: Google
+    score: 4.9
+    count: 612
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.8
+    count: 138
+    url: https://www.yelp.com/
+  - platform: BBB
+    score: 4.7
+    count: 41
+    url: https://www.bbb.org/
+
+stats:
+  technicians: 9
+
+affiliations:
+  - PHCC of Wisconsin
+  - Bay View Business Association
+  - BBB A+
+
+social:
+  facebook: https://facebook.com/
+  google: https://g.page/
+
+story:
+  signedBy: Nora & Kate Brandt

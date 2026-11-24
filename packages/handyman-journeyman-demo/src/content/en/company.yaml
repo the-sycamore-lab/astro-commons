@@ -4,18 +4,10 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-journeyman.
 
-name: Mike Kowalski Home Repair
-legalName: Kowalski Home Repair LLC
 tagline: One-man home repair for Pittsburgh’s old houses
 description: Pittsburgh handyman for drywall and plaster patches, doors, fixtures, TV mounting and furniture assembly. Flat rates, an honest hourly rate, and one person who does the work.
-founded: 2012
-businessType: HomeAndConstructionBusiness
-logo:
-  text: Kowalski Home Repair
-  mark: MK
 
 owner:
-  name: Mike Kowalski
   title: Owner, and the one who shows up
   # portrait: /images/mike.jpg
   bio: I spent fourteen years as a maintenance carpenter at a hospital in Oakland, fixing everything from fire doors to faucets. In 2012 I bought a van and started doing the same for houses. Most of my work is in the city’s older homes, so I know plaster, settled door frames and hundred-year-old trim. You’ll deal with me from the first phone call to the last screw.
@@ -26,7 +18,6 @@ owner:
 
 rates:
   hourly: $85 / hr
-  minimum: $125
   tripFee: Free in the city
   notes:
     - The minimum covers the first 90 minutes on site.
@@ -49,23 +40,6 @@ notOffered:
   - title: Same-day emergencies
     note: I book about a week out. For a burst pipe, call a plumber first.
 
-contact:
-  phone: (412) 555-0187
-  phoneHref: tel:+14125550187
-  sms: sms:+14125550187
-  email: mike@kowalskirepair.example
-  whatsapp: "14125550187"
-  messenger: mike.home.repair
-  instagram: mike.home.repair
-  messaging:
-    - label: Telegram
-      url: https://t.me/mike_home_repair
-  address:
-    city: Pittsburgh
-    region: PA
-    postalCode: "15201"
-    country: US
-
 hours:
   - days: Mon–Fri
     time: 8am–5pm
@@ -75,26 +49,10 @@ hours:
     time: Closed
 
 credentials:
-  license: "PA HIC #PA171234"
   insured: Insured, $1M general liability
-  bonded: true
   certifications:
     - EPA Lead-Safe Certified Firm
     - Certified Aging-in-Place Specialist (CAPS)
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 212
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 64
-    url: https://www.yelp.com/
-  - platform: Nextdoor
-    score: 5
-    count: 38
-    url: https://nextdoor.com/
 
 affiliations:
   - BBB Accredited Business
@@ -114,7 +72,3 @@ booking:
   # External scheduler (Jobber, Housecall Pro…). Set a url to show "Book online" buttons.
   # url: https://…
   leadTime: Booking about 8 days out
-
-social:
-  google: https://g.page/
-  nextdoor: https://nextdoor.com/

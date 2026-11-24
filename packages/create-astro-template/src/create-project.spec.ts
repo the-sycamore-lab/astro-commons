@@ -80,7 +80,7 @@ describe("createProject", () => {
     async (theme) => {
       const project = await create(theme);
       const { demo } = project.options.theme;
-      const company = await project.read("src/content/en/company.yaml");
+      const company = await project.read("src/content/company.yaml");
       expect(company).toMatch(/^name: Acme Plumbing$/mu);
       expect(company).not.toMatch(/^legalName:/mu);
       expect(await project.readAll("src")).not.toContain(demo.companyName);
@@ -123,7 +123,7 @@ describe("createProject", () => {
 
   it("keeps YAML and frontmatter valid for a name with YAML syntax in it", async () => {
     const project = await create("handyman-corp", "Acme: Pipes #1");
-    expect(await project.read("src/content/en/company.yaml")).toContain(
+    expect(await project.read("src/content/company.yaml")).toContain(
       'name: "Acme: Pipes #1"',
     );
     expect(await project.read("src/pages/works.md")).toMatch(

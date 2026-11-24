@@ -4,36 +4,8 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-home-studio.
 
-name: Halden Studio
-legalName: Halden Studio LLC
 tagline: Diseño web y consultoría digital, Portland
 description: Halden Studio es un estudio pequeño de Portland que diseña sitios web, monta tiendas en línea y sistemas de reservas, y ayuda a los negocios locales a que los encuentren. Lenguaje claro, precios fijos.
-founded: 2019
-businessType: ProfessionalService
-logo:
-  text: Halden Studio
-  # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
-  svg: /logo.svg
-  ratio: 1
-
-contact:
-  phone: (503) 555-0182
-  phoneHref: tel:+15035550182
-  email: hello@example-haldenstudio.com
-  # Each channel set here gets its own button; delete one to drop it.
-  sms: sms:+15035550182
-  whatsapp: "15035550182"
-  messenger: example.haldenstudio
-  instagram: example.haldenstudio
-  messaging:
-    - label: Signal
-      url: https://signal.me/#p/+15035550182
-  address:
-    street: 2045 SE Division St, Suite 3
-    city: Portland
-    region: OR
-    postalCode: "97202"
-    country: US
 
 hours:
   - days: Lun–Jue
@@ -49,37 +21,8 @@ principles:
   - title: Con los pies en la tierra
     body: Sin jerga y sin ataduras. Tu dominio, tu sitio y tus datos son tuyos, y te explicamos cada decisión con palabras sencillas.
 
-clients:
-  - Ferro & Vine
-  - Lantern Physio
-  - Oak Street Bakery
-  - Northpaw Grooming
-  - Marrow Kitchen
-
-# Scores on review platforms, the one to lead with first. Each links to the profile so visitors can check it.
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 47
-    url: https://g.page/r/example-halden-studio/review
-  - platform: Clutch
-    score: 5
-    count: 12
-    url: https://clutch.co/profile/example-halden-studio
-  - platform: Upwork
-    score: 4.8
-    count: 23
-
 credentials:
   insured: Seguro de responsabilidad profesional de $1M
-  certifications:
-    - Google Partner
-    - Shopify Partner
-    - Google Analytics Certified
-
-affiliations:
-  - AIGA Portland
-  - Portland Business Alliance
 
 guarantees:
   - title: Precio cerrado
@@ -90,8 +33,6 @@ guarantees:
     body: Lo que no funcione como acordamos en los 30 días tras el lanzamiento, lo arreglamos gratis.
 
 booking:
-  # A scheduler's booking page. Set `embed` instead (or as well) to show the scheduler in the page.
-  url: https://cal.com/example-halden/intro
   duration: 30 minutos
 
 enquiry:
@@ -105,11 +46,3 @@ enquiry:
     - En los próximos 3 meses
     - Más adelante este año
     - Solo estoy explorando
-
-social:
-  - label: LinkedIn
-    url: https://www.linkedin.com/company/example-halden-studio
-  - label: Instagram
-    url: https://www.instagram.com/example.haldenstudio
-  - label: GitHub
-    url: https://github.com/example-halden-studio
