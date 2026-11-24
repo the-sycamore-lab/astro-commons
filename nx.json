@@ -25,6 +25,7 @@
       "!home-studio",
       "!create-astro-template"
     ],
+    "projectsRelationship": "independent",
     "version": {
       "preVersionCommand": "npx nx run-many -t check",
       "git": { "tag": false }
