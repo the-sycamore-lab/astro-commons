@@ -48,19 +48,29 @@ export function localizedFile(
 }
 
 /**
- * Loads `contentDir` itself for the entries every locale shares, then each locale's folder over them.
- * A locale's entry is the shared entry of the same id with the locale's data merged on top.
+ * Loads `contentDir` itself for the entries every locale shares and each locale's folder, as written,
+ * under source ids. A locale's entry is then the shared entry of the same id with the locale's data
+ * merged on top, which is what has to fit the schema.
  */
 function localizedLoader(source: LocalizedSource): Loader {
   return {
     name: source.name,
     load: async (context) => {
+      const locales = getLocalePaths(context);
       const load = async (): Promise<void> => {
-        const shared = await loadSharedEntries(source, context);
+        await loadSource(source, contentDir, sharedSource, context);
         await Promise.all(
-          getLocalePaths(context).map((locale) =>
-            loadLocale(source, locale, shared, context),
+          locales.map((locale) =>
+            loadSource(
+              source,
+              join(contentDir, locale),
+              sourcePrefix + locale,
+              context,
+            ),
           ),
+        );
+        await Promise.all(
+          locales.map((locale) => mergeLocale(locale, context)),
         );
       };
       await load();
@@ -78,101 +88,84 @@ interface LocalizedSource {
 }
 
 type Store = LoaderContext["store"];
-type StoreEntry = Parameters<Store["set"]>[0];
-type SharedEntries = Map<string, StoreEntry>;
 
-/** The entries at the root of `contentDir`, by id, with their data as written: only a merged entry has to fit the schema. */
-async function loadSharedEntries(
+/** No locale's path starts with it, so the files' entries stay apart from the merged ones under `<locale>/<id>`. */
+const sourcePrefix = "@";
+const sharedSource = `${sourcePrefix}shared`;
+
+/** Loads a folder's files as they are into the entries `<sourceKey>/<id>`. */
+async function loadSource(
   { createLoader, getPath }: LocalizedSource,
-  context: LoaderContext,
-): Promise<SharedEntries> {
-  const entries: SharedEntries = new Map();
-  if (!existsIn(context, getPath(contentDir))) return entries;
-  await createLoader(contentDir, getLocalePaths(context)).load({
-    ...context,
-    watcher: undefined,
-    logger: withoutNoFilesWarning(context),
-    parseData: ({ data }) => Promise.resolve(data),
-    store: {
-      ...context.store,
-      get: () => undefined,
-      has: () => false,
-      set: (entry) => {
-        entries.set(entry.id, entry);
-        return true;
-      },
-      delete: () => undefined,
-      keys: () => [],
-      values: () => [],
-      entries: () => [],
-      clear: () => entries.clear(),
-    },
-  });
-  return entries;
-}
-
-async function loadLocale(
-  source: LocalizedSource,
-  locale: string,
-  shared: SharedEntries,
+  folder: string,
+  sourceKey: string,
   context: LoaderContext,
 ): Promise<void> {
-  const store = localeStore(context.store, locale);
-  const folder = join(contentDir, locale);
-  for (const [id, { filePath }] of store.entries()) {
-    // The last load's copy of a shared entry would pass for a second file with the id of the locale's own.
-    if (filePath && relative(folder, filePath).startsWith("..")) {
-      store.delete(id);
-    }
-  }
-  await loadLocaleFiles(source, locale, shared, { ...context, store });
-  for (const [id, entry] of shared) {
-    if (store.has(id)) continue;
-    const data = await context.parseData({
-      id,
-      data: entry.data,
-      filePath:
-        entry.filePath &&
-        fileURLToPath(new URL(entry.filePath, context.config.root)),
-    });
-    store.set({ ...entry, data });
-  }
-}
-
-/** Loads a locale's own files into `context.store`, each entry merged over the shared entry of the same id. */
-async function loadLocaleFiles(
-  { createLoader, getPath }: LocalizedSource,
-  locale: string,
-  shared: SharedEntries,
-  context: LoaderContext,
-): Promise<void> {
-  const folder = join(contentDir, locale);
-  const isShared = shared.size > 0;
+  const store = localeStore(context.store, sourceKey);
+  // Any folder may leave a collection to the others, as long as one of them has it.
+  const isOptional =
+    sourceKey === sharedSource ||
+    localeStore(context.store, sharedSource).keys().length > 0;
   const exists = existsIn(context, getPath(folder));
   // Neither loader removes the entries of a file or folder that is gone.
-  if (!exists) context.store.clear();
-  // Without shared entries, the loader still runs to report what is missing.
-  if (!exists && isShared) return;
-  const sharedDigest = context.generateDigest({
-    entries: [...shared.values()].map(({ data }) => data),
-  });
+  if (!exists) store.clear();
+  // A folder that isn't optional is still loaded, to report what is missing.
+  if (!exists && isOptional) return;
   await createLoader(folder, getLocalePaths(context)).load({
     ...context,
+    store,
     watcher: undefined,
-    // A locale may leave a whole collection to the shared entries.
-    logger: isShared ? withoutNoFilesWarning(context) : context.logger,
-    parseData: (props) =>
-      context.parseData({
-        ...props,
-        data: mergeContent(shared.get(props.id)?.data, props.data),
-      }),
-    // An entry is skipped when its file's digest hasn't changed, which would miss a change to the shared data.
-    generateDigest: (data) =>
-      isShared
-        ? context.generateDigest(sharedDigest + context.generateDigest(data))
-        : context.generateDigest(data),
+    logger: isOptional ? withoutNoFilesWarning(context) : context.logger,
+    parseData: ({ data }) => Promise.resolve(data),
   });
 }
+
+/** Writes a locale's entries `<locale>/<id>` from the shared entries and its own. */
+async function mergeLocale(
+  locale: string,
+  context: LoaderContext,
+): Promise<void> {
+  const shared = localeStore(context.store, sharedSource);
+  const own = localeStore(context.store, sourcePrefix + locale);
+  const merged = localeStore(context.store, locale);
+  const ids = new Set([...shared.keys(), ...own.keys()]);
+  merged
+    .keys()
+    .filter((id) => !ids.has(id))
+    .forEach((id) => merged.delete(id));
+  await Promise.all(
+    [...ids].map((id) =>
+      mergeEntry(id, shared.get(id), own.get(id), {
+        ...context,
+        store: merged,
+      }),
+    ),
+  );
+}
+
+async function mergeEntry(
+  id: string,
+  shared: StoreEntry | undefined,
+  own: StoreEntry | undefined,
+  { store, generateDigest, parseData, config }: LoaderContext,
+): Promise<void> {
+  const entry = own ?? shared;
+  if (!entry) return;
+  // `file()` gives its entries no digest.
+  const digest = generateDigest({
+    shared: shared?.digest ?? shared?.data,
+    own: own?.digest ?? own?.data,
+  });
+  if (store.get(id)?.digest === digest) return;
+  const data = await parseData({
+    id,
+    data: mergeContent(shared?.data, own?.data ?? {}),
+    filePath:
+      entry.filePath && fileURLToPath(new URL(entry.filePath, config.root)),
+  });
+  store.set({ ...entry, id, data, digest });
+}
+
+type StoreEntry = NonNullable<ReturnType<Store["get"]>>;
 
 /**
  * Reloads the collection when a content file changes. The loaders' own watchers can't be used: they
@@ -219,7 +212,7 @@ function getLocalePaths({ config }: LoaderContext): string[] {
   );
 }
 
-/** The real store, as one locale's `glob()` or `file()` should see it: only its own entries, without the locale in their ids. */
+/** The real store, narrowed to the entries of one locale or source: only its own entries, without the locale or source in their ids. */
 function localeStore(store: Store, locale: string): Store {
   const ownEntries = (): ReturnType<Store["entries"]> =>
     store

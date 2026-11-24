@@ -195,7 +195,7 @@ async function write(path: string, contents: string): Promise<void> {
   await writeFile(filePath, contents);
 }
 
-/** Runs a loader as Astro would on a project in `root` with the locales en and es, and returns each entry's data by id. */
+/** Runs a loader as Astro would on a project in `root` with the locales en and es, and returns each merged entry's data by id. */
 async function load(
   loader: Loader,
   {
@@ -249,7 +249,10 @@ async function load(
   } as unknown as LoaderContext);
   expect(logger.error).toHaveBeenCalledTimes(expectedErrors);
   return Object.fromEntries(
-    [...entries].sort().map(([id, entry]) => [id, entry.data]),
+    [...entries]
+      .filter(([id]) => !id.startsWith("@"))
+      .sort()
+      .map(([id, entry]) => [id, entry.data]),
   );
 }
 
