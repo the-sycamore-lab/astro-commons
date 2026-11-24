@@ -1,7 +1,9 @@
 ---
 /**
  * CTA variant: "Band". A sage band with wavy edges, a short centered line and
- * the phone number, then the other ways to reach the family as small buttons. Quieter than the card; suits pages that end on a form.
+ * the phone number, then the other ways to reach the family as small buttons.
+ * Without contact.phone the number goes, and so does the default line, which
+ * invites a call. Quieter than the card; suits pages that end on a form.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -24,20 +26,23 @@ const {
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const { title = text.cta.band.title, body = text.cta.band.body } = Astro.props;
+const defaultBody = contact.phone ? text.cta.band.body : undefined;
+const { title = text.cta.band.title, body = defaultBody } = Astro.props;
 ---
 
 <section class="my-8 bg-secondary text-secondary-content band">
   <div class="wrap py-20 text-center">
     <h2 class="mx-auto max-w-2xl font-display text-4xl sm:text-5xl">{title}</h2>
-    <p class="mx-auto mt-3 max-w-xl text-lg">{body}</p>
-    <a
-      href={contact.phoneHref}
-      class="mt-6 inline-flex items-center gap-3 font-display text-4xl underline decoration-wavy decoration-2 underline-offset-8 sm:text-5xl"
-    >
-      <Icon name="phone" size={32} />
-      {contact.phone}
-    </a>
+    {body && <p class="mx-auto mt-3 max-w-xl text-lg">{body}</p>}
+    {contact.phone && (
+      <a
+        href={contact.phoneHref}
+        class="mt-6 inline-flex items-center gap-3 font-display text-4xl underline decoration-wavy decoration-2 underline-offset-8 sm:text-5xl"
+      >
+        <Icon name="phone" size={32} />
+        {contact.phone}
+      </a>
+    )}
     <div class="mt-8">
       <BookButton class="border-0 bg-base-100 text-base-content hover:bg-base-200" />
     </div>

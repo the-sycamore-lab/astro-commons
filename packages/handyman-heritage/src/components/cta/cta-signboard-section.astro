@@ -1,8 +1,9 @@
 ---
 /**
  * CTA variant: a painted sign board with the phone number lettered large in
- * brass, and the other ways to reach the shop as buttons under it. With
- * emergency service on, the emergency note is its text.
+ * brass, and the other ways to reach the shop as buttons under it. Without
+ * contact.phone the number goes and the buttons stay. With emergency service
+ * on, the emergency note is its text.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -37,12 +38,14 @@ const {
       <Seal decorative class="mx-auto size-20 text-secondary" />
       <h2 class="mt-6 font-display text-4xl sm:text-5xl">{title}</h2>
       <p class="mx-auto mt-3 max-w-xl text-lg opacity-90">{body}</p>
-      <a
-        href={company.contact.phoneHref}
-        class="mt-6 inline-block font-display text-5xl font-bold text-secondary hover:underline sm:text-7xl"
-      >
-        {company.contact.phone}
-      </a>
+      {company.contact.phone && (
+        <a
+          href={company.contact.phoneHref}
+          class="mt-6 inline-block font-display text-5xl font-bold text-secondary hover:underline sm:text-7xl"
+        >
+          {company.contact.phone}
+        </a>
+      )}
       <div class="mt-8 flex flex-col items-center gap-3">
         <ContactLinks
           class="justify-center"

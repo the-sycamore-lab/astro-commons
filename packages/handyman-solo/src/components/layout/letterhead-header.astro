@@ -1,7 +1,7 @@
 ---
 /**
  * Header variant: centered like the top of a letter, with the name, the
- * owner's role and phone on one line, and the links below a hairline. For a
+ * owner's role and phone (when contact.phone is set) on one line, and the links below a hairline. For a
  * site that wants the name to carry more weight than the buttons.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -36,9 +36,11 @@ const reachLine = `${text.textOrCall} ${contact.phone}`;
     <Logo class="md:text-4xl" />
     <p class="hidden text-sm text-base-content/70 md:block">
       {role && <span>{role}. </span>}
-      <a href={textHref} class="underline-offset-4 hover:underline">
-        {reachLine}
-      </a>
+      {contact.phone && (
+        <a href={textHref} class="underline-offset-4 hover:underline">
+          {reachLine}
+        </a>
+      )}
     </p>
     <div class="flex items-center gap-1 md:hidden">
       <LanguageSwitcher />

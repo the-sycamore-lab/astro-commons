@@ -3,6 +3,7 @@
  * Hero variant: "Family photo". The headline beside a big, slightly tilted
  * snapshot of the family, captioned with everyone's first names (team.yaml
  * order, left to right). Best when the family is the reason people call.
+ * Without contact.phone the call button and the line on who picks up go.
  */
 import {
   fillWording,
@@ -34,6 +35,7 @@ const { title = text.hero.photo.title, image } = Astro.props;
 const caption =
   familyNames && fillWording(text.hero.photo.caption, { names: familyNames });
 const answeredLine =
+  company.contact.phone &&
   company.answeredBy &&
   fillWording(text.header.answeredBy, { name: company.answeredBy });
 const leadRating = company.ratings[0];

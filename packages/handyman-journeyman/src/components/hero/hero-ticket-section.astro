@@ -2,9 +2,12 @@
 /**
  * Hero variant: grid paper with the headline, the going rates and a phone
  * button on one side, and the job ticket on the other, its yellow copy showing
- * underneath. Pick it when the form brings in most jobs.
+ * underneath. Pick it when the form brings in most jobs. The phone button
+ * needs contact.phone; the ticket needs somewhere to send (a Web3Forms key or
+ * contact.email), and without it the headline stands alone.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
 
 import {
   collectionIds,
@@ -35,10 +38,16 @@ const ratingLine =
     .filter(Boolean)
     .join(" ");
 const ticketHref = "#hero-request";
+const hasPhone = Boolean(company.contact.phone);
+const hasForm = Boolean(getFormAction(company.contact.email));
+// The link's wording follows on from the phone button.
+const showTicketLink = hasPhone && hasForm;
+const columnsClass =
+  hasForm && "lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16";
 ---
 
 <section class="border-b-2 border-base-content grid-paper">
-  <div class="wrap grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16 lg:py-20">
+  <div class:list={["wrap grid gap-12 py-12 lg:py-20", columnsClass]}>
     <div class="flex flex-col">
       <h1 class="max-w-[16ch] font-display text-5xl sm:text-6xl lg:text-7xl">
         {title}
@@ -54,12 +63,16 @@ const ticketHref = "#hero-request";
           ))}
         </dl>
       )}
-      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <CallButton class="btn-lg btn-primary" />
-        <a href={ticketHref} class="link font-medium lg:hidden">
-          {text.hero.ticket.orTicket}
-        </a>
-      </div>
+      {hasPhone && (
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <CallButton class="btn-lg btn-primary" />
+          {showTicketLink && (
+            <a href={ticketHref} class="link font-medium lg:hidden">
+              {text.hero.ticket.orTicket}
+            </a>
+          )}
+        </div>
+      )}
       <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6 lg:mt-auto lg:pt-12">
         <Stamp />
         {ratingLine && (

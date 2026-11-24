@@ -59,12 +59,14 @@ const hasText = Boolean(contact.sms);
         {hasText ? (
           <>
             <TextButton class="btn-lg btn-primary" />
-            <a
-              href={contact.phoneHref}
-              class="text-lg underline decoration-accent decoration-2 underline-offset-[0.3em] hover:decoration-4"
-            >
-              {text.hero.orCall}
-            </a>
+            {contact.phone && (
+              <a
+                href={contact.phoneHref}
+                class="text-lg underline decoration-accent decoration-2 underline-offset-[0.3em] hover:decoration-4"
+              >
+                {text.hero.orCall}
+              </a>
+            )}
           </>
         ) : (
           <CallButton class="btn-lg btn-primary" />

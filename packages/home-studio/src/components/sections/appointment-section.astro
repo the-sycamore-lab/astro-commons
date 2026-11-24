@@ -3,7 +3,8 @@
  * The /book page's body: what to expect from the call beside the scheduler.
  * With booking.embed in company.yaml the scheduler is embedded in the page;
  * with only booking.url it is a button to the scheduler's own page; with
- * neither, a sentence asks visitors to email times instead.
+ * neither, a sentence asks visitors to email times instead, when contact.email
+ * is set.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -16,7 +17,7 @@ import { Icon } from "../ui";
 
 const locale = Astro.currentLocale!;
 const {
-  data: { booking },
+  data: { booking, contact },
 } = await getLocalizedEntry(
   locale,
   collectionIds.company,
@@ -30,7 +31,7 @@ const steps = text.book.expect.map((step, index) => ({
 const hasSteps = steps.length > 0;
 const embed = booking.embed;
 const linkOnly = !embed && booking.url;
-const noScheduler = !embed && !booking.url;
+const askForEmail = Boolean(!embed && !booking.url && contact.email);
 ---
 
 <section class="wrap pb-24">
@@ -88,7 +89,7 @@ const noScheduler = !embed && !booking.url;
           </a>
         </div>
       )}
-      {noScheduler && (
+      {askForEmail && (
         <div class="rounded-box bg-base-200 p-10 sm:p-14">
           <Icon name="mail" size={36} />
           <p class="mt-8 max-w-md text-lg">{text.book.noScheduler}</p>

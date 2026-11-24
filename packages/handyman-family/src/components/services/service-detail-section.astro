@@ -1,10 +1,11 @@
 ---
-/** Body of a service page: photo, things you might notice, write-up, related services, and a price-and-request card beside them. */
+/** Body of a service page: photo, things you might notice, write-up, related services, and a price-and-request card beside them. The request form goes when it has nowhere to send (no Web3Forms key and no contact.email), and the card with it when it has no price or emergency line to show. */
 import {
   destructureLocalizedId,
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -49,6 +50,10 @@ const emergency =
   details.emergency && company.emergency?.enabled
     ? company.emergency
     : undefined;
+const hasForm = Boolean(getFormAction(company.contact.email));
+const hasCard = hasForm || Boolean(details.priceFrom) || Boolean(emergency);
+const hasFormDivider =
+  hasForm && (Boolean(details.priceFrom) || Boolean(emergency));
 ---
 
 <div class="wrap grid gap-12 pt-4 pb-16 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
@@ -92,32 +97,36 @@ const emergency =
       </section>
     )}
   </article>
-  <aside class="lg:sticky lg:top-24 lg:self-start">
-    <div class="paper p-6 sm:p-8">
-      {details.priceFrom && (
-        <p class="text-base-content/80">
-          {text.services.priceFrom}
-          <strong class="block font-display text-5xl text-base-content">
-            {details.priceFrom}
-          </strong>
-        </p>
-      )}
-      {details.priceFrom && (
-        <p class="mt-2 text-sm text-base-content/75">
-          {text.services.detail.priceNote}
-        </p>
-      )}
-      {emergency && (
-        <p class="mt-4 flex items-center gap-2 font-bold text-primary">
-          <Icon name="clock" size={18} /> {emergency.label}
-        </p>
-      )}
-      <div class="my-6 border-t-2 border-dashed border-base-300"></div>
-      <QuoteForm
-        compact
-        id="service-request"
-        title={text.services.detail.book}
-      />
-    </div>
-  </aside>
+  {hasCard && (
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <div class="paper p-6 sm:p-8">
+        {details.priceFrom && (
+          <p class="text-base-content/80">
+            {text.services.priceFrom}
+            <strong class="block font-display text-5xl text-base-content">
+              {details.priceFrom}
+            </strong>
+          </p>
+        )}
+        {details.priceFrom && (
+          <p class="mt-2 text-sm text-base-content/75">
+            {text.services.detail.priceNote}
+          </p>
+        )}
+        {emergency && (
+          <p class="mt-4 flex items-center gap-2 font-bold text-primary">
+            <Icon name="clock" size={18} /> {emergency.label}
+          </p>
+        )}
+        {hasFormDivider && (
+          <div class="my-6 border-t-2 border-dashed border-base-300"></div>
+        )}
+        <QuoteForm
+          compact
+          id="service-request"
+          title={text.services.detail.book}
+        />
+      </div>
+    </aside>
+  )}
 </div>

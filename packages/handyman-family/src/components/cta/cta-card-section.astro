@@ -3,7 +3,9 @@
  * CTA variant: "Card". A big rounded terracotta card inviting a call, naming
  * who picks up (`answeredBy` in company.yaml), with the other ways to reach
  * the family (text, WhatsApp, messages, email) as smaller buttons and the
- * after-hours line when emergency service is on. The default.
+ * after-hours line when emergency service is on. Without contact.phone the
+ * call button goes, and so does the default line, which invites a call. The
+ * default.
  */
 import {
   fillWording,
@@ -27,12 +29,11 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const {
-  title = text.cta.card.title,
-  body = company.answeredBy
-    ? fillWording(text.cta.card.bodyWithName, { name: company.answeredBy })
-    : text.cta.card.body,
-} = Astro.props;
+const callBody = company.answeredBy
+  ? fillWording(text.cta.card.bodyWithName, { name: company.answeredBy })
+  : text.cta.card.body;
+const defaultBody = company.contact.phone ? callBody : undefined;
+const { title = text.cta.card.title, body = defaultBody } = Astro.props;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const emergencyLine = emergency && `${emergency.label}. ${emergency.note}`;
 ---
@@ -46,7 +47,7 @@ const emergencyLine = emergency && `${emergency.label}. ${emergency.note}`;
       ></div>
       <div class="relative max-w-2xl">
         <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-        <p class="mt-4 text-xl opacity-90">{body}</p>
+        {body && <p class="mt-4 text-xl opacity-90">{body}</p>}
         <div class="mt-8 flex flex-wrap gap-3">
           <CallButton class="border-0 bg-base-100 text-base-content btn-lg hover:bg-base-200" />
           <BookButton class="border-current btn-outline text-current btn-lg" />

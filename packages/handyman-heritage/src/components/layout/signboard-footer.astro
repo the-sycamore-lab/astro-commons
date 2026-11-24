@@ -2,6 +2,8 @@
 /**
  * Footer variant: a dark sign board. The seal and motto centered over three
  * ruled columns (services, areas, how to reach the shop) and a legal line.
+ * The third column shows what company.yaml sets of phone, email, address and
+ * hours, and goes when it sets none.
  */
 import {
   destructureLocalizedId,
@@ -54,7 +56,10 @@ const hours = company.hours ?? [];
 const hasCredentials = credentials.length > 0;
 const hasAddress = addressLines.length > 0;
 const hasHours = hours.length > 0;
-const emailHref = `mailto:${company.contact.email}`;
+const { phone, phoneHref, email } = company.contact;
+const emailHref = email && `mailto:${email}`;
+const emailMargin = phone ? "mt-1" : "mt-4";
+const hasVisit = Boolean(phone || email || hasAddress || hasHours);
 const year = new Date().getFullYear();
 const legalName = company.legalName ?? company.name;
 // A name ending in "Inc." already closes the sentence.
@@ -106,43 +111,52 @@ const copyrightName = legalName.endsWith(".") ? legalName : `${legalName}.`;
         </li>
       </ul>
     </div>
-    <div>
-      <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
-        {text.footer.visit}
-      </h2>
-      <a
-        href={company.contact.phoneHref}
-        class="mt-4 block font-display text-3xl font-bold text-secondary hover:underline"
-      >
-        {company.contact.phone}
-      </a>
-      <a
-        href={emailHref}
-        class="mt-1 block break-all text-neutral-content/85 hover:underline"
-      >
-        {company.contact.email}
-      </a>
-      {hasAddress && (
-        <address class="mt-4 text-neutral-content/85 not-italic">
-          {addressLines.map((line, index) => (
-            <>
-              {index > 0 && <br />}
-              {line}
-            </>
-          ))}
-        </address>
-      )}
-      {hasHours && (
-        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 text-neutral-content/85">
-          {hours.map((entry) => (
-            <>
-              <dt class="smallcaps">{entry.days}</dt>
-              <dd>{entry.time}</dd>
-            </>
-          ))}
-        </dl>
-      )}
-    </div>
+    {hasVisit && (
+      <div>
+        <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
+          {text.footer.visit}
+        </h2>
+        {phone && (
+          <a
+            href={phoneHref}
+            class="mt-4 block font-display text-3xl font-bold text-secondary hover:underline"
+          >
+            {phone}
+          </a>
+        )}
+        {emailHref && (
+          <a
+            href={emailHref}
+            class:list={[
+              "block break-all text-neutral-content/85 hover:underline",
+              emailMargin,
+            ]}
+          >
+            {email}
+          </a>
+        )}
+        {hasAddress && (
+          <address class="mt-4 text-neutral-content/85 not-italic">
+            {addressLines.map((line, index) => (
+              <>
+                {index > 0 && <br />}
+                {line}
+              </>
+            ))}
+          </address>
+        )}
+        {hasHours && (
+          <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 text-neutral-content/85">
+            {hours.map((entry) => (
+              <>
+                <dt class="smallcaps">{entry.days}</dt>
+                <dd>{entry.time}</dd>
+              </>
+            ))}
+          </dl>
+        )}
+      </div>
+    )}
   </div>
   <div class="border-t-4 border-double border-neutral-content/30">
     <div class="wrap flex flex-col gap-3 py-5 text-sm text-neutral-content/75 lg:flex-row lg:items-center lg:justify-between">

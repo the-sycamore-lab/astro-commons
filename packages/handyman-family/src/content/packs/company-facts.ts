@@ -17,7 +17,7 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
   return {
     name: company.name,
     city: company.contact.address?.city ?? "",
-    phone: company.contact.phone,
+    phone: company.contact.phone ?? "",
     years: company.founded
       ? (new Date().getFullYear() - company.founded).toString()
       : "",

@@ -1,5 +1,5 @@
 ---
-/** Neighbor deals from src/content/specials.yaml, as rounded clip-out coupons. Renders nothing when there are no specials. */
+/** Neighbor deals from src/content/specials.yaml, as rounded clip-out coupons. Renders nothing when there are no specials. The "call to claim" button goes without contact.phone. */
 import {
   getLocalizedCollection,
   getLocalizedEntry,
@@ -61,12 +61,14 @@ const hasSpecials = specials.length > 0;
               {special.expiry && (
                 <p class="mt-4 text-sm font-semibold">{special.expiry}</p>
               )}
-              <a
-                href={company.contact.phoneHref}
-                class="btn mt-5 self-start border-0 bg-base-100 text-base-content btn-sm hover:bg-base-200"
-              >
-                {text.specials.claim}
-              </a>
+              {company.contact.phone && (
+                <a
+                  href={company.contact.phoneHref}
+                  class="btn mt-5 self-start border-0 bg-base-100 text-base-content btn-sm hover:bg-base-200"
+                >
+                  {text.specials.claim}
+                </a>
+              )}
             </div>
           </li>
         ))}

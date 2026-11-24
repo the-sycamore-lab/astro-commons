@@ -1,10 +1,13 @@
 ---
 /**
  * Standalone message page body (404, form confirmation): H1 on grid paper, the
- * client's wording in the slot, a call button and an optional link home.
+ * client's wording in the slot, a call button (with contact.phone) and an
+ * optional link home.
  */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
+import { collectionIds, singletonEntryIds } from "../../content/server";
 import { CallButton } from "../ui";
 
 interface Props {
@@ -13,7 +16,16 @@ interface Props {
   homeLinkLabel?: string;
 }
 const { title, homeLinkLabel } = Astro.props;
-const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const homeHref = getRelativeLocaleUrl(locale, "/");
+const hasActions = Boolean(contact.phone || homeLinkLabel);
 ---
 
 <section class="grid-paper">
@@ -23,14 +35,16 @@ const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
       <div class="mt-4 text-lg text-base-content/80 [&_a]:link">
         <slot />
       </div>
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 perforated">
-        <CallButton class="btn-lg btn-primary" />
-        {homeLinkLabel && (
-          <a href={homeHref} class="link">
-            {homeLinkLabel}
-          </a>
-        )}
-      </div>
+      {hasActions && (
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 perforated">
+          <CallButton class="btn-lg btn-primary" />
+          {homeLinkLabel && (
+            <a href={homeHref} class="link">
+              {homeLinkLabel}
+            </a>
+          )}
+        </div>
+      )}
     </div>
   </div>
 </section>

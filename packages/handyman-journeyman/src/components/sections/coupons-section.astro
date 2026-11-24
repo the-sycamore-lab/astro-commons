@@ -2,6 +2,7 @@
 /**
  * Specials from src/content/specials.yaml as claim tickets: the offer on the
  * ticket, the expiry on a tear-off stub. Renders nothing when there are none.
+ * The stub's claim button calls contact.phone, and goes without it.
  */
 import {
   getLocalizedCollection,
@@ -33,12 +34,14 @@ const allSpecials = await getLocalizedCollection(
   locale,
   collectionIds.specials,
 );
+const canClaim = Boolean(company.contact.phone);
 const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
   (special) => ({
     ...special.data,
     expiry:
       special.data.expires &&
       `${text.specials.expires} ${special.data.expires}`,
+    hasStub: canClaim || Boolean(special.data.expires),
   }),
 );
 const hasSpecials = specials.length > 0;
@@ -60,17 +63,21 @@ const hasSpecials = specials.length > 0;
               <h3 class="mt-2 font-display text-xl">{special.title}</h3>
               <p class="mt-2 text-sm text-base-content/75">{special.details}</p>
             </div>
-            <div class="flex w-28 flex-col justify-between gap-3 border-l-2 border-dashed border-base-content/40 bg-base-200 p-3 sm:w-36 sm:p-4">
-              {special.expiry && (
-                <p class="font-mono text-xs leading-snug">{special.expiry}</p>
-              )}
-              <a
-                href={company.contact.phoneHref}
-                class="btn mt-auto btn-primary btn-sm"
-              >
-                {text.specials.claim}
-              </a>
-            </div>
+            {special.hasStub && (
+              <div class="flex w-28 flex-col justify-between gap-3 border-l-2 border-dashed border-base-content/40 bg-base-200 p-3 sm:w-36 sm:p-4">
+                {special.expiry && (
+                  <p class="font-mono text-xs leading-snug">{special.expiry}</p>
+                )}
+                {canClaim && (
+                  <a
+                    href={company.contact.phoneHref}
+                    class="btn mt-auto btn-primary btn-sm"
+                  >
+                    {text.specials.claim}
+                  </a>
+                )}
+              </div>
+            )}
           </li>
         ))}
       </ul>

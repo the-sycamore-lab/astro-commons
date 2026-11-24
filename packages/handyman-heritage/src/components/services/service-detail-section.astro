@@ -1,10 +1,16 @@
 ---
-/** Body of a service page: photo, warning signs between double rules, write-up, related services, and a ruled price card with the request form. */
+/**
+ * Body of a service page: photo, warning signs between double rules, write-up,
+ * related services, and a ruled price card with the request form. The form
+ * goes when it has nowhere to send (no Web3Forms key and no contact.email),
+ * and the card with it when the service has no price or 24/7 note to show.
+ */
 import {
   destructureLocalizedId,
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -46,9 +52,12 @@ const photoBrief = `${details.title} ${text.services.detail.photoBrief}`;
 const hasSigns = details.signs.length > 0;
 const hasRelated = related.length > 0;
 const showEmergency = details.emergency && company.emergency?.enabled;
+const hasForm = Boolean(getFormAction(company.contact.email));
+const showCard = hasForm || Boolean(details.priceFrom) || showEmergency;
+const columns = showCard ? "lg:grid-cols-[1.5fr_1fr]" : "";
 ---
 
-<div class="wrap grid gap-12 py-14 lg:grid-cols-[1.5fr_1fr]">
+<div class:list={["wrap grid gap-12 py-14", columns]}>
   <article>
     <Photo
       src={details.image}
@@ -90,30 +99,36 @@ const showEmergency = details.emergency && company.emergency?.enabled;
       </section>
     )}
   </article>
-  <aside class="lg:sticky lg:top-24 lg:self-start">
-    <div class="border-4 border-double border-base-content/50 bg-base-200 p-6">
-      {details.priceFrom && (
-        <p class="text-center">
-          <span class="text-lg smallcaps text-base-content/75">
-            {text.services.priceStartingAt}
-          </span>
-          <strong class="block font-display text-5xl text-primary">
-            {details.priceFrom}
-          </strong>
-        </p>
-      )}
-      {showEmergency && (
-        <p class="mt-3 flex items-center justify-center gap-2 text-center font-semibold">
-          <Icon name="clock" size={18} class="shrink-0" />
-          {text.services.detail.available247}
-        </p>
-      )}
-      <Ornament class="my-6 text-secondary" />
-      <QuoteForm
-        compact
-        id="service-request"
-        title={text.services.detail.book}
-      />
-    </div>
-  </aside>
+  {showCard && (
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <div class="border-4 border-double border-base-content/50 bg-base-200 p-6">
+        {details.priceFrom && (
+          <p class="text-center">
+            <span class="text-lg smallcaps text-base-content/75">
+              {text.services.priceStartingAt}
+            </span>
+            <strong class="block font-display text-5xl text-primary">
+              {details.priceFrom}
+            </strong>
+          </p>
+        )}
+        {showEmergency && (
+          <p class="mt-3 flex items-center justify-center gap-2 text-center font-semibold">
+            <Icon name="clock" size={18} class="shrink-0" />
+            {text.services.detail.available247}
+          </p>
+        )}
+        {hasForm && (
+          <>
+            <Ornament class="my-6 text-secondary" />
+            <QuoteForm
+              compact
+              id="service-request"
+              title={text.services.detail.book}
+            />
+          </>
+        )}
+      </div>
+    </aside>
+  )}
 </div>

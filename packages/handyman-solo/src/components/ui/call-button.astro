@@ -1,4 +1,8 @@
 ---
+/**
+ * "Call" link to contact.phoneHref in company.yaml. Renders nothing without
+ * contact.phone.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -28,11 +32,13 @@ const ariaLabel = iconOnly ? text.callPhone : undefined;
 const buttonText = label ?? contact.phone;
 ---
 
-<a
-  href={contact.phoneHref}
-  class:list={["btn", className]}
-  aria-label={ariaLabel}
->
-  <Icon name="phone" size={18} />
-  {!iconOnly && <span>{buttonText}</span>}
-</a>
+{contact.phone && (
+  <a
+    href={contact.phoneHref}
+    class:list={["btn", className]}
+    aria-label={ariaLabel}
+  >
+    <Icon name="phone" size={18} />
+    {!iconOnly && <span>{buttonText}</span>}
+  </a>
+)}

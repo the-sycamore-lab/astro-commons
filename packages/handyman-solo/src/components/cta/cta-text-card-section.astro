@@ -52,12 +52,14 @@ const {
         {hasText ? (
           <>
             <TextButton class="border-0 btn-accent btn-lg" />
-            <a
-              href={contact.phoneHref}
-              class="text-lg underline underline-offset-[0.3em] hover:decoration-2"
-            >
-              {text.hero.orCall}
-            </a>
+            {contact.phone && (
+              <a
+                href={contact.phoneHref}
+                class="text-lg underline underline-offset-[0.3em] hover:decoration-2"
+              >
+                {text.hero.orCall}
+              </a>
+            )}
           </>
         ) : (
           <CallButton class="border-0 btn-accent btn-lg" />

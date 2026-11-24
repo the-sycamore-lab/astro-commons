@@ -16,7 +16,7 @@ export async function getCompanyFacts(locale: string): Promise<CompanyFacts> {
   return {
     name: company.name,
     city: company.contact.address?.city ?? "",
-    email: company.contact.email,
+    email: company.contact.email ?? "",
     duration: company.booking.duration ?? "",
   };
 }

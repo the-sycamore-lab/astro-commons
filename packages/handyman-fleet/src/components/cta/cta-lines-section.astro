@@ -3,8 +3,8 @@
  * CTA variant: two panels, one per service line. Homes book a window, or reach
  * dispatch on any channel company.yaml contact sets; businesses call the
  * commercial desk (commercial.phone in company.yaml, or the main
- * number). Without an enabled commercial line, only the residential panel shows,
- * full width.
+ * number). Without an enabled commercial line, or a number for it, only the
+ * residential panel shows, full width.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -32,9 +32,10 @@ const {
 const commercial = company.commercial?.enabled ? company.commercial : undefined;
 const commercialPhone = commercial?.phone ?? company.contact.phone;
 const commercialHref = commercial?.phoneHref ?? company.contact.phoneHref;
+const showCommercial = Boolean(commercial && commercialPhone);
 ---
 
-<section class:list={["grid", commercial && "md:grid-cols-2"]}>
+<section class:list={["grid", showCommercial && "md:grid-cols-2"]}>
   <div class="bg-base-200 px-4 py-12 sm:px-10 lg:px-16">
     <Icon name="home" size={32} class="text-secondary" />
     <h2 class="mt-4 font-display text-4xl">{title}</h2>
@@ -42,7 +43,7 @@ const commercialHref = commercial?.phoneHref ?? company.contact.phoneHref;
     <BookButton class="mt-6 btn-lg btn-primary" />
     <ContactLinks small class="mt-5" />
   </div>
-  {commercial && (
+  {showCommercial && (
     <div
       data-theme="dark"
       class="bg-neutral px-4 py-12 text-neutral-content sm:px-10 lg:px-16"

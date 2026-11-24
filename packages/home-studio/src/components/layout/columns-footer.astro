@@ -1,7 +1,9 @@
 ---
 /**
  * Footer variant: a closing statement in large type, then the studio's
- * details, every page, the guides and social profiles in columns.
+ * details, every page, the guides and social profiles in columns. The email
+ * and phone show when contact sets them, and the details column goes when
+ * there is no address either.
  * The default.
  */
 import {
@@ -39,7 +41,10 @@ const guides = (await listGuides({ limit: 5 }, locale)).map((guide) => ({
 const { contact, social } = company;
 const hasGuides = guides.length > 0;
 const hasSocial = social.length > 0;
-const emailHref = `mailto:${contact.email}`;
+const emailHref = contact.email && `mailto:${contact.email}`;
+const hasStudio = Boolean(
+  addressLines.length > 0 || contact.email || contact.phone,
+);
 const year = new Date().getFullYear();
 const copyright = `© ${year} ${company.legalName ?? company.name}`;
 const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
@@ -51,24 +56,32 @@ const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
       {text.footer.statement}
     </p>
     <div class="mt-20 grid gap-10 border-t border-neutral-content/15 pt-12 sm:grid-cols-2 lg:grid-cols-4">
-      <div>
-        <h2 class="label-mono text-neutral-content/55">{text.footer.studio}</h2>
-        <address class="mt-4 space-y-1 not-italic">
-          {addressLines.map((line) => (
-            <p>{line}</p>
-          ))}
-          <p class="pt-2">
-            <a href={emailHref} class="link break-all link-hover">
-              {contact.email}
-            </a>
-          </p>
-          <p>
-            <a href={contact.phoneHref} class="link link-hover">
-              {contact.phone}
-            </a>
-          </p>
-        </address>
-      </div>
+      {hasStudio && (
+        <div>
+          <h2 class="label-mono text-neutral-content/55">
+            {text.footer.studio}
+          </h2>
+          <address class="mt-4 space-y-1 not-italic">
+            {addressLines.map((line) => (
+              <p>{line}</p>
+            ))}
+            {emailHref && (
+              <p class="pt-2">
+                <a href={emailHref} class="link break-all link-hover">
+                  {contact.email}
+                </a>
+              </p>
+            )}
+            {contact.phone && (
+              <p>
+                <a href={contact.phoneHref} class="link link-hover">
+                  {contact.phone}
+                </a>
+              </p>
+            )}
+          </address>
+        </div>
+      )}
       <nav aria-label={text.nav.footer}>
         <h2 class="label-mono text-neutral-content/55">{text.footer.pages}</h2>
         <ul class="mt-4 space-y-1">

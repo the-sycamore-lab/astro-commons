@@ -2,11 +2,14 @@
 /**
  * Contact page body, in one column: the ways to reach the owner in the order
  * they prefer (text, call, messaging apps, email), the availability note, hours and base,
- * the map, then the request form for people who'd rather write it down.
+ * the map, then the request form for people who'd rather write it down. A
+ * way contact in company.yaml doesn't set is left out, and so is the form when
+ * it has nowhere to send (no Web3Forms key and no contact.email).
  */
 import type { ContactChannel } from "@sycamore-lab/astro-business-schemas/server";
 import { listContactLinks } from "@sycamore-lab/astro-business-schemas/server";
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
 
 import {
   collectionIds,
@@ -30,7 +33,8 @@ const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const hours = company.hours ?? [];
 const hasHours = hours.length > 0;
 const hasAddress = addressLines.length > 0;
-const emailHref = `mailto:${contact.email}`;
+const emailHref = contact.email && `mailto:${contact.email}`;
+const hasForm = Boolean(getFormAction(contact.email));
 const mapTitle = text.contact.mapTitle;
 const apps: ContactChannel[] = ["whatsapp", "messenger", "instagram", "other"];
 const hasApps = listContactLinks(contact).some((link) =>
@@ -46,11 +50,15 @@ const methods: ContactMethod[] = [
         },
       ]
     : []),
-  {
-    label: text.contact.callTitle,
-    body: emergency ? emergency.note : text.contact.callBody,
-    kind: "call",
-  },
+  ...(contact.phone
+    ? [
+        {
+          label: text.contact.callTitle,
+          body: emergency ? emergency.note : text.contact.callBody,
+          kind: "call" as const,
+        },
+      ]
+    : []),
   ...(hasApps
     ? [
         {
@@ -60,12 +68,17 @@ const methods: ContactMethod[] = [
         },
       ]
     : []),
-  {
-    label: text.contact.emailTitle,
-    body: text.contact.emailBody,
-    kind: "email",
-  },
+  ...(emailHref
+    ? [
+        {
+          label: text.contact.emailTitle,
+          body: text.contact.emailBody,
+          kind: "email" as const,
+        },
+      ]
+    : []),
 ];
+const hasMethods = methods.length > 0;
 
 interface ContactMethod {
   label: string;
@@ -76,28 +89,30 @@ interface ContactMethod {
 
 <div class="wrap pb-20">
   <AvailabilityNote class="mb-12 text-lg" />
-  <ul class="border-t border-base-content/20">
-    {methods.map((method) => (
-      <li class="grid gap-x-8 gap-y-3 border-b border-base-content/20 py-8 sm:grid-cols-[8rem_1fr]">
-        <h2 class="font-display text-3xl">{method.label}</h2>
-        <div>
-          <p class="text-lg text-base-content/75">{method.body}</p>
-          <div class="mt-4">
-            {method.kind === "text" && <TextButton />}
-            {method.kind === "call" && <CallButton />}
-            {method.kind === "apps" && (
-              <ContactLinks exclude={["call", "text", "email"]} />
-            )}
-            {method.kind === "email" && (
-              <a href={emailHref} class="link text-lg break-all link-primary">
-                {contact.email}
-              </a>
-            )}
+  {hasMethods && (
+    <ul class="border-t border-base-content/20">
+      {methods.map((method) => (
+        <li class="grid gap-x-8 gap-y-3 border-b border-base-content/20 py-8 sm:grid-cols-[8rem_1fr]">
+          <h2 class="font-display text-3xl">{method.label}</h2>
+          <div>
+            <p class="text-lg text-base-content/75">{method.body}</p>
+            <div class="mt-4">
+              {method.kind === "text" && <TextButton />}
+              {method.kind === "call" && <CallButton />}
+              {method.kind === "apps" && (
+                <ContactLinks exclude={["call", "text", "email"]} />
+              )}
+              {method.kind === "email" && (
+                <a href={emailHref} class="link text-lg break-all link-primary">
+                  {contact.email}
+                </a>
+              )}
+            </div>
           </div>
-        </div>
-      </li>
-    ))}
-  </ul>
+        </li>
+      ))}
+    </ul>
+  )}
   <div class="mt-14 grid gap-10 sm:grid-cols-2">
     {hasHours && (
       <div>
@@ -133,9 +148,11 @@ interface ContactMethod {
     loading="lazy"
     referrerpolicy="no-referrer-when-downgrade"
   ></iframe>}
-  <div class="mt-16 rounded-box border border-base-300 bg-base-200 px-6 py-9 sm:px-10">
-    <h2 class="font-display text-3xl">{text.contact.formTitle}</h2>
-    <p class="mt-2 text-lg text-base-content/75">{text.contact.formIntro}</p>
-    <QuoteForm class="mt-8" />
-  </div>
+  {hasForm && (
+    <div class="mt-16 rounded-box border border-base-300 bg-base-200 px-6 py-9 sm:px-10">
+      <h2 class="font-display text-3xl">{text.contact.formTitle}</h2>
+      <p class="mt-2 text-lg text-base-content/75">{text.contact.formIntro}</p>
+      <QuoteForm class="mt-8" />
+    </div>
+  )}
 </div>

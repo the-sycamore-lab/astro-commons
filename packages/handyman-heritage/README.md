@@ -62,12 +62,14 @@ Each file defines daisyUI's `light` and `dark` themes. The fonts are the same in
 
 Optional fields in `company.yaml` that sections show or leave out:
 
-| Field                                                            | Shown by                                                    |
-| ---------------------------------------------------------------- | ----------------------------------------------------------- |
-| `ratings` (platform, score, count, url; the first one leads)     | `CredentialsSection`, the hero seal, review summaries, SEO  |
-| `credentials` (license, insured, bonded, certifications)         | `CredentialsSection`, footers                               |
-| `founded`, `affiliations`, `guarantees`                          | `CredentialsSection`, the seal, `GuaranteeSection`          |
-| `contact.sms`, `whatsapp`, `messenger`, `instagram`, `messaging` | `ContactLinks`, in the CTA sections and on the contact page |
+| Field                                                            | Shown by                                                                                       |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ratings` (platform, score, count, url; the first one leads)     | `CredentialsSection`, the hero seal, review summaries, SEO                                     |
+| `credentials` (license, insured, bonded, certifications)         | `CredentialsSection`, footers                                                                  |
+| `founded`, `affiliations`, `guarantees`                          | `CredentialsSection`, the seal, `GuaranteeSection`                                             |
+| `contact.sms`, `whatsapp`, `messenger`, `instagram`, `messaging` | `ContactLinks`, in the CTA sections and on the contact page                                    |
+| `contact.phone` with `phoneHref`                                 | Call buttons, the number in headers, footers and CTA sections, "Call to claim" on specials     |
+| `contact.email`                                                  | The address in the footer, on the calling card and the contact page; the quote form's fallback |
 
 ```yaml
 ratings:
@@ -206,7 +208,7 @@ The quote form emails the business through Web3Forms. Get an access key on [web3
 WEB3_FORMS_KEY=your-access-key
 ```
 
-After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead.
+After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead. With no key and no `contact.email` in `company.yaml`, the form is left out.
 
 ## Languages
 

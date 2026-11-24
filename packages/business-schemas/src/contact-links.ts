@@ -10,7 +10,9 @@ export function listContactLinks(
   options: ContactLinkOptions = {},
 ): ContactLink[] {
   const links: (ContactLink | undefined)[] = [
-    { channel: "call", href: contact.phoneHref },
+    contact.phoneHref
+      ? { channel: "call", href: contact.phoneHref }
+      : undefined,
     contact.sms ? { channel: "text", href: contact.sms } : undefined,
     contact.whatsapp
       ? {
@@ -35,7 +37,9 @@ export function listContactLinks(
       href: url,
       label,
     })),
-    { channel: "email", href: `mailto:${contact.email}` },
+    contact.email
+      ? { channel: "email", href: `mailto:${contact.email}` }
+      : undefined,
   ];
   return links.filter((link) => link !== undefined);
 }

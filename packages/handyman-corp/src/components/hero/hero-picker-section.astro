@@ -2,6 +2,7 @@
 /**
  * Hero variant: one question ("What do you need?") + ZIP, then on to the full
  * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
+ * A "rather talk?" line with the number follows when contact.phone is set.
  */
 import {
   destructureLocalizedId,
@@ -82,12 +83,14 @@ const contactHref = getRelativeLocaleUrl(locale, "/contact");
           {text.hero.picker.next}
         </button>
       </form>
-      <p class="mt-4 flex items-center gap-2 text-base-content/75">
-        <Icon name="phone" size={18} /> {text.hero.picker.ratherTalk}{" "}
-        <a href={company.contact.phoneHref} class="link font-semibold">
-          {company.contact.phone}
-        </a>
-      </p>
+      {company.contact.phone && (
+        <p class="mt-4 flex items-center gap-2 text-base-content/75">
+          <Icon name="phone" size={18} /> {text.hero.picker.ratherTalk}{" "}
+          <a href={company.contact.phoneHref} class="link font-semibold">
+            {company.contact.phone}
+          </a>
+        </p>
+      )}
     </div>
     <Photo
       src={image}

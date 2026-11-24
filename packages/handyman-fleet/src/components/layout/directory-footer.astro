@@ -2,7 +2,8 @@
 /**
  * Footer variant: a dark directory. The logo and dispatch number, one column
  * per service line with its services, the areas, and the office with hours;
- * credentials and legal links underneath. The default.
+ * credentials and legal links underneath. The default. The number and the
+ * email show when contact sets them.
  */
 import {
   destructureLocalizedId,
@@ -65,7 +66,10 @@ const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;
 const hasAddress = addressLines.length > 0;
 const hasHours = hours.length > 0;
-const emailHref = `mailto:${company.contact.email}`;
+const { phone, email } = company.contact;
+const emailHref = email && `mailto:${email}`;
+const statusClass = phone ? "mt-2 text-sm" : "mt-6 text-sm";
+const hasOffice = hasAddress || Boolean(email) || hasHours;
 const year = new Date().getFullYear();
 const legalName = company.legalName ?? company.name;
 ---
@@ -74,14 +78,18 @@ const legalName = company.legalName ?? company.name;
   <div class="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(4,1fr)]">
     <div>
       <Logo />
-      <p class="mt-6 font-label opacity-80">{text.footer.getInTouch}</p>
-      <a
-        href={company.contact.phoneHref}
-        class="block font-figure text-4xl text-primary hover:underline"
-      >
-        {company.contact.phone}
-      </a>
-      <DispatchStatus short class="mt-2 text-sm" />
+      {phone && (
+        <>
+          <p class="mt-6 font-label opacity-80">{text.footer.getInTouch}</p>
+          <a
+            href={company.contact.phoneHref}
+            class="block font-figure text-4xl text-primary hover:underline"
+          >
+            {phone}
+          </a>
+        </>
+      )}
+      <DispatchStatus short class={statusClass} />
       {company.tagline && (
         <p class="mt-4 max-w-xs opacity-80">{company.tagline}</p>
       )}
@@ -132,35 +140,39 @@ const legalName = company.legalName ?? company.name;
         </li>
       </ul>
     </div>
-    <div>
-      <h2 class="font-display text-xl">{text.footer.office}</h2>
-      {hasAddress && (
-        <address class="mt-4 not-italic opacity-85">
-          {addressLines.map((line, index) => (
-            <>
-              {index > 0 && <br />}
-              {line}
-            </>
-          ))}
-        </address>
-      )}
-      <a
-        href={emailHref}
-        class="mt-2 block wrap-anywhere opacity-85 hover:underline"
-      >
-        {company.contact.email}
-      </a>
-      {hasHours && (
-        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm opacity-85">
-          {hours.map((entry) => (
-            <>
-              <dt class="font-semibold">{entry.days}</dt>
-              <dd>{entry.time}</dd>
-            </>
-          ))}
-        </dl>
-      )}
-    </div>
+    {hasOffice && (
+      <div>
+        <h2 class="font-display text-xl">{text.footer.office}</h2>
+        {hasAddress && (
+          <address class="mt-4 not-italic opacity-85">
+            {addressLines.map((line, index) => (
+              <>
+                {index > 0 && <br />}
+                {line}
+              </>
+            ))}
+          </address>
+        )}
+        {emailHref && (
+          <a
+            href={emailHref}
+            class="mt-2 block wrap-anywhere opacity-85 hover:underline"
+          >
+            {email}
+          </a>
+        )}
+        {hasHours && (
+          <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm opacity-85">
+            {hours.map((entry) => (
+              <>
+                <dt class="font-semibold">{entry.days}</dt>
+                <dd>{entry.time}</dd>
+              </>
+            ))}
+          </dl>
+        )}
+      </div>
+    )}
   </div>
   {hasCredentials && (
     <div class="wrap pb-8">

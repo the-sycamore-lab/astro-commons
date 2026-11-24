@@ -2,9 +2,11 @@
 /**
  * CTA variant: no box, just a closing line and the phone number set large,
  * for texting or calling, with a row of buttons for the other channels
- * contact sets. For pages that are already busy, or a theme with louder
+ * contact sets. Without contact.phone the number goes and every channel is a
+ * button. For pages that are already busy, or a theme with louder
  * headlines.
  */
+import type { ContactChannel } from "@sycamore-lab/astro-business-schemas/server";
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -31,6 +33,7 @@ const hasText = Boolean(contact.sms);
 const phoneHref = contact.sms ?? contact.phoneHref;
 const phoneLabel = hasText ? text.textPhone : text.callPhone;
 const reachLine = hasText ? text.cta.plain.textOrCall : text.cta.plain.call;
+const buttonsExclude: ContactChannel[] = contact.phone ? ["text", "call"] : [];
 ---
 
 <section class="section">
@@ -38,15 +41,19 @@ const reachLine = hasText ? text.cta.plain.textOrCall : text.cta.plain.call;
     <div class="border-t border-base-content/20 pt-14">
       <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
       <p class="mt-4 text-lg text-base-content/75">{intro}</p>
-      <p class="mt-10 text-base-content/70">{reachLine}</p>
-      <a
-        href={phoneHref}
-        aria-label={phoneLabel}
-        class="mt-1 inline-block font-display text-5xl tabular-nums underline decoration-accent decoration-4 underline-offset-[0.18em] sm:text-7xl"
-      >
-        {contact.phone}
-      </a>
-      <ContactLinks class="mt-8" exclude={["text", "call"]} />
+      {contact.phone && (
+        <>
+          <p class="mt-10 text-base-content/70">{reachLine}</p>
+          <a
+            href={phoneHref}
+            aria-label={phoneLabel}
+            class="mt-1 inline-block font-display text-5xl tabular-nums underline decoration-accent decoration-4 underline-offset-[0.18em] sm:text-7xl"
+          >
+            {contact.phone}
+          </a>
+        </>
+      )}
+      <ContactLinks class="mt-8" exclude={buttonsExclude} />
       <AvailabilityNote class="mt-10" />
     </div>
   </div>

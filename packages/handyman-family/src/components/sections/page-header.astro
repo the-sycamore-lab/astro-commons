@@ -1,5 +1,8 @@
 ---
-/** Header block for inner pages: breadcrumb, H1 with a hand-drawn underline, intro and a call button, on a wavy tinted band. */
+/** Header block for inner pages: breadcrumb, H1 with a hand-drawn underline, intro and a call button (when contact.phone is set) beside the slot's buttons, on a wavy tinted band. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
 import { Breadcrumbs, CallButton, Squiggle } from "../ui";
 
 interface Props {
@@ -8,6 +11,14 @@ interface Props {
   crumbs?: { label: string; href?: string }[];
 }
 const { title, intro, crumbs = [{ label: title }] } = Astro.props;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const hasActions = Boolean(contact.phone) || Astro.slots.has("default");
 ---
 
 <section class="mb-10 bg-base-200 band">
@@ -20,9 +31,11 @@ const { title, intro, crumbs = [{ label: title }] } = Astro.props;
     {intro && (
       <p class="mt-5 max-w-2xl text-xl text-base-content/80">{intro}</p>
     )}
-    <div class="mt-7 flex flex-wrap gap-3">
-      <CallButton />
-      <slot />
-    </div>
+    {hasActions && (
+      <div class="mt-7 flex flex-wrap gap-3">
+        <CallButton />
+        <slot />
+      </div>
+    )}
   </div>
 </section>

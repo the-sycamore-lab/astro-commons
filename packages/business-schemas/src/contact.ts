@@ -11,10 +11,12 @@ export const messagingChannelSchema = z.object({
 });
 
 export const contactSchema = z.object({
-  phone: z.string(),
-  /** The phone's `tel:` link, e.g. tel:+16145550142. */
-  phoneHref: z.string(),
-  email: z.string(),
+  /** The number as visitors read it, e.g. (614) 555-0142. Leave it and `phoneHref` out for a business that takes no calls. */
+  phone: z.string().optional(),
+  /** The phone's `tel:` link, e.g. tel:+16145550142. Set it whenever `phone` is. */
+  phoneHref: z.string().optional(),
+  /** Leave it out for a business that takes no email. */
+  email: z.string().optional(),
   /** The `sms:` link texts go to, e.g. sms:+16145550142. Set it to show "Text" buttons. */
   sms: z.string().optional(),
   /** The WhatsApp number in international format, digits only, e.g. 16145550142. Set it to show WhatsApp buttons. */

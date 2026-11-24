@@ -53,3 +53,21 @@ import {
 ```
 
 The variable is optional, so a build with no key doesn't fail: `web3FormsKey` is `undefined`, and `Web3FormsKeyInput` renders nothing. It is also public, as Web3Forms keys are meant to be: the form puts the key in the page anyway.
+
+### Falling back to email
+
+`getFormAction(fallbackEmail)`, from `/server`, is the form's `action`: Web3Forms when the key is set, otherwise `mailto:` to the address you pass. Without a key or an address it returns `undefined`: the form has nowhere to send, so leave it out.
+
+```astro
+---
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
+
+const action = getFormAction(company.contact.email);
+---
+
+{action && (
+  <form action={action} method="post">
+    …
+  </form>
+)}
+```

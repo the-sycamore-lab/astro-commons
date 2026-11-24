@@ -1,5 +1,8 @@
 ---
-/** Footer variant: one quiet line with the pages, the email and the copyright. */
+/**
+ * Footer variant: one quiet line with the pages, the email (when contact.email
+ * is set) and the copyright.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -21,7 +24,8 @@ const nav = await getNav(locale);
 const year = new Date().getFullYear();
 const copyright = `© ${year} ${company.legalName ?? company.name}`;
 const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
-const emailHref = `mailto:${company.contact.email}`;
+const { email } = company.contact;
+const emailHref = email && `mailto:${email}`;
 ---
 
 <footer class="mt-8 border-t hairline">
@@ -38,9 +42,11 @@ const emailHref = `mailto:${company.contact.email}`;
       </ul>
     </nav>
     <div class="flex flex-wrap gap-x-6 gap-y-2 text-base-content/60">
-      <a href={emailHref} class="link link-hover">
-        {company.contact.email}
-      </a>
+      {emailHref && (
+        <a href={emailHref} class="link link-hover">
+          {email}
+        </a>
+      )}
       <a href={privacyHref} class="link link-hover">
         {text.footer.privacy}
       </a>

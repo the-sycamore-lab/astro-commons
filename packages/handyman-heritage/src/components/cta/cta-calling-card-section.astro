@@ -2,7 +2,8 @@
 /**
  * CTA variant: the firm's calling card, as if handed over at the door:
  * seal, name, phone, address and email on a small ruled card, with a
- * button for each way to reach the firm under it, calling first.
+ * button for each way to reach the firm under it, calling first. The card
+ * leaves out a phone or email that contact in company.yaml doesn't set.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -27,7 +28,8 @@ const addressLines = await getCompanyAddressLines(locale);
 const text = await getText(locale);
 const { title = text.cta.card.title, body = text.cta.card.intro } = Astro.props;
 const address = addressLines.join(", ");
-const emailHref = `mailto:${company.contact.email}`;
+const { phone, phoneHref, email } = company.contact;
+const emailHref = email && `mailto:${email}`;
 ---
 
 <section class="bg-base-200 section">
@@ -43,19 +45,23 @@ const emailHref = `mailto:${company.contact.email}`;
             {company.tagline}
           </p>
         )}
-        <a
-          href={company.contact.phoneHref}
-          class="mt-3 block font-display text-3xl font-bold text-primary hover:underline"
-        >
-          {company.contact.phone}
-        </a>
+        {phone && (
+          <a
+            href={phoneHref}
+            class="mt-3 block font-display text-3xl font-bold text-primary hover:underline"
+          >
+            {phone}
+          </a>
+        )}
         {address && <p class="mt-1 text-base-content/80">{address}</p>}
-        <a
-          href={emailHref}
-          class="block break-all text-base-content/80 hover:underline"
-        >
-          {company.contact.email}
-        </a>
+        {emailHref && (
+          <a
+            href={emailHref}
+            class="block break-all text-base-content/80 hover:underline"
+          >
+            {email}
+          </a>
+        )}
       </div>
     </div>
     <div class="mt-8 flex flex-col items-center gap-3">

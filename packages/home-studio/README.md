@@ -88,7 +88,7 @@ enquiry:
   timelines: [As soon as possible, In the next 3 months]
 ```
 
-Without `embed` or `url`, `/book` asks visitors to email a few times. Without `budgets` or `timelines`, that form field is left out.
+Without `embed` or `url`, `/book` asks visitors to email a few times (when `contact.email` is set). Without `budgets` or `timelines`, that form field is left out.
 
 Credentials and contact channels are optional too; `CredentialsSection` renders nothing when none of these is set, and `ContactLinks` drops every channel that is unset:
 
@@ -109,6 +109,9 @@ guarantees:
       body: The price in your proposal is the price you pay.,
     }
 contact:
+  phone: (503) 555-0182
+  phoneHref: tel:+15035550182
+  email: hello@your-studio.com
   sms: sms:+15035550182
   whatsapp: "15035550182" # digits only
   messenger: your.page # Facebook page username
@@ -116,6 +119,8 @@ contact:
   messaging:
     - { label: Signal, url: https://signal.me/#p/+15035550182 }
 ```
+
+Without `phone` (and `phoneHref`), the number leaves the footer and the contact page. Without `email`, the address leaves them too, and the enquiry form, which falls back to a `mailto:` when `WEB3_FORMS_KEY` is unset, is left out with its heading when it has nowhere to send.
 
 **5. Pick the variants** of the sections that come in more than one style:
 

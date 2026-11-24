@@ -1,5 +1,5 @@
 ---
-/** Small-screen menu: the standard pages, the dispatch status and a call button. Uses <details> so it works without JavaScript. */
+/** Small-screen menu: the standard pages, the dispatch status and a call button (when contact.phone is set). Uses <details> so it works without JavaScript. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -40,10 +40,12 @@ const nav = await getNav(locale);
       </ul>
       <div class="mt-4 grid gap-2 sm:grid-cols-2">
         <BookButton class="btn-primary" />
-        <a href={contact.phoneHref} class="btn btn-outline">
-          <Icon name="phone" size={18} />
-          {text.callPhone}
-        </a>
+        {contact.phone && (
+          <a href={contact.phoneHref} class="btn btn-outline">
+            <Icon name="phone" size={18} />
+            {text.callPhone}
+          </a>
+        )}
       </div>
     </div>
   </div>

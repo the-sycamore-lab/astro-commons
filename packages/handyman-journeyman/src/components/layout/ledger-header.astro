@@ -2,7 +2,8 @@
 /**
  * Header variant: the top of a work order. Business name and phone number on
  * the first line, the pages as boxed cells across the second. Pick it when the
- * phone is how most jobs come in.
+ * phone is how most jobs come in. Without contact.phone the number and its
+ * button are left out.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -31,22 +32,26 @@ const callLabel = text.callPhone;
   <div class="wrap flex items-center justify-between gap-4 py-3">
     <Logo />
     <div class="flex items-center gap-1 sm:gap-3">
-      <a
-        href={contact.phoneHref}
-        class="hidden flex-col border-l border-base-content/20 pl-4 leading-tight sm:flex"
-      >
-        <span class="field-label">{text.header.callOrText}</span>
-        <span class="font-mono text-lg font-semibold">{contact.phone}</span>
-      </a>
+      {contact.phone && (
+        <a
+          href={contact.phoneHref}
+          class="hidden flex-col border-l border-base-content/20 pl-4 leading-tight sm:flex"
+        >
+          <span class="field-label">{text.header.callOrText}</span>
+          <span class="font-mono text-lg font-semibold">{contact.phone}</span>
+        </a>
+      )}
       <LanguageSwitcher class="hidden lg:block" />
       <ThemeToggle />
-      <a
-        href={contact.phoneHref}
-        class="btn btn-square btn-primary sm:hidden"
-        aria-label={callLabel}
-      >
-        <Icon name="phone" size={20} />
-      </a>
+      {contact.phone && (
+        <a
+          href={contact.phoneHref}
+          class="btn btn-square btn-primary sm:hidden"
+          aria-label={callLabel}
+        >
+          <Icon name="phone" size={20} />
+        </a>
+      )}
       <MobileNav cells />
     </div>
   </div>

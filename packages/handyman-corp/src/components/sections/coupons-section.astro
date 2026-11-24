@@ -1,5 +1,8 @@
 ---
-/** Printable coupons from src/content/specials.yaml. Dashed border = cut-out coupon. */
+/**
+ * Printable coupons from src/content/specials.yaml. Dashed border = cut-out
+ * coupon. Each has a "claim by phone" button when contact.phone is set.
+ */
 import {
   getLocalizedCollection,
   getLocalizedEntry,
@@ -56,12 +59,14 @@ const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
           {special.expiry && (
             <p class="mt-4 text-xs text-base-content/60">{special.expiry}</p>
           )}
-          <a
-            href={company.contact.phoneHref}
-            class="btn mt-4 btn-primary btn-sm"
-          >
-            {text.specials.claim}
-          </a>
+          {company.contact.phone && (
+            <a
+              href={company.contact.phoneHref}
+              class="btn mt-4 btn-primary btn-sm"
+            >
+              {text.specials.claim}
+            </a>
+          )}
         </li>
       ))}
     </ul>

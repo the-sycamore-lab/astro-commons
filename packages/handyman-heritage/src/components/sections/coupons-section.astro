@@ -1,7 +1,8 @@
 ---
 /**
  * Specials from src/content/specials.yaml as tickets with a torn stub, the
- * kind kept in a kitchen drawer. Renders nothing when there are no specials.
+ * kind kept in a kitchen drawer, each with a button that calls the shop when
+ * contact.phone is set. Renders nothing when there are no specials.
  */
 import {
   getLocalizedCollection,
@@ -72,12 +73,14 @@ const hasSpecials = specials.length > 0;
               <p class="font-display text-3xl leading-none font-bold text-primary sm:text-4xl">
                 {special.amount}
               </p>
-              <a
-                href={company.contact.phoneHref}
-                class="btn btn-primary btn-xs sm:btn-sm"
-              >
-                {text.specials.claim}
-              </a>
+              {company.contact.phone && (
+                <a
+                  href={company.contact.phoneHref}
+                  class="btn btn-primary btn-xs sm:btn-sm"
+                >
+                  {text.specials.claim}
+                </a>
+              )}
             </div>
           </li>
         ))}
