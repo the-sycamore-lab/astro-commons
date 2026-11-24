@@ -1,6 +1,6 @@
 {
   "name": "@sycamore-lab/create-astro-template",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Create a client project from one of the Sycamore Lab themes, copied from the repository at run time: npm init @sycamore-lab/astro-template.",
   "repository": {
     "type": "git",
