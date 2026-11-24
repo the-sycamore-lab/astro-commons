@@ -4,8 +4,14 @@
  * three-step form beside a dark panel with the dispatch number and every
  * other way to reach dispatch that company.yaml contact sets (text, WhatsApp,
  * Messenger, Instagram, other platforms, email). Book buttons link here when company.yaml has no booking.url.
+ * The form and its heading go when the form has nowhere to send (no Web3Forms
+ * key and no contact.email); the number and its wording go without
+ * contact.phone, and the panel with them when no other channel is set.
+ * Renders nothing when neither the form nor the panel remains.
  */
+import { listContactLinks } from "@sycamore-lab/astro-business-schemas/server";
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
 
 import {
   collectionIds,
@@ -30,31 +36,52 @@ const { data: company } = await getLocalizedEntry(
 );
 const { contact } = company;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
+const hasForm = Boolean(getFormAction(contact.email));
+const hasOtherChannels = listContactLinks(contact).some(
+  (link) => link.channel !== "call",
+);
+const showPanel = Boolean(contact.phone) || hasOtherChannels;
+const showSection = hasForm || showPanel;
+const columns = hasForm && showPanel && "lg:grid-cols-[1.6fr_1fr]";
 ---
 
-<section class="section" id="book">
-  <div class="wrap">
-    <SectionHeading title={title} intro={intro} />
-    <div class="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
-      <div class="rounded-box border border-base-300 bg-base-100 p-5 sm:p-8">
-        <BookingForm id="book-form" />
+{showSection && (
+  <section class="section" id="book">
+    <div class="wrap">
+      {hasForm && <SectionHeading title={title} intro={intro} />}
+      <div class:list={["grid gap-8 lg:gap-12", columns]}>
+        {hasForm && (
+          <div class="rounded-box border border-base-300 bg-base-100 p-5 sm:p-8">
+            <BookingForm id="book-form" />
+          </div>
+        )}
+        {showPanel && (
+          <aside
+            data-theme="dark"
+            class="self-start rounded-box bg-neutral p-6 text-neutral-content sm:p-8 lg:sticky lg:top-6"
+          >
+            <DispatchStatus class="text-sm" />
+            {contact.phone && (
+              <>
+                <h3 class="mt-5 font-display text-3xl">
+                  {text.booking.phoneTitle}
+                </h3>
+                <p class="mt-2 opacity-85">{text.booking.phoneBody}</p>
+                <a
+                  href={contact.phoneHref}
+                  class="mt-4 block font-figure text-5xl text-primary hover:underline"
+                >
+                  {contact.phone}
+                </a>
+                {emergency && (
+                  <p class="mt-2 text-sm opacity-80">{emergency.note}</p>
+                )}
+              </>
+            )}
+            <ContactLinks exclude={["call"]} small class="mt-5" />
+          </aside>
+        )}
       </div>
-      <aside
-        data-theme="dark"
-        class="self-start rounded-box bg-neutral p-6 text-neutral-content sm:p-8 lg:sticky lg:top-6"
-      >
-        <DispatchStatus class="text-sm" />
-        <h3 class="mt-5 font-display text-3xl">{text.booking.phoneTitle}</h3>
-        <p class="mt-2 opacity-85">{text.booking.phoneBody}</p>
-        <a
-          href={contact.phoneHref}
-          class="mt-4 block font-figure text-5xl text-primary hover:underline"
-        >
-          {contact.phone}
-        </a>
-        {emergency && <p class="mt-2 text-sm opacity-80">{emergency.note}</p>}
-        <ContactLinks exclude={["call"]} small class="mt-5" />
-      </aside>
     </div>
-  </div>
-</section>
+  </section>
+)}

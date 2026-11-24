@@ -2,6 +2,7 @@
 /**
  * "Text me" link to contact.sms in company.yaml, the theme's main call to
  * action. Renders nothing without contact.sms, so pair it with a CallButton.
+ * Its accessible name adds the phone number when contact.phone is set.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -27,10 +28,11 @@ const {
   singletonEntryIds.company,
 );
 const href = contact.sms;
+const ariaLabel = contact.phone ? text.textPhone : undefined;
 ---
 
 {href && (
-  <a href={href} class:list={["btn", className]} aria-label={text.textPhone}>
+  <a href={href} class:list={["btn", className]} aria-label={ariaLabel}>
     <Icon name="message" size={18} />
     <span>{label}</span>
   </a>

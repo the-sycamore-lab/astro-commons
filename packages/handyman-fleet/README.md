@@ -161,7 +161,7 @@ On top of the usual company, services, areas, reviews, FAQs, team and specials, 
 
 - `company.yaml` `ratings`: `{ platform, score, count, url }` per review platform, the one to lead with first. The lead rating also feeds the hero, the reviews sections and the `AggregateRating` structured data.
 - `company.yaml` `credentials`: `license`, `insured`, `bonded` and `certifications`; with `founded`, `affiliations` and `guarantees`, the stats sections' credentials board.
-- `company.yaml` `contact`: `sms`, `whatsapp` (digits), `messenger` (Facebook page), `instagram` (handle) and `messaging` (`{ label, url }`, e.g. Telegram), each one a `ContactLinks` button.
+- `company.yaml` `contact`: `sms`, `whatsapp` (digits), `messenger` (Facebook page), `instagram` (handle) and `messaging` (`{ label, url }`, e.g. Telegram), each one a `ContactLinks` button. `phone` (with its `phoneHref`) and `email` are optional too: without a phone the dispatch number, call buttons and wording about calling go; without an email the email links go, and the booking form with them unless `WEB3_FORMS_KEY` is set.
 - `company.yaml` `dispatch`: `enabled`, `techsOnRoad`, `averageArrival`, `jobsThisYear` and the arrival `windows` the booking form offers (`{ label, time }`; morning, afternoon and evening without them).
 - `company.yaml` `commercial`: `enabled`, `headline`, `body`, `sectors`, `points` (`{ title, body }`) and an optional `phone` / `phoneHref` for the commercial desk.
 - `company.yaml` `financing.terms`: `{ term, rate, note }` rows for the financing table.
@@ -180,7 +180,7 @@ The booking form emails the business through Web3Forms. Get an access key on [we
 WEB3_FORMS_KEY=your-access-key
 ```
 
-After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead.
+After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead, addressed to `contact.email`; with neither a key nor an email, the form is left out.
 
 ## Languages
 

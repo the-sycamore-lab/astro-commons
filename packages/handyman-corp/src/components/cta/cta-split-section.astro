@@ -1,5 +1,8 @@
 ---
-/** CTA variant: two panels, "it's urgent" (call) vs "it can wait" (book, text or message). */
+/**
+ * CTA variant: two panels, "it's urgent" (call) vs "it can wait" (book, text
+ * or message). Without contact.phone the urgent panel goes.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -20,17 +23,21 @@ const text = await getText(locale);
 const emergencyNote = company.emergency?.note
   ? ` ${company.emergency.note}`
   : undefined;
+const hasPhone = Boolean(company.contact.phone);
+const columnsClass = hasPhone ? "md:grid-cols-2" : "";
 ---
 
-<section class="grid md:grid-cols-2">
-  <div class="bg-accent px-6 py-12 text-accent-content sm:px-12">
-    <h2 class="font-display text-4xl">{text.cta.split.emergencyTitle}</h2>
-    <p class="mt-3 max-w-md text-lg opacity-90">
-      {text.cta.split.emergencyBody}
-      {emergencyNote}
-    </p>
-    <CallButton class="mt-6 border-0 bg-base-100 text-base-content btn-lg" />
-  </div>
+<section class:list={["grid", columnsClass]}>
+  {hasPhone && (
+    <div class="bg-accent px-6 py-12 text-accent-content sm:px-12">
+      <h2 class="font-display text-4xl">{text.cta.split.emergencyTitle}</h2>
+      <p class="mt-3 max-w-md text-lg opacity-90">
+        {text.cta.split.emergencyBody}
+        {emergencyNote}
+      </p>
+      <CallButton class="mt-6 border-0 bg-base-100 text-base-content btn-lg" />
+    </div>
+  )}
   <div class="bg-primary px-6 py-12 text-primary-content sm:px-12">
     <h2 class="font-display text-4xl">{text.cta.split.waitTitle}</h2>
     <p class="mt-3 max-w-md text-lg opacity-90">{text.cta.split.bookBody}</p>

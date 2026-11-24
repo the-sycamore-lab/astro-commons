@@ -1,5 +1,5 @@
 ---
-/** Footer variant: one ruled row of logo, phone, office and nav, then the legal line. For sites with a long last section. */
+/** Footer variant: one ruled row of logo, phone (when contact.phone is set), office and nav, then the legal line. For sites with a long last section. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -26,23 +26,29 @@ const license = company.credentials?.license;
 const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
 const year = new Date().getFullYear();
 const legalName = company.legalName ?? company.name;
+const hasPhone = Boolean(company.contact.phone);
+const columns = hasPhone
+  ? "lg:grid-cols-[auto_auto_1fr_1.4fr]"
+  : "lg:grid-cols-[auto_1fr_1.4fr]";
 ---
 
 <footer class="border-t border-base-300 bg-base-200">
   <div class="wrap py-8">
-    <div class="board bg-base-100 sm:grid-cols-2 lg:grid-cols-[auto_auto_1fr_1.4fr]">
+    <div class:list={["board bg-base-100 sm:grid-cols-2", columns]}>
       <div class="p-5">
         <Logo />
       </div>
-      <div class="p-5">
-        <p class="font-label text-sm opacity-70">{text.footer.getInTouch}</p>
-        <a
-          href={company.contact.phoneHref}
-          class="font-figure text-3xl hover:text-secondary"
-        >
-          {company.contact.phone}
-        </a>
-      </div>
+      {hasPhone && (
+        <div class="p-5">
+          <p class="font-label text-sm opacity-70">{text.footer.getInTouch}</p>
+          <a
+            href={company.contact.phoneHref}
+            class="font-figure text-3xl hover:text-secondary"
+          >
+            {company.contact.phone}
+          </a>
+        </div>
+      )}
       <div class="p-5 text-sm">
         <p class="font-label opacity-70">{text.footer.office}</p>
         {office && <p>{office}</p>}

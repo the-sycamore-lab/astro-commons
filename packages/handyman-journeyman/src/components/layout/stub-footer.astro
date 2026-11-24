@@ -2,7 +2,8 @@
 /**
  * Footer variant: the customer's copy of the ticket. A perforated edge, then
  * the business's details in the boxed cells of a form: who, phone, hours,
- * the work and the area, credentials. Cells with nothing to show are left out.
+ * the work and the area, credentials. Cells with nothing to show are left out,
+ * and the phone cell shows whichever of phone, text and email contact sets.
  */
 import {
   destructureLocalizedId,
@@ -63,8 +64,10 @@ const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;
 const hasHours = hours.length > 0;
 const hasAreas = areas.length > 0;
-const emailHref = `mailto:${company.contact.email}`;
-const sms = company.contact.sms;
+const { phone, phoneHref, email, sms } = company.contact;
+const emailHref = email && `mailto:${email}`;
+const hasReach = Boolean(phone || sms || email);
+const reachTitle = phone || sms ? text.header.callOrText : text.contact.email;
 const year = new Date().getFullYear();
 const legalName = company.legalName ?? company.name;
 ---
@@ -97,26 +100,35 @@ const legalName = company.legalName ?? company.name;
           </ul>
         )}
       </div>
-      <div class="bg-base-200 p-5">
-        <h2 class="field-label">{text.header.callOrText}</h2>
-        <a
-          href={company.contact.phoneHref}
-          class="mt-2 block font-mono text-xl font-semibold text-primary hover:underline"
-        >
-          {company.contact.phone}
-        </a>
-        {sms && (
-          <a href={sms} class="mt-1 block text-sm underline underline-offset-4">
-            {text.contact.sendText}
-          </a>
-        )}
-        <a
-          href={emailHref}
-          class="mt-3 block text-sm break-all underline underline-offset-4"
-        >
-          {company.contact.email}
-        </a>
-      </div>
+      {hasReach && (
+        <div class="bg-base-200 p-5">
+          <h2 class="field-label">{reachTitle}</h2>
+          {phone && (
+            <a
+              href={phoneHref}
+              class="mt-2 block font-mono text-xl font-semibold text-primary hover:underline"
+            >
+              {phone}
+            </a>
+          )}
+          {sms && (
+            <a
+              href={sms}
+              class="mt-1 block text-sm underline underline-offset-4"
+            >
+              {text.contact.sendText}
+            </a>
+          )}
+          {emailHref && (
+            <a
+              href={emailHref}
+              class="mt-3 block text-sm break-all underline underline-offset-4"
+            >
+              {email}
+            </a>
+          )}
+        </div>
+      )}
       {hasHours && (
         <div class="bg-base-200 p-5">
           <h2 class="field-label">{text.contact.hours}</h2>

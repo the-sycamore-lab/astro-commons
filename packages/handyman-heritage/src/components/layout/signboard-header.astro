@@ -1,7 +1,7 @@
 ---
 /**
  * Header variant: a painted sign board. A thin strip with the founding year
- * and the phone, then the seal and name centered, then the nav between double
+ * and the phone (when contact.phone is set), then the seal and name centered, then the nav between double
  * rules. For firms whose name is the selling point.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -30,15 +30,17 @@ const { contact, tagline } = company;
     <div class="wrap flex items-center justify-between gap-4 py-1.5 text-sm">
       <p class="text-base smallcaps">{text.header.since}</p>
       <div class="flex items-center gap-1">
-        <a
-          href={contact.phoneHref}
-          class="hidden items-center gap-2 px-2 font-semibold hover:underline sm:flex"
-        >
-          <span class="text-base smallcaps opacity-80">
-            {text.header.callUs}
-          </span>
-          {contact.phone}
-        </a>
+        {contact.phone && (
+          <a
+            href={contact.phoneHref}
+            class="hidden items-center gap-2 px-2 font-semibold hover:underline sm:flex"
+          >
+            <span class="text-base smallcaps opacity-80">
+              {text.header.callUs}
+            </span>
+            {contact.phone}
+          </a>
+        )}
         <LanguageSwitcher />
         <ThemeToggle class="text-current btn-sm" />
       </div>
@@ -52,13 +54,15 @@ const { contact, tagline } = company;
       </p>
     )}
     <div class="flex items-center gap-1 lg:hidden">
-      <a
-        href={contact.phoneHref}
-        class="btn btn-square btn-primary"
-        aria-label={text.callPhone}
-      >
-        <Icon name="phone" size={20} />
-      </a>
+      {contact.phone && (
+        <a
+          href={contact.phoneHref}
+          class="btn btn-square btn-primary"
+          aria-label={text.callPhone}
+        >
+          <Icon name="phone" size={20} />
+        </a>
+      )}
       <MobileNav />
     </div>
   </div>

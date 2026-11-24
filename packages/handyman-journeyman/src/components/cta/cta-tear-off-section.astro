@@ -3,7 +3,8 @@
  * Call-to-action variant: the flyer on the hardware-store corkboard, with
  * tear-off tabs of the phone number along its bottom edge (one already taken).
  * The other ways to reach the business sit under the number as small buttons.
- * Pick it for a friendly, neighborhood close.
+ * Pick it for a friendly, neighborhood close. Without contact.phone the number
+ * and the tabs go, and the flyer keeps the buttons.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -42,36 +43,40 @@ const tabs = Array.from({ length: 8 }, (_, index) => ({
         <p class="mx-auto mt-4 max-w-lg text-lg text-base-content/80">
           {intro}
         </p>
-        <a
-          href={contact.phoneHref}
-          class="mt-6 inline-block font-mono text-3xl font-semibold text-primary underline decoration-2 underline-offset-8 sm:text-4xl"
-        >
-          {contact.phone}
-        </a>
+        {contact.phone && (
+          <a
+            href={contact.phoneHref}
+            class="mt-6 inline-block font-mono text-3xl font-semibold text-primary underline decoration-2 underline-offset-8 sm:text-4xl"
+          >
+            {contact.phone}
+          </a>
+        )}
         <ContactLinks exclude={["call"]} small class="mt-8 justify-center" />
       </div>
-      <a
-        href={contact.phoneHref}
-        aria-label={text.callPhone}
-        class="flex border-t-2 border-dashed border-base-content/40"
-      >
-        {tabs.map((tab) => (
-          <span
-            class:list={[
-              "flex h-36 flex-1 items-center justify-center border-r-2 border-dashed border-base-content/40 last:border-r-0",
-              tab.wideOnly && "max-sm:hidden",
-              tab.taken && "bg-base-200",
-            ]}
-            aria-hidden="true"
-          >
-            {!tab.taken && (
-              <span class="rotate-180 font-mono text-xs whitespace-nowrap [writing-mode:vertical-rl]">
-                {text.cta.tearOff.tab}
-              </span>
-            )}
-          </span>
-        ))}
-      </a>
+      {contact.phone && (
+        <a
+          href={contact.phoneHref}
+          aria-label={text.callPhone}
+          class="flex border-t-2 border-dashed border-base-content/40"
+        >
+          {tabs.map((tab) => (
+            <span
+              class:list={[
+                "flex h-36 flex-1 items-center justify-center border-r-2 border-dashed border-base-content/40 last:border-r-0",
+                tab.wideOnly && "max-sm:hidden",
+                tab.taken && "bg-base-200",
+              ]}
+              aria-hidden="true"
+            >
+              {!tab.taken && (
+                <span class="rotate-180 font-mono text-xs whitespace-nowrap [writing-mode:vertical-rl]">
+                  {text.cta.tearOff.tab}
+                </span>
+              )}
+            </span>
+          ))}
+        </a>
+      )}
     </div>
   </div>
 </section>

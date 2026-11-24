@@ -4,7 +4,8 @@
  * and timeline (each only when company.yaml lists choices for it) and a
  * message. The service is preselected from `?service=<id>` in the URL.
  * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails
- * the enquiry and redirects to the client's /thanks page. Falls back to mailto.
+ * the enquiry and redirects to the client's /thanks page. Falls back to a mailto
+ * to contact.email, and renders nothing when there is neither.
  */
 import {
   defaultLocale,
@@ -12,6 +13,7 @@ import {
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
 import {
+  getFormAction,
   web3FormsKey,
   Web3FormsKeyInput,
 } from "@sycamore-lab/astro-web3-forms/server";
@@ -45,9 +47,7 @@ const services = (await listServices({}, locale)).map((service) => ({
 const { budgets, timelines } = company.enquiry;
 const hasBudgets = budgets.length > 0;
 const hasTimelines = timelines.length > 0;
-const action = web3FormsKey
-  ? "https://api.web3forms.com/submit"
-  : `mailto:${company.contact.email}`;
+const action = getFormAction(company.contact.email);
 const enctype = web3FormsKey ? undefined : "text/plain";
 const subject = emailText.form.notification.subject;
 const fromName = emailText.form.notification.from;
@@ -57,119 +57,121 @@ const thanksUrl =
   new URL(getRelativeLocaleUrl(locale, "/thanks"), Astro.site).href;
 ---
 
-<form
-  id={id}
-  action={action}
-  method="post"
-  enctype={enctype}
-  class:list={["enquiry-form grid gap-4 sm:grid-cols-2", className]}
->
-  <label class="floating-label">
-    <span>{text.form.name}</span>
-    <input
-      class="input w-full input-lg"
-      name="name"
-      autocomplete="name"
-      placeholder={text.form.name}
-      required
-    />
-  </label>
-  <label class="floating-label">
-    <span>{text.form.email}</span>
-    <input
-      class="input w-full input-lg"
-      name="email"
-      type="email"
-      autocomplete="email"
-      placeholder={text.form.email}
-      required
-    />
-  </label>
-  <label class="floating-label">
-    <span>{text.form.company}</span>
-    <input
-      class="input w-full input-lg"
-      name="company"
-      autocomplete="organization"
-      placeholder={text.form.company}
-    />
-  </label>
-  <label class="floating-label">
-    <span>{text.form.website}</span>
-    <input
-      class="input w-full input-lg"
-      name="website"
-      type="url"
-      inputmode="url"
-      autocomplete="url"
-      placeholder={text.form.website}
-    />
-  </label>
-  <label class="floating-label sm:col-span-2">
-    <span>{text.form.service}</span>
-    <select class="select w-full select-lg" name="service" required>
-      <option value="" disabled selected></option>
-      {services.map((service) => (
-        <option value={service.id}>{service.title}</option>
-      ))}
-      <option value="not-sure">{text.form.notSure}</option>
-    </select>
-  </label>
-  {hasBudgets && (
+{action && (
+  <form
+    id={id}
+    action={action}
+    method="post"
+    enctype={enctype}
+    class:list={["enquiry-form grid gap-4 sm:grid-cols-2", className]}
+  >
     <label class="floating-label">
-      <span>{text.form.budget}</span>
-      <select class="select w-full select-lg" name="budget">
+      <span>{text.form.name}</span>
+      <input
+        class="input w-full input-lg"
+        name="name"
+        autocomplete="name"
+        placeholder={text.form.name}
+        required
+      />
+    </label>
+    <label class="floating-label">
+      <span>{text.form.email}</span>
+      <input
+        class="input w-full input-lg"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder={text.form.email}
+        required
+      />
+    </label>
+    <label class="floating-label">
+      <span>{text.form.company}</span>
+      <input
+        class="input w-full input-lg"
+        name="company"
+        autocomplete="organization"
+        placeholder={text.form.company}
+      />
+    </label>
+    <label class="floating-label">
+      <span>{text.form.website}</span>
+      <input
+        class="input w-full input-lg"
+        name="website"
+        type="url"
+        inputmode="url"
+        autocomplete="url"
+        placeholder={text.form.website}
+      />
+    </label>
+    <label class="floating-label sm:col-span-2">
+      <span>{text.form.service}</span>
+      <select class="select w-full select-lg" name="service" required>
         <option value="" disabled selected></option>
-        {budgets.map((budget) => (
-          <option>{budget}</option>
+        {services.map((service) => (
+          <option value={service.id}>{service.title}</option>
         ))}
+        <option value="not-sure">{text.form.notSure}</option>
       </select>
     </label>
-  )}
-  {hasTimelines && (
-    <label class="floating-label">
-      <span>{text.form.timeline}</span>
-      <select class="select w-full select-lg" name="timeline">
-        <option value="" disabled selected></option>
-        {timelines.map((timeline) => (
-          <option>{timeline}</option>
-        ))}
-      </select>
+    {hasBudgets && (
+      <label class="floating-label">
+        <span>{text.form.budget}</span>
+        <select class="select w-full select-lg" name="budget">
+          <option value="" disabled selected></option>
+          {budgets.map((budget) => (
+            <option>{budget}</option>
+          ))}
+        </select>
+      </label>
+    )}
+    {hasTimelines && (
+      <label class="floating-label">
+        <span>{text.form.timeline}</span>
+        <select class="select w-full select-lg" name="timeline">
+          <option value="" disabled selected></option>
+          {timelines.map((timeline) => (
+            <option>{timeline}</option>
+          ))}
+        </select>
+      </label>
+    )}
+    <label class="floating-label sm:col-span-2">
+      <span>{text.form.message}</span>
+      <textarea
+        class="textarea w-full textarea-lg"
+        name="message"
+        rows="6"
+        placeholder={text.form.message}
+        required
+      ></textarea>
     </label>
-  )}
-  <label class="floating-label sm:col-span-2">
-    <span>{text.form.message}</span>
-    <textarea
-      class="textarea w-full textarea-lg"
-      name="message"
-      rows="6"
-      placeholder={text.form.message}
-      required
-    ></textarea>
-  </label>
-  {web3FormsKey && (
-    <>
-      <Web3FormsKeyInput />
-      <input type="hidden" name="subject" value={subject} />
-      <input type="hidden" name="from_name" value={fromName} />
-      {thanksUrl && <input type="hidden" name="redirect" value={thanksUrl} />}
-    </>
-  )}
-  <input
-    type="checkbox"
-    name="botcheck"
-    class="hidden"
-    tabindex="-1"
-    autocomplete="off"
-    aria-hidden="true"
-  />
-  <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-    <p class="max-w-md text-sm text-base-content/60">{text.form.reply}</p>
-    <button class="btn btn-lg btn-primary" type="submit">
-      {text.form.submit}
-    </button>
-  </div>
-</form>
+    {web3FormsKey && (
+      <>
+        <Web3FormsKeyInput />
+        <input type="hidden" name="subject" value={subject} />
+        <input type="hidden" name="from_name" value={fromName} />
+        {thanksUrl && <input type="hidden" name="redirect" value={thanksUrl} />}
+      </>
+    )}
+    <input
+      type="checkbox"
+      name="botcheck"
+      class="hidden"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+    <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-md text-sm text-base-content/60">{text.form.reply}</p>
+      <button class="btn btn-lg btn-primary" type="submit">
+        {text.form.submit}
+      </button>
+    </div>
+  </form>
+)}
 
 <script>
   // Preselect the service from the query string, e.g. /contact?service=seo#enquiry

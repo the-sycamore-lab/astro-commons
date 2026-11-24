@@ -2,7 +2,8 @@
 /**
  * Call-to-action variant: a band with the phone number stamped big across it,
  * and every other way to reach the business beside it (text, messaging apps,
- * email, booking). Pick it to close a page on the phone.
+ * email, booking). Pick it to close a page on the phone. Without contact.phone
+ * the stamp is left out.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -38,14 +39,16 @@ const {
         <BookButton class="btn-ghost underline underline-offset-4" />
       </div>
     </div>
-    <a
-      href={contact.phoneHref}
-      class="group -rotate-3 justify-self-start border-[3px] border-primary px-5 py-4 text-primary outline-2 outline-offset-4 outline-primary hover:bg-base-100 lg:justify-self-end"
-    >
-      <span class="block font-mono text-sm">{text.header.callOrText}</span>
-      <span class="block font-mono text-3xl font-semibold tracking-tight whitespace-nowrap sm:text-5xl">
-        {contact.phone}
-      </span>
-    </a>
+    {contact.phone && (
+      <a
+        href={contact.phoneHref}
+        class="group -rotate-3 justify-self-start border-[3px] border-primary px-5 py-4 text-primary outline-2 outline-offset-4 outline-primary hover:bg-base-100 lg:justify-self-end"
+      >
+        <span class="block font-mono text-sm">{text.header.callOrText}</span>
+        <span class="block font-mono text-3xl font-semibold tracking-tight whitespace-nowrap sm:text-5xl">
+          {contact.phone}
+        </span>
+      </a>
+    )}
   </div>
 </section>

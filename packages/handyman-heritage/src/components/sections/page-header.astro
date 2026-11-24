@@ -1,5 +1,11 @@
 ---
-/** Header block for inner pages, centered like a sign: breadcrumb, H1, ornament, intro, call button. */
+/**
+ * Header block for inner pages, centered like a sign: breadcrumb, H1, ornament,
+ * intro, then a call button (when contact.phone is set) and the slot's buttons.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
 import { Breadcrumbs, CallButton, Ornament } from "../ui";
 
 interface Props {
@@ -8,6 +14,14 @@ interface Props {
   crumbs?: { label: string; href?: string }[];
 }
 const { title, intro, crumbs = [{ label: title }] } = Astro.props;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const hasActions = Boolean(contact.phone) || Astro.slots.has("default");
 ---
 
 <section class="border-b border-base-content/20 bg-base-200">
@@ -18,9 +32,11 @@ const { title, intro, crumbs = [{ label: title }] } = Astro.props;
     {intro && (
       <p class="mt-5 max-w-2xl text-lg text-base-content/80">{intro}</p>
     )}
-    <div class="mt-7 flex flex-wrap justify-center gap-3">
-      <CallButton />
-      <slot />
-    </div>
+    {hasActions && (
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <CallButton />
+        <slot />
+      </div>
+    )}
   </div>
 </section>

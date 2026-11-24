@@ -42,6 +42,8 @@ export const collections = { company };
 
 Each schema is a plain Zod schema, so you can `.extend()` it with your own fields. Their fields are in `src/`.
 
+Every field of `contactSchema` is optional, `phone` (with its `phoneHref`) and `email` included: a business sets the channels it answers on, and whatever shows an unset one should leave it out.
+
 ## Contact links
 
 `listContactLinks(contact, { whatsappText })`, from `/server`, turns a parsed `contact` into every way to reach the business that it sets, in the order call, text, WhatsApp, Messenger, Instagram, other platforms, email. Each link has a `channel`, an `href` (`tel:`, `sms:`, `https://wa.me/<digits>?text=…`, `https://m.me/<page>`, `https://ig.me/m/<handle>`, `mailto:`) and, for a platform in `contact.messaging`, its `label`. A channel whose field is unset is left out.

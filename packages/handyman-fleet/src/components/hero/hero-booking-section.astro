@@ -3,9 +3,11 @@
  * Hero variant: booking first. The headline, company description and first
  * three guarantees on the left, the compact booking form in a dark console on
  * the right. The default, for companies that want booked windows more than
- * calls; follow it with a stats section for the figures.
+ * calls; follow it with a stats section for the figures. Without a booking
+ * form (no Web3Forms key and no contact.email) the left column stands alone.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
 
 import {
   collectionIds,
@@ -36,10 +38,13 @@ const ratingText = [
   .join(" ");
 const points = (company.guarantees ?? []).slice(0, 3).map((g) => g.title);
 const hasPoints = points.length > 0;
+const showActions = Boolean(company.contact.phone) || Boolean(leadRating);
+const hasForm = Boolean(getFormAction(company.contact.email));
+const columns = hasForm && "lg:grid-cols-[1.05fr_1fr]";
 ---
 
 <section class="border-b border-base-300 bg-base-200">
-  <div class="wrap grid gap-10 py-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-16">
+  <div class:list={["wrap grid gap-10 py-10 lg:gap-14 lg:py-16", columns]}>
     <div class="flex flex-col justify-center">
       <h1 class="font-display text-[clamp(2.75rem,7vw,5.25rem)]">{title}</h1>
       <p class="mt-5 max-w-xl text-lg text-base-content/80">
@@ -59,21 +64,29 @@ const hasPoints = points.length > 0;
           ))}
         </ul>
       )}
-      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-10">
-        <CallButton class="btn-outline" />
-        {leadRating && (
-          <p class="flex flex-wrap items-center gap-2 text-sm">
-            <Stars rating={leadRating.score} />
-            {ratingText}
-          </p>
-        )}
+      {showActions && (
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-10">
+          <CallButton class="btn-outline" />
+          {leadRating && (
+            <p class="flex flex-wrap items-center gap-2 text-sm">
+              <Stars rating={leadRating.score} />
+              {ratingText}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+    {hasForm && (
+      <div
+        data-theme="dark"
+        class="rounded-box bg-neutral p-5 text-neutral-content shadow-xl sm:p-7"
+      >
+        <BookingForm
+          compact
+          id="hero-book"
+          title={text.hero.booking.formTitle}
+        />
       </div>
-    </div>
-    <div
-      data-theme="dark"
-      class="rounded-box bg-neutral p-5 text-neutral-content shadow-xl sm:p-7"
-    >
-      <BookingForm compact id="hero-book" title={text.hero.booking.formTitle} />
-    </div>
+    )}
   </div>
 </section>

@@ -54,6 +54,7 @@ const hasSigns = details.signs.length > 0;
 const hasRelated = related.length > 0;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const emergencyNote = details.emergency && emergency?.note;
+const canTextOrCall = Boolean(company.contact.sms || company.contact.phone);
 ---
 
 <div class="wrap pb-8">
@@ -91,15 +92,17 @@ const emergencyNote = details.emergency && emergency?.note;
   <div class="prose-letter mt-14 text-lg">
     <Content />
   </div>
-  <aside class="mt-14 rounded-box bg-secondary p-7 text-secondary-content sm:p-10">
-    <h2 class="font-display text-3xl">{text.services.detail.textAbout}</h2>
-    <p class="mt-3 text-lg">{text.services.detail.textAboutBody}</p>
-    {emergencyNote && <p class="mt-3 font-semibold">{emergencyNote}</p>}
-    <div class="mt-6 flex flex-wrap gap-3">
-      <TextButton />
-      <CallButton class="btn-ghost" />
-    </div>
-  </aside>
+  {canTextOrCall && (
+    <aside class="mt-14 rounded-box bg-secondary p-7 text-secondary-content sm:p-10">
+      <h2 class="font-display text-3xl">{text.services.detail.textAbout}</h2>
+      <p class="mt-3 text-lg">{text.services.detail.textAboutBody}</p>
+      {emergencyNote && <p class="mt-3 font-semibold">{emergencyNote}</p>}
+      <div class="mt-6 flex flex-wrap gap-3">
+        <TextButton />
+        <CallButton class="btn-ghost" />
+      </div>
+    </aside>
+  )}
   {hasRelated && (
     <section class="mt-14">
       <h2 class="font-display text-2xl">{text.services.detail.related}</h2>

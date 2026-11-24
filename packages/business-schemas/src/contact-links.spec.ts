@@ -16,6 +16,14 @@ describe("listContactLinks", () => {
     expect(links[1]?.href).toBe("mailto:hi@example.com");
   });
 
+  it("leaves out call and email when they are unset", () => {
+    const contact = contactSchema.parse({ whatsapp: "16145550142" });
+    expect(listContactLinks(contact).map((link) => link.channel)).toEqual([
+      "whatsapp",
+    ]);
+    expect(listContactLinks(contactSchema.parse({}))).toEqual([]);
+  });
+
   it("builds every channel that is set, in order", () => {
     const contact = contactSchema.parse({
       ...base,

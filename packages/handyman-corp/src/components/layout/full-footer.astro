@@ -1,7 +1,8 @@
 ---
 /**
  * Footer variant: four columns (company, services, areas, contact) + legal row.
- * Matches the dense footers on every researched site.
+ * Matches the dense footers on every researched site. The contact column
+ * lists what company.yaml sets, and goes when it sets none of it.
  */
 import {
   destructureLocalizedId,
@@ -68,7 +69,10 @@ const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;
 const hasAddress = addressLines.length > 0;
 const hasHours = hours.length > 0;
-const emailHref = `mailto:${company.contact.email}`;
+const { phone, phoneHref, email } = company.contact;
+const emailHref = email && `mailto:${email}`;
+const hasContactList = Boolean(email) || hasAddress || hasHours;
+const hasContact = Boolean(phone) || hasContactList;
 const year = new Date().getFullYear();
 const legalName = company.legalName ?? company.name;
 ---
@@ -141,49 +145,57 @@ const legalName = company.legalName ?? company.name;
         </li>
       </ul>
     </div>
-    <div>
-      <h2 class="font-display text-xl">{text.footer.getInTouch}</h2>
-      <a
-        href={company.contact.phoneHref}
-        class="mt-4 block font-display text-3xl text-secondary"
-      >
-        {company.contact.phone}
-      </a>
-      <ul class="mt-4 space-y-3 text-neutral-content/80">
-        <li class="flex gap-2">
-          <Icon name="mail" size={20} class="mt-0.5 shrink-0" />
-          <a href={emailHref} class="break-all hover:underline">
-            {company.contact.email}
+    {hasContact && (
+      <div>
+        <h2 class="font-display text-xl">{text.footer.getInTouch}</h2>
+        {phone && (
+          <a
+            href={phoneHref}
+            class="mt-4 block font-display text-3xl text-secondary"
+          >
+            {phone}
           </a>
-        </li>
-        {hasAddress && (
-          <li class="flex gap-2">
-            <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
-            <span>
-              {addressLines.map((l, i) => (
-                <>
-                  {i > 0 && <br />}
-                  {l}
-                </>
-              ))}
-            </span>
-          </li>
         )}
-        {hasHours && (
-          <li class="flex gap-2">
-            <Icon name="clock" size={20} class="mt-0.5 shrink-0" />
-            <dl class="grid grid-cols-[auto_1fr] gap-x-3">
-              {hours.map((h) => (
-                <>
-                  <dt>{h.days}</dt>
-                  <dd>{h.time}</dd>
-                </>
-              ))}
-            </dl>
-          </li>
+        {hasContactList && (
+          <ul class="mt-4 space-y-3 text-neutral-content/80">
+            {emailHref && (
+              <li class="flex gap-2">
+                <Icon name="mail" size={20} class="mt-0.5 shrink-0" />
+                <a href={emailHref} class="break-all hover:underline">
+                  {email}
+                </a>
+              </li>
+            )}
+            {hasAddress && (
+              <li class="flex gap-2">
+                <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
+                <span>
+                  {addressLines.map((l, i) => (
+                    <>
+                      {i > 0 && <br />}
+                      {l}
+                    </>
+                  ))}
+                </span>
+              </li>
+            )}
+            {hasHours && (
+              <li class="flex gap-2">
+                <Icon name="clock" size={20} class="mt-0.5 shrink-0" />
+                <dl class="grid grid-cols-[auto_1fr] gap-x-3">
+                  {hours.map((h) => (
+                    <>
+                      <dt>{h.days}</dt>
+                      <dd>{h.time}</dd>
+                    </>
+                  ))}
+                </dl>
+              </li>
+            )}
+          </ul>
         )}
-      </ul>
-    </div>
+      </div>
+    )}
   </div>
   <div class="border-t border-neutral-content/15">
     <div class="wrap flex flex-col gap-2 py-5 text-sm text-neutral-content/60 sm:flex-row sm:justify-between">

@@ -1,7 +1,7 @@
 ---
 /**
  * Footer variant: a centered colophon, like the last page of a printed
- * catalog. Seal, name, address and phone, the nav in one line, the legal line.
+ * catalog. Seal, name, address and phone (when contact.phone is set), the nav in one line, the legal line.
  * For smaller sites with few pages.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -41,12 +41,14 @@ const copyrightName = legalName.endsWith(".") ? legalName : `${legalName}.`;
     <p class="mt-1 font-display text-lg text-base-content/80 italic">
       {text.footer.motto}
     </p>
-    <a
-      href={company.contact.phoneHref}
-      class="mt-5 font-display text-3xl font-bold text-primary hover:underline"
-    >
-      {company.contact.phone}
-    </a>
+    {company.contact.phone && (
+      <a
+        href={company.contact.phoneHref}
+        class="mt-5 font-display text-3xl font-bold text-primary hover:underline"
+      >
+        {company.contact.phone}
+      </a>
+    )}
     {address && <p class="mt-2 text-base-content/80">{address}</p>}
     {license && <p class="text-sm text-base-content/70">{license}</p>}
     <nav aria-label={text.nav.footer} class="mt-8">

@@ -1,7 +1,8 @@
 ---
 /**
  * Hero variant: "Livery". The phone number is the headline, set like the
- * lettering on the side of a service van. Best when calls are the main goal.
+ * lettering on the side of a service van. Best when calls are the main goal:
+ * without contact.phone the title takes the lettering instead.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -38,6 +39,9 @@ const availability = company.emergency?.enabled
   ? text.open247
   : text.sameDayService;
 const callLabel = text.callPhone;
+const titleClass = company.contact.phone
+  ? "max-w-3xl text-xl font-medium sm:text-2xl"
+  : "max-w-4xl font-display text-5xl sm:text-7xl";
 const ratingText =
   leadRating &&
   [
@@ -50,14 +54,16 @@ const ratingText =
 
 <section class="hero-livery relative overflow-hidden bg-primary text-primary-content">
   <div class="relative z-10 wrap pt-14 pb-24 sm:pt-20 sm:pb-32">
-    <h1 class="max-w-3xl text-xl font-medium sm:text-2xl">{title}</h1>
-    <a
-      href={company.contact.phoneHref}
-      class="livery-number mt-4 block font-display whitespace-nowrap hover:text-secondary focus-visible:text-secondary"
-      aria-label={callLabel}
-    >
-      {company.contact.phone}
-    </a>
+    <h1 class={titleClass}>{title}</h1>
+    {company.contact.phone && (
+      <a
+        href={company.contact.phoneHref}
+        class="livery-number mt-4 block font-display whitespace-nowrap hover:text-secondary focus-visible:text-secondary"
+        aria-label={callLabel}
+      >
+        {company.contact.phone}
+      </a>
+    )}
     <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg">
         <li>{availability}</li>

@@ -1,5 +1,8 @@
 ---
-/** Footer variant: one band with phone, nav and legal. For smaller outfits with few pages. */
+/**
+ * Footer variant: one band with phone (when contact.phone is set), nav and
+ * legal. For smaller outfits with few pages.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -53,12 +56,14 @@ const legalName = company.legalName ?? company.name;
         ))}
       </ul>
     </nav>
-    <a
-      href={company.contact.phoneHref}
-      class="font-display text-3xl text-primary"
-    >
-      {company.contact.phone}
-    </a>
+    {company.contact.phone && (
+      <a
+        href={company.contact.phoneHref}
+        class="font-display text-3xl text-primary"
+      >
+        {company.contact.phone}
+      </a>
+    )}
   </div>
   <p class="wrap pb-6 text-sm text-base-content/60">
     © {year} {legalName}

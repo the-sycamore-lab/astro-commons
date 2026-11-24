@@ -2,7 +2,8 @@
 /**
  * The commercial service line: headline and pitch with the sectors served,
  * what an account gets as a ruled grid, and the services sold under the
- * commercial line. Renders nothing unless commercial.enabled is set in
+ * commercial line, with the commercial desk's number when commercial.phone or
+ * contact.phone is set. Renders nothing unless commercial.enabled is set in
  * company.yaml.
  */
 import {
@@ -75,14 +76,19 @@ const hasServices = services.length > 0;
             </ul>
           </>
         )}
-        <div class="mt-8 border-t border-base-300 pt-6">
-          <p class="font-label text-base-content/75">
-            {text.commercial.accounts}
-          </p>
-          <a href={phoneHref} class="font-figure text-5xl hover:text-secondary">
-            {phone}
-          </a>
-        </div>
+        {phone && (
+          <div class="mt-8 border-t border-base-300 pt-6">
+            <p class="font-label text-base-content/75">
+              {text.commercial.accounts}
+            </p>
+            <a
+              href={phoneHref}
+              class="font-figure text-5xl hover:text-secondary"
+            >
+              {phone}
+            </a>
+          </div>
+        )}
       </div>
       <div>
         {hasPoints && (

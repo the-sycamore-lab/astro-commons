@@ -82,6 +82,9 @@ The credentials and the ways to get in touch are optional too:
 
 ```yaml
 contact:
+  phone: (520) 555-0147 # the number as visitors read it
+  phoneHref: tel:+15205550147 # set it with phone
+  email: dana@danareyesplumbing.example
   sms: sms:+15205550147 # "Text me" buttons
   whatsapp: "15205550147" # digits only
   messenger: danareyesplumbing # Facebook page username
@@ -210,7 +213,7 @@ The quote form emails the business through Web3Forms. Get an access key on [web3
 WEB3_FORMS_KEY=your-access-key
 ```
 
-After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead.
+After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead. With no key and no `contact.email`, the form has nowhere to send and is left out.
 
 ## Languages
 

@@ -1,6 +1,7 @@
 ---
 /**
- * Header variant: logo, nav and a book button, with a call icon on small screens.
+ * Header variant: logo, nav and a book button, with a call icon on small screens
+ * when contact.phone is set.
  * Common on established multi-truck plumbers (e.g. Len The Plumber, Lewis MacLean).
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -35,13 +36,15 @@ const callLabel = text.callPhone;
         <LanguageSwitcher />
         <ThemeToggle />
         <BookButton class="hidden btn-secondary md:inline-flex" />
-        <a
-          href={contact.phoneHref}
-          class="btn btn-square btn-primary sm:hidden"
-          aria-label={callLabel}
-        >
-          <Icon name="phone" size={20} />
-        </a>
+        {contact.phone && (
+          <a
+            href={contact.phoneHref}
+            class="btn btn-square btn-primary sm:hidden"
+            aria-label={callLabel}
+          >
+            <Icon name="phone" size={20} />
+          </a>
+        )}
         <MobileNav />
       </div>
     </div>

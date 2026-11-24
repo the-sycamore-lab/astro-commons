@@ -2,7 +2,8 @@
 /**
  * Header variant: one sticky row with the services as a wide menu of service
  * lines, and the dispatch number set large beside the book button. For
- * companies with many services to show at a glance.
+ * companies with many services to show at a glance. Without contact.phone
+ * the dispatch status stands alone.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -42,20 +43,28 @@ const text = await getText(locale);
       <NavLinks skipServices />
     </div>
     <div class="flex items-center gap-1 sm:gap-3">
-      <a
-        href={contact.phoneHref}
-        class="hidden flex-col items-end leading-none hover:text-secondary md:flex"
-      >
-        <DispatchStatus short class="text-xs" />
-        <span class="mt-1 font-figure text-2xl">{contact.phone}</span>
-      </a>
-      <a
-        href={contact.phoneHref}
-        class="btn btn-square btn-ghost md:hidden"
-        aria-label={text.callPhone}
-      >
-        <Icon name="phone" size={20} />
-      </a>
+      {contact.phone ? (
+        <>
+          <a
+            href={contact.phoneHref}
+            class="hidden flex-col items-end leading-none hover:text-secondary md:flex"
+          >
+            <DispatchStatus short class="text-xs" />
+            <span class="mt-1 font-figure text-2xl">{contact.phone}</span>
+          </a>
+          <a
+            href={contact.phoneHref}
+            class="btn btn-square btn-ghost md:hidden"
+            aria-label={text.callPhone}
+          >
+            <Icon name="phone" size={20} />
+          </a>
+        </>
+      ) : (
+        <div class="hidden md:block">
+          <DispatchStatus short class="text-xs" />
+        </div>
+      )}
       <LanguageSwitcher />
       <ThemeToggle />
       <BookButton class="hidden btn-primary sm:inline-flex" />

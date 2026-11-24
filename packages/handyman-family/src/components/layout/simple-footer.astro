@@ -1,5 +1,5 @@
 ---
-/** Footer variant: "Simple". One centered block with the logo, links, phone and legal line, for small sites. */
+/** Footer variant: "Simple". One centered block with the logo, links, phone (when contact.phone is set) and legal line, for small sites. */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -31,12 +31,14 @@ const legalName = company.legalName ?? company.name;
 <footer class="mt-8 bg-base-200 pb-20 band-top sm:pb-0">
   <div class="wrap flex flex-col items-center gap-6 pt-16 pb-10 text-center">
     <Logo />
-    <a
-      href={company.contact.phoneHref}
-      class="font-display text-4xl text-primary"
-    >
-      {company.contact.phone}
-    </a>
+    {company.contact.phone && (
+      <a
+        href={company.contact.phoneHref}
+        class="font-display text-4xl text-primary"
+      >
+        {company.contact.phone}
+      </a>
+    )}
     <Squiggle class="text-secondary" />
     <nav aria-label={text.nav.footer}>
       <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2">

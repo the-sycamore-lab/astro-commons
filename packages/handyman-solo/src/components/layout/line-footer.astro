@@ -31,11 +31,13 @@ const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
     <Logo class="text-xl" />
     <nav aria-label={text.nav.footer}>
       <ul class="flex flex-wrap gap-x-5 gap-y-1 text-base-content/75">
-        <li>
-          <a href={company.contact.phoneHref} class="link link-hover">
-            {company.contact.phone}
-          </a>
-        </li>
+        {company.contact.phone && (
+          <li>
+            <a href={company.contact.phoneHref} class="link link-hover">
+              {company.contact.phone}
+            </a>
+          </li>
+        )}
         {license && <li>{license}</li>}
         <li>
           <a href={privacyHref} class="link link-hover">

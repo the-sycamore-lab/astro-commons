@@ -65,9 +65,9 @@ What this library adds to a usual company file, all optional:
 
 ```yaml
 contact:
-  phone: (412) 555-0187
+  phone: (412) 555-0187 # with phoneHref; leave both out to take no calls
   phoneHref: tel:+14125550187
-  email: mike@kowalskirepair.example
+  email: mike@kowalskirepair.example # the job ticket needs it or a Web3Forms key
   sms: sms:+14125550187 # each of these adds a button
   whatsapp: "14125550187"
   messenger: mike.home.repair

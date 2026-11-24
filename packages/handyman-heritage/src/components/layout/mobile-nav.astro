@@ -1,5 +1,8 @@
 ---
-/** Small-screen menu. Uses <details> so it works without JavaScript. */
+/**
+ * Small-screen menu. Uses <details> so it works without JavaScript. Ends on a
+ * call button when contact.phone is set.
+ */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
@@ -42,11 +45,13 @@ const callLabel = text.callPhone;
           </a>
         </li>
       ))}
-      <li class="py-4">
-        <a href={contact.phoneHref} class="btn w-full btn-primary">
-          <Icon name="phone" size={18} /> {callLabel}
-        </a>
-      </li>
+      {contact.phone && (
+        <li class="py-4">
+          <a href={contact.phoneHref} class="btn w-full btn-primary">
+            <Icon name="phone" size={18} /> {callLabel}
+          </a>
+        </li>
+      )}
     </ul>
   </div>
 </details>

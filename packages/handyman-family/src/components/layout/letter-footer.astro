@@ -2,7 +2,8 @@
 /**
  * Footer variant: "Letter". Ends the page like a letter: a thank-you signed
  * with the family's first names (from team.yaml), then services, areas and
- * how to reach the family, under a wavy edge. The default.
+ * how to reach the family (the phone and email contact sets), under a wavy
+ * edge. The default.
  */
 import {
   destructureLocalizedId,
@@ -60,7 +61,9 @@ const hasSocials = socials.length > 0;
 const hasAddress = addressLines.length > 0;
 const hasHours = hours.length > 0;
 const hasAreas = areas.length > 0;
-const emailHref = `mailto:${company.contact.email}`;
+const { phone, phoneHref, email } = company.contact;
+const emailHref = email && `mailto:${email}`;
+const hasReach = Boolean(phone || email);
 const year = new Date().getFullYear();
 const legalName = company.legalName ?? company.name;
 ---
@@ -76,19 +79,25 @@ const legalName = company.legalName ?? company.name;
           </p>
         )}
       </div>
-      <div class="lg:text-right">
-        <a
-          href={company.contact.phoneHref}
-          class="font-display text-4xl hover:text-accent sm:text-5xl"
-        >
-          {company.contact.phone}
-        </a>
-        <p class="mt-2 text-neutral-content/80">
-          <a href={emailHref} class="break-all hover:underline">
-            {company.contact.email}
-          </a>
-        </p>
-      </div>
+      {hasReach && (
+        <div class="lg:text-right">
+          {phone && (
+            <a
+              href={phoneHref}
+              class="font-display text-4xl hover:text-accent sm:text-5xl"
+            >
+              {phone}
+            </a>
+          )}
+          {emailHref && (
+            <p class="mt-2 text-neutral-content/80">
+              <a href={emailHref} class="break-all hover:underline">
+                {email}
+              </a>
+            </p>
+          )}
+        </div>
+      )}
     </div>
     <div class="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
       <div>

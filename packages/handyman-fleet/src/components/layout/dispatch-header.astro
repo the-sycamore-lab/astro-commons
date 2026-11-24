@@ -1,7 +1,7 @@
 ---
 /**
  * Header variant: a dark dispatch bar (live status, office hours, the phone
- * number) over the logo, nav and book button. The default: it puts the
+ * number when contact.phone is set) over the logo, nav and book button. The default: it puts the
  * company's size and availability in front of every page.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -38,13 +38,15 @@ const officeHours = firstHours && `${firstHours.days} ${firstHours.time}`;
           <span class="hidden opacity-80 lg:inline">{officeHours}</span>
         )}
         <LanguageSwitcher />
-        <a
-          href={contact.phoneHref}
-          class="flex items-center gap-2 font-figure text-xl whitespace-nowrap hover:text-primary"
-        >
-          <Icon name="phone" size={16} />
-          {contact.phone}
-        </a>
+        {contact.phone && (
+          <a
+            href={contact.phoneHref}
+            class="flex items-center gap-2 font-figure text-xl whitespace-nowrap hover:text-primary"
+          >
+            <Icon name="phone" size={16} />
+            {contact.phone}
+          </a>
+        )}
       </div>
     </div>
   </div>
