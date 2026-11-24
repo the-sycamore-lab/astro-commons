@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../.astro/collections/company.partial.schema.json
+#
+# What is true about the business in every language: names, phone numbers,
+# addresses, links. Each language's own company.yaml is laid over this file key
+# by key, so a key written in both takes the language's value.
+
+name: Dana Reyes Plumbing
+legalName: Dana Reyes Plumbing LLC
+founded: 2017
+businessType: Plumber
+logo:
+  text: Dana Reyes
+  mark: DR
+
+owner:
+  name: Dana Reyes
+  signature: Dana
+
+contact:
+  phone: (520) 555-0147
+  phoneHref: tel:+15205550147
+  sms: sms:+15205550147
+  whatsapp: "15205550147"
+  messenger: danareyesplumbing
+  instagram: danareyesplumbing
+  messaging:
+    - label: Telegram
+      url: https://t.me/danareyesplumbing
+  email: dana@danareyesplumbing.example
+  address:
+    city: Tucson
+    region: AZ
+    postalCode: "85719"
+    country: US
+  # Replace with the client's embed URL
+  mapEmbed: https://www.google.com/maps?q=Tucson,+AZ&output=embed
+
+credentials:
+  license: "AZ ROC #312845"
+  bonded: true
+
+# The first rating leads: the reviews' summary and structured data use it.
+ratings:
+  - platform: Google
+    score: 5
+    count: 214
+    url: https://g.page/
+  - platform: Yelp
+    score: 4.9
+    count: 38
+    url: https://www.yelp.com/
+  - platform: Nextdoor
+    score: 5
+    count: 27
+    url: https://nextdoor.com/
+
+affiliations:
+  - Plumbing-Heating-Cooling Contractors Association (PHCC)
+  - Southern Arizona Home Builders Association
+
+social:
+  google: https://g.page/

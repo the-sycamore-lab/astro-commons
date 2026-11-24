@@ -1,39 +1,13 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-fleet.
 
-name: Northgate Plumbing & Drain
-legalName: Northgate Plumbing & Drain LLC
 tagline: Denver’s dispatch-run plumbers for homes and businesses
 description: Licensed Denver plumbers for drains, sewer lines, water heaters and commercial service. Book an arrival window online, get a flat price before work starts.
-founded: 2004
-businessType: Plumber
 logo:
-  text: Northgate
-  mark: NG
   subtext: Plumbing & Drain
-
-contact:
-  phone: (303) 555-0164
-  phoneHref: tel:+13035550164
-  sms: sms:+13035550164
-  whatsapp: "13035550164"
-  messenger: northgateplumbing
-  instagram: northgateplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/northgateplumbing
-  email: dispatch@northgateplumbing.example
-  address:
-    street: 4850 Brighton Blvd
-    city: Denver
-    region: CO
-    postalCode: "80216"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Denver,+CO&output=embed
 
 hours:
   - days: Mon–Fri
@@ -51,35 +25,14 @@ emergency:
 credentials:
   license: "Colorado Master Plumber Lic. #MP.0412987"
   insured: Insured to $5M, commercial auto and liability
-  bonded: true
   certifications:
     - NATE-certified technicians
     - EPA Lead-Safe Certified Firm
     - ASSE 5110 backflow testers
 
-ratings:
-  - platform: Google
-    score: 4.8
-    count: 3260
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.6
-    count: 412
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 890
-    url: https://www.angi.com/
-
-stats:
-  jobsCompleted: 118,000+
-  technicians: 42
-
 dispatch:
   enabled: true
-  techsOnRoad: 38
   averageArrival: 52 min
-  jobsThisYear: "14,200"
   windows:
     - label: Early
       time: 7–9am
@@ -102,11 +55,6 @@ guarantees:
   - title: Background-checked employees
     body: Every technician is a licensed Northgate employee, drug-tested and in a marked truck.
 
-affiliations:
-  - BBB A+
-  - PHCC Colorado
-  - Denver Metro Chamber
-
 financing:
   enabled: true
   headline: Financing for big repairs
@@ -124,7 +72,6 @@ financing:
 
 membership:
   enabled: true
-  name: Northgate Priority Plan
   price: $19/mo
   perks:
     - Annual whole-home plumbing inspection
@@ -154,13 +101,3 @@ commercial:
       body: Invoices with PO numbers, photos and technician notes your accounts team can file.
     - title: Preventive maintenance
       body: Grease line jetting, backflow certification and water heater service on a calendar we keep.
-  phone: (303) 555-0177
-  phoneHref: tel:+13035550177
-
-# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
-# booking:
-#   url: https://…
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/

@@ -1,21 +1,13 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-solo.
 
-name: Dana Reyes Plumbing
-legalName: Dana Reyes Plumbing LLC
 tagline: Una plomera con licencia en Tucson que trabaja sola
 description: Dana Reyes es una plomera con licencia en Tucson que trabaja sola. Fugas, desagües, calentadores de agua, suavizadores y pruebas de contraflujo, con precios habituales por adelantado. Escríbale primero.
-founded: 2017
-businessType: Plumber
-logo:
-  text: Dana Reyes
-  mark: DR
 
 owner:
-  name: Dana Reyes
   role: Plomera con licencia, y la única aquí
   # portrait: /images/dana.jpg
   bio: Crecí en Barrio Viejo, hice mi aprendizaje con una empresa comercial del lado sur y me independicé en 2017 porque quería ser yo quien le explicara el trabajo. Lo sigo siendo. Cada llamada, presupuesto y reparación es mía.
@@ -24,30 +16,10 @@ owner:
     - Plomera oficial desde 2011
     - Probadora certificada de dispositivos de contraflujo (lista de Tucson Water)
     - Capacitación de fábrica para calentadores sin tanque Rinnai y Navien
-  signature: Dana
 
 availability:
   note: Tengo citas disponibles a unos 4 días.
   updated: 14 de nov.
-
-contact:
-  phone: (520) 555-0147
-  phoneHref: tel:+15205550147
-  sms: sms:+15205550147
-  whatsapp: "15205550147"
-  messenger: danareyesplumbing
-  instagram: danareyesplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/danareyesplumbing
-  email: dana@danareyesplumbing.example
-  address:
-    city: Tucson
-    region: AZ
-    postalCode: "85719"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Tucson,+AZ&output=embed
 
 hours:
   - days: Lun–Jue
@@ -58,31 +30,10 @@ hours:
     time: Descanso. Leo los mensajes el lunes en la mañana.
 
 credentials:
-  license: "AZ ROC #312845"
   insured: Asegurada, $1M de responsabilidad civil general
-  bonded: true
   certifications:
     - Certificada EPA Lead-Safe
     - Instaladora de gases medicinales, ASSE 6010
-
-# The first rating leads: the reviews' summary and structured data use it.
-ratings:
-  - platform: Google
-    score: 5
-    count: 214
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.9
-    count: 38
-    url: https://www.yelp.com/
-  - platform: Nextdoor
-    score: 5
-    count: 27
-    url: https://nextdoor.com/
-
-affiliations:
-  - Plumbing-Heating-Cooling Contractors Association (PHCC)
-  - Southern Arizona Home Builders Association
 
 guarantees:
   - title: Un precio fijo antes de empezar
@@ -93,6 +44,3 @@ guarantees:
     body: Lona en el piso, zapatos cubiertos y las piezas viejas se van conmigo.
   - title: Le digo cuando no me necesita
     body: Si es un arreglo de cinco minutos que puede hacer usted, se lo explico paso a paso por mensaje.
-
-social:
-  google: https://g.page/

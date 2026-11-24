@@ -1,37 +1,10 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # 关于这家公司的事实。可选字段可以删除，显示它们的内容也会随之省略。
 # 字段说明：@sycamore-lab/astro-handyman-heritage 中的 src/content/schemas.ts。
 
-name: Brandt & Daughters Plumbing
-legalName: Brandt & Daughters Plumbing, Inc.
 tagline: 为 Milwaukee 家庭提供水管与供暖服务
 description: Milwaukee 三代传承的水管工，专修老房子和新问题。漏水、下水道、热水器、锅炉和铅制入户水管，自 1962 年起由持证的 Brandt 自家员工完成。
-founded: 1962
-businessType: Plumber
-logo:
-  text: Brandt & Daughters
-  mark: B&D
-
-contact:
-  phone: (414) 555-0162
-  phoneHref: tel:+14145550162
-  sms: sms:+14145550162
-  whatsapp: "14145550162"
-  messenger: brandtanddaughters
-  instagram: brandtanddaughters
-  messaging:
-    - label: Telegram
-      url: https://t.me/
-  email: shop@brandtanddaughters.example
-  address:
-    street: 2716 S. Kinnickinnic Ave
-    city: Milwaukee
-    region: WI
-    postalCode: "53207"
-    country: US
-  # 换成客户自己的嵌入地图网址
-  mapEmbed: https://www.google.com/maps?q=Bay+View,+Milwaukee,+WI&output=embed
 
 hours:
   - days: 周一至周五
@@ -47,30 +20,11 @@ emergency:
   note: 下班以后，电话会转到我们家里。
 
 credentials:
-  license: "WI Master Plumber Lic. #MP-40517"
   insured: 已投保，200万美元一般责任险
-  bonded: true
   certifications:
     - EPA 铅安全认证
     - 威斯康星州回流防止测试员
     - 医用气体安装员（ASSE 6010）
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 612
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 138
-    url: https://www.yelp.com/
-  - platform: BBB
-    score: 4.7
-    count: 41
-    url: https://www.bbb.org/
-
-stats:
-  technicians: 9
 
 guarantees:
   - title: 施工保修两年
@@ -82,17 +36,7 @@ guarantees:
   - title: 走时和来时一样干净
     body: 先铺好防护布，旧零件全部带走，离开前把地下室打扫干净。
 
-affiliations:
-  - PHCC of Wisconsin
-  - Bay View Business Association
-  - BBB A+
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/
-
 story:
-  signedBy: Nora & Kate Brandt
   generations:
     - name: Walter Brandt
       years: 1962–1989

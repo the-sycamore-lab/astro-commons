@@ -2,7 +2,7 @@
 
 Helpers for multi-language [Astro](https://astro.build) sites, on top of [Astro's i18n routing](https://docs.astro.build/en/guides/internationalization/):
 
-- Content loaders that read one folder per locale
+- Content loaders that read one folder per locale, over content shared by every locale
 - `getEntry` and `getCollection` by locale
 - Locale-free paths and hreflang links
 - A check that every page exists in every locale
@@ -62,7 +62,37 @@ const faqs = defineCollection({
 export const collections = { services, faqs };
 ```
 
-Entry ids are `<locale>/<id>`, such as `es/drains`. Nothing falls back to another locale: an entry missing from `es/` doesn't exist in Spanish.
+Entry ids are `<locale>/<id>`, such as `es/drains`. Nothing falls back to another locale: an entry missing from `es/` doesn't exist in Spanish, unless it is shared.
+
+### Shared content
+
+Content that reads the same in every language, such as a phone number or an email address, can be written once, at the same path outside the locale folders:
+
+```
+src/content/
+  company.yaml      # phone, email, address
+  en/
+    company.yaml    # tagline, opening hours
+  es/
+    company.yaml
+```
+
+`localizedGlob` and `localizedFile` load the shared files along with each locale's:
+
+- An entry in both is merged, and read as one entry (`en/company`, `es/company`). Objects merge key by key, and the locale's value wins. A list is taken whole from the locale.
+- An entry that is only shared exists in every locale, such as `src/content/services/drains.md` as `en/drains` and `es/drains`.
+- The schema checks the merged entry, so a required field can be in either file.
+- For an entry with a body, such as Markdown, the body is the locale's; only the frontmatter is merged.
+
+For editor completion in a YAML file that holds only part of an entry, point it at the collection's partial schema, which is Astro's editor schema with no field required:
+
+```yaml
+# yaml-language-server: $schema=../../.astro/collections/company.partial.schema.json
+```
+
+The dev server reads content when it starts: restart it to see a change to a content file.
+
+The files are also kept as they were written, under ids that start with `@` (`@shared/company`, `@en/company`). `getLocalizedCollection` and `getLocalizedEntry` never return those; Astro's own `getCollection` does, unchecked by the schema.
 
 Read content with the locale in front:
 

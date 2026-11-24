@@ -8,7 +8,9 @@
  *
  * Files live in src/content/<locale>/, or under handymanJourneyman()'s `i18n.contentDir`, one
  * folder per locale in astro.config.mjs's `i18n` (en/ without it). Entry ids are
- * "<locale>/<id>", and nothing falls back to another locale.
+ * "<locale>/<id>", and nothing falls back to another locale. What every locale
+ * shares can be in a file at the same path outside the locale folders
+ * (src/content/company.yaml): each locale's entry is merged over it.
  */
 import { workSchema } from "@sycamore-lab/astro-business-schemas/content";
 import { localizedFile, localizedGlob } from "@sycamore-lab/astro-i18n/content";

@@ -1,40 +1,11 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-family.
 
-name: Hollis Family Plumbing & Repair
-legalName: Hollis Family Plumbing & Repair, LLC
 tagline: 1998 ਤੋਂ Asheville ਦੇ ਇੱਕ ਪਰਿਵਾਰ ਵੱਲੋਂ ਪਲੰਬਿੰਗ ਅਤੇ ਘਰ ਦੀਆਂ ਮੁਰੰਮਤਾਂ
 description: ਲੀਕ, ਵਾਟਰ ਹੀਟਰ, ਖੂਹ ਦੇ ਪੰਪ, ਜੰਮੀਆਂ ਪਾਈਪਾਂ ਅਤੇ ਘਰ ਦੇ ਛੋਟੇ-ਮੋਟੇ ਕੰਮ, Asheville ਅਤੇ ਨੇੜਲੇ ਸ਼ਹਿਰਾਂ ਵਿੱਚ Hollis ਪਰਿਵਾਰ ਵੱਲੋਂ।
-founded: 1998
-businessType: Plumber
-logo:
-  text: Hollis
-  mark: H
-
-contact:
-  phone: (828) 555-0163
-  phoneHref: tel:+18285550163
-  sms: sms:+18285550163
-  whatsapp: "18285550163"
-  messenger: hollisfamilyplumbing
-  instagram: hollisfamilyplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/hollisfamilyplumbing
-  email: hello@hollisfamilyplumbing.example
-  address:
-    street: 418 Haywood Rd
-    city: Asheville
-    region: NC
-    postalCode: "28806"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=West+Asheville,+NC&output=embed
-
-answeredBy: Ruth
 
 hours:
   - days: ਸੋਮ–ਸ਼ੁੱਕਰ
@@ -52,25 +23,10 @@ emergency:
 credentials:
   license: "NC ਪਲੰਬਿੰਗ ਲਾਇਸੈਂਸ #P1-30218"
   insured: ਬੀਮਾਸ਼ੁਦਾ, $1M ਦੇਣਦਾਰੀ
-  bonded: true
   certifications:
     - ਬੈਕਫ਼ਲੋ ਰੋਕਥਾਮ ਦੇ ਪ੍ਰਮਾਣਿਤ ਟੈਸਟਰ
     - EPA ਲੈੱਡ-ਸੇਫ਼ ਪ੍ਰਮਾਣਿਤ
     - Navien ਟੈਂਕਲੈੱਸ ਦੇ ਪ੍ਰਮਾਣਿਤ ਇੰਸਟਾਲਰ
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 212
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 67
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 41
-    url: https://www.angi.com/
 
 guarantees:
   - title: ਕੀਮਤ ਪਹਿਲਾਂ
@@ -81,11 +37,6 @@ guarantees:
     body: ਬੂਟ ਲਾਹ ਕੇ ਜਾਂ ਢਕ ਕੇ, ਹੇਠਾਂ ਕੱਪੜੇ ਵਿਛਾ ਕੇ, ਅਤੇ ਪੁਰਾਣੇ ਪੁਰਜ਼ੇ ਅਸੀਂ ਨਾਲ ਲੈ ਜਾਂਦੇ ਹਾਂ।
   - title: ਜਦੋਂ ਕਹਿੰਦੇ ਹਾਂ, ਉਦੋਂ ਪਹੁੰਚਦੇ ਹਾਂ
     body: ਜੇ ਸਾਨੂੰ ਦੇਰ ਹੋ ਰਹੀ ਹੋਵੇ, ਤਾਂ ਤੁਹਾਡੇ ਸੋਚਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ Ruth ਤੁਹਾਨੂੰ ਫ਼ੋਨ ਕਰ ਦਿੰਦੇ ਹਨ।
-
-affiliations:
-  - BBB A+
-  - Asheville Area Chamber
-  - Nextdoor Neighborhood Fave
 
 story:
   title: ਇੱਕ ਗੱਡੀ, ਇੱਕ ਫ਼ੋਨ, ਇੱਕ ਪਰਿਵਾਰ
@@ -137,8 +88,3 @@ pricing:
       price: $140
       note: ਪਾਈਪਾਂ ਖ਼ਾਲੀ ਕਰਨੀਆਂ, ਸਿਸਟਮ ਵਿੱਚੋਂ ਹਵਾ ਨਾਲ ਪਾਣੀ ਕੱਢਣਾ, ਅਤੇ ਟ੍ਰੈਪਾਂ ਵਿੱਚ ਐਂਟੀਫ੍ਰੀਜ਼ ਪਾਉਣਾ।
   note: ਸ਼ਨੀਵਾਰ ਨੂੰ ਕੋਈ ਓਵਰਟਾਈਮ ਨਹੀਂ, ਅਤੇ ਕਿਸੇ ਹੋਰ ਦਾ ਅੰਦਾਜ਼ਾ ਵੇਖਣ ਦੇ ਅਸੀਂ ਕਦੇ ਪੈਸੇ ਨਹੀਂ ਲੈਂਦੇ।
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/
-  nextdoor: https://nextdoor.com/

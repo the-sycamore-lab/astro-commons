@@ -1,21 +1,13 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-journeyman.
 
-name: Mike Kowalski Home Repair
-legalName: Kowalski Home Repair LLC
 tagline: Pittsburgh ਦੇ ਪੁਰਾਣੇ ਘਰਾਂ ਲਈ ਇੱਕ ਬੰਦੇ ਦੀ ਘਰੇਲੂ ਮੁਰੰਮਤ
 description: Pittsburgh ਦਾ ਹੈਂਡੀਮੈਨ, ਡ੍ਰਾਈਵਾਲ ਅਤੇ ਪਲਸਤਰ ਦੇ ਪੈਚ, ਦਰਵਾਜ਼ੇ, ਫਿਟਿੰਗਾਂ, TV ਲਗਾਉਣ ਅਤੇ ਫਰਨੀਚਰ ਜੋੜਨ ਲਈ। ਪੱਕੇ ਰੇਟ, ਈਮਾਨਦਾਰ ਘੰਟੇ ਦਾ ਰੇਟ, ਅਤੇ ਇੱਕੋ ਬੰਦਾ ਜੋ ਕੰਮ ਕਰਦਾ ਹੈ।
-founded: 2012
-businessType: HomeAndConstructionBusiness
-logo:
-  text: Kowalski Home Repair
-  mark: MK
 
 owner:
-  name: Mike Kowalski
   title: ਮਾਲਕ, ਅਤੇ ਉਹੀ ਜੋ ਕੰਮ ’ਤੇ ਆਉਂਦਾ ਹੈ
   # portrait: /images/mike.jpg
   bio: ਮੈਂ ਚੌਦਾਂ ਸਾਲ Oakland ਦੇ ਇੱਕ ਹਸਪਤਾਲ ਵਿੱਚ ਮੇਨਟੇਨੈਂਸ ਤਰਖਾਣ ਰਿਹਾ, ਫਾਇਰ ਡੋਰਾਂ ਤੋਂ ਲੈ ਕੇ ਟੂਟੀਆਂ ਤੱਕ ਸਭ ਕੁਝ ਠੀਕ ਕੀਤਾ। 2012 ਵਿੱਚ ਮੈਂ ਇੱਕ ਵੈਨ ਖ਼ਰੀਦੀ ਅਤੇ ਘਰਾਂ ਲਈ ਇਹੀ ਕੰਮ ਸ਼ੁਰੂ ਕੀਤਾ। ਮੇਰਾ ਜ਼ਿਆਦਾਤਰ ਕੰਮ ਸ਼ਹਿਰ ਦੇ ਪੁਰਾਣੇ ਘਰਾਂ ਵਿੱਚ ਹੈ, ਇਸ ਲਈ ਮੈਂ ਪਲਸਤਰ, ਬੈਠੀਆਂ ਚੁਗਾਠਾਂ ਅਤੇ ਸੌ ਸਾਲ ਪੁਰਾਣੀ ਟ੍ਰਿਮ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਜਾਣਦਾ ਹਾਂ। ਪਹਿਲੀ ਕਾਲ ਤੋਂ ਲੈ ਕੇ ਆਖ਼ਰੀ ਪੇਚ ਤੱਕ ਤੁਹਾਡੀ ਗੱਲ ਮੇਰੇ ਨਾਲ ਹੀ ਹੋਵੇਗੀ।
@@ -26,7 +18,6 @@ owner:
 
 rates:
   hourly: $85 / ਘੰਟਾ
-  minimum: $125
   tripFee: ਸ਼ਹਿਰ ਵਿੱਚ ਮੁਫ਼ਤ
   notes:
     - ਘੱਟੋ-ਘੱਟ ਚਾਰਜ ਵਿੱਚ ਪਹਿਲੇ 90 ਮਿੰਟ ਸ਼ਾਮਲ ਹਨ।
@@ -49,23 +40,6 @@ notOffered:
   - title: ਉਸੇ ਦਿਨ ਦੀਆਂ ਐਮਰਜੈਂਸੀਆਂ
     note: ਮੇਰੀ ਬੁਕਿੰਗ ਲਗਭਗ ਇੱਕ ਹਫ਼ਤਾ ਅੱਗੇ ਦੀ ਹੁੰਦੀ ਹੈ। ਪਾਈਪ ਫਟ ਜਾਵੇ ਤਾਂ ਪਹਿਲਾਂ ਪਲੰਬਰ ਨੂੰ ਬੁਲਾਓ।
 
-contact:
-  phone: (412) 555-0187
-  phoneHref: tel:+14125550187
-  sms: sms:+14125550187
-  email: mike@kowalskirepair.example
-  whatsapp: "14125550187"
-  messenger: mike.home.repair
-  instagram: mike.home.repair
-  messaging:
-    - label: Telegram
-      url: https://t.me/mike_home_repair
-  address:
-    city: Pittsburgh
-    region: PA
-    postalCode: "15201"
-    country: US
-
 hours:
   - days: ਸੋਮ–ਸ਼ੁੱਕਰ
     time: ਸਵੇਰੇ 8 – ਸ਼ਾਮ 5
@@ -75,26 +49,10 @@ hours:
     time: ਬੰਦ
 
 credentials:
-  license: "PA HIC #PA171234"
   insured: ਬੀਮਾਸ਼ੁਦਾ, $1M ਆਮ ਦੇਣਦਾਰੀ
-  bonded: true
   certifications:
     - EPA ਲੈੱਡ-ਸੇਫ਼ ਸਰਟੀਫ਼ਾਈਡ ਫ਼ਰਮ
     - ਸਰਟੀਫ਼ਾਈਡ ਏਜਿੰਗ-ਇਨ-ਪਲੇਸ ਸਪੈਸ਼ਲਿਸਟ (CAPS)
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 212
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 64
-    url: https://www.yelp.com/
-  - platform: Nextdoor
-    score: 5
-    count: 38
-    url: https://nextdoor.com/
 
 affiliations:
   - BBB ਮਾਨਤਾ ਪ੍ਰਾਪਤ ਕਾਰੋਬਾਰ
@@ -114,7 +72,3 @@ booking:
   # External scheduler (Jobber, Housecall Pro…). Set a url to show "Book online" buttons.
   # url: https://…
   leadTime: ਬੁਕਿੰਗ ਲਗਭਗ 8 ਦਿਨ ਅੱਗੇ ਦੀ
-
-social:
-  google: https://g.page/
-  nextdoor: https://nextdoor.com/

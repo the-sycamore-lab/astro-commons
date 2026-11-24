@@ -1,38 +1,11 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-corp.
 
-name: Fairwater Plumbing
-legalName: Fairwater Plumbing Co.
 tagline: 自 1987 年起服務 Columbus 的家族水電行
 description: Columbus 持照水電師傅，處理漏水、排水管堵塞、熱水器與全屋換管。事先報價、當日到府，24 小時緊急服務。
-founded: 1987
-businessType: Plumber
-logo:
-  text: Fairwater
-  mark: FW
-
-contact:
-  phone: (614) 555-0142
-  phoneHref: tel:+16145550142
-  sms: sms:+16145550142
-  email: service@fairwaterplumbing.example
-  whatsapp: "16145550142"
-  messenger: fairwaterplumbing
-  instagram: fairwaterplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/fairwaterplumbing
-  address:
-    street: 2180 Harmon Ave
-    city: Columbus
-    region: OH
-    postalCode: "43223"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Columbus,+OH&output=embed
 
 hours:
   - days: 週一至週五
@@ -50,30 +23,13 @@ emergency:
 credentials:
   license: "俄亥俄州執照 #PL.48213"
   insured: 全額投保，責任險 $2M
-  bonded: true
   certifications:
     - EPA 鉛安全認證
     - 防回流裝置認證
     - Rinnai 金牌安裝商
 
-# Scores on review platforms; the first one leads in the hero and review summaries.
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 1840
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.7
-    count: 312
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.8
-    count: 526
-    url: https://www.angi.com/
-
 stats:
   jobsCompleted: 62,000+
-  technicians: 34
 
 guarantees:
   - title: 開工前先報價
@@ -84,12 +40,6 @@ guarantees:
     body: 我們會給您兩小時的抵達時段，出發時也會先來電通知。
   - title: 居家清潔承諾
     body: 穿鞋套、鋪防護布，並把拆下的舊零件帶走。
-
-affiliations:
-  - BBB A+
-  - Angi Super Service
-  - PHCC Member
-  - Google Guaranteed
 
 financing:
   enabled: true
@@ -106,11 +56,3 @@ membership:
     - 所有維修享 85 折
     - 優先排程，免加班費
     - 免收出勤費
-
-# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
-# booking:
-#   url: https://…
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/

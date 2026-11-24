@@ -18,18 +18,25 @@ export async function describeTheme(
   const config = await readFile(path.join(demoDir, "astro.config.mjs"), "utf8");
   const defaultLocale =
     /\bdefaultLocale:\s*"([^"]+)"/u.exec(config)?.[1] ?? "en";
-  const company = parse(
-    await readFile(
-      path.join(demoDir, "src/content", defaultLocale, "company.yaml"),
-      "utf8",
-    ),
-  ) as { name: string };
+  const contentDir = path.join(demoDir, "src/content");
+  const company = {
+    ...(await readCompany(path.join(contentDir, "company.yaml"))),
+    ...(await readCompany(
+      path.join(contentDir, defaultLocale, "company.yaml"),
+    )),
+  };
   return {
     name,
     library: library.name,
     libraryVersion: library.version,
-    demo: { packageName: demoPackageName, companyName: company.name },
+    demo: { packageName: demoPackageName, companyName: company.name ?? "" },
   };
+}
+
+/** One of the demo's company.yaml files: the one every locale shares, or a locale's own, laid over it. */
+async function readCompany(file: string): Promise<{ name?: string }> {
+  const text = await readFile(file, "utf8").catch(() => "");
+  return (parse(text) as { name?: string } | null) ?? {};
 }
 
 export type ThemeTemplate = {

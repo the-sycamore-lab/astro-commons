@@ -1,38 +1,11 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-corp.
 
-name: Fairwater Plumbing
-legalName: Fairwater Plumbing Co.
 tagline: Family-run plumbers serving Columbus since 1987
 description: Licensed Columbus plumbers for leaks, drains, water heaters and repipes. Upfront pricing, same-day service and 24/7 emergency calls.
-founded: 1987
-businessType: Plumber
-logo:
-  text: Fairwater
-  mark: FW
-
-contact:
-  phone: (614) 555-0142
-  phoneHref: tel:+16145550142
-  sms: sms:+16145550142
-  email: service@fairwaterplumbing.example
-  whatsapp: "16145550142"
-  messenger: fairwaterplumbing
-  instagram: fairwaterplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/fairwaterplumbing
-  address:
-    street: 2180 Harmon Ave
-    city: Columbus
-    region: OH
-    postalCode: "43223"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Columbus,+OH&output=embed
 
 hours:
   - days: Mon–Fri
@@ -50,30 +23,13 @@ emergency:
 credentials:
   license: "OH Lic. #PL.48213"
   insured: Fully insured, $2M liability
-  bonded: true
   certifications:
     - EPA Lead-Safe Certified
     - Backflow Prevention Certified
     - Rinnai Gold Installer
 
-# Scores on review platforms; the first one leads in the hero and review summaries.
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 1840
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.7
-    count: 312
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.8
-    count: 526
-    url: https://www.angi.com/
-
 stats:
   jobsCompleted: 62,000+
-  technicians: 34
 
 guarantees:
   - title: Price before we start
@@ -84,12 +40,6 @@ guarantees:
     body: We give you a two-hour window and call when we’re on the way.
   - title: Clean-home promise
     body: Shoe covers, drop cloths, and we haul away the old parts.
-
-affiliations:
-  - BBB A+
-  - Angi Super Service
-  - PHCC Member
-  - Google Guaranteed
 
 financing:
   enabled: true
@@ -106,11 +56,3 @@ membership:
     - 15% off all repairs
     - Priority scheduling, no overtime fees
     - Waived service call fee
-
-# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
-# booking:
-#   url: https://…
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/

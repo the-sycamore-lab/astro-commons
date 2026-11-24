@@ -1,39 +1,13 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-fleet.
 
-name: Northgate Plumbing & Drain
-legalName: Northgate Plumbing & Drain LLC
 tagline: Denver 由派工中心調度的水管師傅，服務住家與商家
 description: Denver 持照水管師傅，處理排水、汙水管、熱水器與商業維修。線上預約到府時段，開工前先報一口價。
-founded: 2004
-businessType: Plumber
 logo:
-  text: Northgate
-  mark: NG
   subtext: Plumbing & Drain
-
-contact:
-  phone: (303) 555-0164
-  phoneHref: tel:+13035550164
-  sms: sms:+13035550164
-  whatsapp: "13035550164"
-  messenger: northgateplumbing
-  instagram: northgateplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/northgateplumbing
-  email: dispatch@northgateplumbing.example
-  address:
-    street: 4850 Brighton Blvd
-    city: Denver
-    region: CO
-    postalCode: "80216"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Denver,+CO&output=embed
 
 hours:
   - days: 週一至週五
@@ -51,35 +25,14 @@ emergency:
 credentials:
   license: "科羅拉多州水管技師執照（Master Plumber）#MP.0412987"
   insured: 保額 500 萬美元，含商用車險與責任險
-  bonded: true
   certifications:
     - NATE 認證技師
     - EPA 鉛安全認證企業
     - ASSE 5110 防回流檢測員
 
-ratings:
-  - platform: Google
-    score: 4.8
-    count: 3260
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.6
-    count: 412
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 890
-    url: https://www.angi.com/
-
-stats:
-  jobsCompleted: 118,000+
-  technicians: 42
-
 dispatch:
   enabled: true
-  techsOnRoad: 38
   averageArrival: 52 分鐘
-  jobsThisYear: "14,200"
   windows:
     - label: 清晨
       time: 上午 7–9 點
@@ -102,11 +55,6 @@ guarantees:
   - title: 員工皆經背景查核
     body: 每位師傅都是 Northgate 的持照正職員工，通過藥物檢測，開公司標誌的工程車。
 
-affiliations:
-  - BBB A+
-  - PHCC Colorado
-  - Denver Metro Chamber
-
 financing:
   enabled: true
   headline: 大型維修可分期付款
@@ -124,7 +72,6 @@ financing:
 
 membership:
   enabled: true
-  name: Northgate Priority Plan
   price: 每月 $19
   perks:
     - 每年一次全屋水管檢查
@@ -154,13 +101,3 @@ commercial:
       body: 發票附採購單號、照片和師傅備註，方便您的會計團隊歸檔。
     - title: 預防性保養
       body: 油脂管清洗、逆止閥認證和熱水器保養，由我們排進行事曆。
-  phone: (303) 555-0177
-  phoneHref: tel:+13035550177
-
-# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
-# booking:
-#   url: https://…
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/

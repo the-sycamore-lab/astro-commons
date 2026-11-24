@@ -1,39 +1,13 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-fleet.
 
-name: Northgate Plumbing & Drain
-legalName: Northgate Plumbing & Drain LLC
 tagline: ਘਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਲਈ Denver ਦੇ ਡਿਸਪੈਚ-ਅਧਾਰਤ ਪਲੰਬਰ
 description: ਡਰੇਨ, ਸੀਵਰ ਲਾਈਨਾਂ, ਵਾਟਰ ਹੀਟਰ ਅਤੇ ਵਪਾਰਕ ਸੇਵਾ ਲਈ Denver ਦੇ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ। ਆਨਲਾਈਨ ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ ਬੁੱਕ ਕਰੋ, ਕੰਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਪੱਕੀ ਕੀਮਤ ਲਓ।
-founded: 2004
-businessType: Plumber
 logo:
-  text: Northgate
-  mark: NG
   subtext: Plumbing & Drain
-
-contact:
-  phone: (303) 555-0164
-  phoneHref: tel:+13035550164
-  sms: sms:+13035550164
-  whatsapp: "13035550164"
-  messenger: northgateplumbing
-  instagram: northgateplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/northgateplumbing
-  email: dispatch@northgateplumbing.example
-  address:
-    street: 4850 Brighton Blvd
-    city: Denver
-    region: CO
-    postalCode: "80216"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Denver,+CO&output=embed
 
 hours:
   - days: ਸੋਮ–ਸ਼ੁੱਕਰ
@@ -51,35 +25,14 @@ emergency:
 credentials:
   license: "Colorado Master Plumber Lic. #MP.0412987"
   insured: $5M ਤੱਕ ਬੀਮਾ, ਵਪਾਰਕ ਵਾਹਨ ਅਤੇ ਦੇਣਦਾਰੀ
-  bonded: true
   certifications:
     - NATE-ਪ੍ਰਮਾਣਿਤ ਟੈਕਨੀਸ਼ੀਅਨ
     - EPA Lead-Safe ਪ੍ਰਮਾਣਿਤ ਫਰਮ
     - ASSE 5110 ਬੈਕਫਲੋ ਟੈਸਟਰ
 
-ratings:
-  - platform: Google
-    score: 4.8
-    count: 3260
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.6
-    count: 412
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 890
-    url: https://www.angi.com/
-
-stats:
-  jobsCompleted: 118,000+
-  technicians: 42
-
 dispatch:
   enabled: true
-  techsOnRoad: 38
   averageArrival: 52 ਮਿੰਟ
-  jobsThisYear: "14,200"
   windows:
     - label: ਤੜਕੇ
       time: ਸਵੇਰੇ 7–9
@@ -102,11 +55,6 @@ guarantees:
   - title: ਪਿਛੋਕੜ-ਜਾਂਚੇ ਕਰਮਚਾਰੀ
     body: ਹਰ ਟੈਕਨੀਸ਼ੀਅਨ Northgate ਦਾ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਕਰਮਚਾਰੀ ਹੈ, ਡਰੱਗ-ਟੈਸਟ ਕੀਤਾ ਹੋਇਆ ਅਤੇ ਨਿਸ਼ਾਨ ਵਾਲੇ ਟਰੱਕ ਵਿੱਚ।
 
-affiliations:
-  - BBB A+
-  - PHCC Colorado
-  - Denver Metro Chamber
-
 financing:
   enabled: true
   headline: ਵੱਡੀਆਂ ਮੁਰੰਮਤਾਂ ਲਈ ਫ਼ਾਈਨੈਂਸਿੰਗ
@@ -124,7 +72,6 @@ financing:
 
 membership:
   enabled: true
-  name: Northgate Priority Plan
   price: $19/ਮਹੀਨਾ
   perks:
     - ਪੂਰੇ ਘਰ ਦੀ ਸਾਲਾਨਾ ਪਲੰਬਿੰਗ ਜਾਂਚ
@@ -154,13 +101,3 @@ commercial:
       body: PO ਨੰਬਰਾਂ, ਫ਼ੋਟੋਆਂ ਅਤੇ ਟੈਕਨੀਸ਼ੀਅਨ ਨੋਟਸ ਵਾਲੇ ਬਿੱਲ, ਜੋ ਤੁਹਾਡੀ ਅਕਾਊਂਟਸ ਟੀਮ ਫ਼ਾਈਲ ਕਰ ਸਕੇ।
     - title: ਰੋਕਥਾਮ ਵਾਲੀ ਮੇਨਟੇਨੈਂਸ
       body: ਗ੍ਰੀਸ ਲਾਈਨ ਜੈਟਿੰਗ, ਬੈਕਫ਼ਲੋ ਸਰਟੀਫ਼ਿਕੇਸ਼ਨ ਅਤੇ ਵਾਟਰ ਹੀਟਰ ਸੇਵਾ, ਸਾਡੇ ਵੱਲੋਂ ਰੱਖੇ ਕੈਲੰਡਰ ਮੁਤਾਬਕ।
-  phone: (303) 555-0177
-  phoneHref: tel:+13035550177
-
-# External scheduler (ServiceTitan, Housecall Pro, Jobber…). Set a url to show "Book online" buttons.
-# booking:
-#   url: https://…
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/

@@ -1,21 +1,13 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-solo.
 
-name: Dana Reyes Plumbing
-legalName: Dana Reyes Plumbing LLC
 tagline: A licensed plumber in Tucson who works alone
 description: Dana Reyes is a licensed Tucson plumber who works alone. Leaks, drains, water heaters, softeners and backflow tests, with typical prices up front. Text first.
-founded: 2017
-businessType: Plumber
-logo:
-  text: Dana Reyes
-  mark: DR
 
 owner:
-  name: Dana Reyes
   role: Licensed plumber, and the only one here
   # portrait: /images/dana.jpg
   bio: I grew up in Barrio Viejo, apprenticed with a commercial outfit on the south side, and went out on my own in 2017 because I wanted to be the one who explains the job to you. I still am. Every call, quote and repair is mine.
@@ -24,30 +16,10 @@ owner:
     - Journeyman plumber since 2011
     - Certified backflow assembly tester (Tucson Water list)
     - Factory training for Rinnai and Navien tankless heaters
-  signature: Dana
 
 availability:
   note: I’m booking about 4 days out.
   updated: Nov 14
-
-contact:
-  phone: (520) 555-0147
-  phoneHref: tel:+15205550147
-  sms: sms:+15205550147
-  whatsapp: "15205550147"
-  messenger: danareyesplumbing
-  instagram: danareyesplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/danareyesplumbing
-  email: dana@danareyesplumbing.example
-  address:
-    city: Tucson
-    region: AZ
-    postalCode: "85719"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=Tucson,+AZ&output=embed
 
 hours:
   - days: Mon–Thu
@@ -58,31 +30,10 @@ hours:
     time: Off. I read texts Monday morning.
 
 credentials:
-  license: "AZ ROC #312845"
   insured: Insured, $1M general liability
-  bonded: true
   certifications:
     - EPA Lead-Safe Certified
     - Medical gas installer, ASSE 6010
-
-# The first rating leads: the reviews' summary and structured data use it.
-ratings:
-  - platform: Google
-    score: 5
-    count: 214
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.9
-    count: 38
-    url: https://www.yelp.com/
-  - platform: Nextdoor
-    score: 5
-    count: 27
-    url: https://nextdoor.com/
-
-affiliations:
-  - Plumbing-Heating-Cooling Contractors Association (PHCC)
-  - Southern Arizona Home Builders Association
 
 guarantees:
   - title: A firm price before I start
@@ -93,6 +44,3 @@ guarantees:
     body: Drop cloth down, shoes covered, old parts gone with me.
   - title: I’ll tell you when you don’t need me
     body: If it’s a five-minute fix you can do yourself, I’ll walk you through it over text.
-
-social:
-  google: https://g.page/

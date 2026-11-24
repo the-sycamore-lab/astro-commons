@@ -1,39 +1,13 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # Lo que es cierto sobre el negocio. Los campos opcionales se pueden borrar; lo
 # que los muestra se omite entonces. Documentación de los campos:
 # src/content/schemas.ts en @sycamore-lab/astro-handyman-fleet.
 
-name: Northgate Plumbing & Drain
-legalName: Northgate Plumbing & Drain LLC
 tagline: Los plomeros de Denver con despacho propio, para casas y negocios
 description: Plomeros con licencia en Denver para desagües, líneas de alcantarillado, calentadores de agua y servicio comercial. Reserve una franja de llegada en línea y reciba un precio fijo antes de empezar el trabajo.
-founded: 2004
-businessType: Plumber
 logo:
-  text: Northgate
-  mark: NG
   subtext: Plumbing & Drain
-
-contact:
-  phone: (303) 555-0164
-  phoneHref: tel:+13035550164
-  sms: sms:+13035550164
-  whatsapp: "13035550164"
-  messenger: northgateplumbing
-  instagram: northgateplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/northgateplumbing
-  email: dispatch@northgateplumbing.example
-  address:
-    street: 4850 Brighton Blvd
-    city: Denver
-    region: CO
-    postalCode: "80216"
-    country: US
-  # Sustituir por la URL de inserción del cliente
-  mapEmbed: https://www.google.com/maps?q=Denver,+CO&output=embed
 
 hours:
   - days: Lun–Vie
@@ -51,35 +25,14 @@ emergency:
 credentials:
   license: "Colorado Master Plumber Lic. #MP.0412987"
   insured: Asegurados hasta $5M, auto comercial y responsabilidad civil
-  bonded: true
   certifications:
     - Técnicos con certificación NATE
     - Empresa certificada EPA Lead-Safe
     - Técnicos de antirreflujo ASSE 5110
 
-ratings:
-  - platform: Google
-    score: 4.8
-    count: 3260
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.6
-    count: 412
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 890
-    url: https://www.angi.com/
-
-stats:
-  jobsCompleted: 118,000+
-  technicians: 42
-
 dispatch:
   enabled: true
-  techsOnRoad: 38
   averageArrival: 52 min
-  jobsThisYear: "14,200"
   windows:
     - label: Temprano
       time: 7–9am
@@ -102,11 +55,6 @@ guarantees:
   - title: Empleados con antecedentes verificados
     body: Cada técnico es un empleado de Northgate con licencia, con pruebas de drogas y en un camión rotulado.
 
-affiliations:
-  - BBB A+
-  - PHCC Colorado
-  - Denver Metro Chamber
-
 financing:
   enabled: true
   headline: Financiamiento para reparaciones grandes
@@ -124,7 +72,6 @@ financing:
 
 membership:
   enabled: true
-  name: Northgate Priority Plan
   price: $19/mes
   perks:
     - Inspección anual de plomería de toda la casa
@@ -154,13 +101,3 @@ commercial:
       body: Facturas con números de orden de compra, fotos y notas del técnico que su equipo contable puede archivar.
     - title: Mantenimiento preventivo
       body: Limpieza a presión de líneas de grasa, certificación de reflujo y servicio de calentadores de agua en un calendario que llevamos nosotros.
-  phone: (303) 555-0177
-  phoneHref: tel:+13035550177
-
-# Programador externo (ServiceTitan, Housecall Pro, Jobber…). Ponga una url para mostrar los botones "Reservar en línea".
-# booking:
-#   url: https://…
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/

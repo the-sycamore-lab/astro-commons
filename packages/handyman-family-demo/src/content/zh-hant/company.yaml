@@ -1,40 +1,11 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-family.
 
-name: Hollis Family Plumbing & Repair
-legalName: Hollis Family Plumbing & Repair, LLC
 tagline: 自 1998 年起，Asheville 一家人經營的水電與居家修繕
 description: 漏水、熱水器、井水泵浦、水管結凍，還有家裡大大小小的修繕，由 Hollis 一家人在 Asheville 和附近城鎮為您服務。
-founded: 1998
-businessType: Plumber
-logo:
-  text: Hollis
-  mark: H
-
-contact:
-  phone: (828) 555-0163
-  phoneHref: tel:+18285550163
-  sms: sms:+18285550163
-  whatsapp: "18285550163"
-  messenger: hollisfamilyplumbing
-  instagram: hollisfamilyplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/hollisfamilyplumbing
-  email: hello@hollisfamilyplumbing.example
-  address:
-    street: 418 Haywood Rd
-    city: Asheville
-    region: NC
-    postalCode: "28806"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=West+Asheville,+NC&output=embed
-
-answeredBy: Ruth
 
 hours:
   - days: 週一至週五
@@ -52,25 +23,10 @@ emergency:
 credentials:
   license: "NC 水電執照 #P1-30218"
   insured: 已投保，責任險 $1M
-  bonded: true
   certifications:
     - 防逆流裝置認證檢測員
     - EPA 鉛安全認證
     - Navien 即熱式熱水器認證安裝商
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 212
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 67
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 41
-    url: https://www.angi.com/
 
 guarantees:
   - title: 先講價錢
@@ -81,11 +37,6 @@ guarantees:
     body: 脫鞋或套上鞋套、鋪好防塵布，換下來的舊零件我們帶走。
   - title: 說幾點到就幾點到
     body: 如果會遲到，Ruth 會在您開始擔心之前先打電話給您。
-
-affiliations:
-  - BBB A+
-  - Asheville Area Chamber
-  - Nextdoor Neighborhood Fave
 
 story:
   title: 一台貨車、一支電話、一家人
@@ -137,8 +88,3 @@ pricing:
       price: $140
       note: 排空管線、吹乾系統，並在存水彎加防凍液。
   note: 星期六不加價，幫您看別家的估價單也從不收費。
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/
-  nextdoor: https://nextdoor.com/

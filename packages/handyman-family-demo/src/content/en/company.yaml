@@ -1,40 +1,11 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-handyman-family.
 
-name: Hollis Family Plumbing & Repair
-legalName: Hollis Family Plumbing & Repair, LLC
 tagline: Plumbing and home repairs from one Asheville family since 1998
 description: Leaks, water heaters, well pumps, frozen pipes and the small fixes around the house, done by the Hollis family in Asheville and the towns nearby.
-founded: 1998
-businessType: Plumber
-logo:
-  text: Hollis
-  mark: H
-
-contact:
-  phone: (828) 555-0163
-  phoneHref: tel:+18285550163
-  sms: sms:+18285550163
-  whatsapp: "18285550163"
-  messenger: hollisfamilyplumbing
-  instagram: hollisfamilyplumbing
-  messaging:
-    - label: Telegram
-      url: https://t.me/hollisfamilyplumbing
-  email: hello@hollisfamilyplumbing.example
-  address:
-    street: 418 Haywood Rd
-    city: Asheville
-    region: NC
-    postalCode: "28806"
-    country: US
-  # Replace with the client's embed URL
-  mapEmbed: https://www.google.com/maps?q=West+Asheville,+NC&output=embed
-
-answeredBy: Ruth
 
 hours:
   - days: Mon–Fri
@@ -52,25 +23,10 @@ emergency:
 credentials:
   license: "NC Plumbing Lic. #P1-30218"
   insured: Insured, $1M liability
-  bonded: true
   certifications:
     - Certified Backflow Prevention Tester
     - EPA Lead-Safe Certified
     - Navien Certified Tankless Installer
-
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 212
-    url: https://g.page/
-  - platform: Yelp
-    score: 4.8
-    count: 67
-    url: https://www.yelp.com/
-  - platform: Angi
-    score: 4.9
-    count: 41
-    url: https://www.angi.com/
 
 guarantees:
   - title: The price comes first
@@ -81,11 +37,6 @@ guarantees:
     body: Boots off or covered, drop cloths down, and the old parts go home with us.
   - title: We show up when we say
     body: If we’re running late, Ruth calls you before you have to wonder.
-
-affiliations:
-  - BBB A+
-  - Asheville Area Chamber
-  - Nextdoor Neighborhood Fave
 
 story:
   title: One truck, one phone, one family
@@ -137,8 +88,3 @@ pricing:
       price: $140
       note: Drain lines, blow out the system, add antifreeze to the traps.
   note: No overtime on Saturdays, and we never charge to look over someone else’s quote.
-
-social:
-  facebook: https://facebook.com/
-  google: https://g.page/
-  nextdoor: https://nextdoor.com/

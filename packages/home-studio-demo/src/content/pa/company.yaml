@@ -1,39 +1,11 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the studio. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-home-studio.
 
-name: Halden Studio
-legalName: Halden Studio LLC
 tagline: ਵੈੱਬ ਡਿਜ਼ਾਈਨ ਅਤੇ ਡਿਜੀਟਲ ਸਲਾਹ, Portland
 description: Halden Studio, Portland ਦਾ ਇੱਕ ਛੋਟਾ ਸਟੂਡੀਓ ਹੈ ਜੋ ਵੈੱਬਸਾਈਟਾਂ ਡਿਜ਼ਾਈਨ ਕਰਦਾ ਹੈ, ਔਨਲਾਈਨ ਸਟੋਰ ਅਤੇ ਬੁਕਿੰਗ ਸਿਸਟਮ ਸੈੱਟ ਕਰਦਾ ਹੈ, ਅਤੇ ਸਥਾਨਕ ਕਾਰੋਬਾਰਾਂ ਨੂੰ ਲੱਭੇ ਜਾਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ। ਸਾਦੀ ਭਾਸ਼ਾ, ਪੱਕੀਆਂ ਕੀਮਤਾਂ।
-founded: 2019
-businessType: ProfessionalService
-logo:
-  text: Halden Studio
-  # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
-  svg: /logo.svg
-  ratio: 1
-
-contact:
-  phone: (503) 555-0182
-  phoneHref: tel:+15035550182
-  email: hello@example-haldenstudio.com
-  # Each channel set here gets its own button; delete one to drop it.
-  sms: sms:+15035550182
-  whatsapp: "15035550182"
-  messenger: example.haldenstudio
-  instagram: example.haldenstudio
-  messaging:
-    - label: Signal
-      url: https://signal.me/#p/+15035550182
-  address:
-    street: 2045 SE Division St, Suite 3
-    city: Portland
-    region: OR
-    postalCode: "97202"
-    country: US
 
 hours:
   - days: ਸੋਮ–ਵੀਰ
@@ -49,37 +21,8 @@ principles:
   - title: ਜ਼ਮੀਨ ਨਾਲ ਜੁੜੇ
     body: ਨਾ ਔਖੇ ਸ਼ਬਦ, ਨਾ ਕੋਈ ਬੰਧਨ। ਤੁਹਾਡਾ ਡੋਮੇਨ, ਤੁਹਾਡੀ ਸਾਈਟ ਅਤੇ ਤੁਹਾਡਾ ਡਾਟਾ ਤੁਹਾਡੇ ਆਪਣੇ ਹਨ, ਅਤੇ ਅਸੀਂ ਹਰ ਫ਼ੈਸਲਾ ਸਾਦੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਸਮਝਾਉਂਦੇ ਹਾਂ।
 
-clients:
-  - Ferro & Vine
-  - Lantern Physio
-  - Oak Street Bakery
-  - Northpaw Grooming
-  - Marrow Kitchen
-
-# Scores on review platforms, the one to lead with first. Each links to the profile so visitors can check it.
-ratings:
-  - platform: Google
-    score: 4.9
-    count: 47
-    url: https://g.page/r/example-halden-studio/review
-  - platform: Clutch
-    score: 5
-    count: 12
-    url: https://clutch.co/profile/example-halden-studio
-  - platform: Upwork
-    score: 4.8
-    count: 23
-
 credentials:
   insured: "$10 ਲੱਖ ਦਾ ਪੇਸ਼ੇਵਰ ਜ਼ਿੰਮੇਵਾਰੀ ਬੀਮਾ"
-  certifications:
-    - Google Partner
-    - Shopify Partner
-    - Google Analytics Certified
-
-affiliations:
-  - AIGA Portland
-  - Portland Business Alliance
 
 guarantees:
   - title: ਪੱਕੀ ਕੀਮਤ
@@ -90,8 +33,6 @@ guarantees:
     body: ਲਾਂਚ ਤੋਂ ਬਾਅਦ 30 ਦਿਨਾਂ ਵਿੱਚ ਜੋ ਵੀ ਤੈਅ ਕੀਤੇ ਮੁਤਾਬਕ ਨਾ ਚੱਲੇ, ਅਸੀਂ ਮੁਫ਼ਤ ਠੀਕ ਕਰਦੇ ਹਾਂ।
 
 booking:
-  # A scheduler's booking page. Set `embed` instead (or as well) to show the scheduler in the page.
-  url: https://cal.com/example-halden/intro
   duration: 30 ਮਿੰਟ
 
 enquiry:
@@ -105,11 +46,3 @@ enquiry:
     - ਅਗਲੇ 3 ਮਹੀਨਿਆਂ ਵਿੱਚ
     - ਇਸ ਸਾਲ ਦੇ ਅਖ਼ੀਰ ਵਿੱਚ
     - ਸਿਰਫ਼ ਜਾਣਕਾਰੀ ਲੈ ਰਹੇ ਹਾਂ
-
-social:
-  - label: LinkedIn
-    url: https://www.linkedin.com/company/example-halden-studio
-  - label: Instagram
-    url: https://www.instagram.com/example.haldenstudio
-  - label: GitHub
-    url: https://github.com/example-halden-studio

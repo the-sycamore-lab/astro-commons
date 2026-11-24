@@ -197,28 +197,29 @@ What the library covers:
 
    It clones this repository with your own git access (shallow, and only the theme's demo), copies the demo into `acme-plumbing/` without its Nx and Lighthouse files, adds `npm run setup`, `run`, `build`, `preview`, `check` and `fix`, named after the Nx targets here, and puts the client's name wherever the demo company's appears. `--repo` and `--ref` clone another remote, branch or tag; see [its README](packages/create-astro-template/README.md).
 
-2. Set `site`, and `i18n` for the client's languages, in `astro.config.mjs`, and delete the folders in `src/content/` and `src/pages/` of the languages you drop. Fill in `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Everything but the name is still the demo's: contact details, facts and wording. Set the `handymanCorp()` options in `astro.config.mjs`.
+2. Set `site`, and `i18n` for the client's languages, in `astro.config.mjs`, and delete the folders in `src/content/` and `src/pages/` of the languages you drop. Fill in `src/content/company.yaml` (what is the same in every language: name, phone, address), `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Everything but the name is still the demo's: contact details, facts and wording. Set the `handymanCorp()` options in `astro.config.mjs`.
 3. Pick a color theme in `src/styles/global.css`, and edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
 
 A client project owns only these files:
 
-| File                                      | What it holds                                                                                                                 |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handymanCorp({ colorMode, i18n })]`                            |
-| `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                     |
-| `src/content.config.ts`                   | `export { collections } from "@sycamore-lab/astro-handyman-corp/content";`                                                    |
-| `src/content/en/company.yaml`             | What is true about the business: name, contact, hours, credentials, stats, guarantees, financing, membership, booking, social |
-| `src/content/en/text.yaml`                | Trade wording, and any change to interface wording (labels, buttons, headings)                                                |
-| `src/content/en/*.yaml`                   | Lists: `areas`, `reviews`, `faqs`, `team`, `specials` (one entry per item, each with a unique `id`)                           |
-| `src/content/en/services/*.md`            | One Markdown file per service                                                                                                 |
-| `src/content/en/services/categories.yaml` | Display order of service categories                                                                                           |
-| `src/content/<locale>/**`                 | Other languages: complete copies of the same files, translated                                                                |
-| `src/config/variants.ts`                  | Which variant each swappable section uses (and optionally a client catalog)                                                   |
-| `src/layouts/layout.astro`                | Wraps the library's `BaseLayout` with the promo bar, header and footer                                                        |
-| `src/layouts/*-layout.astro`              | One layout per page, wrapping `layout.astro`: the library sections the page stacks                                            |
-| `src/pages/**`                            | One Markdown or MDX file per page and language: titles and intros for its layout, long text (privacy, about) in the body      |
-| `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                                    |
-| `public/`                                 | `favicon.svg`, and client photos in `images/`                                                                                 |
+| File                                      | What it holds                                                                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handymanCorp({ colorMode, i18n })]`                       |
+| `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                |
+| `src/content.config.ts`                   | `export { collections } from "@sycamore-lab/astro-handyman-corp/content";`                                               |
+| `src/content/company.yaml`                | What is true about the business in every language: name, contact, ratings, social                                        |
+| `src/content/en/company.yaml`             | The rest, in each language: tagline, hours, credentials, stats, guarantees, financing, membership, booking               |
+| `src/content/en/text.yaml`                | Trade wording, and any change to interface wording (labels, buttons, headings)                                           |
+| `src/content/en/*.yaml`                   | Lists: `areas`, `reviews`, `faqs`, `team`, `specials` (one entry per item, each with a unique `id`)                      |
+| `src/content/en/services/*.md`            | One Markdown file per service                                                                                            |
+| `src/content/en/services/categories.yaml` | Display order of service categories                                                                                      |
+| `src/content/<locale>/**`                 | Other languages: complete copies of the same files, translated                                                           |
+| `src/config/variants.ts`                  | Which variant each swappable section uses (and optionally a client catalog)                                              |
+| `src/layouts/layout.astro`                | Wraps the library's `BaseLayout` with the promo bar, header and footer                                                   |
+| `src/layouts/*-layout.astro`              | One layout per page, wrapping `layout.astro`: the library sections the page stacks                                       |
+| `src/pages/**`                            | One Markdown or MDX file per page and language: titles and intros for its layout, long text (privacy, about) in the body |
+| `src/styles/global.css`                   | Imports the library's styles and one theme, or defines a client-only theme                                               |
+| `public/`                                 | `favicon.svg`, and client photos in `images/`                                                                            |
 
 Everything in `text.yaml` and `categories.yaml` has a default; the wording defaults live in the library's language packs (`packages/handyman-corp/src/content/packs/en.ts` and `es.ts`). Field docs live in `packages/handyman-corp/src/content/schemas.ts`, and in `text-schema.ts` beside it for the wording, whose keys are grouped by area (`hero.form.title`, `nav.links.services`): overriding one key keeps the defaults for the rest of its group. To move `src/content`, pass `handymanCorp({ i18n: { contentDir } })`.
 
@@ -329,7 +330,7 @@ i18n: { defaultLocale: "en", locales: ["en", "es", "zh-hant", "zh-hans", "pa"] }
 ```
 
 - **Pages.** Each page has a file per language: `src/pages/about.md` for English at the site root, `src/pages/es/about.md` for Spanish under `/es/`. Locale tags are lowercase (`zh-hant`, not `zh-Hant`): Astro builds links in lowercase, so a mixed-case page folder isn't found on a case-sensitive host. Layouts are shared by every language. Set `routing: { prefixDefaultLocale: true }` in `i18n` to put English under `/en/` as well, and move its files to `src/pages/en/`. The build fails if a page is missing from a language (the dev server only warns). `404.md` is English only, because Astro serves one 404 page for the whole site.
-- **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and each folder is complete: a language only shows the entries and fields in its own files. Nothing falls back to English, so `es/company.yaml` repeats the phone number, and an entry missing from `es/` doesn't exist in Spanish.
+- **Content.** Every language has a folder in `src/content/`, English included (`src/content/en/`), and nothing falls back to English: an entry missing from `es/` doesn't exist in Spanish. What reads the same in every language is written once, in a file at the same path outside the language folders: `src/content/company.yaml` has the phone number, and each language's `company.yaml` is laid over it key by key.
 - **Reading content.** Entry ids are `<locale>/<id>`. Read one with `getLocalizedEntry(locale, collectionIds.services, "fixtures")`, read a collection with `getLocalizedCollection(locale, collectionIds.services)`, use `destructureLocalizedId(entry.id).id` for an id in a URL, and get a page's locale from `Astro.currentLocale`.
 - **Wording.** `text.yaml` is the one exception to complete folders: it falls back to the library's pack for that language (`getText(locale)`). Each library ships English, Spanish, Traditional Chinese, Simplified Chinese and Punjabi (`pa` is written in Gurmukhi); other languages fall back to English until a pack is added in `packages/handyman-corp/src/content/packs/` or the client writes their own `text.yaml`.
 - **Links.** Use Astro's `getRelativeLocaleUrl(locale, "/services")` from `astro:i18n`.
