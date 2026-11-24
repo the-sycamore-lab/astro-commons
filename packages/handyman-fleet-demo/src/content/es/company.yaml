@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # Lo que es cierto sobre el negocio. Los campos opcionales se pueden borrar; lo
 # que los muestra se omite entonces. Documentación de los campos:

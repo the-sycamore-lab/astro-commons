@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # What is true about the studio. Optional fields can be deleted; whatever
 # shows them is then left out. Field docs: src/content/schemas.ts in

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 #
 # ਕਾਰੋਬਾਰ ਬਾਰੇ ਸੱਚੀ ਜਾਣਕਾਰੀ। ਵਿਕਲਪਿਕ ਫੀਲਡਾਂ ਹਟਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ; ਜੋ ਉਨ੍ਹਾਂ ਨੂੰ
 # ਦਿਖਾਉਂਦਾ ਹੈ, ਉਹ ਵੀ ਫਿਰ ਹਟ ਜਾਂਦਾ ਹੈ। ਫੀਲਡਾਂ ਦੀ ਜਾਣਕਾਰੀ: @sycamore-lab/astro-handyman-heritage

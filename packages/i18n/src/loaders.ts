@@ -7,6 +7,7 @@ import { contentDir } from "virtual:sycamore-i18n/config";
 
 import { destructureLocalizedId, getLocalizedId } from "./entry-id";
 import { mergeContent } from "./merge-content";
+import { writePartialSchema } from "./partial-schema";
 
 export function localizedGlob({
   base = "",
@@ -69,6 +70,7 @@ function localizedLoader(source: LocalizedSource): Loader {
         ),
       );
       await Promise.all(locales.map((locale) => mergeLocale(locale, context)));
+      await writePartialSchema(context);
     },
   };
 }

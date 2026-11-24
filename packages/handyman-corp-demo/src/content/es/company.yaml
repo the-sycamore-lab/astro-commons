@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
 
 tagline: Plomeros familiares al servicio de Columbus desde 1987
 description: Plomeros con licencia en Columbus para fugas, desagües, calentadores de agua y cambio de tuberías. Precios por adelantado, servicio el mismo día y emergencias 24/7.

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../.astro/collections/company.schema.json
+# yaml-language-server: $schema=../../.astro/collections/company.partial.schema.json
 #
 # What is true about the business in every language: names, phone numbers,
 # addresses, links. Each language's own company.yaml is laid over this file key
