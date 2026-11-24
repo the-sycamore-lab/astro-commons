@@ -1,6 +1,6 @@
 {
   "name": "@sycamore-lab/astro-i18n",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Extract the locale from a path and load content collections by locale in multi-language Astro sites.",
   "repository": {
     "type": "git",
