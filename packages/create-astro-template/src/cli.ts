@@ -90,7 +90,7 @@ function formatNextSteps(options: CreateOptions): string {
     "Next:",
     `  cd ${relative}`,
     "  npm install",
-    "  npm run dev",
+    "  npm run run",
     "",
     "Then replace the demo's facts and wording: the site and languages in astro.config.mjs, src/content/<locale>/ and src/pages/ (see README.md).",
     "",

@@ -87,8 +87,27 @@ describe("createProject", () => {
       const pkg = JSON.parse(await project.read("package.json")) as {
         name: string;
         dependencies: Record<string, string>;
+        devDependencies: Record<string, string>;
+        scripts: Record<string, string>;
       };
       expect(pkg.name).toBe("acme-site");
+      const demoProject = JSON.parse(
+        await readFile(
+          path.join(repoDir, "packages", demo.packageName, "project.json"),
+          "utf8",
+        ),
+      ) as { targets: Record<string, unknown> };
+      const scriptNames = Object.keys(pkg.scripts).filter(
+        (script) => !script.includes(":"),
+      );
+      expect(scriptNames.toSorted()).toEqual(
+        Object.keys(demoProject.targets)
+          .filter((target) => target !== "lighthouse")
+          .toSorted(),
+      );
+      expect(pkg.scripts.check).toContain("run-p");
+      expect(pkg.scripts.fix).toContain("run-p");
+      expect(pkg.devDependencies).toHaveProperty("npm-run-all2");
       expect(pkg.dependencies[project.options.theme.library]).toBe(
         `^${project.options.theme.libraryVersion}`,
       );

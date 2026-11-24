@@ -49,7 +49,7 @@ An unknown theme fails with the list of those the repository has.
 
 ## What you get
 
-A copy of the theme's demo as a standalone project under the client's name: `npm run dev`, `build`, `preview`, `check` and `fix`, and a README listing the files to fill in.
+A copy of the theme's demo as a standalone project under the client's name: `npm run setup`, `run`, `build`, `preview`, `check` and `fix`, named after the Nx targets here, and a README listing the files to fill in.
 
 ## Development
 

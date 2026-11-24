@@ -46,6 +46,7 @@ async function writePackageJson(
     ),
   };
   delete devDependencies["@lhci/cli"];
+  devDependencies["npm-run-all2"] = runAllVersion;
   const standalone = {
     name: options.packageName,
     private: true,
@@ -61,13 +62,23 @@ async function writePackageJson(
   await writeFile(file, formatJson(standalone));
 }
 
+/** Provides `run-p`. Version 9 needs a newer Node than the demos' `engines`. */
+const runAllVersion = "^8.0.4";
+
+/** Named after the demo's Nx targets; `check` and `fix` run their parts in parallel, as the targets do. */
 const scripts = {
-  dev: "astro dev --host",
+  setup: "astro sync",
+  run: "astro dev --host",
   build: "astro build",
   preview: "astro preview --host",
-  check:
-    "astro check && eslint . && prettier --check . && cspell --no-progress --unique .",
-  fix: "eslint . --fix && prettier --write .",
+  check: "npm run setup && run-p --print-label check:*",
+  "check:astro": "astro check",
+  "check:lint": "eslint .",
+  "check:format": "prettier --check .",
+  "check:spelling": "cspell --no-progress --unique .",
+  fix: "run-p --print-label fix:*",
+  "fix:lint": "eslint . --fix",
+  "fix:format": "prettier --write .",
 };
 
 /** Copies in the settings of the repository's root cspell.json, which the demo imports by a relative path, and adds the company name. */
@@ -114,11 +125,12 @@ A site built on [\`${theme.library}\`](https://www.npmjs.com/package/${theme.lib
 
 ## Commands
 
-- \`npm run dev\`: dev server at http://localhost:4321, with the variant switcher
+- \`npm run setup\`: generates Astro's types, which \`check\` runs first
+- \`npm run run\`: dev server at http://localhost:4321, with the variant switcher
 - \`npm run build\`: production build to \`dist/\`
 - \`npm run preview\`: serves the build locally
-- \`npm run check\`: type-check, lint, format-check and spell-check
-- \`npm run fix\`: autofix lint and formatting
+- \`npm run check\`: type-check, lint, format-check and spell-check, in parallel
+- \`npm run fix\`: autofix lint and formatting, in parallel
 
 ## What to fill in
 
