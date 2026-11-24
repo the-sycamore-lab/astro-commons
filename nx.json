@@ -21,7 +21,8 @@
     "projects": ["packages/*", "!*demo*"],
     "projectsRelationship": "independent",
     "version": {
-      "preVersionCommand": "npx nx run-many -t check"
+      "preVersionCommand": "npx nx run-many -t check",
+      "git": { "tag": false }
     }
   },
   "analytics": false
