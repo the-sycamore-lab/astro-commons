@@ -84,6 +84,8 @@ src/content/
 - The schema checks the merged entry, so a required field can be in either file.
 - For an entry with a body, such as Markdown, the body is the locale's; only the frontmatter is merged.
 
+The dev server reads content when it starts: restart it to see a change to a content file.
+
 The files are also kept as they were written, under ids that start with `@` (`@shared/company`, `@en/company`). `getLocalizedCollection` and `getLocalizedEntry` never return those; Astro's own `getCollection` does, unchecked by the schema.
 
 Read content with the locale in front:

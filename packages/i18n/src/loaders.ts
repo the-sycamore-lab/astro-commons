@@ -57,24 +57,18 @@ function localizedLoader(source: LocalizedSource): Loader {
     name: source.name,
     load: async (context) => {
       const locales = getLocalePaths(context);
-      const load = async (): Promise<void> => {
-        await loadSource(source, contentDir, sharedSource, context);
-        await Promise.all(
-          locales.map((locale) =>
-            loadSource(
-              source,
-              join(contentDir, locale),
-              sourcePrefix + locale,
-              context,
-            ),
+      await loadSource(source, contentDir, sharedSource, context);
+      await Promise.all(
+        locales.map((locale) =>
+          loadSource(
+            source,
+            join(contentDir, locale),
+            sourcePrefix + locale,
+            context,
           ),
-        );
-        await Promise.all(
-          locales.map((locale) => mergeLocale(locale, context)),
-        );
-      };
-      await load();
-      watchContentDir(context, load);
+        ),
+      );
+      await Promise.all(locales.map((locale) => mergeLocale(locale, context)));
     },
   };
 }
@@ -113,6 +107,7 @@ async function loadSource(
   await createLoader(folder, getLocalePaths(context)).load({
     ...context,
     store,
+    // A loader's own watcher would reload a file into its source entry, and leave the merged entries as they were.
     watcher: undefined,
     logger: isOptional ? withoutNoFilesWarning(context) : context.logger,
     parseData: ({ data }) => Promise.resolve(data),
@@ -166,29 +161,6 @@ async function mergeEntry(
 }
 
 type StoreEntry = NonNullable<ReturnType<Store["get"]>>;
-
-/**
- * Reloads the collection when a content file changes. The loaders' own watchers can't be used: they
- * would reload a locale's file without the shared data, and never a locale after a shared file.
- */
-function watchContentDir(
-  { watcher, config, logger }: LoaderContext,
-  reload: () => Promise<void>,
-): void {
-  if (!watcher) return;
-  const folder = fileURLToPath(new URL(contentDir, config.root));
-  let reloading = Promise.resolve();
-  const onChange = (path: string): void => {
-    if (relative(folder, path).startsWith("..")) return;
-    reloading = reloading.then(reload).catch((error: unknown) => {
-      logger.error(`Failed to reload content: ${String(error)}`);
-    });
-  };
-  watcher.add(folder);
-  watcher.on("change", onChange);
-  watcher.on("add", onChange);
-  watcher.on("unlink", onChange);
-}
 
 function existsIn({ config }: LoaderContext, path: string): boolean {
   return existsSync(new URL(path, config.root));
