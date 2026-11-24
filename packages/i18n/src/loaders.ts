@@ -10,13 +10,28 @@ import { mergeContent } from "./merge-content";
 
 export function localizedGlob({
   base = "",
+  pattern,
   ...options
 }: Parameters<typeof glob>[0]): Loader {
+  const getPath = (folder: string): string => join(folder, String(base));
   return localizedLoader({
     name: "localized-glob-loader",
-    createLoader: (folder) =>
-      glob({ ...options, base: join(folder, String(base)) }),
-    getPath: (folder) => join(folder, String(base)),
+    createLoader: (folder, locales) =>
+      glob({
+        ...options,
+        base: getPath(folder),
+        pattern: [
+          pattern,
+          // Without a `base`, a pattern such as "**/*.md" matches the locales' files from the shared folder too.
+          locales
+            .map((locale) =>
+              relative(getPath(folder), join(contentDir, locale)),
+            )
+            .filter((localeFolder) => !localeFolder.startsWith(".."))
+            .map((localeFolder) => `!${localeFolder.replaceAll("\\", "/")}/**`),
+        ].flat(),
+      }),
+    getPath,
   });
 }
 
@@ -56,7 +71,8 @@ function localizedLoader(source: LocalizedSource): Loader {
 
 interface LocalizedSource {
   name: string;
-  createLoader: (folder: string) => Loader;
+  /** `locales` are the locale folders' names, which a loader of the shared folder must not read. */
+  createLoader: (folder: string, locales: string[]) => Loader;
   /** What the loader reads in a folder, which may not exist. */
   getPath: (folder: string) => string;
 }
@@ -72,10 +88,10 @@ async function loadSharedEntries(
 ): Promise<SharedEntries> {
   const entries: SharedEntries = new Map();
   if (!existsIn(context, getPath(contentDir))) return entries;
-  await createLoader(contentDir).load({
+  await createLoader(contentDir, getLocalePaths(context)).load({
     ...context,
     watcher: undefined,
-    logger: withoutWarnings(context),
+    logger: withoutNoFilesWarning(context),
     parseData: ({ data }) => Promise.resolve(data),
     store: {
       ...context.store,
@@ -92,13 +108,6 @@ async function loadSharedEntries(
       clear: () => entries.clear(),
     },
   });
-  const locales = getLocalePaths(context);
-  for (const [id, { filePath }] of entries) {
-    // A pattern such as "**/*.md" also matches the locales' own files.
-    if (filePath && locales.includes(getContentFolder(filePath))) {
-      entries.delete(id);
-    }
-  }
   return entries;
 }
 
@@ -109,6 +118,13 @@ async function loadLocale(
   context: LoaderContext,
 ): Promise<void> {
   const store = localeStore(context.store, locale);
+  const folder = join(contentDir, locale);
+  for (const [id, { filePath }] of store.entries()) {
+    // The last load's copy of a shared entry would pass for a second file with the id of the locale's own.
+    if (filePath && relative(folder, filePath).startsWith("..")) {
+      store.delete(id);
+    }
+  }
   await loadLocaleFiles(source, locale, shared, { ...context, store });
   for (const [id, entry] of shared) {
     if (store.has(id)) continue;
@@ -140,11 +156,11 @@ async function loadLocaleFiles(
   const sharedDigest = context.generateDigest({
     entries: [...shared.values()].map(({ data }) => data),
   });
-  await createLoader(folder).load({
+  await createLoader(folder, getLocalePaths(context)).load({
     ...context,
     watcher: undefined,
     // A locale may leave a whole collection to the shared entries.
-    logger: isShared ? withoutWarnings(context) : context.logger,
+    logger: isShared ? withoutNoFilesWarning(context) : context.logger,
     parseData: (props) =>
       context.parseData({
         ...props,
@@ -185,15 +201,14 @@ function existsIn({ config }: LoaderContext, path: string): boolean {
   return existsSync(new URL(path, config.root));
 }
 
-/** The folder of `contentDir` a file is in, or the file's name at its root. `filePath` is relative to the project root. */
-function getContentFolder(filePath: string): string {
-  return relative(contentDir, filePath).split(/[\\/]/)[0];
-}
-
-function withoutWarnings({ logger }: LoaderContext): LoaderContext["logger"] {
+/** `glob()` warns when its pattern matches nothing, which is expected of a folder that leaves a collection to the others. */
+function withoutNoFilesWarning({
+  logger,
+}: LoaderContext): LoaderContext["logger"] {
   const quiet = Object.create(logger) as LoaderContext["logger"];
   quiet.warn = (message) => {
-    logger.debug(message);
+    if (message.startsWith("No files found")) logger.debug(message);
+    else logger.warn(message);
   };
   return quiet;
 }
