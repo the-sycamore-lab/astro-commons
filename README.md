@@ -195,7 +195,7 @@ What the library covers:
    npm init @sycamore-lab/astro-template -- --name "Acme Plumbing" --theme handyman-corp
    ```
 
-   It clones this repository with your own git access (shallow, and only the theme's demo), copies the demo into `acme-plumbing/` without its Nx and Lighthouse files, adds `npm run dev`, `build`, `preview`, `check` and `fix`, and puts the client's name wherever the demo company's appears. `--repo` and `--ref` clone another remote, branch or tag; see [its README](packages/create-astro-template/README.md).
+   It clones this repository with your own git access (shallow, and only the theme's demo), copies the demo into `acme-plumbing/` without its Nx and Lighthouse files, adds `npm run setup`, `run`, `build`, `preview`, `check` and `fix`, named after the Nx targets here, and puts the client's name wherever the demo company's appears. `--repo` and `--ref` clone another remote, branch or tag; see [its README](packages/create-astro-template/README.md).
 
 2. Set `site`, and `i18n` for the client's languages, in `astro.config.mjs`, and delete the folders in `src/content/` and `src/pages/` of the languages you drop. Fill in `src/content/en/company.yaml` and `src/content/en/text.yaml`, and the other collections in `src/content/en/` (YAML lists and `services/`). Everything but the name is still the demo's: contact details, facts and wording. Set the `handymanCorp()` options in `astro.config.mjs`.
 3. Pick a color theme in `src/styles/global.css`, and edit the page layouts in `src/layouts/`. They stack library sections, so most edits are adding, removing or reordering sections. Each page's wording is its Markdown file in `src/pages/` (`src/pages/es/` for Spanish). Delete the Markdown files and layouts of pages the client doesn't want.
