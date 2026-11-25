@@ -13,13 +13,22 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("es");
 
 <AboutLayout
   title="Sobre mí"
   heading="Soy Dana. Yo hago la plomería."
-  intro={`${years} años por mi cuenta en ${company.contact.address.city}, y ningún plan de contratar a un equipo de ventas.`}
-  description={`${company.owner.name}, plomera con licencia que trabaja sola en ${company.contact.address.city} desde ${company.founded}.`}
+  intro={
+    city
+      ? `${years} años por mi cuenta en ${city}, y ningún plan de contratar a un equipo de ventas.`
+      : `${years} años por mi cuenta, y ningún plan de contratar a un equipo de ventas.`
+  }
+  description={
+    city
+      ? `${company.owner.name}, plomera con licencia que trabaja sola en ${city} desde ${company.founded}.`
+      : `${company.owner.name}, plomera con licencia que trabaja sola desde ${company.founded}.`
+  }
 >
 
 Empecé {company.name} en {company.founded} con una camioneta usada, una máquina de cable y una promesa a mí misma: siempre sería yo quien le dijera a la gente qué está mal y cuánto cuesta.

@@ -13,11 +13,20 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("es");
 
 <AboutLayout
   title="Nuestra familia"
   heading="Somos los Hollis"
-  intro={`Cinco personas, dos camionetas y un taller en Haywood Road. Llevamos ${years} años arreglando cosas en ${company.contact.address.city}.`}
-  description={`${company.legalName}: un negocio familiar de plomería y reparaciones en ${company.contact.address.city} desde ${company.founded}.`}
+  intro={
+    city
+      ? `Cinco personas, dos camionetas y un taller en Haywood Road. Llevamos ${years} años arreglando cosas en ${city}.`
+      : `Cinco personas, dos camionetas y un taller en Haywood Road. Llevamos ${years} años arreglando cosas por aquí.`
+  }
+  description={
+    city
+      ? `${company.legalName}: un negocio familiar de plomería y reparaciones en ${city} desde ${company.founded}.`
+      : `${company.legalName}: un negocio familiar de plomería y reparaciones desde ${company.founded}.`
+  }
 />

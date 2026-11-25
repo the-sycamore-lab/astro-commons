@@ -16,10 +16,15 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const region = company.contact.address?.region;
 export const years = await getCompanyYearsInBusiness("en");
 
 <ServiceAreaLayout
-  title={`Plumber in ${props.area.name}, ${company.contact.address.region}`}
+  title={
+    region
+      ? `Plumber in ${props.area.name}, ${region}`
+      : `Plumber in ${props.area.name}`
+  }
   heading={`Plumbing in ${props.area.name}`}
   intro={`I’ve been working in ${props.area.name} for ${years} years. Same person every time, and a firm price before I start.`}
   description={`${company.owner.name}, a licensed plumber working in ${props.area.name}, ${props.area.county} County.`}

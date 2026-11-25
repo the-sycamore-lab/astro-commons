@@ -16,10 +16,15 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const region = company.contact.address?.region;
 export const years = await getCompanyYearsInBusiness("zh-hans");
 
 <ServiceAreaLayout
-  title={`${props.area.name} 水管工，${company.contact.address.region}`}
+  title={
+    region
+      ? `${props.area.name} 水管工，${region}`
+      : `${props.area.name} 水管工`
+  }
   heading={`${props.area.name} 水管工`}
   intro={`${company.name} 已为 ${props.area.name} 的家庭和企业服务 ${years} 年。当天可约到达时段，一口价，每次上门都是持证水管工。`}
   description={`为 ${props.area.county} County ${props.area.name} 提供服务的持证水管工。`}

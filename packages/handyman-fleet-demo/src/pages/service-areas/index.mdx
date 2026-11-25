@@ -12,11 +12,16 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const city = company.contact.address?.city;
 
 <ServiceAreasLayout
   title="Service areas"
   heading="Where we work"
-  intro={`The fleet leaves our ${company.contact.address.city} warehouse spread across five counties, so a truck is usually already near you.`}
+  intro={
+    city
+      ? `The fleet leaves our ${city} warehouse spread across five counties, so a truck is usually already near you.`
+      : `The fleet leaves our warehouse spread across five counties, so a truck is usually already near you.`
+  }
   description={`Towns and neighborhoods served by ${company.name}.`}
   sectionTitle="Towns we serve"
 />

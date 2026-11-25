@@ -12,11 +12,16 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const city = company.contact.address?.city;
 
 <ServiceAreasLayout
   title="服务区域"
   heading="我们的服务范围"
-  intro={`每天早上，我们的卡车从 ${company.contact.address.city} Bay View 的店里出发，跑遍全市和周边近郊。`}
+  intro={
+    city
+      ? `每天早上，我们的卡车从 ${city} Bay View 的店里出发，跑遍全市和周边近郊。`
+      : `每天早上，我们的卡车从 Bay View 的店里出发，跑遍全市和周边近郊。`
+  }
   description={`${company.name} 服务的城镇和社区。`}
   sectionTitle="我们服务的城镇"
 />

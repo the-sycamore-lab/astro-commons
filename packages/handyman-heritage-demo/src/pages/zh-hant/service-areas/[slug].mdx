@@ -16,10 +16,15 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const region = company.contact.address?.region;
 export const years = await getCompanyYearsInBusiness("zh-hant");
 
 <ServiceAreaLayout
-  title={`${props.area.name}, ${company.contact.address.region} 水電師傅`}
+  title={
+    region
+      ? `${props.area.name}, ${region} 水電師傅`
+      : `${props.area.name} 水電師傅`
+  }
   heading={`${props.area.name} 水電師傅`}
   intro={`${company.name} 已為 ${props.area.name} 的屋主服務 ${years} 年。書面報價、兩年保證，每次到府的都是持照的 Brandt 水電師傅。`}
   description={`服務 ${props.area.county} County ${props.area.name} 的持照水電師傅。`}
