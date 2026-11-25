@@ -13,13 +13,22 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("pa");
 
 <AboutLayout
   title="ਮੇਰੇ ਬਾਰੇ"
   heading="ਮੈਂ Dana ਹਾਂ। ਪਲੰਬਿੰਗ ਮੈਂ ਕਰਦੀ ਹਾਂ।"
-  intro={`${company.contact.address.city} ਵਿੱਚ ${years} ਸਾਲਾਂ ਤੋਂ ਆਪਣਾ ਕੰਮ, ਅਤੇ ਸੇਲਜ਼ ਟੀਮ ਰੱਖਣ ਦਾ ਕੋਈ ਇਰਾਦਾ ਨਹੀਂ।`}
-  description={`${company.owner.name}, ਇੱਕ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ਜੋ ${company.founded} ਤੋਂ ${company.contact.address.city} ਵਿੱਚ ਇਕੱਲੀ ਕੰਮ ਕਰ ਰਹੀ ਹੈ।`}
+  intro={
+    city
+      ? `${city} ਵਿੱਚ ${years} ਸਾਲਾਂ ਤੋਂ ਆਪਣਾ ਕੰਮ, ਅਤੇ ਸੇਲਜ਼ ਟੀਮ ਰੱਖਣ ਦਾ ਕੋਈ ਇਰਾਦਾ ਨਹੀਂ।`
+      : `${years} ਸਾਲਾਂ ਤੋਂ ਆਪਣਾ ਕੰਮ, ਅਤੇ ਸੇਲਜ਼ ਟੀਮ ਰੱਖਣ ਦਾ ਕੋਈ ਇਰਾਦਾ ਨਹੀਂ।`
+  }
+  description={
+    city
+      ? `${company.owner.name}, ਇੱਕ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ਜੋ ${company.founded} ਤੋਂ ${city} ਵਿੱਚ ਇਕੱਲੀ ਕੰਮ ਕਰ ਰਹੀ ਹੈ।`
+      : `${company.owner.name}, ਇੱਕ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ਜੋ ${company.founded} ਤੋਂ ਇਕੱਲੀ ਕੰਮ ਕਰ ਰਹੀ ਹੈ।`
+  }
 >
 
 ਮੈਂ {company.founded} ਵਿੱਚ ਇੱਕ ਪੁਰਾਣੇ ਟਰੱਕ, ਇੱਕ ਕੇਬਲ ਮਸ਼ੀਨ ਅਤੇ ਆਪਣੇ-ਆਪ ਨਾਲ ਕੀਤੇ ਇੱਕ ਵਾਅਦੇ ਨਾਲ {company.name} ਸ਼ੁਰੂ ਕੀਤੀ: ਲੋਕਾਂ ਨੂੰ ਇਹ ਦੱਸਣ ਵਾਲੀ ਕਿ ਕੀ ਖ਼ਰਾਬ ਹੈ ਅਤੇ ਕਿੰਨਾ ਖ਼ਰਚਾ ਆਵੇਗਾ, ਹਮੇਸ਼ਾ ਮੈਂ ਹੀ ਹੋਵਾਂਗੀ।

@@ -13,13 +13,22 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("zh-hans");
 
 <AboutLayout
   title="关于我"
   heading="我是 Dana，水暖活我来干。"
-  intro={`在 ${company.contact.address.city} 单干 ${years} 年，压根没打算请销售团队。`}
-  description={`${company.owner.name}，自 ${company.founded} 年起在 ${company.contact.address.city} 单干的持证水暖师傅。`}
+  intro={
+    city
+      ? `在 ${city} 单干 ${years} 年，压根没打算请销售团队。`
+      : `单干 ${years} 年，压根没打算请销售团队。`
+  }
+  description={
+    city
+      ? `${company.owner.name}，自 ${company.founded} 年起在 ${city} 单干的持证水暖师傅。`
+      : `${company.owner.name}，自 ${company.founded} 年起单干的持证水暖师傅。`
+  }
 >
 
 我在 {company.founded} 年创办了 {company.name}，当时只有一辆二手车、一台疏通机，还有一个对自己的承诺：告诉客户哪里坏了、要花多少钱的，永远是我本人。

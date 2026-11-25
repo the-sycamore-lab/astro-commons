@@ -12,11 +12,16 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const city = company.contact.address?.city;
 
 <ServiceAreasLayout
   title="Dónde trabajamos"
   heading="Dónde trabajamos"
-  intro={`Nuestro taller está en West ${company.contact.address.city}. Cubrimos el condado de Buncombe y un poco de Henderson, también por los caminos de montaña.`}
+  intro={
+    city
+      ? `Nuestro taller está en West ${city}. Cubrimos el condado de Buncombe y un poco de Henderson, también por los caminos de montaña.`
+      : `Cubrimos el condado de Buncombe y un poco de Henderson, también por los caminos de montaña.`
+  }
   description={`Pueblos y vecindarios donde trabaja ${company.name}.`}
   sectionTitle="Pueblos y vecindarios"
 />

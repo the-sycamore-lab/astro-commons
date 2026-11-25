@@ -12,11 +12,16 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const city = company.contact.address?.city;
 
 <ServiceAreasLayout
   title="服務地區"
   heading="服務地區"
-  intro={`我們的店在 West ${company.contact.address.city}。服務範圍涵蓋 Buncombe County 和一部分 Henderson County，山路上的人家也去。`}
+  intro={
+    city
+      ? `我們的店在 West ${city}。服務範圍涵蓋 Buncombe County 和一部分 Henderson County，山路上的人家也去。`
+      : `服務範圍涵蓋 Buncombe County 和一部分 Henderson County，山路上的人家也去。`
+  }
   description={`${company.name} 服務的城鎮與社區。`}
   sectionTitle="城鎮與社區"
 />
