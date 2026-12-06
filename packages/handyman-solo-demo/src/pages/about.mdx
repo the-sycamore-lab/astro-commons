@@ -15,23 +15,22 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("en");
+export const inCity = city ? ` in ${city}` : "";
+export const sinceFounded = company.founded ? ` since ${company.founded}` : "";
+export const inFounded = company.founded ? ` in ${company.founded}` : "";
 
 <AboutLayout
   title="About me"
   heading="I’m Dana. I do the plumbing."
   intro={
-    city
-      ? `${years} years on my own in ${city}, and no plans to hire a sales team.`
-      : `${years} years on my own, and no plans to hire a sales team.`
+    years
+      ? `${years} years on my own${inCity}, and no plans to hire a sales team.`
+      : `I work on my own${inCity}, with no plans to hire a sales team.`
   }
-  description={
-    city
-      ? `${company.owner.name}, a licensed plumber working alone in ${city} since ${company.founded}.`
-      : `${company.owner.name}, a licensed plumber working alone since ${company.founded}.`
-  }
+  description={`${company.owner.name}, a licensed plumber working alone${inCity}${sinceFounded}.`}
 >
 
-I started {company.name} in {company.founded} with a used truck, a cable machine and a promise to myself: I would always be the one who tells people what’s wrong and what it costs.
+I started {company.name}{inFounded} with a used truck, a cable machine and a promise to myself: I would always be the one who tells people what’s wrong and what it costs.
 
 Before that I spent six years with a commercial outfit on the south side. I learned a lot, but I also watched homeowners get sold things they didn’t need by people who had never seen their house. Working alone fixes that. I see the problem, I give you the price, and I do the work.
 

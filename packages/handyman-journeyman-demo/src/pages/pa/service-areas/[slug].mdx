@@ -26,7 +26,11 @@ export const years = await getCompanyYearsInBusiness("pa");
       : `${props.area.name} ਵਿੱਚ ਹੈਂਡੀਮੈਨ`
   }
   heading={`${props.area.name} ਵਿੱਚ ਹੈਂਡੀਮੈਨ`}
-  intro={`ਮੈਂ ${years} ਸਾਲਾਂ ਤੋਂ ${props.area.name} ਦੇ ਘਰ ਠੀਕ ਕਰ ਰਿਹਾ ਹਾਂ। ਪੱਕੇ ਰੇਟ, ਈਮਾਨਦਾਰ ਘੰਟੇ ਦਾ ਰੇਟ, ਅਤੇ ਹਰ ਵਾਰ ਉਹੀ ਬੰਦਾ।`}
+  intro={
+    years
+      ? `ਮੈਂ ${years} ਸਾਲਾਂ ਤੋਂ ${props.area.name} ਦੇ ਘਰ ਠੀਕ ਕਰ ਰਿਹਾ ਹਾਂ। ਪੱਕੇ ਰੇਟ, ਈਮਾਨਦਾਰ ਘੰਟੇ ਦਾ ਰੇਟ, ਅਤੇ ਹਰ ਵਾਰ ਉਹੀ ਬੰਦਾ।`
+      : `ਮੈਂ ${props.area.name} ਦੇ ਘਰ ਠੀਕ ਕਰਦਾ ਹਾਂ। ਪੱਕੇ ਰੇਟ, ਈਮਾਨਦਾਰ ਘੰਟੇ ਦਾ ਰੇਟ, ਅਤੇ ਹਰ ਵਾਰ ਉਹੀ ਬੰਦਾ।`
+  }
   description={`${props.area.name}, ${props.area.county} County ਵਿੱਚ ਸੇਵਾ ਦੇਣ ਵਾਲਾ ਰਜਿਸਟਰਡ, ਬੀਮਾਸ਼ੁਦਾ ਹੈਂਡੀਮੈਨ।`}
   servicesTitle={`${props.area.name} ਵਿੱਚ ਆਮ ਕੰਮ`}
 />

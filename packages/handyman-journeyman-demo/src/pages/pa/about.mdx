@@ -14,19 +14,29 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("pa");
+export const sinceFounded = company.founded ? `${company.founded} ਤੋਂ ` : "";
+export const inFounded = company.founded ? `${company.founded} ਵਿੱਚ ` : "";
 
 <AboutLayout
   title="ਮੇਰੇ ਬਾਰੇ"
-  heading={`ਇੱਕ ਬੰਦਾ, ਇੱਕ ਵੈਨ, ${company.founded} ਤੋਂ`}
-  intro={`${years} ਸਾਲਾਂ ਤੋਂ ਆਪਣੇ ਦਮ ’ਤੇ Pittsburgh ਦੇ ਘਰ ਠੀਕ ਕਰ ਰਿਹਾ ਹਾਂ। ਤੁਸੀਂ ਮੇਰੇ ਨਾਲ ਗੱਲ ਕਰਦੇ ਹੋ, ਅਤੇ ਕੰਮ ਵੀ ਮੈਂ ਕਰਦਾ ਹਾਂ।`}
-  description={`${company.owner.name}, ${company.name} ਦੇ ਮਾਲਕ: ${company.founded} ਤੋਂ Pittsburgh ਵਿੱਚ ਇੱਕ ਬੰਦੇ ਦਾ ਹੈਂਡੀਮੈਨ ਕਾਰੋਬਾਰ।`}
+  heading={
+    company.founded
+      ? `ਇੱਕ ਬੰਦਾ, ਇੱਕ ਵੈਨ, ${company.founded} ਤੋਂ`
+      : `ਇੱਕ ਬੰਦਾ, ਇੱਕ ਵੈਨ`
+  }
+  intro={
+    years
+      ? `${years} ਸਾਲਾਂ ਤੋਂ ਆਪਣੇ ਦਮ ’ਤੇ Pittsburgh ਦੇ ਘਰ ਠੀਕ ਕਰ ਰਿਹਾ ਹਾਂ। ਤੁਸੀਂ ਮੇਰੇ ਨਾਲ ਗੱਲ ਕਰਦੇ ਹੋ, ਅਤੇ ਕੰਮ ਵੀ ਮੈਂ ਕਰਦਾ ਹਾਂ।`
+      : `ਆਪਣੇ ਦਮ ’ਤੇ Pittsburgh ਦੇ ਘਰ ਠੀਕ ਕਰਦਾ ਹਾਂ। ਤੁਸੀਂ ਮੇਰੇ ਨਾਲ ਗੱਲ ਕਰਦੇ ਹੋ, ਅਤੇ ਕੰਮ ਵੀ ਮੈਂ ਕਰਦਾ ਹਾਂ।`
+  }
+  description={`${company.owner.name}, ${company.name} ਦੇ ਮਾਲਕ: ${sinceFounded}Pittsburgh ਵਿੱਚ ਇੱਕ ਬੰਦੇ ਦਾ ਹੈਂਡੀਮੈਨ ਕਾਰੋਬਾਰ।`}
   ownerTitle={company.owner.name}
   photoAlt="Lawrenceville ਦੀ ਇੱਕ ਗਲੀ ਵਿੱਚ ਖੜ੍ਹੀ Mike ਦੀ ਵੈਨ"
   photoBrief="ਪੌੜੀ ਵਾਲੇ ਰੈਕ ਨਾਲ ਚਿੱਟੀ ਵੈਨ, ਕਤਾਰ ਵਾਲੇ ਘਰ ਦੇ ਬਾਹਰ ਖੜ੍ਹੀ"
   storyTitle="ਮੈਂ ਇਕੱਲਾ ਕਿਉਂ ਕੰਮ ਕਰਦਾ ਹਾਂ"
 >
 
-ਮੈਂ ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਵਿੱਚ ਕੰਮ ਕੀਤਾ ਹੈ। ਕੰਮ ਵੱਡੇ ਹੁੰਦੇ ਗਏ, ਟੀਮਾਂ ਨੌਜਵਾਨ ਹੁੰਦੀਆਂ ਗਈਆਂ, ਅਤੇ ਕੋਈ ਵੀ ਇੰਨੀ ਦੇਰ ਨਹੀਂ ਟਿਕਦਾ ਸੀ ਕਿ ਗਾਹਕ ਨੂੰ ਜਾਣ ਸਕੇ। ਜਦੋਂ {company.founded} ਵਿੱਚ ਮੈਂ ਆਪਣਾ ਕੰਮ ਸ਼ੁਰੂ ਕੀਤਾ, ਮੈਂ ਫ਼ੈਸਲਾ ਕੀਤਾ ਕਿ ਇੱਕੋ ਬੰਦਾ ਰਹਾਂਗਾ, ਤਾਂ ਜੋ ਜਿਸਨੂੰ ਤੁਸੀਂ ਕਾਲ ਕਰੋ, ਉਹੀ ਆਵੇ।
+ਮੈਂ ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਵਿੱਚ ਕੰਮ ਕੀਤਾ ਹੈ। ਕੰਮ ਵੱਡੇ ਹੁੰਦੇ ਗਏ, ਟੀਮਾਂ ਨੌਜਵਾਨ ਹੁੰਦੀਆਂ ਗਈਆਂ, ਅਤੇ ਕੋਈ ਵੀ ਇੰਨੀ ਦੇਰ ਨਹੀਂ ਟਿਕਦਾ ਸੀ ਕਿ ਗਾਹਕ ਨੂੰ ਜਾਣ ਸਕੇ। ਜਦੋਂ {inFounded}ਮੈਂ ਆਪਣਾ ਕੰਮ ਸ਼ੁਰੂ ਕੀਤਾ, ਮੈਂ ਫ਼ੈਸਲਾ ਕੀਤਾ ਕਿ ਇੱਕੋ ਬੰਦਾ ਰਹਾਂਗਾ, ਤਾਂ ਜੋ ਜਿਸਨੂੰ ਤੁਸੀਂ ਕਾਲ ਕਰੋ, ਉਹੀ ਆਵੇ।
 
 ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਮੈਂ ਸਭ ਕੁਝ ਨਹੀਂ ਕਰ ਸਕਦਾ, ਅਤੇ ਮੈਂ ਇਹ ਸਾਫ਼ ਦੱਸਦਾ ਹਾਂ। ਮੈਂ ਛੱਤਾਂ ’ਤੇ ਨਹੀਂ ਚੜ੍ਹਦਾ, ਨਵੀਂ ਵਾਇਰਿੰਗ ਨਹੀਂ ਕਰਦਾ ਅਤੇ ਨਵੀਂ ਬਣਤਰ ਵਾਲੇ ਕੰਮ ਨਹੀਂ ਲੈਂਦਾ। ਮੈਂ ਉਹ ਲੰਮੀ ਲਿਸਟ ਵਾਲੇ ਛੋਟੇ ਕੰਮ ਕਰਦਾ ਹਾਂ ਜੋ ਪੁਰਾਣੇ ਘਰ ਨੂੰ ਚੱਲਦਾ ਰੱਖਦੇ ਹਨ: ਬੰਦ ਹੋਣ ਵਾਲੇ ਦਰਵਾਜ਼ੇ, ਬਿਨਾਂ ਮੋਰਿਆਂ ਵਾਲੀਆਂ ਕੰਧਾਂ, ਨਾ ਟਪਕਣ ਵਾਲੀਆਂ ਟੂਟੀਆਂ ਅਤੇ ਟਿਕੀਆਂ ਰਹਿਣ ਵਾਲੀਆਂ ਸ਼ੈਲਫ਼ਾਂ।
 

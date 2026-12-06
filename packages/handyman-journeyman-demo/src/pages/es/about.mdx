@@ -14,19 +14,29 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("es");
+export const sinceFounded = company.founded ? ` desde ${company.founded}` : "";
+export const inFounded = company.founded ? ` en ${company.founded}` : "";
 
 <AboutLayout
   title="Sobre mí"
-  heading={`Una persona, una camioneta, desde ${company.founded}`}
-  intro={`${years} años arreglando casas de Pittsburgh por mi cuenta. Usted habla conmigo, y yo hago el trabajo.`}
-  description={`${company.owner.name}, dueño de ${company.name}: un negocio de reparaciones de una sola persona en Pittsburgh desde ${company.founded}.`}
+  heading={
+    company.founded
+      ? `Una persona, una camioneta,${sinceFounded}`
+      : `Una persona, una camioneta`
+  }
+  intro={
+    years
+      ? `${years} años arreglando casas de Pittsburgh por mi cuenta. Usted habla conmigo, y yo hago el trabajo.`
+      : `Arreglo casas de Pittsburgh por mi cuenta. Usted habla conmigo, y yo hago el trabajo.`
+  }
+  description={`${company.owner.name}, dueño de ${company.name}: un negocio de reparaciones de una sola persona en Pittsburgh${sinceFounded}.`}
   ownerTitle={company.owner.name}
   photoAlt="La camioneta de Mike estacionada en una calle de Lawrenceville"
   photoBrief="La camioneta blanca con portaescaleras, estacionada frente a una casa adosada"
   storyTitle="Por qué trabajo solo"
 >
 
-He trabajado para empresas grandes. Los trabajos se hacían más grandes, las cuadrillas más jóvenes y nadie se quedaba lo suficiente para conocer al cliente. Cuando me independicé en {company.founded}, decidí que sería una sola persona, para que el que contesta sea el que va.
+He trabajado para empresas grandes. Los trabajos se hacían más grandes, las cuadrillas más jóvenes y nadie se quedaba lo suficiente para conocer al cliente. Cuando me independicé{inFounded}, decidí que sería una sola persona, para que el que contesta sea el que va.
 
 Eso significa que no puedo hacerlo todo, y lo digo desde el principio. No me subo a techos, no instalo cableado nuevo y no acepto remodelaciones. Lo que hago es la larga lista de cosas pequeñas que hacen funcionar una casa antigua: puertas que cierran, paredes sin agujeros, llaves que no gotean y repisas que no se caen.
 

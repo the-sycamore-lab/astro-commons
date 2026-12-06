@@ -15,23 +15,22 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("zh-hant");
+export const inCity = city ? `在 ${city} ` : "";
+export const sinceFounded = company.founded ? `自 ${company.founded} 年起` : "";
+export const inFounded = company.founded ? `在 ${company.founded} 年` : "";
 
 <AboutLayout
   title="關於我"
   heading="我是 Dana，水電我來做。"
   intro={
-    city
-      ? `在 ${city} 獨立接案 ${years} 年，完全沒打算請業務團隊。`
-      : `獨立接案 ${years} 年，完全沒打算請業務團隊。`
+    years
+      ? `${inCity}獨立接案 ${years} 年，完全沒打算請業務團隊。`
+      : `${inCity}獨立接案，完全沒打算請業務團隊。`
   }
-  description={
-    city
-      ? `${company.owner.name}，自 ${company.founded} 年起在 ${city} 獨自接案的持照水電師傅。`
-      : `${company.owner.name}，自 ${company.founded} 年起獨自接案的持照水電師傅。`
-  }
+  description={`${company.owner.name}，${sinceFounded}${inCity}獨自接案的持照水電師傅。`}
 >
 
-我在 {company.founded} 年創立 {company.name}，當時只有一台二手車、一台通管機，還有一個對自己的承諾：告訴客人哪裡壞了、要多少錢的，永遠是我本人。
+我{inFounded}創立 {company.name}，當時只有一台二手車、一台通管機，還有一個對自己的承諾：告訴客人哪裡壞了、要多少錢的，永遠是我本人。
 
 在那之前，我在南區一家商用水電公司做了六年。我學到很多，但也看到屋主被從沒看過他們房子的人推銷不需要的東西。一個人做，就解決了這個問題。問題我親自看，價格我親自報，工作我親自做。
 

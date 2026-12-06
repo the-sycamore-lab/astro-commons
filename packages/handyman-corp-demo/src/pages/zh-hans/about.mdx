@@ -14,18 +14,24 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("zh-hans");
+export const sinceFounded = company.founded ? `自 ${company.founded} 年起` : "";
+export const inFounded = company.founded ? `在 ${company.founded} 年` : "";
 
 <AboutLayout
   title="关于我们"
-  heading={`自 ${company.founded} 年起家族经营`}
-  intro={`${years} 年、${company.stats.technicians} 位水管师傅，电话依然由我们自己接。`}
-  description={`${company.legalName}：自 ${company.founded} 年起家族经营。`}
+  heading={`${sinceFounded}家族经营`}
+  intro={
+    years
+      ? `${years} 年、${company.stats.technicians} 位水管师傅，电话依然由我们自己接。`
+      : `${company.stats.technicians} 位水管师傅，电话依然由我们自己接。`
+  }
+  description={`${company.legalName}：${sinceFounded}家族经营。`}
   photoAlt="Fairwater 的第一辆工程车，1987 年"
   photoBrief="最初那辆工程车的老照片，或现在车队排成一排的照片"
   storyTitle="一辆工程车，一个电话"
 >
 
-Walt Brenner 在 {company.founded} 年凭一辆工程车创办了 {company.name}，还立下一个他至今仍对每位新员工重复的承诺：拿起扳手之前，先把价格告诉客户。
+Walt Brenner {inFounded}凭一辆工程车创办了 {company.name}，还立下一个他至今仍对每位新员工重复的承诺：拿起扳手之前，先把价格告诉客户。
 
 如今我们有 {company.stats.technicians} 辆工程车跑遍整个地区，但车身上的电话号码从没变过。每位水管师傅都是持证上岗的正式员工，在我们自己的车间接受培训；每一份大额报价发出前，我们仍会全家一起把关。
 

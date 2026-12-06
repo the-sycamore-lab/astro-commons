@@ -26,7 +26,11 @@ export const years = await getCompanyYearsInBusiness("en");
       : `Plumber in ${props.area.name}`
   }
   heading={`Plumber in ${props.area.name}`}
-  intro={`${company.name} has served ${props.area.name} homes and businesses for ${years} years. Same-day windows, flat-rate pricing and a licensed plumber on every call.`}
+  intro={
+    years
+      ? `${company.name} has served ${props.area.name} homes and businesses for ${years} years. Same-day windows, flat-rate pricing and a licensed plumber on every call.`
+      : `${company.name} serves ${props.area.name} homes and businesses. Same-day windows, flat-rate pricing and a licensed plumber on every call.`
+  }
   description={`Licensed plumbers serving ${props.area.name}, ${props.area.county} County.`}
   servicesTitle={`Plumbing services in ${props.area.name}`}
 />

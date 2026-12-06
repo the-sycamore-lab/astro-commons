@@ -26,7 +26,11 @@ export const years = await getCompanyYearsInBusiness("es");
       : `Plomero en ${props.area.name}`
   }
   heading={`Plomero en ${props.area.name}`}
-  intro={`${company.name} lleva ${years} años al servicio de los propietarios de ${props.area.name}. Precios por escrito, dos años de garantía y un plomero de Brandt con licencia en cada visita.`}
+  intro={
+    years
+      ? `${company.name} lleva ${years} años al servicio de los propietarios de ${props.area.name}. Precios por escrito, dos años de garantía y un plomero de Brandt con licencia en cada visita.`
+      : `${company.name} está al servicio de los propietarios de ${props.area.name}. Precios por escrito, dos años de garantía y un plomero de Brandt con licencia en cada visita.`
+  }
   description={`Plomeros con licencia en ${props.area.name}, condado de ${props.area.county}.`}
   servicesTitle={`Servicios de plomería en ${props.area.name}`}
 />

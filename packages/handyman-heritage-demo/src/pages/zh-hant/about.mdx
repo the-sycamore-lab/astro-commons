@@ -14,18 +14,31 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("zh-hant");
+export const inFounded = company.founded ? `${company.founded} 年，` : "";
 
 <AboutLayout
   title="我們的故事"
-  heading={`自 ${company.founded} 年起，Brandt 家三代人`}
-  intro={`在 Kinnickinnic Avenue 走過 ${years} 年，${company.stats.technicians} 位持照水電師傅，每輛貨車上都是同一個家族的姓。`}
-  description={`${company.legalName}：自 ${company.founded} 年起的 Milwaukee 家族水電行。`}
+  heading={
+    company.founded
+      ? `自 ${company.founded} 年起，Brandt 家三代人`
+      : `Brandt 家三代人`
+  }
+  intro={
+    years
+      ? `在 Kinnickinnic Avenue 走過 ${years} 年，${company.stats.technicians} 位持照水電師傅，每輛貨車上都是同一個家族的姓。`
+      : `Kinnickinnic Avenue 上的一間店面，${company.stats.technicians} 位持照水電師傅，每輛貨車上都是同一個家族的姓。`
+  }
+  description={
+    company.founded
+      ? `${company.legalName}：自 ${company.founded} 年起的 Milwaukee 家族水電行。`
+      : `${company.legalName}：Milwaukee 家族水電行。`
+  }
   photoAlt="1962 年，Walter Brandt 站在第一輛貨車旁"
   photoBrief="Walter Brandt 和第一輛漆上字的貨車在店門外的老照片"
   storyTitle="一輛貨車，門上一個名字"
 >
 
-{company.founded} 年，Walter Brandt 以 Brandt Plumbing 之名創立了 {company.name}。他只有一輛貨車、Kinnickinnic Avenue 上的一間店面，車門上的名字是請同一條街上的招牌師傅漆的。他開工前一定先告訴每位顧客價錢，電話也都親自接：白天在店裡接，晚上在家裡接。
+{inFounded}Walter Brandt 以 Brandt Plumbing 之名創立了 {company.name}。他只有一輛貨車、Kinnickinnic Avenue 上的一間店面，車門上的名字是請同一條街上的招牌師傅漆的。他開工前一定先告訴每位顧客價錢，電話也都親自接：白天在店裡接，晚上在家裡接。
 
 1989 年，他的兒子 Frank 接手，增加了鍋爐和暖氣服務，電話號碼一直沒換。當女兒 Nora 和 Kate 都考取了水電技師執照，他請人把招牌重新漆過：Brandt & Daughters。
 

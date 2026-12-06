@@ -14,18 +14,24 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("es");
+export const sinceFounded = company.founded ? ` desde ${company.founded}` : "";
+export const inFounded = company.founded ? ` en ${company.founded}` : "";
 
 <AboutLayout
   title="Nosotros"
-  heading={`Despachando en Denver desde ${company.founded}`}
-  intro={`${years} años, ${company.stats.technicians} plomeros con licencia y un despacho que contesta a cualquier hora.`}
-  description={`${company.legalName}: plomeros de Denver para casas y negocios desde ${company.founded}.`}
+  heading={`Despachando en Denver${sinceFounded}`}
+  intro={
+    years
+      ? `${years} años, ${company.stats.technicians} plomeros con licencia y un despacho que contesta a cualquier hora.`
+      : `${company.stats.technicians} plomeros con licencia y un despacho que contesta a cualquier hora.`
+  }
+  description={`${company.legalName}: plomeros de Denver para casas y negocios${sinceFounded}.`}
   photoAlt="La flota de Northgate alineada frente al almacén de Globeville"
   photoBrief="La flota a las 6:45am, camiones alineados frente al almacén antes del despacho"
   storyTitle="Dos camiones, y luego un tablero de despacho"
 >
 
-Dana Okafor fundó {company.name} en {company.founded} con dos camiones y un local alquilado en Globeville. La primera contratación no fue un plomero: fue un despachador, para que cada llamada tuviera respuesta mientras los dos camiones estaban fuera.
+Dana Okafor fundó {company.name}{inFounded} con dos camiones y un local alquilado en Globeville. La primera contratación no fue un plomero: fue un despachador, para que cada llamada tuviera respuesta mientras los dos camiones estaban fuera.
 
 Ese tablero creció hasta convertirse en el despacho que hoy asigna a {company.stats.technicians} plomeros con licencia por toda el área metropolitana. Cada plomero es empleado de Northgate, formado en nuestro propio taller, en un camión equipado para los trabajos que probablemente le toquen ese día.
 

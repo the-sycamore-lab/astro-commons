@@ -15,18 +15,20 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("zh-hant");
+export const aroundCity = city ? `在 ${city} 一帶` : "在這一帶";
+export const sinceFounded = company.founded ? `自 ${company.founded} 年起` : "";
 
 <AboutLayout
   title="我們一家人"
   heading="我們是 Hollis 一家"
   intro={
-    city
-      ? `五個人、兩台車，還有 Haywood Road 上的一間店。我們在 ${city} 一帶修東西已經 ${years} 年了。`
-      : `五個人、兩台車，還有 Haywood Road 上的一間店。我們在這一帶修東西已經 ${years} 年了。`
+    years
+      ? `五個人、兩台車，還有 Haywood Road 上的一間店。我們${aroundCity}修東西已經 ${years} 年了。`
+      : `五個人、兩台車，還有 Haywood Road 上的一間店。我們${aroundCity}修東西。`
   }
   description={
     city
-      ? `${company.legalName}：自 ${company.founded} 年起在 ${city} 經營的家庭水電修繕行。`
-      : `${company.legalName}：自 ${company.founded} 年起經營的家庭水電修繕行。`
+      ? `${company.legalName}：${sinceFounded}在 ${city} 經營的家庭水電修繕行。`
+      : `${company.legalName}：${sinceFounded}家庭經營的水電修繕行。`
   }
 />

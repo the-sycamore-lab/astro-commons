@@ -14,18 +14,24 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("en");
+export const sinceFounded = company.founded ? ` since ${company.founded}` : "";
+export const inFounded = company.founded ? ` in ${company.founded}` : "";
 
 <AboutLayout
   title="Our story"
-  heading={`Three generations of Brandts since ${company.founded}`}
-  intro={`${years} years on Kinnickinnic Avenue, ${company.stats.technicians} licensed plumbers, and the same family name on every truck.`}
-  description={`${company.legalName}: a Milwaukee family plumbing firm since ${company.founded}.`}
+  heading={`Three generations of Brandts${sinceFounded}`}
+  intro={
+    years
+      ? `${years} years on Kinnickinnic Avenue, ${company.stats.technicians} licensed plumbers, and the same family name on every truck.`
+      : `A shop on Kinnickinnic Avenue, ${company.stats.technicians} licensed plumbers, and the same family name on every truck.`
+  }
+  description={`${company.legalName}: a Milwaukee family plumbing firm${sinceFounded}.`}
   photoAlt="Walter Brandt beside the first truck, 1962"
   photoBrief="Archive photo of Walter Brandt and the first lettered truck outside the shop"
   storyTitle="One truck, one name on the door"
 >
 
-Walter Brandt opened {company.name} in {company.founded} as Brandt Plumbing, with one truck, a storefront on Kinnickinnic Avenue and his name painted on the door by a sign painter down the street. He told every customer the price before he started, and he answered the phone himself, at the shop by day and at home by night.
+Walter Brandt opened {company.name}{inFounded} as Brandt Plumbing, with one truck, a storefront on Kinnickinnic Avenue and his name painted on the door by a sign painter down the street. He told every customer the price before he started, and he answered the phone himself, at the shop by day and at home by night.
 
 His son Frank took over in 1989, added boilers and heating, and kept the phone number. When his daughters Nora and Kate both earned their master plumber licenses, he had the sign repainted: Brandt & Daughters.
 
