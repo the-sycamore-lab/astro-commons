@@ -25,6 +25,8 @@ export function parseCommandLine(
     name,
     packageName: toPackageName(path.basename(path.resolve(directory))),
     theme: requireValue("theme", values.theme),
+    locales: readLocaleList(values.locales),
+    blank: values.blank ?? false,
     repository: readRepository(values.repo),
     ref: values.ref,
   };
@@ -51,19 +53,23 @@ export function resolveOptions(
     name: commandLine.name,
     packageName: commandLine.packageName,
     theme,
+    locales: resolveLocales(commandLine, theme),
+    blank: commandLine.blank,
   };
 }
 
 export const help = `Create a client project from one of the themes in the astro-commons repository.
 
 Usage:
-  npm init @sycamore-lab/astro-template [directory] -- --name <company> --theme <theme> [--repo <url>] [--ref <ref>]
+  npm init @sycamore-lab/astro-template [directory] -- --name <company> --theme <theme> [--locales <list>] [--blank] [--repo <url>] [--ref <ref>]
 
 Clones the repository with git (your own GitHub access applies) and copies the theme's demo.
 
 Options:
   --name <company>         Required. The client's company name
   --theme <theme>          Required. A theme in the repository, such as handyman-solo or home-studio
+  --locales <list>         Languages to keep, comma-separated, such as en or en,es (default: all the demo's)
+  --blank                  Empty the demo's made-up reviews, team, specials, works and about story
   --repo <url>             Repository to clone (default: ${defaultRepository})
   --ref <branch-or-tag>    Branch or tag to copy from (default: the repository's default branch)
   -h, --help               Show this help
@@ -76,6 +82,9 @@ export type CommandLine = {
   readonly name: string;
   readonly packageName: string;
   readonly theme: string;
+  /** The languages asked for, or `undefined` for all the demo's. */
+  readonly locales: readonly string[] | undefined;
+  readonly blank: boolean;
   readonly repository: string;
   readonly ref: string | undefined;
 };
@@ -86,11 +95,17 @@ export type CreateOptions = {
   readonly name: string;
   readonly packageName: string;
   readonly theme: ThemeTemplate;
+  /** The demo's languages to keep, in the demo's order. */
+  readonly locales: readonly string[];
+  /** Whether to empty the demo's made-up content. */
+  readonly blank: boolean;
 };
 
 const optionSpecs = {
   name: { type: "string" },
   theme: { type: "string" },
+  locales: { type: "string" },
+  blank: { type: "boolean" },
   repo: { type: "string" },
   ref: { type: "string" },
   help: { type: "boolean", short: "h" },
@@ -110,6 +125,43 @@ function readDirectory(positionals: readonly string[], name: string): string {
     throw new UsageError(`Unexpected arguments: ${rest.join(" ")}.`);
   }
   return directory ?? toPackageName(name);
+}
+
+function readLocaleList(list: string | undefined): string[] | undefined {
+  if (list === undefined) {
+    return undefined;
+  }
+  const locales = list
+    .split(",")
+    .map((locale) => locale.trim().toLowerCase())
+    .filter(Boolean);
+  if (locales.length === 0) {
+    throw new UsageError("--locales needs at least one language, such as en.");
+  }
+  return locales;
+}
+
+/** The pages of the default language are the ones outside a language folder, so it cannot be dropped. */
+function resolveLocales(
+  commandLine: CommandLine,
+  { name, demo }: ThemeTemplate,
+): readonly string[] {
+  const asked = commandLine.locales;
+  if (asked === undefined) {
+    return demo.locales;
+  }
+  const unknown = asked.filter((locale) => !demo.locales.includes(locale));
+  if (unknown.length > 0) {
+    throw new UsageError(
+      `The ${name} demo has no ${unknown.join(", ")}. Its languages are: ${demo.locales.join(", ")}.`,
+    );
+  }
+  if (!asked.includes(demo.defaultLocale)) {
+    throw new UsageError(
+      `--locales must include ${demo.defaultLocale}, the language of the demo's pages outside a language folder.`,
+    );
+  }
+  return demo.locales.filter((locale) => asked.includes(locale));
 }
 
 /** git would read a URL starting with "-" as an option. */

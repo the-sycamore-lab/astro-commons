@@ -1,8 +1,10 @@
 import { cp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import { emptyMadeUpContent, keepLocales } from "./demo-content.ts";
 import type { CreateOptions } from "./options.ts";
 import { monorepoOnlyFiles, writeStandaloneFiles } from "./project-files.ts";
+import type { YamlEdits } from "./transforms.ts";
 import {
   replaceAllStrings,
   replaceInMarkdown,
@@ -21,20 +23,32 @@ export async function createProject(
   const target = path.resolve(options.directory);
   const existed = await ensureEmpty(target);
   try {
-    await cp(
-      path.join(repoDir, "packages", options.theme.demo.packageName),
-      target,
-      {
-        recursive: true,
-        filter: (source) => !monorepoOnlyFiles.has(path.basename(source)),
-      },
-    );
-    await writeStandaloneFiles(target, repoDir, options);
-    await replaceDemoValues(target, options);
+    await copyDemo(target, repoDir, options);
   } catch (error) {
     await removeWritten(target, existed);
     throw error;
   }
+}
+
+async function copyDemo(
+  target: string,
+  repoDir: string,
+  options: CreateOptions,
+): Promise<void> {
+  await cp(
+    path.join(repoDir, "packages", options.theme.demo.packageName),
+    target,
+    {
+      recursive: true,
+      filter: (source) => !monorepoOnlyFiles.has(path.basename(source)),
+    },
+  );
+  await keepLocales(target, options);
+  if (options.blank) {
+    await emptyMadeUpContent(target);
+  }
+  await replaceDemoValues(target, options);
+  await writeStandaloneFiles(target, repoDir, options);
 }
 
 /** Fails unless `target` is missing or an empty directory. Returns whether it exists. */
@@ -68,9 +82,9 @@ async function removeWritten(target: string, existed: boolean): Promise<void> {
 }
 
 /**
- * Puts the client's name and package name wherever the demo's appear. The demo's legal name is removed, since
- * it would otherwise turn into a made-up entity ("Acme LLC"). All other facts, contact details included, are
- * still the demo's.
+ * Puts the client's name and package name wherever the demo's appear, on the logo included. The demo's legal
+ * name is removed, since it would otherwise turn into a made-up entity ("Acme LLC"). All other facts, contact
+ * details included, are still the demo's.
  */
 async function replaceDemoValues(
   target: string,
@@ -81,33 +95,69 @@ async function replaceDemoValues(
     [demo.companyName, options.name],
     [demo.packageName, options.packageName],
   ]);
+  // A logo that reads as the owner's name ("Dana Reyes") is a person in the wording, not the company.
+  if (demo.shortName !== undefined && demo.shortName !== demo.ownerName) {
+    replacements.set(demo.shortName, options.name);
+  }
   const files = await listTextFiles(target);
   await Promise.all(
     files.map((file) =>
       editFile(target, file, (text) => {
         if (isYaml(file)) {
-          return editYaml(file, text, replacements);
+          return editYaml(file, text, replacements, options);
         }
-        return isMarkdown(file)
+        const replaced = isMarkdown(file)
           ? replaceInMarkdown(text, replacements)
           : replaceAllStrings(text, replacements);
+        return replaced.replaceAll(legalNamePattern, "company.name");
       }),
     ),
   );
 }
+
+/** A page that reads the legal name, which is removed, would print "undefined". */
+const legalNamePattern = /(?<![\w.])company\.legalName\b/gu;
 
 /** Only re-serializes a YAML file that needs a change, so the others keep their exact formatting. */
 function editYaml(
   file: string,
   text: string,
   replacements: ReadonlyMap<string, string>,
+  options: CreateOptions,
 ): string {
-  const removeKeys =
-    path.basename(file) === "company.yaml" ? ["legalName"] : [];
+  const isCompany = path.basename(file) === "company.yaml";
   const needsEdit =
-    [...replacements.keys()].some((key) => text.includes(key)) ||
-    removeKeys.some((key) => new RegExp(`^${key}:`, "mu").test(text));
-  return needsEdit ? replaceInYaml(text, replacements, removeKeys) : text;
+    (isCompany && /^(?:legalName|logo):/mu.test(text)) ||
+    [...replacements.keys()].some((key) => text.includes(key));
+  if (!needsEdit) {
+    return text;
+  }
+  return replaceInYaml(
+    text,
+    replacements,
+    isCompany ? companyEdits(options) : {},
+  );
+}
+
+/** For the company.yaml every language shares and each language's own, whichever holds the key. */
+function companyEdits(options: CreateOptions): YamlEdits {
+  return {
+    set: new Map([
+      ["logo.text", options.name],
+      ["logo.mark", toInitials(options.name)],
+    ]),
+    // The second line of the demo's logo ("Plumbing & Drain") finishes the demo's name.
+    remove: ["legalName", "logo.subtext"],
+  };
+}
+
+/** The monogram beside the name on the logo: "AP" for Acme Plumbing. */
+function toInitials(name: string): string {
+  const words = name.match(/[\p{L}\p{N}]+/gu) ?? [];
+  return words
+    .slice(0, 3)
+    .map((word) => [...word][0]?.toUpperCase() ?? "")
+    .join("");
 }
 
 async function listTextFiles(target: string): Promise<string[]> {

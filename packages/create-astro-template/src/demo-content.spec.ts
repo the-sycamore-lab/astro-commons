@@ -1,0 +1,142 @@
+import { execFile } from "node:child_process";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { promisify } from "node:util";
+
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import type { CreatedProject } from "./test-project.mock.ts";
+import { createTestProject, repoDir, themes } from "./test-project.mock.ts";
+
+/** The repository's own cspell, as a created project has no node_modules. Rejects when a word is unknown. */
+const cspellBin = path.join(repoDir, "node_modules/.bin/cspell");
+const runCspell = promisify(execFile).bind(undefined, cspellBin);
+
+describe("createProject with --locales and --blank", () => {
+  let parent = "";
+  beforeEach(async () => {
+    parent = await mkdtemp(path.join(tmpdir(), "create-astro-template-"));
+  });
+  afterEach(async () => {
+    await rm(parent, { recursive: true, force: true });
+  });
+
+  const create = (
+    theme: string,
+    name?: string,
+    flags?: readonly string[],
+  ): Promise<CreatedProject> => createTestProject(parent, theme, name, flags);
+
+  it.each(themes)(
+    "keeps only the languages asked for in a %s project",
+    async (theme) => {
+      const project = await create(theme, undefined, ["--locales", "en,es"]);
+      expect(project.options.locales).toEqual(["en", "es"]);
+      expect(await project.read("astro.config.mjs")).toContain(
+        'locales: ["en", "es"]',
+      );
+      expect(await project.listLocaleFolders("src/content")).toEqual([
+        "en",
+        "es",
+      ]);
+      expect(await project.listLocaleFolders("src/pages")).toEqual(
+        expect.arrayContaining(["es"]),
+      );
+      expect(await project.listLocaleFolders("src/pages")).not.toEqual(
+        expect.arrayContaining(["pa"]),
+      );
+      expect(project.exists("src/pages/index.md")).toBe(true);
+    },
+  );
+
+  it("keeps the Spanish dictionary only with Spanish", async () => {
+    const withSpanish = await create("handyman-corp");
+    expect(await withSpanish.read("cspell.json")).toContain("dict-es-es");
+    expect(await withSpanish.read("package.json")).toContain("dict-es-es");
+    await rm(withSpanish.options.directory, { recursive: true });
+    const englishOnly = await create("handyman-corp", undefined, [
+      "--locales",
+      "en",
+    ]);
+    const cspell = JSON.parse(await englishOnly.read("cspell.json")) as {
+      import?: string[];
+      language: string;
+      ignoreRegExpList?: string[];
+    };
+    expect(cspell.import).toBeUndefined();
+    expect(cspell.language).toBe("en");
+    expect(cspell.ignoreRegExpList).toBeUndefined();
+    expect(await englishOnly.read("package.json")).not.toContain("dict-es-es");
+  });
+
+  it("allows only the words the project uses", async () => {
+    const project = await create("handyman-solo", undefined, [
+      "--locales",
+      "en",
+    ]);
+    const { words } = JSON.parse(await project.read("cspell.json")) as {
+      words: string[];
+    };
+    expect(words).toEqual(expect.arrayContaining(["Acme", "tankless"]));
+    // A Spanish word of the demo's, and one only the repository's own files use.
+    expect(words).not.toContain("plomería");
+    expect(words).not.toContain("unstub");
+  });
+
+  it.each(themes)(
+    "passes the spell-check as an English-only, blank %s project",
+    async (theme) => {
+      const project = await create(theme, undefined, [
+        "--locales",
+        "en",
+        "--blank",
+      ]);
+      await expect(
+        runCspell(["--no-progress", "--unique", "."], {
+          cwd: project.options.directory,
+        }),
+      ).resolves.toBeDefined();
+    },
+    60_000,
+  );
+
+  it.each(themes)(
+    "empties the made-up content of a blank %s project",
+    async (theme) => {
+      const project = await create(theme, undefined, ["--blank"]);
+      for (const locale of project.options.locales) {
+        const folder = `src/content/${locale}`;
+        for (const list of ["reviews", "testimonials", "team", "specials"]) {
+          if (project.exists(`${folder}/${list}.yaml`)) {
+            expect(await project.read(`${folder}/${list}.yaml`)).toMatch(
+              /^(?:#.*\n)*\n?\[\]\n$/u,
+            );
+          }
+        }
+        expect(await project.readAll(`${folder}/works`)).toBe("");
+        expect(await project.readAll(`${folder}/services`)).not.toBe("");
+      }
+      const about = project.exists("src/pages/about.mdx")
+        ? await project.read("src/pages/about.mdx")
+        : await project.read("src/pages/about.md");
+      expect(about).toMatch(/(?:^---|\/>|^><\/AboutLayout>)\n$/mu);
+      expect(await project.read("README.md")).toContain("emptied");
+    },
+  );
+
+  it("leaves the demo's content in place without --blank", async () => {
+    const project = await create("handyman-corp");
+    expect(await project.read("src/content/en/reviews.yaml")).toContain(
+      "- id: r1",
+    );
+    expect(await project.read("README.md")).not.toContain("emptied");
+  });
+
+  it("explains in the README how to remove a page and where the field docs are", async () => {
+    const project = await create("handyman-corp");
+    const readme = await project.read("README.md");
+    expect(readme).toContain("## Removing a page");
+    expect(readme).toContain("@sycamore-lab/astro-business-schemas");
+  });
+});
