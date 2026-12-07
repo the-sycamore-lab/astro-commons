@@ -60,4 +60,17 @@ node .claude/skills/publishing-packages/version.mjs --dry-run business-schemas=m
 
 Show the user the resulting table with the reason for each grade, and bump for real, the same command without `--dry-run`, once they agree. The run first executes `preVersionCommand` (`check` on every project), then stages the `package.json` files and `package-lock.json`.
 
-Done when `git diff --staged` shows a `version` change for exactly the changed packages. The version commit goes through a pull request like any other change; publishing itself is the manual Publish workflow (`.github/workflows/publish.yml`) on the default branch, started by the user.
+The demos are left out of the release, so nx doesn't touch their dependency ranges. When a bump takes a package outside a demo's range (any major on a `0.x` theme, say `^0.1.0` against `0.2.0`), npm stops linking the workspace copy and locks the last published version under the demo's `node_modules`. The demo would then build against the old release. Look for such entries in the staged lock file:
+
+```sh
+git diff --staged package-lock.json | grep '^+.*-demo/node_modules/@sycamore-lab/'
+```
+
+For each one, set the demo's range in its `package.json` to the new version (`^0.2.0`), then refresh the lock file and stage both:
+
+```sh
+npm install --package-lock-only --ignore-scripts
+git add package-lock.json packages/*-demo/package.json
+```
+
+Done when `git diff --staged` shows a `version` change for exactly the changed packages, plus any demo range that had to follow, and the lock file shows only those versions and ranges. The version commit goes through a pull request like any other change; publishing itself is the manual Publish workflow (`.github/workflows/publish.yml`) on the default branch, started by the user.

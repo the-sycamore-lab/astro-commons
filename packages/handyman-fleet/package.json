@@ -1,6 +1,6 @@
 {
   "name": "@sycamore-lab/astro-handyman-fleet",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Astro sections, layouts and content schemas for medium home-service companies run from a dispatch desk.",
   "repository": {
     "type": "git",

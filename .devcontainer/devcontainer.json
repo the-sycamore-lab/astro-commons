@@ -18,7 +18,8 @@
         "github.vscode-github-actions",
         "bradlc.vscode-tailwindcss",
         "redhat.vscode-yaml",
-        "unifiedjs.vscode-mdx"
+        "unifiedjs.vscode-mdx",
+        "nrwl.angular-console"
       ]
     }
   },
