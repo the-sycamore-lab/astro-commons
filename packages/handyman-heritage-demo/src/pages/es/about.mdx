@@ -14,18 +14,24 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("es");
+export const sinceFounded = company.founded ? ` desde ${company.founded}` : "";
+export const inFounded = company.founded ? ` en ${company.founded}` : "";
 
 <AboutLayout
   title="Nuestra historia"
-  heading={`Tres generaciones de Brandt desde ${company.founded}`}
-  intro={`${years} años en Kinnickinnic Avenue, ${company.stats.technicians} plomeros con licencia y el mismo apellido en cada camioneta.`}
-  description={`${company.legalName}: una empresa familiar de plomería de Milwaukee desde ${company.founded}.`}
+  heading={`Tres generaciones de Brandt${sinceFounded}`}
+  intro={
+    years
+      ? `${years} años en Kinnickinnic Avenue, ${company.stats.technicians} plomeros con licencia y el mismo apellido en cada camioneta.`
+      : `Un local en Kinnickinnic Avenue, ${company.stats.technicians} plomeros con licencia y el mismo apellido en cada camioneta.`
+  }
+  description={`${company.legalName}: una empresa familiar de plomería de Milwaukee${sinceFounded}.`}
   photoAlt="Walter Brandt junto a la primera camioneta, 1962"
   photoBrief="Foto de archivo de Walter Brandt y la primera camioneta rotulada frente al taller"
   storyTitle="Una camioneta, un nombre en la puerta"
 >
 
-Walter Brandt abrió {company.name} en {company.founded} como Brandt Plumbing, con una camioneta, un local en Kinnickinnic Avenue y su nombre pintado en la puerta por un rotulista de la misma calle. A cada cliente le decía el precio antes de empezar, y contestaba el teléfono él mismo: en el taller de día y en su casa de noche.
+Walter Brandt abrió {company.name}{inFounded} como Brandt Plumbing, con una camioneta, un local en Kinnickinnic Avenue y su nombre pintado en la puerta por un rotulista de la misma calle. A cada cliente le decía el precio antes de empezar, y contestaba el teléfono él mismo: en el taller de día y en su casa de noche.
 
 Su hijo Frank tomó las riendas en 1989, sumó calderas y calefacción, y conservó el número de teléfono. Cuando sus hijas Nora y Kate obtuvieron las dos su licencia de maestra plomera, mandó a repintar el letrero: Brandt & Daughters.
 

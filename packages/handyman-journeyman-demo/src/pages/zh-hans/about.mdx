@@ -14,19 +14,29 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("zh-hans");
+export const sinceFounded = company.founded ? `自 ${company.founded} 年起` : "";
+export const inFounded = company.founded ? `${company.founded} 年` : "";
 
 <AboutLayout
   title="关于我"
-  heading={`一个人、一辆车，从 ${company.founded} 年干到今天`}
-  intro={`${years} 年来一个人修匹兹堡的房子。跟您聊的是我，干活的也是我。`}
-  description={`${company.owner.name}，${company.name} 的老板：自 ${company.founded} 年起在匹兹堡经营的一人维修生意。`}
+  heading={
+    company.founded
+      ? `一个人、一辆车，从 ${company.founded} 年干到今天`
+      : `一个人、一辆车`
+  }
+  intro={
+    years
+      ? `${years} 年来一个人修匹兹堡的房子。跟您聊的是我，干活的也是我。`
+      : `一个人修匹兹堡的房子。跟您聊的是我，干活的也是我。`
+  }
+  description={`${company.owner.name}，${company.name} 的老板：${sinceFounded}在匹兹堡经营的一人维修生意。`}
   ownerTitle={company.owner.name}
   photoAlt="Mike 的面包车停在 Lawrenceville 的街上"
   photoBrief="装着梯架的白色面包车，停在一排联排房外"
   storyTitle="我为什么一个人干"
 >
 
-我在大公司干过。活儿越接越大，施工队越来越年轻，没人待得够久去认识客户。{company.founded} 年我出来单干时，就决定只做一个人的生意，这样您打电话找的人，就是来干活的人。
+我在大公司干过。活儿越接越大，施工队越来越年轻，没人待得够久去认识客户。{inFounded}我出来单干时，就决定只做一个人的生意，这样您打电话找的人，就是来干活的人。
 
 这意味着我不是什么都能干，这一点我会提前说清楚。我不上屋顶、不拉新线路，也不接翻新工程。我干的，是让老房子住得舒心的一长串小活儿：关得上的门、没有破洞的墙、不滴水的水龙头，还有挂得稳的搁板。
 

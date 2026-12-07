@@ -15,23 +15,22 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("pa");
+export const inCity = city ? `${city} ਵਿੱਚ ` : "";
+export const sinceFounded = company.founded ? `${company.founded} ਤੋਂ ` : "";
+export const inFounded = company.founded ? `${company.founded} ਵਿੱਚ ` : "";
 
 <AboutLayout
   title="ਮੇਰੇ ਬਾਰੇ"
   heading="ਮੈਂ Dana ਹਾਂ। ਪਲੰਬਿੰਗ ਮੈਂ ਕਰਦੀ ਹਾਂ।"
   intro={
-    city
-      ? `${city} ਵਿੱਚ ${years} ਸਾਲਾਂ ਤੋਂ ਆਪਣਾ ਕੰਮ, ਅਤੇ ਸੇਲਜ਼ ਟੀਮ ਰੱਖਣ ਦਾ ਕੋਈ ਇਰਾਦਾ ਨਹੀਂ।`
-      : `${years} ਸਾਲਾਂ ਤੋਂ ਆਪਣਾ ਕੰਮ, ਅਤੇ ਸੇਲਜ਼ ਟੀਮ ਰੱਖਣ ਦਾ ਕੋਈ ਇਰਾਦਾ ਨਹੀਂ।`
+    years
+      ? `${inCity}${years} ਸਾਲਾਂ ਤੋਂ ਆਪਣਾ ਕੰਮ, ਅਤੇ ਸੇਲਜ਼ ਟੀਮ ਰੱਖਣ ਦਾ ਕੋਈ ਇਰਾਦਾ ਨਹੀਂ।`
+      : `${inCity}ਆਪਣਾ ਕੰਮ, ਅਤੇ ਸੇਲਜ਼ ਟੀਮ ਰੱਖਣ ਦਾ ਕੋਈ ਇਰਾਦਾ ਨਹੀਂ।`
   }
-  description={
-    city
-      ? `${company.owner.name}, ਇੱਕ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ਜੋ ${company.founded} ਤੋਂ ${city} ਵਿੱਚ ਇਕੱਲੀ ਕੰਮ ਕਰ ਰਹੀ ਹੈ।`
-      : `${company.owner.name}, ਇੱਕ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ਜੋ ${company.founded} ਤੋਂ ਇਕੱਲੀ ਕੰਮ ਕਰ ਰਹੀ ਹੈ।`
-  }
+  description={`${company.owner.name}, ਇੱਕ ਲਾਇਸੈਂਸ-ਸ਼ੁਦਾ ਪਲੰਬਰ ਜੋ ${sinceFounded}${inCity}ਇਕੱਲੀ ਕੰਮ ਕਰ ਰਹੀ ਹੈ।`}
 >
 
-ਮੈਂ {company.founded} ਵਿੱਚ ਇੱਕ ਪੁਰਾਣੇ ਟਰੱਕ, ਇੱਕ ਕੇਬਲ ਮਸ਼ੀਨ ਅਤੇ ਆਪਣੇ-ਆਪ ਨਾਲ ਕੀਤੇ ਇੱਕ ਵਾਅਦੇ ਨਾਲ {company.name} ਸ਼ੁਰੂ ਕੀਤੀ: ਲੋਕਾਂ ਨੂੰ ਇਹ ਦੱਸਣ ਵਾਲੀ ਕਿ ਕੀ ਖ਼ਰਾਬ ਹੈ ਅਤੇ ਕਿੰਨਾ ਖ਼ਰਚਾ ਆਵੇਗਾ, ਹਮੇਸ਼ਾ ਮੈਂ ਹੀ ਹੋਵਾਂਗੀ।
+ਮੈਂ {inFounded}ਇੱਕ ਪੁਰਾਣੇ ਟਰੱਕ, ਇੱਕ ਕੇਬਲ ਮਸ਼ੀਨ ਅਤੇ ਆਪਣੇ-ਆਪ ਨਾਲ ਕੀਤੇ ਇੱਕ ਵਾਅਦੇ ਨਾਲ {company.name} ਸ਼ੁਰੂ ਕੀਤੀ: ਲੋਕਾਂ ਨੂੰ ਇਹ ਦੱਸਣ ਵਾਲੀ ਕਿ ਕੀ ਖ਼ਰਾਬ ਹੈ ਅਤੇ ਕਿੰਨਾ ਖ਼ਰਚਾ ਆਵੇਗਾ, ਹਮੇਸ਼ਾ ਮੈਂ ਹੀ ਹੋਵਾਂਗੀ।
 
 ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਮੈਂ ਦੱਖਣੀ ਪਾਸੇ ਦੀ ਇੱਕ ਕਮਰਸ਼ੀਅਲ ਕੰਪਨੀ ਨਾਲ ਛੇ ਸਾਲ ਕੰਮ ਕੀਤਾ। ਮੈਂ ਬਹੁਤ ਕੁਝ ਸਿੱਖਿਆ, ਪਰ ਇਹ ਵੀ ਦੇਖਿਆ ਕਿ ਘਰਾਂ ਦੇ ਮਾਲਕਾਂ ਨੂੰ ਉਹ ਲੋਕ ਬੇਲੋੜੀਆਂ ਚੀਜ਼ਾਂ ਵੇਚਦੇ ਸਨ ਜਿਨ੍ਹਾਂ ਨੇ ਕਦੇ ਉਹਨਾਂ ਦਾ ਘਰ ਦੇਖਿਆ ਵੀ ਨਹੀਂ ਸੀ। ਇਕੱਲੇ ਕੰਮ ਕਰਨ ਨਾਲ ਇਹ ਮਸਲਾ ਹੱਲ ਹੋ ਜਾਂਦਾ ਹੈ। ਸਮੱਸਿਆ ਮੈਂ ਦੇਖਦੀ ਹਾਂ, ਕੀਮਤ ਮੈਂ ਦੱਸਦੀ ਹਾਂ, ਅਤੇ ਕੰਮ ਮੈਂ ਕਰਦੀ ਹਾਂ।
 

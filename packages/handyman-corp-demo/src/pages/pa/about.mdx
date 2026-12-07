@@ -14,18 +14,24 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("pa");
+export const sinceFounded = company.founded ? `${company.founded} ਤੋਂ ` : "";
+export const inFounded = company.founded ? `${company.founded} ਵਿੱਚ ` : "";
 
 <AboutLayout
   title="ਸਾਡੇ ਬਾਰੇ"
-  heading={`${company.founded} ਤੋਂ ਪਰਿਵਾਰ ਦੀ ਮਲਕੀਅਤ`}
-  intro={`${years} ਸਾਲ, ${company.stats.technicians} ਪਲੰਬਰ, ਅਤੇ ਫ਼ੋਨ ਅੱਜ ਵੀ ਅਸੀਂ ਖ਼ੁਦ ਚੁੱਕਦੇ ਹਾਂ।`}
-  description={`${company.legalName}: ${company.founded} ਤੋਂ ਪਰਿਵਾਰ ਦੀ ਮਲਕੀਅਤ।`}
+  heading={`${sinceFounded}ਪਰਿਵਾਰ ਦੀ ਮਲਕੀਅਤ`}
+  intro={
+    years
+      ? `${years} ਸਾਲ, ${company.stats.technicians} ਪਲੰਬਰ, ਅਤੇ ਫ਼ੋਨ ਅੱਜ ਵੀ ਅਸੀਂ ਖ਼ੁਦ ਚੁੱਕਦੇ ਹਾਂ।`
+      : `${company.stats.technicians} ਪਲੰਬਰ, ਅਤੇ ਫ਼ੋਨ ਅੱਜ ਵੀ ਅਸੀਂ ਖ਼ੁਦ ਚੁੱਕਦੇ ਹਾਂ।`
+  }
+  description={`${company.legalName}: ${sinceFounded}ਪਰਿਵਾਰ ਦੀ ਮਲਕੀਅਤ।`}
   photoAlt="Fairwater ਦੀ ਪਹਿਲੀ ਵੈਨ, 1987"
   photoBrief="ਅਸਲੀ ਵੈਨ ਦੀ ਪੁਰਾਣੀ ਫ਼ੋਟੋ, ਜਾਂ ਕਤਾਰ ਵਿੱਚ ਖੜ੍ਹਾ ਮੌਜੂਦਾ ਬੇੜਾ"
   storyTitle="ਇੱਕ ਵੈਨ, ਇੱਕ ਫ਼ੋਨ ਨੰਬਰ"
 >
 
-Walt Brenner ਨੇ {company.founded} ਵਿੱਚ ਇੱਕ ਵੈਨ ਅਤੇ ਇੱਕ ਵਾਅਦੇ ਨਾਲ {company.name} ਸ਼ੁਰੂ ਕੀਤੀ, ਜੋ ਉਹ ਅੱਜ ਵੀ ਹਰ ਨਵੇਂ ਮੁਲਾਜ਼ਮ ਨੂੰ ਦੁਹਰਾਉਂਦੇ ਹਨ: ਪਾਨਾ ਚੁੱਕਣ ਤੋਂ ਪਹਿਲਾਂ ਲੋਕਾਂ ਨੂੰ ਕੀਮਤ ਦੱਸੋ।
+Walt Brenner ਨੇ {inFounded}ਇੱਕ ਵੈਨ ਅਤੇ ਇੱਕ ਵਾਅਦੇ ਨਾਲ {company.name} ਸ਼ੁਰੂ ਕੀਤੀ, ਜੋ ਉਹ ਅੱਜ ਵੀ ਹਰ ਨਵੇਂ ਮੁਲਾਜ਼ਮ ਨੂੰ ਦੁਹਰਾਉਂਦੇ ਹਨ: ਪਾਨਾ ਚੁੱਕਣ ਤੋਂ ਪਹਿਲਾਂ ਲੋਕਾਂ ਨੂੰ ਕੀਮਤ ਦੱਸੋ।
 
 ਅੱਜ ਸਾਡੇ {company.stats.technicians} ਟਰੱਕ ਪੂਰੇ ਇਲਾਕੇ ਵਿੱਚ ਚੱਲਦੇ ਹਨ, ਪਰ ਉਨ੍ਹਾਂ ’ਤੇ ਲਿਖਿਆ ਫ਼ੋਨ ਨੰਬਰ ਨਹੀਂ ਬਦਲਿਆ। ਹਰ ਪਲੰਬਰ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਮੁਲਾਜ਼ਮ ਹੈ, ਜਿਸ ਨੂੰ ਸਾਡੀ ਆਪਣੀ ਵਰਕਸ਼ਾਪ ਵਿੱਚ ਸਿਖਲਾਈ ਮਿਲੀ ਹੈ, ਅਤੇ ਹਰ ਵੱਡਾ ਅੰਦਾਜ਼ਾ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਅੱਜ ਵੀ ਪਰਿਵਾਰ ਵਜੋਂ ਉਸ ਨੂੰ ਵੇਖਦੇ ਹਾਂ।
 

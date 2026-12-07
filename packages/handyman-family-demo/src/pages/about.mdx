@@ -15,18 +15,20 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("en");
+export const aroundCity = city ? `around ${city}` : "around here";
+export const sinceFounded = company.founded ? ` since ${company.founded}` : "";
 
 <AboutLayout
   title="Our family"
   heading="We’re the Hollises"
   intro={
-    city
-      ? `Five of us, two trucks and a shop on Haywood Road. We’ve been fixing things around ${city} for ${years} years.`
-      : `Five of us, two trucks and a shop on Haywood Road. We’ve been fixing things around here for ${years} years.`
+    years
+      ? `Five of us, two trucks and a shop on Haywood Road. We’ve been fixing things ${aroundCity} for ${years} years.`
+      : `Five of us, two trucks and a shop on Haywood Road. We fix things ${aroundCity}.`
   }
   description={
     city
-      ? `${company.legalName}: a family plumbing and repair business in ${city} since ${company.founded}.`
-      : `${company.legalName}: a family plumbing and repair business since ${company.founded}.`
+      ? `${company.legalName}: a family plumbing and repair business in ${city}${sinceFounded}.`
+      : `${company.legalName}: a family plumbing and repair business${sinceFounded}.`
   }
 />

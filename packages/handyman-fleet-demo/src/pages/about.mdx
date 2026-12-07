@@ -14,18 +14,24 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("en");
+export const sinceFounded = company.founded ? ` since ${company.founded}` : "";
+export const inFounded = company.founded ? ` in ${company.founded}` : "";
 
 <AboutLayout
   title="About us"
-  heading={`Dispatching across Denver since ${company.founded}`}
-  intro={`${years} years, ${company.stats.technicians} licensed plumbers, and one dispatch desk that answers around the clock.`}
-  description={`${company.legalName}: Denver plumbers for homes and businesses since ${company.founded}.`}
+  heading={`Dispatching across Denver${sinceFounded}`}
+  intro={
+    years
+      ? `${years} years, ${company.stats.technicians} licensed plumbers, and one dispatch desk that answers around the clock.`
+      : `${company.stats.technicians} licensed plumbers, and one dispatch desk that answers around the clock.`
+  }
+  description={`${company.legalName}: Denver plumbers for homes and businesses${sinceFounded}.`}
   photoAlt="The Northgate fleet lined up outside the Globeville warehouse"
   photoBrief="The fleet at 6:45am, trucks lined up outside the warehouse before dispatch"
   storyTitle="Two trucks, then a dispatch board"
 >
 
-Dana Okafor started {company.name} in {company.founded} with two trucks and a rented bay in Globeville. The first hire wasn’t a plumber: it was a dispatcher, so every call got answered while both trucks were out.
+Dana Okafor started {company.name}{inFounded} with two trucks and a rented bay in Globeville. The first hire wasn’t a plumber: it was a dispatcher, so every call got answered while both trucks were out.
 
 That board grew into the desk that now routes {company.stats.technicians} licensed plumbers across the metro. Every plumber is a Northgate employee, trained in our own shop, in a truck stocked for the jobs it’s likely to see that day.
 

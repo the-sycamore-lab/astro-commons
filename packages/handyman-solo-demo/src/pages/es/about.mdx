@@ -15,23 +15,22 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("es");
+export const inCity = city ? ` en ${city}` : "";
+export const sinceFounded = company.founded ? ` desde ${company.founded}` : "";
+export const inFounded = company.founded ? ` en ${company.founded}` : "";
 
 <AboutLayout
   title="Sobre mí"
   heading="Soy Dana. Yo hago la plomería."
   intro={
-    city
-      ? `${years} años por mi cuenta en ${city}, y ningún plan de contratar a un equipo de ventas.`
-      : `${years} años por mi cuenta, y ningún plan de contratar a un equipo de ventas.`
+    years
+      ? `${years} años por mi cuenta${inCity}, y ningún plan de contratar a un equipo de ventas.`
+      : `Trabajo por mi cuenta${inCity}, sin ningún plan de contratar a un equipo de ventas.`
   }
-  description={
-    city
-      ? `${company.owner.name}, plomera con licencia que trabaja sola en ${city} desde ${company.founded}.`
-      : `${company.owner.name}, plomera con licencia que trabaja sola desde ${company.founded}.`
-  }
+  description={`${company.owner.name}, plomera con licencia que trabaja sola${inCity}${sinceFounded}.`}
 >
 
-Empecé {company.name} en {company.founded} con una camioneta usada, una máquina de cable y una promesa a mí misma: siempre sería yo quien le dijera a la gente qué está mal y cuánto cuesta.
+Empecé {company.name}{inFounded} con una camioneta usada, una máquina de cable y una promesa a mí misma: siempre sería yo quien le dijera a la gente qué está mal y cuánto cuesta.
 
 Antes de eso pasé seis años en una empresa comercial del lado sur. Aprendí mucho, pero también vi cómo a los dueños de casa les vendían cosas que no necesitaban personas que nunca habían visto su casa. Trabajar sola arregla eso. Yo veo el problema, yo le doy el precio y yo hago el trabajo.
 

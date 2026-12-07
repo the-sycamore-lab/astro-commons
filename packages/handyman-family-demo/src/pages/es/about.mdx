@@ -15,18 +15,20 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("es");
+export const aroundCity = city ? `en ${city}` : "por aquí";
+export const sinceFounded = company.founded ? ` desde ${company.founded}` : "";
 
 <AboutLayout
   title="Nuestra familia"
   heading="Somos los Hollis"
   intro={
-    city
-      ? `Cinco personas, dos camionetas y un taller en Haywood Road. Llevamos ${years} años arreglando cosas en ${city}.`
-      : `Cinco personas, dos camionetas y un taller en Haywood Road. Llevamos ${years} años arreglando cosas por aquí.`
+    years
+      ? `Cinco personas, dos camionetas y un taller en Haywood Road. Llevamos ${years} años arreglando cosas ${aroundCity}.`
+      : `Cinco personas, dos camionetas y un taller en Haywood Road. Arreglamos cosas ${aroundCity}.`
   }
   description={
     city
-      ? `${company.legalName}: un negocio familiar de plomería y reparaciones en ${city} desde ${company.founded}.`
-      : `${company.legalName}: un negocio familiar de plomería y reparaciones desde ${company.founded}.`
+      ? `${company.legalName}: un negocio familiar de plomería y reparaciones en ${city}${sinceFounded}.`
+      : `${company.legalName}: un negocio familiar de plomería y reparaciones${sinceFounded}.`
   }
 />

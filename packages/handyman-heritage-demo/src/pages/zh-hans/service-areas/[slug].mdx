@@ -26,7 +26,11 @@ export const years = await getCompanyYearsInBusiness("zh-hans");
       : `${props.area.name} 水管工`
   }
   heading={`${props.area.name} 水管工`}
-  intro={`${company.name} 已为 ${props.area.name} 的房主服务 ${years} 年。书面报价，两年保修，每次上门的都是持证的 Brandt 水管工。`}
+  intro={
+    years
+      ? `${company.name} 已为 ${props.area.name} 的房主服务 ${years} 年。书面报价，两年保修，每次上门的都是持证的 Brandt 水管工。`
+      : `${company.name} 为 ${props.area.name} 的房主服务。书面报价，两年保修，每次上门的都是持证的 Brandt 水管工。`
+  }
   description={`服务 ${props.area.county} County ${props.area.name} 的持证水管工。`}
   servicesTitle={`${props.area.name} 的水管服务`}
 />

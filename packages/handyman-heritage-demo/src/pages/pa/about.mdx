@@ -14,18 +14,24 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("pa");
+export const sinceFounded = company.founded ? `${company.founded} ਤੋਂ ` : "";
+export const inFounded = company.founded ? `${company.founded} ਵਿੱਚ ` : "";
 
 <AboutLayout
   title="ਸਾਡੀ ਕਹਾਣੀ"
-  heading={`${company.founded} ਤੋਂ Brandt ਪਰਿਵਾਰ ਦੀਆਂ ਤਿੰਨ ਪੀੜ੍ਹੀਆਂ`}
-  intro={`Kinnickinnic Avenue ਉੱਤੇ ${years} ਸਾਲ, ${company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ, ਅਤੇ ਹਰ ਟਰੱਕ ’ਤੇ ਉਹੀ ਪਰਿਵਾਰਕ ਨਾਮ।`}
-  description={`${company.legalName}: ${company.founded} ਤੋਂ Milwaukee ਦੀ ਇੱਕ ਪਰਿਵਾਰਕ ਪਲੰਬਿੰਗ ਫ਼ਰਮ।`}
+  heading={`${sinceFounded}Brandt ਪਰਿਵਾਰ ਦੀਆਂ ਤਿੰਨ ਪੀੜ੍ਹੀਆਂ`}
+  intro={
+    years
+      ? `Kinnickinnic Avenue ਉੱਤੇ ${years} ਸਾਲ, ${company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ, ਅਤੇ ਹਰ ਟਰੱਕ ’ਤੇ ਉਹੀ ਪਰਿਵਾਰਕ ਨਾਮ।`
+      : `Kinnickinnic Avenue ਉੱਤੇ ਇੱਕ ਦੁਕਾਨ, ${company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ, ਅਤੇ ਹਰ ਟਰੱਕ ’ਤੇ ਉਹੀ ਪਰਿਵਾਰਕ ਨਾਮ।`
+  }
+  description={`${company.legalName}: ${sinceFounded}Milwaukee ਦੀ ਇੱਕ ਪਰਿਵਾਰਕ ਪਲੰਬਿੰਗ ਫ਼ਰਮ।`}
   photoAlt="1962 ਵਿੱਚ ਪਹਿਲੇ ਟਰੱਕ ਕੋਲ ਖੜ੍ਹੇ Walter Brandt"
   photoBrief="ਦੁਕਾਨ ਦੇ ਬਾਹਰ Walter Brandt ਅਤੇ ਨਾਮ ਲਿਖੇ ਪਹਿਲੇ ਟਰੱਕ ਦੀ ਪੁਰਾਣੀ ਫ਼ੋਟੋ"
   storyTitle="ਇੱਕ ਟਰੱਕ, ਦਰਵਾਜ਼ੇ ’ਤੇ ਇੱਕ ਨਾਮ"
 >
 
-Walter Brandt ਨੇ {company.founded} ਵਿੱਚ {company.name} ਨੂੰ Brandt Plumbing ਦੇ ਨਾਮ ਨਾਲ ਖੋਲ੍ਹਿਆ ਸੀ: ਇੱਕ ਟਰੱਕ, Kinnickinnic Avenue ਉੱਤੇ ਇੱਕ ਦੁਕਾਨ, ਅਤੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ਉਨ੍ਹਾਂ ਦਾ ਨਾਮ, ਜੋ ਗਲੀ ਦੇ ਇੱਕ ਸਾਈਨ ਪੇਂਟਰ ਨੇ ਲਿਖਿਆ ਸੀ। ਉਹ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਗਾਹਕ ਨੂੰ ਕੀਮਤ ਦੱਸਦੇ ਸਨ, ਅਤੇ ਫ਼ੋਨ ਆਪ ਚੁੱਕਦੇ ਸਨ, ਦਿਨੇ ਦੁਕਾਨ ’ਤੇ ਅਤੇ ਰਾਤੀਂ ਘਰ।
+Walter Brandt ਨੇ {inFounded}{company.name} ਨੂੰ Brandt Plumbing ਦੇ ਨਾਮ ਨਾਲ ਖੋਲ੍ਹਿਆ ਸੀ: ਇੱਕ ਟਰੱਕ, Kinnickinnic Avenue ਉੱਤੇ ਇੱਕ ਦੁਕਾਨ, ਅਤੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ਉਨ੍ਹਾਂ ਦਾ ਨਾਮ, ਜੋ ਗਲੀ ਦੇ ਇੱਕ ਸਾਈਨ ਪੇਂਟਰ ਨੇ ਲਿਖਿਆ ਸੀ। ਉਹ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਗਾਹਕ ਨੂੰ ਕੀਮਤ ਦੱਸਦੇ ਸਨ, ਅਤੇ ਫ਼ੋਨ ਆਪ ਚੁੱਕਦੇ ਸਨ, ਦਿਨੇ ਦੁਕਾਨ ’ਤੇ ਅਤੇ ਰਾਤੀਂ ਘਰ।
 
 ਉਨ੍ਹਾਂ ਦੇ ਪੁੱਤਰ Frank ਨੇ 1989 ਵਿੱਚ ਕੰਮ ਸੰਭਾਲਿਆ, ਬੋਇਲਰ ਅਤੇ ਹੀਟਿੰਗ ਦਾ ਕੰਮ ਜੋੜਿਆ, ਅਤੇ ਫ਼ੋਨ ਨੰਬਰ ਉਹੀ ਰੱਖਿਆ। ਜਦੋਂ ਉਨ੍ਹਾਂ ਦੀਆਂ ਧੀਆਂ Nora ਅਤੇ Kate ਦੋਹਾਂ ਨੇ ਮਾਸਟਰ ਪਲੰਬਰ ਦੇ ਲਾਇਸੈਂਸ ਲੈ ਲਏ, ਤਾਂ ਉਨ੍ਹਾਂ ਨੇ ਬੋਰਡ ਮੁੜ ਪੇਂਟ ਕਰਵਾਇਆ: Brandt & Daughters।
 

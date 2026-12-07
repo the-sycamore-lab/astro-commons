@@ -14,18 +14,24 @@ export const entry = await getLocalizedEntry(
 );
 export const company = entry.data;
 export const years = await getCompanyYearsInBusiness("pa");
+export const sinceFounded = company.founded ? `${company.founded} ਤੋਂ ` : "";
+export const inFounded = company.founded ? `${company.founded} ਵਿੱਚ ` : "";
 
 <AboutLayout
   title="ਸਾਡੇ ਬਾਰੇ"
-  heading={`${company.founded} ਤੋਂ ਪੂਰੇ Denver ਵਿੱਚ ਡਿਸਪੈਚ`}
-  intro={`${years} ਸਾਲ, ${company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ, ਅਤੇ ਇੱਕ ਡਿਸਪੈਚ ਡੈਸਕ ਜੋ ਚੌਵੀ ਘੰਟੇ ਜਵਾਬ ਦਿੰਦਾ ਹੈ।`}
-  description={`${company.legalName}: ${company.founded} ਤੋਂ ਘਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਲਈ Denver ਦੇ ਪਲੰਬਰ।`}
+  heading={`${sinceFounded}ਪੂਰੇ Denver ਵਿੱਚ ਡਿਸਪੈਚ`}
+  intro={
+    years
+      ? `${years} ਸਾਲ, ${company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ, ਅਤੇ ਇੱਕ ਡਿਸਪੈਚ ਡੈਸਕ ਜੋ ਚੌਵੀ ਘੰਟੇ ਜਵਾਬ ਦਿੰਦਾ ਹੈ।`
+      : `${company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ, ਅਤੇ ਇੱਕ ਡਿਸਪੈਚ ਡੈਸਕ ਜੋ ਚੌਵੀ ਘੰਟੇ ਜਵਾਬ ਦਿੰਦਾ ਹੈ।`
+  }
+  description={`${company.legalName}: ${sinceFounded}ਘਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਲਈ Denver ਦੇ ਪਲੰਬਰ।`}
   photoAlt="Globeville ਗੋਦਾਮ ਦੇ ਬਾਹਰ ਕਤਾਰ ਵਿੱਚ ਖੜ੍ਹਾ Northgate ਫਲੀਟ"
   photoBrief="ਸਵੇਰੇ 6:45 ਵਜੇ ਫਲੀਟ, ਡਿਸਪੈਚ ਤੋਂ ਪਹਿਲਾਂ ਗੋਦਾਮ ਦੇ ਬਾਹਰ ਕਤਾਰ ਵਿੱਚ ਟਰੱਕ"
   storyTitle="ਦੋ ਟਰੱਕ, ਫਿਰ ਇੱਕ ਡਿਸਪੈਚ ਬੋਰਡ"
 >
 
-Dana Okafor ਨੇ {company.founded} ਵਿੱਚ ਦੋ ਟਰੱਕਾਂ ਅਤੇ Globeville ਵਿੱਚ ਕਿਰਾਏ ਦੀ ਇੱਕ ਥਾਂ ਨਾਲ {company.name} ਸ਼ੁਰੂ ਕੀਤੀ। ਪਹਿਲਾ ਮੁਲਾਜ਼ਮ ਪਲੰਬਰ ਨਹੀਂ ਸੀ: ਉਹ ਇੱਕ ਡਿਸਪੈਚਰ ਸੀ, ਤਾਂ ਜੋ ਦੋਵੇਂ ਟਰੱਕ ਬਾਹਰ ਹੋਣ ’ਤੇ ਵੀ ਹਰ ਕਾਲ ਦਾ ਜਵਾਬ ਦਿੱਤਾ ਜਾਵੇ।
+Dana Okafor ਨੇ {inFounded}ਦੋ ਟਰੱਕਾਂ ਅਤੇ Globeville ਵਿੱਚ ਕਿਰਾਏ ਦੀ ਇੱਕ ਥਾਂ ਨਾਲ {company.name} ਸ਼ੁਰੂ ਕੀਤੀ। ਪਹਿਲਾ ਮੁਲਾਜ਼ਮ ਪਲੰਬਰ ਨਹੀਂ ਸੀ: ਉਹ ਇੱਕ ਡਿਸਪੈਚਰ ਸੀ, ਤਾਂ ਜੋ ਦੋਵੇਂ ਟਰੱਕ ਬਾਹਰ ਹੋਣ ’ਤੇ ਵੀ ਹਰ ਕਾਲ ਦਾ ਜਵਾਬ ਦਿੱਤਾ ਜਾਵੇ।
 
 ਉਹੀ ਬੋਰਡ ਵਧ ਕੇ ਉਹ ਡੈਸਕ ਬਣ ਗਿਆ ਜੋ ਅੱਜ ਪੂਰੇ ਮੈਟਰੋ ਵਿੱਚ {company.stats.technicians} ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰਾਂ ਨੂੰ ਭੇਜਦਾ ਹੈ। ਹਰ ਪਲੰਬਰ Northgate ਦਾ ਕਰਮਚਾਰੀ ਹੈ, ਸਾਡੀ ਆਪਣੀ ਵਰਕਸ਼ਾਪ ਵਿੱਚ ਸਿਖਲਾਈ ਪ੍ਰਾਪਤ, ਅਤੇ ਅਜਿਹੇ ਟਰੱਕ ਵਿੱਚ ਜਿਸ ਵਿੱਚ ਉਸ ਦਿਨ ਦੇ ਸੰਭਾਵੀ ਕੰਮਾਂ ਦਾ ਸਾਮਾਨ ਹੁੰਦਾ ਹੈ।
 

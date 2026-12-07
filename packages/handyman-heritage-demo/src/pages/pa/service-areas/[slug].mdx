@@ -26,7 +26,11 @@ export const years = await getCompanyYearsInBusiness("pa");
       : `${props.area.name} ਵਿੱਚ ਪਲੰਬਰ`
   }
   heading={`${props.area.name} ਵਿੱਚ ਪਲੰਬਰ`}
-  intro={`${company.name} ${years} ਸਾਲਾਂ ਤੋਂ ${props.area.name} ਦੇ ਘਰ-ਮਾਲਕਾਂ ਦੀ ਸੇਵਾ ਕਰ ਰਿਹਾ ਹੈ। ਲਿਖਤੀ ਕੀਮਤਾਂ, ਦੋ ਸਾਲ ਦੀ ਗਰੰਟੀ, ਅਤੇ ਹਰ ਕਾਲ ’ਤੇ Brandt ਦਾ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ।`}
+  intro={
+    years
+      ? `${company.name} ${years} ਸਾਲਾਂ ਤੋਂ ${props.area.name} ਦੇ ਘਰ-ਮਾਲਕਾਂ ਦੀ ਸੇਵਾ ਕਰ ਰਿਹਾ ਹੈ। ਲਿਖਤੀ ਕੀਮਤਾਂ, ਦੋ ਸਾਲ ਦੀ ਗਰੰਟੀ, ਅਤੇ ਹਰ ਕਾਲ ’ਤੇ Brandt ਦਾ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ।`
+      : `${company.name} ${props.area.name} ਦੇ ਘਰ-ਮਾਲਕਾਂ ਦੀ ਸੇਵਾ ਕਰਦਾ ਹੈ। ਲਿਖਤੀ ਕੀਮਤਾਂ, ਦੋ ਸਾਲ ਦੀ ਗਰੰਟੀ, ਅਤੇ ਹਰ ਕਾਲ ’ਤੇ Brandt ਦਾ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ।`
+  }
   description={`${props.area.name}, ${props.area.county} County ਵਿੱਚ ਸੇਵਾ ਦੇਣ ਵਾਲੇ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ।`}
   servicesTitle={`${props.area.name} ਵਿੱਚ ਪਲੰਬਿੰਗ ਸੇਵਾਵਾਂ`}
 />

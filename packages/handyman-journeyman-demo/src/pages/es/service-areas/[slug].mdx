@@ -26,7 +26,11 @@ export const years = await getCompanyYearsInBusiness("es");
       : `Manitas en ${props.area.name}`
   }
   heading={`Manitas en ${props.area.name}`}
-  intro={`Llevo ${years} años arreglando casas en ${props.area.name}. Tarifas fijas, una tarifa por hora honesta y siempre la misma persona.`}
+  intro={
+    years
+      ? `Llevo ${years} años arreglando casas en ${props.area.name}. Tarifas fijas, una tarifa por hora honesta y siempre la misma persona.`
+      : `Arreglo casas en ${props.area.name}. Tarifas fijas, una tarifa por hora honesta y siempre la misma persona.`
+  }
   description={`Un manitas registrado y asegurado que atiende ${props.area.name}, en el condado de ${props.area.county}.`}
   servicesTitle={`Trabajos comunes en ${props.area.name}`}
 />

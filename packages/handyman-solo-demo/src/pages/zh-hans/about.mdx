@@ -15,23 +15,22 @@ export const entry = await getLocalizedEntry(
 export const company = entry.data;
 export const city = company.contact.address?.city;
 export const years = await getCompanyYearsInBusiness("zh-hans");
+export const inCity = city ? `在 ${city} ` : "";
+export const sinceFounded = company.founded ? `自 ${company.founded} 年起` : "";
+export const inFounded = company.founded ? `在 ${company.founded} 年` : "";
 
 <AboutLayout
   title="关于我"
   heading="我是 Dana，水暖活我来干。"
   intro={
-    city
-      ? `在 ${city} 单干 ${years} 年，压根没打算请销售团队。`
-      : `单干 ${years} 年，压根没打算请销售团队。`
+    years
+      ? `${inCity}单干 ${years} 年，压根没打算请销售团队。`
+      : `${inCity}一个人单干，压根没打算请销售团队。`
   }
-  description={
-    city
-      ? `${company.owner.name}，自 ${company.founded} 年起在 ${city} 单干的持证水暖师傅。`
-      : `${company.owner.name}，自 ${company.founded} 年起单干的持证水暖师傅。`
-  }
+  description={`${company.owner.name}，${sinceFounded}${inCity}单干的持证水暖师傅。`}
 >
 
-我在 {company.founded} 年创办了 {company.name}，当时只有一辆二手车、一台疏通机，还有一个对自己的承诺：告诉客户哪里坏了、要花多少钱的，永远是我本人。
+我{inFounded}创办了 {company.name}，当时只有一辆二手车、一台疏通机，还有一个对自己的承诺：告诉客户哪里坏了、要花多少钱的，永远是我本人。
 
 在那之前，我在南区一家商用水暖公司干了六年。我学到了很多，但也看到房主被从没见过他们房子的人推销根本不需要的东西。一个人干，就解决了这个问题。问题我亲自看，价格我亲自报，活我亲自干。
 
