@@ -31,6 +31,10 @@ export const years = await getCompanyYearsInBusiness("zh-hans");
       ? `Hollis 一家人在 ${props.area.name} 修水管已经 ${years} 年了。上门的是我们自家人，开工前先告诉您价格。`
       : `Hollis 一家人在 ${props.area.name} 修水管。上门的是我们自家人，开工前先告诉您价格。`
   }
-  description={`${props.area.county} County ${props.area.name} 的家庭经营水管与居家维修。`}
+  description={
+    props.area.region
+      ? `${props.area.region} ${props.area.name} 的家庭经营水管与居家维修。`
+      : `${props.area.name} 的家庭经营水管与居家维修。`
+  }
   servicesTitle={`我们在 ${props.area.name} 修什么`}
 />

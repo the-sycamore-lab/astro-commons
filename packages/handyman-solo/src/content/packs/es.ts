@@ -173,7 +173,7 @@ export async function es(locale: string): Promise<LocalePack> {
         ? `Me quedo cerca de ${city}, así no paga mi tiempo de manejo.`
         : "Me quedo cerca de casa, así no paga mi tiempo de manejo.",
       mapTitle: `Mapa de la zona que cubre ${name}`,
-      zipCodesCovered: "Códigos postales:",
+      postalCodesCovered: "Códigos postales:",
     },
     contact: {
       textTitle: "Mensaje",
@@ -222,7 +222,7 @@ export async function es(locale: string): Promise<LocalePack> {
       phone: "Teléfono",
       email: "Correo electrónico",
       address: "Dirección",
-      zip: "Código postal",
+      postalCode: "Código postal",
       service: "¿Qué necesita?",
       somethingElse: "Otra cosa",
       details: "¿Qué está pasando?",

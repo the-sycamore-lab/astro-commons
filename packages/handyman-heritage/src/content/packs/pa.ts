@@ -172,7 +172,7 @@ export async function pa(locale: string): Promise<LocalePack> {
         "ਤੁਹਾਡਾ ਸ਼ਹਿਰ ਨਹੀਂ ਦਿਸਦਾ? ਫ਼ੋਨ ਕਰਕੇ ਪੁੱਛੋ। ਜੇ ਅਸੀਂ ਉੱਥੇ ਪਹੁੰਚ ਸਕਦੇ ਹਾਂ, ਤਾਂ ਅਸੀਂ ਆਵਾਂਗੇ।",
       home: "ਸਾਡਾ ਟਿਕਾਣਾ",
       mapTitle: `${name} ਦੇ ਸੇਵਾ ਖੇਤਰ ਦਾ ਨਕਸ਼ਾ`,
-      zipCodesCovered: "ਸ਼ਾਮਲ ZIP ਕੋਡ:",
+      postalCodesCovered: "ਸ਼ਾਮਲ ਡਾਕ ਕੋਡ:",
     },
     contact: {
       callOrText: "ਫ਼ੋਨ ਜਾਂ ਮੈਸੇਜ ਕਰੋ",
@@ -203,7 +203,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       phone: "ਫ਼ੋਨ",
       email: "ਈਮੇਲ",
       address: "ਗਲੀ ਦਾ ਪਤਾ",
-      zip: "ZIP ਕੋਡ",
+      postalCode: "ਡਾਕ ਕੋਡ",
       service: "ਤੁਹਾਨੂੰ ਕੀ ਚਾਹੀਦਾ ਹੈ?",
       somethingElse: "ਕੁਝ ਹੋਰ",
       date: "ਪਸੰਦੀਦਾ ਮਿਤੀ",

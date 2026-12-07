@@ -5,9 +5,9 @@
 
 - id: denver
   name: Denver
-  county: Denver
+  region: Denver 郡
   primary: true
-  zips:
+  postalCodes:
     - "80202"
     - "80203"
     - "80205"
@@ -24,8 +24,8 @@
 
 - id: aurora
   name: Aurora
-  county: Arapahoe
-  zips:
+  region: Arapahoe 郡
+  postalCodes:
     - "80010"
     - "80011"
     - "80012"
@@ -36,8 +36,8 @@
 
 - id: lakewood
   name: Lakewood
-  county: Jefferson
-  zips:
+  region: Jefferson 郡
+  postalCodes:
     - "80214"
     - "80215"
     - "80226"
@@ -47,8 +47,8 @@
 
 - id: arvada
   name: Arvada
-  county: Jefferson
-  zips:
+  region: Jefferson 郡
+  postalCodes:
     - "80002"
     - "80003"
     - "80004"
@@ -57,8 +57,8 @@
 
 - id: westminster
   name: Westminster
-  county: Adams
-  zips:
+  region: Adams 郡
+  postalCodes:
     - "80030"
     - "80031"
     - "80234"
@@ -66,8 +66,8 @@
 
 - id: thornton
   name: Thornton
-  county: Adams
-  zips:
+  region: Adams 郡
+  postalCodes:
     - "80229"
     - "80233"
     - "80241"
@@ -75,16 +75,16 @@
 
 - id: englewood
   name: Englewood
-  county: Arapahoe
-  zips:
+  region: Arapahoe 郡
+  postalCodes:
     - "80110"
     - "80113"
   blurb: 老房子多，Broadway 上的小店家也多；兩種我們都處理。
 
 - id: littleton
   name: Littleton
-  county: Arapahoe
-  zips:
+  region: Arapahoe 郡
+  postalCodes:
     - "80120"
     - "80122"
     - "80123"
@@ -93,16 +93,16 @@
 
 - id: wheat-ridge
   name: Wheat Ridge
-  county: Jefferson
-  zips:
+  region: Jefferson 郡
+  postalCodes:
     - "80033"
     - "80034"
   blurb: 離倉庫十分鐘，也是我們汙水管工程最忙的區域之一。
 
 - id: commerce-city
   name: Commerce City
-  county: Adams
-  zips:
+  region: Adams 郡
+  postalCodes:
     - "80022"
     - "80640"
   blurb: 輕工業和倉儲客戶，加上 Reunion 一帶的住家。

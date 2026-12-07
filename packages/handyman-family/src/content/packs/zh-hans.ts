@@ -162,7 +162,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       title: city ? `${city} 周边` : "服务区域",
       intro: "没看到您所在的地方？也请打个电话。只要能到，我们就会去。",
       mapTitle: `${name} 服务范围地图`,
-      zipCodesCovered: "覆盖的邮政编码：",
+      postalCodesCovered: "覆盖的邮政编码：",
     },
     contact: {
       callOrText: "来电或发短信",
@@ -197,7 +197,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       phone: "电话",
       email: "电子邮箱",
       address: "街道地址",
-      zip: "邮政编码",
+      postalCode: "邮政编码",
       service: "需要我们帮什么忙？",
       somethingElse: "其他",
       date: "您方便的日期",

@@ -96,7 +96,7 @@ export async function es(locale: string): Promise<LocalePack> {
       picker: {
         title: "Díganos qué pasa. Le enviamos a la persona indicada.",
         question: "¿Con qué necesita ayuda?",
-        zip: "Código postal",
+        postalCode: "Código postal",
         next: "Siguiente",
         ratherTalk: "¿Prefiere hablar?",
         photoAlt: `Técnico de ${name} en la puerta de un cliente`,
@@ -170,7 +170,7 @@ export async function es(locale: string): Promise<LocalePack> {
       intro:
         "¿No ve su localidad? Llámenos. Si podemos llegar en menos de una hora, vamos.",
       mapTitle: `Mapa de la zona de servicio de ${name}`,
-      zipCodesCovered: "Códigos postales cubiertos:",
+      postalCodesCovered: "Códigos postales cubiertos:",
     },
     contact: {
       callOrText: "Llame o escriba",
@@ -238,7 +238,7 @@ export async function es(locale: string): Promise<LocalePack> {
       phone: "Teléfono",
       email: "Correo electrónico",
       address: "Dirección",
-      zip: "Código postal",
+      postalCode: "Código postal",
       service: "¿Qué necesita?",
       somethingElse: "Otra cosa",
       date: "Fecha preferida",

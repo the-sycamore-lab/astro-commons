@@ -162,7 +162,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       title: city ? `${city} 一帶` : "服務地區",
       intro: "沒看到您住的地方？還是請打電話來。只要到得了，我們就會去。",
       mapTitle: `${name} 服務範圍地圖`,
-      zipCodesCovered: "服務的郵遞區號：",
+      postalCodesCovered: "服務的郵遞區號：",
     },
     contact: {
       callOrText: "來電或傳簡訊",
@@ -197,7 +197,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       phone: "電話",
       email: "電子郵件",
       address: "地址",
-      zip: "郵遞區號",
+      postalCode: "郵遞區號",
       service: "需要我們幫什麼忙？",
       somethingElse: "其他",
       date: "您方便的日期",

@@ -31,6 +31,10 @@ export const years = await getCompanyYearsInBusiness("en");
       ? `The Hollis family has fixed pipes in ${props.area.name} for ${years} years. You’ll get one of us at the door, and the price before we start.`
       : `The Hollis family fixes pipes in ${props.area.name}. You’ll get one of us at the door, and the price before we start.`
   }
-  description={`Family-run plumbing and home repairs in ${props.area.name}, ${props.area.county} County.`}
+  description={
+    props.area.region
+      ? `Family-run plumbing and home repairs in ${props.area.name}, ${props.area.region}.`
+      : `Family-run plumbing and home repairs in ${props.area.name}.`
+  }
   servicesTitle={`What we fix in ${props.area.name}`}
 />

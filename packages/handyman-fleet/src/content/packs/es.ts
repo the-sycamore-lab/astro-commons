@@ -101,7 +101,7 @@ export async function es(locale: string): Promise<LocalePack> {
       phone: "Teléfono",
       email: "Correo electrónico",
       address: "Dirección",
-      zip: "Código postal",
+      postalCode: "Código postal",
       service: "¿Qué necesita?",
       somethingElse: "Otra cosa",
       freeEstimate: "Un presupuesto gratis",
@@ -212,9 +212,8 @@ export async function es(locale: string): Promise<LocalePack> {
       intro:
         "Los camiones empiezan el día repartidos por la zona, así que la mayoría de las llamadas reciben a alguien en menos de una hora. ¿No ve su localidad? Llame al despacho.",
       mapTitle: `Mapa de la zona de servicio de ${name}`,
-      zipCodesCovered: "Códigos postales cubiertos:",
-      county: "Condado",
-      zipCount: "Códigos postales",
+      postalCodesCovered: "Códigos postales cubiertos:",
+      postalCodeCount: "Códigos postales",
       homeBase: "Base",
     },
     contact: {

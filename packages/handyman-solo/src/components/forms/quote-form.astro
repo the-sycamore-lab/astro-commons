@@ -1,6 +1,6 @@
 ---
 /**
- * Request form for visitors who'd rather write than text: name, phone, ZIP,
+ * Request form for visitors who'd rather write than text: name, phone, postal code,
  * the job and what's going on. `compact` drops email, address and the
  * text-back choice, for a sidebar or a card.
  * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails the request
@@ -124,13 +124,12 @@ const detailsRows = compact ? 2 : 4;
         </label>
       )}
       <label class="floating-label">
-        <span>{text.form.zip}</span>
+        <span>{text.form.postalCode}</span>
         <input
           class="input w-full"
-          name="zip"
-          inputmode="numeric"
+          name="postalCode"
           autocomplete="postal-code"
-          placeholder={text.form.zip}
+          placeholder={text.form.postalCode}
           required
         />
       </label>
@@ -203,12 +202,12 @@ const detailsRows = compact ? 2 : 4;
 )}
 
 <script>
-  // Prefill from query string, e.g. /contact?service=drain-cleaning&zip=43215 (from a link elsewhere on the site)
+  // Prefill from query string, e.g. /contact?service=drain-cleaning&postalCode=43215 (from a link elsewhere on the site)
   const params = new URLSearchParams(location.search);
   document
     .querySelectorAll<HTMLFormElement>("form.quote-form")
     .forEach((form) => {
-      for (const key of ["service", "zip"]) {
+      for (const key of ["service", "postalCode"]) {
         const value = params.get(key);
         const field = form.elements.namedItem(key) as
           HTMLInputElement | HTMLSelectElement | null;

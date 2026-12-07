@@ -31,6 +31,10 @@ export const years = await getCompanyYearsInBusiness("pa");
       ? `Hollis ਪਰਿਵਾਰ ${years} ਸਾਲਾਂ ਤੋਂ ${props.area.name} ਵਿੱਚ ਪਾਈਪਾਂ ਠੀਕ ਕਰ ਰਿਹਾ ਹੈ। ਤੁਹਾਡੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ਸਾਡੇ ਵਿੱਚੋਂ ਹੀ ਕੋਈ ਆਵੇਗਾ, ਅਤੇ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕੀਮਤ ਦੱਸੇਗਾ।`
       : `Hollis ਪਰਿਵਾਰ ${props.area.name} ਵਿੱਚ ਪਾਈਪਾਂ ਠੀਕ ਕਰਦਾ ਹੈ। ਤੁਹਾਡੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ਸਾਡੇ ਵਿੱਚੋਂ ਹੀ ਕੋਈ ਆਵੇਗਾ, ਅਤੇ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕੀਮਤ ਦੱਸੇਗਾ।`
   }
-  description={`${props.area.name}, ${props.area.county} County ਵਿੱਚ ਪਰਿਵਾਰ ਵੱਲੋਂ ਚਲਾਈ ਜਾਂਦੀ ਪਲੰਬਿੰਗ ਅਤੇ ਘਰ ਦੀਆਂ ਮੁਰੰਮਤਾਂ।`}
+  description={
+    props.area.region
+      ? `${props.area.name}, ${props.area.region} ਵਿੱਚ ਪਰਿਵਾਰ ਵੱਲੋਂ ਚਲਾਈ ਜਾਂਦੀ ਪਲੰਬਿੰਗ ਅਤੇ ਘਰ ਦੀਆਂ ਮੁਰੰਮਤਾਂ।`
+      : `${props.area.name} ਵਿੱਚ ਪਰਿਵਾਰ ਵੱਲੋਂ ਚਲਾਈ ਜਾਂਦੀ ਪਲੰਬਿੰਗ ਅਤੇ ਘਰ ਦੀਆਂ ਮੁਰੰਮਤਾਂ।`
+  }
   servicesTitle={`${props.area.name} ਵਿੱਚ ਅਸੀਂ ਕੀ ਠੀਕ ਕਰਦੇ ਹਾਂ`}
 />

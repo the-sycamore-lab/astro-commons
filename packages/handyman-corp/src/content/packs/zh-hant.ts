@@ -95,7 +95,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       picker: {
         title: "告訴我們出了什麼問題，我們派對的師傅過去。",
         question: "您需要什麼協助？",
-        zip: "郵遞區號",
+        postalCode: "郵遞區號",
         next: "下一步",
         ratherTalk: "想直接通話？",
         photoAlt: `${name} 師傅站在顧客家門口`,
@@ -165,7 +165,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       intro:
         "沒看到您所在的城鎮？請來電詢問。只要一小時內到得了，我們就會過去。",
       mapTitle: `${name} 服務區域地圖`,
-      zipCodesCovered: "服務郵遞區號：",
+      postalCodesCovered: "服務郵遞區號：",
     },
     contact: {
       callOrText: "來電或傳簡訊",
@@ -232,7 +232,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       phone: "電話",
       email: "電子郵件",
       address: "地址",
-      zip: "郵遞區號",
+      postalCode: "郵遞區號",
       service: "您需要什麼服務？",
       somethingElse: "其他",
       date: "希望日期",

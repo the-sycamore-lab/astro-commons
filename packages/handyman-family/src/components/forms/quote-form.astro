@@ -1,6 +1,6 @@
 ---
 /**
- * Service request form: name, phone and ZIP first, the rest optional.
+ * Service request form: name, phone and postal code first, the rest optional.
  * `compact` drops address, scheduling and consent fields for hero/sidebar use.
  * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails the request
  * and redirects to the client's /thanks page. Falls back to a mailto to
@@ -122,13 +122,12 @@ const detailsRows = compact ? 2 : 4;
         </label>
       )}
       <label class="floating-label">
-        <span>{text.form.zip}</span>
+        <span>{text.form.postalCode}</span>
         <input
           class="input w-full"
-          name="zip"
-          inputmode="numeric"
+          name="postalCode"
           autocomplete="postal-code"
-          placeholder={text.form.zip}
+          placeholder={text.form.postalCode}
           required
         />
       </label>
@@ -224,12 +223,12 @@ const detailsRows = compact ? 2 : 4;
 )}
 
 <script>
-  // Prefill from the query string, e.g. /contact?service=drain-clearing&zip=28806, for links that pick a service
+  // Prefill from the query string, e.g. /contact?service=drain-clearing&postalCode=28806, for links that pick a service
   const params = new URLSearchParams(location.search);
   document
     .querySelectorAll<HTMLFormElement>("form.quote-form")
     .forEach((form) => {
-      for (const key of ["service", "zip"]) {
+      for (const key of ["service", "postalCode"]) {
         const value = params.get(key);
         const field = form.elements.namedItem(key) as
           HTMLInputElement | HTMLSelectElement | null;

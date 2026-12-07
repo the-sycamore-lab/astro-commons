@@ -1,25 +1,25 @@
 ---
-/** The ZIP codes a service area covers, as a row of tags. Renders nothing without any. */
+/** The postal codes a service area covers, as a row of tags. Renders nothing without any. */
 
 import { getText } from "../../content/server";
 
 interface Props {
-  zips: readonly string[];
+  postalCodes: readonly string[];
 }
-const { zips } = Astro.props;
+const { postalCodes } = Astro.props;
 const text = await getText(Astro.currentLocale);
-const hasZips = zips.length > 0;
+const hasPostalCodes = postalCodes.length > 0;
 ---
 
-{hasZips && (
+{hasPostalCodes && (
   <section class="wrap pt-8">
     <h2 class="font-label text-base-content/75">
-      {text.areas.zipCodesCovered}
+      {text.areas.postalCodesCovered}
     </h2>
     <ul class="mt-2 flex flex-wrap gap-2">
-      {zips.map((zip) => (
+      {postalCodes.map((postalCode) => (
         <li class="rounded-field border border-base-300 px-2.5 py-1 font-figure text-lg">
-          {zip}
+          {postalCode}
         </li>
       ))}
     </ul>

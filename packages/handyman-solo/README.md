@@ -201,7 +201,7 @@ import Layout from "../layouts/layout.astro";
 
 The sections read the company's details themselves. Most take props such as `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-solo/server`: `PageHeader`, `HowIWorkSection`, `CredentialsSection`, `OwnerSection`, `StorySection` (the owner's story in the page's own words, optionally `signed`), `PromisesSection`, `SpecialsSection`, `AreasListSection`, `ZipCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `ProseSection` and `MessageSection`. The UI blocks include `TextButton`, `CallButton`, `ContactLinks` (a button per channel `contact` sets, with `lead` and `exclude` props), `AvailabilityNote`, `Signature`, `Photo` and `WorkMedia`.
+Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-solo/server`: `PageHeader`, `HowIWorkSection`, `CredentialsSection`, `OwnerSection`, `StorySection` (the owner's story in the page's own words, optionally `signed`), `PromisesSection`, `SpecialsSection`, `AreasListSection`, `PostalCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `ProseSection` and `MessageSection`. The UI blocks include `TextButton`, `CallButton`, `ContactLinks` (a button per channel `contact` sets, with `lead` and `exclude` props), `AvailabilityNote`, `Signature`, `Photo` and `WorkMedia`.
 
 The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
 

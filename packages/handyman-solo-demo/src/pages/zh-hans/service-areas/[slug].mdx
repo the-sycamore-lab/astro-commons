@@ -31,6 +31,10 @@ export const years = await getCompanyYearsInBusiness("zh-hans");
       ? `我在 ${props.area.name} 已经干了 ${years} 年。每次都是同一个人，开工前就给您确定的价格。`
       : `我在 ${props.area.name} 干活。每次都是同一个人，开工前就给您确定的价格。`
   }
-  description={`${company.owner.name}，在 ${props.area.county} County 的 ${props.area.name} 服务的持证水暖师傅。`}
+  description={
+    props.area.region
+      ? `${company.owner.name}，在 ${props.area.region} 的 ${props.area.name} 服务的持证水暖师傅。`
+      : `${company.owner.name}，在 ${props.area.name} 服务的持证水暖师傅。`
+  }
   servicesTitle={`我在 ${props.area.name} 修些什么`}
 />

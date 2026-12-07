@@ -163,7 +163,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         "您的街道不在清單上也沒關係，照樣來電。工作清單長一點，我就多跑一點路。",
       base: "據點",
       mapTitle: `${name} 服務範圍地圖`,
-      zipCodesCovered: "郵遞區號：",
+      postalCodesCovered: "郵遞區號：",
     },
     contact: {
       sendText: "傳簡訊",
@@ -221,7 +221,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       phone: "電話",
       email: "電子郵件",
       address: "地址",
-      zip: "郵遞區號",
+      postalCode: "郵遞區號",
       service: "需要做什麼",
       choose: "選擇工作項目",
       list: "一串小工程",

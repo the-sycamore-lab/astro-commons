@@ -196,7 +196,7 @@ export const textSchema = z.object({
       title: z.string().optional(),
       intro: z.string().optional(),
       mapTitle: z.string().optional(),
-      zipCodesCovered: z.string().optional(),
+      postalCodesCovered: z.string().optional(),
     })
     .optional(),
   contact: z
@@ -254,7 +254,7 @@ export const textSchema = z.object({
       phone: z.string().optional(),
       email: z.string().optional(),
       address: z.string().optional(),
-      zip: z.string().optional(),
+      postalCode: z.string().optional(),
       service: z.string().optional(),
       somethingElse: z.string().optional(),
       details: z.string().optional(),

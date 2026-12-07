@@ -163,7 +163,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         "您家的街道不在列表上也没关系，照样打电话。活儿多的话，我可以多跑点路。",
       base: "大本营",
       mapTitle: `${name} 服务区域地图`,
-      zipCodesCovered: "邮政编码：",
+      postalCodesCovered: "邮政编码：",
     },
     contact: {
       sendText: "发短信",
@@ -221,7 +221,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       phone: "电话",
       email: "邮箱",
       address: "地址",
-      zip: "邮政编码",
+      postalCode: "邮政编码",
       service: "需要做什么",
       choose: "选择活儿",
       list: "一串小活儿",

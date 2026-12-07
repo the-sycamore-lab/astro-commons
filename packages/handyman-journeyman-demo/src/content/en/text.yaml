@@ -20,6 +20,9 @@ cta:
     title: Handy with old houses.
     intro: Sticking doors, cracked plaster, shelves to hang, flat-packs to build. Take a number.
 areas:
+  postalCodesCovered: "ZIP codes:"
   title: Where I work around Pittsburgh
 contact:
   pickUp: I’m usually up a ladder, so I may not pick up. Leave a message or text, and I’ll call back the same evening.
+form:
+  postalCode: "ZIP code"

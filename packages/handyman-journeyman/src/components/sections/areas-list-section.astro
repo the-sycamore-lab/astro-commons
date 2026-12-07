@@ -35,8 +35,8 @@ const mapTitle = text.areas.mapTitle;
 const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
   (area) => ({
     name: area.data.name,
-    county: area.data.county,
     primary: area.data.primary,
+    region: area.data.primary ? undefined : area.data.region,
     href: getRelativeLocaleUrl(
       locale,
       `/service-areas/${destructureLocalizedId(area.id).id}`,
@@ -70,13 +70,14 @@ const hasAreas = areas.length > 0;
                   <Icon name="check" size={14} />
                 </span>
                 <span class="flex-1 font-medium">{area.name}</span>
-                {area.primary ? (
+                {area.primary && (
                   <span class="font-mono text-xs text-primary">
                     {text.areas.base}
                   </span>
-                ) : (
+                )}
+                {area.region && (
                   <span class="font-mono text-xs text-base-content/65">
-                    {area.county}
+                    {area.region}
                   </span>
                 )}
               </a>

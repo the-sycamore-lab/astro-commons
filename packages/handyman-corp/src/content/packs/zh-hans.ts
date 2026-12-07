@@ -95,7 +95,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       picker: {
         title: "告诉我们出了什么问题，我们派合适的师傅过去。",
         question: "您需要什么帮助？",
-        zip: "邮编",
+        postalCode: "邮编",
         next: "下一步",
         ratherTalk: "想直接打电话？",
         photoAlt: `${name} 师傅站在客户家门口`,
@@ -165,7 +165,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       intro:
         "没看到您所在的城镇？请来电咨询。只要一小时内能赶到，我们就会上门。",
       mapTitle: `${name} 服务区域地图`,
-      zipCodesCovered: "覆盖邮编：",
+      postalCodesCovered: "覆盖邮编：",
     },
     contact: {
       callOrText: "来电或发短信",
@@ -232,7 +232,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       phone: "电话",
       email: "电子邮箱",
       address: "详细地址",
-      zip: "邮编",
+      postalCode: "邮编",
       service: "您需要什么服务？",
       somethingElse: "其他",
       date: "期望日期",

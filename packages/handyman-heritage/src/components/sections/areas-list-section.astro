@@ -41,8 +41,8 @@ const mapTitle = text.areas.mapTitle;
 const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
   (area) => ({
     name: area.data.name,
-    county: area.data.county,
     homeLabel: area.data.primary ? text.areas.home : undefined,
+    region: area.data.primary ? undefined : area.data.region,
     href: getRelativeLocaleUrl(
       locale,
       `/service-areas/${destructureLocalizedId(area.id).id}`,
@@ -69,11 +69,12 @@ const hasAreas = areas.length > 0;
                 <span class="font-display text-xl group-hover:underline">
                   {area.name}
                 </span>
-                {area.homeLabel ? (
+                {area.homeLabel && (
                   <span class="smallcaps text-primary">{area.homeLabel}</span>
-                ) : (
+                )}
+                {area.region && (
                   <span class="text-sm text-base-content/70">
-                    {area.county}
+                    {area.region}
                   </span>
                 )}
               </a>

@@ -16,6 +16,7 @@ cta:
     title: Water where it shouldn’t be? Call the shop.
 staff: licensed plumbers
 areas:
+  postalCodesCovered: "ZIP codes covered:"
   title: Plumbers for Milwaukee and the near suburbs
 services:
   title: What we fix, and what it costs
@@ -24,3 +25,5 @@ guarantee:
   intro: Three generations have put the Brandt name on this work. If it doesn’t hold up, call us and we’ll come back and make it right.
 team:
   title: The Brandts and the crew
+form:
+  postalCode: "ZIP code"

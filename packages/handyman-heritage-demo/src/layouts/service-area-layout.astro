@@ -10,9 +10,9 @@ import {
   getText,
   GuaranteeSection,
   PageHeader,
+  PostalCodesSection,
   unpackPageLayoutProps,
   WorksSection,
-  ZipCodesSection,
 } from "@sycamore-lab/astro-handyman-heritage/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -32,7 +32,7 @@ const area = await getLocalizedEntry(
   collectionIds.areas,
   Astro.params.slug!,
 );
-const { name, zips, blurb } = area.data;
+const { name, postalCodes, blurb } = area.data;
 const props = unpackPageLayoutProps(Astro.props);
 const intro = blurb ?? props.intro;
 const text = await getText(locale);
@@ -48,7 +48,7 @@ const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
       { label: name },
     ]}
   />
-  <ZipCodesSection zips={zips} />
+  <PostalCodesSection postalCodes={postalCodes} />
   <ServicesSection title={props.servicesTitle} featuredOnly />
   <WorksSection
     area={Astro.params.slug}

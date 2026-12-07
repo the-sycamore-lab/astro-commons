@@ -145,7 +145,7 @@ export const {
 | `ReviewsSection`  | `ReviewsPunchListSection` (default): checked lines on a signed-off punch list. `ReviewsIndexCardsSection`: ruled index cards                                |
 | `CtaSection`      | `CtaStampSection` (default): the phone number stamped across a band, the other channels beside it. `CtaTearOffSection`: a flyer with tear-off phone tabs    |
 
-Sections with one style: `PageHeader`, `CredentialsSection`, `OwnerSection`, `RatesSection`, `NotOfferedSection`, `ProcessSection`, `GuaranteesSection`, `AreasListSection`, `ZipCodesSection`, `CouponsSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `AboutUsSection` (with `AboutUsSectionHeader`), `ProseSection` and `MessageSection`. The UI folder adds `Stamp`, `RateList`, `WorkMedia`, `ContactLinks` (a button per contact channel, with `lead` and `exclude` props) and the `TicketForm`.
+Sections with one style: `PageHeader`, `CredentialsSection`, `OwnerSection`, `RatesSection`, `NotOfferedSection`, `ProcessSection`, `GuaranteesSection`, `AreasListSection`, `PostalCodesSection`, `CouponsSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `WorksSection`, `WorksListSection`, `AboutUsSection` (with `AboutUsSectionHeader`), `ProseSection` and `MessageSection`. The UI folder adds `Stamp`, `RateList`, `WorkMedia`, `ContactLinks` (a button per contact channel, with `lead` and `exclude` props) and the `TicketForm`.
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 

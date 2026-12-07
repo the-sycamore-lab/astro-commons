@@ -4,7 +4,7 @@
  * details. Arrival windows come from dispatch.windows in company.yaml, or the
  * wording's morning, afternoon and evening without them. The line choice shows
  * only when some service is sold under the commercial line.
- * `compact` keeps the line, service, ZIP, window, name and phone, for heroes
+ * `compact` keeps the line, service, postal code, window, name and phone, for heroes
  * and sidebars; the full form groups its fields in three numbered steps.
  * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails
  * the request and redirects to the client's /thanks page. Falls back to a
@@ -110,13 +110,12 @@ const [jobStep, whenStep, whoStep] = steps;
         </label>
         {compact && (
           <label class="floating-label">
-            <span>{text.form.zip}</span>
+            <span>{text.form.postalCode}</span>
             <input
               class="input w-full"
-              name="zip"
-              inputmode="numeric"
+              name="postalCode"
               autocomplete="postal-code"
-              placeholder={text.form.zip}
+              placeholder={text.form.postalCode}
               required
             />
           </label>
@@ -203,13 +202,12 @@ const [jobStep, whenStep, whoStep] = steps;
               />
             </label>
             <label class="floating-label">
-              <span>{text.form.zip}</span>
+              <span>{text.form.postalCode}</span>
               <input
                 class="input w-full"
-                name="zip"
-                inputmode="numeric"
+                name="postalCode"
                 autocomplete="postal-code"
-                placeholder={text.form.zip}
+                placeholder={text.form.postalCode}
                 required
               />
             </label>
@@ -269,7 +267,7 @@ const [jobStep, whenStep, whoStep] = steps;
   document
     .querySelectorAll<HTMLFormElement>("form.booking-form")
     .forEach((form) => {
-      for (const key of ["service", "zip"]) {
+      for (const key of ["service", "postalCode"]) {
         const value = params.get(key);
         const field = form.elements.namedItem(key);
         if (

@@ -5,57 +5,57 @@
 
 - id: lawrenceville
   name: Lawrenceville
-  county: Allegheny
+  region: Allegheny County
   primary: true
-  zips:
+  postalCodes:
     - "15201"
   blurb: 我住在 Butler Street 旁幾個街區外，所以我每週的工作大多從 Lawrenceville 的連棟老屋開始。
 
 - id: bloomfield
   name: Bloomfield
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15224"
   blurb: 窄窄的紅磚屋，到處都是灰泥牆，門框經過百年早已下沉。正是我拿手的活。
 
 - id: highland-park
   name: Highland Park
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15206"
   blurb: 方正的大老屋，保留著原本的窗戶、飾條，還有很多扇門。
 
 - id: polish-hill
   name: Polish Hill
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15219"
   blurb: 街道陡，樓梯也陡。我帶著短梯，哪裡有位子就停哪裡。
 
 - id: shadyside
   name: Shadyside
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15232"
   blurb: 公寓和雙併住宅居多，常做壁掛、組裝和入住前的修繕清單。
 
 - id: squirrel-hill
   name: Squirrel Hill
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15217"
   blurb: 灰泥牆修補、上下拉窗，還有在磚砌壁爐上掛電視。
 
 - id: regent-square
   name: Regent Square
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15218"
   blurb: 紅磚殖民式和都鐸式老屋，原有的五金我會盡力保留。
 
 - id: millvale
   name: Millvale
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15209"
   blurb: 從 Lawrenceville 過橋就到，所以這裡同樣不收車馬費。

@@ -5,16 +5,16 @@
 
 - id: west-asheville
   name: West Asheville
-  county: Buncombe
+  region: Buncombe County
   primary: true
-  zips:
+  postalCodes:
     - "28806"
   blurb: ਸਾਡੀ ਦੁਕਾਨ Haywood Road ’ਤੇ ਹੈ, ਇਸ ਲਈ West Asheville ਵਿੱਚ ਆਮ ਤੌਰ ’ਤੇ ਘੰਟੇ ਦੇ ਅੰਦਰ ਸਾਡੇ ਵਿੱਚੋਂ ਕੋਈ ਪਹੁੰਚ ਜਾਂਦਾ ਹੈ।
 
 - id: asheville
   name: Asheville
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28801"
     - "28803"
     - "28804"
@@ -23,56 +23,56 @@
 
 - id: weaverville
   name: Weaverville
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28787"
 
 - id: woodfin
   name: Woodfin
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28804"
 
 - id: candler
   name: Candler
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28715"
   blurb: ਇਸ ਪਾਸੇ ਬਹੁਤ ਸਾਰੇ ਖੂਹ ਹਨ। Dale ਇਹਨਾਂ ਵਿੱਚੋਂ ਬਹੁਤੇ ਰਸਤਿਆਂ ’ਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਰ ਜਾ ਚੁੱਕੇ ਹਨ।
 
 - id: leicester
   name: Leicester
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28748"
 
 - id: black-mountain
   name: Black Mountain
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28711"
   blurb: ਕੈਬਿਨ ਅਤੇ ਦੂਜੇ ਘਰ ਜੋ ਸਰਦੀਆਂ ਵਿੱਚ ਖ਼ਾਲੀ ਰਹਿੰਦੇ ਹਨ। ਅਸੀਂ ਤੁਹਾਡੇ ਘਰ ਨੂੰ ਸਰਦੀਆਂ ਲਈ ਤਿਆਰ ਕਰਾਂਗੇ ਅਤੇ ਕੜਾਕੇ ਦੀ ਠੰਢ ਤੋਂ ਬਾਅਦ ਦੇਖ ਆਵਾਂਗੇ।
 
 - id: swannanoa
   name: Swannanoa
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28778"
 
 - id: fairview
   name: Fairview
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28730"
 
 - id: arden
   name: Arden
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28704"
 
 - id: fletcher
   name: Fletcher
-  county: Henderson
-  zips:
+  region: Henderson County
+  postalCodes:
     - "28732"

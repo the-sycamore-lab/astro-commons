@@ -31,6 +31,10 @@ export const years = await getCompanyYearsInBusiness("zh-hant");
       ? `${company.name} 已為 ${props.area.name} 的屋主服務 ${years} 年。書面報價、兩年保證，每次到府的都是持照的 Brandt 水電師傅。`
       : `${company.name} 為 ${props.area.name} 的屋主服務。書面報價、兩年保證，每次到府的都是持照的 Brandt 水電師傅。`
   }
-  description={`服務 ${props.area.county} County ${props.area.name} 的持照水電師傅。`}
+  description={
+    props.area.region
+      ? `服務 ${props.area.region} ${props.area.name} 的持照水電師傅。`
+      : `服務 ${props.area.name} 的持照水電師傅。`
+  }
   servicesTitle={`${props.area.name} 的水電服務`}
 />

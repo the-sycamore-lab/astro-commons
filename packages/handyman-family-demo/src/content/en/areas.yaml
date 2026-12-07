@@ -5,16 +5,16 @@
 
 - id: west-asheville
   name: West Asheville
-  county: Buncombe
+  region: Buncombe County
   primary: true
-  zips:
+  postalCodes:
     - "28806"
   blurb: Our shop is on Haywood Road, so West Asheville calls usually get one of us within the hour.
 
 - id: asheville
   name: Asheville
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28801"
     - "28803"
     - "28804"
@@ -23,56 +23,56 @@
 
 - id: weaverville
   name: Weaverville
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28787"
 
 - id: woodfin
   name: Woodfin
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28804"
 
 - id: candler
   name: Candler
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28715"
   blurb: Lots of wells out this way. Dale has been up most of these driveways at least once.
 
 - id: leicester
   name: Leicester
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28748"
 
 - id: black-mountain
   name: Black Mountain
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28711"
   blurb: Cabins and second homes that sit empty in winter. We’ll winterize yours and check on it after a hard freeze.
 
 - id: swannanoa
   name: Swannanoa
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28778"
 
 - id: fairview
   name: Fairview
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28730"
 
 - id: arden
   name: Arden
-  county: Buncombe
-  zips:
+  region: Buncombe County
+  postalCodes:
     - "28704"
 
 - id: fletcher
   name: Fletcher
-  county: Henderson
-  zips:
+  region: Henderson County
+  postalCodes:
     - "28732"

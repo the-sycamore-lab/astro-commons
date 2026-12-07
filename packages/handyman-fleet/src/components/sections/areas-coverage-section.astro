@@ -1,7 +1,7 @@
 ---
 /**
- * Coverage: the service areas as a ruled grid, each with its county and how
- * many ZIP codes it covers, the primary area marked as home base; with the map
+ * Coverage: the service areas as a ruled grid, each with its region and how
+ * many postal codes it covers, the primary area marked as home base; with the map
  * from contact.mapEmbed beside it unless `showMap` is false.
  */
 import {
@@ -42,10 +42,10 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas))
   .map((area) => ({
     name: area.data.name,
     primary: area.data.primary,
-    county: `${area.data.county} ${text.areas.county}`,
-    zipCount:
-      area.data.zips.length > 0
-        ? `${area.data.zips.length} ${text.areas.zipCount}`
+    region: area.data.region,
+    postalCodeCount:
+      area.data.postalCodes.length > 0
+        ? `${area.data.postalCodes.length} ${text.areas.postalCodeCount}`
         : undefined,
     href: getRelativeLocaleUrl(
       locale,
@@ -78,10 +78,14 @@ const gridColumns = showMap
                     </span>
                   )}
                 </span>
-                <span class="text-sm text-base-content/75">{area.county}</span>
-                {area.zipCount && (
+                {area.region && (
                   <span class="text-sm text-base-content/75">
-                    {area.zipCount}
+                    {area.region}
+                  </span>
+                )}
+                {area.postalCodeCount && (
+                  <span class="text-sm text-base-content/75">
+                    {area.postalCodeCount}
                   </span>
                 )}
               </a>

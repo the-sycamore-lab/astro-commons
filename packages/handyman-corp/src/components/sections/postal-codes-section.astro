@@ -1,0 +1,15 @@
+---
+/** One-line list of the postal codes a service area covers. */
+
+import { getText } from "../../content/server";
+
+interface Props {
+  postalCodes: readonly string[];
+}
+const { postalCodes } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const hasPostalCodes = postalCodes.length > 0;
+const coverage = `${text.areas.postalCodesCovered} ${postalCodes.join(", ")}`;
+---
+
+{hasPostalCodes && <p class="wrap pt-8 text-base-content/70">{coverage}</p>}
