@@ -97,7 +97,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       picker: {
         title: "ਸਾਨੂੰ ਦੱਸੋ ਕੀ ਖ਼ਰਾਬ ਹੈ। ਅਸੀਂ ਸਹੀ ਬੰਦਾ ਭੇਜਾਂਗੇ।",
         question: "ਤੁਹਾਨੂੰ ਕਿਸ ਕੰਮ ਵਿੱਚ ਮਦਦ ਚਾਹੀਦੀ ਹੈ?",
-        zip: "ZIP",
+        postalCode: "ਡਾਕ ਕੋਡ",
         next: "ਅੱਗੇ",
         ratherTalk: "ਗੱਲ ਕਰਨੀ ਚਾਹੁੰਦੇ ਹੋ?",
         photoAlt: `ਗਾਹਕ ਦੇ ਦਰਵਾਜ਼ੇ ’ਤੇ ${name} ਦਾ ਟੈਕਨੀਸ਼ੀਅਨ`,
@@ -169,7 +169,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       intro:
         "ਤੁਹਾਡਾ ਸ਼ਹਿਰ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ? ਸਾਨੂੰ ਕਾਲ ਕਰੋ। ਜੇ ਅਸੀਂ ਇੱਕ ਘੰਟੇ ਵਿੱਚ ਪਹੁੰਚ ਸਕਦੇ ਹਾਂ, ਤਾਂ ਅਸੀਂ ਆਵਾਂਗੇ।",
       mapTitle: `${name} ਦੇ ਸੇਵਾ ਖੇਤਰ ਦਾ ਨਕਸ਼ਾ`,
-      zipCodesCovered: "ਸ਼ਾਮਲ ZIP ਕੋਡ:",
+      postalCodesCovered: "ਸ਼ਾਮਲ ਡਾਕ ਕੋਡ:",
     },
     contact: {
       callOrText: "ਕਾਲ ਜਾਂ ਟੈਕਸਟ ਕਰੋ",
@@ -237,7 +237,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       phone: "ਫ਼ੋਨ",
       email: "ਈਮੇਲ",
       address: "ਗਲੀ ਦਾ ਪਤਾ",
-      zip: "ZIP ਕੋਡ",
+      postalCode: "ਡਾਕ ਕੋਡ",
       service: "ਤੁਹਾਨੂੰ ਕੀ ਚਾਹੀਦਾ ਹੈ?",
       somethingElse: "ਕੁਝ ਹੋਰ",
       date: "ਪਸੰਦੀਦਾ ਤਾਰੀਖ਼",

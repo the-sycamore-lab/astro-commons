@@ -31,6 +31,10 @@ export const years = await getCompanyYearsInBusiness("es");
       ? `La familia Hollis lleva ${years} años arreglando tuberías en ${props.area.name}. A su puerta llega uno de nosotros, y el precio, antes de empezar.`
       : `La familia Hollis arregla tuberías en ${props.area.name}. A su puerta llega uno de nosotros, y el precio, antes de empezar.`
   }
-  description={`Plomería y reparaciones del hogar de una familia en ${props.area.name}, condado de ${props.area.county}.`}
+  description={
+    props.area.region
+      ? `Plomería y reparaciones del hogar de una familia en ${props.area.name}, ${props.area.region}.`
+      : `Plomería y reparaciones del hogar de una familia en ${props.area.name}.`
+  }
   servicesTitle={`Lo que arreglamos en ${props.area.name}`}
 />

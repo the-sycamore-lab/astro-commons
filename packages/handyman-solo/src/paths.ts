@@ -14,7 +14,7 @@ export async function getServicePageStaticPaths(
   );
 }
 
-/** Each page gets its area (name, county, blurb, …) as the `area` prop. */
+/** Each page gets its area (name, region, blurb, …) as the `area` prop. */
 export async function getAreaPageStaticPaths(
   locale: string = defaultLocale,
 ): Promise<GetStaticPathsResult> {

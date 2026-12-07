@@ -24,3 +24,7 @@ cta:
     title: ਅਸੀਂ Haywood Road ’ਤੇ ਬਿਲਕੁਲ ਨੇੜੇ ਹੀ ਹਾਂ।
 services:
   title: ਅਸੀਂ ਕਿਸ ਚੀਜ਼ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੇ ਹਾਂ
+form:
+  postalCode: "ZIP ਕੋਡ"
+areas:
+  postalCodesCovered: "ਜਿਨ੍ਹਾਂ ZIP ਕੋਡਾਂ ਵਿੱਚ ਅਸੀਂ ਆਉਂਦੇ ਹਾਂ:"

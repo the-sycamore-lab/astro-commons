@@ -92,7 +92,7 @@ On the dev server, a button on each of these sections cycles through its variant
 | `ReviewsSection`  | `ReviewsBoardSection`, `ReviewsStripSection`                                |
 | `CtaSection`      | `CtaDispatchSection`, `CtaLinesSection`                                     |
 
-Sections with a single style: `BookingSection`, `CommercialSection`, `ProcessSection`, `GuaranteesSection`, `MembershipSection`, `FinancingSection`, `CouponsSection`, `AreasCoverageSection`, `FaqSection`, `TeamSection`, `WorksSection`, `WorksListSection`, `ContactSection`, `ServiceDetailSection`, `ZipCodesSection`, `AboutUsSection`, `ProseSection`, `MessageSection`, `PageHeader` and `PromoBar`.
+Sections with a single style: `BookingSection`, `CommercialSection`, `ProcessSection`, `GuaranteesSection`, `MembershipSection`, `FinancingSection`, `CouponsSection`, `AreasCoverageSection`, `FaqSection`, `TeamSection`, `WorksSection`, `WorksListSection`, `ContactSection`, `ServiceDetailSection`, `PostalCodesSection`, `AboutUsSection`, `ProseSection`, `MessageSection`, `PageHeader` and `PromoBar`.
 
 **6. Stack sections into pages.**
 

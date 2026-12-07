@@ -142,9 +142,11 @@ export const serviceSchema = z.object({
 
 export const areaSchema = z.object({
   name: z.string(),
-  county: z.string(),
+  /** The wider district the area is in, as it should read: "Franklin County", "Greater Manchester". */
+  region: z.string().optional(),
   primary: z.boolean().default(false),
-  zips: z.array(z.string()).default([]),
+  /** Postal codes (ZIP codes, postcodes) the area covers. */
+  postalCodes: z.array(z.string()).default([]),
   blurb: z.string().optional(),
 });
 

@@ -123,13 +123,12 @@ const detailsRows = compact ? 2 : 4;
         </label>
       )}
       <label class="floating-label">
-        <span>{text.form.zip}</span>
+        <span>{text.form.postalCode}</span>
         <input
           class="input w-full"
-          name="zip"
-          inputmode="numeric"
+          name="postalCode"
           autocomplete="postal-code"
-          placeholder={text.form.zip}
+          placeholder={text.form.postalCode}
           required
         />
       </label>
@@ -225,12 +224,12 @@ const detailsRows = compact ? 2 : 4;
 )}
 
 <script>
-  // Prefill from the query string, e.g. a link to /contact?service=drain-cleaning&zip=53207
+  // Prefill from the query string, e.g. a link to /contact?service=drain-cleaning&postalCode=53207
   const params = new URLSearchParams(location.search);
   document
     .querySelectorAll<HTMLFormElement>("form.quote-form")
     .forEach((form) => {
-      for (const key of ["service", "zip"]) {
+      for (const key of ["service", "postalCode"]) {
         const value = params.get(key);
         const field = form.elements.namedItem(key) as
           HTMLInputElement | HTMLSelectElement | null;

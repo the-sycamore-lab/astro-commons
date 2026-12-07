@@ -100,7 +100,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       phone: "電話",
       email: "電子郵件",
       address: "地址",
-      zip: "郵遞區號",
+      postalCode: "郵遞區號",
       service: "您需要什麼服務？",
       somethingElse: "其他",
       freeEstimate: "免費估價",
@@ -210,9 +210,8 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       intro:
         "每天一早，工程車就分散在各區待命，所以大多數叫修一小時內就有人到。沒看到您所在的城鎮？請撥電話給派工中心。",
       mapTitle: `${name} 服務地區地圖`,
-      zipCodesCovered: "服務的郵遞區號：",
-      county: "郡",
-      zipCount: "個郵遞區號",
+      postalCodesCovered: "服務的郵遞區號：",
+      postalCodeCount: "個郵遞區號",
       homeBase: "總部所在地",
     },
     contact: {

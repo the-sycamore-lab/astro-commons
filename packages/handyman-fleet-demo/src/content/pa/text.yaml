@@ -12,6 +12,8 @@ hero:
 stats:
   technicians: ਸਟਾਫ਼ ਵਿੱਚ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਪਲੰਬਰ
 areas:
+  postalCodeCount: "ZIP ਕੋਡ"
+  postalCodesCovered: "ਕਵਰ ਕੀਤੇ ZIP ਕੋਡ:"
   title: ਪੂਰੇ Denver ਮੈਟਰੋ ਵਿੱਚ ਕਵਰੇਜ
 cta:
   dispatch:
@@ -28,3 +30,5 @@ process:
       body: ਤੁਹਾਡੇ ਪਲੰਬਰ ਦੇ ਨਾਮ, ਫ਼ੋਟੋ ਅਤੇ ਪਹੁੰਚਣ ਦੇ ਲਾਈਵ ਅੰਦਾਜ਼ੇ ਨਾਲ।
     - title: ਤੁਸੀਂ ਪੱਕੀ ਕੀਮਤ ਮਨਜ਼ੂਰ ਕਰਦੇ ਹੋ
       body: ਕੰਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਲਿਖਤੀ ਵਿਕਲਪ। ਉਸੇ ਵਿਜ਼ਿਟ ਵਿੱਚ ਠੀਕ, ਜਾਂਚਿਆ ਅਤੇ ਸਾਫ਼।
+form:
+  postalCode: "ZIP ਕੋਡ"

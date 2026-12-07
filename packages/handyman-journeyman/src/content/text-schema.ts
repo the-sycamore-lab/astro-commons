@@ -192,7 +192,7 @@ export const textSchema = z.object({
       /** Marks the primary area in the list. */
       base: z.string().optional(),
       mapTitle: z.string().optional(),
-      zipCodesCovered: z.string().optional(),
+      postalCodesCovered: z.string().optional(),
     })
     .optional(),
   contact: z
@@ -236,7 +236,7 @@ export const textSchema = z.object({
       phone: z.string().optional(),
       email: z.string().optional(),
       address: z.string().optional(),
-      zip: z.string().optional(),
+      postalCode: z.string().optional(),
       service: z.string().optional(),
       /** The job list's empty first choice. */
       choose: z.string().optional(),

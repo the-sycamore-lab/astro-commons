@@ -5,9 +5,9 @@
 
 - id: tucson
   name: Centro de Tucson
-  county: Pima
+  region: Condado de Pima
   primary: true
-  zips:
+  postalCodes:
     - "85701"
     - "85705"
     - "85711"
@@ -18,24 +18,24 @@
 
 - id: catalina-foothills
   name: Catalina Foothills
-  county: Pima
-  zips:
+  region: Condado de Pima
+  postalCodes:
     - "85718"
     - "85750"
   blurb: Tramos largos de tubería, bombas de recirculación y muchos calentadores sin tanque. Llevo las piezas de los más comunes.
 
 - id: oro-valley
   name: Oro Valley
-  county: Pima
-  zips:
+  region: Condado de Pima
+  postalCodes:
     - "85737"
     - "85755"
   blurb: Casas más nuevas, casi todas con PEX, y muchos suavizadores de agua que necesitan un ajuste.
 
 - id: midtown-east
   name: Midtown y el lado este
-  county: Pima
-  zips:
+  region: Condado de Pima
+  postalCodes:
     - "85710"
     - "85715"
     - "85748"
@@ -43,8 +43,8 @@
 
 - id: south-tucson
   name: South Tucson
-  county: Pima
-  zips:
+  region: Condado de Pima
+  postalCodes:
     - "85713"
     - "85714"
   blurb: Donde hice mi aprendizaje. Todavía me llaman muchas familias que conocí entonces.

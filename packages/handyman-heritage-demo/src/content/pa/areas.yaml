@@ -5,17 +5,17 @@
 
 - id: bay-view
   name: Bay View
-  county: Milwaukee
+  region: Milwaukee County
   primary: true
-  zips:
+  postalCodes:
     - "53207"
     - "53235"
   blurb: ਸਾਡੀ ਦੁਕਾਨ 1962 ਤੋਂ Kinnickinnic Avenue ਉੱਤੇ ਹੈ। Bay View ਦੀਆਂ ਜ਼ਿਆਦਾਤਰ ਕਾਲਾਂ ’ਤੇ ਇੱਕ ਘੰਟੇ ਦੇ ਅੰਦਰ ਪਲੰਬਰ ਪਹੁੰਚ ਜਾਂਦਾ ਹੈ।
 
 - id: milwaukee
   name: Milwaukee
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53202"
     - "53204"
     - "53211"
@@ -26,55 +26,55 @@
 
 - id: wauwatosa
   name: Wauwatosa
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53213"
     - "53226"
   blurb: Tosa ਦੇ 1920 ਦੇ ਦਹਾਕੇ ਦੇ ਘਰਾਂ ਦੇ ਪੁਰਾਣੇ ਬੋਇਲਰ ਅਤੇ ਮਿੱਟੀ ਦੀਆਂ ਸੀਵਰ ਪਾਈਪਾਂ ਸਾਨੂੰ ਹਮੇਸ਼ਾ ਰੁੱਝੇ ਰੱਖਦੀਆਂ ਹਨ।
 
 - id: west-allis
   name: West Allis
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53214"
     - "53219"
     - "53227"
 
 - id: shorewood
   name: Shorewood
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53211"
   blurb: Shorewood ਵਿੱਚ ਸਾਡਾ ਜ਼ਿਆਦਾਤਰ ਕੰਮ ਸਿੱਕੇ ਦੀਆਂ ਸਰਵਿਸ ਲਾਈਨਾਂ ਅਤੇ ਭਾਫ਼ ਵਾਲੇ ਰੇਡੀਏਟਰਾਂ ਦਾ ਹੁੰਦਾ ਹੈ।
 
 - id: whitefish-bay
   name: Whitefish Bay
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53217"
 
 - id: cudahy
   name: Cudahy
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53110"
 
 - id: st-francis
   name: St. Francis
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53235"
 
 - id: greenfield
   name: Greenfield
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53220"
     - "53221"
     - "53228"
 
 - id: south-milwaukee
   name: South Milwaukee
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53172"

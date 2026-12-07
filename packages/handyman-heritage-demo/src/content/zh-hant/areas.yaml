@@ -5,17 +5,17 @@
 
 - id: bay-view
   name: Bay View
-  county: Milwaukee
+  region: Milwaukee County
   primary: true
-  zips:
+  postalCodes:
     - "53207"
     - "53235"
   blurb: 我們的店從 1962 年起就在 Kinnickinnic Avenue。Bay View 的來電，多半一小時內就有師傅到府。
 
 - id: milwaukee
   name: Milwaukee
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53202"
     - "53204"
     - "53211"
@@ -26,55 +26,55 @@
 
 - id: wauwatosa
   name: Wauwatosa
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53213"
     - "53226"
   blurb: Tosa 那些 1920 年代的老房子，至今仍用著原本的鍋爐和陶土排水管，也讓我們一直很忙。
 
 - id: west-allis
   name: West Allis
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53214"
     - "53219"
     - "53227"
 
 - id: shorewood
   name: Shorewood
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53211"
   blurb: 我們在 Shorewood 的工作，大多是鉛製進水管和蒸汽暖氣片。
 
 - id: whitefish-bay
   name: Whitefish Bay
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53217"
 
 - id: cudahy
   name: Cudahy
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53110"
 
 - id: st-francis
   name: St. Francis
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53235"
 
 - id: greenfield
   name: Greenfield
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53220"
     - "53221"
     - "53228"
 
 - id: south-milwaukee
   name: South Milwaukee
-  county: Milwaukee
-  zips:
+  region: Milwaukee County
+  postalCodes:
     - "53172"

@@ -11,6 +11,7 @@ hero:
   livery:
     title: Leak, clog or no hot water? A licensed plumber can be at your door today.
   picker:
+    postalCode: "ZIP"
     title: Tell us what’s wrong. We’ll send the right plumber.
     photoAlt: Fairwater Plumbing plumber at a customer’s front door
 cta:
@@ -21,6 +22,7 @@ cta:
     bookBody: Pick a time that suits you. We’ll confirm by text and send a photo of your plumber before they arrive.
 staff: licensed plumbers
 areas:
+  postalCodesCovered: "ZIP codes covered:"
   title: Plumbers across Columbus and nearby
 guarantees:
   intro: Every job, every plumber. If we don’t keep one of these, tell us and we’ll make it right.
@@ -40,3 +42,5 @@ process:
       body: We test the repair, clean up, and back it with a two-year warranty.
 services:
   categoriesTitle: Plumbing services
+form:
+  postalCode: "ZIP code"

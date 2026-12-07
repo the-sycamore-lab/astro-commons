@@ -24,3 +24,7 @@ cta:
     title: We’re just down Haywood Road.
 services:
   title: What we can help with
+form:
+  postalCode: "ZIP code"
+areas:
+  postalCodesCovered: "ZIP codes we cover:"

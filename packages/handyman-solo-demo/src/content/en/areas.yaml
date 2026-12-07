@@ -5,9 +5,9 @@
 
 - id: tucson
   name: Central Tucson
-  county: Pima
+  region: Pima County
   primary: true
-  zips:
+  postalCodes:
     - "85701"
     - "85705"
     - "85711"
@@ -18,24 +18,24 @@
 
 - id: catalina-foothills
   name: Catalina Foothills
-  county: Pima
-  zips:
+  region: Pima County
+  postalCodes:
     - "85718"
     - "85750"
   blurb: Long runs, recirculating pumps and a lot of tankless heaters. I carry the parts for the common ones.
 
 - id: oro-valley
   name: Oro Valley
-  county: Pima
-  zips:
+  region: Pima County
+  postalCodes:
     - "85737"
     - "85755"
   blurb: Newer homes, mostly PEX, and a lot of water softeners that need a tune-up.
 
 - id: midtown-east
   name: Midtown and the east side
-  county: Pima
-  zips:
+  region: Pima County
+  postalCodes:
     - "85710"
     - "85715"
     - "85748"
@@ -43,8 +43,8 @@
 
 - id: south-tucson
   name: South Tucson
-  county: Pima
-  zips:
+  region: Pima County
+  postalCodes:
     - "85713"
     - "85714"
   blurb: Where I apprenticed. I still get a lot of calls from families I met back then.

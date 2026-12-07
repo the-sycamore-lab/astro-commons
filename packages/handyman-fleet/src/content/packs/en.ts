@@ -103,7 +103,7 @@ export async function en(locale: string): Promise<LocalePack> {
       phone: "Phone",
       email: "Email",
       address: "Street address",
-      zip: "ZIP code",
+      postalCode: "Postal code",
       service: "What do you need?",
       somethingElse: "Something else",
       freeEstimate: "A free estimate",
@@ -213,9 +213,8 @@ export async function en(locale: string): Promise<LocalePack> {
       intro:
         "Trucks start the day spread across the area, so most calls get someone within the hour. Don’t see your town? Call dispatch.",
       mapTitle: `Map of the ${name} service area`,
-      zipCodesCovered: "ZIP codes covered:",
-      county: "County",
-      zipCount: "ZIP codes",
+      postalCodesCovered: "Postal codes covered:",
+      postalCodeCount: "postal codes",
       homeBase: "Home base",
     },
     contact: {

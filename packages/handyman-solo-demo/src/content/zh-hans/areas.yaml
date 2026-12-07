@@ -5,9 +5,9 @@
 
 - id: tucson
   name: Tucson 市中心
-  county: Pima
+  region: Pima County
   primary: true
-  zips:
+  postalCodes:
     - "85701"
     - "85705"
     - "85711"
@@ -18,24 +18,24 @@
 
 - id: catalina-foothills
   name: Catalina Foothills
-  county: Pima
-  zips:
+  region: Pima County
+  postalCodes:
     - "85718"
     - "85750"
   blurb: 管路长、有循环泵，还有很多即热式热水器。常见型号的配件我都带在车上。
 
 - id: oro-valley
   name: Oro Valley
-  county: Pima
-  zips:
+  region: Pima County
+  postalCodes:
     - "85737"
     - "85755"
   blurb: 房子比较新，大多用 PEX 管，也有不少需要调试的软水机。
 
 - id: midtown-east
   name: Midtown 和东区
-  county: Pima
-  zips:
+  region: Pima County
+  postalCodes:
     - "85710"
     - "85715"
     - "85748"
@@ -43,8 +43,8 @@
 
 - id: south-tucson
   name: South Tucson
-  county: Pima
-  zips:
+  region: Pima County
+  postalCodes:
     - "85713"
     - "85714"
   blurb: 我当学徒的地方。当年认识的很多家庭，到现在还会给我打电话。

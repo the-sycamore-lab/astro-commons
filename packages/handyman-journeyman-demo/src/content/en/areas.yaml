@@ -5,57 +5,57 @@
 
 - id: lawrenceville
   name: Lawrenceville
-  county: Allegheny
+  region: Allegheny County
   primary: true
-  zips:
+  postalCodes:
     - "15201"
   blurb: I live a few blocks off Butler Street, so Lawrenceville rowhouses are where most of my weeks start.
 
 - id: bloomfield
   name: Bloomfield
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15224"
   blurb: Narrow brick houses, plaster everywhere and doors that have settled for a century. My kind of work.
 
 - id: highland-park
   name: Highland Park
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15206"
   blurb: Big old foursquares with original windows, trim and a lot of doors.
 
 - id: polish-hill
   name: Polish Hill
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15219"
   blurb: Steep streets and steep stairs. I carry a short ladder and park wherever I can.
 
 - id: shadyside
   name: Shadyside
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15232"
   blurb: Apartments and duplexes, lots of mounting, assembly and move-in punch lists.
 
 - id: squirrel-hill
   name: Squirrel Hill
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15217"
   blurb: Plaster repairs, sash windows and TV mounts on brick fireplaces.
 
 - id: regent-square
   name: Regent Square
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15218"
   blurb: Brick colonials and Tudors with original hardware I try hard to save.
 
 - id: millvale
   name: Millvale
-  county: Allegheny
-  zips:
+  region: Allegheny County
+  postalCodes:
     - "15209"
   blurb: Just over the bridge from Lawrenceville, so no trip fee here either.

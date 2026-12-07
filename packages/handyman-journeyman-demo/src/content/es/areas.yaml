@@ -5,57 +5,57 @@
 
 - id: lawrenceville
   name: Lawrenceville
-  county: Allegheny
+  region: Condado de Allegheny
   primary: true
-  zips:
+  postalCodes:
     - "15201"
   blurb: Vivo a unas cuadras de Butler Street, así que la mayoría de mis semanas empiezan en las casas adosadas de Lawrenceville.
 
 - id: bloomfield
   name: Bloomfield
-  county: Allegheny
-  zips:
+  region: Condado de Allegheny
+  postalCodes:
     - "15224"
   blurb: Casas angostas de ladrillo, yeso por todas partes y puertas que llevan un siglo asentándose. Justo mi tipo de trabajo.
 
 - id: highland-park
   name: Highland Park
-  county: Allegheny
-  zips:
+  region: Condado de Allegheny
+  postalCodes:
     - "15206"
   blurb: Casas antiguas grandes y cuadradas, con ventanas, molduras y muchas puertas originales.
 
 - id: polish-hill
   name: Polish Hill
-  county: Allegheny
-  zips:
+  region: Condado de Allegheny
+  postalCodes:
     - "15219"
   blurb: Calles empinadas y escaleras empinadas. Llevo una escalera corta y me estaciono donde puedo.
 
 - id: shadyside
   name: Shadyside
-  county: Allegheny
-  zips:
+  region: Condado de Allegheny
+  postalCodes:
     - "15232"
   blurb: Apartamentos y dúplex, con mucho montaje, armado de muebles y listas de pendientes al mudarse.
 
 - id: squirrel-hill
   name: Squirrel Hill
-  county: Allegheny
-  zips:
+  region: Condado de Allegheny
+  postalCodes:
     - "15217"
   blurb: Reparaciones de yeso, ventanas de guillotina y televisores montados sobre chimeneas de ladrillo.
 
 - id: regent-square
   name: Regent Square
-  county: Allegheny
-  zips:
+  region: Condado de Allegheny
+  postalCodes:
     - "15218"
   blurb: Casas coloniales y Tudor de ladrillo, con herrajes originales que hago lo posible por conservar.
 
 - id: millvale
   name: Millvale
-  county: Allegheny
-  zips:
+  region: Condado de Allegheny
+  postalCodes:
     - "15209"
   blurb: Justo al otro lado del puente desde Lawrenceville, así que aquí tampoco hay cargo por traslado.

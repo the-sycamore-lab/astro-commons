@@ -1,6 +1,6 @@
 ---
 /**
- * Hero variant: one question ("What do you need?") + ZIP, then on to the full
+ * Hero variant: one question ("What do you need?") + postal code, then on to the full
  * form on /contact with both prefilled. Low-friction start (Pimlico pattern).
  * A "rather talk?" line with the number follows when contact.phone is set.
  */
@@ -69,14 +69,13 @@ const contactHref = getRelativeLocaleUrl(locale, "/contact");
           ))}
           <option value="other">{text.form.somethingElse}</option>
         </select>
-        <label class="sr-only" for="picker-zip">
-          {text.form.zip}
+        <label class="sr-only" for="picker-postal-code">
+          {text.form.postalCode}
         </label>
         <input
-          id="picker-zip"
-          name="zip"
-          inputmode="numeric"
-          placeholder={text.hero.picker.zip}
+          id="picker-postal-code"
+          name="postalCode"
+          placeholder={text.hero.picker.postalCode}
           class="input w-full bg-base-100 text-base-content input-lg sm:flex-1"
         />
         <button class="btn btn-lg btn-secondary">

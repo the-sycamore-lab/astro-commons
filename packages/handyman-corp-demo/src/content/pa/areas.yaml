@@ -5,9 +5,9 @@
 
 - id: columbus
   name: Columbus
-  county: Franklin
+  region: Franklin County
   primary: true
-  zips:
+  postalCodes:
     - "43201"
     - "43202"
     - "43204"
@@ -20,71 +20,71 @@
 
 - id: dublin
   name: Dublin
-  county: Franklin
-  zips:
+  region: Franklin County
+  postalCodes:
     - "43016"
     - "43017"
   blurb: ਇੱਥੇ 1990 ਦੇ ਦਹਾਕੇ ਦੇ ਬਹੁਤ ਸਾਰੇ ਘਰ ਹਨ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਅਸਲੀ ਵਾਟਰ ਹੀਟਰ ਅਤੇ ਪੌਲੀਬਿਊਟੀਲੀਨ ਪਾਈਪਾਂ ਹਨ; ਅਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਜਾਣਦੇ ਹਾਂ।
 
 - id: westerville
   name: Westerville
-  county: Franklin
-  zips:
+  region: Franklin County
+  postalCodes:
     - "43081"
     - "43082"
 
 - id: hilliard
   name: Hilliard
-  county: Franklin
-  zips:
+  region: Franklin County
+  postalCodes:
     - "43026"
 
 - id: grove-city
   name: Grove City
-  county: Franklin
-  zips:
+  region: Franklin County
+  postalCodes:
     - "43123"
 
 - id: upper-arlington
   name: Upper Arlington
-  county: Franklin
-  zips:
+  region: Franklin County
+  postalCodes:
     - "43220"
     - "43221"
   blurb: ਪੁਰਾਣੇ ਘਰਾਂ ਵਿੱਚ ਮਿੱਟੀ ਦੀਆਂ ਸੀਵਰ ਪਾਈਪਾਂ ਹਨ; ਸੀਵਰ ਦੇ ਕਿਸੇ ਵੀ ਕੰਮ ਦਾ ਅੰਦਾਜ਼ਾ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਕੈਮਰੇ ਨਾਲ ਜਾਂਚ ਕਰਦੇ ਹਾਂ।
 
 - id: worthington
   name: Worthington
-  county: Franklin
-  zips:
+  region: Franklin County
+  postalCodes:
     - "43085"
 
 - id: gahanna
   name: Gahanna
-  county: Franklin
-  zips:
+  region: Franklin County
+  postalCodes:
     - "43230"
 
 - id: reynoldsburg
   name: Reynoldsburg
-  county: Licking
-  zips:
+  region: Licking County
+  postalCodes:
     - "43068"
 
 - id: delaware
   name: Delaware
-  county: Delaware
-  zips:
+  region: Delaware County
+  postalCodes:
     - "43015"
 
 - id: pickerington
   name: Pickerington
-  county: Fairfield
-  zips:
+  region: Fairfield County
+  postalCodes:
     - "43147"
 
 - id: powell
   name: Powell
-  county: Delaware
-  zips:
+  region: Delaware County
+  postalCodes:
     - "43065"

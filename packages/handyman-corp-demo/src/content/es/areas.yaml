@@ -2,9 +2,9 @@
 
 - id: columbus
   name: Columbus
-  county: Franklin
+  region: Condado de Franklin
   primary: true
-  zips:
+  postalCodes:
     - "43201"
     - "43202"
     - "43204"
@@ -17,71 +17,71 @@
 
 - id: dublin
   name: Dublin
-  county: Franklin
-  zips:
+  region: Condado de Franklin
+  postalCodes:
     - "43016"
     - "43017"
   blurb: Muchas casas de los años noventa con calentadores de agua y tuberías de polibutileno originales; las conocemos bien.
 
 - id: westerville
   name: Westerville
-  county: Franklin
-  zips:
+  region: Condado de Franklin
+  postalCodes:
     - "43081"
     - "43082"
 
 - id: hilliard
   name: Hilliard
-  county: Franklin
-  zips:
+  region: Condado de Franklin
+  postalCodes:
     - "43026"
 
 - id: grove-city
   name: Grove City
-  county: Franklin
-  zips:
+  region: Condado de Franklin
+  postalCodes:
     - "43123"
 
 - id: upper-arlington
   name: Upper Arlington
-  county: Franklin
-  zips:
+  region: Condado de Franklin
+  postalCodes:
     - "43220"
     - "43221"
   blurb: Casas antiguas con tuberías de drenaje de barro; pasamos una cámara antes de cotizar cualquier trabajo de drenaje.
 
 - id: worthington
   name: Worthington
-  county: Franklin
-  zips:
+  region: Condado de Franklin
+  postalCodes:
     - "43085"
 
 - id: gahanna
   name: Gahanna
-  county: Franklin
-  zips:
+  region: Condado de Franklin
+  postalCodes:
     - "43230"
 
 - id: reynoldsburg
   name: Reynoldsburg
-  county: Licking
-  zips:
+  region: Condado de Licking
+  postalCodes:
     - "43068"
 
 - id: delaware
   name: Delaware
-  county: Delaware
-  zips:
+  region: Condado de Delaware
+  postalCodes:
     - "43015"
 
 - id: pickerington
   name: Pickerington
-  county: Fairfield
-  zips:
+  region: Condado de Fairfield
+  postalCodes:
     - "43147"
 
 - id: powell
   name: Powell
-  county: Delaware
-  zips:
+  region: Condado de Delaware
+  postalCodes:
     - "43065"

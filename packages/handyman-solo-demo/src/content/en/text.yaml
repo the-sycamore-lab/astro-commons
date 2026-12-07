@@ -15,6 +15,8 @@ cta:
   textCard:
     example: Hi Dana, our water heater is leaking from the bottom. It’s a 50-gallon gas, about 12 years old. Photo attached.
 areas:
+  postalCodesCovered: "ZIP codes:"
   intro: I stay within about 25 minutes of central Tucson, so you aren’t paying for my drive time. If you’re just outside, text me anyway.
 form:
+  postalCode: "ZIP code"
   callback: I reply within a few hours, Monday to Friday. If water is coming through the ceiling, shut off the main and call (520) 555-0147.

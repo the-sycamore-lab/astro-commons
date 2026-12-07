@@ -2,7 +2,7 @@
 /**
  * The job ticket: the request form, drawn as a numbered work order with
  * underlined fields and a ruled box for the job. `compact` keeps name, phone,
- * ZIP, the job and its details, for heroes and sidebars.
+ * postal code, the job and its details, for heroes and sidebars.
  * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails the request
  * and redirects to the client's /thanks page. Falls back to a mailto to
  * contact.email, and renders nothing when there is neither.
@@ -68,13 +68,13 @@ const [callbackBefore, callbackAfter] = phone
   : [];
 const callbackHasPhone = callbackAfter !== undefined;
 const fieldNames = compact
-  ? ["name", "phone", "zip", "service", "details"]
+  ? ["name", "phone", "postalCode", "service", "details"]
   : [
       "name",
       "phone",
       "email",
       "address",
-      "zip",
+      "postalCode",
       "service",
       "date",
       "window",
@@ -156,13 +156,12 @@ const controlClass =
       )}
       <label class={fieldClass}>
         <span class="field-label">
-          <span class="mr-1.5 text-primary">{number.zip}</span>
-          {text.form.zip}
+          <span class="mr-1.5 text-primary">{number.postalCode}</span>
+          {text.form.postalCode}
         </span>
         <input
           class={controlClass}
-          name="zip"
-          inputmode="numeric"
+          name="postalCode"
           autocomplete="postal-code"
           required
         />
@@ -264,12 +263,12 @@ const controlClass =
 )}
 
 <script>
-  // Prefill from the query string, e.g. /contact?service=drywall-repair&zip=15201
+  // Prefill from the query string, e.g. /contact?service=drywall-repair&postalCode=15201
   const params = new URLSearchParams(location.search);
   document
     .querySelectorAll<HTMLFormElement>("form.ticket-form")
     .forEach((form) => {
-      for (const key of ["service", "zip"]) {
+      for (const key of ["service", "postalCode"]) {
         const value = params.get(key);
         const field = form.elements.namedItem(key) as
           HTMLInputElement | HTMLSelectElement | null;
