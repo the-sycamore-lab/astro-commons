@@ -2,19 +2,18 @@ import { existsSync } from "node:fs";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { createProject } from "./create-project.ts";
 import type { CreateOptions } from "./options.ts";
-import { parseCommandLine, resolveOptions, resolveTheme } from "./options.ts";
-import { listThemes } from "./repository.ts";
-import { describeTheme } from "./theme.ts";
-
-// This checkout stands in for the clone: it has every package checked out.
-const repoDir = fileURLToPath(new URL("../../..", import.meta.url));
-const themes = await listThemes(repoDir);
+import type { CreatedProject } from "./test-project.mock.ts";
+import {
+  createTestProject,
+  prepareProject,
+  repoDir,
+  themes,
+} from "./test-project.mock.ts";
 
 describe("createProject", () => {
   let parent = "";
@@ -25,48 +24,16 @@ describe("createProject", () => {
     await rm(parent, { recursive: true, force: true });
   });
 
-  async function prepare(
+  const prepare = (
     theme: string,
-    name = "Acme Plumbing",
-  ): Promise<CreateOptions> {
-    const commandLine = parseCommandLine([
-      path.join(parent, "acme-site"),
-      "--name",
-      name,
-      "--theme",
-      theme,
-    ]);
-    if (!commandLine) {
-      throw new Error("Expected a command line");
-    }
-    const resolved = resolveTheme(commandLine, themes);
-    return resolveOptions(commandLine, await describeTheme(repoDir, resolved));
-  }
-
-  async function create(theme: string, name?: string): Promise<CreatedProject> {
-    const options = await prepare(theme, name);
-    await createProject(options, repoDir);
-    const read = (file: string): Promise<string> =>
-      readFile(path.join(options.directory, file), "utf8");
-    return {
-      options,
-      read,
-      exists: (file) => existsSync(path.join(options.directory, file)),
-      readAll: async (folder) => {
-        const entries = await readdir(path.join(options.directory, folder), {
-          recursive: true,
-          withFileTypes: true,
-        });
-        const files = entries
-          .filter((entry) => entry.isFile())
-          .map((entry) => path.join(entry.parentPath, entry.name));
-        const texts = await Promise.all(
-          files.map((file) => readFile(file, "utf8")),
-        );
-        return texts.join("\n");
-      },
-    };
-  }
+    name?: string,
+    flags?: readonly string[],
+  ): Promise<CreateOptions> => prepareProject(parent, theme, name, flags);
+  const create = (
+    theme: string,
+    name?: string,
+    flags?: readonly string[],
+  ): Promise<CreatedProject> => createTestProject(parent, theme, name, flags);
 
   it("finds every theme", () => {
     expect(themes).toEqual(
@@ -83,7 +50,10 @@ describe("createProject", () => {
       const company = await project.read("src/content/company.yaml");
       expect(company).toMatch(/^name: Acme Plumbing$/mu);
       expect(company).not.toMatch(/^legalName:/mu);
-      expect(await project.readAll("src")).not.toContain(demo.companyName);
+      expect(company).toMatch(/^ {2}text: Acme Plumbing$/mu);
+      const source = await project.readAll("src");
+      expect(source).not.toContain(demo.companyName);
+      expect(source).not.toContain("company.legalName");
       const pkg = JSON.parse(await project.read("package.json")) as {
         name: string;
         dependencies: Record<string, string>;
@@ -131,6 +101,29 @@ describe("createProject", () => {
     );
   });
 
+  it("puts the client's name on the logo and wherever the demo's short name appears", async () => {
+    const project = await create("handyman-corp");
+    expect(project.options.theme.demo.shortName).toBe("Fairwater");
+    expect(await project.read("src/content/company.yaml")).toContain(
+      "logo:\n  text: Acme Plumbing\n  mark: AP\n",
+    );
+    expect(await project.readAll("src/content/en")).not.toMatch(
+      /Fairwater(?!plumbing)/u,
+    );
+  });
+
+  it("keeps a logo that is the owner's name as a person in the wording", async () => {
+    const project = await create("handyman-solo");
+    const company = await project.read("src/content/company.yaml");
+    expect(company).toContain("logo:\n  text: Acme Plumbing\n  mark: AP\n");
+    expect(company).toContain("owner:\n  name: Dana Reyes\n");
+  });
+
+  it("drops the second line of the demo's logo", async () => {
+    const project = await create("handyman-fleet");
+    expect(await project.readAll("src/content")).not.toContain("subtext");
+  });
+
   it("refuses a directory that is not empty", async () => {
     await create("handyman-solo");
     await expect(create("handyman-solo")).rejects.toThrow(/not empty/u);
@@ -164,11 +157,3 @@ describe("createProject", () => {
     expect(await readdir(options.directory)).toEqual([]);
   });
 });
-
-type CreatedProject = {
-  readonly options: CreateOptions;
-  readonly read: (file: string) => Promise<string>;
-  readonly exists: (file: string) => boolean;
-  /** Every file under `folder`, joined. */
-  readonly readAll: (folder: string) => Promise<string>;
-};

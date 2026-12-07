@@ -18,26 +18,49 @@ export async function describeTheme(
   const config = await readFile(path.join(demoDir, "astro.config.mjs"), "utf8");
   const defaultLocale =
     /\bdefaultLocale:\s*"([^"]+)"/u.exec(config)?.[1] ?? "en";
+  const locales = readLocales(config) ?? [defaultLocale];
   const contentDir = path.join(demoDir, "src/content");
-  const company = {
-    ...(await readCompany(path.join(contentDir, "company.yaml"))),
-    ...(await readCompany(
-      path.join(contentDir, defaultLocale, "company.yaml"),
-    )),
-  };
+  // A language's own company.yaml is laid over the shared one key by key, at every depth.
+  const shared = await readCompany(path.join(contentDir, "company.yaml"));
+  const local = await readCompany(
+    path.join(contentDir, defaultLocale, "company.yaml"),
+  );
   return {
     name,
     library: library.name,
     libraryVersion: library.version,
-    demo: { packageName: demoPackageName, companyName: company.name ?? "" },
+    demo: {
+      packageName: demoPackageName,
+      companyName: local.name ?? shared.name ?? "",
+      shortName: local.logo?.text ?? shared.logo?.text,
+      ownerName: local.owner?.name ?? shared.owner?.name,
+      defaultLocale,
+      locales,
+    },
   };
 }
 
-/** One of the demo's company.yaml files: the one every locale shares, or a locale's own, laid over it. */
-async function readCompany(file: string): Promise<{ name?: string }> {
-  const text = await readFile(file, "utf8").catch(() => "");
-  return (parse(text) as { name?: string } | null) ?? {};
+/** The `locales` array of the demo's astro.config.mjs, or `undefined` when it has one language and no `i18n`. */
+export function readLocales(config: string): string[] | undefined {
+  const list = localesPattern.exec(config)?.[1];
+  return list === undefined
+    ? undefined
+    : [...list.matchAll(/"([^"]+)"/gu)].flatMap(([, locale]) => locale ?? []);
 }
+
+export const localesPattern = /\blocales:\s*\[([^\]]*)\]/u;
+
+/** One of the demo's company.yaml files: the one every locale shares, or a locale's own, laid over it. */
+async function readCompany(file: string): Promise<DemoCompany> {
+  const text = await readFile(file, "utf8").catch(() => "");
+  return (parse(text) as DemoCompany | null) ?? {};
+}
+
+type DemoCompany = {
+  readonly name?: string;
+  readonly logo?: { readonly text?: string };
+  readonly owner?: { readonly name?: string };
+};
 
 export type ThemeTemplate = {
   /** The theme's folder in the repository, such as `handyman-solo`. */
@@ -49,5 +72,11 @@ export type ThemeTemplate = {
   readonly demo: {
     readonly packageName: string;
     readonly companyName: string;
+    /** The name on the logo (`logo.text`), such as "Fairwater" for Fairwater Plumbing. */
+    readonly shortName: string | undefined;
+    readonly ownerName: string | undefined;
+    readonly defaultLocale: string;
+    /** Every language the demo is written in, the default one included. */
+    readonly locales: readonly string[];
   };
 };
