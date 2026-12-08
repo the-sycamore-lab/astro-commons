@@ -9,6 +9,9 @@
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
  *
+ * `seo: { index: false }` keeps the site out of search results, with `noindex`
+ * on every page.
+ *
  * Each installed integration's options are an option of handymanSolo() under the
  * same name, and everything their ./integration entries export is re-exported
  * here, so a client's astro.config.mjs only imports this package.
@@ -20,6 +23,8 @@ import { colorModeConfig } from "@sycamore-lab/astro-color-mode/integration";
 import { variantSwitcher } from "@sycamore-lab/astro-component-variation/integration";
 import type { I18nOptions } from "@sycamore-lab/astro-i18n/integration";
 import { i18nConfig, sitemapI18n } from "@sycamore-lab/astro-i18n/integration";
+import type { SeoOptions } from "@sycamore-lab/astro-seo/integration";
+import { seoConfig } from "@sycamore-lab/astro-seo/integration";
 import { web3Forms } from "@sycamore-lab/astro-web3-forms/integration";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroConfig, AstroIntegration, AstroUserConfig } from "astro";
@@ -45,6 +50,7 @@ export function handymanSolo(
               i18n: sitemapI18n(config.i18n),
             }),
             i18nConfig(options.i18n),
+            seoConfig(options.seo),
             colorModeConfig(options.colorMode),
             variantSwitcher(),
             web3Forms(),
@@ -69,11 +75,13 @@ const englishOnly: AstroConfig["i18n"] = {
 export interface HandymanSoloOptions {
   colorMode?: ColorModeOptions;
   i18n?: I18nOptions;
+  seo?: SeoOptions;
 }
 
 export * from "@sycamore-lab/astro-color-mode/integration";
 export * from "@sycamore-lab/astro-component-variation/integration";
 export * from "@sycamore-lab/astro-i18n/integration";
+export * from "@sycamore-lab/astro-seo/integration";
 export * from "@sycamore-lab/astro-web3-forms/integration";
 
 type FontFamily = NonNullable<

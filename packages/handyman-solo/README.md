@@ -12,7 +12,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Credentials.** The score on each review platform (Google, Yelp, Nextdoor…) with stars, review count and a link to check it, license, insurance and bond, years in business, certifications, affiliations and the owner's promises on every job, near the top of the home page and again on the services and contact pages. Long-form reviews with author, rating, source and date.
 - **Prices.** Each service shows its typical price range, with a note that the firm price comes before the work.
 - **Branding.** Two themes (`ocotillo` and `porchlight`), each with light and dark mode, and six slots of swappable section variants.
-- **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap.
+- **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap. `seo: { index: false }` in the integration's options keeps the site out of search results, for a site that should never show up in search results: `noindex` on every page.
 - **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English, Spanish, Traditional Chinese (`zh-hant`), Simplified Chinese (`zh-hans`) and Punjabi (`pa`) wording is included.
 
 ## Install

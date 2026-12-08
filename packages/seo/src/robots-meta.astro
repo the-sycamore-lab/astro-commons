@@ -1,0 +1,9 @@
+---
+/**
+ * For <head>: tells search engines not to index the page or follow its links,
+ * when the site's `seo.index` option is `false`. Renders nothing otherwise.
+ */
+import { seo } from "virtual:sycamore-seo/config";
+---
+
+{!seo.index && <meta name="robots" content="noindex, nofollow" />}
