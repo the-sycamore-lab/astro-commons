@@ -9,8 +9,8 @@
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
  *
- * `seo: { index: false }` keeps the site out of search engines: no sitemap, a
- * robots.txt that disallows every crawler and `noindex` on every page.
+ * `seo: { index: false }` keeps the site out of search results: no sitemap, and
+ * `noindex` on every page.
  *
  * Each installed integration's options are an option of homeStudio() under the
  * same name, and everything their ./integration entries export is re-exported
@@ -31,7 +31,7 @@ import type { AstroConfig, AstroIntegration, AstroUserConfig } from "astro";
 import { fontProviders } from "astro/config";
 
 export function homeStudio(options: HomeStudioOptions = {}): AstroIntegration {
-  // Nothing to list for search engines that are asked to stay away.
+  // A sitemap would list pages the site asks search engines not to index.
   const isIndexed = options.seo?.index ?? true;
   return {
     name: "@sycamore-lab/astro-home-studio",

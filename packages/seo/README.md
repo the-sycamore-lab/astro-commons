@@ -1,14 +1,13 @@
 # @sycamore-lab/astro-seo
 
-One switch that keeps an [Astro](https://astro.build) site out of search engines: a staging copy, a site not yet launched, or one its owner only hands out by link.
+One switch that keeps an [Astro](https://astro.build) site out of search results: a staging copy, a site not yet launched, or one its owner only hands out by link.
 
 With `index: false`:
 
-- the build writes a `robots.txt` that disallows every crawler,
 - `RobotsMeta` renders `<meta name="robots" content="noindex, nofollow">`,
 - `seo.index` is `false`, for your own code to leave out a sitemap or a link to it.
 
-With `index: true`, the default, none of this happens.
+With `index: true`, the default, neither happens.
 
 ## Install
 
@@ -52,6 +51,6 @@ The integration doesn't know about [`@astrojs/sitemap`](https://docs.astro.build
 
 ## What it does and doesn't stop
 
-`robots.txt` and the meta tag are requests. Search engines and other well-behaved crawlers honor them; a scraper that ignores them still reads the site. To keep pages private, put them behind a login at your host.
+A search engine that reads `noindex` on a page keeps the page out of its results, even when other sites link to it. It has to fetch the page to read the tag, so don't block crawlers in `robots.txt` as well: a blocked page can still be listed by its bare URL, because the engine never sees the tag.
 
-The build writes `robots.txt` to the output folder, replacing one from `public/`. The dev server doesn't serve it.
+The tag is a request. Search engines honor it; a scraper that ignores it still reads the site. To keep pages private, put them behind a login at your host.

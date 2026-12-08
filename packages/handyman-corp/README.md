@@ -11,7 +11,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Credentials.** The trust sections (`TrustSection`, under the hero and on the services and contact pages) show a score, stars and review count for each platform in `ratings`, linked so visitors can check it, plus license, insured, bonded, certifications (`credentials`), years in business (`founded`), `affiliations` and the `guarantees` by name. The first rating leads in the hero, review summaries and structured data. Reviews with author, rating, source and date, and team bios.
 - **Offers.** Specials and coupons with a promo bar, a membership plan and financing.
 - **Branding.** Three themes, each with light and dark mode, and seven slots of swappable section variants.
-- **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap. `seo: { index: false }` in the integration's options turns it off, for a site search engines should stay out of: no sitemap, a `robots.txt` that disallows every crawler and `noindex` on every page.
+- **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap. `seo: { index: false }` in the integration's options turns it off, for a site that should never show up in search results: no sitemap, and `noindex` on every page.
 - **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. Wording in English, Spanish, Traditional Chinese (`zh-hant`), Simplified Chinese (`zh-hans`) and Punjabi (`pa`) is included.
 
 ## Install

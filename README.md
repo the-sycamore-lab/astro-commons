@@ -20,7 +20,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore-lab/astro-component-variation` | `component-variation`   | `defineVariants` and the dev-only variant switcher                                                                                                                                              |
 | `@sycamore-lab/astro-color-mode`          | `color-mode`            | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config                                                                                          |
 | `@sycamore-lab/astro-web3-forms`          | `web3-forms`            | The Web3Forms access key: its env variable, `web3FormsKey`, `Web3FormsKeyInput` and `getFormAction`                                                                                             |
-| `@sycamore-lab/astro-seo`                 | `seo`                   | One switch that keeps a site out of search engines: `seoConfig({ index: false })`, `RobotsMeta`, and a `robots.txt` that disallows every crawler                                                |
+| `@sycamore-lab/astro-seo`                 | `seo`                   | One switch that keeps a site out of search results: `seoConfig({ index: false })` and `RobotsMeta`, which puts `noindex` on every page                                                          |
 | `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`      | `singleton()`, a content loader that reads one YAML file as a single entry                                                                                                                      |
 | `@sycamore-lab/astro-page-layout`         | `page-layout`           | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page                                                                                       |
 | `@sycamore-lab/astro-business-schemas`    | `business-schemas`      | Zod schemas for the facts most business sites hold (`contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`, `workSchema`, `ratingsSchema`, `credentialsSchema`) and `listContactLinks` |
@@ -167,7 +167,7 @@ Inside a package, a folder whose code all runs in one place has an `index.ts` ba
 - The brand font, Archivo, as `--font-brand`
 - `i18nConfig()`, `seoConfig()`, `colorModeConfig()`, `variantSwitcher()` and `web3Forms()` from the child packages
 - A single English locale when the config has no `i18n`, because `astro:i18n` needs one
-- With `seo: { index: false }`, for a site search engines should stay out of: no sitemap or footer link to it, a `robots.txt` that disallows every crawler, and `noindex, nofollow` on every page
+- With `seo: { index: false }`, for a site that should never show up in search results: no sitemap or footer link to it, and `noindex, nofollow` on every page
 
 ### Naming convention
 

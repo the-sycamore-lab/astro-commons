@@ -15,8 +15,8 @@ export default defineConfig({
       // Also registers the brand fonts (Zilla Slab and Source Sans 3).
       // colorMode default: system | light | dark. toggle: light/dark button in the header.
       colorMode: { default: "system", toggle: true },
-      // seo: { index: false } keeps the site out of search engines: no sitemap,
-      // robots.txt disallows every crawler, noindex on every page.
+      // seo: { index: false } keeps the site out of search results: no sitemap,
+      // noindex on every page.
     }),
   ],
 });
