@@ -20,12 +20,13 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore-lab/astro-component-variation` | `component-variation`   | `defineVariants` and the dev-only variant switcher                                                                                                                                              |
 | `@sycamore-lab/astro-color-mode`          | `color-mode`            | Light and dark mode with no flash on load: `ColorModeScript`, `toggleColorMode`, the color mode config                                                                                          |
 | `@sycamore-lab/astro-web3-forms`          | `web3-forms`            | The Web3Forms access key: its env variable, `web3FormsKey`, `Web3FormsKeyInput` and `getFormAction`                                                                                             |
+| `@sycamore-lab/astro-seo`                 | `seo`                   | One switch that keeps a site out of search engines: `seoConfig({ index: false })`, `RobotsMeta`, and a `robots.txt` that disallows every crawler                                                |
 | `@sycamore-lab/astro-singleton-loader`    | `singleton-loader`      | `singleton()`, a content loader that reads one YAML file as a single entry                                                                                                                      |
 | `@sycamore-lab/astro-page-layout`         | `page-layout`           | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page                                                                                       |
 | `@sycamore-lab/astro-business-schemas`    | `business-schemas`      | Zod schemas for the facts most business sites hold (`contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`, `workSchema`, `ratingsSchema`, `credentialsSchema`) and `listContactLinks` |
 | `@sycamore-lab/create-astro-template`     | `create-astro-template` | `npm init @sycamore-lab/astro-template`: clones this repository and copies a demo as a client project, given the theme and the client's name                                                    |
 
-Every `handyman-*` library, and `home-studio`, depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `singleton-loader`, `page-layout` and `business-schemas`. Those seven are template-agnostic: they know nothing about the template libraries or each other, and can be used by any Astro site.
+Every `handyman-*` library, and `home-studio`, depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `seo`, `singleton-loader`, `page-layout` and `business-schemas`. Those eight are template-agnostic: they know nothing about the template libraries or each other, and can be used by any Astro site.
 
 ## Themes
 
@@ -115,6 +116,7 @@ packages/
   component-variation/       template-agnostic
   color-mode/                template-agnostic
   web3-forms/                template-agnostic
+  seo/                       template-agnostic
   singleton-loader/          template-agnostic
   page-layout/               template-agnostic
   business-schemas/          template-agnostic
@@ -149,6 +151,7 @@ Which package has which:
 | `page-layout`         |                               |                                                                               | `unpackPageLayoutProps`, `PageLayoutProps`                                       |                                                                     |           |
 | `business-schemas`    |                               | `contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`, `workSchema` |                                                                                  |                                                                     |           |
 | `web3-forms`          | `web3Forms()`                 |                                                                               | `Web3FormsKeyInput`, `web3FormsKey`, `getFormAction`                             | `web3FormsKey`                                                      |           |
+| `seo`                 | `seoConfig()`                 |                                                                               | `RobotsMeta`, `seo`                                                              |                                                                     |           |
 
 Every package is linted with the shared configs from [the-sycamore-lab/eslint](https://github.com/the-sycamore-lab/eslint): its `eslint.config.ts` lists `@sycamore-lab/eslint-config`, then `@sycamore-lab/eslint-config-astro`, then, where it has Tailwind classes (`handyman-corp`, `handyman-corp-demo`), `@sycamore-lab/eslint-config-astro-tailwind`.
 
@@ -162,8 +165,9 @@ Inside a package, a folder whose code all runs in one place has an `index.ts` ba
 
 - Tailwind, MDX (for `[slug]` pages) and the sitemap, which leaves out the quote form's `/thanks` page
 - The brand font, Archivo, as `--font-brand`
-- `i18nConfig()`, `colorModeConfig()`, `variantSwitcher()` and `web3Forms()` from the child packages
+- `i18nConfig()`, `seoConfig()`, `colorModeConfig()`, `variantSwitcher()` and `web3Forms()` from the child packages
 - A single English locale when the config has no `i18n`, because `astro:i18n` needs one
+- With `seo: { index: false }`, for a site search engines should stay out of: no sitemap or footer link to it, a `robots.txt` that disallows every crawler, and `noindex, nofollow` on every page
 
 ### Naming convention
 
@@ -204,7 +208,7 @@ A client project owns only these files:
 
 | File                                      | What it holds                                                                                                            |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handymanCorp({ colorMode, i18n })]`                       |
+| `astro.config.mjs`                        | `site`, `i18n` for more than one language, and `integrations: [handymanCorp({ colorMode, i18n, seo })]`                  |
 | `.env`                                    | `WEB3_FORMS_KEY` (or set it in the host's build settings)                                                                |
 | `src/content.config.ts`                   | `export { collections } from "@sycamore-lab/astro-handyman-corp/content";`                                               |
 | `src/content/company.yaml`                | What is true about the business in every language: name, contact, ratings, social                                        |

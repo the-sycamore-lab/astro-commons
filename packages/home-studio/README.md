@@ -15,7 +15,7 @@ A site built with it is a small project that fills in the studio's details in YA
 - **Calls to action.** Every page leads to the enquiry form or "Book a call". `ContactLinks` follows them in the CTA sections and on the contact page with a button for every other channel `contact` sets: call, text, WhatsApp (with a prefilled message), Messenger, Instagram, any other platform in `messaging`, and email.
 - **Enquiries.** A project form (service, budget, timeline, message) emailed through [Web3Forms](https://web3forms.com).
 - **Appointments.** A `/book` page with what to expect and the studio's scheduler (Cal.com, Calendly…), embedded or linked.
-- **SEO.** Static HTML, canonical and Open Graph tags, `ProfessionalService` and `FAQPage` structured data and a sitemap.
+- **SEO.** Static HTML, canonical and Open Graph tags, `ProfessionalService` and `FAQPage` structured data and a sitemap. `seo: { index: false }` in the integration's options turns it off, for a site search engines should stay out of: no sitemap, a `robots.txt` that disallows every crawler and `noindex` on every page.
 - **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English, Spanish, Traditional Chinese (`zh-hant`), Simplified Chinese (`zh-hans`) and Punjabi (`pa`) wording is included.
 
 ## Install

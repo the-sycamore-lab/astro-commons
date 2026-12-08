@@ -9,6 +9,9 @@
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
  *
+ * `seo: { index: false }` keeps the site out of search engines: no sitemap, a
+ * robots.txt that disallows every crawler and `noindex` on every page.
+ *
  * Each installed integration's options are an option of homeStudio() under the
  * same name, and everything their ./integration entries export is re-exported
  * here, so a client's astro.config.mjs only imports this package.
@@ -20,12 +23,16 @@ import { colorModeConfig } from "@sycamore-lab/astro-color-mode/integration";
 import { variantSwitcher } from "@sycamore-lab/astro-component-variation/integration";
 import type { I18nOptions } from "@sycamore-lab/astro-i18n/integration";
 import { i18nConfig, sitemapI18n } from "@sycamore-lab/astro-i18n/integration";
+import type { SeoOptions } from "@sycamore-lab/astro-seo/integration";
+import { seoConfig } from "@sycamore-lab/astro-seo/integration";
 import { web3Forms } from "@sycamore-lab/astro-web3-forms/integration";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroConfig, AstroIntegration, AstroUserConfig } from "astro";
 import { fontProviders } from "astro/config";
 
 export function homeStudio(options: HomeStudioOptions = {}): AstroIntegration {
+  // Nothing to list for search engines that are asked to stay away.
+  const isIndexed = options.seo?.index ?? true;
   return {
     name: "@sycamore-lab/astro-home-studio",
     hooks: {
@@ -38,11 +45,17 @@ export function homeStudio(options: HomeStudioOptions = {}): AstroIntegration {
           fonts: [brandFont, monoFont, serifFont],
           integrations: [
             mdx(),
-            sitemap({
-              filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
-              i18n: sitemapI18n(config.i18n),
-            }),
+            ...(isIndexed
+              ? [
+                  sitemap({
+                    filter: (page) =>
+                      !new URL(page).pathname.endsWith("/thanks/"),
+                    i18n: sitemapI18n(config.i18n),
+                  }),
+                ]
+              : []),
             i18nConfig(options.i18n),
+            seoConfig(options.seo),
             colorModeConfig(options.colorMode),
             variantSwitcher(),
             web3Forms(),
@@ -67,11 +80,13 @@ const englishOnly: AstroConfig["i18n"] = {
 export interface HomeStudioOptions {
   colorMode?: ColorModeOptions;
   i18n?: I18nOptions;
+  seo?: SeoOptions;
 }
 
 export * from "@sycamore-lab/astro-color-mode/integration";
 export * from "@sycamore-lab/astro-component-variation/integration";
 export * from "@sycamore-lab/astro-i18n/integration";
+export * from "@sycamore-lab/astro-seo/integration";
 export * from "@sycamore-lab/astro-web3-forms/integration";
 
 type FontFamily = NonNullable<

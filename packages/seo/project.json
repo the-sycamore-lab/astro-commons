@@ -1,0 +1,57 @@
+{
+  "name": "seo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/seo/src",
+  "projectType": "library",
+  "targets": {
+    "setup": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "astro sync"
+      }
+    },
+    "check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "parallel": true,
+        "commands": [
+          {
+            "prefix": "astro",
+            "command": "astro check"
+          },
+          {
+            "prefix": "lint",
+            "command": "eslint ."
+          },
+          {
+            "prefix": "format",
+            "command": "prettier --check --ignore-path ../../.prettierignore ."
+          },
+          {
+            "prefix": "spelling",
+            "command": "cspell --no-progress --unique ."
+          }
+        ]
+      }
+    },
+    "fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "parallel": true,
+        "commands": [
+          {
+            "prefix": "lint",
+            "command": "eslint . --fix"
+          },
+          {
+            "prefix": "format",
+            "command": "prettier --write --ignore-path ../../.prettierignore ."
+          }
+        ]
+      }
+    }
+  }
+}
