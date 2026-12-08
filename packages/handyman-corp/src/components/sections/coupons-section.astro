@@ -2,6 +2,7 @@
 /**
  * Printable coupons from src/content/specials.yaml. Dashed border = cut-out
  * coupon. Each has a "claim by phone" button when contact.phone is set.
+ * Renders nothing when there are no specials.
  */
 import {
   getLocalizedCollection,
@@ -41,34 +42,37 @@ const specials = (limit ? allSpecials.slice(0, limit) : allSpecials).map(
       `${text.specials.expires} ${special.data.expires}`,
   }),
 );
+const hasSpecials = specials.length > 0;
 ---
 
-<section class="section">
-  <div class="wrap">
-    {showHeading && (
-      <SectionHeading title={title} intro={text.specials.intro} />
-    )}
-    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {specials.map((special) => (
-        <li class="flex flex-col rounded-box border-2 border-dashed border-base-content/40 bg-base-100 p-6">
-          <p class="font-display text-5xl text-primary">{special.amount}</p>
-          <h3 class="mt-2 text-lg font-semibold">{special.title}</h3>
-          <p class="mt-2 flex-1 text-sm text-base-content/70">
-            {special.details}
-          </p>
-          {special.expiry && (
-            <p class="mt-4 text-xs text-base-content/60">{special.expiry}</p>
-          )}
-          {company.contact.phone && (
-            <a
-              href={company.contact.phoneHref}
-              class="btn mt-4 btn-primary btn-sm"
-            >
-              {text.specials.claim}
-            </a>
-          )}
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+{hasSpecials && (
+  <section class="section">
+    <div class="wrap">
+      {showHeading && (
+        <SectionHeading title={title} intro={text.specials.intro} />
+      )}
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {specials.map((special) => (
+          <li class="flex flex-col rounded-box border-2 border-dashed border-base-content/40 bg-base-100 p-6">
+            <p class="font-display text-5xl text-primary">{special.amount}</p>
+            <h3 class="mt-2 text-lg font-semibold">{special.title}</h3>
+            <p class="mt-2 flex-1 text-sm text-base-content/70">
+              {special.details}
+            </p>
+            {special.expiry && (
+              <p class="mt-4 text-xs text-base-content/60">{special.expiry}</p>
+            )}
+            {company.contact.phone && (
+              <a
+                href={company.contact.phoneHref}
+                class="btn mt-4 btn-primary btn-sm"
+              >
+                {text.specials.claim}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

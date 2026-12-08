@@ -1,5 +1,5 @@
 ---
-/** Service-area list with optional map. */
+/** Service-area list with optional map. Renders nothing when there are no areas. */
 import {
   destructureLocalizedId,
   getLocalizedCollection,
@@ -38,32 +38,35 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
     ),
   }),
 );
+const hasAreas = areas.length > 0;
 ---
 
-<section class="section">
-  <div class:list={["wrap grid gap-10", showMap && "lg:grid-cols-2"]}>
-    <div>
-      <SectionHeading title={title} intro={text.areas.intro} />
-      <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
-        {areas.map((area) => (
-          <li>
-            <a
-              href={area.href}
-              class="flex items-center gap-2 hover:text-primary hover:underline"
-            >
-              <Icon name="pin" size={18} class="shrink-0 text-primary" />
-              {area.name}
-            </a>
-          </li>
-        ))}
-      </ul>
+{hasAreas && (
+  <section class="section">
+    <div class:list={["wrap grid gap-10", showMap && "lg:grid-cols-2"]}>
+      <div>
+        <SectionHeading title={title} intro={text.areas.intro} />
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          {areas.map((area) => (
+            <li>
+              <a
+                href={area.href}
+                class="flex items-center gap-2 hover:text-primary hover:underline"
+              >
+                <Icon name="pin" size={18} class="shrink-0 text-primary" />
+                {area.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {showMap && <iframe
+        title={mapTitle}
+        src={company.contact.mapEmbed}
+        class="min-h-80 w-full rounded-box border border-base-300"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>}
     </div>
-    {showMap && <iframe
-      title={mapTitle}
-      src={company.contact.mapEmbed}
-      class="min-h-80 w-full rounded-box border border-base-300"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-    ></iframe>}
-  </div>
-</section>
+  </section>
+)}

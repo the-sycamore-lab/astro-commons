@@ -19,6 +19,7 @@ import {
   singletonEntryIds,
 } from "../../content/server";
 import { Icon, Logo } from "../ui";
+import { withBase } from "./with-base";
 
 const locale = Astro.currentLocale!;
 const { data: company } = await getLocalizedEntry(
@@ -50,6 +51,7 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas))
   }));
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
+const sitemapHref = withBase("/sitemap-index.xml");
 const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
 const technicians = company.stats?.technicians;
 const facts = [
@@ -209,7 +211,7 @@ const legalName = company.legalName ?? company.name;
           </a>
         </li>
         <li>
-          <a href="/sitemap-index.xml" class="hover:underline">
+          <a href={sitemapHref} class="hover:underline">
             {text.footer.sitemap}
           </a>
         </li>
