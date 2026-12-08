@@ -10,7 +10,6 @@ import {
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
-import { seo } from "@sycamore-lab/astro-seo/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import {
@@ -183,13 +182,11 @@ const copyrightName = legalName.endsWith(".") ? legalName : `${legalName}.`;
             {text.footer.privacy}
           </a>
         </li>
-        {seo.index && (
-          <li>
-            <a href="/sitemap-index.xml" class="hover:underline">
-              {text.footer.sitemap}
-            </a>
-          </li>
-        )}
+        <li>
+          <a href="/sitemap-index.xml" class="hover:underline">
+            {text.footer.sitemap}
+          </a>
+        </li>
       </ul>
     </div>
   </div>

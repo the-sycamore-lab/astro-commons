@@ -167,7 +167,7 @@ Inside a package, a folder whose code all runs in one place has an `index.ts` ba
 - The brand font, Archivo, as `--font-brand`
 - `i18nConfig()`, `seoConfig()`, `colorModeConfig()`, `variantSwitcher()` and `web3Forms()` from the child packages
 - A single English locale when the config has no `i18n`, because `astro:i18n` needs one
-- With `seo: { index: false }`, for a site that should never show up in search results: no sitemap or footer link to it, and `noindex, nofollow` on every page
+- With `seo: { index: false }`, for a site that should never show up in search results: `noindex, nofollow` on every page
 
 ### Naming convention
 

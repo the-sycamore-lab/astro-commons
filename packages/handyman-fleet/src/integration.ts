@@ -9,8 +9,8 @@
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
  *
- * `seo: { index: false }` keeps the site out of search results: no sitemap, and
- * `noindex` on every page.
+ * `seo: { index: false }` keeps the site out of search results, with `noindex`
+ * on every page.
  *
  * Each installed integration's options are an option of handymanFleet() under the
  * same name, and everything their ./integration entries export is re-exported
@@ -33,8 +33,6 @@ import { fontProviders } from "astro/config";
 export function handymanFleet(
   options: HandymanFleetOptions = {},
 ): AstroIntegration {
-  // A sitemap would list pages the site asks search engines not to index.
-  const isIndexed = options.seo?.index ?? true;
   return {
     name: "@sycamore-lab/astro-handyman-fleet",
     hooks: {
@@ -47,15 +45,10 @@ export function handymanFleet(
           fonts: [brandFont, condensedFont],
           integrations: [
             mdx(),
-            ...(isIndexed
-              ? [
-                  sitemap({
-                    filter: (page) =>
-                      !new URL(page).pathname.endsWith("/thanks/"),
-                    i18n: sitemapI18n(config.i18n),
-                  }),
-                ]
-              : []),
+            sitemap({
+              filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
+              i18n: sitemapI18n(config.i18n),
+            }),
             i18nConfig(options.i18n),
             seoConfig(options.seo),
             colorModeConfig(options.colorMode),
