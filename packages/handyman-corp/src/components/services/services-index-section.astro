@@ -1,5 +1,8 @@
 ---
-/** Services variant: large typographic list, one row per service with its warning signs. */
+/**
+ * Services variant: large typographic list, one row per service with its
+ * warning signs. Renders nothing when there are no services.
+ */
 import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -21,28 +24,31 @@ const services = (await listServices(query, locale)).map((service) => ({
     ? `${text.services.priceFrom} ${service.data.priceFrom}`
     : text.services.freeEstimate,
 }));
+const hasServices = services.length > 0;
 ---
 
-<section class="section">
-  <div class="wrap">
-    <SectionHeading title={title} intro={intro} />
-    <ul class="border-t-2 border-base-content">
-      {services.map((service) => (
-        <li class="border-b border-base-300">
-          <a
-            href={service.href}
-            class="group grid gap-2 py-6 md:grid-cols-[1fr_1.2fr_auto] md:items-baseline md:gap-8"
-          >
-            <h3 class="font-display text-3xl group-hover:text-primary sm:text-4xl">
-              {service.title}
-            </h3>
-            <p class="text-base-content/75">{service.summary}</p>
-            <span class="text-sm font-semibold whitespace-nowrap">
-              {service.priceLabel}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+{hasServices && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="border-t-2 border-base-content">
+        {services.map((service) => (
+          <li class="border-b border-base-300">
+            <a
+              href={service.href}
+              class="group grid gap-2 py-6 md:grid-cols-[1fr_1.2fr_auto] md:items-baseline md:gap-8"
+            >
+              <h3 class="font-display text-3xl group-hover:text-primary sm:text-4xl">
+                {service.title}
+              </h3>
+              <p class="text-base-content/75">{service.summary}</p>
+              <span class="text-sm font-semibold whitespace-nowrap">
+                {service.priceLabel}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

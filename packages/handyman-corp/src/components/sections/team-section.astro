@@ -1,5 +1,5 @@
 ---
-/** Team grid from src/content/team.yaml. */
+/** Team grid from src/content/team.yaml. Renders nothing when there is no team. */
 import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
 
 import { collectionIds, getText } from "../../content/server";
@@ -14,25 +14,28 @@ const team = (await getLocalizedCollection(locale, collectionIds.team)).map(
     roleSince: `${member.data.role}, ${text.team.since} ${member.data.since}`,
   }),
 );
+const hasTeam = team.length > 0;
 ---
 
-<section class="bg-base-200 section">
-  <div class="wrap">
-    <SectionHeading title={text.team.title} />
-    <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      {team.map((member) => (
-        <li>
-          <Photo
-            src={member.photo}
-            alt={member.name}
-            brief={member.brief}
-            class="aspect-square w-full rounded-box"
-          />
-          <h3 class="mt-4 text-xl font-semibold">{member.name}</h3>
-          <p class="text-primary">{member.roleSince}</p>
-          <p class="mt-2 text-base-content/75">{member.bio}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+{hasTeam && (
+  <section class="bg-base-200 section">
+    <div class="wrap">
+      <SectionHeading title={text.team.title} />
+      <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {team.map((member) => (
+          <li>
+            <Photo
+              src={member.photo}
+              alt={member.name}
+              brief={member.brief}
+              class="aspect-square w-full rounded-box"
+            />
+            <h3 class="mt-4 text-xl font-semibold">{member.name}</h3>
+            <p class="text-primary">{member.roleSince}</p>
+            <p class="mt-2 text-base-content/75">{member.bio}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
