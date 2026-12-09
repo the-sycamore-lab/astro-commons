@@ -6,9 +6,9 @@
   rating: 5
   source: Google
   date: 2026-08-14
-  service: Water heater
+  service: Calentador de agua
   featured: true
-  body: Our water heater died on a Sunday morning. Marcus was here by noon with a new tank on the truck and we had hot water by three. He showed us the price on his tablet before touching anything.
+  body: Nuestro calentador de agua dejó de funcionar un domingo por la mañana. Marcus llegó antes del mediodía con un tanque nuevo en la camioneta y a las tres ya teníamos agua caliente. Nos mostró el precio en su tableta antes de tocar nada.
 
 - id: r2
   author: Ray & Elena S.
@@ -16,9 +16,9 @@
   rating: 5
   source: Google
   date: 2026-07-02
-  service: Repipe
+  service: Cambio de tuberías
   featured: true
-  body: We dreaded the repipe. The crew covered every floor, cut fewer holes than I expected, and had the water back on every evening. Drywall patches were done before they left.
+  body: Le teníamos pavor al cambio de tuberías. La cuadrilla cubrió todos los pisos, abrió menos agujeros de los que esperaba y cada tarde dejó el agua funcionando. Resanaron la tablaroca antes de irse.
 
 - id: r3
   author: Theo M.
@@ -26,8 +26,8 @@
   rating: 5
   source: Yelp
   date: 2026-06-21
-  service: Drain cleaning
-  body: Kitchen sink backed up the night before Thanksgiving prep. They came same day, jetted the line, and showed me the camera footage of the grease they cleared.
+  service: Limpieza de desagües
+  body: El fregadero de la cocina se tapó la noche antes de empezar a cocinar para el Día de Acción de Gracias. Vinieron el mismo día, limpiaron la línea con hidrolavado y me mostraron el video de la cámara con la grasa que sacaron.
 
 - id: r4
   author: Priya K.
@@ -35,8 +35,8 @@
   rating: 5
   source: Google
   date: 2026-05-30
-  service: Leak repair
-  body: Found a slab leak another company said would need a jackhammer. Fairwater located it to within a foot and rerouted the line through the attic instead.
+  service: Reparación de fugas
+  body: Encontraron una fuga bajo la losa que, según otra compañía, iba a necesitar un martillo neumático. Fairwater la ubicó con un margen de un pie y, en lugar de romper, desvió la línea por el ático.
 
 - id: r5
   author: Gloria H.
@@ -44,9 +44,9 @@
   rating: 5
   source: Angi
   date: 2026-04-11
-  service: Sewer line
+  service: Línea de drenaje
   featured: true
-  body: They ran a camera, let me watch the footage, and said the line could be lined instead of dug up. Saved us thousands and the yard.
+  body: Pasaron una cámara, me dejaron ver el video y dijeron que la línea se podía revestir en lugar de excavar. Nos ahorraron miles de dólares y el jardín.
 
 - id: r6
   author: Ben O.
@@ -54,5 +54,5 @@
   rating: 4
   source: Google
   date: 2026-03-08
-  service: Toilet repair
-  body: Arrived at the end of the window rather than the start, but called ahead and the repair was quick and fairly priced.
+  service: Reparación de inodoro
+  body: Llegaron al final de la ventana y no al principio, pero avisaron antes por teléfono y la reparación fue rápida y a un precio justo.

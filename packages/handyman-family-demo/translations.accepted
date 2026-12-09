@@ -1,0 +1,12 @@
+# Leads of the verify-translations skill that were checked and are as intended.
+# One per line: KIND, file, where, then a comment with the reason.
+
+SHAPE src/content/es/text.yaml form.postalCode  # ZIP wording is for en and pa; this locale uses the theme’s postal code wording
+SHAPE src/content/es/text.yaml areas.postalCodesCovered  # ZIP wording is for en and pa; this locale uses the theme’s postal code wording
+STALE src/content/es/text.yaml 9cc54f5  # ZIP wording is for en and pa; this locale uses the theme’s postal code wording
+SHAPE src/content/zh-hans/text.yaml form.postalCode  # ZIP wording is for en and pa; this locale uses the theme’s postal code wording
+SHAPE src/content/zh-hans/text.yaml areas.postalCodesCovered  # ZIP wording is for en and pa; this locale uses the theme’s postal code wording
+STALE src/content/zh-hans/text.yaml 9cc54f5  # ZIP wording is for en and pa; this locale uses the theme’s postal code wording
+SHAPE src/content/zh-hant/text.yaml form.postalCode  # ZIP wording is for en and pa; this locale uses the theme’s postal code wording
+SHAPE src/content/zh-hant/text.yaml areas.postalCodesCovered  # ZIP wording is for en and pa; this locale uses the theme’s postal code wording
+STALE src/content/zh-hant/text.yaml 9cc54f5  # ZIP wording is for en and pa; this locale uses the theme’s postal code wording

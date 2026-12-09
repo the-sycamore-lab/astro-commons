@@ -9,7 +9,7 @@ media:
     alt: Caldera de vapor vieja de hierro fundido con pintura verde descascarada en un sótano
     caption: La caldera vieja, que calentaba la casa desde 1954.
   - type: image
-    alt: Caldera de vapor nueva con tubería de cobre y de hierro negro
+    alt: Caldera de vapor nueva con un colector de tubería de cobre y de hierro negro
     caption: La caldera nueva y su colector, instalados según el plano del fabricante.
   - type: image
     alt: Radiador de hierro fundido bajo una ventana con una válvula de aire nueva

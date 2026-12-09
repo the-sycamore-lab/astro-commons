@@ -1,6 +1,6 @@
 ---
 title: 幫 Weaverville 的 Ledford 太太把浴室改得更安全
-summary: 浴缸和馬桶旁加裝扶手、換上手持花灑、鋪上防滑地面，讓她能繼續住在養大一家人的老房子裡。
+summary: 浴缸和馬桶旁加裝扶手、換上手持蓮蓬頭、鋪上防滑地面，讓她能繼續住在養大一家人的老房子裡。
 date: 2026-05-21
 service: grab-bars
 area: weaverville
@@ -9,8 +9,8 @@ media:
     alt: 藍色磁磚浴缸旁安裝的扶手
     caption: 鎖進牆內的木柱，高度就在她習慣伸手的地方。
   - type: image
-    alt: 浴缸上方滑桿上的手持花灑
-    caption: 滑桿式手持花灑，讓她可以坐著洗澡。
+    alt: 浴缸上方滑桿上的手持蓮蓬頭
+    caption: 滑桿式手持蓮蓬頭，讓她可以坐著洗澡。
   - type: image
     alt: 馬桶旁的扶手和防滑地面
     caption: 馬桶旁再加一支扶手，地面濕了也不滑。
