@@ -1,6 +1,8 @@
 {
   "enableAllProjectMcpServers": true,
-  "enabledMcpjsonServers": ["astro-docs"],
+  "enabledMcpjsonServers": [
+    "astro-docs"
+  ],
   "hooks": {
     "SessionStart": [
       {
@@ -27,13 +29,21 @@
     "daisyui@daisyui": true,
     "workflow@sycamore": true,
     "typescript@sycamore": true,
-    "astro@sycamore": true
+    "astro@sycamore": true,
+    "claude-seo@agricidaniel-claude-seo": true
   },
   "extraKnownMarketplaces": {
     "sycamore": {
       "source": {
         "source": "github",
         "repo": "the-sycamore-lab/claude-plugins"
+      },
+      "autoUpdate": true
+    },
+    "seo": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo"
       },
       "autoUpdate": true
     },
