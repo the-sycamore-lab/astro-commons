@@ -1,7 +1,7 @@
 import type { Loader, LoaderContext } from "astro/loaders";
 import { file, glob } from "astro/loaders";
 import { existsSync } from "fs";
-import { join, relative } from "path";
+import { isAbsolute, join, relative } from "path";
 import { fileURLToPath } from "url";
 import { contentDir } from "virtual:sycamore-i18n/config";
 
@@ -57,22 +57,66 @@ function localizedLoader(source: LocalizedSource): Loader {
   return {
     name: source.name,
     load: async (context) => {
-      const locales = getLocalePaths(context);
-      await loadSource(source, contentDir, sharedSource, context);
-      await Promise.all(
-        locales.map((locale) =>
-          loadSource(
-            source,
-            join(contentDir, locale),
-            sourcePrefix + locale,
-            context,
-          ),
-        ),
-      );
-      await Promise.all(locales.map((locale) => mergeLocale(locale, context)));
-      await writePartialSchema(context);
+      await loadLocales(source, context);
+      watchSources(source, context);
     },
   };
+}
+
+async function loadLocales(
+  source: LocalizedSource,
+  context: LoaderContext,
+): Promise<void> {
+  const locales = getLocalePaths(context);
+  await loadSource(source, contentDir, sharedSource, context);
+  await Promise.all(
+    locales.map((locale) =>
+      loadSource(source, localeDir(locale), sourcePrefix + locale, context),
+    ),
+  );
+  await Promise.all(locales.map((locale) => mergeLocale(locale, context)));
+  await writePartialSchema(context);
+}
+
+/**
+ * In the dev server, loads everything again when a file of the shared folder or of a locale's is
+ * written, added or removed: the loaders' own watchers are off, and a shared file is part of every
+ * locale's entries. Unchanged entries keep their digest, so only what changed reaches the pages.
+ */
+function watchSources(source: LocalizedSource, context: LoaderContext): void {
+  const { watcher, logger } = context;
+  if (!watcher) return;
+  const sources = [contentDir, ...getLocalePaths(context).map(localeDir)].map(
+    (folder) =>
+      fileURLToPath(new URL(source.getPath(folder), context.config.root)),
+  );
+  // Vite watches the project root, which a content folder may be outside of.
+  watcher.add(sources);
+  // One load at a time, as two would write the same entries.
+  let loading = Promise.resolve();
+  const reload = (changedPath: string): void => {
+    if (!sources.some((path) => isInside(path, changedPath))) return;
+    loading = loading
+      .then(() => loadLocales(source, context))
+      .catch((error: unknown) => {
+        logger.error(
+          `Could not reload ${changedPath}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      });
+  };
+  watcher.on("add", reload);
+  watcher.on("change", reload);
+  watcher.on("unlink", reload);
+}
+
+function localeDir(locale: string): string {
+  return join(contentDir, locale);
+}
+
+/** Whether `path` is the file or folder `parent`, or in that folder. */
+function isInside(parent: string, path: string): boolean {
+  const fromParent = relative(parent, path);
+  return !fromParent.startsWith("..") && !isAbsolute(fromParent);
 }
 
 interface LocalizedSource {

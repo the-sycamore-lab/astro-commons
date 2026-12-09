@@ -1,23 +1,13 @@
-import type { Loader, LoaderContext } from "astro/loaders";
-import { mkdir, mkdtemp, rm, writeFile } from "fs/promises";
-import { tmpdir } from "os";
-import { dirname, join } from "path";
-import { pathToFileURL } from "url";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Loader } from "astro/loaders";
+import { describe, expect, it, vi } from "vitest";
 
 import { localizedFile, localizedGlob } from "./loaders";
+import type { Entries } from "./loaders-spec-setup";
+import { load, remove, useProject, write } from "./loaders-spec-setup";
 
 vi.mock("virtual:sycamore-i18n/config", () => ({ contentDir: "content" }));
 
-let root: string;
-
-beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), "i18n-loaders-"));
-});
-
-afterEach(async () => {
-  await rm(root, { recursive: true });
-});
+useProject();
 
 describe("localizedFile", () => {
   it("loads each locale's entries under <locale>/<id>", async () => {
@@ -78,7 +68,7 @@ describe("localizedFile", () => {
     await write("content/es/team.yaml", "[]\n");
     const entries: Entries = new Map();
     await load(localizedFile("team.yaml"), { entries });
-    await rm(join(root, "content/team.yaml"));
+    await remove("content/team.yaml");
 
     expect(await load(localizedFile("team.yaml"), { entries })).toEqual({
       "en/sam": { id: "sam", role: "Apprentice" },
@@ -174,99 +164,3 @@ describe("localizedGlob", () => {
     expect(warnings).toEqual([]);
   });
 });
-
-type Entry = { id: string; data: unknown; body?: string; digest?: string };
-type Entries = Map<string, Entry>;
-
-interface LoadOptions {
-  /** The store, to load into it more than once. */
-  entries?: Entries;
-  /** Collects the data handed to the schema. */
-  parsed?: unknown[];
-  /** Collects the files `glob()` reads. */
-  read?: string[];
-  warnings?: string[];
-  expectedErrors?: number;
-}
-
-async function write(path: string, contents: string): Promise<void> {
-  const filePath = join(root, path);
-  await mkdir(dirname(filePath), { recursive: true });
-  await writeFile(filePath, contents);
-}
-
-/** Runs a loader as Astro would on a project in `root` with the locales en and es, and returns each merged entry's data by id. */
-async function load(
-  loader: Loader,
-  {
-    entries = new Map(),
-    parsed = [],
-    read = [],
-    warnings = [],
-    expectedErrors = 0,
-  }: LoadOptions = {},
-): Promise<Record<string, unknown>> {
-  const logger = {
-    debug: vi.fn(),
-    info: vi.fn(),
-    warn: (message: string) => warnings.push(message),
-    error: vi.fn(),
-  };
-  await loader.load({
-    collection: "collection",
-    config: {
-      root: pathToFileURL(`${root}/`),
-      srcDir: pathToFileURL(`${root}/src/`),
-      i18n: { defaultLocale: "en", locales: ["en", "es"] },
-      // Astro only warns by default, which would let a duplicate id pass.
-      prerenderConflictBehavior: "error",
-    },
-    logger,
-    entryTypes: new Map([[".md", markdown(read)]]),
-    generateDigest: (value: unknown) => JSON.stringify(value),
-    parseData: ({ data }: { data: unknown }) => {
-      parsed.push(data);
-      return Promise.resolve(data);
-    },
-    store: {
-      get: (id: string) => entries.get(id),
-      has: (id: string) => entries.has(id),
-      set: (entry: Entry) => {
-        const isUnchanged =
-          entry.digest !== undefined &&
-          entries.get(entry.id)?.digest === entry.digest;
-        if (!isUnchanged) entries.set(entry.id, entry);
-        return !isUnchanged;
-      },
-      delete: (id: string) => entries.delete(id),
-      keys: () => [...entries.keys()],
-      values: () => [...entries.values()],
-      entries: () => [...entries],
-      clear: () => {
-        entries.clear();
-      },
-    },
-  } as unknown as LoaderContext);
-  expect(logger.error).toHaveBeenCalledTimes(expectedErrors);
-  return Object.fromEntries(
-    [...entries]
-      .filter(([id]) => !id.startsWith("@"))
-      .sort()
-      .map(([id, entry]) => [id, entry.data]),
-  );
-}
-
-/** Enough of Astro's Markdown entry type for `glob()`: frontmatter of `key: value` lines, and no rendering. */
-function markdown(read: string[]): object {
-  return {
-    getEntryInfo: ({ contents }: { contents: string }) => {
-      read.push(contents);
-      const [, frontmatter = "", body = ""] =
-        /^---\n(.*?)\n---\n?(.*)$/su.exec(contents) ?? [];
-      const data = Object.fromEntries(
-        frontmatter.split("\n").map((line) => line.split(": ")),
-      ) as Record<string, string>;
-      return Promise.resolve({ data, body });
-    },
-  };
-}
