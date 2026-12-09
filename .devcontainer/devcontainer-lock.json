@@ -10,6 +10,11 @@
       "resolved": "ghcr.io/devcontainers-extra/features/nx-npm@sha256:a8850e9992c06b12209b9be9c5880e2fe3f2746735ca7634abb499b9d84bd6a8",
       "integrity": "sha256:a8850e9992c06b12209b9be9c5880e2fe3f2746735ca7634abb499b9d84bd6a8"
     },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "1.8.2",
+      "resolved": "ghcr.io/devcontainers/features/python@sha256:3ef2d12f8b479739b5975db7029250302b9b695c31103b8d409978fa27e9fbb5",
+      "integrity": "sha256:3ef2d12f8b479739b5975db7029250302b9b695c31103b8d409978fa27e9fbb5"
+    },
     "ghcr.io/the-sycamore-lab/devcontainer-features/chrome:1.0.1": {
       "version": "1.0.1",
       "resolved": "ghcr.io/the-sycamore-lab/devcontainer-features/chrome@sha256:41e5ac4f41788467230f38f140018e9fae3ade07c61faaeba4216e1437c02f18",
