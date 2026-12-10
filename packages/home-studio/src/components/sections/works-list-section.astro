@@ -2,28 +2,31 @@
 /**
  * The works page: every project in src/content/works/, numbered, with all its
  * screenshots and videos and the story of the project. A project with no
- * media reads as a written card. Each project is anchored by its id. Renders
- * nothing when there are no projects.
+ * media reads as a written card. Each project is anchored by its id.
+ * Videos with a poster, in a dated project, also get VideoObject structured
+ * data. Renders nothing when there are no projects.
  */
 import { render } from "astro:content";
 
 import { listWorks } from "../../content/server";
 import { Icon, WorkMedia } from "../ui";
 import WorkMeta from "./work-meta.astro";
+import { getWorkVideoSchemas } from "./work-video-schemas";
 import { getWorkViews } from "./work-views";
 
 const locale = Astro.currentLocale!;
+const workViews = await getWorkViews(await listWorks({}, locale), locale);
+const videoSchemas = getWorkVideoSchemas(workViews, Astro.site);
+const hasVideoSchemas = videoSchemas.length > 0;
 const works = await Promise.all(
-  (await getWorkViews(await listWorks({}, locale), locale)).map(
-    async (work, index) => ({
-      ...work,
-      number: String(index + 1).padStart(2, "0"),
-      Content: (await render(work.entry)).Content,
-      hasBody: Boolean(work.entry.body?.trim()),
-      hasMedia: work.media.length > 0,
-      mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "",
-    }),
-  ),
+  workViews.map(async (work, index) => ({
+    ...work,
+    number: String(index + 1).padStart(2, "0"),
+    Content: (await render(work.entry)).Content,
+    hasBody: Boolean(work.entry.body?.trim()),
+    hasMedia: work.media.length > 0,
+    mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "",
+  })),
 );
 const hasWorks = works.length > 0;
 ---
@@ -74,5 +77,11 @@ const hasWorks = works.length > 0;
         </li>
       ))}
     </ol>
+    {hasVideoSchemas && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(videoSchemas)}
+      />
+    )}
   </section>
 )}

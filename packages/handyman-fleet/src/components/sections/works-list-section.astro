@@ -3,32 +3,35 @@
  * The works page: every job in src/content/works/ as a logged ticket. The
  * title, date, service, area and summary on the left; all its photos and
  * videos and the story of the job on the right, or a written log entry when it
- * has no media. Each job is anchored by its id. Renders nothing when there are
- * no jobs.
+ * has no media. Each job is anchored by its id.
+ * Videos with a poster, in a dated job, also get VideoObject structured
+ * data. Renders nothing when there are no jobs.
  */
 import { render } from "astro:content";
 
 import { listWorks } from "../../content/server";
 import { WorkMedia } from "../ui";
 import WorkMeta from "./work-meta.astro";
+import { getWorkVideoSchemas } from "./work-video-schemas";
 import { getWorkViews } from "./work-views";
 
 const locale = Astro.currentLocale!;
+const workViews = await getWorkViews(await listWorks({}, locale), locale);
+const videoSchemas = getWorkVideoSchemas(workViews, Astro.site);
+const hasVideoSchemas = videoSchemas.length > 0;
 const works = await Promise.all(
-  (await getWorkViews(await listWorks({}, locale), locale)).map(
-    async (work) => ({
-      ...work,
-      Content: (await render(work.entry)).Content,
-      hasBody: Boolean(work.entry.body?.trim()),
-      hasMedia: work.media.length > 0,
-      mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "",
-      /** A job with no media reads as a written log entry. */
-      bodyClass:
-        work.media.length > 0
-          ? "mt-8"
-          : "rounded-box border-l-4 border-primary bg-base-200 p-6 sm:p-8",
-    }),
-  ),
+  workViews.map(async (work) => ({
+    ...work,
+    Content: (await render(work.entry)).Content,
+    hasBody: Boolean(work.entry.body?.trim()),
+    hasMedia: work.media.length > 0,
+    mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "",
+    /** A job with no media reads as a written log entry. */
+    bodyClass:
+      work.media.length > 0
+        ? "mt-8"
+        : "rounded-box border-l-4 border-primary bg-base-200 p-6 sm:p-8",
+  })),
 );
 const hasWorks = works.length > 0;
 ---
@@ -66,5 +69,11 @@ const hasWorks = works.length > 0;
         </article>
       ))}
     </div>
+    {hasVideoSchemas && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(videoSchemas)}
+      />
+    )}
   </section>
 )}

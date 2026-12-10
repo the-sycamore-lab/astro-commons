@@ -4,6 +4,7 @@ import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-fleet/server"
 import {
   BookButton,
   getText,
+  getWorksCoverImage,
   PageHeader,
   unpackPageLayoutProps,
   WorksListSection,
@@ -19,9 +20,15 @@ type Props = PageLayoutProps<{
 }>;
 const props = unpackPageLayoutProps(Astro.props);
 const text = await getText(Astro.currentLocale);
+const cover = await getWorksCoverImage({}, Astro.currentLocale);
 ---
 
-<Layout title={props.title} description={props.description}>
+<Layout
+  title={props.title}
+  description={props.description}
+  image={cover?.src}
+  imageAlt={cover?.alt}
+>
   <PageHeader
     title={props.title}
     intro={props.intro}

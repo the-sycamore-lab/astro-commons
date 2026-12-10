@@ -3,26 +3,30 @@
  * The works page: every job in src/content/works/ as a closed work order, with
  * all its photos and videos and the story of the job. A job with no media has
  * its summary filled in on ruled lines, as a written job card. Each job is
- * anchored by its id. Renders nothing when there are no jobs.
+ * anchored by its id.
+ * Videos with a poster, in a dated job, also get VideoObject structured
+ * data. Renders nothing when there are no jobs.
  */
 import { render } from "astro:content";
 
 import { listWorks } from "../../content/server";
 import { WorkMedia } from "../ui";
 import WorkMeta from "./work-meta.astro";
+import { getWorkVideoSchemas } from "./work-video-schemas";
 import { getWorkViews } from "./work-views";
 
 const locale = Astro.currentLocale!;
+const workViews = await getWorkViews(await listWorks({}, locale), locale);
+const videoSchemas = getWorkVideoSchemas(workViews, Astro.site);
+const hasVideoSchemas = videoSchemas.length > 0;
 const works = await Promise.all(
-  (await getWorkViews(await listWorks({}, locale), locale)).map(
-    async (work) => ({
-      ...work,
-      Content: (await render(work.entry)).Content,
-      hasBody: Boolean(work.entry.body?.trim()),
-      hasMedia: work.media.length > 0,
-      mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "max-w-3xl",
-    }),
-  ),
+  workViews.map(async (work) => ({
+    ...work,
+    Content: (await render(work.entry)).Content,
+    hasBody: Boolean(work.entry.body?.trim()),
+    hasMedia: work.media.length > 0,
+    mediaGrid: work.media.length > 1 ? "sm:grid-cols-2" : "max-w-3xl",
+  })),
 );
 const hasWorks = works.length > 0;
 ---
@@ -65,5 +69,11 @@ const hasWorks = works.length > 0;
         </article>
       ))}
     </div>
+    {hasVideoSchemas && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(videoSchemas)}
+      />
+    )}
   </section>
 )}
