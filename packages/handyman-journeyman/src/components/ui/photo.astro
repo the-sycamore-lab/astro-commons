@@ -12,10 +12,21 @@ interface Props {
   class?: string;
   /** Describes the shot for the placeholder, e.g. "Owner at a customer's door" */
   brief?: string;
+  /** For the one photo at the top of a page: loads at once, ahead of the others. */
+  priority?: boolean;
 }
-const { src, alt, class: className = "", brief } = Astro.props;
+const {
+  src,
+  alt,
+  class: className = "",
+  brief,
+  priority = false,
+} = Astro.props;
 const text = await getText(Astro.currentLocale);
 const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
+const loading = priority ? "eager" : "lazy";
+const decoding = priority ? "sync" : "async";
+const fetchPriority = priority ? "high" : undefined;
 ---
 
 {src ? (
@@ -23,8 +34,9 @@ const caption = `${text.photoPlaceholder} ${brief ?? alt}`;
     src={src}
     alt={alt}
     class:list={["object-cover", className]}
-    loading="lazy"
-    decoding="async"
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchPriority}
   />
 ) : (
   <div

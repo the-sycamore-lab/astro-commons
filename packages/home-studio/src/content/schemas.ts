@@ -47,6 +47,12 @@ export const companySchema = z.object({
     /** The SVG already spells the name, so the header doesn't set `text` beside it. */
     wordmark: z.boolean().default(false),
   }),
+  /**
+   * The picture shown when a page is shared (Open Graph) and with the business
+   * in search results: a path in public/ ("/images/share.jpg") or a full URL,
+   * ideally 1200×630. A page can pass its own to the layout.
+   */
+  image: z.string().optional(),
   contact: contactSchema,
   hours: hoursSchema.optional(),
   /** What the studio stands for, shown by PrinciplesSection (e.g. on the about page). */

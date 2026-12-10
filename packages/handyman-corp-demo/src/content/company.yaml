@@ -11,6 +11,11 @@ businessType: Plumber
 logo:
   text: Fairwater
   mark: FW
+  # The logo as an image file, for search engines.
+  # image: /images/logo.png
+
+# The picture shown when a page is shared, and with the business in search results (1200×630).
+# image: /images/share.jpg
 
 contact:
   phone: (614) 555-0142

@@ -13,7 +13,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Trust.** The owner's portrait, story and credentials, short punch-list reviews with their author, stars, source and date, plain-words terms, and a list of the jobs the business turns down with who to call instead.
 - **Offers.** Specials as claim tickets, with a promo bar.
 - **Branding.** Two themes, each with light and dark mode, and six slots of swappable section variants.
-- **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data with the founder, and a sitemap. `seo: { index: false }` in the integration's options keeps the site out of search results, for a site that should never show up in search results: `noindex` on every page.
+- **SEO.** Static HTML, canonical and Open Graph tags (with a share picture once `image` is set in `company.yaml` or passed by a page), `LocalBusiness` structured data with the founder, and a sitemap. The structured data carries the business's `image` and `logo.image` once set, and a job's video gets `VideoObject` structured data when it has a `poster` and the job has a `date`. `seo: { index: false }` in the integration's options keeps the site out of search results, for a site that should never show up in search results: `noindex` on every page.
 - **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. English, Spanish, Traditional Chinese (`zh-hant`), Simplified Chinese (`zh-hans`) and Punjabi (`pa`) wording is included, written in the first person.
 
 ## Install

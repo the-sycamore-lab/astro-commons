@@ -14,6 +14,9 @@ logo:
   svg: /logo.svg
   ratio: 1
 
+# The picture shown when a page is shared, and with the business in search results (1200×630).
+# image: /images/share.jpg
+
 contact:
   phone: (503) 555-0182
   phoneHref: tel:+15035550182

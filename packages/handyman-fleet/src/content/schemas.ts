@@ -31,7 +31,15 @@ export const companySchema = z.object({
     mark: z.string(),
     /** A second, smaller line under the name, e.g. "Plumbing & Drain". */
     subtext: z.string().optional(),
+    /** The logo as an image file, for search engines: a path in public/ ("/images/logo.png") or a full URL. */
+    image: z.string().optional(),
   }),
+  /**
+   * The picture shown when a page is shared (Open Graph) and with the business
+   * in search results: a path in public/ ("/images/share.jpg") or a full URL,
+   * ideally 1200×630. A page can pass its own to the layout.
+   */
+  image: z.string().optional(),
   contact: contactSchema,
   hours: hoursSchema.optional(),
   emergency: z

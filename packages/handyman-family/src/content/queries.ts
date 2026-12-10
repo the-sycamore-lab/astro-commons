@@ -122,6 +122,26 @@ export type WorksQuery = {
   limit?: number;
 };
 
+/**
+ * The first job photo that has a file, in `listWorks` order, for the link
+ * preview of a page about those jobs. None until a job has a photo with `src`.
+ */
+export async function getWorksCoverImage(
+  query: WorksQuery = {},
+  locale: string = defaultLocale,
+): Promise<WorksCoverImage | undefined> {
+  for (const work of await listWorks(query, locale)) {
+    for (const item of work.data.media) {
+      if (item.type === "image" && item.src) {
+        return { src: item.src, alt: item.alt };
+      }
+    }
+  }
+  return undefined;
+}
+
+export type WorksCoverImage = { src: string; alt: string };
+
 export async function listTeam(
   locale: string = defaultLocale,
 ): Promise<CollectionEntry<typeof collectionIds.team>[]> {

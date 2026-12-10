@@ -25,7 +25,18 @@ export const companySchema = z.object({
   founded: z.number().optional(),
   /** schema.org LocalBusiness subtype, e.g. "Plumber", "Electrician", "RoofingContractor". */
   businessType: z.string().default("HomeAndConstructionBusiness"),
-  logo: z.object({ text: z.string(), mark: z.string() }),
+  logo: z.object({
+    text: z.string(),
+    mark: z.string(),
+    /** The logo as an image file, for search engines: a path in public/ ("/images/logo.png") or a full URL. */
+    image: z.string().optional(),
+  }),
+  /**
+   * The picture shown when a page is shared (Open Graph) and with the business
+   * in search results: a path in public/ ("/images/share.jpg") or a full URL,
+   * ideally 1200×630. A page can pass its own to the layout.
+   */
+  image: z.string().optional(),
   contact: contactSchema,
   hours: hoursSchema.optional(),
   emergency: z

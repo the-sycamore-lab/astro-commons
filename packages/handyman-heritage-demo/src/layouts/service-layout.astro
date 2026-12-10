@@ -22,12 +22,12 @@ const service = await getLocalizedEntry(
   collectionIds.services,
   Astro.params.slug!,
 );
-const { title, summary } = service.data;
+const { title, summary, image } = service.data;
 const text = await getText(locale);
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---
 
-<Layout title={title} description={summary}>
+<Layout title={title} description={summary} image={image} imageAlt={title}>
   <PageHeader
     title={title}
     intro={summary}

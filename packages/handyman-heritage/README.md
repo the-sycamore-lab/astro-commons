@@ -12,7 +12,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Credentials.** `CredentialsSection` puts the firm's papers between double rules, near the top of the home page and on the contact and services pages: a plaque per review platform (score, stars, review count, linked to the profile), license, insurance, bond, years in business, certifications, memberships and guarantees. Signed customer reviews, each with its rating, source and date.
 - **Offers.** Specials as tear-off tickets, with a promo bar.
 - **Branding.** Two themes, each with light and dark mode, and six slots of swappable section variants. Zilla Slab for headlines and Source Sans 3 for text, loaded by the integration.
-- **SEO.** Static HTML, canonical and Open Graph tags, `LocalBusiness` structured data and a sitemap. `seo: { index: false }` in the integration's options keeps the site out of search results, for a site that should never show up in search results: `noindex` on every page.
+- **SEO.** Static HTML, canonical and Open Graph tags (with a share picture once `image` is set in `company.yaml` or passed by a page), `LocalBusiness` structured data and a sitemap. The structured data carries the business's `image` and `logo.image` once set, and a job's video gets `VideoObject` structured data when it has a `poster` and the job has a `date`. `seo: { index: false }` in the integration's options keeps the site out of search results, for a site that should never show up in search results: `noindex` on every page.
 - **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. Wording in English, Spanish, Traditional Chinese (`zh-hant`), Simplified Chinese (`zh-hans`) and Punjabi (`pa`) is included.
 
 ## Install
