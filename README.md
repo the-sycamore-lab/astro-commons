@@ -409,7 +409,9 @@ Single-style sections are imported straight from `@sycamore-lab/astro-handyman-c
 
 ### Photos
 
-`<Photo>` shows a labelled placeholder describing the shot needed until you pass `src`. Put client photos in `public/images/` and set `image` in a service's frontmatter, or pass `image` to the hero and section components.
+`<Photo>` shows a labelled placeholder describing the shot needed until you pass `src`. Put client photos in `public/images/` and set `image` in a service's frontmatter, or pass `image` to the hero and section components. A hero's photo loads first (`<Photo priority>`); the others load as the visitor scrolls to them.
+
+Link previews and search results take their picture from the same files: `image` in `company.yaml` is the picture for every page (1200×630 works everywhere), and a page layout can pass its own `image` and `imageAlt` to the layout, as the service and works layouts do. `logo.image` in `company.yaml` is the logo search engines show. A job's video is listed for search engines when it has a `poster` and the job has a `date`. Each is left out of the page until it is set.
 
 ### When the library lacks something
 
@@ -430,5 +432,5 @@ These are still being decided:
 - Registry to publish the packages to
 - Hosting target
 - Reviews source: manual, Google Places at build time, or both
-- More SEO: Open Graph images, FAQ structured data, a blog
+- More SEO: FAQ structured data, a blog
 - Analytics provider and cookie consent

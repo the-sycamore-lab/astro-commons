@@ -29,6 +29,10 @@ import { withBase } from "./with-base";
 interface Props {
   title?: string;
   description?: string;
+  /** Picture for link previews of this page; company.image when left out. */
+  image?: string;
+  /** Describes `image` for people who can't see it; unused without `image`. */
+  imageAlt?: string;
   /** Hide header/footer chrome (used by /variants). */
   bare?: boolean;
 }
@@ -39,7 +43,13 @@ const { data: company } = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 const text = await getText(locale);
-const { title, description = company.description, bare = false } = Astro.props;
+const {
+  title,
+  description = company.description,
+  image = company.image,
+  bare = false,
+} = Astro.props;
+const imageAlt = Astro.props.image && Astro.props.imageAlt;
 const fullTitle = title
   ? `${title} | ${company.name}`
   : company.tagline
@@ -48,6 +58,12 @@ const fullTitle = title
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const faviconHref = withBase("/favicon.svg");
 const homeUrl = Astro.site && new URL(withBase("/"), Astro.site).href;
+const imageUrl = image && new URL(image, Astro.site).href;
+const logoUrl =
+  company.logo.image && new URL(company.logo.image, Astro.site).href;
+const businessImageUrl =
+  company.image && new URL(company.image, Astro.site).href;
+const twitterCard = imageUrl ? "summary_large_image" : "summary";
 const address = company.contact.address;
 const leadRating = company.ratings[0];
 
@@ -56,6 +72,8 @@ const localBusiness = {
   "@type": company.businessType,
   name: company.legalName ?? company.name,
   url: homeUrl,
+  image: businessImageUrl,
+  logo: logoUrl,
   telephone: company.contact.phone,
   email: company.contact.email,
   foundingDate: company.founded ? String(company.founded) : undefined,
@@ -95,6 +113,11 @@ const localBusiness = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && imageAlt && (
+      <meta property="og:image:alt" content={imageAlt} />
+    )}
+    <meta name="twitter:card" content={twitterCard} />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-brand" preload />
     <script
