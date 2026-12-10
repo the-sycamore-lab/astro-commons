@@ -1,0 +1,9 @@
+---
+/**
+ * For <head>: points crawlers to the sitemap that Astro's sitemap integration
+ * builds. Renders nothing on a site without that integration or a `site`.
+ */
+import { sitemapUrl } from "virtual:sycamore-seo/config";
+---
+
+{sitemapUrl && <link rel="sitemap" href={sitemapUrl} />}

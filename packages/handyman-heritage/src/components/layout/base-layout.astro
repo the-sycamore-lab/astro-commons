@@ -16,7 +16,7 @@ import {
   getLocalizedEntry,
   HreflangLinks,
 } from "@sycamore-lab/astro-i18n/server";
-import { RobotsMeta } from "@sycamore-lab/astro-seo/server";
+import { RobotsMeta, SitemapLink } from "@sycamore-lab/astro-seo/server";
 import { Font } from "astro:assets";
 
 import {
@@ -110,6 +110,7 @@ const localBusiness = {
     <RobotsMeta />
     <link rel="canonical" href={canonical} />
     <HreflangLinks />
+    <SitemapLink />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
