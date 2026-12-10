@@ -5,7 +5,7 @@
 
 - id: denver
   name: Denver
-  region: Denver County
+  region: Denver 县
   primary: true
   postalCodes:
     - "80202"
@@ -24,7 +24,7 @@
 
 - id: aurora
   name: Aurora
-  region: Arapahoe County
+  region: Arapahoe 县
   postalCodes:
     - "80010"
     - "80011"
@@ -36,7 +36,7 @@
 
 - id: lakewood
   name: Lakewood
-  region: Jefferson County
+  region: Jefferson 县
   postalCodes:
     - "80214"
     - "80215"
@@ -47,7 +47,7 @@
 
 - id: arvada
   name: Arvada
-  region: Jefferson County
+  region: Jefferson 县
   postalCodes:
     - "80002"
     - "80003"
@@ -57,7 +57,7 @@
 
 - id: westminster
   name: Westminster
-  region: Adams County
+  region: Adams 县
   postalCodes:
     - "80030"
     - "80031"
@@ -66,7 +66,7 @@
 
 - id: thornton
   name: Thornton
-  region: Adams County
+  region: Adams 县
   postalCodes:
     - "80229"
     - "80233"
@@ -75,7 +75,7 @@
 
 - id: englewood
   name: Englewood
-  region: Arapahoe County
+  region: Arapahoe 县
   postalCodes:
     - "80110"
     - "80113"
@@ -83,7 +83,7 @@
 
 - id: littleton
   name: Littleton
-  region: Arapahoe County
+  region: Arapahoe 县
   postalCodes:
     - "80120"
     - "80122"
@@ -93,7 +93,7 @@
 
 - id: wheat-ridge
   name: Wheat Ridge
-  region: Jefferson County
+  region: Jefferson 县
   postalCodes:
     - "80033"
     - "80034"
@@ -101,7 +101,7 @@
 
 - id: commerce-city
   name: Commerce City
-  region: Adams County
+  region: Adams 县
   postalCodes:
     - "80022"
     - "80640"

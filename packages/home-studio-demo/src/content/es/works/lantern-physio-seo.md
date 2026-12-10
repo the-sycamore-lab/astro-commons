@@ -7,7 +7,7 @@ service: seo
 
 Lantern Physio tenía un buen sitio web y pacientes contentos, pero al buscar un fisioterapeuta cerca aparecían primero otras tres clínicas.
 
-No hubo que rehacer nada. En seis semanas arreglamos su perfil de empresa en Google, hicimos que el nombre, la dirección y el horario coincidieran en todos los sitios donde aparecían, le dimos a cada tratamiento su propia página y montamos una forma sencilla de pedir una reseña a los pacientes después de su última sesión.
+No hubo que rehacer nada. En seis semanas arreglamos su Perfil de Empresa de Google, hicimos que el nombre, la dirección y el horario coincidieran en todos los sitios donde aparecían, le dimos a cada tratamiento su propia página y montamos una forma sencilla de pedir una reseña a los pacientes después de su última sesión.
 
 ## Qué cambió
 
