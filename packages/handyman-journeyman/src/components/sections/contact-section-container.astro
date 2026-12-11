@@ -1,0 +1,22 @@
+---
+/**
+ * ContactSection's frame: `start` (the job ticket) beside a ruled aside of
+ * `details`. The ticket's column shows only when `start` renders something.
+ * Fill it with the parts ContactSection uses (TicketForm, ContactPhoneBlock,
+ * ContactMessagingBlock, ContactEmailBlock, ContactCalendarBlock,
+ * ContactHoursBlock, ContactAddressBlock, ContactMapFrame) to build a contact
+ * page that leaves some of them out.
+ */
+import { hasVisibleMarkup } from "../ui";
+
+const start = await Astro.slots.render("start");
+const hasStart = hasVisibleMarkup(start);
+const columnsClass = hasStart && "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]";
+---
+
+<div class:list={["wrap grid gap-12 py-12 lg:py-16", columnsClass]}>
+  <Fragment set:html={start} />
+  <aside class="divide-y divide-base-content/20 border-y-2 border-base-content">
+    <slot name="details" />
+  </aside>
+</div>

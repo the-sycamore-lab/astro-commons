@@ -1,0 +1,36 @@
+---
+/**
+ * "Or call" as an underlined link to contact.phoneHref, for after a "Text me"
+ * button. Renders nothing without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const {
+  class:
+    className = "text-lg underline underline-offset-[0.3em] hover:decoration-2",
+} = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+{contact.phone && (
+  <a href={contact.phoneHref} class={className}>
+    {text.hero.orCall}
+  </a>
+)}

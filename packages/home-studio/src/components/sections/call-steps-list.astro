@@ -1,0 +1,30 @@
+---
+/** What to expect from the call, as numbered steps under a heading. Renders nothing without steps. */
+import { getText } from "../../content/server";
+
+const text = await getText(Astro.currentLocale);
+const steps = text.book.expect.map((step, index) => ({
+  ...step,
+  number: String(index + 1).padStart(2, "0"),
+}));
+const hasSteps = steps.length > 0;
+---
+
+{hasSteps && (
+  <>
+    <h2 class="mt-10 font-display text-3xl">{text.book.expectTitle}</h2>
+    <ol class="mt-6 space-y-6">
+      {steps.map((step) => (
+        <li class="grid grid-cols-[2.5rem_1fr] gap-2">
+          <span class="pt-1 label-mono text-base-content/50">
+            {step.number}
+          </span>
+          <div>
+            <h3 class="font-semibold">{step.title}</h3>
+            <p class="mt-1 text-base-content/70">{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </>
+)}

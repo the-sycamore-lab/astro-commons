@@ -1,0 +1,24 @@
+---
+/**
+ * The phone number in large type, linking to contact.phoneHref in
+ * company.yaml. Renders nothing without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+{contact.phone && (
+  <a href={contact.phoneHref} class="font-display text-4xl text-primary">
+    {contact.phone}
+  </a>
+)}

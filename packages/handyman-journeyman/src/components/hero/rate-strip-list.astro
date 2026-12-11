@@ -1,0 +1,22 @@
+---
+/**
+ * The going rates as a strip of boxed cells, stacked on phones. Renders
+ * nothing without `rates` in company.yaml.
+ */
+import { listRates } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const rates = await listRates(locale);
+const hasRates = rates.length > 0;
+---
+
+{hasRates && (
+  <dl class="mt-8 flex flex-col border border-base-content/40 bg-base-100 sm:w-fit sm:flex-row">
+    {rates.map((rate) => (
+      <div class="flex items-baseline justify-between gap-4 border-b border-base-content/20 px-4 py-2 last:border-b-0 sm:block sm:border-r sm:border-b-0 sm:last:border-r-0">
+        <dt class="field-label">{rate.label}</dt>
+        <dd class="font-mono text-lg font-semibold">{rate.value}</dd>
+      </div>
+    ))}
+  </dl>
+)}

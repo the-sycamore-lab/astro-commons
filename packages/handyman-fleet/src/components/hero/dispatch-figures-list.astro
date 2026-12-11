@@ -1,0 +1,62 @@
+---
+/**
+ * The company's figures set large on a ruled board: technicians out, average
+ * arrival and jobs this year (from dispatch in company.yaml, when enabled) and
+ * the lead rating. Each shows when set; renders nothing when none is.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const dispatch = company.dispatch?.enabled ? company.dispatch : undefined;
+const leadRating = company.ratings[0];
+const figures = [
+  dispatch?.techsOnRoad != null && {
+    value: dispatch.techsOnRoad.toLocaleString(locale),
+    label: text.stats.techsOnRoad,
+  },
+  dispatch?.averageArrival && {
+    value: dispatch.averageArrival,
+    label: text.stats.averageArrival,
+  },
+  dispatch?.jobsThisYear && {
+    value: dispatch.jobsThisYear,
+    label: text.stats.jobsThisYear,
+  },
+  leadRating && {
+    value: leadRating.score.toLocaleString(locale),
+    label: text.stats.rating,
+  },
+].filter(Boolean) as { value: string; label: string }[];
+const hasFigures = figures.length > 0;
+---
+
+{hasFigures && (
+  <dl class:list={["board grid-cols-2 lg:grid-cols-4", className]}>
+    {figures.map((figure) => (
+      <div class="flex flex-col p-4 sm:p-6">
+        <dt class="font-label text-sm opacity-80 sm:text-base">
+          {figure.label}
+        </dt>
+        <dd class="order-first font-figure text-[clamp(2.75rem,6.5vw,5.5rem)] whitespace-nowrap text-primary">
+          {figure.value}
+        </dd>
+      </div>
+    ))}
+  </dl>
+)}

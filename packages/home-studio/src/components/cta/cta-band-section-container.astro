@@ -1,0 +1,33 @@
+---
+/**
+ * CtaBandSection's frame: the inverted band with the headline and intro,
+ * `actions` in a row beside them from lg up, and `bottom` under a hairline.
+ * Fill it with the parts CtaBandSection uses (EnquireButton, BookButton,
+ * ContactLinks) to build a CTA that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.band.title, intro = text.cta.band.intro } =
+  Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="wrap section">
+  <div class="rounded-box bg-neutral px-7 py-14 text-neutral-content sm:px-14 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_auto] lg:items-end">
+      <div>
+        <h2 class="font-display text-4xl sm:text-6xl">{title}</h2>
+        <p class="mt-5 max-w-xl text-lg text-neutral-content/70">{intro}</p>
+      </div>
+      {hasActions && (
+        <div class="flex flex-wrap gap-3">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+    <slot name="bottom" />
+  </div>
+</section>

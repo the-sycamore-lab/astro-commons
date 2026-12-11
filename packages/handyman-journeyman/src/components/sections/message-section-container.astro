@@ -1,0 +1,33 @@
+---
+/**
+ * MessageSection's frame: a bordered card on grid paper with the H1, the
+ * client's wording in the default slot, and `actions` under a perforated
+ * edge, shown only when `actions` renders something. Fill it with the parts
+ * MessageSection uses (CallButton, HomeLink) to build a message page that
+ * leaves some of them out.
+ */
+import { hasVisibleMarkup } from "../ui";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const actions = await Astro.slots.render("actions");
+const hasActions = hasVisibleMarkup(actions);
+---
+
+<section class="grid-paper">
+  <div class="wrap section">
+    <div class="max-w-2xl border-2 border-base-content bg-base-100 p-6 sm:p-10">
+      <h1 class="font-display text-4xl sm:text-6xl">{title}</h1>
+      <div class="mt-4 text-lg text-base-content/80 [&_a]:link">
+        <slot />
+      </div>
+      {hasActions && (
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 perforated">
+          <Fragment set:html={actions} />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

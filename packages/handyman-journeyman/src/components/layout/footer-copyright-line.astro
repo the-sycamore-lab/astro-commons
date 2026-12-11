@@ -1,0 +1,26 @@
+---
+/**
+ * The copyright line: this year and the business's legalName (or its name).
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const year = new Date().getFullYear();
+const legalName = company.legalName ?? company.name;
+---
+
+<p>
+  © {year} {legalName}. {text.footer.rights}
+</p>

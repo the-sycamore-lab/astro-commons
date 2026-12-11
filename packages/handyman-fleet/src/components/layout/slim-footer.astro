@@ -1,78 +1,25 @@
 ---
-/** Footer variant: one ruled row of logo, phone (when contact.phone is set), office and nav, then the legal line. For sites with a long last section. */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-import { getRelativeLocaleUrl } from "astro:i18n";
-
-import {
-  collectionIds,
-  getCompanyAddressLines,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
+/**
+ * Footer variant: one ruled row of logo, phone (when contact.phone is set),
+ * office and nav, then the legal line. For sites with a long last section.
+ * Built from SlimFooterContainer and parts a site can recompose.
+ */
 import { Logo } from "../ui";
-import { getNav } from "./nav";
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const addressLines = await getCompanyAddressLines(locale);
-const text = await getText(locale);
-const nav = await getNav(locale);
-const office = addressLines.join(", ");
-const license = company.credentials?.license;
-const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
-const year = new Date().getFullYear();
-const legalName = company.legalName ?? company.name;
-const hasPhone = Boolean(company.contact.phone);
-const columns = hasPhone
-  ? "lg:grid-cols-[auto_auto_1fr_1.4fr]"
-  : "lg:grid-cols-[auto_1fr_1.4fr]";
+import CopyrightLine from "./copyright-line.astro";
+import FooterNavList from "./footer-nav-list.astro";
+import FooterOfficeBlock from "./footer-office-block.astro";
+import FooterPhoneBlock from "./footer-phone-block.astro";
+import PrivacyLink from "./privacy-link.astro";
+import SlimFooterContainer from "./slim-footer-container.astro";
 ---
 
-<footer class="border-t border-base-300 bg-base-200">
-  <div class="wrap py-8">
-    <div class:list={["board bg-base-100 sm:grid-cols-2", columns]}>
-      <div class="p-5">
-        <Logo />
-      </div>
-      {hasPhone && (
-        <div class="p-5">
-          <p class="font-label text-sm opacity-70">{text.footer.getInTouch}</p>
-          <a
-            href={company.contact.phoneHref}
-            class="font-figure text-3xl hover:text-secondary"
-          >
-            {company.contact.phone}
-          </a>
-        </div>
-      )}
-      <div class="p-5 text-sm">
-        <p class="font-label opacity-70">{text.footer.office}</p>
-        {office && <p>{office}</p>}
-        {license && <p class="opacity-75">{license}</p>}
-      </div>
-      <nav aria-label={text.nav.footer} class="p-5">
-        <ul class="flex flex-wrap gap-x-5 gap-y-2">
-          {nav.map((item) => (
-            <li>
-              <a href={item.href} class="hover:underline">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
-    <div class="mt-4 flex flex-wrap justify-between gap-2 text-sm text-base-content/70">
-      <p>
-        © {year} {legalName}. {text.footer.rights}
-      </p>
-      <a href={privacyHref} class="hover:underline">
-        {text.footer.privacy}
-      </a>
-    </div>
+<SlimFooterContainer>
+  <div slot="columns" class="p-5">
+    <Logo />
   </div>
-</footer>
+  <FooterPhoneBlock slot="columns" />
+  <FooterOfficeBlock slot="columns" />
+  <FooterNavList slot="columns" />
+  <CopyrightLine slot="bottom" />
+  <PrivacyLink slot="bottom" />
+</SlimFooterContainer>

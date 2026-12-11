@@ -1,0 +1,23 @@
+---
+/** Where the owner is based (the company address) under its label. Renders nothing without one. */
+import { getCompanyAddressLines, getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const hasAddress = addressLines.length > 0;
+---
+
+{hasAddress && (
+  <div>
+    <h2 class="font-semibold">{text.contact.base}</h2>
+    <address class="mt-3 not-italic">
+      {addressLines.map((line, index) => (
+        <>
+          {index > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </address>
+  </div>
+)}

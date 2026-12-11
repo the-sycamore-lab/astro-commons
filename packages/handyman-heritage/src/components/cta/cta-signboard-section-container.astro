@@ -1,0 +1,52 @@
+---
+/**
+ * CtaSignboardSection's frame: a painted sign board with the seal over the
+ * title and body, then `content`, then `actions` stacked and centered. Takes
+ * the same title and body, with the same defaults (the emergency note with
+ * emergency service on). Fill it with the parts CtaSignboardSection uses
+ * (SignboardNumberLine, ContactLinks, BookButton) to build a CTA that leaves
+ * some of them out.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Seal } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
+const emergencyBody = emergency && `${emergency.label}. ${emergency.note}`;
+const {
+  title = text.cta.signboard.title,
+  body = emergencyBody ?? text.cta.signboard.body,
+} = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="fascia px-6 py-12 text-center framed sm:py-16">
+      <Seal decorative class="mx-auto size-20 text-secondary" />
+      <h2 class="mt-6 font-display text-4xl sm:text-5xl">{title}</h2>
+      <p class="mx-auto mt-3 max-w-xl text-lg opacity-90">{body}</p>
+      <slot name="content" />
+      {hasActions && (
+        <div class="mt-8 flex flex-col items-center gap-3">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

@@ -2,10 +2,11 @@
 /**
  * Standalone message page body (404, form confirmation): H1, the client's
  * wording in the slot, the two ways to start and an optional link home.
+ * Built from MessageSectionContainer and parts a site can recompose.
  */
-import { getRelativeLocaleUrl } from "astro:i18n";
-
 import { BookButton, EnquireButton } from "../ui";
+import HomeLinkLine from "./home-link-line.astro";
+import MessageSectionContainer from "./message-section-container.astro";
 
 interface Props {
   title: string;
@@ -13,23 +14,11 @@ interface Props {
   homeLinkLabel?: string;
 }
 const { title, homeLinkLabel } = Astro.props;
-const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
 ---
 
-<section class="wrap section">
-  <h1 class="max-w-3xl font-display text-5xl sm:text-7xl">{title}</h1>
-  <div class="prose-studio mt-8 max-w-2xl text-xl text-base-content/75">
-    <slot />
-  </div>
-  <div class="mt-10 flex flex-wrap gap-3">
-    <EnquireButton class="btn-lg btn-primary" />
-    <BookButton class="btn-ghost btn-lg" />
-  </div>
-  {homeLinkLabel && (
-    <p class="mt-10">
-      <a href={homeHref} class="link link-hover">
-        {homeLinkLabel}
-      </a>
-    </p>
-  )}
-</section>
+<MessageSectionContainer title={title}>
+  <slot />
+  <EnquireButton slot="actions" class="btn-lg btn-primary" />
+  <BookButton slot="actions" class="btn-ghost btn-lg" />
+  <HomeLinkLine slot="bottom" label={homeLinkLabel} />
+</MessageSectionContainer>

@@ -1,0 +1,31 @@
+---
+/**
+ * MessageSection's frame: `top` over the H1, the wording in the default slot,
+ * then `actions` in a row when they render anything. Fill it with the parts
+ * MessageSection uses (DispatchStatus, CallButton, HomeLink) to build a
+ * message page that leaves some of them out.
+ */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const actions = Astro.slots.has("actions")
+  ? await Astro.slots.render("actions")
+  : "";
+const hasActions = actions.trim() !== "";
+---
+
+<section class="section">
+  <div class="wrap max-w-4xl">
+    <slot name="top" />
+    <h1 class="mt-4 font-display text-5xl sm:text-7xl">{title}</h1>
+    <div class="mt-5 max-w-xl text-lg text-base-content/80 [&_a]:link">
+      <slot />
+    </div>
+    {hasActions && (
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <Fragment set:html={actions} />
+      </div>
+    )}
+  </div>
+</section>

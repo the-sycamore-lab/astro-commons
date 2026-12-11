@@ -5,72 +5,48 @@
  * buttons for the other channels contact sets (WhatsApp, Messenger, email…)
  * and the availability note. The default. Without contact.sms it asks for a
  * call.
+ * Built from CtaTextCardSectionContainer and parts a site can recompose.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
+import { collectionIds, singletonEntryIds } from "../../content/server";
 import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { AvailabilityNote, CallButton, ContactLinks, TextButton } from "../ui";
+  AvailabilityNote,
+  CallButton,
+  ContactLinks,
+  OrCallLink,
+  TextButton,
+} from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
+import CtaTextCardSectionContainer from "./cta-text-card-section-container.astro";
+import ExampleTextNote from "./example-text-note.astro";
 
 type Props = CtaComponentProps;
-const locale = Astro.currentLocale!;
 const {
   data: { contact },
 } = await getLocalizedEntry(
-  locale,
+  Astro.currentLocale!,
   collectionIds.company,
   singletonEntryIds.company,
 );
-const text = await getText(locale);
 const hasText = Boolean(contact.sms);
-const {
-  title = hasText ? text.cta.textCard.title : text.cta.textCard.titleNoText,
-  intro = hasText ? text.cta.textCard.intro : text.cta.textCard.introNoText,
-} = Astro.props;
 ---
 
-<section class="section">
-  <div class="wrap">
-    <div class="rounded-box bg-primary px-6 py-10 text-primary-content sm:px-12 sm:py-14">
-      <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-      <p class="mt-4 max-w-lg text-lg opacity-90">{intro}</p>
-      {hasText && (
-        <figure class="mt-9 max-w-sm">
-          <figcaption class="sr-only">
-            {text.cta.textCard.exampleLabel}
-          </figcaption>
-          <p class="rounded-[1.4rem] rounded-br-md bg-primary-content px-5 py-3.5 text-primary">
-            {text.cta.textCard.example}
-          </p>
-        </figure>
-      )}
-      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-        {hasText ? (
-          <>
-            <TextButton class="border-0 btn-accent btn-lg" />
-            {contact.phone && (
-              <a
-                href={contact.phoneHref}
-                class="text-lg underline underline-offset-[0.3em] hover:decoration-2"
-              >
-                {text.hero.orCall}
-              </a>
-            )}
-          </>
-        ) : (
-          <CallButton class="border-0 btn-accent btn-lg" />
-        )}
-      </div>
-      <ContactLinks
-        class="mt-5"
-        exclude={["text", "call"]}
-        buttonClass="btn-ghost btn-sm border-primary-content/40 text-primary-content hover:bg-primary-content/10"
-      />
-      <AvailabilityNote class="mt-9" />
-    </div>
-  </div>
-</section>
+<CtaTextCardSectionContainer {...Astro.props}>
+  <ExampleTextNote slot="body" />
+  {hasText ? (
+    <Fragment slot="actions">
+      <TextButton class="border-0 btn-accent btn-lg" />
+      <OrCallLink />
+    </Fragment>
+  ) : (
+    <CallButton slot="actions" class="border-0 btn-accent btn-lg" />
+  )}
+  <ContactLinks
+    slot="bottom"
+    class="mt-5"
+    exclude={["text", "call"]}
+    buttonClass="btn-ghost btn-sm border-primary-content/40 text-primary-content hover:bg-primary-content/10"
+  />
+  <AvailabilityNote slot="bottom" class="mt-9" />
+</CtaTextCardSectionContainer>

@@ -1,0 +1,51 @@
+---
+/**
+ * ServiceDetailSection's frame: `main` as the page's article beside a sticky
+ * `aside` from lg up, and the service's structured data. Fill it with the
+ * parts ServiceDetailSection uses (ServicePhoto, ServiceSignsBlock,
+ * ServiceWriteUpBlock, RelatedServicesBlock, ServiceConsoleCard) to build a
+ * service page that leaves some of them out.
+ */
+import {
+  getBusinessId,
+  getServiceJsonLd,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+
+import { collectionIds, listAreaNames } from "../../content/server";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const details = service.data;
+const hasAside = Astro.slots.has("aside");
+const absoluteBase = Astro.site ?? Astro.url;
+const serviceJsonLd = getServiceJsonLd({
+  name: details.title,
+  description: details.summary,
+  url: new URL(Astro.url.pathname, absoluteBase).href,
+  image: details.image && new URL(details.image, absoluteBase).href,
+  businessId: getBusinessId(Astro.site),
+  areaServed: await listAreaNames(locale),
+});
+---
+
+<div
+  class:list={[
+    "wrap grid gap-10 py-12 lg:gap-14",
+    hasAside && "lg:grid-cols-[1.55fr_1fr]",
+  ]}
+>
+  <article class="min-w-0">
+    <slot name="main" />
+  </article>
+  {hasAside && (
+    <aside class="lg:sticky lg:top-6 lg:self-start">
+      <slot name="aside" />
+    </aside>
+  )}
+</div>
+<JsonLd data={serviceJsonLd} />

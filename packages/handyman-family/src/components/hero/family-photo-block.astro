@@ -1,0 +1,80 @@
+---
+/**
+ * A big, slightly tilted snapshot of the family on a blob, taped down and
+ * captioned with everyone's first names (team.yaml order) when there are any.
+ */
+import { fillWording } from "@sycamore-lab/astro-i18n/server";
+
+import { getFamilyNames, getText } from "../../content/server";
+import { Photo } from "../ui";
+
+interface Props {
+  image?: string;
+}
+
+const { image } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const familyNames = await getFamilyNames(locale);
+const caption =
+  familyNames && fillWording(text.hero.photo.caption, { names: familyNames });
+---
+
+<figure class="relative mx-auto w-full max-w-xl">
+  <div
+    class="hero-blob absolute -inset-6 bg-secondary/45 sm:-inset-10"
+    aria-hidden="true"
+  ></div>
+  <div class="hero-snapshot relative rounded-[1.4rem] bg-base-100 p-3 pb-4 shadow-xl sm:p-4 sm:pb-5">
+    <span class="hero-tape" aria-hidden="true"></span>
+    <Photo
+      priority
+      src={image}
+      alt={text.hero.photo.photoAlt}
+      brief={text.hero.photo.photoBrief}
+      class="aspect-5/4 w-full rounded-2xl"
+    />
+    {caption && (
+      <figcaption class="mt-3 px-1 font-hand text-lg leading-snug sm:text-xl">
+        {caption}
+      </figcaption>
+    )}
+  </div>
+</figure>
+
+<style>
+  .hero-blob {
+    border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%;
+    transform: rotate(-4deg);
+  }
+  .hero-snapshot {
+    transform: rotate(-2deg);
+  }
+  .hero-tape {
+    position: absolute;
+    top: -0.85rem;
+    left: 50%;
+    width: 7rem;
+    height: 1.7rem;
+    translate: -50% 0;
+    rotate: 3deg;
+    background: color-mix(in oklab, var(--color-accent) 70%, transparent);
+    border-radius: 0.2rem;
+  }
+  /* The one entrance on the page: the snapshot settles onto the blob. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-snapshot {
+      animation: hero-settle 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+    }
+  }
+  @keyframes hero-settle {
+    from {
+      opacity: 0;
+      transform: rotate(-7deg) translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-2deg);
+    }
+  }
+</style>

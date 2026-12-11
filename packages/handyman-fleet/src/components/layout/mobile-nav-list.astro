@@ -1,0 +1,17 @@
+---
+/** The standard pages as a ruled list for the small-screen menu, two columns from sm up. */
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const nav = await getNav(locale);
+---
+
+<ul class="grid border-t border-base-300 sm:grid-cols-2 sm:gap-x-6">
+  {nav.map((item) => (
+    <li class="border-b border-base-300">
+      <a href={item.href} class="block py-3 text-lg font-medium">
+        {item.label}
+      </a>
+    </li>
+  ))}
+</ul>

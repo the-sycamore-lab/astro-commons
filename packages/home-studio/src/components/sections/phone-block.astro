@@ -1,0 +1,29 @@
+---
+/** contact.phone under its label, as a tel: link. Renders nothing without it. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+{contact.phone && (
+  <div>
+    <h2 class="label-mono text-base-content/55">{text.contact.phoneTitle}</h2>
+    <a href={contact.phoneHref} class="mt-2 inline-block link text-lg">
+      {contact.phone}
+    </a>
+  </div>
+)}

@@ -1,4 +1,10 @@
+export { default as RelatedServicesBlock } from "./related-services-block.astro";
+export { default as ServiceBookingCard } from "./service-booking-card.astro";
 export { default as ServiceDetailSection } from "./service-detail-section.astro";
+export { default as ServiceDetailSectionContainer } from "./service-detail-section-container.astro";
+export { default as ServicePhoto } from "./service-photo.astro";
+export { default as ServiceSignsBlock } from "./service-signs-block.astro";
+export { default as ServiceWriteUpBlock } from "./service-write-up-block.astro";
 export { default as ServicesCardsSection } from "./services-cards-section.astro";
 export { default as ServicesCategoriesSection } from "./services-categories-section.astro";
 export { default as ServicesIndexSection } from "./services-index-section.astro";

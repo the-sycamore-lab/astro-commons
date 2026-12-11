@@ -6,6 +6,7 @@ export { default as ContactLinks } from "./contact-links.astro";
 export { default as Icon } from "./icon.astro";
 export { default as LanguageSwitcher } from "./language-switcher.astro";
 export { default as Logo } from "./logo.astro";
+export { default as OrCallLink } from "./or-call-link.astro";
 export { default as Photo } from "./photo.astro";
 export { default as ReviewButton } from "./review-button.astro";
 export { default as SectionHeading } from "./section-heading.astro";

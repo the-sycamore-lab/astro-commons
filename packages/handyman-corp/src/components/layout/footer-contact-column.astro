@@ -1,0 +1,84 @@
+---
+/**
+ * The footer's contact column: the phone in large type, then email, address
+ * and hours, each when company.yaml sets it. Renders nothing when it sets
+ * none of them.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const hours = company.hours ?? [];
+const hasAddress = addressLines.length > 0;
+const hasHours = hours.length > 0;
+const { phone, phoneHref, email } = company.contact;
+const emailHref = email && `mailto:${email}`;
+const hasContactList = Boolean(email) || hasAddress || hasHours;
+const hasContact = Boolean(phone) || hasContactList;
+---
+
+{hasContact && (
+  <div>
+    <h2 class="font-display text-xl">{text.footer.getInTouch}</h2>
+    {phone && (
+      <a
+        href={phoneHref}
+        class="mt-4 block font-display text-3xl text-secondary"
+      >
+        {phone}
+      </a>
+    )}
+    {hasContactList && (
+      <ul class="mt-4 space-y-3 text-neutral-content/80">
+        {emailHref && (
+          <li class="flex gap-2">
+            <Icon name="mail" size={20} class="mt-0.5 shrink-0" />
+            <a href={emailHref} class="break-all hover:underline">
+              {email}
+            </a>
+          </li>
+        )}
+        {hasAddress && (
+          <li class="flex gap-2">
+            <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
+            <span>
+              {addressLines.map((l, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {l}
+                </>
+              ))}
+            </span>
+          </li>
+        )}
+        {hasHours && (
+          <li class="flex gap-2">
+            <Icon name="clock" size={20} class="mt-0.5 shrink-0" />
+            <dl class="grid grid-cols-[auto_1fr] gap-x-3">
+              {hours.map((h) => (
+                <>
+                  <dt>{h.days}</dt>
+                  <dd>{h.time}</dd>
+                </>
+              ))}
+            </dl>
+          </li>
+        )}
+      </ul>
+    )}
+  </div>
+)}

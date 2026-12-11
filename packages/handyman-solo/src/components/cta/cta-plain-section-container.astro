@@ -1,0 +1,27 @@
+---
+/**
+ * CtaPlainSection's frame: no box, a rule, the closing line and intro, then
+ * `body`, `actions` and `bottom` in turn. Fill it with the parts
+ * CtaPlainSection uses (PhoneNumberBlock, ContactLinks, AvailabilityNote) to
+ * build a CTA that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.plain.title, intro = text.cta.plain.intro } =
+  Astro.props;
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="border-t border-base-content/20 pt-14">
+      <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+      <p class="mt-4 text-lg text-base-content/75">{intro}</p>
+      <slot name="body" />
+      <slot name="actions" />
+      <slot name="bottom" />
+    </div>
+  </div>
+</section>

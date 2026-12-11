@@ -1,0 +1,15 @@
+---
+/** The company's description from company.yaml, as a hero's lead paragraph. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+<p class="mt-6 max-w-xl text-xl text-base-content/80">{company.description}</p>

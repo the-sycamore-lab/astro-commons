@@ -1,0 +1,17 @@
+---
+/**
+ * SimpleFooter's frame, under a wavy edge: one centered column with `top`, a
+ * squiggle, then `bottom`. Fill it with the parts SimpleFooter uses (Logo,
+ * FooterPhoneLink, FooterNavList, CompanyDetailsList, CopyrightLine) to build
+ * a footer that leaves some of them out.
+ */
+import { Squiggle } from "../ui";
+---
+
+<footer class="mt-8 bg-base-200 pb-20 band-top sm:pb-0">
+  <div class="wrap flex flex-col items-center gap-6 pt-16 pb-10 text-center">
+    <slot name="top" />
+    <Squiggle class="text-secondary" />
+    <slot name="bottom" />
+  </div>
+</footer>

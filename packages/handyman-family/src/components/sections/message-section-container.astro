@@ -1,0 +1,25 @@
+---
+/**
+ * MessageSection's frame: the H1 with a hand-drawn underline, the client's
+ * wording in the default slot, then `actions`. Fill it with the parts
+ * MessageSection uses (CallButton, HomeLinkLine) to build a message page that
+ * leaves some of them out.
+ */
+import { Squiggle } from "../ui";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap max-w-3xl text-center">
+    <h1 class="font-display text-5xl sm:text-6xl">{title}</h1>
+    <Squiggle class="mx-auto mt-4 text-primary" />
+    <div class="mx-auto mt-6 max-w-xl text-lg text-base-content/85 [&_a]:underline [&_a]:decoration-primary [&_a]:decoration-wavy">
+      <slot />
+    </div>
+    <slot name="actions" />
+  </div>
+</section>

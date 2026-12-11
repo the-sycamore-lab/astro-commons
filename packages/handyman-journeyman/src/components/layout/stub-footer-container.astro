@@ -1,0 +1,34 @@
+---
+/**
+ * StubFooter's frame: the perforated edge of the customer's copy, the
+ * `columns` as boxed cells of a form, and the `bottom` line under them. Fill
+ * it with the parts StubFooter uses (FooterBrandColumn, FooterReachColumn,
+ * FooterHoursColumn, FooterWorkColumn, FooterAreasColumn,
+ * FooterCredentialsColumn, FooterCopyrightLine, FooterLegalList) to build a
+ * footer that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const hasColumns = Astro.slots.has("columns");
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="bg-base-200">
+  <div class="perforated">
+    <p class="wrap pt-2 field-label">{text.footer.keep}</p>
+  </div>
+  <div class="wrap py-8">
+    {hasColumns && (
+      <div class="grid gap-px border border-base-content/25 bg-base-content/25 sm:grid-cols-2 lg:grid-cols-4">
+        <slot name="columns" />
+      </div>
+    )}
+    {hasBottom && (
+      <div class="mt-6 flex flex-col gap-2 font-mono text-xs text-base-content/70 sm:flex-row sm:justify-between">
+        <slot name="bottom" />
+      </div>
+    )}
+  </div>
+</footer>

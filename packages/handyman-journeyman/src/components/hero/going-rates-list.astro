@@ -1,0 +1,18 @@
+---
+/**
+ * The going rates (hourly rate, minimum, trip fee…) as a price list. Renders
+ * nothing without `rates` in company.yaml.
+ */
+import { listRates } from "../../content/server";
+import { RateList } from "../ui";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const rates = await listRates(locale);
+const hasRates = rates.length > 0;
+---
+
+{hasRates && <RateList items={rates} class={className} />}

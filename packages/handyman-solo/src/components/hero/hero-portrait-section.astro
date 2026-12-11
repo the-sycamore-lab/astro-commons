@@ -4,76 +4,37 @@
  * and a few plain sentences, with "Text me" first and calling second, and
  * the availability note under them. The default. Without an owner in
  * company.yaml it greets with the business name and shows no portrait.
+ * Built from HeroPortraitSectionContainer and parts a site can recompose.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
-import {
-  collectionIds,
-  getOwner,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { AvailabilityNote, CallButton, Photo, TextButton } from "../ui";
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { AvailabilityNote, CallButton, OrCallLink, TextButton } from "../ui";
 import type { HeroComponentProps } from "./hero-component-props";
+import HeroPortraitSectionContainer from "./hero-portrait-section-container.astro";
+import PortraitPhoto from "./portrait-photo.astro";
 
 type Props = HeroComponentProps;
-const locale = Astro.currentLocale!;
 const {
   data: { contact },
 } = await getLocalizedEntry(
-  locale,
+  Astro.currentLocale!,
   collectionIds.company,
   singletonEntryIds.company,
 );
-const owner = await getOwner(locale);
-const text = await getText(locale);
-const {
-  title = owner ? text.hero.title : text.hero.titleNoOwner,
-  intro = text.hero.intro,
-  image = owner?.portrait,
-} = Astro.props;
+const { image } = Astro.props;
 const hasText = Boolean(contact.sms);
 ---
 
-<section class="pt-4 pb-20 sm:pt-10 sm:pb-28">
-  <div
-    class:list={[
-      "wrap-wide grid gap-10 md:items-end md:gap-16",
-      owner && "md:grid-cols-[minmax(0,19rem)_1fr]",
-    ]}
-  >
-    {owner && (
-      <Photo
-        priority
-        src={image}
-        alt={text.hero.photoAlt}
-        brief={text.hero.photoBrief}
-        class="aspect-4/5 w-44 arch sm:w-56 md:w-full"
-      />
-    )}
-    <div class="max-w-2xl">
-      <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl">{title}</h1>
-      <p class="mt-6 text-xl leading-relaxed text-base-content/80 sm:text-2xl sm:leading-relaxed">
-        {intro}
-      </p>
-      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-        {hasText ? (
-          <>
-            <TextButton class="btn-lg btn-primary" />
-            {contact.phone && (
-              <a
-                href={contact.phoneHref}
-                class="text-lg underline decoration-accent decoration-2 underline-offset-[0.3em] hover:decoration-4"
-              >
-                {text.hero.orCall}
-              </a>
-            )}
-          </>
-        ) : (
-          <CallButton class="btn-lg btn-primary" />
-        )}
-      </div>
-      <AvailabilityNote class="mt-10 text-lg" />
-    </div>
-  </div>
-</section>
+<HeroPortraitSectionContainer {...Astro.props}>
+  <PortraitPhoto slot="start" image={image} />
+  {hasText ? (
+    <Fragment slot="actions">
+      <TextButton class="btn-lg btn-primary" />
+      <OrCallLink class="text-lg underline decoration-accent decoration-2 underline-offset-[0.3em] hover:decoration-4" />
+    </Fragment>
+  ) : (
+    <CallButton slot="actions" class="btn-lg btn-primary" />
+  )}
+  <AvailabilityNote slot="bottom" class="mt-10 text-lg" />
+</HeroPortraitSectionContainer>

@@ -1,0 +1,19 @@
+---
+/** A link back to the home page with the label given, on a line of its own. Renders nothing without a label. */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label, class: className } = Astro.props;
+const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
+---
+
+{label && (
+  <p class={className}>
+    <a href={homeHref} class="link">
+      {label}
+    </a>
+  </p>
+)}

@@ -2,10 +2,11 @@
 /**
  * Standalone message page body (404, form confirmation): H1, the client's
  * wording in the slot, "Text me" and call buttons and an optional link home.
+ * Built from MessageSectionContainer and parts a site can recompose.
  */
-import { getRelativeLocaleUrl } from "astro:i18n";
-
 import { CallButton, Signature, TextButton } from "../ui";
+import HomeLinkLine from "./home-link-line.astro";
+import MessageSectionContainer from "./message-section-container.astro";
 
 interface Props {
   title: string;
@@ -13,24 +14,12 @@ interface Props {
   homeLinkLabel?: string;
 }
 const { title, homeLinkLabel } = Astro.props;
-const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
 ---
 
-<section class="wrap section">
-  <h1 class="font-display text-5xl sm:text-6xl">{title}</h1>
-  <div class="prose-letter mt-6 text-xl leading-relaxed text-base-content/80">
-    <slot />
-  </div>
-  <Signature />
-  <div class="mt-10 flex flex-wrap gap-3">
-    <TextButton class="btn-lg btn-primary" />
-    <CallButton class="btn-ghost btn-lg" />
-  </div>
-  {homeLinkLabel && (
-    <p class="mt-8">
-      <a href={homeHref} class="link link-primary">
-        {homeLinkLabel}
-      </a>
-    </p>
-  )}
-</section>
+<MessageSectionContainer title={title}>
+  <slot />
+  <Signature slot="signoff" />
+  <TextButton slot="actions" class="btn-lg btn-primary" />
+  <CallButton slot="actions" class="btn-ghost btn-lg" />
+  <HomeLinkLine slot="bottom" label={homeLinkLabel} />
+</MessageSectionContainer>

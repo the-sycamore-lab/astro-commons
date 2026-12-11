@@ -1,0 +1,31 @@
+---
+/**
+ * CtaCallingCardSection's frame: the title and body centered over `content`,
+ * then `actions` stacked and centered under it. Takes the same title and
+ * body, with the same defaults. Fill it with the parts CtaCallingCardSection
+ * uses (CallingCard, ContactLinks, BookButton) to build a CTA that leaves
+ * some of them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.cta.card.title, body = text.cta.card.intro } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="bg-base-200 section">
+  <div class="wrap flex flex-col items-center text-center">
+    <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+    <p class="mt-3 max-w-xl text-lg text-base-content/80">{body}</p>
+    <slot name="content" />
+    {hasActions && (
+      <div class="mt-8 flex flex-col items-center gap-3">
+        <slot name="actions" />
+      </div>
+    )}
+  </div>
+</section>

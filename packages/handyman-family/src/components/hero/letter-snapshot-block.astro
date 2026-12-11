@@ -1,0 +1,28 @@
+---
+/** A small, tilted snapshot to clip to the corner of the letter. */
+import { getText } from "../../content/server";
+import { Photo } from "../ui";
+
+interface Props {
+  image?: string;
+}
+
+const { image } = Astro.props;
+const text = await getText(Astro.currentLocale!);
+---
+
+<figure class="letter-snapshot relative float-right mb-4 ml-4 w-32 rounded-xl bg-base-100 p-1.5 pb-2 shadow-lg sm:-mt-24 sm:-mr-24 sm:w-56 sm:p-2.5">
+  <Photo
+    priority
+    src={image}
+    alt={text.hero.letter.photoAlt}
+    brief={text.hero.letter.photoBrief}
+    class="aspect-square w-full rounded-lg"
+  />
+</figure>
+
+<style>
+  .letter-snapshot {
+    rotate: 4deg;
+  }
+</style>

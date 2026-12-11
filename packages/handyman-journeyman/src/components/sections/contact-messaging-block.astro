@@ -1,0 +1,37 @@
+---
+/**
+ * A button for each way to message the business (text and messaging apps),
+ * leaving out the phone and email. Renders nothing without any of them.
+ */
+import type { ContactChannel } from "@sycamore-lab/astro-business-schemas/server";
+import { listContactLinks } from "@sycamore-lab/astro-business-schemas/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { ContactLinks } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const shownApart: ContactChannel[] = ["call", "email"];
+const hasMessaging = listContactLinks(contact).some(
+  (link) => !shownApart.includes(link.channel),
+);
+---
+
+{hasMessaging && (
+  <div class="py-5">
+    <h2 class="field-label">{text.contact.message}</h2>
+    <ContactLinks exclude={shownApart} small class="mt-3" />
+  </div>
+)}

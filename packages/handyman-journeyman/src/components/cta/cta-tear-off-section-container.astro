@@ -1,0 +1,32 @@
+---
+/**
+ * CtaTearOffSection's frame: a flyer pinned to a corkboard with the headline
+ * and intro, then `actions` centred under them and `bottom` along its lower
+ * edge. Fill it with the parts CtaTearOffSection uses (FlyerPhoneLink,
+ * ContactLinks, TearOffTabsLink) to build a call to action that leaves some of
+ * them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.cta.tearOff.title, intro = text.cta.tearOff.intro } =
+  Astro.props;
+---
+
+<section class="border-y-2 border-base-content bg-base-200 section">
+  <div class="wrap">
+    <div class="mx-auto max-w-3xl rotate-[-0.4deg] border border-base-content/30 bg-base-100 shadow-[4px_6px_0_0_color-mix(in_oklab,var(--color-base-content)_18%,transparent)]">
+      <div class="px-6 pt-10 pb-8 text-center sm:px-12">
+        <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+        <p class="mx-auto mt-4 max-w-lg text-lg text-base-content/80">
+          {intro}
+        </p>
+        <slot name="actions" />
+      </div>
+      <slot name="bottom" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+/**
+ * ContactSection's frame: `form` beside `aside` from lg up when it renders
+ * anything (the aside stands alone otherwise), the aside's blocks divided by
+ * rules. Fill it with the parts ContactSection uses (RequestFormCard,
+ * ContactReachBlock, ContactHoursBlock, ContactShopBlock, ContactMapBlock) to
+ * build a section that leaves some of them out.
+ */
+const form = Astro.slots.has("form") ? await Astro.slots.render("form") : "";
+const hasForm = form.trim() !== "";
+const columns = hasForm ? "lg:grid-cols-[1.4fr_1fr]" : "";
+---
+
+<div class:list={["wrap grid gap-12 py-14", columns]}>
+  {hasForm && <Fragment set:html={form} />}
+  <aside class="divide-y divide-base-content/20">
+    <slot name="aside" />
+  </aside>
+</div>

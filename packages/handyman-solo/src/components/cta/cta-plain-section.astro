@@ -5,56 +5,30 @@
  * contact sets. Without contact.phone the number goes and every channel is a
  * button. For pages that are already busy, or a theme with louder
  * headlines.
+ * Built from CtaPlainSectionContainer and parts a site can recompose.
  */
 import type { ContactChannel } from "@sycamore-lab/astro-business-schemas/server";
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
+import { collectionIds, singletonEntryIds } from "../../content/server";
 import { AvailabilityNote, ContactLinks } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
+import CtaPlainSectionContainer from "./cta-plain-section-container.astro";
+import PhoneNumberBlock from "./phone-number-block.astro";
 
 type Props = CtaComponentProps;
-const locale = Astro.currentLocale!;
 const {
   data: { contact },
 } = await getLocalizedEntry(
-  locale,
+  Astro.currentLocale!,
   collectionIds.company,
   singletonEntryIds.company,
 );
-const text = await getText(locale);
-const { title = text.cta.plain.title, intro = text.cta.plain.intro } =
-  Astro.props;
-const hasText = Boolean(contact.sms);
-const phoneHref = contact.sms ?? contact.phoneHref;
-const phoneLabel = hasText ? text.textPhone : text.callPhone;
-const reachLine = hasText ? text.cta.plain.textOrCall : text.cta.plain.call;
 const buttonsExclude: ContactChannel[] = contact.phone ? ["text", "call"] : [];
 ---
 
-<section class="section">
-  <div class="wrap">
-    <div class="border-t border-base-content/20 pt-14">
-      <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-      <p class="mt-4 text-lg text-base-content/75">{intro}</p>
-      {contact.phone && (
-        <>
-          <p class="mt-10 text-base-content/70">{reachLine}</p>
-          <a
-            href={phoneHref}
-            aria-label={phoneLabel}
-            class="mt-1 inline-block font-display text-5xl tabular-nums underline decoration-accent decoration-4 underline-offset-[0.18em] sm:text-7xl"
-          >
-            {contact.phone}
-          </a>
-        </>
-      )}
-      <ContactLinks class="mt-8" exclude={buttonsExclude} />
-      <AvailabilityNote class="mt-10" />
-    </div>
-  </div>
-</section>
+<CtaPlainSectionContainer {...Astro.props}>
+  <PhoneNumberBlock slot="body" />
+  <ContactLinks slot="actions" class="mt-8" exclude={buttonsExclude} />
+  <AvailabilityNote slot="bottom" class="mt-10" />
+</CtaPlainSectionContainer>

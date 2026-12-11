@@ -1,0 +1,27 @@
+---
+/**
+ * The owner's portrait in an arch, from `image` or owner.portrait in
+ * company.yaml. Renders nothing without an owner.
+ */
+import { getOwner, getText } from "../../content/server";
+import { Photo } from "../ui";
+
+interface Props {
+  /** The owner's portrait; defaults to owner.portrait in company.yaml. */
+  image?: string;
+}
+const locale = Astro.currentLocale!;
+const owner = await getOwner(locale);
+const text = await getText(locale);
+const { image = owner?.portrait } = Astro.props;
+---
+
+{owner && (
+  <Photo
+    priority
+    src={image}
+    alt={text.hero.photoAlt}
+    brief={text.hero.photoBrief}
+    class="aspect-4/5 w-44 arch sm:w-56 md:w-full"
+  />
+)}

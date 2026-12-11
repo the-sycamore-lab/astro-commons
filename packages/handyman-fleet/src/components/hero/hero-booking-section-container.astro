@@ -1,0 +1,40 @@
+---
+/**
+ * HeroBookingSection's frame: the title over `body`, then `actions` in a row
+ * when they render anything, and `end` beside them from lg up when it renders
+ * anything (the left column stands alone otherwise). Takes the same title,
+ * with the same default. Fill it with the parts HeroBookingSection uses
+ * (DescriptionNote, GuaranteePointsList, CallButton, RatingLine,
+ * BookingConsoleCard) to build a hero that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.hero.booking.title } = Astro.props;
+const actions = Astro.slots.has("actions")
+  ? await Astro.slots.render("actions")
+  : "";
+const hasActions = actions.trim() !== "";
+const end = Astro.slots.has("end") ? await Astro.slots.render("end") : "";
+const hasEnd = end.trim() !== "";
+const columns = hasEnd && "lg:grid-cols-[1.05fr_1fr]";
+---
+
+<section class="border-b border-base-300 bg-base-200">
+  <div class:list={["wrap grid gap-10 py-10 lg:gap-14 lg:py-16", columns]}>
+    <div class="flex flex-col justify-center">
+      <h1 class="font-display text-[clamp(2.75rem,7vw,5.25rem)]">{title}</h1>
+      <slot name="body" />
+      {hasActions && (
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-10">
+          <Fragment set:html={actions} />
+        </div>
+      )}
+    </div>
+    {hasEnd && <Fragment set:html={end} />}
+  </div>
+</section>

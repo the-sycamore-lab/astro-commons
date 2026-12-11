@@ -1,0 +1,14 @@
+---
+/**
+ * LineFooter's frame: one row over a hairline, `start` on the left and `end`
+ * on the right. Fill it with the parts LineFooter uses (Logo,
+ * FooterDetailsList) to build a footer that leaves one of them out.
+ */
+---
+
+<footer class="mt-16 border-t border-base-300">
+  <div class="wrap-wide flex flex-col gap-4 py-10 text-sm md:flex-row md:items-center md:justify-between">
+    <slot name="start" />
+    <slot name="end" />
+  </div>
+</footer>

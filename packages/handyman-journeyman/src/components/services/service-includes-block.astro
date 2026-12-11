@@ -1,0 +1,38 @@
+---
+/**
+ * What the job includes, as a checked list. Renders nothing when the service
+ * has no `includes`.
+ */
+import type { CollectionEntry } from "astro:content";
+
+import { collectionIds, getText } from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { includes } = service.data;
+const hasIncludes = includes.length > 0;
+---
+
+{hasIncludes && (
+  <section class="mb-10 border-l-4 border-primary pl-5">
+    <h2 class="font-display text-2xl">{text.services.detail.includes}</h2>
+    <ul class="mt-4 space-y-2">
+      {includes.map((item) => (
+        <li class="flex gap-3">
+          <span
+            class="mt-1 grid size-5 shrink-0 place-items-center border-2 border-base-content text-primary"
+            aria-hidden="true"
+          >
+            <Icon name="check" size={14} />
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

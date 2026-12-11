@@ -4,226 +4,26 @@
  * with the family's first names (from team.yaml), then services, areas and
  * how to reach the family (the phone and email contact sets), under a wavy
  * edge. A column with nothing to list goes. The default.
+ * Built from LetterFooterContainer and parts a site can recompose.
  */
-import {
-  destructureLocalizedId,
-  getLocalizedCollection,
-  getLocalizedEntry,
-} from "@sycamore-lab/astro-i18n/server";
-import { getRelativeLocaleUrl } from "astro:i18n";
-
-import {
-  collectionIds,
-  getCompanyAddressLines,
-  getFamilyNames,
-  getText,
-  listServices,
-  singletonEntryIds,
-} from "../../content/server";
-import { Icon, Logo } from "../ui";
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const addressLines = await getCompanyAddressLines(locale);
-const familyNames = await getFamilyNames(locale);
-const text = await getText(locale);
-
-const services = (await listServices({}, locale)).map((service) => ({
-  href: getRelativeLocaleUrl(
-    locale,
-    `/services/${destructureLocalizedId(service.id).id}`,
-  ),
-  title: service.data.title,
-}));
-const areas = (await getLocalizedCollection(locale, collectionIds.areas))
-  .slice(0, 8)
-  .map((area) => ({
-    href: getRelativeLocaleUrl(
-      locale,
-      `/service-areas/${destructureLocalizedId(area.id).id}`,
-    ),
-    name: area.data.name,
-  }));
-const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
-const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
-const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
-const credentials = [
-  company.credentials?.license,
-  company.credentials?.insured,
-].filter(Boolean);
-const hours = company.hours ?? [];
-const hasCredentials = credentials.length > 0;
-const hasSocials = socials.length > 0;
-const hasAddress = addressLines.length > 0;
-const hasHours = hours.length > 0;
-const hasServices = services.length > 0;
-const hasAreas = areas.length > 0;
-const hasFindUs = hasAddress || hasHours;
-const { phone, phoneHref, email } = company.contact;
-const emailHref = email && `mailto:${email}`;
-const hasReach = Boolean(phone || email);
-const year = new Date().getFullYear();
-const legalName = company.legalName ?? company.name;
+import CopyrightLine from "./copyright-line.astro";
+import FooterAreasColumn from "./footer-areas-column.astro";
+import FooterCompanyColumn from "./footer-company-column.astro";
+import FooterFindUsColumn from "./footer-find-us-column.astro";
+import FooterLegalList from "./footer-legal-list.astro";
+import FooterReachBlock from "./footer-reach-block.astro";
+import FooterServicesColumn from "./footer-services-column.astro";
+import FooterThanksNote from "./footer-thanks-note.astro";
+import LetterFooterContainer from "./letter-footer-container.astro";
 ---
 
-<footer class="mt-8 bg-neutral pb-20 text-neutral-content band-top sm:pb-0">
-  <div class="wrap pt-20 pb-12">
-    <div class="grid gap-10 border-b border-dashed border-neutral-content/25 pb-12 lg:grid-cols-[1.3fr_1fr]">
-      <div>
-        <p class="font-display text-4xl sm:text-5xl">{text.footer.thanks}</p>
-        {familyNames && (
-          <p class="mt-4 font-hand text-2xl text-accent sm:text-3xl">
-            {familyNames}
-          </p>
-        )}
-      </div>
-      {hasReach && (
-        <div class="lg:text-right">
-          {phone && (
-            <a
-              href={phoneHref}
-              class="font-display text-4xl hover:text-accent sm:text-5xl"
-            >
-              {phone}
-            </a>
-          )}
-          {emailHref && (
-            <p class="mt-2 text-neutral-content/80">
-              <a href={emailHref} class="break-all hover:underline">
-                {email}
-              </a>
-            </p>
-          )}
-        </div>
-      )}
-    </div>
-    <div class="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
-      <div>
-        <Logo inverse />
-        {company.tagline && (
-          <p class="mt-4 max-w-xs text-neutral-content/80">{company.tagline}</p>
-        )}
-        {hasCredentials && (
-          <ul class="mt-4 space-y-1 text-sm text-neutral-content/75">
-            {credentials.map((credential) => (
-              <li>{credential}</li>
-            ))}
-          </ul>
-        )}
-        {hasSocials && (
-          <ul class="mt-5 flex flex-wrap gap-2 text-sm">
-            {socials.map(([name, url]) => (
-              <li>
-                <a
-                  href={url}
-                  class="inline-block rounded-full border border-neutral-content/30 px-3 py-1 capitalize hover:border-accent hover:text-accent"
-                  rel="noopener"
-                >
-                  {name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      {hasServices && (
-        <div>
-          <h2 class="font-display text-xl">{text.nav.links.services}</h2>
-          <ul class="mt-4 space-y-2 text-neutral-content/80">
-            {services.map((service) => (
-              <li>
-                <a
-                  class="hover:text-neutral-content hover:underline"
-                  href={service.href}
-                >
-                  {service.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {hasAreas && (
-        <div>
-          <h2 class="font-display text-xl">{text.footer.aroundHere}</h2>
-          <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/80 sm:grid-cols-1">
-            {areas.map((area) => (
-              <li>
-                <a
-                  class="hover:text-neutral-content hover:underline"
-                  href={area.href}
-                >
-                  {area.name}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                class="underline decoration-wavy underline-offset-4"
-                href={areasHref}
-              >
-                {text.footer.allAreas}
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
-      {hasFindUs && (
-        <div>
-          <h2 class="font-display text-xl">{text.footer.findUs}</h2>
-          <ul class="mt-4 space-y-3 text-neutral-content/80">
-            {hasAddress && (
-              <li class="flex gap-2">
-                <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
-                <address class="not-italic">
-                  {addressLines.map((line, index) => (
-                    <>
-                      {index > 0 && <br />}
-                      {line}
-                    </>
-                  ))}
-                </address>
-              </li>
-            )}
-            {hasHours && (
-              <li class="flex gap-2">
-                <Icon name="clock" size={20} class="mt-0.5 shrink-0" />
-                <dl class="grid grid-cols-[auto_1fr] gap-x-3">
-                  {hours.map((entry) => (
-                    <>
-                      <dt>{entry.days}</dt>
-                      <dd>{entry.time}</dd>
-                    </>
-                  ))}
-                </dl>
-              </li>
-            )}
-          </ul>
-        </div>
-      )}
-    </div>
-  </div>
-  <div class="border-t border-neutral-content/15">
-    <div class="wrap flex flex-col gap-2 py-5 text-sm text-neutral-content/70 sm:flex-row sm:justify-between">
-      <p>
-        © {year} {legalName}. {text.footer.rights}
-      </p>
-      <ul class="flex gap-4">
-        <li>
-          <a href={privacyHref} class="hover:underline">
-            {text.footer.privacy}
-          </a>
-        </li>
-        <li>
-          <a href="/sitemap-index.xml" class="hover:underline">
-            {text.footer.sitemap}
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</footer>
+<LetterFooterContainer>
+  <FooterThanksNote slot="top" />
+  <FooterReachBlock slot="top" />
+  <FooterCompanyColumn slot="columns" />
+  <FooterServicesColumn slot="columns" />
+  <FooterAreasColumn slot="columns" />
+  <FooterFindUsColumn slot="columns" />
+  <CopyrightLine slot="bottom" />
+  <FooterLegalList slot="bottom" />
+</LetterFooterContainer>

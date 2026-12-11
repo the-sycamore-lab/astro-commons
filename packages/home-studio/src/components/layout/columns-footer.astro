@@ -5,136 +5,24 @@
  * and phone show when contact sets them, and the details column goes when
  * there is no address either.
  * The default.
+ * Built from ColumnsFooterContainer and parts a site can recompose.
  */
-import {
-  destructureLocalizedId,
-  getLocalizedEntry,
-} from "@sycamore-lab/astro-i18n/server";
-import { getRelativeLocaleUrl } from "astro:i18n";
-
-import {
-  collectionIds,
-  getCompanyAddressLines,
-  getText,
-  listGuides,
-  singletonEntryIds,
-} from "../../content/server";
-import { LogoMark } from "../ui";
-import { getNav } from "./nav";
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const nav = await getNav(locale);
-const addressLines = await getCompanyAddressLines(locale);
-const guides = (await listGuides({ limit: 5 }, locale)).map((guide) => ({
-  title: guide.data.title,
-  href: getRelativeLocaleUrl(
-    locale,
-    `/guides/${destructureLocalizedId(guide.id).id}`,
-  ),
-}));
-const { contact, social } = company;
-const hasGuides = guides.length > 0;
-const hasSocial = social.length > 0;
-const emailHref = contact.email && `mailto:${contact.email}`;
-const hasStudio = Boolean(
-  addressLines.length > 0 || contact.email || contact.phone,
-);
-const year = new Date().getFullYear();
-const copyright = `© ${year} ${company.legalName ?? company.name}`;
-const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
+import ColumnsFooterContainer from "./columns-footer-container.astro";
+import CopyrightLine from "./copyright-line.astro";
+import GuidesColumn from "./guides-column.astro";
+import PagesColumn from "./pages-column.astro";
+import PrivacyLink from "./privacy-link.astro";
+import SocialColumn from "./social-column.astro";
+import StatementNote from "./statement-note.astro";
+import StudioColumn from "./studio-column.astro";
 ---
 
-<footer class="mt-8 bg-neutral text-neutral-content">
-  <div class="wrap pt-20 pb-10 sm:pt-28">
-    <p class="max-w-3xl font-display text-5xl sm:text-6xl">
-      {text.footer.statement}
-    </p>
-    <div class="mt-20 grid gap-10 border-t border-neutral-content/15 pt-12 sm:grid-cols-2 lg:grid-cols-4">
-      {hasStudio && (
-        <div>
-          <h2 class="label-mono text-neutral-content/55">
-            {text.footer.studio}
-          </h2>
-          <address class="mt-4 space-y-1 not-italic">
-            {addressLines.map((line) => (
-              <p>{line}</p>
-            ))}
-            {emailHref && (
-              <p class="pt-2">
-                <a href={emailHref} class="link break-all link-hover">
-                  {contact.email}
-                </a>
-              </p>
-            )}
-            {contact.phone && (
-              <p>
-                <a href={contact.phoneHref} class="link link-hover">
-                  {contact.phone}
-                </a>
-              </p>
-            )}
-          </address>
-        </div>
-      )}
-      <nav aria-label={text.nav.footer}>
-        <h2 class="label-mono text-neutral-content/55">{text.footer.pages}</h2>
-        <ul class="mt-4 space-y-1">
-          {nav.map((item) => (
-            <li>
-              <a href={item.href} class="link link-hover">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      {hasGuides && (
-        <div>
-          <h2 class="label-mono text-neutral-content/55">
-            {text.footer.guides}
-          </h2>
-          <ul class="mt-4 space-y-1">
-            {guides.map((guide) => (
-              <li>
-                <a href={guide.href} class="link link-hover">
-                  {guide.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {hasSocial && (
-        <div>
-          <h2 class="label-mono text-neutral-content/55">
-            {text.footer.social}
-          </h2>
-          <ul class="mt-4 space-y-1">
-            {social.map((profile) => (
-              <li>
-                <a href={profile.url} rel="noopener me" class="link link-hover">
-                  {profile.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-    <div class="mt-16 flex flex-col gap-4 text-sm text-neutral-content/60 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex items-center gap-3">
-        <LogoMark class="h-5" decorative />
-        <p>{copyright}</p>
-      </div>
-      <a href={privacyHref} class="link link-hover">
-        {text.footer.privacy}
-      </a>
-    </div>
-  </div>
-</footer>
+<ColumnsFooterContainer>
+  <StatementNote slot="top" />
+  <StudioColumn slot="columns" />
+  <PagesColumn slot="columns" />
+  <GuidesColumn slot="columns" />
+  <SocialColumn slot="columns" />
+  <CopyrightLine slot="bottom" mark />
+  <PrivacyLink slot="bottom" />
+</ColumnsFooterContainer>

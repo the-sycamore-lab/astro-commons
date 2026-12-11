@@ -1,0 +1,39 @@
+---
+/**
+ * Availability (24/7 when emergency.enabled is set, same-day otherwise), the
+ * agreed-price promise and the years in business, in a row.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyYearsInBusiness,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
+const text = await getText(locale);
+const city = company.contact.address?.city;
+const years = yearsInBusiness;
+const tenure = years
+  ? city
+    ? text.yearsInCity
+    : text.yearsInBusiness
+  : undefined;
+const availability = company.emergency?.enabled
+  ? text.open247
+  : text.sameDayService;
+---
+
+<ul class="flex flex-wrap gap-x-6 gap-y-2 text-lg">
+  <li>{availability}</li>
+  <li>{text.priceAgreed}</li>
+  {tenure && <li>{tenure}</li>}
+</ul>

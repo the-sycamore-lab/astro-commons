@@ -1,0 +1,42 @@
+---
+/**
+ * A footer column for one service line (residential or commercial), listing
+ * its services. Renders nothing when the line has no services.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { ServiceLine } from "../../content/server";
+import { getText, listServices } from "../../content/server";
+
+interface Props {
+  line: ServiceLine;
+}
+const { line } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const title = text.lines[line];
+const services = (await listServices({ line }, locale)).map((service) => ({
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+  title: service.data.title,
+}));
+const hasServices = services.length > 0;
+---
+
+{hasServices && (
+  <div>
+    <h2 class="font-display text-xl">{title}</h2>
+    <ul class="mt-4 space-y-2 opacity-85">
+      {services.map((service) => (
+        <li>
+          <a class="hover:underline" href={service.href}>
+            {service.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

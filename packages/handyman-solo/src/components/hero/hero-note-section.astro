@@ -3,80 +3,34 @@
  * Hero variant: a note on a sheet of paper, signed by the owner, with a small
  * round portrait at the top and the buttons under it. For an owner who'd
  * rather introduce themselves in a few lines than with a big photo.
+ * Built from HeroNoteSectionContainer and parts a site can recompose.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
-import {
-  collectionIds,
-  getOwner,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import {
-  AvailabilityNote,
-  CallButton,
-  Photo,
-  Signature,
-  TextButton,
-} from "../ui";
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { AvailabilityNote, CallButton, TextButton } from "../ui";
 import type { HeroComponentProps } from "./hero-component-props";
+import HeroNoteSectionContainer from "./hero-note-section-container.astro";
+import HeroSignoffNote from "./hero-signoff-note.astro";
+import OwnerBylineNote from "./owner-byline-note.astro";
 
 type Props = HeroComponentProps;
-const locale = Astro.currentLocale!;
 const {
   data: { contact },
 } = await getLocalizedEntry(
-  locale,
+  Astro.currentLocale!,
   collectionIds.company,
   singletonEntryIds.company,
 );
-const owner = await getOwner(locale);
-const text = await getText(locale);
-const {
-  title = owner ? text.hero.title : text.hero.titleNoOwner,
-  intro = text.hero.intro,
-  image = owner?.portrait,
-} = Astro.props;
-const byline = owner && [owner.name, owner.role].filter(Boolean).join(", ");
+const { image } = Astro.props;
 const hasText = Boolean(contact.sms);
-const showSignoff = Boolean(owner?.signature);
 const callClass = hasText ? "btn-lg btn-ghost" : "btn-lg btn-primary";
 ---
 
-<section class="pt-6 pb-20 sm:pt-12 sm:pb-28">
-  <div class="wrap">
-    <div class="hero-note relative rounded-box border border-base-300 bg-base-200 px-6 py-9 sm:px-12 sm:py-14">
-      {owner && (
-        <div class="flex items-center gap-4">
-          <Photo
-            priority
-            src={image}
-            alt={text.hero.photoAlt}
-            class="size-16 shrink-0 rounded-full sm:size-20"
-            noCaption
-          />
-          <p class="text-base-content/75">{byline}</p>
-        </div>
-      )}
-      <h1 class="mt-8 font-display text-5xl sm:text-6xl">{title}</h1>
-      <p class="mt-6 text-xl leading-relaxed text-base-content/85">{intro}</p>
-      {showSignoff && (
-        <p class="mt-8 text-base-content/75">{text.hero.signoff}</p>
-      )}
-      <Signature class="mt-1 text-5xl" />
-    </div>
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <TextButton class="btn-lg btn-primary" />
-      <CallButton class={callClass} />
-    </div>
-    <AvailabilityNote class="mt-8 text-lg" />
-  </div>
-</section>
-
-<style>
-  @media (width >= 48rem) {
-    .hero-note {
-      rotate: -0.6deg;
-    }
-  }
-</style>
+<HeroNoteSectionContainer {...Astro.props}>
+  <OwnerBylineNote slot="top" image={image} />
+  <HeroSignoffNote slot="signoff" />
+  <TextButton slot="actions" class="btn-lg btn-primary" />
+  <CallButton slot="actions" class={callClass} />
+  <AvailabilityNote slot="bottom" class="mt-8 text-lg" />
+</HeroNoteSectionContainer>

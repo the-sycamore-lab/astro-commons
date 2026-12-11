@@ -1,0 +1,17 @@
+---
+/** The service's write-up (its Markdown body). */
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const { Content } = await render(service);
+---
+
+<div class="prose-trade text-lg">
+  <Content />
+</div>

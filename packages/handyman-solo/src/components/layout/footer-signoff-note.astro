@@ -1,0 +1,13 @@
+---
+/** A short sign-off and its line of text, over the owner's signature (when owner.signature is set). */
+import { getText } from "../../content/server";
+import { Signature } from "../ui";
+
+const text = await getText(Astro.currentLocale);
+---
+
+<div class="max-w-xl">
+  <p class="font-display text-3xl sm:text-4xl">{text.footer.signoff}</p>
+  <p class="mt-3 text-lg text-base-content/75">{text.footer.signoffBody}</p>
+  <Signature class="mt-4 text-5xl" />
+</div>

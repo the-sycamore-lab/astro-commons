@@ -1,0 +1,19 @@
+---
+/**
+ * AppointmentSection's frame: `start` in the narrow column and `end` in the
+ * wide one beside it from lg up. Fill it with the parts AppointmentSection
+ * uses (CallDurationLine, CallStepsList, SchedulerBlock) to build a /book
+ * page that leaves some of them out.
+ */
+---
+
+<section class="wrap pb-24">
+  <div class="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20">
+    <div>
+      <slot name="start" />
+    </div>
+    <div>
+      <slot name="end" />
+    </div>
+  </div>
+</section>

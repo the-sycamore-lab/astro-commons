@@ -1,0 +1,20 @@
+---
+/**
+ * ContactSection's frame, in one column: `top`, then `details` in two
+ * columns, then `bottom`. Fill it with the parts ContactSection uses
+ * (AvailabilityNote, ContactMethodsList, HoursBlock, BaseAddressBlock,
+ * MapBlock, QuoteFormCard) to build a contact page that leaves some of them
+ * out.
+ */
+const hasDetails = Astro.slots.has("details");
+---
+
+<div class="wrap pb-20">
+  <slot name="top" />
+  {hasDetails && (
+    <div class="mt-14 grid gap-10 sm:grid-cols-2">
+      <slot name="details" />
+    </div>
+  )}
+  <slot name="bottom" />
+</div>

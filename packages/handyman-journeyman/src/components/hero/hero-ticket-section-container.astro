@@ -1,0 +1,49 @@
+---
+/**
+ * HeroTicketSection's frame: grid paper with the headline and intro, then
+ * `rates`, `actions` and a `bottom` pinned to the foot of the column, beside
+ * `end` (the job ticket). The actions row shows only when `actions` renders
+ * something, and the second column only when `end` does. Fill it with the
+ * parts HeroTicketSection uses (RateStripList, CallButton, TicketLink, Stamp,
+ * RatingLine, TicketForm) to build a hero that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import { hasVisibleMarkup } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.hero.ticket.title, intro = text.hero.ticket.intro } =
+  Astro.props;
+const actions = await Astro.slots.render("actions");
+const hasActions = hasVisibleMarkup(actions);
+const hasBottom = Astro.slots.has("bottom");
+const end = await Astro.slots.render("end");
+const hasEnd = hasVisibleMarkup(end);
+const columnsClass =
+  hasEnd && "lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16";
+---
+
+<section class="border-b-2 border-base-content grid-paper">
+  <div class:list={["wrap grid gap-12 py-12 lg:py-20", columnsClass]}>
+    <div class="flex flex-col">
+      <h1 class="max-w-[16ch] font-display text-5xl sm:text-6xl lg:text-7xl">
+        {title}
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-base-content/80">{intro}</p>
+      <slot name="rates" />
+      {hasActions && (
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Fragment set:html={actions} />
+        </div>
+      )}
+      {hasBottom && (
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6 lg:mt-auto lg:pt-12">
+          <slot name="bottom" />
+        </div>
+      )}
+    </div>
+    <Fragment set:html={end} />
+  </div>
+</section>

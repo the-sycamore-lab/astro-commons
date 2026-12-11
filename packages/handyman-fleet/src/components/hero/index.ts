@@ -1,3 +1,11 @@
+export { default as BookingConsoleCard } from "./booking-console-card.astro";
+export { default as DescriptionNote } from "./description-note.astro";
+export { default as DispatchFiguresList } from "./dispatch-figures-list.astro";
+export { default as GuaranteePointsList } from "./guarantee-points-list.astro";
 export { default as HeroBoardSection } from "./hero-board-section.astro";
+export { default as HeroBoardSectionContainer } from "./hero-board-section-container.astro";
 export { default as HeroBookingSection } from "./hero-booking-section.astro";
+export { default as HeroBookingSectionContainer } from "./hero-booking-section-container.astro";
 export * from "./hero-component-props";
+export { default as RatingLine } from "./rating-line.astro";
+export { default as ServiceLineLinksBlock } from "./service-line-links-block.astro";

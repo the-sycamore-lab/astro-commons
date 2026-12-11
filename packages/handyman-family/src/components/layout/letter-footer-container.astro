@@ -1,0 +1,31 @@
+---
+/**
+ * LetterFooter's frame, under a wavy edge: `top` over a dashed rule, a grid
+ * of `columns`, then a ruled `bottom` row. Fill it with the parts LetterFooter
+ * uses (FooterThanksNote, FooterReachBlock, FooterCompanyColumn,
+ * FooterServicesColumn, FooterAreasColumn, FooterFindUsColumn, CopyrightLine,
+ * FooterLegalList) to build a footer that leaves some of them out.
+ */
+const hasTop = Astro.slots.has("top");
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="mt-8 bg-neutral pb-20 text-neutral-content band-top sm:pb-0">
+  <div class="wrap pt-20 pb-12">
+    {hasTop && (
+      <div class="grid gap-10 border-b border-dashed border-neutral-content/25 pb-12 lg:grid-cols-[1.3fr_1fr]">
+        <slot name="top" />
+      </div>
+    )}
+    <div class="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+      <slot name="columns" />
+    </div>
+  </div>
+  {hasBottom && (
+    <div class="border-t border-neutral-content/15">
+      <div class="wrap flex flex-col gap-2 py-5 text-sm text-neutral-content/70 sm:flex-row sm:justify-between">
+        <slot name="bottom" />
+      </div>
+    </div>
+  )}
+</footer>

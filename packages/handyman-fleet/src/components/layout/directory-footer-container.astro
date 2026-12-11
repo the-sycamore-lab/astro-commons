@@ -1,0 +1,33 @@
+---
+/**
+ * DirectoryFooter's frame: a dark footer with `columns` in a grid (a wide
+ * first column, then up to four), `credentials` in a band under them when it
+ * renders anything, and `bottom` in a ruled legal row. Fill it with the parts
+ * DirectoryFooter uses (FooterBrandColumn, FooterServiceLineColumn,
+ * FooterAreasColumn, FooterOfficeColumn, FooterCredentialsList, CopyrightLine,
+ * LegalLinkList) to build a footer that leaves some of them out.
+ */
+const credentials = Astro.slots.has("credentials")
+  ? await Astro.slots.render("credentials")
+  : "";
+const hasCredentials = credentials.trim() !== "";
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer data-theme="dark" class="bg-neutral text-neutral-content">
+  <div class="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(4,1fr)]">
+    <slot name="columns" />
+  </div>
+  {hasCredentials && (
+    <div class="wrap pb-8">
+      <Fragment set:html={credentials} />
+    </div>
+  )}
+  {hasBottom && (
+    <div class="border-t border-base-300">
+      <div class="wrap flex flex-col gap-2 py-5 text-sm opacity-75 sm:flex-row sm:justify-between">
+        <slot name="bottom" />
+      </div>
+    </div>
+  )}
+</footer>

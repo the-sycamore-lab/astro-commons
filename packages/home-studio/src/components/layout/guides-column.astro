@@ -1,0 +1,33 @@
+---
+/** Footer column with the five latest guides. Renders nothing without guides. */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listGuides } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const guides = (await listGuides({ limit: 5 }, locale)).map((guide) => ({
+  title: guide.data.title,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/guides/${destructureLocalizedId(guide.id).id}`,
+  ),
+}));
+const hasGuides = guides.length > 0;
+---
+
+{hasGuides && (
+  <div>
+    <h2 class="label-mono text-neutral-content/55">{text.footer.guides}</h2>
+    <ul class="mt-4 space-y-1">
+      {guides.map((guide) => (
+        <li>
+          <a href={guide.href} class="link link-hover">
+            {guide.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

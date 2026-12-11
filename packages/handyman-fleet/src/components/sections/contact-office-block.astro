@@ -1,0 +1,23 @@
+---
+/** A contact board cell with the office address. Renders nothing without an address in company.yaml. */
+import { getCompanyAddressLines, getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const hasAddress = addressLines.length > 0;
+---
+
+{hasAddress && (
+  <div class="p-5 sm:p-6">
+    <h2 class="font-label text-base-content/75">{text.contact.office}</h2>
+    <address class="mt-2 text-lg not-italic">
+      {addressLines.map((line, index) => (
+        <>
+          {index > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </address>
+  </div>
+)}

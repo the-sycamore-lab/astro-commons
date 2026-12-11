@@ -1,0 +1,40 @@
+---
+/**
+ * The phone number set large, to text (when contact.sms is set) or call, with
+ * a line saying which. Renders nothing without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const hasText = Boolean(contact.sms);
+const phoneHref = contact.sms ?? contact.phoneHref;
+const phoneLabel = hasText ? text.textPhone : text.callPhone;
+const reachLine = hasText ? text.cta.plain.textOrCall : text.cta.plain.call;
+---
+
+{contact.phone && (
+  <>
+    <p class="mt-10 text-base-content/70">{reachLine}</p>
+    <a
+      href={phoneHref}
+      aria-label={phoneLabel}
+      class="mt-1 inline-block font-display text-5xl tabular-nums underline decoration-accent decoration-4 underline-offset-[0.18em] sm:text-7xl"
+    >
+      {contact.phone}
+    </a>
+  </>
+)}

@@ -1,0 +1,27 @@
+---
+/**
+ * The phone number in large, underlined type, as on a flyer. Renders nothing
+ * without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+{contact.phone && (
+  <a
+    href={contact.phoneHref}
+    class="mt-6 inline-block font-mono text-3xl font-semibold text-primary underline decoration-2 underline-offset-8 sm:text-4xl"
+  >
+    {contact.phone}
+  </a>
+)}
