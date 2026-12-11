@@ -1,6 +1,6 @@
 {
   "name": "@sycamore-lab/astro-handyman-solo",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Astro sections, layouts and content schemas for one-person trade businesses, written in the first person.",
   "repository": {
     "type": "git",

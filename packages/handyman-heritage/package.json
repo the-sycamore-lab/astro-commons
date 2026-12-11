@@ -1,6 +1,6 @@
 {
   "name": "@sycamore-lab/astro-handyman-heritage",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Astro sections, layouts and content schemas for long-established family firms, designed as sign-painter craft.",
   "repository": {
     "type": "git",
