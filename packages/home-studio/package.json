@@ -1,6 +1,6 @@
 {
   "name": "@sycamore-lab/astro-home-studio",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Astro sections, layouts and content schemas for the sites of service studios: web agencies, marketing and business consultancies.",
   "repository": {
     "type": "git",
