@@ -5,6 +5,11 @@
  * with this service chosen), then the other services.
  */
 import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import {
+  getBusinessId,
+  getServiceJsonLd,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -39,6 +44,13 @@ const related = (await listServices({}, locale))
     ),
   }));
 const hasRelated = related.length > 0;
+const absoluteBase = Astro.site ?? Astro.url;
+const serviceJsonLd = getServiceJsonLd({
+  name: details.title,
+  description: details.summary,
+  url: new URL(Astro.url.pathname, absoluteBase).href,
+  businessId: getBusinessId(Astro.site),
+});
 ---
 
 <div class="wrap pb-8">
@@ -107,3 +119,4 @@ const hasRelated = related.length > 0;
     </section>
   )}
 </div>
+<JsonLd data={serviceJsonLd} />

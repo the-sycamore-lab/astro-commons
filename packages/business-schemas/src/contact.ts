@@ -28,6 +28,8 @@ export const contactSchema = z.object({
   /** Any other platform the business answers messages on. */
   messaging: z.array(messagingChannelSchema).default([]),
   address: addressSchema.optional(),
+  /** Where the business is on the map, in decimal degrees, e.g. { latitude: 39.9412, longitude: -83.0458 }. Search engines read it from the structured data. */
+  geo: z.object({ latitude: z.number(), longitude: z.number() }).optional(),
   mapEmbed: z.string().optional(),
 });
 

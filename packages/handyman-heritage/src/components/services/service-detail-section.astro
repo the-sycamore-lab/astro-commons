@@ -10,6 +10,11 @@ import {
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
+import {
+  getBusinessId,
+  getServiceJsonLd,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
 import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
@@ -18,6 +23,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import {
   collectionIds,
   getText,
+  listAreaNames,
   singletonEntryIds,
 } from "../../content/server";
 import { QuoteForm } from "../forms";
@@ -55,6 +61,15 @@ const showEmergency = details.emergency && company.emergency?.enabled;
 const hasForm = Boolean(getFormAction(company.contact.email));
 const showCard = hasForm || Boolean(details.priceFrom) || showEmergency;
 const columns = showCard ? "lg:grid-cols-[1.5fr_1fr]" : "";
+const absoluteBase = Astro.site ?? Astro.url;
+const serviceJsonLd = getServiceJsonLd({
+  name: details.title,
+  description: details.summary,
+  url: new URL(Astro.url.pathname, absoluteBase).href,
+  image: details.image && new URL(details.image, absoluteBase).href,
+  businessId: getBusinessId(Astro.site),
+  areaServed: await listAreaNames(locale),
+});
 ---
 
 <div class:list={["wrap grid gap-12 py-14", columns]}>
@@ -132,3 +147,4 @@ const columns = showCard ? "lg:grid-cols-[1.5fr_1fr]" : "";
     </aside>
   )}
 </div>
+<JsonLd data={serviceJsonLd} />

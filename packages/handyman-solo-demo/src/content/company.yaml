@@ -37,6 +37,10 @@ contact:
     region: AZ
     postalCode: "85719"
     country: US
+  # Decimal degrees, for search engines; right-click the spot in a maps app to copy them.
+  geo:
+    latitude: 32.237
+    longitude: -110.944
   # Replace with the client's embed URL
   mapEmbed: https://www.google.com/maps?q=Tucson,+AZ&output=embed
 

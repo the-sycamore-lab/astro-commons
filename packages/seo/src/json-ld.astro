@@ -1,0 +1,12 @@
+---
+/** One block of structured data, e.g. from `getBusinessJsonLd`. */
+import type { JsonLd } from "./structured-data";
+import { serializeJsonLd } from "./structured-data";
+
+interface Props {
+  data: JsonLd;
+}
+const json = serializeJsonLd(Astro.props.data);
+---
+
+<script type="application/ld+json" set:html={json} />

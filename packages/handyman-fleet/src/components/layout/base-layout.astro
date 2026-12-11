@@ -16,13 +16,22 @@ import {
 import {
   getLocalizedEntry,
   HreflangLinks,
+  removeLocaleFromPath,
 } from "@sycamore-lab/astro-i18n/server";
-import { RobotsMeta, SitemapLink } from "@sycamore-lab/astro-seo/server";
+import {
+  getBusinessId,
+  getBusinessJsonLd,
+  getWebSiteJsonLd,
+  JsonLd,
+  RobotsMeta,
+  SitemapLink,
+} from "@sycamore-lab/astro-seo/server";
 import { Font } from "astro:assets";
 
 import {
   collectionIds,
   getText,
+  listAreaNames,
   singletonEntryIds,
 } from "../../content/server";
 
@@ -65,34 +74,35 @@ const logoUrl =
 const address = company.contact.address;
 const leadRating = company.ratings[0];
 
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": company.businessType,
+const businessId = getBusinessId(Astro.site);
+const business = getBusinessJsonLd({
+  id: businessId,
+  type: company.businessType,
   name: company.legalName ?? company.name,
+  description: company.description,
   url: Astro.site?.toString(),
   image: businessImageUrl,
   logo: logoUrl,
   telephone: company.contact.phone,
   email: company.contact.email,
-  foundingDate: company.founded ? String(company.founded) : undefined,
-  address: address && {
-    "@type": "PostalAddress",
-    streetAddress: address.street,
-    addressLocality: address.city,
-    addressRegion: address.region,
-    postalCode: address.postalCode,
-    addressCountry: address.country,
-  },
-  aggregateRating: leadRating?.count
-    ? {
-        "@type": "AggregateRating",
-        ratingValue: leadRating.score,
-        reviewCount: leadRating.count,
-      }
-    : undefined,
+  founded: company.founded,
+  address,
+  geo: company.contact.geo,
+  areaServed: await listAreaNames(locale),
+  rating: leadRating,
   openingHours: company.emergency?.enabled ? "Mo-Su 00:00-23:59" : undefined,
   sameAs: Object.values(company.social ?? {}).filter(Boolean),
-};
+});
+const isHome = removeLocaleFromPath(Astro.url.pathname) === "/";
+const website = isHome
+  ? getWebSiteJsonLd({
+      name: company.name,
+      description: company.description,
+      url: canonical.href,
+      locale,
+      businessId,
+    })
+  : undefined;
 ---
 
 <!doctype html>
@@ -120,10 +130,8 @@ const localBusiness = {
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-brand" preload />
     <Font cssVariable="--font-condensed" preload />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(localBusiness)}
-    />
+    <JsonLd data={business} />
+    {website && <JsonLd data={website} />}
     <slot name="head" />
   </head>
   <body class="min-h-screen">

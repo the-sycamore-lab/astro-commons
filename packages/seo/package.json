@@ -1,7 +1,7 @@
 {
   "name": "@sycamore-lab/astro-seo",
   "version": "0.1.0",
-  "description": "robots.txt, a sitemap link and one switch that keeps an Astro site out of search results.",
+  "description": "Structured data, robots.txt, a sitemap link and one switch that keeps an Astro site out of search results.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",
@@ -30,6 +30,7 @@
   "devDependencies": {
     "@sycamore-lab/eslint-config": "^0.1.1",
     "@sycamore-lab/eslint-config-astro": "^0.1.0",
-    "eslint": "^10.12.0"
+    "eslint": "^10.12.0",
+    "vitest": "^5.1.0"
   }
 }

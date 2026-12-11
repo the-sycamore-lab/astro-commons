@@ -34,6 +34,10 @@ contact:
     region: OH
     postalCode: "43223"
     country: US
+  # Decimal degrees, for search engines; right-click the spot in a maps app to copy them.
+  geo:
+    latitude: 39.937
+    longitude: -83.034
   # Replace with the client's embed URL
   mapEmbed: https://www.google.com/maps?q=Columbus,+OH&output=embed
 

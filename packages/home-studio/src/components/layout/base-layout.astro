@@ -16,8 +16,16 @@ import {
 import {
   getLocalizedEntry,
   HreflangLinks,
+  removeLocaleFromPath,
 } from "@sycamore-lab/astro-i18n/server";
-import { RobotsMeta, SitemapLink } from "@sycamore-lab/astro-seo/server";
+import {
+  getBusinessId,
+  getBusinessJsonLd,
+  getWebSiteJsonLd,
+  JsonLd,
+  RobotsMeta,
+  SitemapLink,
+} from "@sycamore-lab/astro-seo/server";
 import { Font } from "astro:assets";
 
 import {
@@ -64,32 +72,33 @@ const address = company.contact.address;
 const logoUrl = company.logo.svg && new URL(company.logo.svg, Astro.site).href;
 const leadRating = company.ratings[0];
 
-const organization = {
-  "@context": "https://schema.org",
-  "@type": company.businessType,
+const businessId = getBusinessId(Astro.site);
+const business = getBusinessJsonLd({
+  id: businessId,
+  type: company.businessType,
   name: company.legalName ?? company.name,
+  description: company.description,
   url: Astro.site?.toString(),
   image: businessImageUrl,
   logo: logoUrl,
   telephone: company.contact.phone,
   email: company.contact.email,
-  foundingDate: company.founded ? String(company.founded) : undefined,
-  address: address && {
-    "@type": "PostalAddress",
-    streetAddress: address.street,
-    addressLocality: address.city,
-    addressRegion: address.region,
-    postalCode: address.postalCode,
-    addressCountry: address.country,
-  },
-  aggregateRating: leadRating && {
-    "@type": "AggregateRating",
-    ratingValue: leadRating.score,
-    bestRating: 5,
-    reviewCount: leadRating.count,
-  },
+  founded: company.founded,
+  address,
+  geo: company.contact.geo,
+  rating: leadRating,
   sameAs: company.social.map((profile) => profile.url),
-};
+});
+const isHome = removeLocaleFromPath(Astro.url.pathname) === "/";
+const website = isHome
+  ? getWebSiteJsonLd({
+      name: company.name,
+      description: company.description,
+      url: canonical.href,
+      locale,
+      businessId,
+    })
+  : undefined;
 ---
 
 <!doctype html>
@@ -118,10 +127,8 @@ const organization = {
     <Font cssVariable="--font-brand" preload />
     <Font cssVariable="--font-brand-mono" />
     <Font cssVariable="--font-brand-serif" />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(organization)}
-    />
+    <JsonLd data={business} />
+    {website && <JsonLd data={website} />}
     <slot name="head" />
   </head>
   <body class="min-h-screen">
