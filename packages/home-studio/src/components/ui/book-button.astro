@@ -1,8 +1,8 @@
 ---
-/** Leads to /book, where visitors schedule a call. */
+/** Leads to /book, where visitors schedule a call. Renders nothing while /book has no way to arrange one. */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getText } from "../../content/server";
+import { getText, hasPageContent } from "../../content/server";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -13,10 +13,13 @@ const { class: className = "btn-outline", label } = Astro.props;
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
 const href = getRelativeLocaleUrl(locale, "/book");
+const hasBookPage = await hasPageContent("/book", locale);
 const buttonText = label ?? text.bookCall;
 ---
 
-<a href={href} class:list={["btn", className]}>
-  <Icon name="calendar" size={18} />
-  <span>{buttonText}</span>
-</a>
+{hasBookPage && (
+  <a href={href} class:list={["btn", className]}>
+    <Icon name="calendar" size={18} />
+    <span>{buttonText}</span>
+  </a>
+)}

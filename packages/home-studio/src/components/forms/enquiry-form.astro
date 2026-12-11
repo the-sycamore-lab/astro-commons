@@ -1,8 +1,8 @@
 ---
 /**
- * Project enquiry: name, email, business, current site, the service, budget
- * and timeline (each only when company.yaml lists choices for it) and a
- * message. The service is preselected from `?service=<id>` in the URL.
+ * Project enquiry: name, email, business, current site, the service (when
+ * there are services), budget and timeline (each only when company.yaml lists
+ * choices for it) and a message. The service is preselected from `?service=<id>` in the URL.
  * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails
  * the enquiry and redirects to the client's /thanks page. Falls back to a mailto
  * to contact.email, and renders nothing when there is neither.
@@ -44,6 +44,7 @@ const services = (await listServices({}, locale)).map((service) => ({
   id: destructureLocalizedId(service.id).id,
   title: service.data.title,
 }));
+const hasServices = services.length > 0;
 const { budgets, timelines } = company.enquiry;
 const hasBudgets = budgets.length > 0;
 const hasTimelines = timelines.length > 0;
@@ -106,16 +107,18 @@ const thanksUrl =
         placeholder={text.form.website}
       />
     </label>
-    <label class="floating-label sm:col-span-2">
-      <span>{text.form.service}</span>
-      <select class="select w-full select-lg" name="service" required>
-        <option value="" disabled selected></option>
-        {services.map((service) => (
-          <option value={service.id}>{service.title}</option>
-        ))}
-        <option value="not-sure">{text.form.notSure}</option>
-      </select>
-    </label>
+    {hasServices && (
+      <label class="floating-label sm:col-span-2">
+        <span>{text.form.service}</span>
+        <select class="select w-full select-lg" name="service" required>
+          <option value="" disabled selected></option>
+          {services.map((service) => (
+            <option value={service.id}>{service.title}</option>
+          ))}
+          <option value="not-sure">{text.form.notSure}</option>
+        </select>
+      </label>
+    )}
     {hasBudgets && (
       <label class="floating-label">
         <span>{text.form.budget}</span>

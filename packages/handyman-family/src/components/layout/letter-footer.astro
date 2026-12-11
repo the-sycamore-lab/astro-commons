@@ -3,7 +3,7 @@
  * Footer variant: "Letter". Ends the page like a letter: a thank-you signed
  * with the family's first names (from team.yaml), then services, areas and
  * how to reach the family (the phone and email contact sets), under a wavy
- * edge. The default.
+ * edge. A column with nothing to list goes. The default.
  */
 import {
   destructureLocalizedId,
@@ -60,7 +60,9 @@ const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;
 const hasAddress = addressLines.length > 0;
 const hasHours = hours.length > 0;
+const hasServices = services.length > 0;
 const hasAreas = areas.length > 0;
+const hasFindUs = hasAddress || hasHours;
 const { phone, phoneHref, email } = company.contact;
 const emailHref = email && `mailto:${email}`;
 const hasReach = Boolean(phone || email);
@@ -128,21 +130,23 @@ const legalName = company.legalName ?? company.name;
           </ul>
         )}
       </div>
-      <div>
-        <h2 class="font-display text-xl">{text.nav.links.services}</h2>
-        <ul class="mt-4 space-y-2 text-neutral-content/80">
-          {services.map((service) => (
-            <li>
-              <a
-                class="hover:text-neutral-content hover:underline"
-                href={service.href}
-              >
-                {service.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {hasServices && (
+        <div>
+          <h2 class="font-display text-xl">{text.nav.links.services}</h2>
+          <ul class="mt-4 space-y-2 text-neutral-content/80">
+            {services.map((service) => (
+              <li>
+                <a
+                  class="hover:text-neutral-content hover:underline"
+                  href={service.href}
+                >
+                  {service.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {hasAreas && (
         <div>
           <h2 class="font-display text-xl">{text.footer.aroundHere}</h2>
@@ -168,37 +172,39 @@ const legalName = company.legalName ?? company.name;
           </ul>
         </div>
       )}
-      <div>
-        <h2 class="font-display text-xl">{text.footer.findUs}</h2>
-        <ul class="mt-4 space-y-3 text-neutral-content/80">
-          {hasAddress && (
-            <li class="flex gap-2">
-              <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
-              <address class="not-italic">
-                {addressLines.map((line, index) => (
-                  <>
-                    {index > 0 && <br />}
-                    {line}
-                  </>
-                ))}
-              </address>
-            </li>
-          )}
-          {hasHours && (
-            <li class="flex gap-2">
-              <Icon name="clock" size={20} class="mt-0.5 shrink-0" />
-              <dl class="grid grid-cols-[auto_1fr] gap-x-3">
-                {hours.map((entry) => (
-                  <>
-                    <dt>{entry.days}</dt>
-                    <dd>{entry.time}</dd>
-                  </>
-                ))}
-              </dl>
-            </li>
-          )}
-        </ul>
-      </div>
+      {hasFindUs && (
+        <div>
+          <h2 class="font-display text-xl">{text.footer.findUs}</h2>
+          <ul class="mt-4 space-y-3 text-neutral-content/80">
+            {hasAddress && (
+              <li class="flex gap-2">
+                <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
+                <address class="not-italic">
+                  {addressLines.map((line, index) => (
+                    <>
+                      {index > 0 && <br />}
+                      {line}
+                    </>
+                  ))}
+                </address>
+              </li>
+            )}
+            {hasHours && (
+              <li class="flex gap-2">
+                <Icon name="clock" size={20} class="mt-0.5 shrink-0" />
+                <dl class="grid grid-cols-[auto_1fr] gap-x-3">
+                  {hours.map((entry) => (
+                    <>
+                      <dt>{entry.days}</dt>
+                      <dd>{entry.time}</dd>
+                    </>
+                  ))}
+                </dl>
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
     </div>
   </div>
   <div class="border-t border-neutral-content/15">

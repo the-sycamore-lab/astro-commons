@@ -2,8 +2,9 @@
 /**
  * Footer variant: a dark sign board. The seal and motto centered over three
  * ruled columns (services, areas, how to reach the shop) and a legal line.
- * The third column shows what company.yaml sets of phone, email, address and
- * hours, and goes when it sets none.
+ * The services and areas columns go when there are none. The third column
+ * shows what company.yaml sets of phone, email, address and hours, and goes
+ * when it sets none.
  */
 import {
   destructureLocalizedId,
@@ -36,6 +37,7 @@ const services = (await listServices({}, locale)).map((service) => ({
   ),
   title: service.data.title,
 }));
+const hasServices = services.length > 0;
 const areas = (await getLocalizedCollection(locale, collectionIds.areas))
   .slice(0, 8)
   .map((area) => ({
@@ -45,6 +47,7 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas))
     ),
     name: area.data.name,
   }));
+const hasAreas = areas.length > 0;
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
 const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
@@ -78,39 +81,43 @@ const copyrightName = legalName.endsWith(".") ? legalName : `${legalName}.`;
     <Ornament class="mx-auto mt-6 max-w-sm text-secondary" />
   </div>
   <div class="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3">
-    <div>
-      <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
-        {text.nav.links.services}
-      </h2>
-      <ul class="mt-4 space-y-2 text-neutral-content/85">
-        {services.map((service) => (
+    {hasServices && (
+      <div>
+        <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
+          {text.nav.links.services}
+        </h2>
+        <ul class="mt-4 space-y-2 text-neutral-content/85">
+          {services.map((service) => (
+            <li>
+              <a class="hover:underline" href={service.href}>
+                {service.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {hasAreas && (
+      <div>
+        <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
+          {text.nav.links.serviceAreas}
+        </h2>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/85">
+          {areas.map((area) => (
+            <li>
+              <a class="hover:underline" href={area.href}>
+                {area.name}
+              </a>
+            </li>
+          ))}
           <li>
-            <a class="hover:underline" href={service.href}>
-              {service.title}
+            <a class="underline" href={areasHref}>
+              {text.footer.allAreas}
             </a>
           </li>
-        ))}
-      </ul>
-    </div>
-    <div>
-      <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
-        {text.nav.links.serviceAreas}
-      </h2>
-      <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/85">
-        {areas.map((area) => (
-          <li>
-            <a class="hover:underline" href={area.href}>
-              {area.name}
-            </a>
-          </li>
-        ))}
-        <li>
-          <a class="underline" href={areasHref}>
-            {text.footer.allAreas}
-          </a>
-        </li>
-      </ul>
-    </div>
+        </ul>
+      </div>
+    )}
     {hasVisit && (
       <div>
         <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">

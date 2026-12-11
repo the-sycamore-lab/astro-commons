@@ -5,7 +5,7 @@
  */
 import { existsSync } from "node:fs";
 
-import type { AstroIntegration } from "astro";
+import type { AstroConfig, AstroIntegration } from "astro";
 import type { Plugin } from "vite";
 
 export function seoConfig(options?: SeoOptions): AstroIntegration {
@@ -44,6 +44,24 @@ export function seoConfig(options?: SeoOptions): AstroIntegration {
       },
     },
   };
+}
+
+/**
+ * Whether a static build wrote a file for this page URL, for the `filter` of
+ * @astrojs/sitemap, which also lists a page whose response had no body and so
+ * got no file. Pass the final config, from `astro:config:done`.
+ */
+export function isBuiltPage(
+  page: string,
+  { outDir, base }: Pick<AstroConfig, "outDir" | "base">,
+): boolean {
+  const pathname = decodeURI(new URL(page).pathname);
+  const basePath = base.replace(/\/$/, "");
+  const path = (
+    pathname.startsWith(basePath) ? pathname.slice(basePath.length) : pathname
+  ).replace(/^\/|\/$/g, "");
+  const files = path ? [`${path}/index.html`, `${path}.html`] : ["index.html"];
+  return files.some((file) => existsSync(new URL(file, outDir)));
 }
 
 export interface SeoOptions {

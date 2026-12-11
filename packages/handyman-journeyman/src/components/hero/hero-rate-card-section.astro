@@ -4,6 +4,7 @@
  * other: hourly rate, minimum and trip fee, then the prices of the featured
  * jobs, stamped with the license. Pick it when people mostly call to ask what
  * things cost. Without rates or priced services, the headline stands alone.
+ * The link to every service goes when there are no services.
  */
 import {
   destructureLocalizedId,
@@ -14,6 +15,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import {
   collectionIds,
   getText,
+  hasPageContent,
   listRates,
   listServices,
   singletonEntryIds,
@@ -51,6 +53,7 @@ const hasJobs = jobs.length > 0;
 const hasNotes = notes.length > 0;
 const showCard = hasRates || hasJobs;
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
+const hasServicesPage = await hasPageContent("/services", locale);
 ---
 
 <section class="border-b-2 border-base-content">
@@ -101,11 +104,13 @@ const servicesHref = getRelativeLocaleUrl(locale, "/services");
             ))}
           </ul>
         )}
-        <p class="mt-6">
-          <a href={servicesHref} class="link font-medium">
-            {text.services.seeAll}
-          </a>
-        </p>
+        {hasServicesPage && (
+          <p class="mt-6">
+            <a href={servicesHref} class="link font-medium">
+              {text.services.seeAll}
+            </a>
+          </p>
+        )}
       </div>
     )}
   </div>

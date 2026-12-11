@@ -3,7 +3,8 @@
  * The services link of a header as a wide panel: one column per category in
  * services/categories.yaml, each listing its services, and a link to the
  * services page. Uses <details> so it works without JavaScript; wide screens
- * only (the mobile menu links to /services).
+ * only (the mobile menu links to /services). Renders nothing when there are
+ * no services.
  */
 import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -28,45 +29,48 @@ const categories = (await listServiceCategories({}, locale)).map(
     })),
   }),
 );
+const hasCategories = categories.length > 0;
 ---
 
-<details class="service-lines-menu hidden xl:block">
-  <summary
-    class:list={[
-      "flex cursor-pointer list-none items-center gap-1.5 border-b-2 px-3 py-2 font-medium",
-      active ? "border-primary" : "border-transparent",
-    ]}
-  >
-    {text.nav.links.services}
-    <Icon name="chevron" size={16} class="service-lines-chevron" />
-  </summary>
-  <div class="absolute inset-x-0 top-full z-40 border-y border-base-300 bg-base-100 shadow-xl">
-    <nav class="wrap py-8" aria-label={text.nav.serviceLines}>
-      <div class="board grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
-        {categories.map((category) => (
-          <div class="bg-base-100 p-5">
-            <p class="flex items-center gap-2 font-display text-xl">
-              <Icon name={category.icon} size={20} class="text-secondary" />
-              {category.name}
-            </p>
-            <ul class="mt-3 space-y-1.5">
-              {category.services.map((service) => (
-                <li>
-                  <a href={service.href} class="hover:underline">
-                    {service.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <a href={servicesHref} class="mt-5 inline-block link font-semibold">
-        {text.nav.allServices}
-      </a>
-    </nav>
-  </div>
-</details>
+{hasCategories && (
+  <details class="service-lines-menu hidden xl:block">
+    <summary
+      class:list={[
+        "flex cursor-pointer list-none items-center gap-1.5 border-b-2 px-3 py-2 font-medium",
+        active ? "border-primary" : "border-transparent",
+      ]}
+    >
+      {text.nav.links.services}
+      <Icon name="chevron" size={16} class="service-lines-chevron" />
+    </summary>
+    <div class="absolute inset-x-0 top-full z-40 border-y border-base-300 bg-base-100 shadow-xl">
+      <nav class="wrap py-8" aria-label={text.nav.serviceLines}>
+        <div class="board grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+          {categories.map((category) => (
+            <div class="bg-base-100 p-5">
+              <p class="flex items-center gap-2 font-display text-xl">
+                <Icon name={category.icon} size={20} class="text-secondary" />
+                {category.name}
+              </p>
+              <ul class="mt-3 space-y-1.5">
+                {category.services.map((service) => (
+                  <li>
+                    <a href={service.href} class="hover:underline">
+                      {service.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <a href={servicesHref} class="mt-5 inline-block link font-semibold">
+          {text.nav.allServices}
+        </a>
+      </nav>
+    </div>
+  </details>
+)}
 
 <style>
   .service-lines-menu summary::-webkit-details-marker {

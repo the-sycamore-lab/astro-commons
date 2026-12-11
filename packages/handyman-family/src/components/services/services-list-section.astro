@@ -2,7 +2,8 @@
 /**
  * Services variant: "Chore list". Services grouped by category (in
  * categories.yaml order), each a ticked line with its usual price, like a
- * list on the fridge. Best for a long list of small jobs.
+ * list on the fridge. Best for a long list of small jobs. Renders nothing
+ * when there are no services to show.
  */
 import {
   destructureLocalizedId,
@@ -32,6 +33,7 @@ const {
 );
 const { title = text.services.listTitle, intro, ...query } = Astro.props;
 const services = await listServices(query, locale);
+const hasServices = services.length > 0;
 const servicesByCategory = new Map<
   string,
   CollectionEntry<typeof collectionIds.services>[]
@@ -64,40 +66,42 @@ function categoryRank(name: string): number {
 }
 ---
 
-<section class="section">
-  <div class="wrap">
-    <SectionHeading title={title} intro={intro} />
-    <div class="grid gap-x-12 gap-y-14 lg:grid-cols-2">
-      {categories.map((category) => (
-        <div>
-          <h3 class="font-hand text-3xl text-primary">{category.name}</h3>
-          <ul class="mt-4 border-t-2 border-dashed border-base-300">
-            {category.services.map((service) => (
-              <li class="border-b-2 border-dashed border-base-300">
-                <a
-                  href={service.href}
-                  class="group grid grid-cols-[auto_1fr] gap-x-4 py-4 sm:grid-cols-[auto_1fr_auto]"
-                >
-                  <span class="mt-0.5 grid size-7 place-items-center rounded-full border-2 border-secondary text-base-content group-hover:bg-secondary group-hover:text-secondary-content">
-                    <Icon name="check" size={16} />
-                  </span>
-                  <span>
-                    <span class="block text-lg font-bold decoration-primary decoration-wavy underline-offset-4 group-hover:underline">
-                      {service.title}
+{hasServices && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <div class="grid gap-x-12 gap-y-14 lg:grid-cols-2">
+        {categories.map((category) => (
+          <div>
+            <h3 class="font-hand text-3xl text-primary">{category.name}</h3>
+            <ul class="mt-4 border-t-2 border-dashed border-base-300">
+              {category.services.map((service) => (
+                <li class="border-b-2 border-dashed border-base-300">
+                  <a
+                    href={service.href}
+                    class="group grid grid-cols-[auto_1fr] gap-x-4 py-4 sm:grid-cols-[auto_1fr_auto]"
+                  >
+                    <span class="mt-0.5 grid size-7 place-items-center rounded-full border-2 border-secondary text-base-content group-hover:bg-secondary group-hover:text-secondary-content">
+                      <Icon name="check" size={16} />
                     </span>
-                    <span class="block text-base-content/75">
-                      {service.summary}
+                    <span>
+                      <span class="block text-lg font-bold decoration-primary decoration-wavy underline-offset-4 group-hover:underline">
+                        {service.title}
+                      </span>
+                      <span class="block text-base-content/75">
+                        {service.summary}
+                      </span>
                     </span>
-                  </span>
-                  <span class="col-start-2 mt-1 text-sm font-bold whitespace-nowrap sm:col-start-3 sm:mt-0.5">
-                    {service.price}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+                    <span class="col-start-2 mt-1 text-sm font-bold whitespace-nowrap sm:col-start-3 sm:mt-0.5">
+                      {service.price}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+)}

@@ -30,8 +30,8 @@ files, and passes the checks under "Done".
 
 ## Required features
 
-Every feature is data-driven and follows the optional-data rule: an unset field removes whatever shows it, and a
-feature with no data renders nothing. A field that any business could have belongs in
+Every feature is data-driven and follows the [optional-content rule](#optional-content): an unset field removes
+whatever shows it, and a feature with no data renders nothing. A field that any business could have belongs in
 `@sycamore-lab/astro-business-schemas` (template-agnostic, shared by every theme), not in one theme's
 `schemas.ts`; add it there first when a feature needs it.
 
@@ -90,12 +90,38 @@ Every way a visitor can start a conversation, each its own button or link, each 
 - Button labels and prefilled messages are wording keys in every pack; the links are built in frontmatter from
   content.
 
+## Optional content
+
+A client may have none of something: no FAQs, no service areas, no works, no reviews, no specials, no team. Whatever
+depends on content follows it, at three levels, for required features and every other one:
+
+- **Sections.** A section whose list is empty or whose field is unset renders nothing: no heading, wrapper or empty
+  box. Compute `hasX` in the frontmatter and wrap the whole section in it.
+- **Pages.** A standard page that exists only to list a collection (`/faq`, `/service-areas`, `/works`, `/reviews`,
+  `/specials`, `/services`, and a theme's own, such as home-studio's `/guides`) is in the table of
+  `src/content/page-content.ts`. While its collection is empty for a locale, `hasPageContent` is false and the
+  integration's `src/middleware.ts` leaves the page out: no file in the build, no sitemap entry (`isBuiltPage` in
+  the sitemap's `filter`), a 404 on the dev server. The client keeps the page file; emptying the content is enough.
+  A page with its own prose (home, about, contact, privacy) always exists. `[slug]` pages follow their
+  collection through `getStaticPaths`.
+- **Links.** Every link to such a page goes with it: `getNav` filters on `hasPageContent`, and so does any link in
+  a header, footer, hero, CTA, breadcrumb or promo bar, unless it sits in a block that already renders only when
+  that collection has entries (a section's own "see all" link). A footer column that lists a collection goes when
+  the collection is empty.
+
+A new page that lists a collection gets its row in `page-content.ts` in the same change; a page that depends on
+something else (a booking URL in `company.yaml`) gets its own condition in `hasPageContent`. `handyman-corp` is
+the reference.
+
 ## Done
 
 - Each required feature renders in the demo's dev server (`npx nx run <theme>-demo:run`), on the home page and
   on its own page, in both color themes, in light and dark mode, and at phone width.
 - With its optional data deleted from the demo's content, each element disappears cleanly: no empty headings,
   labels or boxes, and a feature with no data at all leaves no section behind.
+- With every optional collection of the demo's default locale emptied (`[]` in a YAML list, no files in a
+  Markdown folder), `astro build` reports each page that lists one as "file not created", `dist/` and the sitemap
+  don't have it, no `href` in the built pages points to it, and the home page has no stranded heading.
 - Every catalog slot's variants have been cycled with the variant switcher.
 - `npx nx fix <theme>` and `npx nx check <theme>` (and the same for the demo) pass, and
   `npx nx lighthouse <theme>-demo` reports no regression from the theme it was copied from.

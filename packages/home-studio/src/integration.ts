@@ -4,7 +4,10 @@
  *   integrations: [homeStudio()]
  *
  * It adds Tailwind, MDX (for the src/pages/ files of [slug] routes), the sitemap
- * (without the enquiry form's /thanks page) and the brand fonts. It also installs
+ * (without the enquiry form's /thanks page) and the brand fonts. Its middleware
+ * leaves out a page that only lists a collection (/faq, /guides, …) while that
+ * collection is empty, and /book with no way to arrange a call, and the
+ * sitemap lists only the pages that were built. It also installs
  * the color mode config, the dev variant switcher and the Web3Forms env
  * variable, and gives a site without `i18n` a single English locale, which
  * astro:i18n needs.
@@ -24,17 +27,22 @@ import { variantSwitcher } from "@sycamore-lab/astro-component-variation/integra
 import type { I18nOptions } from "@sycamore-lab/astro-i18n/integration";
 import { i18nConfig, sitemapI18n } from "@sycamore-lab/astro-i18n/integration";
 import type { SeoOptions } from "@sycamore-lab/astro-seo/integration";
-import { seoConfig } from "@sycamore-lab/astro-seo/integration";
+import { isBuiltPage, seoConfig } from "@sycamore-lab/astro-seo/integration";
 import { web3Forms } from "@sycamore-lab/astro-web3-forms/integration";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroConfig, AstroIntegration, AstroUserConfig } from "astro";
 import { fontProviders } from "astro/config";
 
 export function homeStudio(options: HomeStudioOptions = {}): AstroIntegration {
+  let builtConfig: AstroConfig;
   return {
     name: "@sycamore-lab/astro-home-studio",
     hooks: {
-      "astro:config:setup": ({ config, updateConfig }) => {
+      "astro:config:setup": ({ config, updateConfig, addMiddleware }) => {
+        addMiddleware({
+          entrypoint: new URL("./middleware.ts", import.meta.url),
+          order: "pre",
+        });
         updateConfig({
           // Only when unset: Astro merges this into the existing config, which
           // would repeat every locale.
@@ -44,7 +52,9 @@ export function homeStudio(options: HomeStudioOptions = {}): AstroIntegration {
           integrations: [
             mdx(),
             sitemap({
-              filter: (page) => !new URL(page).pathname.endsWith("/thanks/"),
+              filter: (page) =>
+                !new URL(page).pathname.endsWith("/thanks/") &&
+                isBuiltPage(page, builtConfig),
               i18n: sitemapI18n(config.i18n),
             }),
             i18nConfig(options.i18n),
@@ -54,6 +64,9 @@ export function homeStudio(options: HomeStudioOptions = {}): AstroIntegration {
             web3Forms(),
           ],
         });
+      },
+      "astro:config:done": ({ config }) => {
+        builtConfig = config;
       },
     },
   };

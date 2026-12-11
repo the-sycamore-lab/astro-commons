@@ -3,6 +3,7 @@
  * Services variant: a price list, grouped by category, each job with a dotted
  * leader to its flat rate and a line on what the rate covers. Pick it when the
  * prices are the point. A job with no `price` reads as text.services.quote.
+ * Renders nothing when there are no services.
  */
 import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -27,30 +28,33 @@ const groups = (await listServiceGroups(query, locale)).map((group) => ({
     ),
   })),
 }));
+const hasServices = groups.length > 0;
 const isPartial = Boolean(query.featuredOnly || query.limit);
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 ---
 
-<section class="section">
-  <div class="wrap">
-    <SectionHeading title={title} intro={intro} />
-    <div class="grid gap-x-14 gap-y-10 lg:grid-cols-2">
-      {groups.map((group) => (
-        <div>
-          <h3 class="border-b border-base-content pb-1 font-mono text-sm font-semibold">
-            {group.category}
-          </h3>
-          <RateList items={group.items} />
-        </div>
-      ))}
+{hasServices && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <div class="grid gap-x-14 gap-y-10 lg:grid-cols-2">
+        {groups.map((group) => (
+          <div>
+            <h3 class="border-b border-base-content pb-1 font-mono text-sm font-semibold">
+              {group.category}
+            </h3>
+            <RateList items={group.items} />
+          </div>
+        ))}
+      </div>
+      <p class="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-base-content/80">
+        <span>{text.services.unlisted}</span>
+        {isPartial && (
+          <a href={servicesHref} class="link font-medium text-base-content">
+            {text.services.seeAll}
+          </a>
+        )}
+      </p>
     </div>
-    <p class="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-base-content/80">
-      <span>{text.services.unlisted}</span>
-      {isPartial && (
-        <a href={servicesHref} class="link font-medium text-base-content">
-          {text.services.seeAll}
-        </a>
-      )}
-    </p>
-  </div>
-</section>
+  </section>
+)}
