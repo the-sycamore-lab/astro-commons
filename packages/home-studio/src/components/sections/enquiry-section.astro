@@ -1,8 +1,8 @@
 ---
 /**
  * The contact page's body: the enquiry form beside the studio's email, phone,
- * address and hours, and an offer to book a call instead. The email and phone
- * show when contact sets them. When the form has nowhere to send (no Web3Forms
+ * address and hours, and an offer to book a call instead (while /book has a
+ * way to arrange one). The email and phone show when contact sets them. When the form has nowhere to send (no Web3Forms
  * key and no contact.email) it goes with its title and intro, and the details
  * take the full width.
  */
@@ -13,6 +13,7 @@ import {
   collectionIds,
   getCompanyAddressLines,
   getText,
+  hasPageContent,
   singletonEntryIds,
 } from "../../content/server";
 import { EnquiryForm } from "../forms";
@@ -38,6 +39,7 @@ const hasAddress = addressLines.length > 0;
 const hasHours = hours.length > 0;
 const emailHref = contact.email && `mailto:${contact.email}`;
 const hasForm = Boolean(getFormAction(contact.email));
+const hasBookPage = await hasPageContent("/book", locale);
 const layoutClass = hasForm
   ? "grid gap-16 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-20"
   : undefined;
@@ -105,11 +107,15 @@ const detailsClass = hasForm ? "lg:border-l lg:hairline lg:pl-12" : "";
         title={text.contactLinks.title}
         exclude={["call", "email"]}
       />
-      <div class="rounded-box bg-base-200 p-6">
-        <h2 class="font-display text-2xl">{text.contact.bookTitle}</h2>
-        <p class="mt-2 text-sm text-base-content/70">{text.contact.bookBody}</p>
-        <BookButton class="mt-5 btn-primary" />
-      </div>
+      {hasBookPage && (
+        <div class="rounded-box bg-base-200 p-6">
+          <h2 class="font-display text-2xl">{text.contact.bookTitle}</h2>
+          <p class="mt-2 text-sm text-base-content/70">
+            {text.contact.bookBody}
+          </p>
+          <BookButton class="mt-5 btn-primary" />
+        </div>
+      )}
     </div>
   </div>
 </section>

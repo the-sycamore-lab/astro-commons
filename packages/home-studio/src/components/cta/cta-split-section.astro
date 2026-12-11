@@ -1,22 +1,31 @@
 ---
 /**
  * CTA variant: two panels side by side, write to us or book a call, each with
- * a sentence on what happens next. For visitors who need to choose.
+ * a sentence on what happens next. For visitors who need to choose. The call's
+ * panel goes while /book has no way to arrange one.
  */
-import { getText } from "../../content/server";
+import { getText, hasPageContent } from "../../content/server";
 import { BookButton, ContactLinks, EnquireButton } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
-const text = await getText(Astro.currentLocale);
+const locale = Astro.currentLocale;
+const text = await getText(locale);
 const { title = text.cta.split.title, intro } = Astro.props;
+const hasBookPage = await hasPageContent("/book", locale);
+const panelsClass = hasBookPage ? "md:grid-cols-2" : "";
 ---
 
 <section class="section">
   <div class="wrap">
     <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
     {intro && <p class="mt-4 max-w-xl text-lg text-base-content/70">{intro}</p>}
-    <div class="mt-12 grid gap-px overflow-hidden rounded-box border hairline bg-base-300 md:grid-cols-2">
+    <div
+      class:list={[
+        "mt-12 grid gap-px overflow-hidden rounded-box border hairline bg-base-300",
+        panelsClass,
+      ]}
+    >
       <div class="flex flex-col bg-base-100 p-8 sm:p-12">
         <h3 class="font-display text-3xl">{text.cta.split.enquireTitle}</h3>
         <p class="mt-3 mb-10 max-w-sm text-base-content/70">
@@ -24,13 +33,15 @@ const { title = text.cta.split.title, intro } = Astro.props;
         </p>
         <EnquireButton class="mt-auto self-start btn-primary" />
       </div>
-      <div class="flex flex-col bg-base-100 p-8 sm:p-12">
-        <h3 class="font-display text-3xl">{text.cta.split.bookTitle}</h3>
-        <p class="mt-3 mb-10 max-w-sm text-base-content/70">
-          {text.cta.split.bookBody}
-        </p>
-        <BookButton class="mt-auto self-start btn-outline" />
-      </div>
+      {hasBookPage && (
+        <div class="flex flex-col bg-base-100 p-8 sm:p-12">
+          <h3 class="font-display text-3xl">{text.cta.split.bookTitle}</h3>
+          <p class="mt-3 mb-10 max-w-sm text-base-content/70">
+            {text.cta.split.bookBody}
+          </p>
+          <BookButton class="mt-auto self-start btn-outline" />
+        </div>
+      )}
     </div>
     <ContactLinks class="mt-8" title={text.contactLinks.title} />
   </div>

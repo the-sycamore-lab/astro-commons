@@ -30,6 +30,7 @@ const [leadReview, ...otherReviews] = reviews.map((review) => ({
   signedBy: `${review.data.author}, ${review.data.location}`,
 }));
 const secondaryReviews = otherReviews.slice(0, 2);
+const hasSecondaryReviews = secondaryReviews.length > 0;
 const leadRating = company.ratings[0];
 const reviewsUrl = leadRating?.url ?? company.social?.google;
 ---
@@ -63,19 +64,21 @@ const reviewsUrl = leadRating?.url ?? company.social?.google;
           {text.reviews.readOn}
         </a>
       )}
-      <ul class="mt-14 grid gap-6 text-left sm:grid-cols-2">
-        {secondaryReviews.map((review) => (
-          <li class="paper p-6">
-            <figure>
-              <Stars rating={review.rating} />
-              <blockquote class="mt-2">{review.body}</blockquote>
-              <figcaption class="mt-3 font-hand text-lg">
-                {review.signedBy}
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
+      {hasSecondaryReviews && (
+        <ul class="mt-14 grid gap-6 text-left sm:grid-cols-2">
+          {secondaryReviews.map((review) => (
+            <li class="paper p-6">
+              <figure>
+                <Stars rating={review.rating} />
+                <blockquote class="mt-2">{review.body}</blockquote>
+                <figcaption class="mt-3 font-hand text-lg">
+                  {review.signedBy}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </section>
 )}

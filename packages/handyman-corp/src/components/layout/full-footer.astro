@@ -1,8 +1,9 @@
 ---
 /**
  * Footer variant: four columns (company, services, areas, contact) + legal row.
- * Matches the dense footers on every researched site. The contact column
- * lists what company.yaml sets, and goes when it sets none of it.
+ * Matches the dense footers on every researched site. The services and areas
+ * columns go when there are none. The contact column lists what company.yaml
+ * sets, and goes when it sets none of it.
  */
 import {
   destructureLocalizedId,
@@ -40,6 +41,7 @@ const services = (await getLocalizedCollection(locale, collectionIds.services))
     ),
     title: s.data.title,
   }));
+const hasServices = services.length > 0;
 const areas = (await getLocalizedCollection(locale, collectionIds.areas))
   .slice(0, 8)
   .map((area) => ({
@@ -49,6 +51,7 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas))
     ),
     name: area.data.name,
   }));
+const hasAreas = areas.length > 0;
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
 const sitemapHref = withBase("/sitemap-index.xml");
@@ -115,38 +118,45 @@ const legalName = company.legalName ?? company.name;
         </ul>
       )}
     </div>
-    <div>
-      <h2 class="font-display text-xl">{text.nav.links.services}</h2>
-      <ul class="mt-4 space-y-2 text-neutral-content/80">
-        {services.map((s) => (
+    {hasServices && (
+      <div>
+        <h2 class="font-display text-xl">{text.nav.links.services}</h2>
+        <ul class="mt-4 space-y-2 text-neutral-content/80">
+          {services.map((s) => (
+            <li>
+              <a
+                class="hover:text-neutral-content hover:underline"
+                href={s.href}
+              >
+                {s.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {hasAreas && (
+      <div>
+        <h2 class="font-display text-xl">{text.nav.links.serviceAreas}</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/80 sm:grid-cols-1">
+          {areas.map((area) => (
+            <li>
+              <a
+                class="hover:text-neutral-content hover:underline"
+                href={area.href}
+              >
+                {area.name}
+              </a>
+            </li>
+          ))}
           <li>
-            <a class="hover:text-neutral-content hover:underline" href={s.href}>
-              {s.title}
+            <a class="underline" href={areasHref}>
+              {text.footer.allAreas}
             </a>
           </li>
-        ))}
-      </ul>
-    </div>
-    <div>
-      <h2 class="font-display text-xl">{text.nav.links.serviceAreas}</h2>
-      <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-neutral-content/80 sm:grid-cols-1">
-        {areas.map((area) => (
-          <li>
-            <a
-              class="hover:text-neutral-content hover:underline"
-              href={area.href}
-            >
-              {area.name}
-            </a>
-          </li>
-        ))}
-        <li>
-          <a class="underline" href={areasHref}>
-            {text.footer.allAreas}
-          </a>
-        </li>
-      </ul>
-    </div>
+        </ul>
+      </div>
+    )}
     {hasContact && (
       <div>
         <h2 class="font-display text-xl">{text.footer.getInTouch}</h2>

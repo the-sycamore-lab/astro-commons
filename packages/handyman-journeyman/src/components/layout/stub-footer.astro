@@ -63,6 +63,7 @@ const hours = company.hours ?? [];
 const hasCredentials = credentials.length > 0;
 const hasSocials = socials.length > 0;
 const hasHours = hours.length > 0;
+const hasServices = services.length > 0;
 const hasAreas = areas.length > 0;
 const { phone, phoneHref, email, sms } = company.contact;
 const emailHref = email && `mailto:${email}`;
@@ -142,18 +143,20 @@ const legalName = company.legalName ?? company.name;
           </dl>
         </div>
       )}
-      <div class="bg-base-200 p-5 sm:col-span-2">
-        <h2 class="field-label">{text.footer.work}</h2>
-        <ul class="mt-2 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
-          {services.map((service) => (
-            <li>
-              <a class="hover:underline" href={service.href}>
-                {service.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {hasServices && (
+        <div class="bg-base-200 p-5 sm:col-span-2">
+          <h2 class="field-label">{text.footer.work}</h2>
+          <ul class="mt-2 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+            {services.map((service) => (
+              <li>
+                <a class="hover:underline" href={service.href}>
+                  {service.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {hasAreas && (
         <div class="bg-base-200 p-5">
           <h2 class="field-label">{text.footer.area}</h2>

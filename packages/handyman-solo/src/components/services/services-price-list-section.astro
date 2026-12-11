@@ -2,7 +2,7 @@
 /**
  * Services variant: a short price list, one line per service with its typical
  * range (priceRange) and a sentence under it, and a note that ranges aren't
- * quotes. The default.
+ * quotes. The default. Renders nothing when there are no services to show.
  */
 import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -23,40 +23,43 @@ const services = (await listServices(query, locale)).map((service) => ({
   ),
   priceLabel: service.data.priceRange ?? text.services.priceOnSite,
 }));
+const hasServices = services.length > 0;
 const servicesHref = getRelativeLocaleUrl(locale, "/services");
 const showSeeAll = Boolean(query.featuredOnly || query.limit);
 ---
 
-<section class="section">
-  <div class="wrap">
-    <SectionHeading title={title} intro={intro} />
-    <ul class="border-y border-base-content/20">
-      {services.map((service) => (
-        <li class="border-b border-dashed border-base-content/20 last:border-b-0">
-          <a
-            href={service.href}
-            class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5"
-          >
-            <h3 class="text-xl font-semibold decoration-accent decoration-2 underline-offset-[0.25em] group-hover:underline">
-              {service.title}
-            </h3>
-            <p class="max-w-36 text-right font-display text-xl tabular-nums sm:max-w-none sm:whitespace-nowrap">
-              {service.priceLabel}
-            </p>
-            <p class="col-span-2 max-w-136 text-base-content/70">
-              {service.summary}
-            </p>
+{hasServices && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="border-y border-base-content/20">
+        {services.map((service) => (
+          <li class="border-b border-dashed border-base-content/20 last:border-b-0">
+            <a
+              href={service.href}
+              class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5"
+            >
+              <h3 class="text-xl font-semibold decoration-accent decoration-2 underline-offset-[0.25em] group-hover:underline">
+                {service.title}
+              </h3>
+              <p class="max-w-36 text-right font-display text-xl tabular-nums sm:max-w-none sm:whitespace-nowrap">
+                {service.priceLabel}
+              </p>
+              <p class="col-span-2 max-w-136 text-base-content/70">
+                {service.summary}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-base-content/70">{text.services.note}</p>
+      {showSeeAll && (
+        <p class="mt-6">
+          <a href={servicesHref} class="link font-semibold link-primary">
+            {text.services.seeAll}
           </a>
-        </li>
-      ))}
-    </ul>
-    <p class="mt-6 text-base-content/70">{text.services.note}</p>
-    {showSeeAll && (
-      <p class="mt-6">
-        <a href={servicesHref} class="link font-semibold link-primary">
-          {text.services.seeAll}
-        </a>
-      </p>
-    )}
-  </div>
-</section>
+        </p>
+      )}
+    </div>
+  </section>
+)}

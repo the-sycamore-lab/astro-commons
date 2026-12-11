@@ -2,7 +2,7 @@
 /**
  * Services variant: a ruled ledger, one column per category in the order of
  * services/categories.yaml, each service with its price and summary. Best for
- * firms with several trades.
+ * firms with several trades. Renders nothing when there are no services.
  */
 import {
   destructureLocalizedId,
@@ -32,6 +32,7 @@ const {
 );
 const { title = text.services.ledgerTitle, intro, ...query } = Astro.props;
 const services = await listServices(query, locale);
+const hasServices = services.length > 0;
 const servicesByCategory = new Map<
   string,
   CollectionEntry<typeof collectionIds.services>[]
@@ -63,37 +64,39 @@ function categoryRank(name: string): number {
 }
 ---
 
-<section class="bg-base-200 section">
-  <div class="wrap">
-    <SectionHeading title={title} intro={intro} />
-    <div class="grid gap-12 lg:grid-cols-2">
-      {categories.map((category) => (
-        <div>
-          <h3 class="border-b-4 border-double border-base-content/60 pb-1 text-2xl smallcaps">
-            {category.name}
-          </h3>
-          <ul>
-            {category.services.map((service) => (
-              <li class="border-b border-base-content/20 py-4">
-                <a
-                  href={service.href}
-                  class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6"
-                >
-                  <span class="font-display text-2xl group-hover:underline">
-                    {service.title}
-                  </span>
-                  <span class="font-display text-lg whitespace-nowrap text-primary">
-                    {service.priceLabel}
-                  </span>
-                  <span class="col-span-2 mt-1 text-base-content/80">
-                    {service.summary}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+{hasServices && (
+  <section class="bg-base-200 section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <div class="grid gap-12 lg:grid-cols-2">
+        {categories.map((category) => (
+          <div>
+            <h3 class="border-b-4 border-double border-base-content/60 pb-1 text-2xl smallcaps">
+              {category.name}
+            </h3>
+            <ul>
+              {category.services.map((service) => (
+                <li class="border-b border-base-content/20 py-4">
+                  <a
+                    href={service.href}
+                    class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6"
+                  >
+                    <span class="font-display text-2xl group-hover:underline">
+                      {service.title}
+                    </span>
+                    <span class="font-display text-lg whitespace-nowrap text-primary">
+                      {service.priceLabel}
+                    </span>
+                    <span class="col-span-2 mt-1 text-base-content/80">
+                      {service.summary}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+)}

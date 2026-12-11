@@ -168,7 +168,9 @@ On top of the usual company, services, areas, reviews, FAQs, team and specials, 
 - `company.yaml` `logo.subtext`: a second line under the name.
 - `services/*.md` `lines`: `residential`, `commercial` or both (default `residential`).
 
-The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact` (with a `BookingSection`, which book buttons link to as `/contact#book`), plus `/thanks` for the booking form.
+The header, footer and "see all" links point to the standard pages: `/services`, `/works`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact` (with a `BookingSection`, which book buttons link to as `/contact#book`), plus `/thanks` for the booking form. A site keeps a page file for each.
+
+A page that only lists a collection follows the content: while the collection is empty for a locale, the links to the page go, the page isn't built (a 404 on the dev server) and the sitemap leaves it out. That covers `/services` (`services/`), `/works` (`works/`), `/specials` (`specials.yaml`), `/service-areas` (`areas.yaml`), `/reviews` (`reviews.yaml`) and `/faq` (`faqs.yaml`). So a client with no FAQs empties `faqs.yaml` to `[]` and leaves `src/pages/faq.mdx` alone. Keep a collection filled or empty in every locale together, since the language switcher and the hreflang links expect each page in every locale.
 
 The `handymanFleet()` integration registers the two fonts, Barlow (`--font-brand`) and Barlow Condensed (`--font-condensed`). A theme picks which one sets headlines.
 

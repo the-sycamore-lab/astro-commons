@@ -198,7 +198,9 @@ The sections read the company's details themselves. Most take props such as `tit
 
 Sections with a single style are imported straight from `@sycamore-lab/astro-handyman-heritage/server`: `PageHeader`, `CredentialsSection`, `TimelineSection`, `GuaranteeSection`, `WorksSection`, `WorksListSection`, `TeamSection`, `CouponsSection`, `AreasListSection`, `PostalCodesSection`, `FaqSection`, `ContactSection`, `ServiceDetailSection`, `AboutUsSection` (with `AboutUsSectionHeader`, opening on a drop capital), `ProseSection` and `MessageSection`. `PromoBar` goes above the header. The `Seal`, `Ornament` and `ContactLinks` UI blocks are there for a client's own components.
 
-The header, footer and "see all" links point to the standard pages, so a site needs each of them: `/services`, `/works` (linked once there are works), `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form.
+The header, footer and "see all" links point to the standard pages: `/services`, `/works`, `/specials`, `/service-areas`, `/reviews`, `/about`, `/faq` and `/contact`, plus `/thanks` for the quote form. A site keeps a page file for each.
+
+A page that only lists a collection follows the content: while the collection is empty for a locale, the links to the page go, the page isn't built (a 404 on the dev server) and the sitemap leaves it out. That covers `/services` (`services/`), `/works` (`works/`), `/specials` (`specials.yaml`), `/service-areas` (`areas.yaml`), `/reviews` (`reviews.yaml`) and `/faq` (`faqs.yaml`). So a client with no FAQs empties `faqs.yaml` to `[]` and leaves `src/pages/faq.mdx` alone. Keep a collection filled or empty in every locale together, since the language switcher and the hreflang links expect each page in every locale.
 
 ## Quote request emails
 

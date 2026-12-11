@@ -1,10 +1,12 @@
 import { defaultLocale } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getText, listWorks } from "../../content/server";
+import { getText, hasPageContent } from "../../content/server";
 
 /**
- * Navigation: the standard pages, the works page only once there are works.
+ * Navigation: the standard pages. A page that only lists a collection
+ * (services, works, use cases, guides, FAQ) is linked once the collection has
+ * entries, and /book once there is a way to arrange a call.
  * `primaryOnly` keeps the ones the header shows (services, works, use cases,
  * guides, about, contact); /book has its own button.
  */
@@ -13,16 +15,21 @@ export async function getNav(
   { primaryOnly = false }: { primaryOnly?: boolean } = {},
 ): Promise<NavItem[]> {
   const text = await getText(locale);
-  const hasWorks = (await listWorks({ limit: 1 }, locale)).length > 0;
-  const pages = standardPages.filter(
-    (page) =>
-      (!primaryOnly || page.primary) && (hasWorks || page.label !== "works"),
+  const pages = await Promise.all(
+    standardPages
+      .filter((page) => !primaryOnly || page.primary)
+      .map(async (page) => ({
+        ...page,
+        hasContent: await hasPageContent(page.path, locale),
+      })),
   );
-  return pages.map((page) => ({
-    label: text.nav.links[page.label],
-    href: getRelativeLocaleUrl(locale, page.path),
-    path: page.path,
-  }));
+  return pages
+    .filter((page) => page.hasContent)
+    .map((page) => ({
+      label: text.nav.links[page.label],
+      href: getRelativeLocaleUrl(locale, page.path),
+      path: page.path,
+    }));
 }
 
 export type NavItem = {

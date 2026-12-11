@@ -2,8 +2,9 @@
 /**
  * Footer variant: a dark directory. The logo and dispatch number, one column
  * per service line with its services, the areas, and the office with hours;
- * credentials and legal links underneath. The default. The number and the
- * email show when contact sets them.
+ * credentials and legal links underneath. The default. The service and areas
+ * columns go when there are none. The number and the email show when contact
+ * sets them.
  */
 import {
   destructureLocalizedId,
@@ -53,6 +54,7 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas))
     ),
     name: area.data.name,
   }));
+const hasAreas = areas.length > 0;
 const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
 const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
 const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
@@ -123,23 +125,25 @@ const legalName = company.legalName ?? company.name;
         </ul>
       </div>
     ))}
-    <div>
-      <h2 class="font-display text-xl">{text.nav.links.serviceAreas}</h2>
-      <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 opacity-85 sm:grid-cols-1">
-        {areas.map((area) => (
+    {hasAreas && (
+      <div>
+        <h2 class="font-display text-xl">{text.nav.links.serviceAreas}</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 opacity-85 sm:grid-cols-1">
+          {areas.map((area) => (
+            <li>
+              <a class="hover:underline" href={area.href}>
+                {area.name}
+              </a>
+            </li>
+          ))}
           <li>
-            <a class="hover:underline" href={area.href}>
-              {area.name}
+            <a class="underline" href={areasHref}>
+              {text.footer.allAreas}
             </a>
           </li>
-        ))}
-        <li>
-          <a class="underline" href={areasHref}>
-            {text.footer.allAreas}
-          </a>
-        </li>
-      </ul>
-    </div>
+        </ul>
+      </div>
+    )}
     {hasOffice && (
       <div>
         <h2 class="font-display text-xl">{text.footer.office}</h2>

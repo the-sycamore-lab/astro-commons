@@ -107,6 +107,12 @@ Sitemap: https://example.com/sitemap-index.xml
 
 The `Sitemap` line, and the tag `SitemapLink` renders, are there when the site has [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) and a `site` in its config; `sitemapUrl` is that URL for your own code, `undefined` otherwise. A site with its own `public/robots.txt` keeps it: the route isn't added.
 
+`isBuiltPage(page, config)`, from `/integration`, tells whether a static build wrote a file for a page URL. `@astrojs/sitemap` also lists a page whose response had no body and so got no file, such as one a middleware answers with an empty response; pass it as the sitemap's `filter` to leave those out, with the config from `astro:config:done`:
+
+```js
+sitemap({ filter: (page) => isBuiltPage(page, config) });
+```
+
 ## What `index: false` does and doesn't stop
 
 A search engine that reads `noindex` on a page keeps the page out of its results, even when other sites link to it. It has to fetch the page to read the tag, so this package's `robots.txt` never blocks crawlers, and yours shouldn't either: a blocked page can still be listed by its bare URL, because the engine never sees the tag.

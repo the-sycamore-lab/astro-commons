@@ -1,5 +1,5 @@
 ---
-/** The towns and neighborhoods served, as rounded chips, with an optional map. */
+/** The towns and neighborhoods served, as rounded chips, with an optional map. Renders nothing when there are no areas. */
 import {
   destructureLocalizedId,
   getLocalizedCollection,
@@ -46,40 +46,43 @@ const areas = (await getLocalizedCollection(locale, collectionIds.areas)).map(
     ),
   }),
 );
+const hasAreas = areas.length > 0;
 ---
 
-<section class="section">
-  <div
-    class:list={[
-      "wrap grid gap-12",
-      showMap && "lg:grid-cols-[1.1fr_1fr] lg:items-start",
-    ]}
-  >
-    <div>
-      <SectionHeading title={title} intro={intro} />
-      <ul class="flex flex-wrap gap-2.5">
-        {areas.map((area) => (
-          <li>
-            <a
-              href={area.href}
-              class:list={[
-                "inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 font-semibold transition-colors",
-                area.chipColors,
-              ]}
-            >
-              <Icon name="pin" size={17} class="shrink-0" />
-              {area.name}
-            </a>
-          </li>
-        ))}
-      </ul>
+{hasAreas && (
+  <section class="section">
+    <div
+      class:list={[
+        "wrap grid gap-12",
+        showMap && "lg:grid-cols-[1.1fr_1fr] lg:items-start",
+      ]}
+    >
+      <div>
+        <SectionHeading title={title} intro={intro} />
+        <ul class="flex flex-wrap gap-2.5">
+          {areas.map((area) => (
+            <li>
+              <a
+                href={area.href}
+                class:list={[
+                  "inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 font-semibold transition-colors",
+                  area.chipColors,
+                ]}
+              >
+                <Icon name="pin" size={17} class="shrink-0" />
+                {area.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {showMap && <iframe
+        title={mapTitle}
+        src={company.contact.mapEmbed}
+        class="min-h-80 w-full rounded-box border-8 border-base-200"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>}
     </div>
-    {showMap && <iframe
-      title={mapTitle}
-      src={company.contact.mapEmbed}
-      class="min-h-80 w-full rounded-box border-8 border-base-200"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-    ></iframe>}
-  </div>
-</section>
+  </section>
+)}
