@@ -1,7 +1,7 @@
 {
   "name": "@sycamore-lab/astro-seo",
   "version": "0.1.0",
-  "description": "One switch that keeps an Astro site out of search results: the robots meta tag and a config to read.",
+  "description": "robots.txt, a sitemap link and one switch that keeps an Astro site out of search results.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",

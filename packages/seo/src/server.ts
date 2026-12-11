@@ -2,4 +2,5 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./virtual-config.d.ts" />
 export { default as RobotsMeta } from "./robots-meta.astro";
-export { seo } from "virtual:sycamore-seo/config";
+export { default as SitemapLink } from "./sitemap-link.astro";
+export { seo, sitemapUrl } from "virtual:sycamore-seo/config";
