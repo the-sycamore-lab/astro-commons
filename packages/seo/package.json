@@ -1,6 +1,6 @@
 {
   "name": "@sycamore-lab/astro-seo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Structured data, robots.txt, a sitemap link and one switch that keeps an Astro site out of search results.",
   "repository": {
     "type": "git",

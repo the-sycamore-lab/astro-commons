@@ -23,6 +23,7 @@
     "projectsRelationship": "independent",
     "version": {
       "preVersionCommand": "npx nx run-many -t check",
+      "preserveMatchingDependencyRanges": false,
       "git": { "tag": false }
     }
   },

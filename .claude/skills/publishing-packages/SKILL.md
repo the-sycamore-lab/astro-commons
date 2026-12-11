@@ -42,7 +42,7 @@ Grade from the seat of a project that installed the last release, against the pa
 - **minor**: the surface grew and the installed project needs no change: a new export, section, variant, optional prop or schema field.
 - **patch**: the surface is the same: a fix, internal refactor, styling correction or docs.
 
-When a package grades major, each releasable package depending on it is changed too, at least **patch**, since it has to publish a new dependency range.
+Whenever a package gets a new version, whatever its grade, every releasable package depending on it gets one too, at least **patch**: its range moves to the new version (`^0.1.1`, not a `^0.1.0` that still matches), so an installed project can't keep the old release under the new dependent. Follow it through dependents of dependents. `version.mjs` adds those patches itself and nx rewrites the ranges (`preserveMatchingDependencyRanges` is off in `nx.json`); grade a dependent above patch when its own diff calls for it.
 
 Grade by true semver. For a `0.x` version nx shifts the bump down a level itself (major moves the minor, minor moves the patch).
 
@@ -50,7 +50,7 @@ Done when every changed package has one grade and the diff lines that justify it
 
 ## 4. Bump the versions
 
-`nx release version` takes one specifier per run on the command line and patch-bumps the dependents of whatever it bumps. Only its per-project prompt takes a grade per package, and `version.mjs` beside this file answers that prompt from a plan: the grade for each changed package, and "Custom exact version" with the current version for every other one, which keeps it where it is.
+`nx release version` takes one specifier per run on the command line and patch-bumps the dependents of whatever it bumps. Only its per-project prompt takes a grade per package, and `version.mjs` beside this file answers that prompt from a plan: the grade for each changed package, at least patch for each package depending on one of them, and "Custom exact version" with the current version for every other one, which keeps it where it is.
 
 Preview, with one `<project>=<grade>` per changed package:
 
@@ -73,4 +73,4 @@ npm install --package-lock-only --ignore-scripts
 git add package-lock.json packages/*-demo/package.json
 ```
 
-Done when `git diff --staged` shows a `version` change for exactly the changed packages, plus any demo range that had to follow, and the lock file shows only those versions and ranges. The version commit goes through a pull request like any other change; publishing itself is the manual Publish workflow (`.github/workflows/publish.yml`) on the default branch, started by the user.
+Done when `git diff --staged` shows a `version` change for exactly the changed packages and their dependents, each dependent's range on the new versions, plus any demo range that had to follow, and the lock file shows only those versions and ranges. The version commit goes through a pull request like any other change; publishing itself is the manual Publish workflow (`.github/workflows/publish.yml`) on the default branch, started by the user.

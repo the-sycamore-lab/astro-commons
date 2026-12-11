@@ -6,7 +6,7 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@sycamore-lab/astro-handyman-fleet": "^0.2.0",
+    "@sycamore-lab/astro-handyman-fleet": "^0.3.0",
     "astro": "^7.3.8"
   },
   "devDependencies": {
