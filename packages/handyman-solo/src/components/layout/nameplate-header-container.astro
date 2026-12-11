@@ -1,0 +1,20 @@
+---
+/**
+ * NameplateHeader's frame: one row, `start` on the left and `end` on the
+ * right. Fill it with the parts NameplateHeader uses (Logo, NavLinks,
+ * HeaderControls, TextButton, MobileNav) to build a header that leaves some of
+ * them out.
+ */
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="relative z-30 bg-base-100">
+  <div class="wrap-wide flex items-center justify-between gap-4 py-5 sm:py-7">
+    <slot name="start" />
+    {hasEnd && (
+      <div class="flex items-center gap-2 sm:gap-6">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+</header>

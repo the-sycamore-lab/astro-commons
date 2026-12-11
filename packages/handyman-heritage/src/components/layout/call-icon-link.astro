@@ -1,0 +1,41 @@
+---
+/**
+ * A square phone-icon button linking to contact.phoneHref in company.yaml, named
+ * for screen readers by the wording's callPhone. Renders nothing without
+ * contact.phone. Its style defaults to `btn-primary`; a caller's classes
+ * replace it.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "btn-primary" } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const callLabel = text.callPhone;
+---
+
+{contact.phone && (
+  <a
+    href={contact.phoneHref}
+    class:list={["btn btn-square", className]}
+    aria-label={callLabel}
+  >
+    <Icon name="phone" size={20} />
+  </a>
+)}

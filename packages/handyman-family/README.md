@@ -92,6 +92,32 @@ export const {
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
+Each header is also sold in parts, for a site whose header should leave something out. `PorchHeaderContainer` (slots `top`, `start`, `center` and `end`) and `PillHeaderContainer` (slots `start`, `center` and `end`) are the frames, filled with `ContactNote` (the hours, phone and who picks up), `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `CallButton` and `MobileNav`. Build the header in a component of the site's own and pick it as the `Header` variant:
+
+```astro
+---
+// src/components/header.astro: PorchHeader without the note above it
+import {
+  CallButton,
+  LanguageSwitcher,
+  Logo,
+  MobileNav,
+  NavLinks,
+  PorchHeaderContainer,
+  ThemeToggle,
+} from "@sycamore-lab/astro-handyman-family/server";
+---
+
+<PorchHeaderContainer>
+  <Logo slot="start" />
+  <NavLinks slot="center" />
+  <LanguageSwitcher slot="end" />
+  <ThemeToggle slot="end" />
+  <CallButton slot="end" class="ml-2 hidden btn-primary sm:inline-flex" />
+  <MobileNav slot="end" />
+</PorchHeaderContainer>
+```
+
 **6. Stack sections into pages.**
 
 ```astro

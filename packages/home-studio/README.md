@@ -149,6 +149,28 @@ export const { Header, Footer, HeroSection, ServicesSection, CtaSection } =
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
+Each header is also sold in parts, for a site whose header should leave something out. `BarHeaderContainer` (slots `start` and `end`) and `CenteredHeaderContainer` (slots `start`, `center`, `end` and `nav`) are the frames, filled with `Logo`, `NavLinks`, `HeaderControls` (language switcher and light/dark toggle), `BookButton` and `MobileNav`. Build the header in a component of the site's own and pick it as the `Header` variant:
+
+```astro
+---
+// src/components/header.astro: BarHeader without the "Book a call" button
+import {
+  BarHeaderContainer,
+  HeaderControls,
+  Logo,
+  MobileNav,
+  NavLinks,
+} from "@sycamore-lab/astro-home-studio/server";
+---
+
+<BarHeaderContainer>
+  <Logo slot="start" />
+  <NavLinks slot="end" />
+  <HeaderControls slot="end" />
+  <MobileNav slot="end" />
+</BarHeaderContainer>
+```
+
 **6. Stack sections into pages.**
 
 ```astro

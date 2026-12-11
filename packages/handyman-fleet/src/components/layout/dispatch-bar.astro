@@ -1,0 +1,42 @@
+---
+/**
+ * A dark dispatch bar: the live status, the office hours from lg up and the
+ * phone number when contact.phone is set. Its default slot sits between the
+ * hours and the number, for controls such as the LanguageSwitcher.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { DispatchStatus, Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const { contact } = company;
+const [firstHours] = company.hours ?? [];
+const officeHours = firstHours && `${firstHours.days} ${firstHours.time}`;
+---
+
+<div data-theme="dark" class="bg-neutral text-neutral-content">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2 text-sm">
+    <DispatchStatus class="max-sm:[&>span+span]:hidden" />
+    <div class="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+      {officeHours && (
+        <span class="hidden opacity-80 lg:inline">{officeHours}</span>
+      )}
+      <slot />
+      {contact.phone && (
+        <a
+          href={contact.phoneHref}
+          class="flex items-center gap-2 font-figure text-xl whitespace-nowrap hover:text-primary"
+        >
+          <Icon name="phone" size={16} />
+          {contact.phone}
+        </a>
+      )}
+    </div>
+  </div>
+</div>

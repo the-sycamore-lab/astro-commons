@@ -1,0 +1,56 @@
+---
+/**
+ * A slim tinted note with the opening hours, the phone number and who usually
+ * picks up (`answeredBy` in company.yaml). Without contact.phone it keeps only
+ * the hours, and renders nothing when there are none.
+ */
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const [firstHours] = company.hours ?? [];
+const hoursLine =
+  firstHours && fillWording(text.header.hours, { ...firstHours });
+const answeredLine =
+  company.answeredBy &&
+  fillWording(text.header.answeredBy, { name: company.answeredBy });
+const hasPhone = Boolean(company.contact.phone);
+const hasNote = Boolean(hoursLine) || hasPhone;
+// Beside the phone the hours only fit from sm up; alone they always show.
+const hoursClass = hasPhone ? "hidden sm:block" : undefined;
+---
+
+{hasNote && (
+  <div class="bg-base-200">
+    <div class="wrap flex flex-wrap items-center justify-center gap-x-6 gap-y-0.5 py-2 text-sm sm:justify-between">
+      {hoursLine && <p class={hoursClass}>{hoursLine}</p>}
+      {hasPhone && (
+        <p>
+          <a
+            href={company.contact.phoneHref}
+            class="font-bold underline decoration-primary decoration-wavy underline-offset-4"
+          >
+            {company.contact.phone}
+          </a>
+          {answeredLine && (
+            <span class="text-base-content/80"> {answeredLine}</span>
+          )}
+        </p>
+      )}
+    </div>
+  </div>
+)}

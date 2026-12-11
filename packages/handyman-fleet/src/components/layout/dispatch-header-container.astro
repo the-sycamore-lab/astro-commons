@@ -1,0 +1,25 @@
+---
+/**
+ * DispatchHeader's frame: `top` above the header's row, then one row over a
+ * border with `start` on the left, `center` in the middle and `end` on the
+ * right. Fill it with the parts DispatchHeader uses (DispatchBar with a
+ * LanguageSwitcher inside, Logo, NavLinks, ThemeToggle, BookButton,
+ * MobileNav) to build a header that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="relative z-30">
+  <slot name="top" />
+  <div class="border-b border-base-300 bg-base-100">
+    <div class="wrap flex items-center justify-between gap-4 py-3">
+      <slot name="start" />
+      <slot name="center" />
+      {hasEnd && (
+        <div class="flex items-center gap-1 sm:gap-2">
+          <slot name="end" />
+        </div>
+      )}
+    </div>
+  </div>
+</header>

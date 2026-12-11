@@ -1,0 +1,37 @@
+---
+/**
+ * SignboardHeader's frame: a thin strip with `top-start` and `top-end`, then
+ * the sign board with `start` (left, centered from lg) and `end` (right, below
+ * lg only), then `nav` between double rules from lg up. Fill it with the parts
+ * SignboardHeader uses (FoundingNote, CallUsLink, LanguageSwitcher,
+ * ThemeToggle, Logo, TaglineNote, CallIconLink, MobileNav, NavLinks) to
+ * build a header that leaves some of them out.
+ */
+const hasTop = Astro.slots.has("top-start") || Astro.slots.has("top-end");
+const hasNav = Astro.slots.has("nav");
+---
+
+<header class="relative z-30 bg-base-100">
+  {hasTop && (
+    <div class="fascia">
+      <div class="wrap flex items-center justify-between gap-4 py-1.5 text-sm">
+        <slot name="top-start" />
+        <div class="flex items-center gap-1">
+          <slot name="top-end" />
+        </div>
+      </div>
+    </div>
+  )}
+  <div class="wrap flex items-center justify-between gap-4 py-4 lg:flex-col lg:gap-2 lg:py-7">
+    <slot name="start" />
+    <div class="flex items-center gap-1 lg:hidden">
+      <slot name="end" />
+    </div>
+  </div>
+  {hasNav && (
+    <div class="hidden border-y-4 border-double border-base-content/60 lg:block">
+      <slot name="nav" />
+    </div>
+  )}
+  <div class="h-px bg-base-content/40 lg:hidden"></div>
+</header>

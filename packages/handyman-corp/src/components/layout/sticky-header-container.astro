@@ -1,0 +1,21 @@
+---
+/**
+ * StickyHeader's frame: one row that sticks to the top on scroll, `start` on
+ * the left, `center` in the middle and `end` on the right. Fill it with the
+ * parts StickyHeader uses (Logo, NavLinks, LanguageSwitcher, ThemeToggle,
+ * CallButton, MobileNav) to build a header that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="sticky top-0 z-30 border-b border-base-300 bg-base-100/95 backdrop-blur">
+  <div class="wrap flex items-center justify-between gap-4 py-3">
+    <slot name="start" />
+    <slot name="center" />
+    {hasEnd && (
+      <div class="flex items-center gap-2">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+</header>

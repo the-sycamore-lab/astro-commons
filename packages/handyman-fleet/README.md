@@ -94,6 +94,32 @@ On the dev server, a button on each of these sections cycles through its variant
 
 Sections with a single style: `BookingSection`, `CommercialSection`, `ProcessSection`, `GuaranteesSection`, `MembershipSection`, `FinancingSection`, `CouponsSection`, `AreasCoverageSection`, `FaqSection`, `TeamSection`, `WorksSection`, `WorksListSection`, `ContactSection`, `ServiceDetailSection`, `PostalCodesSection`, `AboutUsSection`, `ProseSection`, `MessageSection`, `PageHeader` and `PromoBar`.
 
+Each header is also sold in parts, for a site whose header should leave something out. `DispatchHeaderContainer` (slots `top`, `start`, `center` and `end`) and `MegaMenuHeaderContainer` (slots `start`, `center` and `end`) are the frames, filled with `DispatchBar` (status, office hours and phone, with room for the `LanguageSwitcher` inside), `Logo`, `NavLinks`, `ServiceLinesMenu`, `DispatchLine` (the status over the number set large), `CallIconLink` (a phone icon for small screens), `LanguageSwitcher`, `ThemeToggle`, `BookButton` and `MobileNav`. Build the header in a component of the site's own and pick it as the `Header` variant:
+
+```astro
+---
+// src/components/header.astro: DispatchHeader without the dark bar
+import {
+  BookButton,
+  DispatchHeaderContainer,
+  LanguageSwitcher,
+  Logo,
+  MobileNav,
+  NavLinks,
+  ThemeToggle,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+---
+
+<DispatchHeaderContainer>
+  <Logo slot="start" />
+  <NavLinks slot="center" />
+  <LanguageSwitcher slot="end" />
+  <ThemeToggle slot="end" />
+  <BookButton slot="end" class="hidden btn-primary sm:inline-flex" />
+  <MobileNav slot="end" />
+</DispatchHeaderContainer>
+```
+
 **6. Stack sections into pages.**
 
 ```astro

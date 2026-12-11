@@ -4,58 +4,22 @@
  * the first line, the pages as boxed cells across the second. Pick it when the
  * phone is how most jobs come in. Without contact.phone the number and its
  * button are left out.
+ * Built from LedgerHeaderContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { Icon, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import { LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import CallIconLink from "./call-icon-link.astro";
+import LedgerHeaderContainer from "./ledger-header-container.astro";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
-
-const locale = Astro.currentLocale!;
-const {
-  data: { contact },
-} = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const callLabel = text.callPhone;
+import PhoneLink from "./phone-link.astro";
 ---
 
-<header class="relative z-30 border-b-2 border-base-content bg-base-100">
-  <div class="wrap flex items-center justify-between gap-4 py-3">
-    <Logo />
-    <div class="flex items-center gap-1 sm:gap-3">
-      {contact.phone && (
-        <a
-          href={contact.phoneHref}
-          class="hidden flex-col border-l border-base-content/20 pl-4 leading-tight sm:flex"
-        >
-          <span class="field-label">{text.header.callOrText}</span>
-          <span class="font-mono text-lg font-semibold">{contact.phone}</span>
-        </a>
-      )}
-      <LanguageSwitcher class="hidden lg:block" />
-      <ThemeToggle />
-      {contact.phone && (
-        <a
-          href={contact.phoneHref}
-          class="btn btn-square btn-primary sm:hidden"
-          aria-label={callLabel}
-        >
-          <Icon name="phone" size={20} />
-        </a>
-      )}
-      <MobileNav cells />
-    </div>
-  </div>
-  <div class="hidden border-t border-base-content/20 lg:block">
-    <NavLinks cells class="wrap" />
-  </div>
-</header>
+<LedgerHeaderContainer>
+  <Logo slot="start" />
+  <PhoneLink slot="end" class="hidden sm:flex" />
+  <LanguageSwitcher slot="end" class="hidden lg:block" />
+  <ThemeToggle slot="end" />
+  <CallIconLink slot="end" class="btn-primary sm:hidden" />
+  <MobileNav slot="end" cells />
+  <NavLinks slot="nav" cells class="wrap" />
+</LedgerHeaderContainer>

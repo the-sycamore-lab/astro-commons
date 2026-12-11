@@ -1,0 +1,17 @@
+---
+/**
+ * The line that says how long the family has run the shop, from the wording's
+ * header.since (e.g. "Family-run since 1962", built from company.yaml's
+ * founded year).
+ */
+import { getText } from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+---
+
+<p class:list={["text-base smallcaps", className]}>{text.header.since}</p>

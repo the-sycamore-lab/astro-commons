@@ -1,0 +1,34 @@
+---
+/**
+ * The dispatch status over the phone number set large, as one link to
+ * contact.phoneHref in company.yaml, from md up. Without contact.phone the
+ * status stands alone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { DispatchStatus } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+{contact.phone ? (
+  <a
+    href={contact.phoneHref}
+    class="hidden flex-col items-end leading-none hover:text-secondary md:flex"
+  >
+    <DispatchStatus short class="text-xs" />
+    <span class="mt-1 font-figure text-2xl">{contact.phone}</span>
+  </a>
+) : (
+  <div class="hidden md:block">
+    <DispatchStatus short class="text-xs" />
+  </div>
+)}

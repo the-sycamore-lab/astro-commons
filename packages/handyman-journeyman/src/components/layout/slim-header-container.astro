@@ -1,0 +1,21 @@
+---
+/**
+ * SlimHeader's frame: one slim line that stays at the top while scrolling,
+ * `start` on the left, `center` between and `end` on the right. Fill it with
+ * the parts SlimHeader uses (Logo, NavLinks, LanguageSwitcher, ThemeToggle,
+ * BookButton, MobileNav) to build a header that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="sticky top-0 z-30 border-b border-base-content/25 bg-base-100">
+  <div class="wrap flex items-center justify-between gap-3 py-2">
+    <slot name="start" />
+    <slot name="center" />
+    {hasEnd && (
+      <div class="flex items-center gap-1">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+</header>

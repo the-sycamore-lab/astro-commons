@@ -2,21 +2,19 @@
 /**
  * Header variant: one slim line that stays at the top while scrolling, with a
  * button to the job ticket form. Pick it when most jobs come in through the form.
+ * Built from SlimHeaderContainer and parts a site can recompose.
  */
 import { BookButton, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
+import SlimHeaderContainer from "./slim-header-container.astro";
 ---
 
-<header class="sticky top-0 z-30 border-b border-base-content/25 bg-base-100">
-  <div class="wrap flex items-center justify-between gap-3 py-2">
-    <Logo />
-    <NavLinks />
-    <div class="flex items-center gap-1">
-      <LanguageSwitcher class="hidden xl:block" />
-      <ThemeToggle />
-      <BookButton class="hidden btn-primary btn-sm sm:inline-flex" />
-      <MobileNav />
-    </div>
-  </div>
-</header>
+<SlimHeaderContainer>
+  <Logo slot="start" />
+  <NavLinks slot="center" />
+  <LanguageSwitcher slot="end" class="hidden xl:block" />
+  <ThemeToggle slot="end" />
+  <BookButton slot="end" class="hidden btn-primary btn-sm sm:inline-flex" />
+  <MobileNav slot="end" />
+</SlimHeaderContainer>

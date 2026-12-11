@@ -148,6 +148,28 @@ export const {
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
+Each header is also sold in parts, for a site whose header should leave something out. `NameplateHeaderContainer` (slots `start` and `end`) and `LetterheadHeaderContainer` (slots `start`, `end` and `nav`) are the frames, filled with `Logo`, `NavLinks`, `HeaderControls` (language switcher and light/dark toggle), `LanguageSwitcher`, `ThemeToggle`, `TextButton`, `MobileNav` and `OwnerNote` (the owner's role and the number). Build the header in a component of the site's own and pick it as the `Header` variant:
+
+```astro
+---
+// src/components/header.astro: NameplateHeader without the "Text me" button
+import {
+  HeaderControls,
+  Logo,
+  MobileNav,
+  NameplateHeaderContainer,
+  NavLinks,
+} from "@sycamore-lab/astro-handyman-solo/server";
+---
+
+<NameplateHeaderContainer>
+  <Logo slot="start" />
+  <NavLinks slot="end" />
+  <HeaderControls slot="end" />
+  <MobileNav slot="end" />
+</NameplateHeaderContainer>
+```
+
 **6. Stack sections into pages.**
 
 ```astro
