@@ -1,0 +1,27 @@
+---
+/**
+ * LedgerHeader's frame: the top of a work order, `start` on the left and `end`
+ * on the right of the first line, and `nav` across a second line from lg up.
+ * Fill it with the parts LedgerHeader uses (Logo, PhoneLink,
+ * LanguageSwitcher, ThemeToggle, CallIconLink, MobileNav, NavLinks) to build
+ * a header that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+const hasNav = Astro.slots.has("nav");
+---
+
+<header class="relative z-30 border-b-2 border-base-content bg-base-100">
+  <div class="wrap flex items-center justify-between gap-4 py-3">
+    <slot name="start" />
+    {hasEnd && (
+      <div class="flex items-center gap-1 sm:gap-3">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+  {hasNav && (
+    <div class="hidden border-t border-base-content/20 lg:block">
+      <slot name="nav" />
+    </div>
+  )}
+</header>

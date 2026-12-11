@@ -149,6 +149,32 @@ Sections with one style: `PageHeader`, `CredentialsSection`, `OwnerSection`, `Ra
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
+Each header is also sold in parts, for a site whose header should leave something out. `LedgerHeaderContainer` (slots `start`, `end` and `nav`) and `SlimHeaderContainer` (slots `start`, `center` and `end`) are the frames, filled with `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `MobileNav`, `BookButton`, `PhoneLink` (the number under "Call or text") and `CallIconLink` (a square phone icon). Build the header in a component of the site's own and pick it as the `Header` variant:
+
+```astro
+---
+// src/components/header.astro: LedgerHeader without the language switcher
+import {
+  CallIconLink,
+  LedgerHeaderContainer,
+  Logo,
+  MobileNav,
+  NavLinks,
+  PhoneLink,
+  ThemeToggle,
+} from "@sycamore-lab/astro-handyman-journeyman/server";
+---
+
+<LedgerHeaderContainer>
+  <Logo slot="start" />
+  <PhoneLink slot="end" class="hidden sm:flex" />
+  <ThemeToggle slot="end" />
+  <CallIconLink slot="end" class="btn-primary sm:hidden" />
+  <MobileNav slot="end" cells />
+  <NavLinks slot="nav" cells class="wrap" />
+</LedgerHeaderContainer>
+```
+
 **6. Stack sections into pages.**
 
 ```astro

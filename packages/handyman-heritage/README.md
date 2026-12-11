@@ -137,6 +137,30 @@ export const {
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
+Each header is also sold in parts, for a site whose header should leave something out. `SignboardHeaderContainer` (slots `top-start`, `top-end`, `start`, `end` and `nav`) and `PlateHeaderContainer` (slots `start`, `center` and `end`) are the frames, filled with `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `MobileNav`, `CallButton`, `FoundingNote` (the "Family-run since" line), `CallUsLink` ("Call the shop" and the number), `TaglineNote` (the company's tagline) and `CallIconLink` (a square phone icon). Build the header in a component of the site's own and pick it as the `Header` variant:
+
+```astro
+---
+// src/components/header.astro: SignboardHeader without the strip on top
+import {
+  CallIconLink,
+  Logo,
+  MobileNav,
+  NavLinks,
+  SignboardHeaderContainer,
+  TaglineNote,
+} from "@sycamore-lab/astro-handyman-heritage/server";
+---
+
+<SignboardHeaderContainer>
+  <Logo slot="start" size="lg" />
+  <TaglineNote slot="start" class="hidden lg:block" />
+  <CallIconLink slot="end" />
+  <MobileNav slot="end" />
+  <NavLinks slot="nav" class="wrap py-1" />
+</SignboardHeaderContainer>
+```
+
 **6. Stack sections into pages.**
 
 ```astro

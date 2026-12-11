@@ -1,0 +1,22 @@
+---
+/**
+ * PlateHeader's frame: one row on a brass-edged plate that stays at the top
+ * while scrolling, `start` on the left, `center` between and `end` on the
+ * right. Fill it with the parts PlateHeader uses (Logo, NavLinks,
+ * LanguageSwitcher, ThemeToggle, CallButton, MobileNav) to build a header that
+ * leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="sticky top-0 z-30 border-b-4 border-double border-secondary bg-base-100">
+  <div class="wrap flex items-center justify-between gap-3 py-2.5">
+    <slot name="start" />
+    <slot name="center" />
+    {hasEnd && (
+      <div class="flex items-center gap-1">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+</header>

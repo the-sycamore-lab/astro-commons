@@ -78,6 +78,32 @@ export const {
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
+Each header is also sold in parts, for a site whose header should leave something out. `UtilityHeaderContainer` and `StickyHeaderContainer` (slots `start`, `center` and `end`) are the frames, filled with `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `BookButton`, `CallButton`, `CallIconLink` (a phone icon for small screens) and `MobileNav`. Build the header in a component of the site's own and pick it as the `Header` variant:
+
+```astro
+---
+// src/components/header.astro: UtilityHeader without the book button
+import {
+  CallIconLink,
+  LanguageSwitcher,
+  Logo,
+  MobileNav,
+  NavLinks,
+  ThemeToggle,
+  UtilityHeaderContainer,
+} from "@sycamore-lab/astro-handyman-corp/server";
+---
+
+<UtilityHeaderContainer>
+  <Logo slot="start" />
+  <NavLinks slot="center" />
+  <LanguageSwitcher slot="end" />
+  <ThemeToggle slot="end" />
+  <CallIconLink slot="end" class="btn-primary sm:hidden" />
+  <MobileNav slot="end" />
+</UtilityHeaderContainer>
+```
+
 **6. Stack sections into pages.**
 
 ```astro

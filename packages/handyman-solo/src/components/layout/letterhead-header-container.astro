@@ -1,0 +1,26 @@
+---
+/**
+ * LetterheadHeader's frame: `start` on the left (centered, stacked, from md
+ * up) and `end` on the right below md, then `nav` in a centered row between
+ * hairlines from md up. Fill it with the parts LetterheadHeader uses (Logo,
+ * OwnerNote, LanguageSwitcher, ThemeToggle, MobileNav, NavLinks) to build a
+ * header that leaves some of them out.
+ */
+const hasNav = Astro.slots.has("nav");
+---
+
+<header class="relative z-30 bg-base-100">
+  <div class="wrap-wide flex items-center justify-between gap-4 pt-6 pb-4 md:flex-col md:gap-2 md:pt-10">
+    <slot name="start" />
+    <div class="flex items-center gap-1 md:hidden">
+      <slot name="end" />
+    </div>
+  </div>
+  {hasNav && (
+    <div class="wrap-wide hidden md:block">
+      <div class="flex items-center justify-center gap-4 border-y border-base-300 py-1">
+        <slot name="nav" />
+      </div>
+    </div>
+  )}
+</header>

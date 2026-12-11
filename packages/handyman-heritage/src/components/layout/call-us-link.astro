@@ -1,0 +1,41 @@
+---
+/**
+ * "Call the shop" followed by the phone number, linking to contact.phoneHref
+ * in company.yaml. Renders nothing without contact.phone. Its classes default
+ * to `flex`; pass e.g. `hidden sm:flex` to show it from a breakpoint.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "flex" } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+{contact.phone && (
+  <a
+    href={contact.phoneHref}
+    class:list={[
+      "items-center gap-2 px-2 font-semibold hover:underline",
+      className,
+    ]}
+  >
+    <span class="text-base smallcaps opacity-80">{text.header.callUs}</span>
+    {contact.phone}
+  </a>
+)}

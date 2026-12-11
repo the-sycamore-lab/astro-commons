@@ -2,23 +2,19 @@
 /**
  * Header variant: logo on the left, quiet links and a "Book a call" button on
  * the right, over a hairline. The default.
+ * Built from BarHeaderContainer and parts a site can recompose.
  */
-import { BookButton, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import { BookButton, Logo } from "../ui";
+import BarHeaderContainer from "./bar-header-container.astro";
+import HeaderControls from "./header-controls.astro";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
 ---
 
-<header class="relative z-30 border-b hairline bg-base-100">
-  <div class="wrap flex h-16 items-center justify-between gap-6 sm:h-20">
-    <Logo />
-    <div class="flex items-center gap-2 lg:gap-8">
-      <NavLinks />
-      <div class="flex items-center gap-1">
-        <LanguageSwitcher />
-        <ThemeToggle />
-      </div>
-      <BookButton class="hidden btn-primary btn-sm sm:inline-flex" />
-      <MobileNav />
-    </div>
-  </div>
-</header>
+<BarHeaderContainer>
+  <Logo slot="start" />
+  <NavLinks slot="end" />
+  <HeaderControls slot="end" />
+  <BookButton slot="end" class="hidden btn-primary btn-sm sm:inline-flex" />
+  <MobileNav slot="end" />
+</BarHeaderContainer>

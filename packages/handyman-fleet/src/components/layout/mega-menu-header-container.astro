@@ -1,0 +1,27 @@
+---
+/**
+ * MegaMenuHeader's frame: one sticky row with `start` on the left, `center`
+ * in the middle and `end` on the right. Fill it with the parts MegaMenuHeader
+ * uses (Logo, ServiceLinesMenu, NavLinks, DispatchLine, CallIconLink,
+ * LanguageSwitcher, ThemeToggle, BookButton, MobileNav) to build a header
+ * that leaves some of them out.
+ */
+const hasCenter = Astro.slots.has("center");
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="sticky top-0 z-30 border-b border-base-300 bg-base-100">
+  <div class="wrap flex items-center justify-between gap-4 py-3">
+    <slot name="start" />
+    {hasCenter && (
+      <div class="flex items-center">
+        <slot name="center" />
+      </div>
+    )}
+    {hasEnd && (
+      <div class="flex items-center gap-1 sm:gap-3">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+</header>

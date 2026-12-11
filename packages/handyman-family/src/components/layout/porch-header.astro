@@ -5,72 +5,28 @@
  * company.yaml), then the logo, links and a call button. Without
  * contact.phone the note keeps only the hours, and goes when there are none.
  * The default.
+ * Built from PorchHeaderContainer and parts a site can recompose.
  */
-import {
-  fillWording,
-  getLocalizedEntry,
-} from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
+import { getText } from "../../content/server";
 import { CallButton, LanguageSwitcher, Logo, ThemeToggle } from "../ui";
+import ContactNote from "./contact-note.astro";
 import MobileNav from "./mobile-nav.astro";
 import NavLinks from "./nav-links.astro";
+import PorchHeaderContainer from "./porch-header-container.astro";
 
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const [firstHours] = company.hours ?? [];
-const hoursLine =
-  firstHours && fillWording(text.header.hours, { ...firstHours });
-const answeredLine =
-  company.answeredBy &&
-  fillWording(text.header.answeredBy, { name: company.answeredBy });
-const hasPhone = Boolean(company.contact.phone);
-const hasNote = Boolean(hoursLine) || hasPhone;
-// Beside the phone the hours only fit from sm up; alone they always show.
-const hoursClass = hasPhone ? "hidden sm:block" : undefined;
+const text = await getText(Astro.currentLocale);
 ---
 
-<header class="relative z-30">
-  {hasNote && (
-    <div class="bg-base-200">
-      <div class="wrap flex flex-wrap items-center justify-center gap-x-6 gap-y-0.5 py-2 text-sm sm:justify-between">
-        {hoursLine && <p class={hoursClass}>{hoursLine}</p>}
-        {hasPhone && (
-          <p>
-            <a
-              href={company.contact.phoneHref}
-              class="font-bold underline decoration-primary decoration-wavy underline-offset-4"
-            >
-              {company.contact.phone}
-            </a>
-            {answeredLine && (
-              <span class="text-base-content/80"> {answeredLine}</span>
-            )}
-          </p>
-        )}
-      </div>
-    </div>
-  )}
-  <div class="wrap flex items-center justify-between gap-3 py-4">
-    <Logo />
-    <NavLinks />
-    <div class="flex items-center gap-1">
-      <LanguageSwitcher />
-      <ThemeToggle />
-      <CallButton
-        class="ml-2 hidden btn-primary sm:inline-flex xl:hidden 2xl:inline-flex"
-        label={text.header.call}
-      />
-      <MobileNav />
-    </div>
-  </div>
-</header>
+<PorchHeaderContainer>
+  <ContactNote slot="top" />
+  <Logo slot="start" />
+  <NavLinks slot="center" />
+  <LanguageSwitcher slot="end" />
+  <ThemeToggle slot="end" />
+  <CallButton
+    slot="end"
+    class="ml-2 hidden btn-primary sm:inline-flex xl:hidden 2xl:inline-flex"
+    label={text.header.call}
+  />
+  <MobileNav slot="end" />
+</PorchHeaderContainer>

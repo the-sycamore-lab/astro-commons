@@ -1,0 +1,25 @@
+---
+/** The company's tagline from company.yaml. Renders nothing without one. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { tagline },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+{tagline && (
+  <p class:list={["text-lg smallcaps text-base-content/75", className]}>
+    {tagline}
+  </p>
+)}

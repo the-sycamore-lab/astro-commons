@@ -1,0 +1,23 @@
+---
+/**
+ * PorchHeader's frame: `top` above the header's row, then one row with
+ * `start` on the left, `center` in the middle and `end` on the right. Fill it
+ * with the parts PorchHeader uses (ContactNote, Logo, NavLinks,
+ * LanguageSwitcher, ThemeToggle, CallButton, MobileNav) to build a header
+ * that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="relative z-30">
+  <slot name="top" />
+  <div class="wrap flex items-center justify-between gap-3 py-4">
+    <slot name="start" />
+    <slot name="center" />
+    {hasEnd && (
+      <div class="flex items-center gap-1">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+</header>

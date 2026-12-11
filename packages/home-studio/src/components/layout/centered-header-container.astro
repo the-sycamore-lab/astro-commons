@@ -1,0 +1,28 @@
+---
+/**
+ * CenteredHeader's frame: `center` in the middle of the top line, between
+ * `start` and `end`, and `nav` in a row beneath it from lg up. Fill it with
+ * the parts CenteredHeader uses (Logo, HeaderControls, MobileNav, NavLinks)
+ * to build a header that leaves some of them out.
+ */
+const hasNav = Astro.slots.has("nav");
+---
+
+<header class="relative z-30 bg-base-100">
+  <div class="wrap grid grid-cols-[1fr_auto_1fr] items-center gap-4 pt-6 pb-4 sm:pt-8">
+    <div class="flex items-center gap-1 justify-self-start">
+      <slot name="start" />
+    </div>
+    <div class="justify-self-center">
+      <slot name="center" />
+    </div>
+    <div class="flex items-center gap-1 justify-self-end">
+      <slot name="end" />
+    </div>
+  </div>
+  {hasNav && (
+    <div class="wrap hidden justify-center border-b hairline pb-4 lg:flex">
+      <slot name="nav" />
+    </div>
+  )}
+</header>
