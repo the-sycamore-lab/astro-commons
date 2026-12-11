@@ -33,9 +33,27 @@ if (typeof specifierModule.resolveSemverSpecifierFromPrompt !== "function") {
 }
 
 const { createProjectGraphAsync } = require("@nx/devkit");
-const { nodes } = await createProjectGraphAsync();
+const { nodes, dependencies } = await createProjectGraphAsync();
 const unknown = [...plan.keys()].filter((project) => !nodes[project]);
 if (unknown.length > 0) throw new Error(`No such project: ${unknown.join(", ")}`);
+
+// Every package that depends on a bumped one gets a new version too, at least a
+// patch: nx moves its range to the new version (preserveMatchingDependencyRanges
+// is off), and that range has to be published. Followed through dependents of
+// dependents. Unreleased dependents (the demos) land in the plan too, but nx
+// never asks about them, so they're left out of the check below.
+const graded = new Set(plan.keys());
+const dependents = (project) =>
+  Object.entries(dependencies)
+    .filter(([, deps]) => deps.some((dep) => dep.target === project))
+    .map(([source]) => source);
+for (const pending = [...plan.keys()]; pending.length > 0; ) {
+  for (const dependent of dependents(pending.pop())) {
+    if (plan.has(dependent)) continue;
+    plan.set(dependent, "patch");
+    pending.push(dependent);
+  }
+}
 
 const asked = new Set();
 specifierModule.resolveSemverSpecifierFromPrompt = async (selectionMessage) => {
@@ -49,7 +67,7 @@ specifierModule.resolveSemverSpecifierFromPrompt = async (selectionMessage) => {
 const { releaseVersion } = require("nx/release");
 const { projectsVersionData } = await releaseVersion({ dryRun });
 
-const unasked = [...plan.keys()].filter((project) => !asked.has(project));
+const unasked = [...graded].filter((project) => !asked.has(project));
 if (unasked.length > 0) {
   throw new Error(`nx never asked about ${unasked.join(", ")}: not releasable projects, so the plan was not fully applied`);
 }
