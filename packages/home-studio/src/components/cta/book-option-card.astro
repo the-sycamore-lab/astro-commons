@@ -1,0 +1,22 @@
+---
+/**
+ * A panel offering a call, with what happens next and the "Book a call"
+ * button. Renders nothing while /book has no way to arrange one.
+ */
+import { getText, hasPageContent } from "../../content/server";
+import { BookButton } from "../ui";
+
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const hasBookPage = await hasPageContent("/book", locale);
+---
+
+{hasBookPage && (
+  <div class="flex flex-col bg-base-100 p-8 sm:p-12">
+    <h3 class="font-display text-3xl">{text.cta.split.bookTitle}</h3>
+    <p class="mt-3 mb-10 max-w-sm text-base-content/70">
+      {text.cta.split.bookBody}
+    </p>
+    <BookButton class="mt-auto self-start btn-outline" />
+  </div>
+)}

@@ -1,0 +1,25 @@
+---
+/** The featured services in one centered line, separated by slashes. Renders nothing without any. */
+import { getText, listServices } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const services = (await listServices({ featuredOnly: true }, locale)).map(
+  (service, index) => ({ title: service.data.title, separated: index > 0 }),
+);
+const hasServices = services.length > 0;
+---
+
+{hasServices && (
+  <ul
+    class="mt-16 flex flex-wrap justify-center gap-x-3 gap-y-2 label-mono text-base-content/55"
+    aria-label={text.hero.servicesLabel}
+  >
+    {services.map((service) => (
+      <li class="flex items-center gap-3">
+        {service.separated && <span aria-hidden="true">/</span>}
+        {service.title}
+      </li>
+    ))}
+  </ul>
+)}

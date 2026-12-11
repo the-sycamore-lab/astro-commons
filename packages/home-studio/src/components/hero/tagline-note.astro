@@ -1,0 +1,19 @@
+---
+/** The logo mark small, beside the studio's tagline (or name). */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { LogoMark } from "../ui";
+
+const { data: company } = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const eyebrow = company.tagline ?? company.name;
+---
+
+<div class="flex items-center gap-4">
+  <LogoMark class="h-9" decorative />
+  <p class="label-mono text-base-content/60">{eyebrow}</p>
+</div>

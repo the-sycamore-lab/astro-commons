@@ -149,7 +149,20 @@ Sections with one style: `PageHeader`, `CredentialsSection`, `OwnerSection`, `Ra
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
-Each header is also sold in parts, for a site whose header should leave something out. `LedgerHeaderContainer` (slots `start`, `end` and `nav`) and `SlimHeaderContainer` (slots `start`, `center` and `end`) are the frames, filled with `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `MobileNav`, `BookButton`, `PhoneLink` (the number under "Call or text") and `CallIconLink` (a square phone icon). Build the header in a component of the site's own and pick it as the `Header` variant:
+**Recomposing.** Components made of several blocks are also sold in parts, for a site that should leave something out. Each `…Container` is the frame and layout, with named slots; each part reads its own data and renders nothing without it. Fill a container with the parts you keep:
+
+- `LedgerHeaderContainer` (slots `start`, `end`, `nav`) and `SlimHeaderContainer` (`start`, `center`, `end`): `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `MobileNav`, `BookButton`, `PhoneLink` (the number under "Call or text") and `CallIconLink` (a square phone icon).
+- `MobileNavContainer` (prop `cells`; slots `links`, `actions`, each holding list items): `MobileNavLinks`, `MobileCallItem`, `MobileLanguageItem`.
+- `StubFooterContainer` (slots `columns`, `bottom`): `FooterBrandColumn`, `FooterReachColumn`, `FooterHoursColumn`, `FooterWorkColumn`, `FooterAreasColumn`, `FooterCredentialsColumn`, `FooterCopyrightLine`, `FooterLegalList`.
+- `HeroTicketSectionContainer` (props `title`, `intro`; slots `rates`, `actions`, `bottom`, `end`): `RateStripList`, `CallButton`, `TicketLink` (to the ticket's `href`), `Stamp`, `RatingLine`, `TicketForm`.
+- `HeroRateCardSectionContainer` (props `title`, `intro`; slots `actions`, `bottom`, `stamp`, `card`, `card-bottom`; the rate card shows when `card` renders something): `CallButton`, `BookButton`, `HeroOwnerBlock`, `Stamp`, `GoingRatesList`, `FeaturedJobsList`, `RateNotesList`, `AllServicesLine`.
+- `CtaStampSectionContainer` (props `title`, `intro`; slots `actions`, `end`): `ContactLinks`, `BookButton`, `PhoneStampLink`.
+- `CtaTearOffSectionContainer` (props `title`, `intro`; slots `actions`, `bottom`): `FlyerPhoneLink`, `ContactLinks`, `TearOffTabsLink`.
+- `ContactSectionContainer` (slots `start`, `details`): `TicketForm`, `ContactPhoneBlock`, `ContactMessagingBlock`, `ContactEmailBlock`, `ContactCalendarBlock`, `ContactHoursBlock`, `ContactAddressBlock`, `ContactMapFrame`.
+- `ServiceDetailSectionContainer` (prop `service`; slots `article`, `aside`): `ServicePhoto`, `ServiceIncludesBlock`, `ServiceWriteUpBlock`, `RelatedServicesBlock`, `ServicePriceCard`, `TicketForm` (each part takes `service`, except the form).
+- `MessageSectionContainer` (prop `title`; the default slot for the wording, and `actions`): `CallButton`, `HomeLink`.
+
+A slot's wrapper is left out when nothing is put in it, and a column that depends on a block (the ticket's, the rate card's, the service page's aside, the message's actions) also goes when its parts render nothing. `hasVisibleMarkup(await Astro.slots.render(name))` makes the same test in a container of the site's own. Build the component in a file of the site's own; a variant (a header, footer, hero or CTA) is then picked in `src/config/variants.ts` like any other:
 
 ```astro
 ---

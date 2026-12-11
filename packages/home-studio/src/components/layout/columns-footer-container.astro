@@ -1,0 +1,27 @@
+---
+/**
+ * ColumnsFooter's frame on the inverted band: `top` above, `columns` in a
+ * four-column grid under a hairline, and `bottom` in a closing row. Fill it
+ * with the parts ColumnsFooter uses (StatementNote, StudioColumn,
+ * PagesColumn, GuidesColumn, SocialColumn, CopyrightLine, PrivacyLink) to
+ * build a footer that leaves some of them out.
+ */
+const hasColumns = Astro.slots.has("columns");
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="mt-8 bg-neutral text-neutral-content">
+  <div class="wrap pt-20 pb-10 sm:pt-28">
+    <slot name="top" />
+    {hasColumns && (
+      <div class="mt-20 grid gap-10 border-t border-neutral-content/15 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+        <slot name="columns" />
+      </div>
+    )}
+    {hasBottom && (
+      <div class="mt-16 flex flex-col gap-4 text-sm text-neutral-content/60 sm:flex-row sm:items-center sm:justify-between">
+        <slot name="bottom" />
+      </div>
+    )}
+  </div>
+</footer>

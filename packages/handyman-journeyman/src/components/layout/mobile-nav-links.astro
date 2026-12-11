@@ -1,0 +1,17 @@
+---
+/**
+ * The site's pages as items of the small-screen menu.
+ */
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const nav = await getNav(locale);
+---
+
+{nav.map((item) => (
+  <li>
+    <a href={item.href} class="flex h-13 items-center text-lg font-medium">
+      {item.label}
+    </a>
+  </li>
+))}

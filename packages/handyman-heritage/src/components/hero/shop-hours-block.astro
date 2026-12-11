@@ -1,0 +1,34 @@
+---
+/** The opening hours under their label. Renders nothing without hours in company.yaml. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const hours = company.hours ?? [];
+const hasHours = hours.length > 0;
+---
+
+{hasHours && (
+  <div>
+    <p class="text-lg smallcaps text-base-content/75">{text.contact.hours}</p>
+    <dl class="mt-1 grid grid-cols-[auto_1fr] gap-x-4">
+      {hours.map((entry) => (
+        <>
+          <dt class="font-semibold">{entry.days}</dt>
+          <dd>{entry.time}</dd>
+        </>
+      ))}
+    </dl>
+  </div>
+)}

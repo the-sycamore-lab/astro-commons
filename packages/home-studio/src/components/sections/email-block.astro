@@ -1,0 +1,30 @@
+---
+/** contact.email under its label, as a mailto link. Renders nothing without it. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const emailHref = contact.email && `mailto:${contact.email}`;
+---
+
+{emailHref && (
+  <div>
+    <h2 class="label-mono text-base-content/55">{text.contact.emailTitle}</h2>
+    <a href={emailHref} class="mt-2 inline-block link text-lg break-all">
+      {contact.email}
+    </a>
+  </div>
+)}

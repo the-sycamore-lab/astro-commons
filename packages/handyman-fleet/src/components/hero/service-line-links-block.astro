@@ -1,0 +1,64 @@
+---
+/**
+ * A way in per service line: the line's name over up to four of its featured
+ * services as buttons, two lines side by side from md up. A line without
+ * featured services is left out, and the block when neither has any.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { ServiceLine } from "../../content/server";
+import { getText, listServices } from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const lineIcons: Record<ServiceLine, string> = {
+  residential: "home",
+  commercial: "building",
+};
+const lines = (
+  await Promise.all(
+    (["residential", "commercial"] as ServiceLine[]).map(async (line) => ({
+      label: text.lines[line],
+      icon: lineIcons[line],
+      services: (await listServices({ line, featuredOnly: true }, locale))
+        .slice(0, 4)
+        .map((service) => ({
+          title: service.data.title,
+          href: getRelativeLocaleUrl(
+            locale,
+            `/services/${destructureLocalizedId(service.id).id}`,
+          ),
+        })),
+    })),
+  )
+).filter((line) => line.services.length > 0);
+const hasLines = lines.length > 0;
+---
+
+{hasLines && (
+  <div class:list={["grid gap-8 md:grid-cols-2", className]}>
+    {lines.map((line) => (
+      <nav aria-label={line.label}>
+        <p class="flex items-center gap-2 font-display text-2xl">
+          <Icon name={line.icon} size={22} />
+          {line.label}
+        </p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {line.services.map((service) => (
+            <li>
+              <a href={service.href} class="btn btn-soft btn-sm">
+                {service.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+  </div>
+)}

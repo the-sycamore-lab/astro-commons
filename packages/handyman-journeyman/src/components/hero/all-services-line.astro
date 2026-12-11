@@ -1,0 +1,22 @@
+---
+/**
+ * A link to the services page. Renders nothing when that page has nothing to
+ * list.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, hasPageContent } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const servicesHref = getRelativeLocaleUrl(locale, "/services");
+const hasServicesPage = await hasPageContent("/services", locale);
+---
+
+{hasServicesPage && (
+  <p class="mt-6">
+    <a href={servicesHref} class="link font-medium">
+      {text.services.seeAll}
+    </a>
+  </p>
+)}

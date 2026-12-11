@@ -1,0 +1,33 @@
+---
+/**
+ * The prices of up to five featured services, under a label, each linking
+ * its page. Renders nothing when no featured service has a `price`.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServices } from "../../content/server";
+import { RateList } from "../ui";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const jobs = (await listServices({ featuredOnly: true }, locale))
+  .filter((service) => service.data.price)
+  .slice(0, 5)
+  .map((service) => ({
+    label: service.data.title,
+    value: service.data.price!,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(service.id).id}`,
+    ),
+  }));
+const hasJobs = jobs.length > 0;
+---
+
+{hasJobs && (
+  <>
+    <h3 class="mt-8 field-label">{text.hero.rates.jobs}</h3>
+    <RateList items={jobs} class="mt-1" />
+  </>
+)}

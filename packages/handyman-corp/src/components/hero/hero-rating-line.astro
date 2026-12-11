@@ -1,0 +1,34 @@
+---
+/**
+ * Stars and the lead rating (the first entry in ratings in company.yaml),
+ * with its review count when it has one. Renders nothing without ratings.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Stars } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const leadRating = company.ratings[0];
+const ratingText =
+  leadRating &&
+  [text.ratedValue, leadRating.count != null && text.byNeighbors, text.onSource]
+    .filter(Boolean)
+    .join(" ");
+---
+
+{leadRating && (
+  <p class="flex items-center gap-2 text-sm">
+    <Stars rating={leadRating.score} /> {ratingText}
+  </p>
+)}

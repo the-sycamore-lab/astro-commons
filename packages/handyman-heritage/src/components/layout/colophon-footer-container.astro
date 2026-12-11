@@ -1,0 +1,14 @@
+---
+/**
+ * ColophonFooter's frame: a footer under a double rule, its default slot one
+ * centered column. Fill it with the parts ColophonFooter uses (Seal,
+ * ColophonNameBlock, ColophonContactBlock, FooterNavList, ColophonLegalLine)
+ * to build a footer that leaves some of them out.
+ */
+---
+
+<footer class="border-t-4 border-double border-base-content/50 bg-base-200">
+  <div class="wrap flex flex-col items-center py-12 text-center">
+    <slot />
+  </div>
+</footer>

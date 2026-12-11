@@ -1,0 +1,37 @@
+---
+/**
+ * MobileNav's frame: a menu button opening a paper card below the header,
+ * listing `links` and then `actions`. Fill it with the parts MobileNav uses
+ * (MobileNavLinks, CallButton) to build a menu that leaves some of them out.
+ * Uses <details>, so it works without JavaScript.
+ */
+import { getText } from "../../content/server";
+import { Icon } from "../ui";
+
+const text = await getText(Astro.currentLocale!);
+// Rendered first, so a part that renders nothing leaves no empty item behind.
+const actions = await Astro.slots.render("actions");
+const hasActions = actions.trim() !== "";
+---
+
+<details class="mobile-nav xl:hidden">
+  <summary class="btn btn-circle list-none btn-ghost" aria-label={text.menu}>
+    <Icon name="menu" />
+  </summary>
+  <div class="absolute inset-x-3 top-full z-40 mt-2 paper p-3 sm:inset-x-6">
+    <ul class="flex flex-col">
+      <slot name="links" />
+      {hasActions && (
+        <li class="px-1 pt-3 pb-1">
+          <Fragment set:html={actions} />
+        </li>
+      )}
+    </ul>
+  </div>
+</details>
+
+<style>
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

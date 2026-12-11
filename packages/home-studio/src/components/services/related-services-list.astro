@@ -1,0 +1,50 @@
+---
+/** Every other service, in hairline-ruled cards. Renders nothing when there is no other. */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { collectionIds } from "../../content/server";
+import { getText, listServices } from "../../content/server";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const related = (await listServices({}, locale))
+  .filter((other) => other.id !== service.id)
+  .map((other) => ({
+    title: other.data.title,
+    summary: other.data.summary,
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(other.id).id}`,
+    ),
+  }));
+const hasRelated = related.length > 0;
+---
+
+{hasRelated && (
+  <section class="mt-24 border-t hairline pt-12">
+    <h2 class="label-mono text-base-content/55">
+      {text.services.detail.related}
+    </h2>
+    <ul class="mt-6 grid gap-px overflow-hidden rounded-box border hairline bg-base-300 sm:grid-cols-3">
+      {related.map((other) => (
+        <li class="bg-base-100">
+          <a
+            href={other.href}
+            class="block h-full p-6 transition-colors hover:bg-base-200"
+          >
+            <span class="block text-lg font-medium">{other.title}</span>
+            <span class="mt-2 block text-sm text-base-content/65">
+              {other.summary}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,53 @@
+---
+/**
+ * A row of tear-off tabs along a flyer's lower edge, one already taken, the
+ * whole row calling contact.phone. Renders nothing without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const tabs = Array.from({ length: 8 }, (_, index) => ({
+  taken: index === 2,
+  // Five tabs fit a phone screen; the rest show from `sm` up.
+  wideOnly: index >= 5,
+}));
+---
+
+{contact.phone && (
+  <a
+    href={contact.phoneHref}
+    aria-label={text.callPhone}
+    class="flex border-t-2 border-dashed border-base-content/40"
+  >
+    {tabs.map((tab) => (
+      <span
+        class:list={[
+          "flex h-36 flex-1 items-center justify-center border-r-2 border-dashed border-base-content/40 last:border-r-0",
+          tab.wideOnly && "max-sm:hidden",
+          tab.taken && "bg-base-200",
+        ]}
+        aria-hidden="true"
+      >
+        {!tab.taken && (
+          <span class="rotate-180 font-mono text-xs whitespace-nowrap [writing-mode:vertical-rl]">
+            {text.cta.tearOff.tab}
+          </span>
+        )}
+      </span>
+    ))}
+  </a>
+)}

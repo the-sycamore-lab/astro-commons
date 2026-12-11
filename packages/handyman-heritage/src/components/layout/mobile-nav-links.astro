@@ -1,0 +1,15 @@
+---
+/** The standard pages as items of the small-screen menu's list, for MobileNavContainer's `links` slot. */
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const nav = await getNav(locale);
+---
+
+{nav.map((item) => (
+  <li>
+    <a href={item.href} class="block py-3 font-display text-xl">
+      {item.label}
+    </a>
+  </li>
+))}

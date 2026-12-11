@@ -1,2 +1,10 @@
+export { default as AnsweredByLine } from "./answered-by-line.astro";
+export { default as CompanyDescriptionNote } from "./company-description-note.astro";
+export { default as FamilyPhotoBlock } from "./family-photo-block.astro";
 export { default as HeroLetterSection } from "./hero-letter-section.astro";
+export { default as HeroLetterSectionContainer } from "./hero-letter-section-container.astro";
 export { default as HeroPhotoSection } from "./hero-photo-section.astro";
+export { default as HeroPhotoSectionContainer } from "./hero-photo-section-container.astro";
+export { default as HeroRatingLine } from "./hero-rating-line.astro";
+export { default as LetterNoteBlock } from "./letter-note-block.astro";
+export { default as LetterSnapshotBlock } from "./letter-snapshot-block.astro";

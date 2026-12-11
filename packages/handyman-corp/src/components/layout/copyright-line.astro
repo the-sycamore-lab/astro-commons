@@ -1,0 +1,34 @@
+---
+/**
+ * "© <year> <legal name>", from legalName (or name) in company.yaml, with
+ * "All rights reserved" after it when `rights` is set.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  class?: string;
+  /** Ends the line on the rights-reserved wording. */
+  rights?: boolean;
+}
+const { class: className, rights = false } = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const year = new Date().getFullYear();
+const legalName = company.legalName ?? company.name;
+const copyright = rights
+  ? `© ${year} ${legalName}. ${text.footer.rights}`
+  : `© ${year} ${legalName}`;
+---
+
+<p class={className}>{copyright}</p>

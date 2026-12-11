@@ -4,51 +4,18 @@
  * and every other way to reach the business beside it (text, messaging apps,
  * email, booking). Pick it to close a page on the phone. Without contact.phone
  * the stamp is left out.
+ * Built from CtaStampSectionContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
 import { BookButton, ContactLinks } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
+import CtaStampSectionContainer from "./cta-stamp-section-container.astro";
+import PhoneStampLink from "./phone-stamp-link.astro";
 
 type Props = CtaComponentProps;
-const locale = Astro.currentLocale!;
-const text = await getText(locale);
-const { title = text.cta.stamp.title, intro = text.cta.stamp.intro } =
-  Astro.props;
-const {
-  data: { contact },
-} = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
 ---
 
-<section class="border-y-2 border-base-content bg-base-200">
-  <div class="wrap grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-20">
-    <div>
-      <h2 class="max-w-[18ch] font-display text-4xl sm:text-5xl">{title}</h2>
-      <p class="mt-4 max-w-xl text-lg text-base-content/80">{intro}</p>
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <ContactLinks exclude={["call"]} />
-        <BookButton class="btn-ghost underline underline-offset-4" />
-      </div>
-    </div>
-    {contact.phone && (
-      <a
-        href={contact.phoneHref}
-        class="group -rotate-3 justify-self-start border-[3px] border-primary px-5 py-4 text-primary outline-2 outline-offset-4 outline-primary hover:bg-base-100 lg:justify-self-end"
-      >
-        <span class="block font-mono text-sm">{text.header.callOrText}</span>
-        <span class="block font-mono text-3xl font-semibold tracking-tight whitespace-nowrap sm:text-5xl">
-          {contact.phone}
-        </span>
-      </a>
-    )}
-  </div>
-</section>
+<CtaStampSectionContainer {...Astro.props}>
+  <ContactLinks slot="actions" exclude={["call"]} />
+  <BookButton slot="actions" class="btn-ghost underline underline-offset-4" />
+  <PhoneStampLink slot="end" />
+</CtaStampSectionContainer>

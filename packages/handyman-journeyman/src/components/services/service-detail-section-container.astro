@@ -1,0 +1,52 @@
+---
+/**
+ * ServiceDetailSection's frame: the `article` beside an `aside` that stays in
+ * view on wide screens, shown only when `aside` renders something (the
+ * article takes the full width otherwise), and the service's structured data.
+ * Fill it with the parts ServiceDetailSection uses (ServicePhoto,
+ * ServiceIncludesBlock, ServiceWriteUpBlock, RelatedServicesBlock,
+ * ServicePriceCard, TicketForm) to build a service page that leaves some of
+ * them out.
+ */
+import {
+  getBusinessId,
+  getServiceJsonLd,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+
+import { collectionIds, listAreaNames } from "../../content/server";
+import { hasVisibleMarkup } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const details = service.data;
+const aside = await Astro.slots.render("aside");
+const showAside = hasVisibleMarkup(aside);
+const columnsClass =
+  showAside && "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]";
+const absoluteBase = Astro.site ?? Astro.url;
+const serviceJsonLd = getServiceJsonLd({
+  name: details.title,
+  description: details.summary,
+  url: new URL(Astro.url.pathname, absoluteBase).href,
+  image: details.image && new URL(details.image, absoluteBase).href,
+  businessId: getBusinessId(Astro.site),
+  areaServed: await listAreaNames(locale),
+});
+---
+
+<div class:list={["wrap grid gap-12 py-12 lg:py-16", columnsClass]}>
+  <article>
+    <slot name="article" />
+  </article>
+  {showAside && (
+    <aside class="space-y-8 lg:sticky lg:top-20 lg:self-start">
+      <Fragment set:html={aside} />
+    </aside>
+  )}
+</div>
+<JsonLd data={serviceJsonLd} />

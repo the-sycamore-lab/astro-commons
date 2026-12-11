@@ -1,0 +1,32 @@
+---
+/**
+ * CtaStampSection's frame: a band with the headline, intro and `actions` on
+ * the left and `end` (the stamped phone number) on the right from lg up. Fill
+ * it with the parts CtaStampSection uses (ContactLinks, BookButton,
+ * PhoneStampLink) to build a call to action that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.cta.stamp.title, intro = text.cta.stamp.intro } =
+  Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="border-y-2 border-base-content bg-base-200">
+  <div class="wrap grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-20">
+    <div>
+      <h2 class="max-w-[18ch] font-display text-4xl sm:text-5xl">{title}</h2>
+      <p class="mt-4 max-w-xl text-lg text-base-content/80">{intro}</p>
+      {hasActions && (
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+    <slot name="end" />
+  </div>
+</section>

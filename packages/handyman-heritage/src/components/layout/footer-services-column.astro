@@ -1,0 +1,35 @@
+---
+/** A footer column listing every service. Renders nothing without services. */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServices } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const services = (await listServices({}, locale)).map((service) => ({
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+  title: service.data.title,
+}));
+const hasServices = services.length > 0;
+---
+
+{hasServices && (
+  <div>
+    <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
+      {text.nav.links.services}
+    </h2>
+    <ul class="mt-4 space-y-2 text-neutral-content/85">
+      {services.map((service) => (
+        <li>
+          <a class="hover:underline" href={service.href}>
+            {service.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

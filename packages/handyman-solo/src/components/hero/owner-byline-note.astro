@@ -1,0 +1,31 @@
+---
+/**
+ * A small round portrait beside the owner's name and role. The portrait is
+ * `image` or owner.portrait in company.yaml. Renders nothing without an owner.
+ */
+import { getOwner, getText } from "../../content/server";
+import { Photo } from "../ui";
+
+interface Props {
+  /** The owner's portrait; defaults to owner.portrait in company.yaml. */
+  image?: string;
+}
+const locale = Astro.currentLocale!;
+const owner = await getOwner(locale);
+const text = await getText(locale);
+const { image = owner?.portrait } = Astro.props;
+const byline = owner && [owner.name, owner.role].filter(Boolean).join(", ");
+---
+
+{owner && (
+  <div class="flex items-center gap-4">
+    <Photo
+      priority
+      src={image}
+      alt={text.hero.photoAlt}
+      class="size-16 shrink-0 rounded-full sm:size-20"
+      noCaption
+    />
+    <p class="text-base-content/75">{byline}</p>
+  </div>
+)}

@@ -1,0 +1,34 @@
+---
+/**
+ * The dispatch number set as large as the page allows, linking to
+ * contact.phoneHref in company.yaml. Renders nothing without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+{contact.phone && (
+  <a
+    href={contact.phoneHref}
+    class:list={[
+      "block font-figure text-[clamp(3rem,12vw,7.5rem)] text-primary hover:underline",
+      className,
+    ]}
+  >
+    {contact.phone}
+  </a>
+)}

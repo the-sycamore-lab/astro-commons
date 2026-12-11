@@ -3,79 +3,24 @@
  * Hero variant: "Letter". A note to the neighbors on lined paper, signed with
  * the family's first names, a small snapshot clipped to the corner. Best for a
  * business that wants to sound like the people behind it.
+ * Built from HeroLetterSectionContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getFamilyNames,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { BookButton, CallButton, Photo } from "../ui";
+import { BookButton, CallButton } from "../ui";
+import HeroLetterSectionContainer from "./hero-letter-section-container.astro";
+import LetterNoteBlock from "./letter-note-block.astro";
+import LetterSnapshotBlock from "./letter-snapshot-block.astro";
 
 interface Props {
   title?: string;
   image?: string;
 }
 
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const familyNames = await getFamilyNames(locale);
-const { title = text.hero.letter.title, image } = Astro.props;
-const signature = familyNames ?? company.name;
+const { title, image } = Astro.props;
 ---
 
-<section class="pt-8 pb-16 sm:pt-12 lg:pb-24">
-  <div class="wrap">
-    <h1 class="mx-auto max-w-3xl text-center font-display text-[2.6rem] sm:text-6xl">
-      {title}
-    </h1>
-    <article class="letter-sheet relative mx-auto mt-10 max-w-3xl paper px-6 py-10 sm:mt-14 sm:px-14 sm:pt-14">
-      <figure class="letter-snapshot relative float-right mb-4 ml-4 w-32 rounded-xl bg-base-100 p-1.5 pb-2 shadow-lg sm:-mt-24 sm:-mr-24 sm:w-56 sm:p-2.5">
-        <Photo
-          priority
-          src={image}
-          alt={text.hero.letter.photoAlt}
-          brief={text.hero.letter.photoBrief}
-          class="aspect-square w-full rounded-lg"
-        />
-      </figure>
-      <p class="font-hand text-3xl">{text.hero.letter.greeting}</p>
-      <div class="mt-6 space-y-5 text-lg leading-8">
-        {text.hero.letter.body.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-      </div>
-      <p class="mt-8 font-hand text-2xl">{text.hero.letter.signOff}</p>
-      <p class="mt-1 font-hand text-3xl text-primary sm:text-4xl">
-        {signature}
-      </p>
-      <div class="clear-both flex flex-wrap gap-3 pt-10">
-        <CallButton class="btn-lg btn-primary" />
-        <BookButton class="btn-outline btn-lg" />
-      </div>
-    </article>
-  </div>
-</section>
-
-<style>
-  /* Faint ruled lines, 2rem apart like the body text's line height. */
-  .letter-sheet {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0 calc(2rem - 1px),
-      color-mix(in oklab, var(--color-primary) 14%, transparent)
-        calc(2rem - 1px) 2rem
-    );
-    background-position: 0 1.6rem;
-  }
-  .letter-snapshot {
-    rotate: 4deg;
-  }
-</style>
+<HeroLetterSectionContainer title={title}>
+  <LetterSnapshotBlock slot="snapshot" image={image} />
+  <LetterNoteBlock slot="letter" />
+  <CallButton slot="actions" class="btn-lg btn-primary" />
+  <BookButton slot="actions" class="btn-outline btn-lg" />
+</HeroLetterSectionContainer>

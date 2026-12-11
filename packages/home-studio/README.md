@@ -149,7 +149,17 @@ export const { Header, Footer, HeroSection, ServicesSection, CtaSection } =
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
-Each header is also sold in parts, for a site whose header should leave something out. `BarHeaderContainer` (slots `start` and `end`) and `CenteredHeaderContainer` (slots `start`, `center`, `end` and `nav`) are the frames, filled with `Logo`, `NavLinks`, `HeaderControls` (language switcher and light/dark toggle), `BookButton` and `MobileNav`. Build the header in a component of the site's own and pick it as the `Header` variant:
+**Recomposing.** The headers, footers, mobile menu, heroes, CTAs and the contact, booking, message, service and use case pages' bodies are also sold in parts, for a site that wants one without some of its blocks. Each is a `…Container` (the frame, with named slots) filled with parts that read their own data and render nothing without it:
+
+- `BarHeaderContainer` (slots `start`, `end`) and `CenteredHeaderContainer` (`start`, `center`, `end`, `nav`): `Logo`, `NavLinks`, `HeaderControls` (language switcher and light/dark toggle), `BookButton` and `MobileNav`.
+- `MobileNavContainer` (`links`, `actions`): `MobileNavLinks`, `EnquireButton`, `BookButton`.
+- `ColumnsFooterContainer` (`top`, `columns`, `bottom`): `StatementNote`, `StudioColumn`, `PagesColumn`, `GuidesColumn`, `SocialColumn`, `CopyrightLine` (`mark` adds the logo mark), `PrivacyLink`. `LineFooterContainer` (`start`, `end`): `FooterNavLinks`, `EmailLink`, `PrivacyLink`, `CopyrightLine`.
+- `HeroLogoSectionContainer` (`top`, `actions`, `bottom`): `StudioMarkBlock`, `EnquireButton`, `BookButton`, `FeaturedServicesLine`. `HeroStatementSectionContainer` (`top`, `actions`, `end`): `TaglineNote`, `EnquireButton`, `BookButton`, `FeaturedServicesList`.
+- `CtaBandSectionContainer` (`actions`, `bottom`): `EnquireButton`, `BookButton`, `ContactLinks`. `CtaSplitSectionContainer` (`panels`, `bottom`): `EnquireOptionCard`, `BookOptionCard`, `ContactLinks`.
+- `EnquirySectionContainer` (`form`, `details`): `EnquiryForm`, `EmailBlock`, `PhoneBlock`, `AddressBlock`, `HoursBlock`, `ContactLinks`, `BookCallCard`. `AppointmentSectionContainer` (`start`, `end`): `CallDurationLine`, `CallStepsList`, `SchedulerBlock`. `MessageSectionContainer` (the wording in the default slot, `actions`, `bottom`): `EnquireButton`, `BookButton`, `HomeLinkLine`.
+- `ServiceDetailSectionContainer` (`service`; slots `details`, `actions`, `bottom`): `ServiceFactsList`, `DeliverablesList`, `EnquireButton`, `BookButton`, `RelatedServicesList`. `UseCaseDetailSectionContainer` (`useCase`; `details`, `actions`): `UseCaseFeaturesList`, `ServiceLinkNote`, `BookButton`, `EnquireButton`.
+
+Section containers take the section's `title` and `intro` with the same default wording. A slot whose wrapper would leave an empty row, grid or card behind is skipped when nothing is put in it. Build the component in a file of the site's own and use it in place of the original (picking it as the variant where the original is one), e.g. a `Header`:
 
 ```astro
 ---

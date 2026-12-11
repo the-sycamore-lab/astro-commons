@@ -1,0 +1,72 @@
+---
+/**
+ * The service's dark console: its starting price, "available 24/7" when the
+ * service is an emergency one and emergency.enabled is set, the service lines
+ * it is offered for, and the compact booking form (ruled off from the rest,
+ * when it has somewhere to send).
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
+import type { CollectionEntry } from "astro:content";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookingForm } from "../forms";
+import { Icon } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const details = service.data;
+const lineLabels = details.lines.map((line) => text.lines[line]).join(", ");
+const offeredFor = `${text.services.detail.offeredFor}: ${lineLabels}`;
+const showEmergency = details.emergency && company.emergency?.enabled;
+const hasForm = Boolean(getFormAction(company.contact.email));
+const summaryRule = hasForm && "border-b border-base-300 pb-5";
+---
+
+<div
+  data-theme="dark"
+  class="rounded-box bg-neutral p-5 text-neutral-content sm:p-7"
+>
+  <div
+    class:list={["flex flex-wrap items-end justify-between gap-4", summaryRule]}
+  >
+    {details.priceFrom && (
+      <p class="flex flex-col">
+        <span class="font-label opacity-80">
+          {text.services.detail.priceStartingAt}
+        </span>
+        <strong class="font-figure text-6xl text-primary">
+          {details.priceFrom}
+        </strong>
+      </p>
+    )}
+    <div class="text-sm">
+      {showEmergency && (
+        <p class="flex items-center gap-2 font-semibold">
+          <Icon name="clock" size={16} />
+          {text.services.detail.available247}
+        </p>
+      )}
+      <p class="opacity-80">{offeredFor}</p>
+    </div>
+  </div>
+  <BookingForm
+    compact
+    id="service-book"
+    title={text.services.detail.book}
+    class="mt-5"
+  />
+</div>

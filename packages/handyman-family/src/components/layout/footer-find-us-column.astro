@@ -1,0 +1,62 @@
+---
+/**
+ * The footer's "find us" column: the address and the opening hours from
+ * company.yaml. Renders nothing when neither is set.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const hours = company.hours ?? [];
+const hasAddress = addressLines.length > 0;
+const hasHours = hours.length > 0;
+const hasFindUs = hasAddress || hasHours;
+---
+
+{hasFindUs && (
+  <div>
+    <h2 class="font-display text-xl">{text.footer.findUs}</h2>
+    <ul class="mt-4 space-y-3 text-neutral-content/80">
+      {hasAddress && (
+        <li class="flex gap-2">
+          <Icon name="pin" size={20} class="mt-0.5 shrink-0" />
+          <address class="not-italic">
+            {addressLines.map((line, index) => (
+              <>
+                {index > 0 && <br />}
+                {line}
+              </>
+            ))}
+          </address>
+        </li>
+      )}
+      {hasHours && (
+        <li class="flex gap-2">
+          <Icon name="clock" size={20} class="mt-0.5 shrink-0" />
+          <dl class="grid grid-cols-[auto_1fr] gap-x-3">
+            {hours.map((entry) => (
+              <>
+                <dt>{entry.days}</dt>
+                <dd>{entry.time}</dd>
+              </>
+            ))}
+          </dl>
+        </li>
+      )}
+    </ul>
+  </div>
+)}

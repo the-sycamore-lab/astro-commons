@@ -113,6 +113,29 @@ A new page that lists a collection gets its row in `page-content.ts` in the same
 something else (a booking URL in `company.yaml`) gets its own condition in `hasPageContent`. `handyman-corp` is
 the reference.
 
+## Recomposable components
+
+A component built from several blocks that a client may want without some of them (a header, footer, mobile
+menu, hero, CTA, contact section) ships in three layers, so a site can use it as it is or rebuild it from the
+pieces it keeps:
+
+- **`<Name>Container`**: the frame and layout only, with named slots for positions (`start`, `end`, `top`,
+  `actions`, `links`, `columns`, `bottom`…). A slot's wrapper is skipped with `Astro.slots.has` when an empty one
+  would leave chrome behind (a border, padding, a band). `Astro.slots.has` is true for a part that renders
+  nothing, so when layout depends on what a slot shows (a grid's columns, a wrapper `<li>`), render it with
+  `await Astro.slots.render(name)`, test the result (ignoring a `<script>` a form leaves behind), and output it
+  with `<Fragment set:html>`. A section's container takes the section's `title` and
+  `intro` with the same wording defaults, so a site that rebuilds it keeps the default text.
+- **Parts**: every block that shows data is a component of its own in the same folder (`ContactNote`,
+  `DispatchBar`, a footer column), reading its own data and rendering nothing without it. Existing UI blocks
+  (`Logo`, `BookButton`, `ContactLinks`) are parts already.
+- **`<Name>`**: the container with the parts in its slots, passing its props through. Classes that only this
+  composition needs stay on the part at the call site (`<BookButton slot="end" class="btn-sm" />`).
+
+Every container and part is exported from its folder's barrel, and the README's "Recomposing" paragraph lists
+them with their slots. Containers stay out of the variant `catalog`. Not for repeated items (work cards, review
+cards), form fields or a single decoration.
+
 ## Done
 
 - Each required feature renders in the demo's dev server (`npx nx run <theme>-demo:run`), on the home page and

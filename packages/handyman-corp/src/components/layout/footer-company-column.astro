@@ -1,0 +1,76 @@
+---
+/**
+ * The footer's company column: the logo, then the tagline and a few facts
+ * (years in business, technicians), the license and insurance, and the social
+ * links, each when company.yaml sets it.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyYearsInBusiness,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Logo } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
+const text = await getText(locale);
+const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
+const technicians = company.stats?.technicians;
+const facts = [
+  yearsInBusiness && text.footer.years,
+  technicians && `${technicians} ${text.staff}`,
+].filter(Boolean);
+const credentials = [
+  company.credentials?.license,
+  company.credentials?.insured,
+].filter(Boolean);
+const taglineText = company.tagline ? `${company.tagline}. ` : undefined;
+const factsText =
+  facts.length > 0 ? `${facts.join(", ")}, ${text.footer.facts}` : undefined;
+const showIntro = Boolean(company.tagline) || facts.length > 0;
+const hasCredentials = credentials.length > 0;
+const hasSocials = socials.length > 0;
+---
+
+<div>
+  <Logo inverse />
+  {showIntro && (
+    <p class="mt-4 max-w-xs text-neutral-content/80">
+      {taglineText}
+      {factsText}
+    </p>
+  )}
+  {hasCredentials && (
+    <p class="mt-4 text-sm text-neutral-content/70">
+      {credentials.map((c, i) => (
+        <>
+          {i > 0 && <br />}
+          {c}
+        </>
+      ))}
+    </p>
+  )}
+  {hasSocials && (
+    <ul class="mt-5 flex flex-wrap gap-3 text-sm">
+      {socials.map(([name, url]) => (
+        <li>
+          <a
+            href={url}
+            class="capitalize underline underline-offset-4"
+            rel="noopener"
+          >
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

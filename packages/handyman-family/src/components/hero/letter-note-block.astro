@@ -1,0 +1,34 @@
+---
+/**
+ * The letter itself: a greeting, the note to the neighbors and a sign-off,
+ * signed with the family's first names (from team.yaml), or the company name
+ * without them.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getFamilyNames,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const familyNames = await getFamilyNames(locale);
+const signature = familyNames ?? company.name;
+---
+
+<p class="font-hand text-3xl">{text.hero.letter.greeting}</p>
+<div class="mt-6 space-y-5 text-lg leading-8">
+  {text.hero.letter.body.map((paragraph) => (
+    <p>{paragraph}</p>
+  ))}
+</div>
+<p class="mt-8 font-hand text-2xl">{text.hero.letter.signOff}</p>
+<p class="mt-1 font-hand text-3xl text-primary sm:text-4xl">{signature}</p>

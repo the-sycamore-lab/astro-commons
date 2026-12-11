@@ -1,0 +1,33 @@
+---
+/**
+ * Menu item with a full-width call button. Renders nothing without
+ * contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const callLabel = text.callPhone;
+---
+
+{contact.phone && (
+  <li class="py-3">
+    <a href={contact.phoneHref} class="btn w-full btn-primary">
+      <Icon name="phone" size={18} /> {callLabel}
+    </a>
+  </li>
+)}

@@ -1,0 +1,29 @@
+---
+/** "© <year> <legal name>", with the logo mark before it when `mark` is set. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { LogoMark } from "../ui";
+
+interface Props {
+  /** Shows the logo mark before the line. */
+  mark?: boolean;
+}
+const { mark = false } = Astro.props;
+const { data: company } = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const year = new Date().getFullYear();
+const copyright = `© ${year} ${company.legalName ?? company.name}`;
+---
+
+{mark ? (
+  <div class="flex items-center gap-3">
+    <LogoMark class="h-5" decorative />
+    <p>{copyright}</p>
+  </div>
+) : (
+  <p>{copyright}</p>
+)}

@@ -3,87 +3,20 @@
  * Hero variant: a large left-aligned headline with the intro and buttons
  * under it, and the services as a numbered index on the right. For a studio
  * that leads with what it says rather than its mark.
+ * Built from HeroStatementSectionContainer and parts a site can recompose.
  */
-import {
-  destructureLocalizedId,
-  getLocalizedEntry,
-} from "@sycamore-lab/astro-i18n/server";
-import { getRelativeLocaleUrl } from "astro:i18n";
-
-import {
-  collectionIds,
-  getText,
-  listServices,
-  singletonEntryIds,
-} from "../../content/server";
-import { BookButton, EnquireButton, LogoMark } from "../ui";
+import { BookButton, EnquireButton } from "../ui";
+import FeaturedServicesList from "./featured-services-list.astro";
 import type { HeroComponentProps } from "./hero-component-props";
+import HeroStatementSectionContainer from "./hero-statement-section-container.astro";
+import TaglineNote from "./tagline-note.astro";
 
 type Props = HeroComponentProps;
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const { title = text.hero.title, intro = text.hero.intro } = Astro.props;
-const services = (await listServices({ featuredOnly: true }, locale)).map(
-  (service, index) => ({
-    title: service.data.title,
-    number: String(index + 1).padStart(2, "0"),
-    href: getRelativeLocaleUrl(
-      locale,
-      `/services/${destructureLocalizedId(service.id).id}`,
-    ),
-  }),
-);
-const eyebrow = company.tagline ?? company.name;
-const hasServices = services.length > 0;
 ---
 
-<section class="border-b hairline">
-  <div class="wrap grid gap-16 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-end lg:py-32">
-    <div>
-      <div class="flex items-center gap-4">
-        <LogoMark class="h-9" decorative />
-        <p class="label-mono text-base-content/60">{eyebrow}</p>
-      </div>
-      <h1 class="mt-10 font-display text-5xl sm:text-7xl lg:text-8xl">
-        {title}
-      </h1>
-      <p class="mt-8 max-w-xl text-lg text-base-content/70 sm:text-xl">
-        {intro}
-      </p>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <EnquireButton class="btn-lg btn-primary" />
-        <BookButton class="btn-ghost btn-lg" />
-      </div>
-    </div>
-    {hasServices && (
-      <nav aria-label={text.hero.servicesLabel}>
-        <ul class="border-t hairline">
-          {services.map((service) => (
-            <li class="border-b hairline">
-              <a
-                href={service.href}
-                class="group flex items-baseline gap-5 py-4"
-              >
-                <span class="label-mono text-base-content/50">
-                  {service.number}
-                </span>
-                <span class="flex-1 text-lg">{service.title}</span>
-                <span
-                  class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-                  aria-hidden="true"
-                >
-                  →
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )}
-  </div>
-</section>
+<HeroStatementSectionContainer {...Astro.props}>
+  <TaglineNote slot="top" />
+  <EnquireButton slot="actions" class="btn-lg btn-primary" />
+  <BookButton slot="actions" class="btn-ghost btn-lg" />
+  <FeaturedServicesList slot="end" />
+</HeroStatementSectionContainer>

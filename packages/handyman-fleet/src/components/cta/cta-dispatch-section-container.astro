@@ -1,0 +1,47 @@
+---
+/**
+ * CtaDispatchSection's frame: a dark band with `top` over the title and body,
+ * `bottom` under them, and `actions` on the right from lg up. Takes the same
+ * title and body, with the same defaults ("call now" with emergency service
+ * on and contact.phone set, "ready when you are" otherwise). Fill it with the
+ * parts CtaDispatchSection uses (DispatchStatus, DispatchNumberLine,
+ * ContactLinks, BookButton) to build a CTA that leaves some of them out.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { phone } = company.contact;
+const emergency =
+  phone && company.emergency?.enabled ? company.emergency : undefined;
+const {
+  title = emergency ? text.cta.dispatch.title : text.cta.dispatch.readyTitle,
+  body = emergency ? emergency.note : text.cta.dispatch.readyBody,
+} = Astro.props;
+---
+
+<section data-theme="dark" class="bg-neutral text-neutral-content">
+  <div class="wrap grid gap-6 py-12 lg:grid-cols-[1fr_auto] lg:items-end lg:py-16">
+    <div>
+      <slot name="top" />
+      <h2 class="mt-4 max-w-2xl font-display text-4xl sm:text-5xl">{title}</h2>
+      <p class="mt-3 max-w-xl text-lg opacity-85">{body}</p>
+      <slot name="bottom" />
+    </div>
+    <slot name="actions" />
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+/**
+ * A contact board cell for calls and texts: the dispatch number, the
+ * emergency note (with a number to call) and a button to send a text, each
+ * when company.yaml sets it. Renders nothing without contact.phone or
+ * contact.sms.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { contact } = company;
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
+const hasReach = Boolean(contact.phone || contact.sms);
+// "Call or text" only reads right with a number to call.
+const reachTitle = contact.phone
+  ? text.contact.callOrText
+  : text.contactLinks.text;
+// The emergency note is about who answers the phone.
+const emergencyNote =
+  contact.phone && emergency && `${emergency.label}. ${emergency.note}`;
+---
+
+{hasReach && (
+  <div class="p-5 sm:p-6">
+    <h2 class="font-label text-base-content/75">{reachTitle}</h2>
+    {contact.phone && (
+      <a
+        href={contact.phoneHref}
+        class="mt-1 block font-figure text-4xl hover:text-secondary"
+      >
+        {contact.phone}
+      </a>
+    )}
+    {emergencyNote && (
+      <p class="mt-2 text-sm text-base-content/75">{emergencyNote}</p>
+    )}
+    {contact.sms && (
+      <a href={contact.sms} class="btn mt-3 btn-outline btn-sm">
+        <Icon name="message" size={16} />
+        {text.contact.sendText}
+      </a>
+    )}
+  </div>
+)}

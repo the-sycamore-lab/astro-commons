@@ -1,0 +1,33 @@
+---
+/**
+ * HeroBoardSection's frame: a dark band with `top` over the title, `actions`
+ * beside the title from lg up, and `bottom` under them. Takes the same title,
+ * with the same default. Fill it with the parts HeroBoardSection uses
+ * (DispatchStatus, BookButton, CallButton, DispatchFiguresList,
+ * ServiceLineLinksBlock) to build a hero that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.hero.board.title } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section data-theme="dark" class="bg-neutral text-neutral-content">
+  <div class="wrap py-10 lg:py-16">
+    <slot name="top" />
+    <div class="mt-5 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+      <h1 class="font-display text-[clamp(2.75rem,7vw,5.5rem)]">{title}</h1>
+      {hasActions && (
+        <div class="flex flex-wrap gap-3 lg:justify-end">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+    <slot name="bottom" />
+  </div>
+</section>

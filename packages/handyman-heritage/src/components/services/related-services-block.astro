@@ -1,0 +1,46 @@
+---
+/** The other services in the same category, as buttons. Renders nothing when there are none. */
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+} from "@sycamore-lab/astro-i18n/server";
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText } from "../../content/server";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const related = (await getLocalizedCollection(locale, collectionIds.services))
+  .filter(
+    (other) =>
+      other.data.category === service.data.category && other.id !== service.id,
+  )
+  .map((other) => ({
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(other.id).id}`,
+    ),
+    title: other.data.title,
+  }));
+const hasRelated = related.length > 0;
+---
+
+{hasRelated && (
+  <section class="mt-12">
+    <h2 class="font-display text-2xl">{text.services.detail.related}</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {related.map((relatedService) => (
+        <li>
+          <a href={relatedService.href} class="btn btn-outline btn-sm">
+            {relatedService.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

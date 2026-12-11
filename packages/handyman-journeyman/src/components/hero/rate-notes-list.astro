@@ -1,0 +1,26 @@
+---
+/**
+ * The fine print under the rates (rates.notes in company.yaml). Renders
+ * nothing without notes.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const notes = company.rates?.notes ?? [];
+const hasNotes = notes.length > 0;
+---
+
+{hasNotes && (
+  <ul class="mt-6 list-inside list-[square] space-y-1 text-sm text-base-content/75">
+    {notes.map((note) => (
+      <li>{note}</li>
+    ))}
+  </ul>
+)}

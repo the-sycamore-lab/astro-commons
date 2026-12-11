@@ -1,0 +1,14 @@
+---
+/** Every page as a list item in large type, for MobileNavContainer's `links`. */
+import { getNav } from "./nav";
+
+const nav = await getNav(Astro.currentLocale!);
+---
+
+{nav.map((item) => (
+  <li>
+    <a href={item.href} class="block py-2 font-display text-3xl">
+      {item.label}
+    </a>
+  </li>
+))}

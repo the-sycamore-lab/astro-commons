@@ -1,0 +1,41 @@
+---
+/**
+ * The copyright line with company.yaml's legalName (or name), followed by the
+ * license and insurance when company.yaml sets them (on a line of their own
+ * below sm).
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const credentials = [
+  company.credentials?.license,
+  company.credentials?.insured,
+].filter(Boolean);
+const hasCredentials = credentials.length > 0;
+const year = new Date().getFullYear();
+const legalName = company.legalName ?? company.name;
+// A name ending in "Inc." already closes the sentence.
+const copyrightName = legalName.endsWith(".") ? legalName : `${legalName}.`;
+---
+
+<p>
+  © {year} {copyrightName} {text.footer.rights}
+  {hasCredentials && (
+    <>
+      <br class="sm:hidden" />
+      <span class="sm:ml-2">{credentials.join(". ")}</span>
+    </>
+  )}
+</p>

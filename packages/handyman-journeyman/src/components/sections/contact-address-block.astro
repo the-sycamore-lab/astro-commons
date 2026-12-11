@@ -1,0 +1,26 @@
+---
+/**
+ * Where the business is based, one address line per line. Renders nothing
+ * without an address in company.yaml.
+ */
+import { getCompanyAddressLines, getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const hasAddress = addressLines.length > 0;
+---
+
+{hasAddress && (
+  <div class="py-5">
+    <h2 class="field-label">{text.contact.based}</h2>
+    <address class="mt-1 not-italic">
+      {addressLines.map((line, index) => (
+        <>
+          {index > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </address>
+  </div>
+)}

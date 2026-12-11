@@ -1,0 +1,32 @@
+---
+/** The service's warning signs between double rules. Renders nothing without signs. */
+import type { CollectionEntry } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const text = await getText(Astro.currentLocale!);
+const { signs } = service.data;
+const hasSigns = signs.length > 0;
+---
+
+{hasSigns && (
+  <section class="mb-10 border-y-4 border-double border-base-content/50 py-6">
+    <h2 class="font-display text-2xl">{text.services.detail.signs}</h2>
+    <ul class="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+      {signs.map((sign) => (
+        <li class="flex gap-3">
+          <span
+            class="mt-2.5 size-2 shrink-0 rotate-45 bg-secondary"
+            aria-hidden="true"
+          ></span>
+          {sign}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

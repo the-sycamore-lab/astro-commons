@@ -1,0 +1,53 @@
+---
+/**
+ * The footer's company column: the logo, then the tagline, the license and
+ * insurance, and the social links, each when company.yaml sets it.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { Logo } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
+const credentials = [
+  company.credentials?.license,
+  company.credentials?.insured,
+].filter(Boolean);
+const hasCredentials = credentials.length > 0;
+const hasSocials = socials.length > 0;
+---
+
+<div>
+  <Logo inverse />
+  {company.tagline && (
+    <p class="mt-4 max-w-xs text-neutral-content/80">{company.tagline}</p>
+  )}
+  {hasCredentials && (
+    <ul class="mt-4 space-y-1 text-sm text-neutral-content/75">
+      {credentials.map((credential) => (
+        <li>{credential}</li>
+      ))}
+    </ul>
+  )}
+  {hasSocials && (
+    <ul class="mt-5 flex flex-wrap gap-2 text-sm">
+      {socials.map(([name, url]) => (
+        <li>
+          <a
+            href={url}
+            class="inline-block rounded-full border border-neutral-content/30 px-3 py-1 capitalize hover:border-accent hover:text-accent"
+            rel="noopener"
+          >
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

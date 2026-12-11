@@ -1,0 +1,37 @@
+---
+/**
+ * HeroPhotoSection's frame: the headline with `body` under it, then `actions`
+ * in a row and `bottom`, beside `aside` from lg up. Takes the section's title,
+ * with the same default. Fill it with the parts HeroPhotoSection uses
+ * (CompanyDescriptionNote, CallButton, BookButton, AnsweredByLine,
+ * HeroRatingLine, FamilyPhotoBlock) to build a hero that leaves some of them
+ * out.
+ */
+import { getText } from "../../content/server";
+
+interface Props {
+  title?: string;
+}
+
+const text = await getText(Astro.currentLocale!);
+const { title = text.hero.photo.title } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="relative overflow-hidden">
+  <div class="wrap grid items-center gap-12 pt-8 pb-16 sm:pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:pt-16 lg:pb-24">
+    <div>
+      <h1 class="font-display text-[2.6rem] sm:text-6xl lg:text-[3.9rem]">
+        {title}
+      </h1>
+      <slot name="body" />
+      {hasActions && (
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <slot name="actions" />
+        </div>
+      )}
+      <slot name="bottom" />
+    </div>
+    <slot name="aside" />
+  </div>
+</section>

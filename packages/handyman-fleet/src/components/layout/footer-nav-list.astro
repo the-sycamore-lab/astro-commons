@@ -1,0 +1,21 @@
+---
+/** The standard pages as a footer nav, in one wrapping row. */
+import { getText } from "../../content/server";
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const nav = await getNav(locale);
+---
+
+<nav aria-label={text.nav.footer} class="p-5">
+  <ul class="flex flex-wrap gap-x-5 gap-y-2">
+    {nav.map((item) => (
+      <li>
+        <a href={item.href} class="hover:underline">
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

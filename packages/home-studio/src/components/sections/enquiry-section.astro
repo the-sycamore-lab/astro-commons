@@ -5,117 +5,35 @@
  * way to arrange one). The email and phone show when contact sets them. When the form has nowhere to send (no Web3Forms
  * key and no contact.email) it goes with its title and intro, and the details
  * take the full width.
+ * Built from EnquirySectionContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
-
-import {
-  collectionIds,
-  getCompanyAddressLines,
-  getText,
-  hasPageContent,
-  singletonEntryIds,
-} from "../../content/server";
+import { getText } from "../../content/server";
 import { EnquiryForm } from "../forms";
-import { BookButton, ContactLinks } from "../ui";
+import { ContactLinks } from "../ui";
+import AddressBlock from "./address-block.astro";
+import BookCallCard from "./book-call-card.astro";
+import EmailBlock from "./email-block.astro";
+import EnquirySectionContainer from "./enquiry-section-container.astro";
+import HoursBlock from "./hours-block.astro";
+import PhoneBlock from "./phone-block.astro";
 
 interface Props {
   title?: string;
   intro?: string;
 }
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const { title = text.contact.formTitle, intro = text.contact.formIntro } =
-  Astro.props;
-const addressLines = await getCompanyAddressLines(locale);
-const { contact } = company;
-const hours = company.hours ?? [];
-const hasAddress = addressLines.length > 0;
-const hasHours = hours.length > 0;
-const emailHref = contact.email && `mailto:${contact.email}`;
-const hasForm = Boolean(getFormAction(contact.email));
-const hasBookPage = await hasPageContent("/book", locale);
-const layoutClass = hasForm
-  ? "grid gap-16 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-20"
-  : undefined;
-const detailsClass = hasForm ? "lg:border-l lg:hairline lg:pl-12" : "";
+const text = await getText(Astro.currentLocale);
 ---
 
-<section class="wrap pb-24">
-  <div class={layoutClass}>
-    {hasForm && (
-      <div>
-        <h2 class="font-display text-3xl sm:text-4xl">{title}</h2>
-        <p class="mt-3 mb-10 max-w-xl text-base-content/70">{intro}</p>
-        <EnquiryForm />
-      </div>
-    )}
-    <div class:list={["space-y-8", detailsClass]}>
-      {emailHref && (
-        <div>
-          <h2 class="label-mono text-base-content/55">
-            {text.contact.emailTitle}
-          </h2>
-          <a href={emailHref} class="mt-2 inline-block link text-lg break-all">
-            {contact.email}
-          </a>
-        </div>
-      )}
-      {contact.phone && (
-        <div>
-          <h2 class="label-mono text-base-content/55">
-            {text.contact.phoneTitle}
-          </h2>
-          <a href={contact.phoneHref} class="mt-2 inline-block link text-lg">
-            {contact.phone}
-          </a>
-        </div>
-      )}
-      {hasAddress && (
-        <div>
-          <h2 class="label-mono text-base-content/55">
-            {text.contact.studioTitle}
-          </h2>
-          <address class="mt-2 text-lg not-italic">
-            {addressLines.map((line) => (
-              <p>{line}</p>
-            ))}
-          </address>
-        </div>
-      )}
-      {hasHours && (
-        <div>
-          <h2 class="label-mono text-base-content/55">
-            {text.contact.hoursTitle}
-          </h2>
-          <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
-            {hours.map((entry) => (
-              <>
-                <dt class="text-base-content/65">{entry.days}</dt>
-                <dd>{entry.time}</dd>
-              </>
-            ))}
-          </dl>
-        </div>
-      )}
-      <ContactLinks
-        title={text.contactLinks.title}
-        exclude={["call", "email"]}
-      />
-      {hasBookPage && (
-        <div class="rounded-box bg-base-200 p-6">
-          <h2 class="font-display text-2xl">{text.contact.bookTitle}</h2>
-          <p class="mt-2 text-sm text-base-content/70">
-            {text.contact.bookBody}
-          </p>
-          <BookButton class="mt-5 btn-primary" />
-        </div>
-      )}
-    </div>
-  </div>
-</section>
+<EnquirySectionContainer {...Astro.props}>
+  <EnquiryForm slot="form" />
+  <EmailBlock slot="details" />
+  <PhoneBlock slot="details" />
+  <AddressBlock slot="details" />
+  <HoursBlock slot="details" />
+  <ContactLinks
+    slot="details"
+    title={text.contactLinks.title}
+    exclude={["call", "email"]}
+  />
+  <BookCallCard slot="details" />
+</EnquirySectionContainer>

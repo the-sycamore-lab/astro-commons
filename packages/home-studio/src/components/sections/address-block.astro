@@ -1,0 +1,20 @@
+---
+/** The studio's address under its label. Renders nothing without one. */
+import { getCompanyAddressLines, getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const addressLines = await getCompanyAddressLines(locale);
+const hasAddress = addressLines.length > 0;
+---
+
+{hasAddress && (
+  <div>
+    <h2 class="label-mono text-base-content/55">{text.contact.studioTitle}</h2>
+    <address class="mt-2 text-lg not-italic">
+      {addressLines.map((line) => (
+        <p>{line}</p>
+      ))}
+    </address>
+  </div>
+)}

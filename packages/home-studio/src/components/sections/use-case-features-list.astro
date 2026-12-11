@@ -1,0 +1,32 @@
+---
+/** What the studio sets up for this kind of business, as a checked list under a label. Renders nothing without features. */
+import type { CollectionEntry } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  useCase: CollectionEntry<typeof collectionIds.useCases>;
+}
+const { useCase } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const { features } = useCase.data;
+const hasFeatures = features.length > 0;
+---
+
+{hasFeatures && (
+  <div class="border-b hairline pb-6">
+    <h2 class="label-mono text-base-content/55">
+      {text.useCases.detail.features}
+    </h2>
+    <ul class="mt-4 space-y-2.5">
+      {features.map((feature) => (
+        <li class="flex gap-3">
+          <Icon name="check" size={18} class="mt-0.5 shrink-0" />
+          {feature}
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

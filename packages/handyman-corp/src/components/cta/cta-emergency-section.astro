@@ -2,51 +2,30 @@
 /**
  * CTA variant: full-width emergency band with call (when contact.phone is set)
  * and book buttons, then every other way to get in touch.
+ * Built from CtaEmergencySectionContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
 import { BookButton, CallButton, ContactLinks } from "../ui";
+import CtaEmergencySectionContainer from "./cta-emergency-section-container.astro";
 
 interface Props {
   title?: string;
   body?: string;
 }
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const emergency = company.emergency?.enabled ? company.emergency : undefined;
-const {
-  title = emergency ? text.cta.emergency.title : text.cta.emergency.readyTitle,
-  body = emergency ? emergency.note : text.cta.emergency.readyBody,
-} = Astro.props;
 ---
 
-<section class="bg-accent text-accent-content">
-  <div class="wrap flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
-    <div>
-      <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-      <p class="mt-2 text-lg opacity-90">{body}</p>
-    </div>
-    <div class="flex flex-col gap-3 lg:items-end">
-      <div class="flex flex-wrap gap-3">
-        <CallButton class="border-0 bg-base-100 text-base-content btn-lg" />
-        <BookButton class="border-current btn-outline text-accent-content btn-lg" />
-      </div>
-      <ContactLinks
-        exclude={["call"]}
-        buttonClass="border-current btn-outline text-accent-content btn-sm"
-        class="lg:justify-end"
-      />
-    </div>
-  </div>
-</section>
+<CtaEmergencySectionContainer {...Astro.props}>
+  <CallButton
+    slot="actions"
+    class="border-0 bg-base-100 text-base-content btn-lg"
+  />
+  <BookButton
+    slot="actions"
+    class="border-current btn-outline text-accent-content btn-lg"
+  />
+  <ContactLinks
+    slot="links"
+    exclude={["call"]}
+    buttonClass="border-current btn-outline text-accent-content btn-sm"
+    class="lg:justify-end"
+  />
+</CtaEmergencySectionContainer>

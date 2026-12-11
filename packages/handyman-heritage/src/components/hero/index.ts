@@ -1,2 +1,10 @@
+export { default as DescriptionNote } from "./description-note.astro";
+export { default as GenerationsList } from "./generations-list.astro";
 export { default as HeroSealSection } from "./hero-seal-section.astro";
+export { default as HeroSealSectionContainer } from "./hero-seal-section-container.astro";
 export { default as HeroStorefrontSection } from "./hero-storefront-section.astro";
+export { default as HeroStorefrontSectionContainer } from "./hero-storefront-section-container.astro";
+export { default as RatingLine } from "./rating-line.astro";
+export { default as ShopAddressBlock } from "./shop-address-block.astro";
+export { default as ShopHoursBlock } from "./shop-hours-block.astro";
+export { default as StorefrontSignBlock } from "./storefront-sign-block.astro";

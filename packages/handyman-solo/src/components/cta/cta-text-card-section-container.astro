@@ -1,0 +1,50 @@
+---
+/**
+ * CtaTextCardSection's frame: a colored card with the headline and intro,
+ * then `body`, `actions` in a row and `bottom`. Fill it with the parts
+ * CtaTextCardSection uses (ExampleTextNote, TextButton, OrCallLink,
+ * CallButton, ContactLinks, AvailabilityNote) to build a CTA that leaves some
+ * of them out.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const hasText = Boolean(contact.sms);
+const {
+  title = hasText ? text.cta.textCard.title : text.cta.textCard.titleNoText,
+  intro = hasText ? text.cta.textCard.intro : text.cta.textCard.introNoText,
+} = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="rounded-box bg-primary px-6 py-10 text-primary-content sm:px-12 sm:py-14">
+      <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+      <p class="mt-4 max-w-lg text-lg opacity-90">{intro}</p>
+      <slot name="body" />
+      {hasActions && (
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <slot name="actions" />
+        </div>
+      )}
+      <slot name="bottom" />
+    </div>
+  </div>
+</section>

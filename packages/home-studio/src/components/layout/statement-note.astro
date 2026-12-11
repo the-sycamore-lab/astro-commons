@@ -1,0 +1,10 @@
+---
+/** The footer's closing statement in large type. */
+import { getText } from "../../content/server";
+
+const text = await getText(Astro.currentLocale);
+---
+
+<p class="max-w-3xl font-display text-5xl sm:text-6xl">
+  {text.footer.statement}
+</p>

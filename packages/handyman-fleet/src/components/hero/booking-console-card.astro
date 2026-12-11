@@ -1,0 +1,33 @@
+---
+/**
+ * The compact booking form in a dark console. Renders nothing when the form
+ * has nowhere to send (no Web3Forms key and no contact.email).
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { BookingForm } from "../forms";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const hasForm = Boolean(getFormAction(company.contact.email));
+---
+
+{hasForm && (
+  <div
+    data-theme="dark"
+    class="rounded-box bg-neutral p-5 text-neutral-content shadow-xl sm:p-7"
+  >
+    <BookingForm compact id="hero-book" title={text.hero.booking.formTitle} />
+  </div>
+)}

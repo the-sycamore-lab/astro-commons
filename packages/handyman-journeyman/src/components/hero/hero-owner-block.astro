@@ -1,0 +1,41 @@
+---
+/**
+ * The owner's portrait, name and title, under a rule. Renders nothing without
+ * `owner` in company.yaml.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Photo } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { owner },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const portraitAlt = owner && `${text.owner.portrait} ${owner.name}`;
+---
+
+{owner && (
+  <div class="mt-12 flex items-center gap-4 border-t border-base-content/25 pt-6">
+    <Photo
+      priority
+      src={owner.portrait}
+      alt={portraitAlt!}
+      brief={text.owner.portraitBrief}
+      class="size-24 shrink-0 [&>span]:hidden"
+    />
+    <p class="leading-snug">
+      <span class="block font-display text-xl">{owner.name}</span>
+      {owner.title && <span class="field-label">{owner.title}</span>}
+    </p>
+  </div>
+)}

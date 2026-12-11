@@ -4,205 +4,26 @@
  * the business's details in the boxed cells of a form: who, phone, hours,
  * the work and the area, credentials. Cells with nothing to show are left out,
  * and the phone cell shows whichever of phone, text and email contact sets.
+ * Built from StubFooterContainer and parts a site can recompose.
  */
-import {
-  destructureLocalizedId,
-  getLocalizedCollection,
-  getLocalizedEntry,
-} from "@sycamore-lab/astro-i18n/server";
-import { getRelativeLocaleUrl } from "astro:i18n";
-
-import {
-  collectionIds,
-  getText,
-  listServices,
-  singletonEntryIds,
-} from "../../content/server";
-import { Logo } from "../ui";
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-
-const services = (await listServices({}, locale)).map((service) => ({
-  href: getRelativeLocaleUrl(
-    locale,
-    `/services/${destructureLocalizedId(service.id).id}`,
-  ),
-  title: service.data.title,
-}));
-const areas = (await getLocalizedCollection(locale, collectionIds.areas))
-  .slice(0, 8)
-  .map((area) => ({
-    href: getRelativeLocaleUrl(
-      locale,
-      `/service-areas/${destructureLocalizedId(area.id).id}`,
-    ),
-    name: area.data.name,
-  }));
-const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
-const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
-const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
-const owner = company.owner;
-const ownerLine = owner && [owner.name, owner.title].filter(Boolean).join(", ");
-const credentials = [
-  ...new Set(
-    [
-      company.credentials?.license,
-      company.credentials?.insured,
-      ...(company.credentials?.certifications ?? []),
-      ...(owner?.credentials ?? []),
-    ].filter(Boolean),
-  ),
-];
-const hours = company.hours ?? [];
-const hasCredentials = credentials.length > 0;
-const hasSocials = socials.length > 0;
-const hasHours = hours.length > 0;
-const hasServices = services.length > 0;
-const hasAreas = areas.length > 0;
-const { phone, phoneHref, email, sms } = company.contact;
-const emailHref = email && `mailto:${email}`;
-const hasReach = Boolean(phone || sms || email);
-const reachTitle = phone || sms ? text.header.callOrText : text.contact.email;
-const year = new Date().getFullYear();
-const legalName = company.legalName ?? company.name;
+import FooterAreasColumn from "./footer-areas-column.astro";
+import FooterBrandColumn from "./footer-brand-column.astro";
+import FooterCopyrightLine from "./footer-copyright-line.astro";
+import FooterCredentialsColumn from "./footer-credentials-column.astro";
+import FooterHoursColumn from "./footer-hours-column.astro";
+import FooterLegalList from "./footer-legal-list.astro";
+import FooterReachColumn from "./footer-reach-column.astro";
+import FooterWorkColumn from "./footer-work-column.astro";
+import StubFooterContainer from "./stub-footer-container.astro";
 ---
 
-<footer class="bg-base-200">
-  <div class="perforated">
-    <p class="wrap pt-2 field-label">{text.footer.keep}</p>
-  </div>
-  <div class="wrap py-8">
-    <div class="grid gap-px border border-base-content/25 bg-base-content/25 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="bg-base-200 p-5 sm:col-span-2">
-        <Logo />
-        {company.tagline && (
-          <p class="mt-4 max-w-md text-base-content/80">{company.tagline}</p>
-        )}
-        {ownerLine && <p class="mt-2 font-mono text-sm">{ownerLine}</p>}
-        {hasSocials && (
-          <ul class="mt-4 flex flex-wrap gap-4 text-sm">
-            {socials.map(([name, url]) => (
-              <li>
-                <a
-                  href={url}
-                  class="capitalize underline underline-offset-4"
-                  rel="noopener"
-                >
-                  {name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      {hasReach && (
-        <div class="bg-base-200 p-5">
-          <h2 class="field-label">{reachTitle}</h2>
-          {phone && (
-            <a
-              href={phoneHref}
-              class="mt-2 block font-mono text-xl font-semibold text-primary hover:underline"
-            >
-              {phone}
-            </a>
-          )}
-          {sms && (
-            <a
-              href={sms}
-              class="mt-1 block text-sm underline underline-offset-4"
-            >
-              {text.contact.sendText}
-            </a>
-          )}
-          {emailHref && (
-            <a
-              href={emailHref}
-              class="mt-3 block text-sm break-all underline underline-offset-4"
-            >
-              {email}
-            </a>
-          )}
-        </div>
-      )}
-      {hasHours && (
-        <div class="bg-base-200 p-5">
-          <h2 class="field-label">{text.contact.hours}</h2>
-          <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-            {hours.map((entry) => (
-              <>
-                <dt class="font-mono">{entry.days}</dt>
-                <dd>{entry.time}</dd>
-              </>
-            ))}
-          </dl>
-        </div>
-      )}
-      {hasServices && (
-        <div class="bg-base-200 p-5 sm:col-span-2">
-          <h2 class="field-label">{text.footer.work}</h2>
-          <ul class="mt-2 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
-            {services.map((service) => (
-              <li>
-                <a class="hover:underline" href={service.href}>
-                  {service.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {hasAreas && (
-        <div class="bg-base-200 p-5">
-          <h2 class="field-label">{text.footer.area}</h2>
-          <ul class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-1">
-            {areas.map((area) => (
-              <li>
-                <a class="hover:underline" href={area.href}>
-                  {area.name}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a class="underline underline-offset-4" href={areasHref}>
-                {text.footer.allAreas}
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
-      {hasCredentials && (
-        <div class="bg-base-200 p-5">
-          <h2 class="field-label">{text.footer.credentials}</h2>
-          <ul class="mt-2 space-y-1.5 text-sm">
-            {credentials.map((credential) => (
-              <li>{credential}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-    <div class="mt-6 flex flex-col gap-2 font-mono text-xs text-base-content/70 sm:flex-row sm:justify-between">
-      <p>
-        © {year} {legalName}. {text.footer.rights}
-      </p>
-      <ul class="flex gap-5">
-        <li>
-          <a href={privacyHref} class="hover:underline">
-            {text.footer.privacy}
-          </a>
-        </li>
-        <li>
-          <a href="/sitemap-index.xml" class="hover:underline">
-            {text.footer.sitemap}
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</footer>
+<StubFooterContainer>
+  <FooterBrandColumn slot="columns" />
+  <FooterReachColumn slot="columns" />
+  <FooterHoursColumn slot="columns" />
+  <FooterWorkColumn slot="columns" />
+  <FooterAreasColumn slot="columns" />
+  <FooterCredentialsColumn slot="columns" />
+  <FooterCopyrightLine slot="bottom" />
+  <FooterLegalList slot="bottom" />
+</StubFooterContainer>

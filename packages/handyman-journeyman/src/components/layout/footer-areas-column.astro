@@ -1,0 +1,47 @@
+---
+/**
+ * Footer cell linking the first eight service areas, then all of them.
+ * Renders nothing without areas.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const areas = (await getLocalizedCollection(locale, collectionIds.areas))
+  .slice(0, 8)
+  .map((area) => ({
+    href: getRelativeLocaleUrl(
+      locale,
+      `/service-areas/${destructureLocalizedId(area.id).id}`,
+    ),
+    name: area.data.name,
+  }));
+const areasHref = getRelativeLocaleUrl(locale, "/service-areas");
+const hasAreas = areas.length > 0;
+---
+
+{hasAreas && (
+  <div class="bg-base-200 p-5">
+    <h2 class="field-label">{text.footer.area}</h2>
+    <ul class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-1">
+      {areas.map((area) => (
+        <li>
+          <a class="hover:underline" href={area.href}>
+            {area.name}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a class="underline underline-offset-4" href={areasHref}>
+          {text.footer.allAreas}
+        </a>
+      </li>
+    </ul>
+  </div>
+)}

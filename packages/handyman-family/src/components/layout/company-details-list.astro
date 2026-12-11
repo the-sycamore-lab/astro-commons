@@ -1,0 +1,33 @@
+---
+/**
+ * The address and license from company.yaml, one per line. Renders nothing
+ * when neither is set.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const details = [addressLines.join(", "), company.credentials?.license].filter(
+  Boolean,
+);
+const hasDetails = details.length > 0;
+---
+
+{hasDetails && (
+  <ul class="text-sm text-base-content/75">
+    {details.map((detail) => (
+      <li>{detail}</li>
+    ))}
+  </ul>
+)}

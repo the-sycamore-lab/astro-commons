@@ -1,0 +1,21 @@
+---
+/** Every page in one wrapping row, as LineFooter shows them. */
+import { getText } from "../../content/server";
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const nav = await getNav(locale);
+---
+
+<nav aria-label={text.nav.footer}>
+  <ul class="flex flex-wrap gap-x-6 gap-y-2">
+    {nav.map((item) => (
+      <li>
+        <a href={item.href} class="link link-hover">
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

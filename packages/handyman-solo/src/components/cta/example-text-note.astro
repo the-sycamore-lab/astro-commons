@@ -1,0 +1,30 @@
+---
+/** An example text in a message bubble, showing what to send. Renders nothing without contact.sms. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const hasText = Boolean(contact.sms);
+---
+
+{hasText && (
+  <figure class="mt-9 max-w-sm">
+    <figcaption class="sr-only">{text.cta.textCard.exampleLabel}</figcaption>
+    <p class="rounded-[1.4rem] rounded-br-md bg-primary-content px-5 py-3.5 text-primary">
+      {text.cta.textCard.example}
+    </p>
+  </figure>
+)}

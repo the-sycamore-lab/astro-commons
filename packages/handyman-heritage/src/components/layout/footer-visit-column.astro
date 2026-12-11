@@ -1,0 +1,77 @@
+---
+/**
+ * A footer column on how to reach the shop: the phone, email, address and
+ * hours, each when company.yaml sets it. Renders nothing when it sets none.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const hours = company.hours ?? [];
+const hasAddress = addressLines.length > 0;
+const hasHours = hours.length > 0;
+const { phone, phoneHref, email } = company.contact;
+const emailHref = email && `mailto:${email}`;
+const emailMargin = phone ? "mt-1" : "mt-4";
+const hasVisit = Boolean(phone || email || hasAddress || hasHours);
+---
+
+{hasVisit && (
+  <div>
+    <h2 class="border-b border-neutral-content/30 pb-2 text-lg smallcaps">
+      {text.footer.visit}
+    </h2>
+    {phone && (
+      <a
+        href={phoneHref}
+        class="mt-4 block font-display text-3xl font-bold text-secondary hover:underline"
+      >
+        {phone}
+      </a>
+    )}
+    {emailHref && (
+      <a
+        href={emailHref}
+        class:list={[
+          "block break-all text-neutral-content/85 hover:underline",
+          emailMargin,
+        ]}
+      >
+        {email}
+      </a>
+    )}
+    {hasAddress && (
+      <address class="mt-4 text-neutral-content/85 not-italic">
+        {addressLines.map((line, index) => (
+          <>
+            {index > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </address>
+    )}
+    {hasHours && (
+      <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 text-neutral-content/85">
+        {hours.map((entry) => (
+          <>
+            <dt class="smallcaps">{entry.days}</dt>
+            <dd>{entry.time}</dd>
+          </>
+        ))}
+      </dl>
+    )}
+  </div>
+)}

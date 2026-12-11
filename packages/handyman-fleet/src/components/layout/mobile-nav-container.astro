@@ -1,0 +1,38 @@
+---
+/**
+ * MobileNav's frame: a menu button below xl that opens a panel with `top`,
+ * then `links`, then `actions` in a two-column grid. Uses <details> so it
+ * works without JavaScript. Fill it with the parts MobileNav uses
+ * (DispatchStatus, MobileNavList, BookButton, CallButton) to build a menu
+ * that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const hasActions = Astro.slots.has("actions");
+---
+
+<details class="mobile-nav xl:hidden">
+  <summary class="btn btn-square list-none btn-ghost" aria-label={text.menu}>
+    <Icon name="menu" />
+  </summary>
+  <div class="absolute inset-x-0 top-full z-40 border-y border-base-300 bg-base-100 shadow-lg">
+    <div class="wrap py-4">
+      <slot name="top" />
+      <slot name="links" />
+      {hasActions && (
+        <div class="mt-4 grid gap-2 sm:grid-cols-2">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+  </div>
+</details>
+
+<style>
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

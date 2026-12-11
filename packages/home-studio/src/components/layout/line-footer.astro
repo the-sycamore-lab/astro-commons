@@ -2,55 +2,18 @@
 /**
  * Footer variant: one quiet line with the pages, the email (when contact.email
  * is set) and the copyright.
+ * Built from LineFooterContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-import { getRelativeLocaleUrl } from "astro:i18n";
-
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { getNav } from "./nav";
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const nav = await getNav(locale);
-const year = new Date().getFullYear();
-const copyright = `© ${year} ${company.legalName ?? company.name}`;
-const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
-const { email } = company.contact;
-const emailHref = email && `mailto:${email}`;
+import CopyrightLine from "./copyright-line.astro";
+import EmailLink from "./email-link.astro";
+import FooterNavLinks from "./footer-nav-links.astro";
+import LineFooterContainer from "./line-footer-container.astro";
+import PrivacyLink from "./privacy-link.astro";
 ---
 
-<footer class="mt-8 border-t hairline">
-  <div class="wrap flex flex-col gap-6 py-10 text-sm lg:flex-row lg:items-center lg:justify-between">
-    <nav aria-label={text.nav.footer}>
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        {nav.map((item) => (
-          <li>
-            <a href={item.href} class="link link-hover">
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    <div class="flex flex-wrap gap-x-6 gap-y-2 text-base-content/60">
-      {emailHref && (
-        <a href={emailHref} class="link link-hover">
-          {email}
-        </a>
-      )}
-      <a href={privacyHref} class="link link-hover">
-        {text.footer.privacy}
-      </a>
-      <p>{copyright}</p>
-    </div>
-  </div>
-</footer>
+<LineFooterContainer>
+  <FooterNavLinks slot="start" />
+  <EmailLink slot="end" />
+  <PrivacyLink slot="end" />
+  <CopyrightLine slot="end" />
+</LineFooterContainer>

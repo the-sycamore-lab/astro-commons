@@ -1,0 +1,51 @@
+---
+/**
+ * HeroRateCardSection's frame: the headline and intro with `actions` and a
+ * `bottom` under them, beside a bordered rate card with a `stamp` on its
+ * corner, the price lists in `card` and notes in `card-bottom`. The card, and
+ * the second column with it, shows only when `card` renders something. Fill
+ * it with the parts HeroRateCardSection uses (CallButton, BookButton,
+ * HeroOwnerBlock, Stamp, GoingRatesList, FeaturedJobsList, RateNotesList,
+ * AllServicesLine) to build a hero that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import { hasVisibleMarkup } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.hero.rates.title, intro = text.hero.rates.intro } =
+  Astro.props;
+const hasActions = Astro.slots.has("actions");
+const card = await Astro.slots.render("card");
+const showCard = hasVisibleMarkup(card);
+---
+
+<section class="border-b-2 border-base-content">
+  <div
+    class:list={[
+      "wrap grid gap-12 py-12 lg:py-20",
+      showCard && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16",
+    ]}
+  >
+    <div>
+      <h1 class="max-w-[15ch] font-display text-5xl sm:text-6xl">{title}</h1>
+      <p class="mt-6 max-w-xl text-lg text-base-content/80">{intro}</p>
+      {hasActions && (
+        <div class="mt-8 flex flex-wrap gap-3">
+          <slot name="actions" />
+        </div>
+      )}
+      <slot name="bottom" />
+    </div>
+    {showCard && (
+      <div class="relative self-start border-2 border-base-content bg-base-100 p-5 pt-14 sm:p-8 sm:pt-10">
+        <slot name="stamp" />
+        <h2 class="font-display text-3xl">{text.hero.rates.card}</h2>
+        <Fragment set:html={card} />
+        <slot name="card-bottom" />
+      </div>
+    )}
+  </div>
+</section>

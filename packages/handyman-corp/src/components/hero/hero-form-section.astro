@@ -4,88 +4,24 @@
  * Best when the client wants form leads (Gene Johnson pattern). Without
  * contact.phone the call button goes, and the form goes when it has nowhere
  * to send (no Web3Forms key and no contact.email).
+ * Built from HeroFormSectionContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
-
-import {
-  collectionIds,
-  getCompanyYearsInBusiness,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { QuoteForm } from "../forms";
-import { CallButton, Icon, Stars } from "../ui";
+import { CallButton } from "../ui";
+import EmergencyNote from "./emergency-note.astro";
+import HeroFormCard from "./hero-form-card.astro";
+import HeroFormSectionContainer from "./hero-form-section-container.astro";
+import HeroPointsList from "./hero-points-list.astro";
+import HeroRatingLine from "./hero-rating-line.astro";
 
 interface Props {
   title?: string;
 }
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const yearsInBusiness = await getCompanyYearsInBusiness(locale);
-const text = await getText(locale);
-const { title = text.hero.form.title } = Astro.props;
-const leadRating = company.ratings[0];
-const ratingText =
-  leadRating &&
-  [text.ratedValue, leadRating.count != null && text.byNeighbors, text.onSource]
-    .filter(Boolean)
-    .join(" ");
-const city = company.contact.address?.city;
-const years = yearsInBusiness;
-const points = [
-  years && (city ? text.yearsServingCity : text.yearsInBusiness),
-  text.licensedEmployees,
-  company.guarantees?.[1]?.title,
-].filter(Boolean);
-const emergency = company.emergency?.enabled ? company.emergency : undefined;
-const showCall = Boolean(company.contact.phone || emergency);
-const hasForm = Boolean(getFormAction(company.contact.email));
-const columnsClass = hasForm ? "lg:grid-cols-[1.1fr_1fr]" : "";
 ---
 
-<section class="bg-base-200">
-  <div
-    class:list={["wrap grid items-center gap-10 py-14 lg:py-20", columnsClass]}
-  >
-    <div>
-      {leadRating && (
-        <p class="flex items-center gap-2 text-sm">
-          <Stars rating={leadRating.score} /> {ratingText}
-        </p>
-      )}
-      <h1 class="mt-4 font-display text-5xl sm:text-6xl lg:text-7xl">
-        {title}
-      </h1>
-      <ul class="mt-8 space-y-3 text-lg">
-        {points.map((p) => (
-          <li class="flex gap-3">
-            <Icon name="check" class="mt-1 shrink-0 text-primary" /> {p}
-          </li>
-        ))}
-      </ul>
-      {showCall && (
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <CallButton class="btn-lg btn-primary" />
-          {emergency && (
-            <span class="text-base-content/70">{emergency.note}</span>
-          )}
-        </div>
-      )}
-    </div>
-    {hasForm && (
-      <div class="rounded-box border border-base-300 bg-base-100 p-6 shadow-sm sm:p-8">
-        <QuoteForm
-          compact
-          id="hero-request"
-          title={text.hero.form.requestTitle}
-        />
-      </div>
-    )}
-  </div>
-</section>
+<HeroFormSectionContainer {...Astro.props}>
+  <HeroRatingLine slot="top" />
+  <HeroPointsList slot="body" />
+  <CallButton slot="actions" class="btn-lg btn-primary" />
+  <EmergencyNote slot="actions" />
+  <HeroFormCard slot="aside" />
+</HeroFormSectionContainer>
