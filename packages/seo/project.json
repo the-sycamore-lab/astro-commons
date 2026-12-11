@@ -36,6 +36,13 @@
         ]
       }
     },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "vitest run"
+      }
+    },
     "fix": {
       "executor": "nx:run-commands",
       "options": {

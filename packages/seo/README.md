@@ -4,6 +4,7 @@ What search engines need from every [Astro](https://astro.build) site, and one s
 
 - `/robots.txt`, which lets every crawler in and names the sitemap.
 - `SitemapLink`, a `<link rel="sitemap">` for the `<head>`.
+- Builders for schema.org structured data (`getBusinessJsonLd`, `getBreadcrumbJsonLd`…) and `JsonLd` to render it.
 - `index: false`, which puts `noindex` on every page.
 
 With `index: false`, `RobotsMeta` renders `<meta name="robots" content="noindex, nofollow">`, and `seo.index` is `false` for your own code to read. With `index: true`, the default, `RobotsMeta` renders nothing.
@@ -45,6 +46,53 @@ import { RobotsMeta, SitemapLink } from "@sycamore-lab/astro-seo/server";
   </body>
 </html>
 ```
+
+## Structured data
+
+Builders that turn plain values into schema.org JSON-LD, and `JsonLd` to render one. A value left `undefined` leaves its property out, so pass your optional content straight in.
+
+```astro
+---
+import {
+  getBusinessId,
+  getBusinessJsonLd,
+  getBreadcrumbJsonLd,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+
+const business = getBusinessJsonLd({
+  id: getBusinessId(Astro.site),
+  type: "Plumber",
+  name: "Fairwater Plumbing",
+  url: Astro.site?.href,
+  telephone: "(614) 555-0142",
+  address: { city: "Columbus", region: "OH" },
+  geo: { latitude: 39.937, longitude: -83.034 },
+  areaServed: ["Columbus", "Dublin"],
+  rating: { score: 4.9, count: 1840 },
+});
+const trail = getBreadcrumbJsonLd([
+  { name: "Home", url: "https://example.com/" },
+  { name: "Services" },
+]);
+---
+
+<JsonLd data={business} />
+<JsonLd data={trail} />
+```
+
+| Builder               | schema.org type                     | Where it belongs                  |
+| --------------------- | ----------------------------------- | --------------------------------- |
+| `getBusinessJsonLd`   | The `type` you pass, e.g. `Plumber` | Every page                        |
+| `getWebSiteJsonLd`    | `WebSite`                           | The home page                     |
+| `getBreadcrumbJsonLd` | `BreadcrumbList`                    | Beside the breadcrumbs it mirrors |
+| `getServiceJsonLd`    | `Service`                           | A service's page                  |
+| `getFaqPageJsonLd`    | `FAQPage`                           | Beside the questions it lists     |
+| `getArticleJsonLd`    | `Article`                           | A guide or post                   |
+
+`getBusinessId(Astro.site)` is the business's `@id`. Pass it as `businessId` to the other builders so a service or article names the business the layout describes. URLs and images must be absolute. A rating without a `count` is left out, because search engines require one.
+
+`JsonLd` escapes `<`, so text in your content can't close the script element.
 
 ## robots.txt and the sitemap
 

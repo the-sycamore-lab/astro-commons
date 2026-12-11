@@ -42,7 +42,7 @@ export const collections = { company };
 
 Each schema is a plain Zod schema, so you can `.extend()` it with your own fields. Their fields are in `src/`.
 
-`contact.address` is written in parts (`street`, `city`, `region`, `postalCode`, `country`) or, when the address only exists written out, as one string: `address: 12-345 Main St, Burnaby, BC V5H 0A1`. A string is read as the whole of `street`.
+`contact.address` is written in parts (`street`, `city`, `region`, `postalCode`, `country`) or, when the address only exists written out, as one string: `address: 12-345 Main St, Burnaby, BC V5H 0A1`. A string is read as the whole of `street`. `contact.geo` (`latitude`, `longitude` in decimal degrees) places the business on the map for search engines.
 
 Every field of `contactSchema` is optional, `phone` (with its `phoneHref`) and `email` included: a business sets the channels it answers on, and whatever shows an unset one should leave it out.
 

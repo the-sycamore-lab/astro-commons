@@ -8,6 +8,11 @@ import {
   destructureLocalizedId,
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
+import {
+  getArticleJsonLd,
+  getBusinessId,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -52,6 +57,14 @@ const others = (await listGuides({}, locale))
     ),
   }));
 const hasOthers = others.length > 0;
+const article = getArticleJsonLd({
+  headline: guide.data.title,
+  description: guide.data.summary,
+  url: new URL(Astro.url.pathname, Astro.site ?? Astro.url).href,
+  locale,
+  modified: updated,
+  businessId: getBusinessId(Astro.site),
+});
 ---
 
 <div class="wrap pb-8">
@@ -107,3 +120,4 @@ const hasOthers = others.length > 0;
     )}
   </div>
 </div>
+<JsonLd data={article} />

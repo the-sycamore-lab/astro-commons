@@ -1,6 +1,7 @@
 ---
 /** FAQ as an accordion, with FAQPage structured data. Renders nothing without questions. */
 import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
+import { getFaqPageJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { collectionIds, getText } from "../../content/server";
@@ -18,15 +19,12 @@ const allFaqs = await getLocalizedCollection(locale, collectionIds.faqs);
 const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;
 const faqHref = getRelativeLocaleUrl(locale, "/faq");
 const hasFaqs = faqs.length > 0;
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.data.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.data.answer },
+const faqPage = getFaqPageJsonLd(
+  faqs.map((faq) => ({
+    question: faq.data.question,
+    answer: faq.data.answer,
   })),
-};
+);
 ---
 
 {hasFaqs && (
@@ -56,6 +54,6 @@ const schema = {
         ))}
       </div>
     </div>
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <JsonLd data={faqPage} />
   </section>
 )}

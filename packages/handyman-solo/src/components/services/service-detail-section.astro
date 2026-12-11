@@ -8,6 +8,11 @@ import {
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
+import {
+  getBusinessId,
+  getServiceJsonLd,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -15,6 +20,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import {
   collectionIds,
   getText,
+  listAreaNames,
   singletonEntryIds,
 } from "../../content/server";
 import { CallButton, Photo, TextButton } from "../ui";
@@ -55,6 +61,15 @@ const hasRelated = related.length > 0;
 const emergency = company.emergency?.enabled ? company.emergency : undefined;
 const emergencyNote = details.emergency && emergency?.note;
 const canTextOrCall = Boolean(company.contact.sms || company.contact.phone);
+const absoluteBase = Astro.site ?? Astro.url;
+const serviceJsonLd = getServiceJsonLd({
+  name: details.title,
+  description: details.summary,
+  url: new URL(Astro.url.pathname, absoluteBase).href,
+  image: details.image && new URL(details.image, absoluteBase).href,
+  businessId: getBusinessId(Astro.site),
+  areaServed: await listAreaNames(locale),
+});
 ---
 
 <div class="wrap pb-8">
@@ -118,3 +133,4 @@ const canTextOrCall = Boolean(company.contact.sms || company.contact.phone);
     </section>
   )}
 </div>
+<JsonLd data={serviceJsonLd} />

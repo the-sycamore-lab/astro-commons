@@ -67,6 +67,15 @@ export async function getCompanyAddressLines(
   ].filter(Boolean) as string[];
 }
 
+/** Names of the areas served, primary areas first, as structured data lists them. */
+export async function listAreaNames(
+  locale: string = defaultLocale,
+): Promise<string[]> {
+  return (await getLocalizedCollection(locale, collectionIds.areas))
+    .sort((a, b) => Number(b.data.primary) - Number(a.data.primary))
+    .map((area) => area.data.name);
+}
+
 export async function listServices(
   { featuredOnly = false, line, limit }: ServicesQuery = {},
   locale: string = defaultLocale,
