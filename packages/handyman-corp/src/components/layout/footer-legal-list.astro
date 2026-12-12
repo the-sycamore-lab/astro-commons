@@ -1,0 +1,25 @@
+---
+/** Links to the privacy page and the sitemap. */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import { withBase } from "./with-base";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
+const sitemapHref = withBase("/sitemap-index.xml");
+---
+
+<ul class="flex gap-4">
+  <li>
+    <a href={privacyHref} class="hover:underline">
+      {text.footer.privacy}
+    </a>
+  </li>
+  <li>
+    <a href={sitemapHref} class="hover:underline">
+      {text.footer.sitemap}
+    </a>
+  </li>
+</ul>

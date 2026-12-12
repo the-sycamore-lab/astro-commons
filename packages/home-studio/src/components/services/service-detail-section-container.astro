@@ -1,0 +1,60 @@
+---
+/**
+ * ServiceDetailSection's frame: the service's write-up beside a sticky card
+ * with `details` and, when `actions` is filled, an invitation to ask with the
+ * actions under it; then `bottom` below. Adds the service's structured data.
+ * Fill it with the parts ServiceDetailSection uses (ServiceFactsList,
+ * DeliverablesList, EnquireButton, BookButton, RelatedServicesList) to build
+ * a service page that leaves some of them out.
+ */
+import {
+  getBusinessId,
+  getServiceJsonLd,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const { Content } = await render(service);
+const details = service.data;
+const hasActions = Astro.slots.has("actions");
+const absoluteBase = Astro.site ?? Astro.url;
+const serviceJsonLd = getServiceJsonLd({
+  name: details.title,
+  description: details.summary,
+  url: new URL(Astro.url.pathname, absoluteBase).href,
+  businessId: getBusinessId(Astro.site),
+});
+---
+
+<div class="wrap pb-8">
+  <div class="grid gap-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-20">
+    <div class="prose-studio max-w-2xl text-lg">
+      <Content />
+    </div>
+    <aside class="self-start rounded-box border hairline p-7 lg:sticky lg:top-8">
+      <slot name="details" />
+      {hasActions && (
+        <div class="pt-6">
+          <h2 class="font-display text-2xl">{text.services.detail.askTitle}</h2>
+          <p class="mt-2 text-sm text-base-content/70">
+            {text.services.detail.askBody}
+          </p>
+          <div class="mt-6 grid gap-2">
+            <slot name="actions" />
+          </div>
+        </div>
+      )}
+    </aside>
+  </div>
+  <slot name="bottom" />
+</div>
+<JsonLd data={serviceJsonLd} />

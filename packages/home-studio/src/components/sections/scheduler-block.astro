@@ -1,0 +1,58 @@
+---
+/**
+ * The scheduler: embedded with booking.embed in company.yaml, a button to its
+ * own page with only booking.url, or, with neither, a sentence asking to email
+ * times instead when contact.email is set. Renders nothing otherwise.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { booking, contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const embed = booking.embed;
+const linkOnly = !embed && booking.url;
+const askForEmail = Boolean(!embed && !booking.url && contact.email);
+---
+
+{embed && <iframe
+  src={embed}
+  title={text.book.schedulerTitle}
+  loading="lazy"
+  class="h-176 w-full rounded-box border hairline bg-base-100"
+></iframe>}
+{linkOnly && (
+  <div class="flex h-full flex-col items-start justify-center rounded-box border hairline p-10 sm:p-14">
+    <Icon name="calendar" size={36} />
+    <p class="mt-8 max-w-md text-lg text-base-content/70">
+      {text.book.chooseBody}
+    </p>
+    <a
+      href={booking.url}
+      rel="noopener"
+      target="_blank"
+      class="btn mt-8 btn-lg btn-primary"
+    >
+      {text.book.choose}
+      <Icon name="external" size={18} />
+    </a>
+  </div>
+)}
+{askForEmail && (
+  <div class="rounded-box bg-base-200 p-10 sm:p-14">
+    <Icon name="mail" size={36} />
+    <p class="mt-8 max-w-md text-lg">{text.book.noScheduler}</p>
+  </div>
+)}

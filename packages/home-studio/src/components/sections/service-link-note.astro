@@ -1,0 +1,40 @@
+---
+/** A link to the service the use case is part of, under a label. Renders nothing when it names none. */
+import {
+  destructureLocalizedId,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText } from "../../content/server";
+
+interface Props {
+  useCase: CollectionEntry<typeof collectionIds.useCases>;
+}
+const { useCase } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const serviceId = useCase.data.service;
+const service = serviceId
+  ? await getLocalizedEntry(locale, collectionIds.services, serviceId)
+  : undefined;
+const serviceLink = service && {
+  title: service.data.title,
+  href: getRelativeLocaleUrl(
+    locale,
+    `/services/${destructureLocalizedId(service.id).id}`,
+  ),
+};
+---
+
+{serviceLink && (
+  <p class="border-b hairline py-6">
+    <span class="block label-mono text-base-content/55">
+      {text.useCases.detail.service}
+    </span>
+    <a href={serviceLink.href} class="mt-2 inline-block link text-lg">
+      {serviceLink.title}
+    </a>
+  </p>
+)}

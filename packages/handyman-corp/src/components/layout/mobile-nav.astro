@@ -2,56 +2,21 @@
 /**
  * Small-screen menu, ending on a call button when contact.phone is set. Uses
  * <details> so it works without JavaScript.
+ * Built from MobileNavContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getText } from "../../content/server";
+import { CallButton } from "../ui";
+import MobileNavContainer from "./mobile-nav-container.astro";
+import MobileNavLinks from "./mobile-nav-links.astro";
 
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { Icon } from "../ui";
-import { getNav } from "./nav";
-
-const locale = Astro.currentLocale!;
-const {
-  data: { contact },
-} = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const nav = await getNav(locale);
-const callLabel = text.callPhone;
+const text = await getText(Astro.currentLocale!);
 ---
 
-<details class="mobile-nav xl:hidden">
-  <summary class="btn btn-square list-none btn-ghost" aria-label={text.menu}>
-    <Icon name="menu" />
-  </summary>
-  <div class="absolute inset-x-0 top-full z-40 border-t border-base-300 bg-base-100 shadow-lg">
-    <ul class="wrap flex flex-col py-3">
-      {nav.map((item) => (
-        <li>
-          <a href={item.href} class="block py-3 text-lg font-medium">
-            {item.label}
-          </a>
-        </li>
-      ))}
-      {contact.phone && (
-        <li class="py-3">
-          <a href={contact.phoneHref} class="btn w-full btn-primary">
-            <Icon name="phone" size={18} /> {callLabel}
-          </a>
-        </li>
-      )}
-    </ul>
-  </div>
-</details>
-
-<style>
-  .mobile-nav summary::-webkit-details-marker {
-    display: none;
-  }
-</style>
+<MobileNavContainer>
+  <MobileNavLinks slot="links" />
+  <CallButton
+    slot="actions"
+    class="w-full btn-primary"
+    label={text.callPhone}
+  />
+</MobileNavContainer>

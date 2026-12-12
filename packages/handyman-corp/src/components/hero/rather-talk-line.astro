@@ -1,0 +1,33 @@
+---
+/**
+ * "Rather talk?" and the phone number, linking to contact.phoneHref in
+ * company.yaml. Renders nothing without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+{contact.phone && (
+  <p class="mt-4 flex items-center gap-2 text-base-content/75">
+    <Icon name="phone" size={18} /> {text.hero.picker.ratherTalk}{" "}
+    <a href={contact.phoneHref} class="link font-semibold">
+      {contact.phone}
+    </a>
+  </p>
+)}

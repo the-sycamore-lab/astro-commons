@@ -1,0 +1,26 @@
+---
+/**
+ * MessageSection's frame: the seal over the H1 and an ornament, the wording
+ * in the default slot, then `actions` centered under it. Fill it with the
+ * parts MessageSection uses (CallButton, HomeLink) to build a message page
+ * that leaves some of them out.
+ */
+import { Ornament, Seal } from "../ui";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap flex flex-col items-center text-center">
+    <Seal decorative class="size-28 text-primary" />
+    <h1 class="mt-8 font-display text-5xl sm:text-6xl">{title}</h1>
+    <Ornament class="mt-5 w-48 text-secondary" />
+    <div class="mt-5 max-w-xl text-lg text-base-content/80 [&_a]:link">
+      <slot />
+    </div>
+    <slot name="actions" />
+  </div>
+</section>

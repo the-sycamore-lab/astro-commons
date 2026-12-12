@@ -1,0 +1,22 @@
+---
+/** Footer column with every page. */
+import { getText } from "../../content/server";
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const nav = await getNav(locale);
+---
+
+<nav aria-label={text.nav.footer}>
+  <h2 class="label-mono text-neutral-content/55">{text.footer.pages}</h2>
+  <ul class="mt-4 space-y-1">
+    {nav.map((item) => (
+      <li>
+        <a href={item.href} class="link link-hover">
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

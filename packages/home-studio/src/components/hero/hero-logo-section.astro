@@ -4,65 +4,20 @@
  * headline and intro, the two ways to start, and the featured services in one
  * line beneath. The default; quiet and symmetrical. Without logo.svg the
  * studio's name leads instead.
+ * Built from HeroLogoSectionContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getText,
-  listServices,
-  singletonEntryIds,
-} from "../../content/server";
-import { BookButton, EnquireButton, LogoMark } from "../ui";
+import { BookButton, EnquireButton } from "../ui";
+import FeaturedServicesLine from "./featured-services-line.astro";
 import type { HeroComponentProps } from "./hero-component-props";
+import HeroLogoSectionContainer from "./hero-logo-section-container.astro";
+import StudioMarkBlock from "./studio-mark-block.astro";
 
 type Props = HeroComponentProps;
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const { title = text.hero.title, intro = text.hero.intro } = Astro.props;
-const services = (await listServices({ featuredOnly: true }, locale)).map(
-  (service, index) => ({ title: service.data.title, separated: index > 0 }),
-);
-const hasLogo = Boolean(company.logo.svg);
-const eyebrow = company.tagline ?? company.name;
-const hasServices = services.length > 0;
 ---
 
-<section class="border-b hairline">
-  <div class="wrap flex flex-col items-center py-20 text-center sm:py-28 lg:py-36">
-    {hasLogo ? (
-      <LogoMark class="h-20 sm:h-24 lg:h-28" />
-    ) : (
-      <p class="font-display text-2xl">{company.name}</p>
-    )}
-    {hasLogo && <p class="mt-10 label-mono text-base-content/60">{eyebrow}</p>}
-    <h1 class="mt-6 max-w-4xl font-display text-5xl sm:text-6xl lg:text-7xl">
-      {title}
-    </h1>
-    <p class="mt-7 max-w-2xl text-lg text-base-content/70 sm:text-xl">
-      {intro}
-    </p>
-    <div class="mt-10 flex flex-wrap justify-center gap-3">
-      <EnquireButton class="btn-lg btn-primary" />
-      <BookButton class="btn-ghost btn-lg" />
-    </div>
-    {hasServices && (
-      <ul
-        class="mt-16 flex flex-wrap justify-center gap-x-3 gap-y-2 label-mono text-base-content/55"
-        aria-label={text.hero.servicesLabel}
-      >
-        {services.map((service) => (
-          <li class="flex items-center gap-3">
-            {service.separated && <span aria-hidden="true">/</span>}
-            {service.title}
-          </li>
-        ))}
-      </ul>
-    )}
-  </div>
-</section>
+<HeroLogoSectionContainer {...Astro.props}>
+  <StudioMarkBlock slot="top" />
+  <EnquireButton slot="actions" class="btn-lg btn-primary" />
+  <BookButton slot="actions" class="btn-ghost btn-lg" />
+  <FeaturedServicesLine slot="bottom" />
+</HeroLogoSectionContainer>

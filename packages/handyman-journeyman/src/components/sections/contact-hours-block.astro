@@ -1,0 +1,36 @@
+---
+/**
+ * The opening hours from company.yaml. Renders nothing without `hours`.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const hours = company.hours ?? [];
+const hasHours = hours.length > 0;
+---
+
+{hasHours && (
+  <div class="py-5">
+    <h2 class="field-label">{text.contact.hours}</h2>
+    <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+      {hours.map((entry) => (
+        <>
+          <dt class="font-mono text-sm leading-6">{entry.days}</dt>
+          <dd>{entry.time}</dd>
+        </>
+      ))}
+    </dl>
+  </div>
+)}

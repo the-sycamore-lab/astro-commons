@@ -1,0 +1,28 @@
+---
+/** A footer cell for the office: the address on one line and the license, each when company.yaml sets it. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const office = addressLines.join(", ");
+const license = company.credentials?.license;
+---
+
+<div class="p-5 text-sm">
+  <p class="font-label opacity-70">{text.footer.office}</p>
+  {office && <p>{office}</p>}
+  {license && <p class="opacity-75">{license}</p>}
+</div>

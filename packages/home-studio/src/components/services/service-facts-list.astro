@@ -1,0 +1,29 @@
+---
+/** The service's price and timeline, side by side, each when set. Renders nothing without either. */
+import type { CollectionEntry } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const facts = [
+  { label: text.services.price, value: service.data.price },
+  { label: text.services.timeline, value: service.data.timeline },
+].filter((fact) => fact.value);
+const hasFacts = facts.length > 0;
+---
+
+{hasFacts && (
+  <dl class="grid grid-cols-2 gap-6 border-b hairline pb-6">
+    {facts.map((fact) => (
+      <div>
+        <dt class="label-mono text-base-content/55">{fact.label}</dt>
+        <dd class="mt-2 text-lg font-medium">{fact.value}</dd>
+      </div>
+    ))}
+  </dl>
+)}

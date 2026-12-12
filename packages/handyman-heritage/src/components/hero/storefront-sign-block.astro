@@ -1,0 +1,31 @@
+---
+/**
+ * The firm's name lettered large on a fascia board, under "Established" and
+ * over the tagline (when company.yaml sets one).
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+<div class="fascia px-6 py-10 text-center framed sm:py-14">
+  <p class="text-xl smallcaps opacity-85">{text.seal.established}</p>
+  <p class="mt-1 font-display text-5xl leading-none font-bold sm:text-7xl lg:text-8xl">
+    {company.name}
+  </p>
+  {company.tagline && (
+    <p class="mt-4 text-xl smallcaps opacity-85">{company.tagline}</p>
+  )}
+</div>

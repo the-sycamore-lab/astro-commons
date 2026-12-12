@@ -1,0 +1,23 @@
+---
+/** Link to contact.email in company.yaml. Renders nothing without it. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+const {
+  data: {
+    contact: { email },
+  },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const emailHref = email && `mailto:${email}`;
+---
+
+{emailHref && (
+  <a href={emailHref} class="link link-hover">
+    {email}
+  </a>
+)}

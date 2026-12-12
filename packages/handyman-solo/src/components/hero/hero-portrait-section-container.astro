@@ -1,0 +1,45 @@
+---
+/**
+ * HeroPortraitSection's frame: `start` beside the big headline and intro
+ * (only while company.yaml has an owner), then `actions` in a row and
+ * `bottom` under them. Fill it with the parts HeroPortraitSection uses
+ * (PortraitPhoto, TextButton, OrCallLink, CallButton, AvailabilityNote) to
+ * build a hero that leaves some of them out.
+ */
+import { getOwner, getText } from "../../content/server";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const locale = Astro.currentLocale!;
+const owner = await getOwner(locale);
+const text = await getText(locale);
+const {
+  title = owner ? text.hero.title : text.hero.titleNoOwner,
+  intro = text.hero.intro,
+} = Astro.props;
+const hasStart = Boolean(owner) && Astro.slots.has("start");
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="pt-4 pb-20 sm:pt-10 sm:pb-28">
+  <div
+    class:list={[
+      "wrap-wide grid gap-10 md:items-end md:gap-16",
+      hasStart && "md:grid-cols-[minmax(0,19rem)_1fr]",
+    ]}
+  >
+    {hasStart && <slot name="start" />}
+    <div class="max-w-2xl">
+      <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl">{title}</h1>
+      <p class="mt-6 text-xl leading-relaxed text-base-content/80 sm:text-2xl sm:leading-relaxed">
+        {intro}
+      </p>
+      {hasActions && (
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <slot name="actions" />
+        </div>
+      )}
+      <slot name="bottom" />
+    </div>
+  </div>
+</section>

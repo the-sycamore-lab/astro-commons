@@ -1,0 +1,54 @@
+---
+/**
+ * One question ("What do you need?") + postal code, sent on to the full form
+ * on /contact with both prefilled.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedCollection,
+} from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const services = (
+  await getLocalizedCollection(locale, collectionIds.services)
+).sort((a, b) => a.data.order - b.data.order);
+const contactHref = getRelativeLocaleUrl(locale, "/contact");
+---
+
+<form
+  action={contactHref}
+  method="get"
+  class="mt-8 flex flex-col gap-3 rounded-box bg-neutral p-3 text-neutral-content sm:flex-row"
+>
+  <label class="sr-only" for="picker-service">
+    {text.hero.picker.question}
+  </label>
+  <select
+    id="picker-service"
+    name="service"
+    class="select w-full bg-base-100 text-base-content select-lg sm:flex-2"
+    required
+  >
+    <option value="" disabled selected>
+      {text.hero.picker.question}
+    </option>
+    {services.map((s) => (
+      <option value={destructureLocalizedId(s.id).id}>{s.data.title}</option>
+    ))}
+    <option value="other">{text.form.somethingElse}</option>
+  </select>
+  <label class="sr-only" for="picker-postal-code">
+    {text.form.postalCode}
+  </label>
+  <input
+    id="picker-postal-code"
+    name="postalCode"
+    placeholder={text.hero.picker.postalCode}
+    class="input w-full bg-base-100 text-base-content input-lg sm:flex-1"
+  />
+  <button class="btn btn-lg btn-secondary">{text.hero.picker.next}</button>
+</form>

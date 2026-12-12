@@ -1,0 +1,14 @@
+---
+/** The site's pages as the small-screen menu's items (`<li>`s, for MobileNavContainer's list). */
+import { getNav } from "./nav";
+
+const nav = await getNav(Astro.currentLocale!);
+---
+
+{nav.map((item) => (
+  <li>
+    <a href={item.href} class="block py-3 text-lg font-medium">
+      {item.label}
+    </a>
+  </li>
+))}

@@ -92,7 +92,17 @@ export const {
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
-Each header is also sold in parts, for a site whose header should leave something out. `PorchHeaderContainer` (slots `top`, `start`, `center` and `end`) and `PillHeaderContainer` (slots `start`, `center` and `end`) are the frames, filled with `ContactNote` (the hours, phone and who picks up), `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `CallButton` and `MobileNav`. Build the header in a component of the site's own and pick it as the `Header` variant:
+**Recomposing.** The headers, footers, mobile menu, heroes, CTAs and the contact, message and service pages' bodies are also sold in parts, for a site that wants one without some of its blocks. Each is a `…Container` (the frame, with named slots) filled with parts that read their own data and render nothing without it:
+
+- `PorchHeaderContainer` (slots `top`, `start`, `center`, `end`) and `PillHeaderContainer` (`start`, `center`, `end`): `ContactNote` (the hours, phone and who picks up), `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `CallButton` and `MobileNav`.
+- `MobileNavContainer` (`links`, `actions`): `MobileNavLinks`, `CallButton`.
+- `LetterFooterContainer` (`top`, `columns`, `bottom`): `FooterThanksNote`, `FooterReachBlock`, `FooterCompanyColumn`, `FooterServicesColumn`, `FooterAreasColumn`, `FooterFindUsColumn`, `CopyrightLine`, `FooterLegalList`. `SimpleFooterContainer` (`top`, `bottom`, a squiggle between them): `Logo`, `FooterPhoneLink`, `FooterNavList`, `CompanyDetailsList`, `CopyrightLine`.
+- `HeroPhotoSectionContainer` (`body`, `actions`, `bottom`, `aside`): `CompanyDescriptionNote`, `CallButton`, `BookButton`, `AnsweredByLine`, `HeroRatingLine`, `FamilyPhotoBlock`. `HeroLetterSectionContainer` (`snapshot`, `letter`, `actions`): `LetterSnapshotBlock`, `LetterNoteBlock`, `CallButton`, `BookButton`.
+- `CtaCardSectionContainer` (`title` and `body`; slots `actions`, `links`, `note`): `CallButton`, `BookButton`, `ContactLinks`, `EmergencyLine`. `CtaBandSectionContainer` (`title` and `body`; slots `number`, `actions`, `links`): `BandPhoneLink`, `BookButton`, `ContactLinks`.
+- `ContactSectionContainer` (`main`, `aside`): `ContactFormCard`, `ContactReachBlock`, `ContactHoursBlock`, `ContactVisitBlock`, `ContactMapBlock`. `MessageSectionContainer` (`title`; the wording in the default slot, `actions`): `CallButton`, `HomeLinkLine`.
+- `ServiceDetailSectionContainer` (`service`, for its structured data; slots `main`, `aside`): `ServicePhoto`, `ServiceSignsBlock`, `ServiceWriteUpBlock`, `RelatedServicesBlock`, `ServiceBookingCard`.
+
+Section containers take the section's `title` (and `body`) with the same default wording. A slot whose wrapper would leave an empty row, card or column behind is skipped when nothing in it renders, and a layout that depended on a block (two columns beside the contact form) follows whether that slot renders. Build the component in a file of the site's own and use it in place of the original (picking it as the variant where the original is one), e.g. a `Header`:
 
 ```astro
 ---

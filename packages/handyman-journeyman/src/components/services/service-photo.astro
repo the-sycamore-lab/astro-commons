@@ -1,0 +1,26 @@
+---
+/**
+ * The service's photo, wide, or a placeholder with a brief for the photo to
+ * take when it has no `image`.
+ */
+import type { CollectionEntry } from "astro:content";
+
+import { collectionIds, getText } from "../../content/server";
+import { Photo } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const details = service.data;
+const photoBrief = `${details.title} ${text.services.detail.photoBrief}`;
+---
+
+<Photo
+  src={details.image}
+  alt={details.title}
+  brief={photoBrief}
+  class="mb-10 aspect-video w-full"
+/>

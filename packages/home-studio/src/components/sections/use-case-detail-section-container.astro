@@ -1,0 +1,44 @@
+---
+/**
+ * UseCaseDetailSection's frame: the use case's write-up beside a sticky card
+ * with `details` and, when `actions` is filled, an invitation to ask with the
+ * actions under it. Fill it with the parts UseCaseDetailSection uses
+ * (UseCaseFeaturesList, ServiceLinkNote, BookButton, EnquireButton) to build
+ * a use case page that leaves some of them out.
+ */
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+
+interface Props {
+  useCase: CollectionEntry<typeof collectionIds.useCases>;
+}
+const { useCase } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const { Content } = await render(useCase);
+const hasActions = Astro.slots.has("actions");
+---
+
+<div class="wrap pb-8">
+  <div class="grid gap-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-20">
+    <div class="prose-studio max-w-2xl text-lg">
+      <Content />
+    </div>
+    <aside class="self-start rounded-box border hairline p-7 lg:sticky lg:top-8">
+      <slot name="details" />
+      {hasActions && (
+        <div class="pt-6">
+          <h2 class="font-display text-2xl">{text.useCases.detail.askTitle}</h2>
+          <p class="mt-2 text-sm text-base-content/70">
+            {text.useCases.detail.askBody}
+          </p>
+          <div class="mt-6 grid gap-2">
+            <slot name="actions" />
+          </div>
+        </div>
+      )}
+    </aside>
+  </div>
+</div>

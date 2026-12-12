@@ -1,0 +1,15 @@
+---
+/** A thank-you, signed with the family's first names (from team.yaml) when there are any. */
+import { getFamilyNames, getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const familyNames = await getFamilyNames(locale);
+const text = await getText(locale);
+---
+
+<div>
+  <p class="font-display text-4xl sm:text-5xl">{text.footer.thanks}</p>
+  {familyNames && (
+    <p class="mt-4 font-hand text-2xl text-accent sm:text-3xl">{familyNames}</p>
+  )}
+</div>

@@ -1,0 +1,25 @@
+---
+/** The standard pages as a centered footer nav in small capitals. */
+import { getText } from "../../content/server";
+import { getNav } from "./nav";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const nav = await getNav(locale);
+---
+
+<nav aria-label={text.nav.footer} class={className}>
+  <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+    {nav.map((item) => (
+      <li>
+        <a href={item.href} class="text-lg smallcaps hover:underline">
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

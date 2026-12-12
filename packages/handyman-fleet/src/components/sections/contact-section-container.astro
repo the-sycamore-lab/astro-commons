@@ -1,0 +1,22 @@
+---
+/**
+ * ContactSection's frame: `board` as the cells of a ruled board (two across
+ * from md, four from xl), left out when it renders nothing, then `bottom`
+ * under it. Fill it with the parts ContactSection uses (ContactReachBlock,
+ * ContactEmailBlock, ContactOfficeBlock, ContactHoursBlock, ContactMapBlock)
+ * to build a section that leaves some of them out.
+ */
+const board = Astro.slots.has("board") ? await Astro.slots.render("board") : "";
+const hasBoard = board.trim() !== "";
+---
+
+<section class="pb-14">
+  <div class="wrap">
+    {hasBoard && (
+      <div class="board bg-base-100 md:grid-cols-2 xl:grid-cols-4">
+        <Fragment set:html={board} />
+      </div>
+    )}
+    <slot name="bottom" />
+  </div>
+</section>

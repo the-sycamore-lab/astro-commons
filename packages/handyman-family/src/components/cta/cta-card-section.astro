@@ -6,76 +6,30 @@
  * after-hours line when emergency service is on. Without contact.phone the
  * call button goes, and so does the default line, which invites a call. The
  * default.
+ * Built from CtaCardSectionContainer and parts a site can recompose.
  */
-import {
-  fillWording,
-  getLocalizedEntry,
-} from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
 import { BookButton, CallButton, ContactLinks } from "../ui";
+import CtaCardSectionContainer from "./cta-card-section-container.astro";
 import type { CtaComponentProps } from "./cta-component-props";
+import EmergencyLine from "./emergency-line.astro";
 
 type Props = CtaComponentProps;
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const callBody = company.answeredBy
-  ? fillWording(text.cta.card.bodyWithName, { name: company.answeredBy })
-  : text.cta.card.body;
-const defaultBody = company.contact.phone ? callBody : undefined;
-const { title = text.cta.card.title, body = defaultBody } = Astro.props;
-const emergency = company.emergency?.enabled ? company.emergency : undefined;
-const emergencyLine = emergency && `${emergency.label}. ${emergency.note}`;
 ---
 
-<section class="section">
-  <div class="wrap">
-    <div class="cta-card relative overflow-hidden rounded-[2.5rem] bg-primary px-6 py-12 text-primary-content sm:px-14 sm:py-16">
-      <div
-        class="cta-blob absolute -top-24 -right-20 size-72 bg-primary-content/10 sm:size-96"
-        aria-hidden="true"
-      ></div>
-      <div class="relative max-w-2xl">
-        <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-        {body && <p class="mt-4 text-xl opacity-90">{body}</p>}
-        <div class="mt-8 flex flex-wrap gap-3">
-          <CallButton class="border-0 bg-base-100 text-base-content btn-lg hover:bg-base-200" />
-          <BookButton class="border-current btn-outline text-current btn-lg" />
-        </div>
-        <ContactLinks
-          exclude={["call"]}
-          class="mt-4"
-          buttonClass="border-current btn-outline text-current btn-sm"
-        />
-        {emergencyLine && (
-          <p class="mt-6 font-hand text-xl opacity-95">{emergencyLine}</p>
-        )}
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-  .cta-blob {
-    border-radius: 42% 58% 60% 40% / 50% 40% 60% 50%;
-  }
-  /* Dark mode: the light primary is tuned for text; deepen it for a large surface. */
-  :global([data-theme="dark"]) .cta-card {
-    background: color-mix(
-      in oklab,
-      var(--color-primary) 30%,
-      var(--color-base-200)
-    );
-    color: var(--color-base-content);
-  }
-</style>
+<CtaCardSectionContainer {...Astro.props}>
+  <CallButton
+    slot="actions"
+    class="border-0 bg-base-100 text-base-content btn-lg hover:bg-base-200"
+  />
+  <BookButton
+    slot="actions"
+    class="border-current btn-outline text-current btn-lg"
+  />
+  <ContactLinks
+    slot="links"
+    exclude={["call"]}
+    class="mt-4"
+    buttonClass="border-current btn-outline text-current btn-sm"
+  />
+  <EmergencyLine slot="note" />
+</CtaCardSectionContainer>

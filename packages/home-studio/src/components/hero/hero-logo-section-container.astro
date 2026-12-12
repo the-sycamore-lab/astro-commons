@@ -1,0 +1,33 @@
+---
+/**
+ * HeroLogoSection's frame, centered: `top`, the headline and intro, then
+ * `actions` in a row and `bottom` beneath. Fill it with the parts
+ * HeroLogoSection uses (StudioMarkBlock, EnquireButton, BookButton,
+ * FeaturedServicesLine) to build a hero that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.hero.title, intro = text.hero.intro } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="border-b hairline">
+  <div class="wrap flex flex-col items-center py-20 text-center sm:py-28 lg:py-36">
+    <slot name="top" />
+    <h1 class="mt-6 max-w-4xl font-display text-5xl sm:text-6xl lg:text-7xl">
+      {title}
+    </h1>
+    <p class="mt-7 max-w-2xl text-lg text-base-content/70 sm:text-xl">
+      {intro}
+    </p>
+    {hasActions && (
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <slot name="actions" />
+      </div>
+    )}
+    <slot name="bottom" />
+  </div>
+</section>

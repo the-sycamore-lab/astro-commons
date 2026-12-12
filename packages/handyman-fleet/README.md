@@ -94,7 +94,18 @@ On the dev server, a button on each of these sections cycles through its variant
 
 Sections with a single style: `BookingSection`, `CommercialSection`, `ProcessSection`, `GuaranteesSection`, `MembershipSection`, `FinancingSection`, `CouponsSection`, `AreasCoverageSection`, `FaqSection`, `TeamSection`, `WorksSection`, `WorksListSection`, `ContactSection`, `ServiceDetailSection`, `PostalCodesSection`, `AboutUsSection`, `ProseSection`, `MessageSection`, `PageHeader` and `PromoBar`.
 
-Each header is also sold in parts, for a site whose header should leave something out. `DispatchHeaderContainer` (slots `top`, `start`, `center` and `end`) and `MegaMenuHeaderContainer` (slots `start`, `center` and `end`) are the frames, filled with `DispatchBar` (status, office hours and phone, with room for the `LanguageSwitcher` inside), `Logo`, `NavLinks`, `ServiceLinesMenu`, `DispatchLine` (the status over the number set large), `CallIconLink` (a phone icon for small screens), `LanguageSwitcher`, `ThemeToggle`, `BookButton` and `MobileNav`. Build the header in a component of the site's own and pick it as the `Header` variant:
+**Recomposing.** The headers, footers, mobile menu, heroes, CTAs and the booking, contact, message and service-detail sections are also sold in parts, for a site that wants one without some of its blocks. Each is a `…Container` (the frame, with named slots) filled with parts that read their own data and render nothing without it:
+
+- `DispatchHeaderContainer` (slots `top`, `start`, `center`, `end`) and `MegaMenuHeaderContainer` (`start`, `center`, `end`): `DispatchBar` (status, office hours and phone, with room for the `LanguageSwitcher` inside), `Logo`, `NavLinks`, `ServiceLinesMenu`, `DispatchLine` (the status over the number set large), `CallIconLink` (a phone icon for small screens), `LanguageSwitcher`, `ThemeToggle`, `BookButton` and `MobileNav`.
+- `MobileNavContainer` (`top`, `links`, `actions`): `DispatchStatus`, `MobileNavList`, `BookButton`, `CallButton`.
+- `DirectoryFooterContainer` (`columns`, `credentials`, `bottom`): `FooterBrandColumn`, `FooterServiceLineColumn` (`line="residential"` or `"commercial"`), `FooterAreasColumn`, `FooterOfficeColumn`, `FooterCredentialsList`, `CopyrightLine`, `LegalLinkList`.
+- `SlimFooterContainer` (`columns`, `bottom`): `Logo`, `FooterPhoneBlock`, `FooterOfficeBlock`, `FooterNavList`, `CopyrightLine`, `PrivacyLink`.
+- `HeroBookingSectionContainer` (`body`, `actions`, `end`): `DescriptionNote`, `GuaranteePointsList`, `CallButton`, `RatingLine`, `BookingConsoleCard`. `HeroBoardSectionContainer` (`top`, `actions`, `bottom`): `DispatchStatus`, `BookButton`, `CallButton`, `DispatchFiguresList`, `ServiceLineLinksBlock`.
+- `CtaDispatchSectionContainer` (`top`, `bottom`, `actions`): `DispatchStatus`, `DispatchNumberLine`, `ContactLinks`, `BookButton`. `CtaLinesSectionContainer` (`actions`, `end`): `BookButton`, `ContactLinks`, `CommercialDeskCard`.
+- `BookingSectionContainer` (`form`, `panel`): `BookingFormCard`, `DispatchStatus`, `BookingPhoneBlock`, `ContactLinks`. `ContactSectionContainer` (`board`, `bottom`): `ContactReachBlock`, `ContactEmailBlock`, `ContactOfficeBlock`, `ContactHoursBlock`, `ContactMapBlock`. `MessageSectionContainer` (`top`, the wording in the default slot, `actions`): `DispatchStatus`, `CallButton`, `HomeLink`.
+- `ServiceDetailSectionContainer` (`main`, `aside`; takes `service`): `ServicePhoto`, `ServiceSignsBlock`, `ServiceWriteUpBlock`, `RelatedServicesBlock`, `ServiceConsoleCard`, each taking `service`.
+
+Section containers take the section's `title` and `intro` (or `body`) with the same default wording. A slot whose wrapper would leave an empty band or column behind is skipped when nothing in it renders. Build the component in a file of the site's own and pick it as the variant, e.g. a `Header`:
 
 ```astro
 ---

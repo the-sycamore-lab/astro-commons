@@ -1,0 +1,19 @@
+---
+/**
+ * CtaSplitSection's frame: `start` and `end` panels side by side from md up,
+ * or one full-width panel when only one of them renders. Fill it with the
+ * parts CtaSplitSection uses (CtaUrgentBlock, CtaWaitBlock) to build a section
+ * that leaves one of them out.
+ */
+// Rendered first: the two columns are only set when both panels render.
+const start = await Astro.slots.render("start");
+const end = await Astro.slots.render("end");
+const hasStart = start.trim() !== "";
+const hasEnd = end.trim() !== "";
+const columnsClass = hasStart && hasEnd ? "md:grid-cols-2" : "";
+---
+
+<section class:list={["grid", columnsClass]}>
+  {hasStart && <Fragment set:html={start} />}
+  {hasEnd && <Fragment set:html={end} />}
+</section>

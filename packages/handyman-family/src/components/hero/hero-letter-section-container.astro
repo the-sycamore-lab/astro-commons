@@ -1,0 +1,48 @@
+---
+/**
+ * HeroLetterSection's frame: the headline over a sheet of lined paper holding
+ * `snapshot` (floated to the corner), `letter`, then `actions` in a row. Takes
+ * the section's title, with the same default. Fill it with the parts
+ * HeroLetterSection uses (LetterSnapshotBlock, LetterNoteBlock, CallButton,
+ * BookButton) to build a hero that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+
+interface Props {
+  title?: string;
+}
+
+const text = await getText(Astro.currentLocale!);
+const { title = text.hero.letter.title } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="pt-8 pb-16 sm:pt-12 lg:pb-24">
+  <div class="wrap">
+    <h1 class="mx-auto max-w-3xl text-center font-display text-[2.6rem] sm:text-6xl">
+      {title}
+    </h1>
+    <article class="letter-sheet relative mx-auto mt-10 max-w-3xl paper px-6 py-10 sm:mt-14 sm:px-14 sm:pt-14">
+      <slot name="snapshot" />
+      <slot name="letter" />
+      {hasActions && (
+        <div class="clear-both flex flex-wrap gap-3 pt-10">
+          <slot name="actions" />
+        </div>
+      )}
+    </article>
+  </div>
+</section>
+
+<style>
+  /* Faint ruled lines, 2rem apart like the body text's line height. */
+  .letter-sheet {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(2rem - 1px),
+      color-mix(in oklab, var(--color-primary) 14%, transparent)
+        calc(2rem - 1px) 2rem
+    );
+    background-position: 0 1.6rem;
+  }
+</style>

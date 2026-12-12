@@ -1,0 +1,29 @@
+---
+/** The map from contact.mapEmbed in company.yaml in a double-ruled frame, loaded lazily. Renders nothing without one. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const mapTitle = text.contact.mapTitle;
+---
+
+{contact.mapEmbed && <iframe
+  title={mapTitle}
+  src={contact.mapEmbed}
+  class="h-64 w-full border-4 border-double border-base-content/50"
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"
+></iframe>}

@@ -1,0 +1,39 @@
+---
+/**
+ * The price slip: the service's `price` and `priceNote`, then the going
+ * rates. Renders nothing when the service has no `price` and company.yaml
+ * has no `rates`.
+ */
+import type { CollectionEntry } from "astro:content";
+
+import { collectionIds, getText, listRates } from "../../content/server";
+import { RateList } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const details = service.data;
+const rates = await listRates(locale);
+const hasRates = rates.length > 0;
+const showSlip = Boolean(details.price) || hasRates;
+---
+
+{showSlip && (
+  <div class="border-2 border-base-content bg-base-200 p-5">
+    {details.price && (
+      <p>
+        <span class="field-label">{text.services.detail.price}</span>
+        <strong class="block font-mono text-4xl font-semibold">
+          {details.price}
+        </strong>
+      </p>
+    )}
+    {details.priceNote && (
+      <p class="mt-1 text-sm text-base-content/75">{details.priceNote}</p>
+    )}
+    {hasRates && <RateList items={rates} class="mt-4 text-sm" />}
+  </div>
+)}

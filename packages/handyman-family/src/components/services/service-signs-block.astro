@@ -1,0 +1,32 @@
+---
+/** The things you might notice that call for the service, checked off on a tinted panel. Renders nothing without signs. */
+import type { CollectionEntry } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const text = await getText(Astro.currentLocale!);
+const { signs } = service.data;
+const hasSigns = signs.length > 0;
+---
+
+{hasSigns && (
+  <section class="mb-10 rounded-box bg-secondary/25 p-6 sm:p-8">
+    <h2 class="font-display text-2xl">{text.services.detail.signs}</h2>
+    <ul class="mt-4 space-y-2.5">
+      {signs.map((sign) => (
+        <li class="flex gap-3">
+          <span class="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-secondary text-secondary-content">
+            <Icon name="check" size={14} />
+          </span>
+          {sign}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

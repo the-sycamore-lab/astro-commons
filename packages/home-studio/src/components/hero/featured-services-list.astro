@@ -1,0 +1,44 @@
+---
+/** The featured services as a numbered index, each linking to its page. Renders nothing without any. */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listServices } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const services = (await listServices({ featuredOnly: true }, locale)).map(
+  (service, index) => ({
+    title: service.data.title,
+    number: String(index + 1).padStart(2, "0"),
+    href: getRelativeLocaleUrl(
+      locale,
+      `/services/${destructureLocalizedId(service.id).id}`,
+    ),
+  }),
+);
+const hasServices = services.length > 0;
+---
+
+{hasServices && (
+  <nav aria-label={text.hero.servicesLabel}>
+    <ul class="border-t hairline">
+      {services.map((service) => (
+        <li class="border-b hairline">
+          <a href={service.href} class="group flex items-baseline gap-5 py-4">
+            <span class="label-mono text-base-content/50">
+              {service.number}
+            </span>
+            <span class="flex-1 text-lg">{service.title}</span>
+            <span
+              class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

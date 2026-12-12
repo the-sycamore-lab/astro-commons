@@ -1,0 +1,29 @@
+---
+/** How long the call takes (booking.duration in company.yaml), between hairlines. Renders nothing without it. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { booking },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+{booking.duration && (
+  <p class="flex items-center gap-3 border-y hairline py-4">
+    <Icon name="clock" size={20} />
+    <span class="label-mono text-base-content/55">{text.book.duration}</span>
+    <span class="font-medium">{booking.duration}</span>
+  </p>
+)}

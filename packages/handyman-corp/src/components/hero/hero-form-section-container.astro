@@ -1,0 +1,44 @@
+---
+/**
+ * HeroFormSection's frame: the headline with `top` above it and `body` under
+ * it, then `actions` in a row, and `aside` beside them from lg up (the whole
+ * width goes to the headline when `aside` renders nothing). Takes the
+ * section's title, with the same default. Fill it with the parts
+ * HeroFormSection uses (HeroRatingLine, HeroPointsList, CallButton,
+ * EmergencyNote, HeroFormCard) to build a hero that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+
+interface Props {
+  title?: string;
+}
+
+const text = await getText(Astro.currentLocale!);
+const { title = text.hero.form.title } = Astro.props;
+// Rendered first, so a part that renders nothing leaves no row or column behind.
+const actions = await Astro.slots.render("actions");
+const aside = await Astro.slots.render("aside");
+const hasActions = actions.trim() !== "";
+const hasAside = aside.trim() !== "";
+const columnsClass = hasAside ? "lg:grid-cols-[1.1fr_1fr]" : "";
+---
+
+<section class="bg-base-200">
+  <div
+    class:list={["wrap grid items-center gap-10 py-14 lg:py-20", columnsClass]}
+  >
+    <div>
+      <slot name="top" />
+      <h1 class="mt-4 font-display text-5xl sm:text-6xl lg:text-7xl">
+        {title}
+      </h1>
+      <slot name="body" />
+      {hasActions && (
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <Fragment set:html={actions} />
+        </div>
+      )}
+    </div>
+    {hasAside && <Fragment set:html={aside} />}
+  </div>
+</section>

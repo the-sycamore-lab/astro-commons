@@ -1,0 +1,19 @@
+---
+/**
+ * The emergency note from company.yaml, set beside a call button. Renders
+ * nothing unless emergency.enabled is set.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
+---
+
+{emergency && <span class="text-base-content/70">{emergency.note}</span>}

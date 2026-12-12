@@ -1,0 +1,23 @@
+---
+/**
+ * CompactFooter's frame: one band with `start` (the logo and details), `center`
+ * (the links) and `end` (the phone), then `bottom` under it. Fill it with the
+ * parts CompactFooter uses (Logo, CompanyDetailsNote, FooterNavList,
+ * FooterPhoneLink, CopyrightLine) to build a footer that leaves some of them
+ * out.
+ */
+const hasStart = Astro.slots.has("start");
+---
+
+<footer class="border-t border-base-300 bg-base-200 pb-20 sm:pb-0">
+  <div class="wrap flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
+    {hasStart && (
+      <div>
+        <slot name="start" />
+      </div>
+    )}
+    <slot name="center" />
+    <slot name="end" />
+  </div>
+  <slot name="bottom" />
+</footer>

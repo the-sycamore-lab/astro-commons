@@ -1,0 +1,30 @@
+---
+/** The service's warning signs on a ruled board. Renders nothing without signs. */
+import type { CollectionEntry } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const text = await getText(Astro.currentLocale!);
+const { signs } = service.data;
+const hasSigns = signs.length > 0;
+---
+
+{hasSigns && (
+  <section class="mb-10">
+    <h2 class="font-display text-3xl">{text.services.detail.signs}</h2>
+    <ul class="mt-4 board sm:grid-cols-2">
+      {signs.map((sign) => (
+        <li class="flex gap-3 bg-base-100 p-4">
+          <Icon name="alert" size={20} class="mt-0.5 shrink-0 text-accent" />
+          {sign}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

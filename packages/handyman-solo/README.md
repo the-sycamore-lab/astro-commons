@@ -148,7 +148,17 @@ export const {
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
-Each header is also sold in parts, for a site whose header should leave something out. `NameplateHeaderContainer` (slots `start` and `end`) and `LetterheadHeaderContainer` (slots `start`, `end` and `nav`) are the frames, filled with `Logo`, `NavLinks`, `HeaderControls` (language switcher and light/dark toggle), `LanguageSwitcher`, `ThemeToggle`, `TextButton`, `MobileNav` and `OwnerNote` (the owner's role and the number). Build the header in a component of the site's own and pick it as the `Header` variant:
+**Recomposing.** The headers, footers, mobile menu, heroes, CTAs and the contact, message and service pages' bodies are also sold in parts, for a site that wants one without some of its blocks. Each is a `…Container` (the frame, with named slots) filled with parts that read their own data and render nothing without it:
+
+- `NameplateHeaderContainer` (slots `start`, `end`) and `LetterheadHeaderContainer` (`start`, `end`, `nav`): `Logo`, `NavLinks`, `HeaderControls` (language switcher and light/dark toggle), `LanguageSwitcher`, `ThemeToggle`, `TextButton`, `MobileNav` and `OwnerNote` (the owner's role and the number).
+- `MobileNavContainer` (`links`, `actions`): `MobileNavLinks`, `TextButton`, `CallButton`.
+- `SignoffFooterContainer` (`top`, `columns`, `bottom`): `FooterSignoffNote`, `ReachColumn`, `HoursColumn`, `PagesColumn`, `CopyrightLine` (with the license), `PrivacyLink`. `LineFooterContainer` (`start`, `end`): `Logo`, `FooterDetailsList`.
+- `HeroPortraitSectionContainer` (`start`, shown only with an owner; `actions`, `bottom`): `PortraitPhoto`, `TextButton`, `OrCallLink`, `CallButton`, `AvailabilityNote`. `HeroNoteSectionContainer` (`top`, `signoff`, `actions`, `bottom`): `OwnerBylineNote`, `HeroSignoffNote`, `TextButton`, `CallButton`, `AvailabilityNote`.
+- `CtaTextCardSectionContainer` (`body`, `actions`, `bottom`): `ExampleTextNote`, `TextButton`, `OrCallLink`, `CallButton`, `ContactLinks`, `AvailabilityNote`. `CtaPlainSectionContainer` (`body`, `actions`, `bottom`): `PhoneNumberBlock`, `ContactLinks`, `AvailabilityNote`.
+- `ContactSectionContainer` (`top`, `details`, `bottom`): `AvailabilityNote`, `ContactMethodsList`, `HoursBlock`, `BaseAddressBlock`, `MapBlock`, `QuoteFormCard`. `MessageSectionContainer` (the wording in the default slot, `signoff`, `actions`, `bottom`): `Signature`, `TextButton`, `CallButton`, `HomeLinkLine`.
+- `ServiceDetailSectionContainer` (`service`; slots `top`, `actions`, `bottom`): `ServicePriceBlock`, `ServiceSignsList`, `ServicePhoto`, `TextButton`, `CallButton`, `RelatedServicesList`.
+
+Section containers take the section's `title` and `intro` with the same default wording. A slot whose wrapper would leave an empty row, grid or card behind is skipped when nothing is put in it. Build the component in a file of the site's own and use it in place of the original (picking it as the variant where the original is one), e.g. a `Header`:
 
 ```astro
 ---

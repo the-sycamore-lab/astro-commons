@@ -1,0 +1,41 @@
+---
+/**
+ * "Or fill in a ticket" link to a TicketForm on the same page, worded to
+ * follow a call button. Renders nothing without contact.phone, or when the
+ * ticket has nowhere to send (no Web3Forms key and no contact.email).
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  /** The ticket's anchor. Defaults to the TicketForm's default id. */
+  href?: string;
+  class?: string;
+}
+const { href = "#request", class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const hasPhone = Boolean(contact.phone);
+const hasForm = Boolean(getFormAction(contact.email));
+// The link's wording follows on from the phone button.
+const showTicketLink = hasPhone && hasForm;
+---
+
+{showTicketLink && (
+  <a href={href} class:list={["link font-medium", className]}>
+    {text.hero.ticket.orTicket}
+  </a>
+)}

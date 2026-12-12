@@ -1,0 +1,30 @@
+---
+/**
+ * SignboardFooter's frame: a dark footer with `top` centered, `columns` in a
+ * grid of up to three, and `bottom` in a legal row under a double rule. Fill
+ * it with the parts SignboardFooter uses (Seal, SignboardNameBlock,
+ * Ornament, FooterServicesColumn, FooterAreasColumn, FooterVisitColumn,
+ * CopyrightLine, LegalLinkList) to build a footer that leaves some of them
+ * out.
+ */
+const hasTop = Astro.slots.has("top");
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="bg-neutral text-neutral-content">
+  {hasTop && (
+    <div class="wrap pt-14 text-center">
+      <slot name="top" />
+    </div>
+  )}
+  <div class="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3">
+    <slot name="columns" />
+  </div>
+  {hasBottom && (
+    <div class="border-t-4 border-double border-neutral-content/30">
+      <div class="wrap flex flex-col gap-3 py-5 text-sm text-neutral-content/75 lg:flex-row lg:items-center lg:justify-between">
+        <slot name="bottom" />
+      </div>
+    </div>
+  )}
+</footer>

@@ -1,0 +1,91 @@
+---
+/**
+ * HeroLiverySection's frame: the title, then `number`, then `facts` beside
+ * `actions`, over the livery stripes. The title takes the lettering when
+ * `number` renders nothing. Takes the section's title, with the same default.
+ * Fill it with the parts HeroLiverySection uses (LiveryNumberLink,
+ * LiveryFactsList, LiveryRatingNote, BookButton) to build a hero that leaves
+ * some of them out.
+ */
+import { getText } from "../../content/server";
+
+interface Props {
+  title?: string;
+}
+
+const text = await getText(Astro.currentLocale!);
+const { title = text.hero.livery.title } = Astro.props;
+// Rendered first: the title's size depends on whether a number follows it.
+const number = await Astro.slots.render("number");
+const hasNumber = number.trim() !== "";
+const titleClass = hasNumber
+  ? "max-w-3xl text-xl font-medium sm:text-2xl"
+  : "max-w-4xl font-display text-5xl sm:text-7xl";
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="hero-livery relative overflow-hidden bg-primary text-primary-content">
+  <div class="relative z-10 wrap pt-14 pb-24 sm:pt-20 sm:pb-32">
+    <h1 class={titleClass}>{title}</h1>
+    {hasNumber && <Fragment set:html={number} />}
+    <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <slot name="facts" />
+      {hasActions && (
+        <div class="flex flex-wrap items-center gap-4">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+  </div>
+  <div class="livery-stripes" aria-hidden="true">
+    <span></span>
+    <span></span>
+  </div>
+</section>
+
+<style>
+  /* Dark mode: the bright primary is tuned for text on dark; deepen it for a large surface */
+  :global([data-theme="dark"]) .hero-livery {
+    background: color-mix(
+      in oklab,
+      var(--color-primary) 38%,
+      var(--color-base-100)
+    );
+    color: var(--color-base-content);
+  }
+  .livery-stripes {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3.5rem;
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    gap: 0.4rem;
+    transform: skewY(-2deg);
+    transform-origin: left;
+    margin-bottom: -1.75rem;
+  }
+  .livery-stripes span:first-child {
+    background: var(--color-secondary);
+  }
+  .livery-stripes span:last-child {
+    background: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .livery-stripes span {
+      animation: livery-in 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+      transform-origin: left;
+    }
+    .livery-stripes span:last-child {
+      animation-delay: 0.12s;
+    }
+  }
+  @keyframes livery-in {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>

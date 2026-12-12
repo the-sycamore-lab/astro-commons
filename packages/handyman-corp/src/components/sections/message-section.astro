@@ -3,10 +3,11 @@
  * Standalone message page body (404, form confirmation): H1, the client's
  * wording in the slot, a call button (when contact.phone is set) and an
  * optional link home.
+ * Built from MessageSectionContainer and parts a site can recompose.
  */
-import { getRelativeLocaleUrl } from "astro:i18n";
-
 import { CallButton } from "../ui";
+import HomeLinkLine from "./home-link-line.astro";
+import MessageSectionContainer from "./message-section-container.astro";
 
 interface Props {
   title: string;
@@ -14,20 +15,10 @@ interface Props {
   homeLinkLabel?: string;
 }
 const { title, homeLinkLabel } = Astro.props;
-const homeHref = getRelativeLocaleUrl(Astro.currentLocale!, "/");
 ---
 
-<section class="wrap section">
-  <h1 class="font-display text-6xl">{title}</h1>
-  <div class="mt-4 max-w-xl text-lg text-base-content/75 [&_a]:link">
-    <slot />
-  </div>
-  <CallButton class="mt-8 btn-lg btn-primary" />
-  {homeLinkLabel && (
-    <p class="mt-6">
-      <a href={homeHref} class="link">
-        {homeLinkLabel}
-      </a>
-    </p>
-  )}
-</section>
+<MessageSectionContainer title={title}>
+  <slot />
+  <CallButton slot="actions" class="mt-8 btn-lg btn-primary" />
+  <HomeLinkLine slot="actions" label={homeLinkLabel} />
+</MessageSectionContainer>

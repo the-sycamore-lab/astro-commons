@@ -1,0 +1,59 @@
+---
+/**
+ * A footer column for the brand: the logo, the dispatch number under "Get in
+ * touch" when contact.phone is set, the dispatch status, the tagline and the
+ * social links company.yaml sets.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { DispatchStatus, Logo } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
+const hasSocials = socials.length > 0;
+const { phone } = company.contact;
+const statusClass = phone ? "mt-2 text-sm" : "mt-6 text-sm";
+---
+
+<div>
+  <Logo />
+  {phone && (
+    <>
+      <p class="mt-6 font-label opacity-80">{text.footer.getInTouch}</p>
+      <a
+        href={company.contact.phoneHref}
+        class="block font-figure text-4xl text-primary hover:underline"
+      >
+        {phone}
+      </a>
+    </>
+  )}
+  <DispatchStatus short class={statusClass} />
+  {company.tagline && <p class="mt-4 max-w-xs opacity-80">{company.tagline}</p>}
+  {hasSocials && (
+    <ul class="mt-5 flex flex-wrap gap-4 text-sm">
+      {socials.map(([name, url]) => (
+        <li>
+          <a
+            href={url}
+            class="capitalize underline underline-offset-4"
+            rel="noopener"
+          >
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

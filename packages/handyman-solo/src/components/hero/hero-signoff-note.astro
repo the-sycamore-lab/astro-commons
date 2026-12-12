@@ -1,0 +1,13 @@
+---
+/** A sign-off line over the owner's signature, both only when owner.signature is set. */
+import { getOwner, getText } from "../../content/server";
+import { Signature } from "../ui";
+
+const locale = Astro.currentLocale!;
+const owner = await getOwner(locale);
+const text = await getText(locale);
+const showSignoff = Boolean(owner?.signature);
+---
+
+{showSignoff && <p class="mt-8 text-base-content/75">{text.hero.signoff}</p>}
+<Signature class="mt-1 text-5xl" />

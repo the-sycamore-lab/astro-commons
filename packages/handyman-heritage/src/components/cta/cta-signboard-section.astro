@@ -4,56 +4,23 @@
  * brass, and the other ways to reach the shop as buttons under it. Without
  * contact.phone the number goes and the buttons stay. With emergency service
  * on, the emergency note is its text.
+ * Built from CtaSignboardSectionContainer and parts a site can recompose.
  */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { BookButton, ContactLinks, Seal } from "../ui";
+import { BookButton, ContactLinks } from "../ui";
 import type { CtaComponentProps } from "./cta-component-props";
+import CtaSignboardSectionContainer from "./cta-signboard-section-container.astro";
+import SignboardNumberLine from "./signboard-number-line.astro";
 
 type Props = CtaComponentProps;
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const emergency = company.emergency?.enabled ? company.emergency : undefined;
-const emergencyBody = emergency && `${emergency.label}. ${emergency.note}`;
-const {
-  title = text.cta.signboard.title,
-  body = emergencyBody ?? text.cta.signboard.body,
-} = Astro.props;
 ---
 
-<section class="section">
-  <div class="wrap">
-    <div class="fascia px-6 py-12 text-center framed sm:py-16">
-      <Seal decorative class="mx-auto size-20 text-secondary" />
-      <h2 class="mt-6 font-display text-4xl sm:text-5xl">{title}</h2>
-      <p class="mx-auto mt-3 max-w-xl text-lg opacity-90">{body}</p>
-      {company.contact.phone && (
-        <a
-          href={company.contact.phoneHref}
-          class="mt-6 inline-block font-display text-5xl font-bold text-secondary hover:underline sm:text-7xl"
-        >
-          {company.contact.phone}
-        </a>
-      )}
-      <div class="mt-8 flex flex-col items-center gap-3">
-        <ContactLinks
-          class="justify-center"
-          exclude={["call"]}
-          buttonClass="border-current btn-outline text-current"
-        />
-        <BookButton class="border-current btn-outline text-current" />
-      </div>
-    </div>
-  </div>
-</section>
+<CtaSignboardSectionContainer {...Astro.props}>
+  <SignboardNumberLine slot="content" class="mt-6" />
+  <ContactLinks
+    slot="actions"
+    class="justify-center"
+    exclude={["call"]}
+    buttonClass="border-current btn-outline text-current"
+  />
+  <BookButton slot="actions" class="border-current btn-outline text-current" />
+</CtaSignboardSectionContainer>

@@ -1,0 +1,25 @@
+---
+/**
+ * The studio's SVG logo set large with the tagline (or name) under it. Without
+ * logo.svg, the studio's name in its place and no tagline.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { LogoMark } from "../ui";
+
+const { data: company } = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const hasLogo = Boolean(company.logo.svg);
+const eyebrow = company.tagline ?? company.name;
+---
+
+{hasLogo ? (
+  <LogoMark class="h-20 sm:h-24 lg:h-28" />
+) : (
+  <p class="font-display text-2xl">{company.name}</p>
+)}
+{hasLogo && <p class="mt-10 label-mono text-base-content/60">{eyebrow}</p>}

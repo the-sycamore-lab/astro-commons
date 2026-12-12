@@ -137,7 +137,17 @@ export const {
 
 On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
-Each header is also sold in parts, for a site whose header should leave something out. `SignboardHeaderContainer` (slots `top-start`, `top-end`, `start`, `end` and `nav`) and `PlateHeaderContainer` (slots `start`, `center` and `end`) are the frames, filled with `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `MobileNav`, `CallButton`, `FoundingNote` (the "Family-run since" line), `CallUsLink` ("Call the shop" and the number), `TaglineNote` (the company's tagline) and `CallIconLink` (a square phone icon). Build the header in a component of the site's own and pick it as the `Header` variant:
+**Recomposing.** The headers, footers, mobile menu, heroes, CTAs and the contact, message and service-detail sections are also sold in parts, for a site that wants one without some of its blocks. Each is a `…Container` (the frame, with named slots) filled with parts that read their own data and render nothing without it:
+
+- `SignboardHeaderContainer` (slots `top-start`, `top-end`, `start`, `end`, `nav`) and `PlateHeaderContainer` (`start`, `center`, `end`): `Logo`, `NavLinks`, `LanguageSwitcher`, `ThemeToggle`, `MobileNav`, `CallButton`, `FoundingNote` (the "Family-run since" line), `CallUsLink` ("Call the shop" and the number), `TaglineNote` (the company's tagline) and `CallIconLink` (a square phone icon).
+- `MobileNavContainer` (`links`, `actions`; takes `until`): `MobileNavLinks`, `CallButton`.
+- `SignboardFooterContainer` (`top`, `columns`, `bottom`): `Seal`, `SignboardNameBlock`, `Ornament`, `FooterServicesColumn`, `FooterAreasColumn`, `FooterVisitColumn`, `CopyrightLine`, `LegalLinkList`. `ColophonFooterContainer` (one centered column in the default slot): `Seal`, `ColophonNameBlock`, `ColophonContactBlock`, `FooterNavList`, `ColophonLegalLine`.
+- `HeroSealSectionContainer` (`body`, `actions`, `bottom`, `end`): `DescriptionNote`, `CallButton`, `BookButton`, `GenerationsList`, `RatingLine`. `HeroStorefrontSectionContainer` (`top`, `body`, `actions`, `details`): `StorefrontSignBlock`, `DescriptionNote`, `CallButton`, `BookButton`, `ShopAddressBlock`, `ShopHoursBlock`.
+- `CtaSignboardSectionContainer` (`content`, `actions`): `SignboardNumberLine`, `ContactLinks`, `BookButton`. `CtaCallingCardSectionContainer` (`content`, `actions`): `CallingCard`, `ContactLinks`, `BookButton`.
+- `ContactSectionContainer` (`form`, `aside`): `RequestFormCard`, `ContactReachBlock`, `ContactHoursBlock`, `ContactShopBlock`, `ContactMapBlock`. `MessageSectionContainer` (the wording in the default slot, `actions`): `CallButton`, `HomeLink`.
+- `ServiceDetailSectionContainer` (`main`, `aside`; takes `service`): `ServicePhoto`, `ServiceSignsBlock`, `ServiceWriteUpBlock`, `RelatedServicesBlock`, `ServicePriceCard`, each taking `service`.
+
+Section containers take the section's `title` (and `body` or `image`) with the same default wording. A slot whose wrapper would leave an empty row or column behind is skipped when nothing in it renders. Build the component in a file of the site's own and pick it as the variant, e.g. a `Header`:
 
 ```astro
 ---

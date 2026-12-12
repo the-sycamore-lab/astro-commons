@@ -5,154 +5,22 @@
  * the map, then the request form for people who'd rather write it down. A
  * way contact in company.yaml doesn't set is left out, and so is the form when
  * it has nowhere to send (no Web3Forms key and no contact.email).
+ * Built from ContactSectionContainer and parts a site can recompose.
  */
-import type { ContactChannel } from "@sycamore-lab/astro-business-schemas/server";
-import { listContactLinks } from "@sycamore-lab/astro-business-schemas/server";
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
-import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
-
-import {
-  collectionIds,
-  getCompanyAddressLines,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { QuoteForm } from "../forms";
-import { AvailabilityNote, CallButton, ContactLinks, TextButton } from "../ui";
-
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const addressLines = await getCompanyAddressLines(locale);
-const text = await getText(locale);
-const { contact } = company;
-const emergency = company.emergency?.enabled ? company.emergency : undefined;
-const hours = company.hours ?? [];
-const hasHours = hours.length > 0;
-const hasAddress = addressLines.length > 0;
-const emailHref = contact.email && `mailto:${contact.email}`;
-const hasForm = Boolean(getFormAction(contact.email));
-const mapTitle = text.contact.mapTitle;
-const apps: ContactChannel[] = ["whatsapp", "messenger", "instagram", "other"];
-const hasApps = listContactLinks(contact).some((link) =>
-  apps.includes(link.channel),
-);
-const methods: ContactMethod[] = [
-  ...(contact.sms
-    ? [
-        {
-          label: text.contact.textTitle,
-          body: text.contact.textBody,
-          kind: "text" as const,
-        },
-      ]
-    : []),
-  ...(contact.phone
-    ? [
-        {
-          label: text.contact.callTitle,
-          body: emergency ? emergency.note : text.contact.callBody,
-          kind: "call" as const,
-        },
-      ]
-    : []),
-  ...(hasApps
-    ? [
-        {
-          label: text.contact.messageTitle,
-          body: text.contact.messageBody,
-          kind: "apps" as const,
-        },
-      ]
-    : []),
-  ...(emailHref
-    ? [
-        {
-          label: text.contact.emailTitle,
-          body: text.contact.emailBody,
-          kind: "email" as const,
-        },
-      ]
-    : []),
-];
-const hasMethods = methods.length > 0;
-
-interface ContactMethod {
-  label: string;
-  body: string;
-  kind: "text" | "call" | "apps" | "email";
-}
+import { AvailabilityNote } from "../ui";
+import BaseAddressBlock from "./base-address-block.astro";
+import ContactMethodsList from "./contact-methods-list.astro";
+import ContactSectionContainer from "./contact-section-container.astro";
+import HoursBlock from "./hours-block.astro";
+import MapBlock from "./map-block.astro";
+import QuoteFormCard from "./quote-form-card.astro";
 ---
 
-<div class="wrap pb-20">
-  <AvailabilityNote class="mb-12 text-lg" />
-  {hasMethods && (
-    <ul class="border-t border-base-content/20">
-      {methods.map((method) => (
-        <li class="grid gap-x-8 gap-y-3 border-b border-base-content/20 py-8 sm:grid-cols-[8rem_1fr]">
-          <h2 class="font-display text-3xl">{method.label}</h2>
-          <div>
-            <p class="text-lg text-base-content/75">{method.body}</p>
-            <div class="mt-4">
-              {method.kind === "text" && <TextButton />}
-              {method.kind === "call" && <CallButton />}
-              {method.kind === "apps" && (
-                <ContactLinks exclude={["call", "text", "email"]} />
-              )}
-              {method.kind === "email" && (
-                <a href={emailHref} class="link text-lg break-all link-primary">
-                  {contact.email}
-                </a>
-              )}
-            </div>
-          </div>
-        </li>
-      ))}
-    </ul>
-  )}
-  <div class="mt-14 grid gap-10 sm:grid-cols-2">
-    {hasHours && (
-      <div>
-        <h2 class="font-semibold">{text.contact.hours}</h2>
-        <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1">
-          {hours.map((entry) => (
-            <>
-              <dt class="text-base-content/70">{entry.days}</dt>
-              <dd>{entry.time}</dd>
-            </>
-          ))}
-        </dl>
-      </div>
-    )}
-    {hasAddress && (
-      <div>
-        <h2 class="font-semibold">{text.contact.base}</h2>
-        <address class="mt-3 not-italic">
-          {addressLines.map((line, index) => (
-            <>
-              {index > 0 && <br />}
-              {line}
-            </>
-          ))}
-        </address>
-      </div>
-    )}
-  </div>
-  {contact.mapEmbed && <iframe
-    title={mapTitle}
-    src={contact.mapEmbed}
-    class="mt-12 h-72 w-full rounded-box border border-base-300"
-    loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade"
-  ></iframe>}
-  {hasForm && (
-    <div class="mt-16 rounded-box border border-base-300 bg-base-200 px-6 py-9 sm:px-10">
-      <h2 class="font-display text-3xl">{text.contact.formTitle}</h2>
-      <p class="mt-2 text-lg text-base-content/75">{text.contact.formIntro}</p>
-      <QuoteForm class="mt-8" />
-    </div>
-  )}
-</div>
+<ContactSectionContainer>
+  <AvailabilityNote slot="top" class="mb-12 text-lg" />
+  <ContactMethodsList slot="top" />
+  <HoursBlock slot="details" />
+  <BaseAddressBlock slot="details" />
+  <MapBlock slot="bottom" />
+  <QuoteFormCard slot="bottom" />
+</ContactSectionContainer>

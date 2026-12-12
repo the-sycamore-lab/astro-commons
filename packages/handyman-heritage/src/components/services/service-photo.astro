@@ -1,0 +1,23 @@
+---
+/** The service's photo, wide, above its write-up. */
+import type { CollectionEntry } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+import { Photo } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const text = await getText(Astro.currentLocale!);
+const details = service.data;
+const photoBrief = `${details.title} ${text.services.detail.photoBrief}`;
+---
+
+<Photo
+  src={details.image}
+  alt={details.title}
+  brief={photoBrief}
+  class="mb-10 aspect-video w-full"
+/>

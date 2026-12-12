@@ -1,0 +1,40 @@
+---
+/**
+ * Checked selling points: years in business (in the city, when
+ * contact.address sets one), licensed employees and the second guarantee in
+ * company.yaml, each when there is one.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyYearsInBusiness,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const yearsInBusiness = await getCompanyYearsInBusiness(locale);
+const text = await getText(locale);
+const city = company.contact.address?.city;
+const years = yearsInBusiness;
+const points = [
+  years && (city ? text.yearsServingCity : text.yearsInBusiness),
+  text.licensedEmployees,
+  company.guarantees?.[1]?.title,
+].filter(Boolean);
+---
+
+<ul class="mt-8 space-y-3 text-lg">
+  {points.map((p) => (
+    <li class="flex gap-3">
+      <Icon name="check" class="mt-1 shrink-0 text-primary" /> {p}
+    </li>
+  ))}
+</ul>

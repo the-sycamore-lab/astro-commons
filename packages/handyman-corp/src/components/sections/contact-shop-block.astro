@@ -1,0 +1,49 @@
+---
+/**
+ * The shop's address and email from company.yaml. Renders nothing when
+ * neither is set.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const addressLines = await getCompanyAddressLines(locale);
+const text = await getText(locale);
+const hasAddress = addressLines.length > 0;
+const emailHref = contact.email && `mailto:${contact.email}`;
+const showShop = hasAddress || Boolean(emailHref);
+---
+
+{showShop && (
+  <div>
+    <h2 class="font-display text-2xl">{text.contact.shop}</h2>
+    {hasAddress && (
+      <address class="mt-2 not-italic">
+        {addressLines.map((line, index) => (
+          <>
+            {index > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </address>
+    )}
+    {emailHref && (
+      <a href={emailHref} class="mt-2 block link">
+        {contact.email}
+      </a>
+    )}
+  </div>
+)}

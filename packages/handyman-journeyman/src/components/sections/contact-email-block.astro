@@ -1,0 +1,32 @@
+---
+/**
+ * The email address as a mailto link. Renders nothing without contact.email.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const emailHref = contact.email && `mailto:${contact.email}`;
+---
+
+{emailHref && (
+  <div class="py-5">
+    <h2 class="field-label">{text.contact.email}</h2>
+    <a href={emailHref} class="mt-1 block link break-all">
+      {contact.email}
+    </a>
+  </div>
+)}

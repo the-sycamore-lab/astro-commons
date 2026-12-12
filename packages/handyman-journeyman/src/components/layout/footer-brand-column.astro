@@ -1,0 +1,45 @@
+---
+/**
+ * Footer cell, two cells wide: the logo, the tagline, the owner's name and
+ * title, and the social links. Each line is left out when company.yaml has
+ * nothing for it.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { Logo } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const socials = Object.entries(company.social ?? {}).filter(([, url]) => url);
+const owner = company.owner;
+const ownerLine = owner && [owner.name, owner.title].filter(Boolean).join(", ");
+const hasSocials = socials.length > 0;
+---
+
+<div class="bg-base-200 p-5 sm:col-span-2">
+  <Logo />
+  {company.tagline && (
+    <p class="mt-4 max-w-md text-base-content/80">{company.tagline}</p>
+  )}
+  {ownerLine && <p class="mt-2 font-mono text-sm">{ownerLine}</p>}
+  {hasSocials && (
+    <ul class="mt-4 flex flex-wrap gap-4 text-sm">
+      {socials.map(([name, url]) => (
+        <li>
+          <a
+            href={url}
+            class="capitalize underline underline-offset-4"
+            rel="noopener"
+          >
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

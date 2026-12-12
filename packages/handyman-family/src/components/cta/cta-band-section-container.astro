@@ -1,0 +1,46 @@
+---
+/**
+ * CtaBandSection's frame: a sage band with wavy edges, the title and body
+ * centered, then `number`, `actions` and `links`. Takes the section's title
+ * and body, with the same defaults. Fill it with the parts CtaBandSection
+ * uses (BandPhoneLink, BookButton, ContactLinks) to build a band that leaves
+ * some of them out.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const defaultBody = contact.phone ? text.cta.band.body : undefined;
+const { title = text.cta.band.title, body = defaultBody } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="my-8 bg-secondary text-secondary-content band">
+  <div class="wrap py-20 text-center">
+    <h2 class="mx-auto max-w-2xl font-display text-4xl sm:text-5xl">{title}</h2>
+    {body && <p class="mx-auto mt-3 max-w-xl text-lg">{body}</p>}
+    <slot name="number" />
+    {hasActions && (
+      <div class="mt-8">
+        <slot name="actions" />
+      </div>
+    )}
+    <slot name="links" />
+  </div>
+</section>

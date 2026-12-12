@@ -1,0 +1,23 @@
+---
+/** The company's description from company.yaml. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: { description },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+<p class:list={["max-w-xl text-lg text-base-content/80", className]}>
+  {description}
+</p>

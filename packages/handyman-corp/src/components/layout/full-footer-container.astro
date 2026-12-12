@@ -1,0 +1,22 @@
+---
+/**
+ * FullFooter's frame: a grid of `columns` over a ruled `bottom` row. Fill it
+ * with the parts FullFooter uses (FooterCompanyColumn, FooterServicesColumn,
+ * FooterAreasColumn, FooterContactColumn, CopyrightLine, FooterLegalList) to
+ * build a footer that leaves some of them out.
+ */
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="bg-neutral pb-20 text-neutral-content sm:pb-0">
+  <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <slot name="columns" />
+  </div>
+  {hasBottom && (
+    <div class="border-t border-neutral-content/15">
+      <div class="wrap flex flex-col gap-2 py-5 text-sm text-neutral-content/60 sm:flex-row sm:justify-between">
+        <slot name="bottom" />
+      </div>
+    </div>
+  )}
+</footer>

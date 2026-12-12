@@ -1,0 +1,36 @@
+---
+/**
+ * The phone number, large, with a line on when it's picked up. Renders
+ * nothing without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+{contact.phone && (
+  <div class="py-5">
+    <h2 class="field-label">{text.header.callOrText}</h2>
+    <a
+      href={contact.phoneHref}
+      class="mt-1 block font-mono text-3xl font-semibold text-primary hover:underline"
+    >
+      {contact.phone}
+    </a>
+    <p class="mt-1 text-base-content/80">{text.contact.pickUp}</p>
+  </div>
+)}

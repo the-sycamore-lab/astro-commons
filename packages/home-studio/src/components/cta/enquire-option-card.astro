@@ -1,0 +1,15 @@
+---
+/** A panel offering to write to the studio, with what happens next and the enquiry button. */
+import { getText } from "../../content/server";
+import { EnquireButton } from "../ui";
+
+const text = await getText(Astro.currentLocale);
+---
+
+<div class="flex flex-col bg-base-100 p-8 sm:p-12">
+  <h3 class="font-display text-3xl">{text.cta.split.enquireTitle}</h3>
+  <p class="mt-3 mb-10 max-w-sm text-base-content/70">
+    {text.cta.split.enquireBody}
+  </p>
+  <EnquireButton class="mt-auto self-start btn-primary" />
+</div>

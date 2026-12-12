@@ -1,0 +1,57 @@
+---
+/**
+ * HeroStorefrontSection's frame: `top` across the page, then the photo
+ * (`image`) beside the title, `body`, `actions` in a row and `details` under
+ * a double rule when they render anything. Takes the same title and image,
+ * with the same defaults. Fill it with the parts HeroStorefrontSection uses
+ * (StorefrontSignBlock, DescriptionNote, CallButton, BookButton,
+ * ShopAddressBlock, ShopHoursBlock) to build a hero that leaves some of them
+ * out.
+ */
+import { getText } from "../../content/server";
+import { Photo } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.hero.storefront.title, image } = Astro.props;
+const hasTop = Astro.slots.has("top");
+const hasActions = Astro.slots.has("actions");
+const details = Astro.slots.has("details")
+  ? await Astro.slots.render("details")
+  : "";
+const hasDetails = details.trim() !== "";
+---
+
+<section>
+  {hasTop && (
+    <div class="wrap pt-6 sm:pt-10">
+      <slot name="top" />
+    </div>
+  )}
+  <div class="wrap grid items-start gap-10 py-10 lg:grid-cols-[1fr_1.1fr] lg:py-14">
+    <Photo
+      priority
+      src={image}
+      alt={text.hero.storefront.photoAlt}
+      brief={text.hero.storefront.photoBrief}
+      class="aspect-4/3 w-full"
+    />
+    <div>
+      <h1 class="font-display text-4xl sm:text-5xl">{title}</h1>
+      <slot name="body" />
+      {hasActions && (
+        <div class="mt-7 flex flex-wrap gap-3">
+          <slot name="actions" />
+        </div>
+      )}
+      {hasDetails && (
+        <div class="mt-9 grid gap-6 border-t-4 border-double border-base-content/40 pt-5 sm:grid-cols-2">
+          <Fragment set:html={details} />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

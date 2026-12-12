@@ -1,0 +1,32 @@
+---
+/** What the service delivers, as a checked list under a label. Renders nothing without deliverables. */
+import type { CollectionEntry } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const { deliverables } = service.data;
+const hasDeliverables = deliverables.length > 0;
+---
+
+{hasDeliverables && (
+  <div class="border-b hairline py-6">
+    <h2 class="label-mono text-base-content/55">
+      {text.services.detail.deliverables}
+    </h2>
+    <ul class="mt-4 space-y-2.5">
+      {deliverables.map((item) => (
+        <li class="flex gap-3">
+          <Icon name="check" size={18} class="mt-0.5 shrink-0" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

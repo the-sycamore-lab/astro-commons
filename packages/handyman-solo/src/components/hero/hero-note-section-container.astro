@@ -1,0 +1,46 @@
+---
+/**
+ * HeroNoteSection's frame: a sheet of paper with `top`, the headline, the
+ * intro and `signoff`; then `actions` in a row and `bottom` under it. Fill it
+ * with the parts HeroNoteSection uses (OwnerBylineNote, HeroSignoffNote,
+ * TextButton, CallButton, AvailabilityNote) to build a hero that leaves some
+ * of them out.
+ */
+import { getOwner, getText } from "../../content/server";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const locale = Astro.currentLocale!;
+const owner = await getOwner(locale);
+const text = await getText(locale);
+const {
+  title = owner ? text.hero.title : text.hero.titleNoOwner,
+  intro = text.hero.intro,
+} = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<section class="pt-6 pb-20 sm:pt-12 sm:pb-28">
+  <div class="wrap">
+    <div class="hero-note relative rounded-box border border-base-300 bg-base-200 px-6 py-9 sm:px-12 sm:py-14">
+      <slot name="top" />
+      <h1 class="mt-8 font-display text-5xl sm:text-6xl">{title}</h1>
+      <p class="mt-6 text-xl leading-relaxed text-base-content/85">{intro}</p>
+      <slot name="signoff" />
+    </div>
+    {hasActions && (
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <slot name="actions" />
+      </div>
+    )}
+    <slot name="bottom" />
+  </div>
+</section>
+
+<style>
+  @media (width >= 48rem) {
+    .hero-note {
+      rotate: -0.6deg;
+    }
+  }
+</style>

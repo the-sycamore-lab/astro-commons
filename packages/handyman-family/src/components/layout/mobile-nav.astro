@@ -1,54 +1,23 @@
 ---
-/** Small-screen menu: a paper card that drops below the header. Uses <details>, so it works without JavaScript. The call button at the end goes without contact.phone. */
-import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+/**
+ * Small-screen menu: a paper card that drops below the header. Uses
+ * <details>, so it works without JavaScript. The call button at the end goes
+ * without contact.phone.
+ * Built from MobileNavContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { CallButton } from "../ui";
+import MobileNavContainer from "./mobile-nav-container.astro";
+import MobileNavLinks from "./mobile-nav-links.astro";
 
-import {
-  collectionIds,
-  getText,
-  singletonEntryIds,
-} from "../../content/server";
-import { CallButton, Icon } from "../ui";
-import { getNav } from "./nav";
-
-const locale = Astro.currentLocale!;
-const {
-  data: { contact },
-} = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const nav = await getNav(locale);
+const text = await getText(Astro.currentLocale!);
 ---
 
-<details class="mobile-nav xl:hidden">
-  <summary class="btn btn-circle list-none btn-ghost" aria-label={text.menu}>
-    <Icon name="menu" />
-  </summary>
-  <div class="absolute inset-x-3 top-full z-40 mt-2 paper p-3 sm:inset-x-6">
-    <ul class="flex flex-col">
-      {nav.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            class="block rounded-2xl px-4 py-3 text-lg font-semibold hover:bg-base-200"
-          >
-            {item.label}
-          </a>
-        </li>
-      ))}
-      {contact.phone && (
-        <li class="px-1 pt-3 pb-1">
-          <CallButton class="w-full btn-primary" label={text.callPhone} />
-        </li>
-      )}
-    </ul>
-  </div>
-</details>
-
-<style>
-  .mobile-nav summary::-webkit-details-marker {
-    display: none;
-  }
-</style>
+<MobileNavContainer>
+  <MobileNavLinks slot="links" />
+  <CallButton
+    slot="actions"
+    class="w-full btn-primary"
+    label={text.callPhone}
+  />
+</MobileNavContainer>

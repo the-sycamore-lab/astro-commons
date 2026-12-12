@@ -1,9 +1,17 @@
 export { default as AreasListSection } from "./areas-list-section.astro";
 export { default as CommunitySection } from "./community-section.astro";
+export { default as ContactFormCard } from "./contact-form-card.astro";
+export { default as ContactHoursBlock } from "./contact-hours-block.astro";
+export { default as ContactMapBlock } from "./contact-map-block.astro";
+export { default as ContactReachBlock } from "./contact-reach-block.astro";
 export { default as ContactSection } from "./contact-section.astro";
+export { default as ContactSectionContainer } from "./contact-section-container.astro";
+export { default as ContactVisitBlock } from "./contact-visit-block.astro";
 export { default as CredentialsSection } from "./credentials-section.astro";
 export { default as FaqSection } from "./faq-section.astro";
+export { default as HomeLinkLine } from "./home-link-line.astro";
 export { default as MessageSection } from "./message-section.astro";
+export { default as MessageSectionContainer } from "./message-section-container.astro";
 export { default as PageHeader } from "./page-header.astro";
 export { default as PostalCodesSection } from "./postal-codes-section.astro";
 export { default as PricingSection } from "./pricing-section.astro";

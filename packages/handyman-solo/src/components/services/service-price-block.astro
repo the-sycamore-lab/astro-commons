@@ -1,0 +1,25 @@
+---
+/**
+ * The service's typical price (priceRange, or "priced on site" without one)
+ * beside the note on how prices are set, between rules.
+ */
+import type { CollectionEntry } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+
+interface Props {
+  service: CollectionEntry<typeof collectionIds.services>;
+}
+const { service } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const priceLabel = service.data.priceRange ?? text.services.priceOnSite;
+---
+
+<div class="grid gap-6 border-y border-base-content/20 py-6 sm:grid-cols-2 sm:items-end">
+  <dl>
+    <dt class="text-sm text-base-content/70">{text.services.detail.price}</dt>
+    <dd class="mt-1 font-display text-4xl tabular-nums">{priceLabel}</dd>
+  </dl>
+  <p class="text-base-content/75">{text.services.note}</p>
+</div>

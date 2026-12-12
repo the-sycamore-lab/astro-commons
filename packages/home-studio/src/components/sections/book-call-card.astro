@@ -1,0 +1,20 @@
+---
+/**
+ * A card offering a call instead of writing, with the "Book a call" button.
+ * Renders nothing while /book has no way to arrange one.
+ */
+import { getText, hasPageContent } from "../../content/server";
+import { BookButton } from "../ui";
+
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const hasBookPage = await hasPageContent("/book", locale);
+---
+
+{hasBookPage && (
+  <div class="rounded-box bg-base-200 p-6">
+    <h2 class="font-display text-2xl">{text.contact.bookTitle}</h2>
+    <p class="mt-2 text-sm text-base-content/70">{text.contact.bookBody}</p>
+    <BookButton class="mt-5 btn-primary" />
+  </div>
+)}

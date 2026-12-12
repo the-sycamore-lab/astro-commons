@@ -1,0 +1,64 @@
+---
+/**
+ * The phone number and who answers it (`answeredBy` in company.yaml), the
+ * emergency line when emergency.enabled is set, then the other ways to
+ * message the family. Renders nothing when there is none of them.
+ */
+import type { ContactChannel } from "@sycamore-lab/astro-business-schemas/server";
+import { listContactLinks } from "@sycamore-lab/astro-business-schemas/server";
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { ContactLinks } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { contact } = company;
+const emergency = company.emergency?.enabled ? company.emergency : undefined;
+const emergencyNote = emergency && `${emergency.label}. ${emergency.note}`;
+const answeredLine =
+  contact.phone &&
+  company.answeredBy &&
+  fillWording(text.header.answeredBy, { name: company.answeredBy });
+// The phone and the email have their own spot in this column.
+const shownApart: ContactChannel[] = ["call", "email"];
+const hasMessageLinks = listContactLinks(contact).some(
+  (link) => !shownApart.includes(link.channel),
+);
+const hasReach = Boolean(contact.phone || emergencyNote) || hasMessageLinks;
+---
+
+{hasReach && (
+  <div>
+    {contact.phone && (
+      <>
+        <h2 class="font-display text-2xl">{text.contact.callOrText}</h2>
+        <a
+          href={contact.phoneHref}
+          class="mt-2 block font-display text-4xl text-primary"
+        >
+          {contact.phone}
+        </a>
+      </>
+    )}
+    {answeredLine && <p class="mt-1 font-hand text-xl">{answeredLine}</p>}
+    {emergencyNote && <p class="mt-2 text-base-content/80">{emergencyNote}</p>}
+    <ContactLinks
+      exclude={shownApart}
+      class="mt-4"
+      buttonClass="btn-outline btn-sm"
+    />
+  </div>
+)}

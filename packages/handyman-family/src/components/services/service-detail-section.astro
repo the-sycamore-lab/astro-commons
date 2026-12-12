@@ -1,148 +1,31 @@
 ---
-/** Body of a service page: photo, things you might notice, write-up, related services, and a price-and-request card beside them. The request form goes when it has nowhere to send (no Web3Forms key and no contact.email), and the card with it when it has no price or emergency line to show. */
-import {
-  destructureLocalizedId,
-  getLocalizedCollection,
-  getLocalizedEntry,
-} from "@sycamore-lab/astro-i18n/server";
-import {
-  getBusinessId,
-  getServiceJsonLd,
-  JsonLd,
-} from "@sycamore-lab/astro-seo/server";
-import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
+/**
+ * Body of a service page: photo, things you might notice, write-up, related
+ * services, and a price-and-request card beside them. The request form goes
+ * when it has nowhere to send (no Web3Forms key and no contact.email), and
+ * the card with it when it has no price or emergency line to show.
+ * Built from ServiceDetailSectionContainer and parts a site can recompose.
+ */
 import type { CollectionEntry } from "astro:content";
-import { render } from "astro:content";
-import { getRelativeLocaleUrl } from "astro:i18n";
 
-import {
-  collectionIds,
-  getText,
-  listAreaNames,
-  singletonEntryIds,
-} from "../../content/server";
-import { QuoteForm } from "../forms";
-import { Icon, Photo } from "../ui";
+import type { collectionIds } from "../../content/server";
+import RelatedServicesBlock from "./related-services-block.astro";
+import ServiceBookingCard from "./service-booking-card.astro";
+import ServiceDetailSectionContainer from "./service-detail-section-container.astro";
+import ServicePhoto from "./service-photo.astro";
+import ServiceSignsBlock from "./service-signs-block.astro";
+import ServiceWriteUpBlock from "./service-write-up-block.astro";
 
 interface Props {
   service: CollectionEntry<typeof collectionIds.services>;
 }
 const { service } = Astro.props;
-const locale = Astro.currentLocale!;
-const { data: company } = await getLocalizedEntry(
-  locale,
-  collectionIds.company,
-  singletonEntryIds.company,
-);
-const text = await getText(locale);
-const { Content } = await render(service);
-const details = service.data;
-const related = (await getLocalizedCollection(locale, collectionIds.services))
-  .filter(
-    (other) =>
-      other.data.category === details.category && other.id !== service.id,
-  )
-  .map((other) => ({
-    href: getRelativeLocaleUrl(
-      locale,
-      `/services/${destructureLocalizedId(other.id).id}`,
-    ),
-    title: other.data.title,
-  }));
-const photoBrief = `${details.title} ${text.services.detail.photoBrief}`;
-const hasSigns = details.signs.length > 0;
-const hasRelated = related.length > 0;
-const emergency =
-  details.emergency && company.emergency?.enabled
-    ? company.emergency
-    : undefined;
-const hasForm = Boolean(getFormAction(company.contact.email));
-const hasCard = hasForm || Boolean(details.priceFrom) || Boolean(emergency);
-const hasFormDivider =
-  hasForm && (Boolean(details.priceFrom) || Boolean(emergency));
-const absoluteBase = Astro.site ?? Astro.url;
-const serviceJsonLd = getServiceJsonLd({
-  name: details.title,
-  description: details.summary,
-  url: new URL(Astro.url.pathname, absoluteBase).href,
-  image: details.image && new URL(details.image, absoluteBase).href,
-  businessId: getBusinessId(Astro.site),
-  areaServed: await listAreaNames(locale),
-});
 ---
 
-<div class="wrap grid gap-12 pt-4 pb-16 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-  <article class="min-w-0">
-    <Photo
-      src={details.image}
-      alt={details.title}
-      brief={photoBrief}
-      class="mb-10 aspect-video w-full rounded-box"
-    />
-    {hasSigns && (
-      <section class="mb-10 rounded-box bg-secondary/25 p-6 sm:p-8">
-        <h2 class="font-display text-2xl">{text.services.detail.signs}</h2>
-        <ul class="mt-4 space-y-2.5">
-          {details.signs.map((sign) => (
-            <li class="flex gap-3">
-              <span class="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-secondary text-secondary-content">
-                <Icon name="check" size={14} />
-              </span>
-              {sign}
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-    <div class="prose-family text-lg">
-      <Content />
-    </div>
-    {hasRelated && (
-      <section class="mt-12">
-        <h2 class="font-display text-2xl">{text.services.detail.related}</h2>
-        <ul class="mt-4 flex flex-wrap gap-2">
-          {related.map((relatedService) => (
-            <li>
-              <a href={relatedService.href} class="btn btn-outline btn-sm">
-                {relatedService.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-  </article>
-  {hasCard && (
-    <aside class="lg:sticky lg:top-24 lg:self-start">
-      <div class="paper p-6 sm:p-8">
-        {details.priceFrom && (
-          <p class="text-base-content/80">
-            {text.services.priceFrom}
-            <strong class="block font-display text-5xl text-base-content">
-              {details.priceFrom}
-            </strong>
-          </p>
-        )}
-        {details.priceFrom && (
-          <p class="mt-2 text-sm text-base-content/75">
-            {text.services.detail.priceNote}
-          </p>
-        )}
-        {emergency && (
-          <p class="mt-4 flex items-center gap-2 font-bold text-primary">
-            <Icon name="clock" size={18} /> {emergency.label}
-          </p>
-        )}
-        {hasFormDivider && (
-          <div class="my-6 border-t-2 border-dashed border-base-300"></div>
-        )}
-        <QuoteForm
-          compact
-          id="service-request"
-          title={text.services.detail.book}
-        />
-      </div>
-    </aside>
-  )}
-</div>
-<JsonLd data={serviceJsonLd} />
+<ServiceDetailSectionContainer service={service}>
+  <ServicePhoto slot="main" service={service} />
+  <ServiceSignsBlock slot="main" service={service} />
+  <ServiceWriteUpBlock slot="main" service={service} />
+  <RelatedServicesBlock slot="main" service={service} />
+  <ServiceBookingCard slot="aside" service={service} />
+</ServiceDetailSectionContainer>
