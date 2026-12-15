@@ -1,0 +1,24 @@
+import { collectionIds } from "@sycamore-lab/astro-industrial-catalog/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-industrial-catalog/server";
+import { singletonEntryIds } from "@sycamore-lab/astro-industrial-catalog/server";
+
+import PrivacyLayout from "../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "en",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+
+<PrivacyLayout title="Privacy policy">
+
+{company.legalName} uses the details you send through the enquiry form or by email (your name, company, email, phone and what you want printed) only to quote, to run your order and to reply to you. We don’t sell or share them.
+
+The site doesn’t use advertising or tracking cookies.
+
+To ask what we hold about you or to have it deleted, email <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+
+Replace this page with the client’s own policy before launch.
+
+</PrivacyLayout>

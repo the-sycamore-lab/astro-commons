@@ -1,0 +1,35 @@
+---
+/** Footer column with the opening hours (hours in company.yaml). Renders nothing without them. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { hours = [] },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const hasHours = hours.length > 0;
+---
+
+{hasHours && (
+  <div>
+    <h2 class="label-mono opacity-75">{text.contact.hoursTitle}</h2>
+    <dl class="mt-4 space-y-2">
+      {hours.map((entry) => (
+        <div>
+          <dt class="opacity-70">{entry.days}</dt>
+          <dd class="font-semibold">{entry.time}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+)}

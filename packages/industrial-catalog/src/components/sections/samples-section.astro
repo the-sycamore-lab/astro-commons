@@ -1,0 +1,52 @@
+---
+/**
+ * The offer of a sample pack (company.yaml `samples`) as a tear-off coupon,
+ * with a button to the enquiry form that names the pack (when there is an
+ * enquiry page). Renders nothing without `samples`.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  hasPageContent,
+  singletonEntryIds,
+} from "../../content/server";
+import { EnquireButton, Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { samples },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const hasEnquiryPage = await hasPageContent("/enquiry", locale);
+---
+
+{samples && (
+  <section class="py-12 sm:py-16">
+    <div class="wrap">
+      <div class="grid ticket sm:grid-cols-[minmax(0,1fr)_auto] sm:ticket-notched">
+        <div class="flex gap-5 p-6 sm:p-8">
+          <Icon name="box" size={36} class="shrink-0 text-primary" />
+          <div>
+            <h2 class="font-display text-3xl">{samples.title}</h2>
+            <p class="mt-2 max-w-2xl text-base-content/75">{samples.body}</p>
+          </div>
+        </div>
+        {hasEnquiryPage && (
+          <div class="flex items-center border-t-2 border-dashed hairline p-6 sm:border-t-0 sm:border-l-2 sm:p-8">
+            <EnquireButton
+              product={samples.title}
+              label={text.samples.action}
+              class="btn-primary"
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,49 @@
+---
+import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-catalog/server";
+import {
+  CredentialsSection,
+  FaqSection,
+  FeaturedProductsSection,
+  ProcessSection,
+  SamplesSection,
+  StatsSection,
+  StrengthsSection,
+  TestimonialsSection,
+  unpackPageLayoutProps,
+  WorksSection,
+} from "@sycamore-lab/astro-industrial-catalog/server";
+
+import {
+  CtaSection,
+  CustomersSection,
+  HeroSection,
+  ProductsSection,
+} from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  productsTitle: string;
+  productsIntro: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+---
+
+<Layout>
+  <HeroSection />
+  <StatsSection />
+  <ProductsSection
+    title={props.productsTitle}
+    intro={props.productsIntro}
+    seeAll
+  />
+  <FeaturedProductsSection limit={4} />
+  <StrengthsSection />
+  <CustomersSection featuredOnly seeAll />
+  <WorksSection limit={2} />
+  <ProcessSection />
+  <SamplesSection />
+  <CredentialsSection />
+  <TestimonialsSection featuredOnly limit={3} />
+  <FaqSection homeOnly />
+  <CtaSection />
+</Layout>

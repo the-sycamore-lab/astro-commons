@@ -1,0 +1,82 @@
+/*
+ * Kraft: the shop floor's paperwork. Brown kraft stock for the page, paler
+ * manila card for tickets and panels (base-200), black ink, and one stamp red
+ * for the quote button and the rubber-stamped facts. Heavy Archivo
+ * headlines. The default.
+ * Import after the library's styles (@sycamore-lab/astro-industrial-catalog/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #dcc8a3;
+  --color-base-200: #f1e7d3;
+  --color-base-300: #c4aa7e;
+  --color-base-content: #1f1a13;
+  --color-primary: #9e2019;
+  --color-primary-content: #f8efe0;
+  --color-secondary: #3a3127;
+  --color-secondary-content: #f1e7d3;
+  --color-accent: #9e2019;
+  --color-accent-content: #f8efe0;
+  --color-neutral: #1f1a13;
+  --color-neutral-content: #ecdfc4;
+  --color-info: #2f4a6b;
+  --color-info-content: #f1e7d3;
+  --color-success: #2f5a32;
+  --color-success-content: #f1e7d3;
+  --color-warning: #8a5a00;
+  --color-warning-content: #f8efe0;
+  --color-error: #9e2019;
+  --color-error-content: #f8efe0;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #221c15;
+  --color-base-200: #2f271d;
+  --color-base-300: #45392b;
+  --color-base-content: #eadcc0;
+  --color-primary: #f27a62;
+  --color-primary-content: #1a120c;
+  --color-secondary: #3d3326;
+  --color-secondary-content: #eadcc0;
+  --color-accent: #f27a62;
+  --color-accent-content: #1a120c;
+  --color-neutral: #15110c;
+  --color-neutral-content: #eadcc0;
+  --color-info: #8fb0d6;
+  --color-info-content: #15110c;
+  --color-success: #8fc08f;
+  --color-success-content: #15110c;
+  --color-warning: #e3b04b;
+  --color-warning-content: #15110c;
+  --color-error: #f27a62;
+  --color-error-content: #1a120c;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark */
+:root {
+  --display-weight: 800;
+  --display-tracking: -0.025em;
+  --display-leading: 0.98;
+}
