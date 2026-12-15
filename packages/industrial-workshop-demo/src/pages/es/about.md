@@ -8,4 +8,4 @@ description: Marlow Label Co. imprime etiquetas y etiquetas colgantes en Paterso
 
 Ray Marlow compró su primera prensa en 1987 para imprimir etiquetas para las panaderías de su calle. Hoy su hija dirige la planta, y el edificio de Railroad Avenue ya tiene seis máquinas, desde las prensas hasta la línea de acabado.
 
-"Seguimos trabajando como él: quien contesta el teléfono conoce las máquinas, cada trabajo lleva su prueba y una reimpresión sale de las mismas placas que la primera tirada."
+Seguimos trabajando como él: quien contesta el teléfono conoce las máquinas, cada trabajo lleva su prueba y una reimpresión sale de las mismas placas que la primera tirada.

@@ -44,7 +44,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         : `${name} 接單生產。告訴我們產品與數量，我們負責報價、打樣、生產並出貨。`,
       ticket: {
         founded: "創立於",
-        location: "工作坊",
+        location: "廠房",
         hours: "廠區營業時間",
       },
     },
@@ -114,7 +114,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       certifications: "認證",
       affiliations: "會員資格",
       insurance: "保險",
-      bonded: "保證金",
+      bonded: "具履約保證",
       license: "執照",
       exportMarkets: "出貨至",
       guarantees: "我們的承諾",
@@ -155,7 +155,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         "只要有產品與數量就能開始。每一份詢價單都由我們親自閱讀，並在一個工作天內回覆。",
     },
     contact: {
-      addressTitle: "工作坊",
+      addressTitle: "廠房地址",
       phoneTitle: "電話",
       faxTitle: "傳真",
       emailTitle: "電子郵件",

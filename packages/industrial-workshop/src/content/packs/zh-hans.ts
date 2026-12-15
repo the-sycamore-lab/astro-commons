@@ -100,7 +100,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       intro: "",
     },
     samples: {
-      action: "免费索取样品册",
+      action: "索取样品册",
     },
     testimonials: {
       title: "客户评价",
@@ -114,7 +114,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       certifications: "认证",
       affiliations: "所属协会",
       insurance: "保险",
-      bonded: "保证金",
+      bonded: "已办理履约担保",
       license: "资质证照",
       exportMarkets: "发货地区",
       guarantees: "我们的承诺",
@@ -134,12 +134,12 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         title: "直接打电话到车间。",
         intro:
           "接电话的人就是开机器的人。告诉我们您的需求，我们会说明怎么做、什么时候能交货。",
-        titleWithoutPhone: "开始一单生意。",
+        titleWithoutPhone: "开始下单。",
         introWithoutPhone:
           "告诉我们产品和数量，我们会说明怎么做、什么时候能交货。",
       },
       split: {
-        title: "开始一单生意",
+        title: "开始下单",
         writeTitle: "给我们写信",
         writeBody: "请发来产品、数量和设计稿链接。我们会在一个工作日内报价。",
         callTitle: "给我们打电话",

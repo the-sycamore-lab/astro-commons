@@ -16,18 +16,18 @@ export async function pa(locale: string): Promise<LocalePack> {
         about: "ਸਾਡੇ ਬਾਰੇ",
         faq: "ਸਵਾਲ",
         contact: "ਸੰਪਰਕ",
-        enquiry: "ਕੋਟੇਸ਼ਨ ਲਓ",
+        enquiry: "ਕੋਟੇਸ਼ਨ ਮੰਗੋ",
         home: "ਮੁੱਖ ਪੰਨਾ",
       },
       main: "ਮੁੱਖ",
-      footer: "ਫੁੱਟਰ",
-      breadcrumb: "ਬਰੈੱਡਕ੍ਰੰਬ",
+      footer: "ਪੰਨੇ ਦਾ ਹੇਠਲਾ ਹਿੱਸਾ",
+      breadcrumb: "ਨੈਵੀਗੇਸ਼ਨ ਮਾਰਗ",
       language: "ਭਾਸ਼ਾ",
     },
     skipToContent: "ਸਮੱਗਰੀ ’ਤੇ ਜਾਓ",
     menu: "ਮੀਨੂ",
     logoHome: `${name} ਮੁੱਖ ਪੰਨਾ`,
-    enquire: "ਕੋਟੇਸ਼ਨ ਲਓ",
+    enquire: "ਕੋਟੇਸ਼ਨ ਮੰਗੋ",
     hotline: "ਹੌਟਲਾਈਨ",
     callPhone: "{phone} ’ਤੇ ਕਾਲ ਕਰੋ",
     ticketNumber: "ਨੰ. {number}",
@@ -39,8 +39,8 @@ export async function pa(locale: string): Promise<LocalePack> {
     hero: {
       title: "ਆਰਡਰ ’ਤੇ ਤਿਆਰ, ਸਾਡੀ ਆਪਣੀ ਫ਼ੈਕਟਰੀ ਵਿੱਚ।",
       intro: city
-        ? `${name} ${city} ਵਿੱਚ ਆਰਡਰ ’ਤੇ ਤਿਆਰੀ ਕਰਦੀ ਹੈ। ਸਾਨੂੰ ਉਤਪਾਦ ਅਤੇ ਮਾਤਰਾ ਦੱਸੋ: ਅਸੀਂ ਕੋਟੇਸ਼ਨ ਦਿੰਦੇ ਹਾਂ, ਨਮੂਨਾ ਬਣਾਉਂਦੇ ਹਾਂ, ਕੰਮ ਪੂਰਾ ਕਰਦੇ ਹਾਂ ਅਤੇ ਭੇਜ ਦਿੰਦੇ ਹਾਂ।`
-        : `${name} ਆਰਡਰ ’ਤੇ ਤਿਆਰੀ ਕਰਦੀ ਹੈ। ਸਾਨੂੰ ਉਤਪਾਦ ਅਤੇ ਮਾਤਰਾ ਦੱਸੋ: ਅਸੀਂ ਕੋਟੇਸ਼ਨ ਦਿੰਦੇ ਹਾਂ, ਨਮੂਨਾ ਬਣਾਉਂਦੇ ਹਾਂ, ਕੰਮ ਪੂਰਾ ਕਰਦੇ ਹਾਂ ਅਤੇ ਭੇਜ ਦਿੰਦੇ ਹਾਂ।`,
+        ? `${name} ${city} ਵਿੱਚ ਆਰਡਰ ਮੁਤਾਬਕ ਬਣਾਉਂਦੀ ਹੈ। ਸਾਨੂੰ ਉਤਪਾਦ ਅਤੇ ਮਾਤਰਾ ਦੱਸੋ: ਅਸੀਂ ਕੋਟੇਸ਼ਨ ਦਿੰਦੇ ਹਾਂ, ਨਮੂਨਾ ਬਣਾਉਂਦੇ ਹਾਂ, ਕੰਮ ਪੂਰਾ ਕਰਦੇ ਹਾਂ ਅਤੇ ਭੇਜ ਦਿੰਦੇ ਹਾਂ।`
+        : `${name} ਆਰਡਰ ਮੁਤਾਬਕ ਬਣਾਉਂਦੀ ਹੈ। ਸਾਨੂੰ ਉਤਪਾਦ ਅਤੇ ਮਾਤਰਾ ਦੱਸੋ: ਅਸੀਂ ਕੋਟੇਸ਼ਨ ਦਿੰਦੇ ਹਾਂ, ਨਮੂਨਾ ਬਣਾਉਂਦੇ ਹਾਂ, ਕੰਮ ਪੂਰਾ ਕਰਦੇ ਹਾਂ ਅਤੇ ਭੇਜ ਦਿੰਦੇ ਹਾਂ।`,
       ticket: {
         founded: "ਸਥਾਪਨਾ",
         location: "ਵਰਕਸ਼ਾਪ",
@@ -115,7 +115,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       certifications: "ਪ੍ਰਮਾਣੀਕਰਨ",
       affiliations: "ਮੈਂਬਰ",
       insurance: "ਬੀਮਾ",
-      bonded: "ਜ਼ਮਾਨਤੀ",
+      bonded: "ਜ਼ਮਾਨਤੀ ਬਾਂਡ ਨਾਲ ਸੁਰੱਖਿਅਤ",
       license: "ਲਾਇਸੰਸ",
       exportMarkets: "ਇੱਥੇ ਭੇਜਦੇ ਹਾਂ",
       guarantees: "ਸਾਡੇ ਵਾਅਦੇ",
@@ -169,7 +169,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       company: "ਕੰਪਨੀ",
       pages: "ਪੰਨੇ",
       social: "ਹੋਰ ਥਾਵਾਂ ’ਤੇ",
-      privacy: "ਪਰਦੇਦਾਰੀ",
+      privacy: "ਗੋਪਨੀਯਤਾ",
     },
     form: {
       name: "ਤੁਹਾਡਾ ਨਾਂ",

@@ -1,5 +1,5 @@
 ---
-title: 套袖與腰封
+title: 紙套與腰封
 summary: 包覆盒子、香皂或一疊餐巾的印刷腰封，可黏合或插扣。
 category: packaging-sleeves
 featured: true

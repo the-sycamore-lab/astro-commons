@@ -116,7 +116,7 @@ export async function es(locale: string): Promise<LocalePack> {
       certifications: "Certificaciones",
       affiliations: "Miembro de",
       insurance: "Seguro",
-      bonded: "Con fianza",
+      bonded: "Afianzada",
       license: "Licencia",
       exportMarkets: "Enviamos a",
       guarantees: "Nuestras promesas",
