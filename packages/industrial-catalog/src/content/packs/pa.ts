@@ -105,7 +105,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       experience: "ਤਜਰਬਾ",
       years: "{years} ਸਾਲਾਂ ਤੋਂ ਕਾਰੋਬਾਰ ਵਿੱਚ",
       certifications: "ਪ੍ਰਮਾਣੀਕਰਨ",
-      affiliations: "ਮੈਂਬਰ",
+      affiliations: "ਇਨ੍ਹਾਂ ਦੇ ਮੈਂਬਰ",
       insurance: "ਬੀਮਾ",
       bonded: "ਜ਼ਮਾਨਤੀ ਬਾਂਡ ਨਾਲ ਸੁਰੱਖਿਅਤ",
       license: "ਲਾਇਸੰਸ",

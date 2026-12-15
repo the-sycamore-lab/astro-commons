@@ -17,7 +17,7 @@ specs:
   - label: ਸਪਲਾਈ
     value: "40 ਤੋਂ 120 psi ਹਵਾ"
   - label: ਘੁੰਮਣ
-    value: "90°, ਅਨੁਕੂਲ ±5°"
+    value: "90°, ±5° ਤੱਕ ਅਡਜੱਸਟ ਕਰਨ ਯੋਗ"
   - label: ਤਾਪਮਾਨ
     value: −4 ਤੋਂ 176 °F ਤੱਕ
 downloads:

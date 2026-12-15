@@ -5,7 +5,7 @@ category: ball-valves
 sku: HV-BV-F150
 order: 3
 highlights:
-  - Diseño a prueba de fuego según API 607
+  - Diseño de seguridad contra incendio según API 607
   - Dispositivo antiestático entre la bola y el vástago
   - Operador de engranes desde 4 pulgadas
 minimumOrder: "1 válvula"

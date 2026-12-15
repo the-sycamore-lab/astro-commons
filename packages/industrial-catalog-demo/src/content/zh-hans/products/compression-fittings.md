@@ -1,6 +1,6 @@
 ---
 title: 双卡套压缩管接头
-summary: 316 不锈钢的零泄漏管接头，用扳手即可拧紧，并可反复拆装多次。
+summary: 316 不锈钢的密封不漏的管接头，用扳手即可拧紧，并可反复拆装多次。
 category: fittings
 sku: HV-CF-316
 featured: true

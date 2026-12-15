@@ -8,7 +8,7 @@ leadTime: "3–4 ਹਫ਼ਤੇ"
 specs:
   - label: ਆਕਾਰ
     value: '2" ਤੋਂ 24" ਤੱਕ'
-  - label: ਮੇਲ ਖਾਂਦਾ
+  - label: ਫਿੱਟ ਹੁੰਦਾ
     value: ਕਲਾਸ 150 ਅਤੇ 300 ਫ਼ਲੈਂਜ
   - label: ਬਾਡੀ
     value: ਡਕਟਾਈਲ ਆਇਰਨ ਜਾਂ WCB

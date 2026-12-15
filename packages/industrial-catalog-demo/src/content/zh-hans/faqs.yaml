@@ -4,7 +4,7 @@
 # src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
 - id: where-to-buy
   order: 1
-  question: 可以直接向你们购买吗？
+  question: 可以直接向工厂购买吗？
   answer: 现货向附近的经销商采购最快，并可沿用您已有的账期条件。项目批量、特殊定制，或货架上没有的产品，请向我们申请报价。
   home: true
 - id: part-numbers

@@ -44,7 +44,7 @@ related:
   - compression-fittings
 ---
 
-La válvula de dos piezas es la que la mayoría de nuestros distribuidores tiene en existencia. Cada una se prueba del cuerpo y del asiento antes de empacarse, y el resultado se registra con el número de colada fundido en el cuerpo.
+La válvula de dos piezas es la que la mayoría de nuestros distribuidores tiene en existencia. Cada una pasa la prueba del cuerpo y la del asiento antes de empacarse, y el resultado se registra con el número de colada fundido en el cuerpo.
 
 ## Cómo accionarla
 

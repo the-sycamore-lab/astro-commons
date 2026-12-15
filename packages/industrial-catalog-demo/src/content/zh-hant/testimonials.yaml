@@ -3,7 +3,7 @@
 # Customers' quotes. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
 - id: juniper-flats
-  quote: 整座水廠改建，我們指定採用 Halvorsen 法蘭閥門。經銷商有現貨，貨車卸下來的東西和規格書完全一致。
+  quote: 整座水廠改建，我們指定採用 Halvorsen 法蘭閥門。經銷商有現貨，貨車卸下來的東西和規格書一致。
   author: Marisol Okafor
   role: 水務區工程師
   company: Juniper Flats Water District

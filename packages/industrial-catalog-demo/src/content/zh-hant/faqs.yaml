@@ -4,7 +4,7 @@
 # src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
 - id: where-to-buy
   order: 1
-  question: 可以直接向你們購買嗎？
+  question: 可以直接向工廠購買嗎？
   answer: 現貨向附近的經銷商採購最快，並可沿用您既有的帳戶條件。專案數量、特殊訂製，或貨架上沒有的品項，請向我們索取報價。
   home: true
 - id: part-numbers
@@ -20,7 +20,7 @@
 - id: lead-time
   order: 4
   question: 訂單需要多久？
-  answer: 現貨在 48 小時內出貨。加裝致動器的閥門約需一到兩週完成安裝與測試；特殊訂製會另行報價，並註明交期。
+  answer: 現貨在 48 小時內出貨。加裝致動器的閥門一到兩週完成安裝與測試；特殊訂製會另行報價，並註明交期。
 - id: test-reports
   order: 5
   question: 閥門附測試報告嗎？

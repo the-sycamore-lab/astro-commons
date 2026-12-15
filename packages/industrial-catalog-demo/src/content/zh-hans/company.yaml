@@ -14,7 +14,7 @@ hours:
   - days: 周一至周五
     time: 上午 7 点至下午 5 点
   - days: 周六
-    time: 预约自提，上午 8 点至中午
+    time: 订单自提，上午 8 点至中午
 credentials:
   insured: 已投保产品责任险，500 万美元
 

@@ -64,7 +64,7 @@ certificates:
     document: /certificates/iso-9001-2015.pdf
   - name: API Spec 6D
     number: 6D-1142
-  - name: NSF/ANSI 61 drinking water
+  - name: NSF/ANSI 61
 
 social:
   - label: LinkedIn
