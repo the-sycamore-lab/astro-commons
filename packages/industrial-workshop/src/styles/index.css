@@ -187,13 +187,13 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
   }
-  /* Each SectionHeading on a page takes the next ticket number. */
+  /* Each SectionHeading on a page takes the next sheet number. */
   main {
     counter-reset: ticket;
   }
   .ticket-counter::before {
     counter-increment: ticket;
-    content: "00" counter(ticket, decimal-leading-zero);
+    content: counter(ticket, decimal-leading-zero);
   }
   .prose-workshop h2 {
     font-weight: var(--display-weight);

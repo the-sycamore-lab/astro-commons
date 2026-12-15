@@ -1,7 +1,7 @@
 ---
 /**
- * A section's title under a heavy rule, with the section's ticket number
- * ("No. 0003", counted down the page) at the rule's end, and the intro beside
+ * A section's title under a heavy rule, with the section's sheet number
+ * ("Sheet 03", counted down the page) at the rule's end, and the intro beside
  * the title on wide screens. Anything in the slot goes under the intro.
  */
 import { getText } from "../../content/server";
@@ -22,7 +22,7 @@ const {
   stacked = false,
 } = Astro.props;
 const text = await getText(Astro.currentLocale);
-const [numberBefore, numberAfter] = text.ticketNumber.split("{number}");
+const [numberBefore, numberAfter] = text.sectionNumber.split("{number}");
 const columns = stacked
   ? ""
   : "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16";

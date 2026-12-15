@@ -1,9 +1,13 @@
 ---
-/** Leads to the enquiry form on /enquiry, with a product's title filled in when given. */
+/**
+ * Leads to the enquiry form on /enquiry, with a product's title filled in
+ * when given. Renders nothing while the enquiry page has nothing to offer (no
+ * form destination and no contact channel).
+ */
 import { getEnquiryHref } from "@sycamore-lab/astro-business-schemas/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getText } from "../../content/server";
+import { getText, hasPageContent } from "../../content/server";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -15,11 +19,14 @@ interface Props {
 const { class: className = "btn-primary", label, product } = Astro.props;
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
+const hasEnquiryPage = await hasPageContent("/enquiry", locale);
 const href = getEnquiryHref(getRelativeLocaleUrl(locale, "/enquiry"), product);
 const buttonText = label ?? text.enquire;
 ---
 
-<a href={href} class:list={["btn", className]}>
-  <span>{buttonText}</span>
-  <Icon name="arrow" size={18} />
-</a>
+{hasEnquiryPage && (
+  <a href={href} class:list={["btn", className]}>
+    <span>{buttonText}</span>
+    <Icon name="arrow" size={18} />
+  </a>
+)}

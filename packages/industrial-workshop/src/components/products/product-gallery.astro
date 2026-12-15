@@ -2,8 +2,9 @@
 /**
  * A product's photos: the first one large, the others as thumbnails under it.
  * Without JavaScript a thumbnail links to its full image; with it, a
- * thumbnail swaps the large photo in place. A photo without `src` shows the
- * labelled placeholder and is not a link. Renders nothing without photos.
+ * thumbnail swaps the large photo in place and the change is announced. A
+ * photo without `src` shows the labelled placeholder and is not a link.
+ * Renders nothing without photos.
  */
 import type { ProductImage } from "@sycamore-lab/astro-business-schemas/content";
 import { fillWording } from "@sycamore-lab/astro-i18n/server";
@@ -35,6 +36,7 @@ const hasThumbnails = thumbnails.length > 1;
       <div data-gallery-main data-image-class={mainClass}>
         <Photo src={lead.src} alt={lead.alt} class={mainClass} priority />
       </div>
+      <p class="sr-only" aria-live="polite" data-gallery-status></p>
       <figcaption
         class="px-1 pt-3 text-sm text-base-content/70"
         hidden={!lead.caption}
@@ -85,6 +87,9 @@ const hasThumbnails = thumbnails.length > 1;
       const caption = gallery.querySelector<HTMLElement>(
         "[data-gallery-caption]",
       );
+      const status = gallery.querySelector<HTMLElement>(
+        "[data-gallery-status]",
+      );
       const thumbs = gallery.querySelectorAll<HTMLAnchorElement>(
         "[data-gallery-thumb]",
       );
@@ -97,6 +102,7 @@ const hasThumbnails = thumbnails.length > 1;
           image.alt = thumb.querySelector("img")?.alt ?? "";
           image.className = `object-cover ${main.dataset.imageClass ?? ""}`;
           main.replaceChildren(image);
+          if (status) status.textContent = image.alt;
           if (caption) {
             caption.textContent = thumb.dataset.caption ?? "";
             caption.hidden = !thumb.dataset.caption;

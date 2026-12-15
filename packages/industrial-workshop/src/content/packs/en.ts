@@ -32,6 +32,7 @@ export async function en(locale: string): Promise<LocalePack> {
     hotline: "Hotline",
     callPhone: "Call {phone}",
     ticketNumber: "No. {number}",
+    sectionNumber: "Sheet {number}",
     switchToDark: "Switch to dark mode",
     switchToLight: "Switch to light mode",
     photoPlaceholder: "Photo:",

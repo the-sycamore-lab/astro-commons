@@ -39,8 +39,10 @@ export const textSchema = z.object({
   hotline: z.string().optional(),
   /** Spoken label of a call button that shows only its icon. `{phone}` is the number. */
   callPhone: z.string().optional(),
-  /** A ticket number on a product or section. `{number}` is the number, e.g. 0142. */
+  /** A product's catalogue number. `{number}` is the number, e.g. 0142. */
   ticketNumber: z.string().optional(),
+  /** A section's number down the page. `{number}` is the number, e.g. 03. */
+  sectionNumber: z.string().optional(),
   switchToDark: z.string().optional(),
   switchToLight: z.string().optional(),
   /** Before the alt text on a photo that has no `src` yet. */
