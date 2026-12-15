@@ -1,0 +1,35 @@
+---
+/** The /industries page: every industry we serve, with its number of products. */
+import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-group/server";
+import {
+  getText,
+  IndustriesSection,
+  PageHeader,
+  unpackPageLayoutProps,
+  WorksSection,
+} from "@sycamore-lab/astro-industrial-group/server";
+
+import { CtaSection, CustomersSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(Astro.currentLocale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.heading}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.industries }]}
+  />
+  <IndustriesSection untitled />
+  <CustomersSection featuredOnly seeAll />
+  <WorksSection limit={2} />
+  <CtaSection />
+</Layout>

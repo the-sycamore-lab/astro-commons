@@ -1,61 +1,77 @@
 # yaml-language-server: $schema=../../../.astro/collections/customers.schema.json
 #
-# The companies whose plants run on our parts. Every entry needs a unique `id`.
+# The companies that build with our parts. Every entry needs a unique `id`.
 # Logos live in public/customers/. Field docs: the customer schema in
 # @sycamore-lab/astro-business-schemas.
-- id: bramblecrest-midstream
-  name: Bramblecrest Midstream
-  logo: /customers/bramblecrest-midstream.svg
-  group: Oil, gas and chemicals
+- id: halden-motors
+  name: Halden Motors
+  logo: /customers/halden-motors.svg
+  group: Vehicle makers
   featured: true
-- id: sandplum-refining
-  name: Sandplum Refining
-  logo: /customers/sandplum-refining.svg
-  url: https://example-sandplumrefining.com
-  group: Oil, gas and chemicals
+- id: arroyo-trucks
+  name: Arroyo Trucks
+  logo: /customers/arroyo-trucks.svg
+  group: Vehicle makers
   featured: true
-- id: arkose-field-services
-  name: Arkose Field Services
-  logo: /customers/arkose-field-services.svg
-  group: Oil, gas and chemicals
+- id: kestrel-automotive
+  name: Kestrel Automotive
+  logo: /customers/kestrel-automotive.svg
+  group: Vehicle makers
   featured: true
-- id: switchgrass-process
-  name: Switchgrass Process Systems
-  logo: /customers/switchgrass-process.svg
-  group: Oil, gas and chemicals
+- id: norvale-powertrain
+  name: Norvale Powertrain
+  logo: /customers/norvale-powertrain.svg
+  group: Vehicle makers
+- id: brisa-vehiculos
+  name: Brisa Vehículos
+  logo: /customers/brisa-vehiculos.svg
+  group: Vehicle makers
+- id: tallgrass-coachworks
+  name: Tallgrass Coachworks
+  group: Vehicle makers
+- id: ironwood-steel-erectors
+  name: Ironwood Steel Erectors
+  logo: /customers/ironwood-steel-erectors.svg
+  group: Construction and infrastructure
   featured: true
-- id: westvale-chemical
-  name: Westvale Chemical
-  logo: /customers/westvale-chemical.svg
+- id: cobalt-bay-bridge
+  name: Cobalt Bay Bridge Partners
+  logo: /customers/cobalt-bay-bridge.svg
+  url: https://example-cobaltbaybridge.com
+  group: Construction and infrastructure
+  featured: true
+- id: sierra-madre-concretos
+  name: Sierra Madre Concretos
+  logo: /customers/sierra-madre-concretos.svg
+  group: Construction and infrastructure
+- id: pinecrest-builders
+  name: Pinecrest Builders
+  logo: /customers/pinecrest-builders.svg
+  group: Construction and infrastructure
+- id: harbor-state-transit
+  name: Harbor State Transit
+  group: Construction and infrastructure
+- id: piedmont-southern-railway
+  name: Piedmont Southern Railway
+  logo: /customers/piedmont-southern-railway.svg
+  group: Rail and energy
+  featured: true
+- id: lakeshore-railcar
+  name: Lakeshore Railcar
+  logo: /customers/lakeshore-railcar.svg
+  group: Rail and energy
+- id: northwind-renewables
+  name: Northwind Renewables
+  logo: /customers/northwind-renewables.svg
   colorLogo: true
-  group: Oil, gas and chemicals
-- id: hartline-boiler
-  name: Hartline Boiler Works
-  group: Oil, gas and chemicals
-- id: juniper-flats-water
-  name: Juniper Flats Water District
-  logo: /customers/juniper-flats-water.svg
-  group: Water, food and farms
+  group: Rail and energy
   featured: true
-- id: larkhollow-brewing
-  name: Larkhollow Brewing
-  logo: /customers/larkhollow-brewing.svg
-  group: Water, food and farms
+- id: solano-offshore-wind
+  name: Solano Offshore Wind
+  logo: /customers/solano-offshore-wind.svg
+  group: Rail and energy
   featured: true
-- id: pecanwood-dairy
-  name: Pecanwood Dairy Co-op
-  logo: /customers/pecanwood-dairy.svg
-  group: Water, food and farms
-  featured: true
-- id: turnrow-irrigation
-  name: Turnrow Irrigation
-  logo: /customers/turnrow-irrigation.svg
-  group: Water, food and farms
-  featured: true
-- id: ironbark-fire
-  name: Ironbark Fire Protection
-  logo: /customers/ironbark-fire.svg
-  group: Water, food and farms
-- id: coldsprings-utilities
-  name: Coldsprings Municipal Utilities
-  group: Water, food and farms
+- id: great-plains-energy
+  name: Great Plains Energy Co-op
+  logo: /customers/great-plains-energy.svg
+  group: Rail and energy

@@ -2,6 +2,6 @@
 layout: ../layouts/faq-layout.astro
 title: Questions
 heading: Common questions
-intro: Where to buy, part numbers, cross-references, lead times, test reports and special builds.
-description: Answers about buying Halvorsen valves and fittings, from distributors and part numbers, cross-references, lead times, test reports and special builds.
+intro: Quotes, minimum orders, lead times, plants, certificates and shipping.
+description: Answers about buying from Meridian Fastening Systems, from who quotes and minimum orders to lead times, plants, certificates and shipping.
 ---

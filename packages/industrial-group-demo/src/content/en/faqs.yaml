@@ -1,31 +1,32 @@
 # yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
 #
-# Frequently asked questions. Every entry needs a unique `id`. Field docs:
-# src/content/schemas.ts in @sycamore-lab/astro-industrial-group.
-- id: where-to-buy
+# Frequently asked questions. Every entry needs a unique `id`; `order` keeps
+# them in this file's order. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+- id: who-to-ask
   order: 1
-  question: Can I buy straight from you?
-  answer: Stock parts are fastest from a distributor near you, on the account terms you already have. For project quantities, special builds or anything not on the shelf, ask us for a quote.
+  question: Who do I ask for a quote?
+  answer: The sales office for the country the parts are delivered to. It holds your prices, quotes in your currency and books the plant that will make the parts. The contact page lists each region's office.
   home: true
-- id: part-numbers
+- id: minimum-order
   order: 2
-  question: How do I read a part number?
-  answer: The letters name the product line and the suffix the end connection or option, so HV-BV2-T is a two-piece ball valve with threaded ends. The datasheet lists every option.
-  home: true
-- id: cross-reference
-  order: 3
-  question: Can you match a valve from another maker?
-  answer: Send us the other maker's part number or a photo of the nameplate, and an engineer will find the Halvorsen part that fits the same line.
+  question: What is the minimum order?
+  answer: It depends on the part. Stock structural bolts and anchors start at a few thousand pieces; parts made to your drawing start at a production run, usually 50,000 pieces. Each product page gives its minimum.
   home: true
 - id: lead-time
+  order: 3
+  question: How long does a new part take?
+  answer: Six to eight weeks from an approved drawing to the first production lot, including samples and PPAP where your industry asks for it. Repeat orders ship on kanban or to a schedule.
+  home: true
+- id: which-plant
   order: 4
-  question: How long does an order take?
-  answer: Stock parts ship within 48 hours. Valves with actuators are mounted and tested in one to two weeks; special builds are quoted with their own date.
-- id: test-reports
+  question: Which plant makes my parts?
+  answer: Cold-formed parts up to M20 come from Monterrey; hot-forged and large-diameter parts from Taichung. Programme parts can be approved in both plants, so one can cover for the other.
+- id: certificates
   order: 5
-  question: Do valves come with test reports?
-  answer: Every valve is tested before it ships. Ask for the test report and material certificates with your order and they are packed with the valves at no charge.
-- id: specials
+  question: Do parts come with certificates?
+  answer: Every shipment carries a lot number and an inspection certificate to EN 10204 3.1. Material certificates and test reports for each lot are on file for fifteen years.
+- id: shipping
   order: 6
-  question: Do you make special builds?
-  answer: Yes. Other seat materials, extended stems, oxygen cleaning and special end connections are quoted on request.
+  question: Where do you ship from?
+  answer: Programme parts ship straight from the plants. Stock parts ship from our warehouses in Charlotte and Rotterdam, usually within two business days.

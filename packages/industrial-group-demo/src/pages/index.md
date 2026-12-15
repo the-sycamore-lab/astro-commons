@@ -1,5 +1,5 @@
 ---
 layout: ../layouts/home-layout.astro
-productsTitle: The range
-productsIntro: Four sections, sixteen part numbers, all made and tested in Tulsa. Each part has its datasheet.
+productsTitle: Product lines
+productsIntro: Five lines and twenty standard parts, made in Monterrey and Taichung. Parts made to your drawing are quoted by the sales office for your region.
 ---

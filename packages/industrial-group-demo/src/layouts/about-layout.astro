@@ -7,6 +7,7 @@ import {
   ProseSection,
   StatsSection,
   StrengthsSection,
+  TimelineSection,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-industrial-group/server";
 
@@ -33,6 +34,7 @@ const text = await getText(Astro.currentLocale);
     <slot />
   </ProseSection>
   <StatsSection />
+  <TimelineSection />
   <StrengthsSection />
   <CredentialsSection />
   <CtaSection />

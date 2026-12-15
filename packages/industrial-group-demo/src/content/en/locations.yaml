@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../.astro/collections/locations.schema.json
+#
+# The plants, offices and warehouses, as the table on /locations. Every entry
+# needs a unique `id`; `order` keeps them in this file's order. `headcount`,
+# `certificates` and `geo` can be left out. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-industrial-group.
+- id: charlotte
+  order: 1
+  name: Charlotte
+  role: Head office, North American sales and application lab
+  address:
+    street: 2200 Westinghouse Blvd
+    city: Charlotte
+    region: NC
+    postalCode: "28273"
+    country: United States
+  headcount: 140
+  geo: { latitude: 35.1220, longitude: -80.9520 }
+- id: monterrey
+  order: 2
+  name: Monterrey plant
+  role: Cold forming, heat treatment and coating; Latin American sales
+  address:
+    street: Av. Industrias del Norte 4410, Parque Industrial Escobedo
+    city: General Escobedo
+    region: N.L.
+    postalCode: "66062"
+    country: Mexico
+  headcount: 1150
+  certificates: [IATF 16949, ISO 9001, ISO 14001]
+  geo: { latitude: 25.7928, longitude: -100.3164 }
+- id: taichung
+  order: 3
+  name: Taichung plant
+  role: Hot forging, machining and coating; Asia Pacific sales
+  address:
+    street: No. 18, Jingke Road, Nantun District
+    city: Taichung
+    postalCode: "408"
+    country: Taiwan
+  headcount: 860
+  certificates: [ISO 9001, ISO/TS 22163, ISO 14001]
+  geo: { latitude: 24.1846, longitude: 120.6127 }
+- id: rotterdam
+  order: 4
+  name: Rotterdam
+  role: European warehouse and sales office
+  address: Waalhaven Zuidzijde 21, 3089 JH Rotterdam, Netherlands

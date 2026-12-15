@@ -4,11 +4,11 @@
 # addresses, links. Each language's own company.yaml is laid over this file key
 # by key, so a key written in both takes the language's value.
 
-name: Halvorsen Valve & Fitting
-legalName: Halvorsen Valve & Fitting Co.
-founded: 1958
+name: Meridian Fastening Systems
+legalName: Meridian Fastening Systems, Inc.
+founded: 1961
 logo:
-  text: Halvorsen Valve & Fitting
+  text: Meridian Fastening Systems
   # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
   svg: /logo.svg
   ratio: 1
@@ -17,57 +17,81 @@ logo:
 # image: /images/share.jpg
 
 contact:
-  phone: (918) 555-0162
-  phoneHref: tel:+19185550162
-  fax: (918) 555-0163
-  email: sales@example-halvorsenvalve.com
+  phone: +1 704 555 0130
+  phoneHref: tel:+17045550130
+  fax: +1 704 555 0131
+  email: sales@example-meridianfastening.com
   # Each channel set here gets its own button; delete one to drop it.
-  sms: sms:+19185550162
-  whatsapp: "19185550162"
-  messenger: example.halvorsenvalve
-  instagram: example.halvorsenvalve
+  sms: sms:+17045550130
+  whatsapp: "17045550130"
+  messenger: example.meridianfastening
+  instagram: example.meridianfastening
   messaging:
     - label: WeChat
-      url: https://example-halvorsenvalve.com/wechat
+      url: https://example-meridianfastening.com/wechat
   address:
-    street: 4120 Industrial Pkwy
-    city: Tulsa
-    region: OK
-    postalCode: "74116"
+    street: 2200 Westinghouse Blvd
+    city: Charlotte
+    region: NC
+    postalCode: "28273"
     country: US
-  # Decimal degrees, for search engines; right-click the spot in a maps app to copy them.
-  geo:
-    latitude: 36.1745
-    longitude: -95.8618
-  mapEmbed: https://www.openstreetmap.org/export/embed.html?bbox=-95.8718%2C36.1695%2C-95.8518%2C36.1795&layer=mapnik&marker=36.1745%2C-95.8618
+  mapEmbed: https://www.openstreetmap.org/export/embed.html?bbox=-80.9620%2C35.1170%2C-80.9420%2C35.1270&layer=mapnik&marker=35.1220%2C-80.9520
+
+# Who to talk to in each sales region, by region on the contact page. Only
+# `region` is required; `phoneHref` dials an extension.
+salesContacts:
+  - region: North America
+    name: Dana Whitfield, sales director
+    phone: +1 704 555 0144
+    phoneHref: tel:+17045550144
+    email: na.sales@example-meridianfastening.com
+  - region: North America
+    name: Rail and transit desk
+    phone: +1 704 555 0130 ext. 2
+    phoneHref: tel:+17045550130,2
+    email: rail@example-meridianfastening.com
+  - region: Mexico and Latin America
+    name: Rodrigo Saldívar, regional manager
+    phone: +52 81 5550 2210
+    email: latam.sales@example-meridianfastening.com
+  - region: Europe and Middle East
+    name: Jana Novák, key accounts
+    phone: +31 10 555 0172
+    email: emea.sales@example-meridianfastening.com
+  - region: Asia Pacific
+    email: apac.sales@example-meridianfastening.com
 
 # Scores on review platforms, the one to lead with first. Each links to the profile so visitors can check it.
 ratings:
   - platform: Google
-    score: 4.7
-    count: 52
-    url: https://g.page/r/example-halvorsen-valve/review
+    score: 4.6
+    count: 87
+    url: https://g.page/r/example-meridian-fastening/review
 
 # With `certificates` below, these names are not shown: the certificates are.
 # Keep them for a site that drops the certificates list.
 credentials:
   certifications:
+    - IATF 16949
     - ISO 9001:2015
-    - API Spec 6D
 
 # The certificates on the quality page. A `document` is a PDF in public/ or a full URL.
 certificates:
+  - name: IATF 16949:2016
+    number: IATF-0418722
+    issuer: Northgate Certification Services
+    validUntil: 2027-06-30
+    document: /certificates/iatf-16949.pdf
   - name: ISO 9001:2015
-    number: QMS-2018-07731
-    issuer: Redbud Quality Registrars
-    validUntil: 2027-11-30
-    document: /certificates/iso-9001-2015.pdf
-  - name: API Spec 6D
-    number: 6D-1142
-  - name: NSF/ANSI 61 drinking water
+    number: QMS-2009-55104
+    issuer: Northgate Certification Services
+    validUntil: 2028-02-28
+  - name: ISO 14001:2015
+    number: EMS-2014-30418
+  - name: ISO/TS 22163 (rail)
 
 social:
   - label: LinkedIn
-    url: https://www.linkedin.com/company/example-halvorsen-valve
+    url: https://www.linkedin.com/company/example-meridian-fastening
   - label: YouTube
-    url: https://www.youtube.com/@example-halvorsenvalve
+    url: https://www.youtube.com/@example-meridianfastening

@@ -6,6 +6,8 @@ import {
   DownloadsSection,
   FaqSection,
   FeaturedProductsSection,
+  IndustriesSection,
+  LocationsSection,
   StatsSection,
   StrengthsSection,
   TestimonialsSection,
@@ -30,6 +32,8 @@ const props = unpackPageLayoutProps(Astro.props);
 
 <Layout>
   <HeroSection />
+  <StatsSection />
+  <IndustriesSection seeAll />
   <CustomersSection featuredOnly seeAll />
   <ProductsSection
     title={props.productsTitle}
@@ -37,13 +41,13 @@ const props = unpackPageLayoutProps(Astro.props);
     seeAll
   />
   <FeaturedProductsSection limit={4} />
-  <StatsSection />
-  <DistributorsSection limit={4} seeAll />
-  <DownloadsSection />
-  <CredentialsSection />
+  <LocationsSection seeAll />
   <WorksSection limit={2} />
+  <CredentialsSection />
   <StrengthsSection />
   <TestimonialsSection featuredOnly limit={3} />
+  <DownloadsSection />
+  <DistributorsSection regions={2} seeAll />
   <FaqSection homeOnly />
   <CtaSection />
 </Layout>

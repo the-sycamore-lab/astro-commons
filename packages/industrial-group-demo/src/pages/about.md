@@ -1,11 +1,11 @@
 ---
 layout: ../layouts/about-layout.astro
 title: About
-heading: Valve makers since 1958
-intro: One plant in Tulsa, four product lines and a catalogue that keeps its part numbers.
-description: Halvorsen Valve & Fitting has designed and made industrial valves and fittings in Tulsa, Oklahoma, since 1958.
+heading: Making fasteners since 1961
+intro: A family warehouse in Charlotte that grew into two plants, four sales offices and customers in 38 countries.
+description: Meridian Fastening Systems has made bolts, nuts, anchors and rail fastenings since 1961, in its own plants in Monterrey, Mexico and Taichung, Taiwan.
 ---
 
-Arne Halvorsen opened a valve repair shop beside the Tulsa refineries in 1958 and started making his own ball valves when the parts he needed were weeks away. The company still makes every body, ball and stem in its own plant.
+Meridian began in 1961 as a bolt and nut warehouse beside the textile mills of the Carolinas. When the mills closed, the company turned to the steel erectors and then the vehicle makers moving into the South, and began making its own parts.
 
-The catalogue has grown to four product lines sold through distributors across the central US, Canada and Mexico. What hasn't changed is that a part number means one part, and that every valve is tested before it ships.
+Today two plants make everything we sell: Monterrey cold-forms, heat-treats and coats the smaller parts, and Taichung hot-forges the large ones. Sales offices in Charlotte, Monterrey, Rotterdam and Taichung sell them to vehicle makers, builders, railways and wind farms, each in its own region.

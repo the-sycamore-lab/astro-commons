@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/enquiry-layout.astro
 title: Request a quote
-heading: Ask the factory
-intro: The part number and the quantity are enough to start. For stock parts, a distributor near you may be quicker.
-description: Ask Halvorsen Valve & Fitting for a quote on ball valves, check valves, fittings, actuators or a special build.
+heading: Request a quote
+intro: Send the part, the annual volume and the delivery country. The sales office for that country replies within two business days.
+description: Ask Meridian Fastening Systems for a quote on structural bolts, automotive fasteners, anchors, rail fastenings or wind tower bolting.
 ---

@@ -5,6 +5,4 @@
 # The wording is used as written. Field docs: src/content/text-schema.ts in
 # @sycamore-lab/astro-industrial-group.
 hero:
-  title: Valves and fittings, by part number.
-customers:
-  title: Specified by
+  title: Fasteners for the industries that build.

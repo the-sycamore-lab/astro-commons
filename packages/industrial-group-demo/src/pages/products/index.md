@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/products-layout.astro
 title: Products
-heading: The Halvorsen range
-intro: Ball valves, check valves, fittings and actuators, each with its part number, its specifications and its datasheet.
-description: Ball valves, check valves, compression and pipe fittings and valve actuators from Halvorsen Valve & Fitting in Tulsa, OK, with part numbers, specifications and datasheets.
-categoriesTitle: By section
+heading: Products
+intro: Bolts, nuts, anchors, rail fastenings and wind bolting, each with its part number, its specifications and, where it has one, its datasheet.
+description: Structural and automotive bolts, nuts and washers, concrete anchors, rail fastenings and wind tower bolting from Meridian Fastening Systems, with part numbers and specifications.
+categoriesTitle: By product line
 ---

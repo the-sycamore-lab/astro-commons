@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/customers-layout.astro
 title: Customers
-heading: Specified by
-intro: Midstream operators, refineries, water districts, breweries and farms run on Halvorsen parts.
-description: The oil and gas, chemical, water, food and farm operators that specify Halvorsen valves and fittings.
+heading: Who builds with our parts
+intro: Vehicle makers, steel erectors, railways and wind farms across four continents.
+description: The vehicle makers, construction firms, railways and energy companies that use Meridian bolts, nuts, anchors and rail fastenings.
 ---

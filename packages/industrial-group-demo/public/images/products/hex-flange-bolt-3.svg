@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 400" width="450" height="400">
+  <rect width="450" height="400" fill="#ffffff"/>
+  <path d="M90 120h80v40h20v-20h200v120H190v-20h-20v40H90Z" fill="none" stroke="#1b242d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M90 120l80 80M110 120l60 60M130 120l40 40M90 140l80 80M90 160l80 80M90 180l60 60M90 200l40 40M90 220l20 20" fill="none" stroke="#1b242d" stroke-width="0.75"/>
+  <path d="M170 160v80" fill="none" stroke="#1b242d" stroke-width="2"/>
+  <path d="M60 200h360" fill="none" stroke="#1b242d" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="90" y="300" fill="#1b242d" font-family="Helvetica, Arial, sans-serif" font-size="14">Section A-A: bearing face under the flange</text>
+</svg>

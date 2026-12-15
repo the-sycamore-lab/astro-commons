@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/quality-layout.astro
 title: Quality
-heading: Tested before it ships
-intro: Our certificates, and the tests every valve passes before it leaves Tulsa.
-description: Halvorsen Valve & Fitting's ISO 9001:2015 certificate, API Spec 6D license and NSF/ANSI 61 listing, and how every valve is shell- and seat-tested.
+heading: Traceable to the coil
+intro: Our certificates, and the tests every lot passes before it leaves the plant.
+description: Meridian Fastening Systems' IATF 16949, ISO 9001, ISO 14001 and ISO/TS 22163 certificates, and how every lot of fasteners is tested.
 ---
