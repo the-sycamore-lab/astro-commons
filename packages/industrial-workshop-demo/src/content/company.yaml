@@ -53,12 +53,6 @@ credentials:
     - ISO 9001:2015
     - FSC Chain of Custody
 
-stats:
-  - { value: "6", label: Machines on our floor }
-  - { count: customers, suffix: +, label: Brands we print for }
-  - { value: "500", label: Labels is the smallest run }
-  - { value: 48 h, label: Rush turnaround }
-
 social:
   - label: LinkedIn
     url: https://www.linkedin.com/company/example-marlow-label

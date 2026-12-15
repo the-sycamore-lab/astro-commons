@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-workshop.
+
+tagline: 客製標籤、貼紙與吊牌，紐澤西州帕特森
+description: Marlow Label Co. 在紐澤西州帕特森以自家印刷機生產客製標籤、貼紙、吊牌與包裝腰封。500 件起印，每個案子開印前都先打樣，接電話的就是管理廠區的人。
+
+heroImage:
+  alt: 六色柔版印刷機在 Marlow 廠區印製牛皮紙捲筒標籤
+
+hours:
+  - days: 週一至週五
+    time: 上午 7 點至下午 5 點
+  - days: 週六
+    time: 上午 8 點至中午 12 點，僅供取貨
+
+credentials:
+  insured: 已投保，產品責任險 200 萬美元
+
+affiliations:
+  - Label Printers Guild of New Jersey
+  - Paterson Makers Association
+
+exportMarkets:
+  - 加拿大
+  - 墨西哥
+  - 英國
+
+guarantees:
+  - title: 開印前先打樣
+    body: 在您核准數位或實體打樣之前，絕不開印。
+  - title: 我們出錯就重印
+    body: 印錯、刀模錯誤或延誤交期，都由我們負責補救，不收費用。
+  - title: 說好的日期
+    body: 訂單確認書上的出貨日，就是貨物離開廠區的日子。
+
+strengths:
+  - title: 自家廠房
+    body: 從印刷到後加工共六台機器，全在帕特森同一個屋簷下，沒有任何工序外包。
+    icon: factory
+  - title: 小量也歡迎
+    body: 500 枚標籤即可開印。翻單沿用您的印版與機台設定，第二次的成本更低。
+    icon: layers
+  - title: 拿得在手上的打樣
+    body: 正式下單前，可以要求用實際材質打一份實體樣。
+    icon: ruler
+  - title: 完工當天就出貨
+    body: 在廠區包裝完畢，當天下午交給貨運業者，寄往全美與海外。
+    icon: truck
+
+strengthsImage:
+  alt: 包裝檯上堆疊的成品標籤捲
+
+equipment:
+  - name: 六色柔版印刷機
+    detail: 可印最寬 330 mm 的捲筒標籤與貼紙，使用水性與 UV 油墨。
+    image:
+      alt: 六個印刷單元全部打開的柔版印刷機
+  - name: 數位標籤印刷機
+    detail: 適合小量與可變資料，需要的話每一枚標籤都可以不同。
+    image:
+      alt: 數位印刷機正在印製一批編號標籤
+  - name: 凸版印刷機
+    detail: 適用棉質卡紙吊牌與精緻文具，壓印深，摸得出質感。
+  - name: 燙金與壓凸生產線
+    detail: 金色、銀色與彩色燙金箔，素壓與套準壓凸皆可。
+  - name: 圓壓圓模切機
+    detail: 任何形狀皆可，可在捲筒上半切，或全切成單張貼紙。
+  - name: 平壓平模切機
+    detail: 吊牌、腰封與整張紙料，依您的刀模裁切並壓線。
+
+process:
+  - title: 詢價
+    body: 告訴我們產品、數量與設計稿，或直接請我們建議合適的做法。
+  - title: 稿件檢查
+    body: 我們檢查出血、顏色與刀模線，並回覆報價與出貨日。
+  - title: 打樣
+    body: 以電子郵件寄送數位樣，或用實際材質打實體樣。
+  - title: 生產
+    body: 在帕特森的廠區完成印刷、後加工與品檢。
+  - title: 出貨
+    body: 完工當天包裝並交給貨運業者。
+
+samples:
+  title: 索取我們的樣品包
+  body: 把材質、加工、燙金與幾件我們的得意作品裝進一只信封，美國境內的企業一律免費寄送。
+
+enquiry:
+  quantities:
+    - 500 – 1,000
+    - 1,000 – 5,000
+    - 5,000 – 25,000
+    - 25,000 以上
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: "6", label: 廠區內的機台 }
+  - { count: customers, suffix: +, label: 合作的品牌 }
+  - { value: "500", label: 枚標籤起印 }
+  - { value: 48 小時, label: 急件交期 }

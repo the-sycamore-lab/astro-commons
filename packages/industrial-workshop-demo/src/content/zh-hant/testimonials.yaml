@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-workshop.
+- id: brickyard
+  quote: 以前我們每個袋子都得手工蓋章。現在標籤直接成捲送來，燙金漂亮，翻單只要寄一封信。
+  author: Dana Whitcombe
+  role: 負責人
+  company: Brickyard Coffee Roasters
+  rating: 5
+  source: Google
+  date: 2026-07-02
+  featured: true
+- id: kettle-ridge
+  quote: 週四晚上他們就接了電話，週六修正後的標籤已經送到我們的碼頭。
+  author: Luis Ferreira
+  role: 營運
+  company: Kettle Ridge Farms
+  rating: 5
+  source: Google
+  date: 2025-11-20
+  featured: true
+- id: northgate
+  quote: 在實際牛皮卡紙上打的實體樣，讓我們避開了一個肯定會後悔的顏色。
+  author: Priya Raman
+  company: Northgate Apparel
+  rating: 5

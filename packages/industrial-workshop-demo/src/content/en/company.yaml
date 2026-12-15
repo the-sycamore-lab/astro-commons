@@ -93,3 +93,10 @@ enquiry:
     - 1,000 – 5,000
     - 5,000 – 25,000
     - Over 25,000
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: "6", label: Machines on our floor }
+  - { count: customers, suffix: +, label: Brands we print for }
+  - { value: "500", label: Labels is the smallest run }
+  - { value: 48 h, label: Rush turnaround }

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-workshop.
+- id: quote
+  order: 1
+  question: 怎麼取得報價？
+  answer: 請透過詢價表單寄來產品、尺寸、數量與設計稿，或直接打電話到廠區。我們會在一個工作天內回覆報價。
+  home: true
+- id: minimum
+  order: 2
+  question: 最低訂購量是多少？
+  answer: 多數產品為 500 枚標籤或吊牌，模切貼紙為 250 枚。同一個案子的翻單可以更少。
+  home: true
+- id: lead-time
+  order: 3
+  question: 訂單要多久？
+  answer: 多數案子在您核准打樣後 7 至 10 個工作天出貨，急件最快 48 小時內出貨。
+  home: true
+- id: proof
+  order: 4
+  question: 我會看到打樣嗎？
+  answer: 一定會。每個案子都會用電子郵件寄送數位樣，您也可以要求用實際材質打實體樣。
+- id: samples
+  order: 5
+  question: 可以先看看你們的作品嗎？
+  answer: 索取樣品包，我們會免費寄給您各種材質、加工方式與幾件成品。
+- id: shipping
+  order: 6
+  question: 出貨到哪裡？怎麼寄？
+  answer: 全美各地以 UPS 或貨運寄送，也寄往加拿大、墨西哥與英國。訂單包裝完成當天就會出廠，本地客戶也可到 Railroad Avenue 自取。
