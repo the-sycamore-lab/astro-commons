@@ -31,7 +31,9 @@
   name: Gulfline Valve Supply
   region: Texas
   area: Houston, Beaumont and the Gulf Coast
-  phone: (713) 555-0191
+  phone: (713) 555-0191 ext. 2
+  # The call link, when `phone` alone wouldn't dial right (an extension, letters).
+  phoneHref: tel:+17135550191,2
   email: sales@example-gulflinevalve.com
   url: https://example-gulflinevalve.com
 - id: caprock-industrial

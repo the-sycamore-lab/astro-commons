@@ -68,7 +68,7 @@ export const collections = {
     loader: localizedFile("faqs.yaml"),
     schema: faqSchema,
   }),
-  // One Markdown file per job in works/, the story of the job as its body.
+  // One Markdown file per case study in works/, the story of the case study as its body.
   // `product` is the id of a file in products/.
   [collectionIds.works]: defineCollection({
     loader: localizedGlob({ base: "works", pattern: "**/*.md" }),

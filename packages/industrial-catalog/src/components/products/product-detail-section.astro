@@ -151,10 +151,14 @@ const productData = getProductJsonLd({
         <div class="mt-16 grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
           {hasSpecs && (
             <div>
-              <h2 class="font-display text-3xl">
+              <h2 id="product-specs" class="font-display text-3xl">
                 {text.products.detail.specs}
               </h2>
-              <SpecTable rows={specRows} class="mt-4" />
+              <SpecTable
+                rows={specRows}
+                labelledBy="product-specs"
+                class="mt-4"
+              />
             </div>
           )}
           {hasDownloads && (

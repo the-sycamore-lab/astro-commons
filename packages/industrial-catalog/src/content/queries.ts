@@ -89,18 +89,17 @@ export async function listCertificationNames(
 /**
  * The distributors grouped by `region`, the regions in the order they first
  * appear, each region's distributors by `order`, then in the file's order.
- * `limit` keeps the first distributors, across regions.
+ * `regions` keeps the first regions, each whole.
  */
 export async function listDistributorRegions(
-  { limit }: DistributorsQuery = {},
+  { regions: regionLimit }: DistributorsQuery = {},
   locale: string = defaultLocale,
 ): Promise<DistributorRegion[]> {
   const sorted = (
     await getLocalizedCollection(locale, collectionIds.distributors)
   ).toSorted((a, b) => a.data.order - b.data.order);
-  const kept = limit ? sorted.slice(0, limit) : sorted;
   const regions = new Map<string, DistributorRegion>();
-  for (const entry of kept) {
+  for (const entry of sorted) {
     const region = regions.get(entry.data.region) ?? {
       region: entry.data.region,
       distributors: [],
@@ -108,11 +107,13 @@ export async function listDistributorRegions(
     region.distributors.push(entry);
     regions.set(entry.data.region, region);
   }
-  return [...regions.values()];
+  const all = [...regions.values()];
+  return regionLimit ? all.slice(0, regionLimit) : all;
 }
 
 export type DistributorsQuery = {
-  limit?: number;
+  /** Keep the first regions, each with all its distributors. */
+  regions?: number;
 };
 
 export type DistributorRegion = {
@@ -193,8 +194,8 @@ export type TestimonialsQuery = {
 };
 
 /**
- * Past jobs, featured first, then newest first; undated jobs last.
- * `product` and `customer` keep the jobs linked to that product or customer id
+ * Case studies, featured first, then newest first; undated case studies last.
+ * `product` and `customer` keep the case studies linked to that product or customer id
  * (without locale).
  */
 export async function listWorks(
@@ -219,8 +220,8 @@ export type WorksQuery = {
 };
 
 /**
- * The first job photo that has a file, in `listWorks` order, for the link
- * preview of a page about those jobs. None until a job has a photo with `src`.
+ * The first case study photo that has a file, in `listWorks` order, for the link
+ * preview of a page about those case studies. None until a case study has a photo with `src`.
  */
 export async function getWorksCoverImage(
   query: WorksQuery = {},

@@ -2,9 +2,9 @@ import { getPublicUrl } from "../ui";
 import type { WorkView } from "./work-views";
 
 /**
- * schema.org VideoObject data for the jobs' videos, so search engines can list
+ * schema.org VideoObject data for the case studies' videos, so search engines can list
  * them. Google needs a thumbnail and a date for a video: one without a
- * `poster`, or in a job without a `date`, is left out.
+ * `poster`, or in a case study without a `date`, is left out.
  */
 export function getWorkVideoSchemas(
   works: WorkView[],

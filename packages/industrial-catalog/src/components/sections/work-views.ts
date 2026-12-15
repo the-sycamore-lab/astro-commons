@@ -8,10 +8,10 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { collectionIds, getProductPath } from "../../content/server";
 
-/** A past job as WorksSection and WorksListSection show it. */
+/** A case study as WorksSection and WorksListSection show it. */
 export type WorkView = {
   entry: CollectionEntry<typeof collectionIds.works>;
-  /** The id without its locale, also the job's anchor on the works page. */
+  /** The id without its locale, also the case study's anchor on the works page. */
   slug: string;
   title: string;
   summary: string;
@@ -23,15 +23,15 @@ export type WorkView = {
   /** ISO date, for <time datetime>. */
   dateTime?: string;
   product?: { title: string; href: string };
-  /** The name of the customer the job was for. */
+  /** The name of the customer the case study was for. */
   customer?: string;
-  /** The job on the works page. */
+  /** The case study on the works page. */
   href: string;
 };
 
 /**
- * Jobs with their product and customer looked up, ready to render. The company
- * has no service or area pages, so a job's `service` and `area` are not shown.
+ * Case studies with their product and customer looked up, ready to render. The company
+ * has no service or area pages, so a case study's `service` and `area` are not shown.
  */
 export async function getWorkViews(
   works: CollectionEntry<typeof collectionIds.works>[],

@@ -11,7 +11,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Basic info.** Name, phone, fax, email, address with the embedded map, opening hours and social profiles, on the contact page and in the footer, and in the `LocalBusiness` (or `Organization`) structured data of every page.
 - **Calls to action.** The range and the distributors lead: the hero puts "Browse the range" first, then "Find a distributor" and "Request a quote"; the header and the CTA section put "Find a distributor" first and the quote second (the quote leads alone when there are no distributors). `ContactLinks` follows with a button for every other channel `contact` sets: text, WhatsApp (with a prefilled message), Messenger, Instagram, any other platform in `messaging`, and email. Each is left out when its field is unset.
 - **Products.** Catalogue sections (product categories, lettered A, B, C… in `order`) and products, one Markdown file each, the description as the body. A product has a part number (`sku`) set large on its card and page, photos (a gallery whose thumbnails swap the large photo in place), features, a ruled specification table (`specs`, then minimum order and lead time), datasheets and other downloads, and names the products related to it. Category and product pages carry the thumb index of every section down the page edge. No prices: the quote button opens the request form with the product filled in.
-- **Distributors.** `distributors.yaml` lists the companies that stock the range: name, region, and optionally the area they cover, phone, email and website. `DistributorsSection` shows them grouped by region on the home and contact pages; `DistributorsListSection` lists every one on `/distributors`.
+- **Distributors.** `distributors.yaml` lists the companies that stock the range: name, region, and optionally the area they cover, phone (with `phoneHref` for its call link), email and website. `DistributorsSection` shows them grouped by region on the home and contact pages; `DistributorsListSection` lists every one on `/distributors`.
 - **Downloads.** Each product's `downloads` sit beside its spec table; `downloads` in `company.yaml` holds the files that belong to no one product (the full catalogue, guides). `DownloadsSection` shows the company's files on the home page; `DownloadsListSection` lists them on `/downloads`, followed by every product's files under its part number.
 - **Quality.** `certificates` in `company.yaml` (name, number, issuer, expiry date and a PDF) and `inspection` (how products are tested). `QualitySection` lists them on `/quality` as a ruled certificate register and a list of test methods.
 - **Customers.** The companies that specify the products, with an optional logo (painted in the theme's ink unless `colorLogo`), link and group: a row or a directory of the featured ones on the home page, and every one, grouped, on `/customers`.
@@ -153,10 +153,11 @@ A `count` stat shows the number of products, customers, case studies or distribu
   order: 1
   name: Red River Industrial Supply
   region: Oklahoma and Kansas # the heading it is listed under
-  area: Oklahoma City and central Oklahoma # each of these four is optional
-  phone: (405) 555-0118 # the call link dials its digits
+  area: Oklahoma City and central Oklahoma # each of these five is optional
+  phone: (405) 555-0118 # without phoneHref, the call link dials its digits
+  phoneHref: tel:+14055550118,2 # for an extension or a number spelled in letters
   email: valves@…
-  url: https://…
+  url: https://… # a full URL; the build fails on one without its scheme
 ```
 
 A product names its category by id, and a product with an unknown category fails the build. A category with no product is left out of the listings, the thumb index and the letters, and gets no page.
@@ -308,7 +309,7 @@ import Layout from "./layout.astro";
   <ProductsSection seeAll />
   <FeaturedProductsSection limit={4} />
   <StatsSection />
-  <DistributorsSection limit={4} seeAll />
+  <DistributorsSection regions={2} seeAll />
   <DownloadsSection />
   <CredentialsSection />
   <WorksSection limit={2} />
@@ -321,7 +322,7 @@ import Layout from "./layout.astro";
 
 The sections read the company's details themselves. Most take `title` and `intro` to override their default wording. Each `SectionHeading` on a page takes the next page number (p. 01, p. 02…) in its corner tab.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-industrial-catalog/server`: `PageHeader`, `StatsSection`, `FeaturedProductsSection`, `ProductListSection` (a category's products, with the thumb index), `ProductDetailSection` (a product page's body), `RelatedProductsSection`, `DistributorsSection` (takes `limit` and `seeAll`), `DistributorsListSection` (the distributors page), `DownloadsSection` (the company's files), `DownloadsListSection` (the downloads page), `QualitySection` (the quality page), `CustomersListSection` (the customers page), `StrengthsSection`, `CredentialsSection` (on the home, products, about and contact pages), `TestimonialsSection`, `WorksSection`, `WorksListSection` (the works page), `FaqSection`, `ContactSection` (the contact page), `EnquirySection` (the enquiry page), `ProseSection` and `MessageSection`. The UI blocks include `CallButton`, `WhatsAppButton`, `EnquireButton` (takes `product` to fill the form), `DistributorButton`, `BrowseButton`, `LeadButtons`, `ContactLinks` (a button per contact channel; takes `title`, `lead`, `exclude` and `buttonClass`), `CatalogCard`, `CategoryIndex` (the thumb index; takes `current`), `SpecTable` (ruled label and value rows), `DownloadList`, `ProductGallery`, `CustomerTile`, `DistributorRegions`, `SectionHeading`, `Stars`, `Logo`, `LogoMark`, `Icon`, `Photo` (a halftone placeholder until `src` is set) and `WorkMedia`.
+Sections with a single style are imported straight from `@sycamore-lab/astro-industrial-catalog/server`: `PageHeader`, `StatsSection`, `FeaturedProductsSection`, `ProductListSection` (a category's products, with the thumb index), `ProductDetailSection` (a product page's body), `RelatedProductsSection`, `DistributorsSection` (takes `regions`, the number of whole regions to show, and `seeAll`), `DistributorsListSection` (the distributors page), `DownloadsSection` (the company's files), `DownloadsListSection` (the downloads page), `QualitySection` (the quality page), `CustomersListSection` (the customers page), `StrengthsSection`, `CredentialsSection` (on the home, products, about and contact pages), `TestimonialsSection`, `WorksSection`, `WorksListSection` (the works page), `FaqSection`, `ContactSection` (the contact page), `EnquirySection` (the enquiry page), `ProseSection` and `MessageSection`. The UI blocks include `CallButton`, `WhatsAppButton`, `EnquireButton` (takes `product` to fill the form), `DistributorButton`, `BrowseButton`, `LeadButtons`, `ContactLinks` (a button per contact channel; takes `title`, `lead`, `exclude` and `buttonClass`), `CatalogCard`, `CategoryIndex` (the thumb index; takes `current`), `SpecTable` (ruled label and value rows), `DownloadList`, `ProductGallery`, `CustomerTile`, `DistributorRegions`, `SectionHeading`, `Stars`, `Logo`, `LogoMark`, `Icon`, `Photo` (a halftone placeholder until `src` is set) and `WorkMedia`.
 
 Pages read their data with `listProductCategories`, `listProducts`, `sortInCatalogueOrder`, `listRelatedProducts`, `getProductPath`, `listDownloads`, `listDistributorRegions`, `listCertificationNames`, `listCustomers`, `listWorks`, `listStats`, `listTestimonials`, `listFaqs` and `getText`; `getCatalogCards`, `getCategoryViews` and `getSectionLetter` give products and categories as the cards show them. `getProductCategoryPageStaticPaths` and `getProductPageStaticPaths` give `products/[category]/index.mdx` and `products/[category]/[product].mdx` their paths. Content paths to files in `public/` (logos, photos, videos, downloads, certificates) follow a sub-path `base` through `getPublicUrl`.
 

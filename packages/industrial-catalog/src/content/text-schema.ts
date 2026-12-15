@@ -122,7 +122,7 @@ export const textSchema = z.object({
       title: z.string().optional(),
       intro: z.string().optional(),
       seeAll: z.string().optional(),
-      /** Link from a job's card to its story on /works. */
+      /** Link from a case study's card to its story on /works. */
       readStory: z.string().optional(),
       /** WorksSection's title on a product page. */
       productTitle: z.string().optional(),

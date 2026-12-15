@@ -146,11 +146,17 @@ export const distributorSchema = z.object({
   region: z.string(),
   /** Where it delivers or which cities it covers, as visitors read it. */
   area: z.string().optional(),
-  /** As visitors read it, e.g. "(918) 555-0190"; the call link dials its digits. */
+  /**
+   * As visitors read it, e.g. "(918) 555-0190". Without `phoneHref` the call
+   * link dials its digits, so set `phoneHref` for an extension or a number
+   * spelled in letters.
+   */
   phone: z.string().optional(),
+  /** The phone's `tel:` link, e.g. tel:+19185550190,2 for extension 2. */
+  phoneHref: z.string().optional(),
   email: z.string().optional(),
-  /** The distributor's website. */
-  url: z.string().optional(),
+  /** The distributor's website, a full URL with its https://. */
+  url: z.url().optional(),
   /** Where it sits in the list: lower numbers first; equal numbers keep the file's order. */
   order: z.number().default(0),
 });

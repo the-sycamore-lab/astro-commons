@@ -1,55 +1,54 @@
 ---
 /**
- * Distributors grouped by `region` (in the order the regions first appear),
- * each region a heading over a ruled list: the distributor's name and area,
- * then its phone, email and website, each only when set. Renders nothing
- * without distributors.
+ * Distributors grouped by region, as `listDistributorRegions` gives them:
+ * each region a heading over a ruled list of the distributor's name and
+ * area, then its phone, email and website, each only when set. The call link
+ * is `phoneHref` when set, else the digits of `phone`. Renders nothing
+ * without a region.
  */
-import type { DistributorsQuery } from "../../content/server";
-import { getText, listDistributorRegions } from "../../content/server";
+import type { DistributorRegion } from "../../content/server";
+import { getText } from "../../content/server";
 import { Icon } from "../ui";
 
-type Props = DistributorsQuery & {
+interface Props {
+  regions: DistributorRegion[];
   /** The region headings' level: h2 when the page has no section heading. */
   as?: "h2" | "h3";
-};
-const { as: Tag = "h3", ...query } = Astro.props;
-const locale = Astro.currentLocale!;
-const text = await getText(locale);
-const regions = (await listDistributorRegions(query, locale)).map((region) => ({
+}
+const { regions: source, as: Tag = "h3" } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const regions = source.map((region) => ({
   region: region.region,
-  distributors: region.distributors
-    .map(({ id, data }) => ({
-      id,
+  distributors: region.distributors.map(({ data }) => {
+    const links = [
+      data.phone && {
+        icon: "phone",
+        label: text.distributors.phone,
+        text: data.phone,
+        href: data.phoneHref ?? `tel:${data.phone.replaceAll(/[^\d+]/g, "")}`,
+      },
+      data.email && {
+        icon: "mail",
+        label: text.distributors.email,
+        text: data.email,
+        href: `mailto:${data.email}`,
+      },
+      data.url && {
+        icon: "external",
+        label: text.distributors.website,
+        text: new URL(data.url).hostname.replace(/^www\./, ""),
+        href: data.url,
+        target: "_blank",
+        rel: "noopener",
+      },
+    ].filter((link) => Boolean(link)) as DistributorLink[];
+    return {
       name: data.name,
       area: data.area,
-      links: [
-        data.phone && {
-          icon: "phone",
-          label: text.distributors.phone,
-          text: data.phone,
-          href: `tel:${data.phone.replaceAll(/[^\d+]/g, "")}`,
-        },
-        data.email && {
-          icon: "mail",
-          label: text.distributors.email,
-          text: data.email,
-          href: `mailto:${data.email}`,
-        },
-        data.url && {
-          icon: "external",
-          label: text.distributors.website,
-          text: new URL(data.url).hostname.replace(/^www\./, ""),
-          href: data.url,
-          target: "_blank",
-          rel: "noopener",
-        },
-      ].filter((link) => Boolean(link)) as DistributorLink[],
-    }))
-    .map((distributor) => ({
-      ...distributor,
-      hasLinks: distributor.links.length > 0,
-    })),
+      links,
+      hasLinks: links.length > 0,
+    };
+  }),
 }));
 const hasRegions = regions.length > 0;
 

@@ -52,6 +52,11 @@ const hasLetter = product.letter !== "";
     <p class="mt-1.5 flex-1 text-[0.95rem] text-base-content/75">
       {product.summary}
     </p>
-    <SpecTable rows={product.specs} compact class="mt-4" />
+    <SpecTable
+      rows={product.specs}
+      label={product.title}
+      compact
+      class="mt-4"
+    />
   </div>
 </article>

@@ -29,6 +29,6 @@ const text = await getText(Astro.currentLocale);
     crumbs={[{ label: text.nav.links.contact }]}
   />
   <ContactSection />
-  <DistributorsSection limit={4} seeAll />
+  <DistributorsSection regions={2} seeAll />
   <CredentialsSection />
 </Layout>
