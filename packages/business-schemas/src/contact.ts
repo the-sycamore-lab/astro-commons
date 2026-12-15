@@ -15,6 +15,8 @@ export const contactSchema = z.object({
   phone: z.string().optional(),
   /** The phone's `tel:` link, e.g. tel:+16145550142. Set it whenever `phone` is. */
   phoneHref: z.string().optional(),
+  /** The fax number as visitors read it. Search engines read it from the structured data. */
+  fax: z.string().optional(),
   /** Leave it out for a business that takes no email. */
   email: z.string().optional(),
   /** The `sms:` link texts go to, e.g. sms:+16145550142. Set it to show "Text" buttons. */

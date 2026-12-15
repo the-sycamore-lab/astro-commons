@@ -6,6 +6,8 @@ import {
   getBusinessId,
   getBusinessJsonLd,
   getFaqPageJsonLd,
+  getItemListJsonLd,
+  getProductJsonLd,
   getServiceJsonLd,
   getWebSiteJsonLd,
   serializeJsonLd,
@@ -187,6 +189,85 @@ describe("getArticleJsonLd", () => {
       dateModified: "2026-03-01T00:00:00.000Z",
       author: { "@id": businessId },
       publisher: { "@id": businessId },
+    });
+  });
+});
+
+describe("getProductJsonLd", () => {
+  it("leaves out sku, image, brand and offers when unset", () => {
+    const product = getProductJsonLd({
+      name: "Tag",
+      description: "A tag",
+      url: "https://example.com/p/tag",
+    });
+    expect(roundTrip(product)).toEqual({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: "Tag",
+      description: "A tag",
+      url: "https://example.com/p/tag",
+    });
+    expect(product).not.toHaveProperty("offers");
+  });
+
+  it("builds each optional part", () => {
+    const product = getProductJsonLd({
+      name: "Tag",
+      description: "A tag",
+      url: "https://example.com/p/tag",
+      image: ["https://example.com/tag.jpg"],
+      sku: "T-1",
+      category: "Labels",
+      brandId: businessId,
+    });
+    expect(roundTrip(product)).toMatchObject({
+      image: ["https://example.com/tag.jpg"],
+      sku: "T-1",
+      category: "Labels",
+      brand: { "@id": businessId },
+    });
+  });
+});
+
+describe("getItemListJsonLd", () => {
+  it("positions items from 1", () => {
+    expect(
+      roundTrip(
+        getItemListJsonLd([
+          { name: "A", url: "https://example.com/a" },
+          { name: "B", url: "https://example.com/b" },
+        ]),
+      ),
+    ).toEqual({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "A",
+          url: "https://example.com/a",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "B",
+          url: "https://example.com/b",
+        },
+      ],
+    });
+  });
+});
+
+describe("getBusinessJsonLd fax", () => {
+  it("adds faxNumber when set", () => {
+    const business = getBusinessJsonLd({
+      type: "Organization",
+      name: "Acme",
+      faxNumber: "+1 614 555 0100",
+    });
+    expect(roundTrip(business)).toMatchObject({
+      faxNumber: "+1 614 555 0100",
     });
   });
 });

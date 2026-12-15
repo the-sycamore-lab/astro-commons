@@ -1,6 +1,6 @@
 # @sycamore-lab/astro-business-schemas
 
-Zod schemas for the facts most business sites hold: contact details, address, opening hours, social profiles, past works, review-platform ratings and credentials. Use them in the schemas of your [Astro](https://astro.build) content collections, and build the links that start a conversation with `listContactLinks`.
+Zod schemas for the facts most business sites hold: contact details, address, opening hours, social profiles, past works, products, customers, stats, review-platform ratings and credentials. Use them in the schemas of your [Astro](https://astro.build) content collections, and build the links that start a conversation with `listContactLinks`.
 
 ## Install
 
@@ -39,6 +39,8 @@ export const collections = { company };
 ```
 
 `workSchema` describes one past job for a portfolio (title, summary, date, linked service and area, and `media`: images, self-hosted videos and video embeds); load it with a Markdown glob so each job's story is its body.
+
+`productSchema` and `productCategorySchema` describe a catalogue (a product has no price: visitors send an enquiry), `customerSchema` a customer for a "trusted by" strip and `statSchema` a figure such as "35+ years in business". A work can link to a `product`, a `customer` and an `industry`; `contactSchema` has an optional `fax`. From `/server`, `pickRelatedProducts`, `countProductsByCategory`, `assertProductCategories` and `getEnquiryHref` build the views of a catalogue; pass them product ids without the locale prefix.
 
 Each schema is a plain Zod schema, so you can `.extend()` it with your own fields. Their fields are in `src/`.
 

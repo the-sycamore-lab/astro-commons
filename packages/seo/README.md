@@ -87,6 +87,8 @@ const trail = getBreadcrumbJsonLd([
 | `getWebSiteJsonLd`    | `WebSite`                           | The home page                     |
 | `getBreadcrumbJsonLd` | `BreadcrumbList`                    | Beside the breadcrumbs it mirrors |
 | `getServiceJsonLd`    | `Service`                           | A service's page                  |
+| `getProductJsonLd`    | `Product` (no `offers`)             | A product's page                  |
+| `getItemListJsonLd`   | `ItemList`                          | A list of products or pages       |
 | `getFaqPageJsonLd`    | `FAQPage`                           | Beside the questions it lists     |
 | `getArticleJsonLd`    | `Article`                           | A guide or post                   |
 
