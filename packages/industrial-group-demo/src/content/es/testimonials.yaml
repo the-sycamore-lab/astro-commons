@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-group.
+- id: halden
+  quote: Meridian lleva nueve años suministrando pernos de brida a dos de nuestras plantas, desde las dos suyas. Cuando un huracán cerró un puerto, la otra planta envió y nuestra línea nunca se detuvo.
+  author: Teresa Lindqvist
+  role: Gerente de compras, elementos de fijación
+  company: Halden Motors
+  rating: 5
+  source: Google
+  date: 2026-03-11
+  featured: true
+- id: northwind
+  quote: Cada caja de pernos de torre llega etiquetada para su aerogenerador, con los informes de pruebas adentro. En un sitio de 48 aerogeneradores, eso les ahorra días a mis cuadrillas.
+  author: Callum Reyes
+  role: Gerente de construcción
+  company: Northwind Renewables
+  rating: 5
+  source: Google
+  date: 2025-10-02
+  featured: true
+- id: piedmont
+  quote: Su mesa de ferrocarril resolvió la aprobación de un clip en un mes, y el primer lote pasó nuestras verificaciones de carga en la punta sin un solo rechazo.
+  author: Ayesha Grant
+  role: Ingeniera de materiales de vía
+  company: Piedmont Southern Railway
+  featured: true

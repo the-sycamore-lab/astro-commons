@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+
+tagline: Elementos de fijación para las industrias que construyen, desde 1961
+description: Meridian Fastening Systems fabrica pernos, tuercas, anclajes y fijaciones de riel en sus propias plantas de Monterrey, México, y Taichung, Taiwán, y los vende desde Charlotte, Carolina del Norte, a fabricantes de vehículos, constructores, ferrocarriles y parques eólicos en 38 países.
+
+heroImage:
+  alt: Pernos de brida formados en frío saliendo de la línea de cabeceado de la planta de Monterrey
+
+hours:
+  - days: Lun–Vie
+    time: 8 a. m. – 6 p. m., hora del Este
+  - days: Oficinas de ventas
+    time: Horario de oficina de cada región
+
+credentials:
+  insured: Responsabilidad civil de producto y retiro de producto aseguradas, $50 M
+
+affiliations:
+  - Industrial Fasteners Institute
+  - North American Rail Suppliers Council
+  - Wind Supply Chain Forum
+
+exportMarkets:
+  - Estados Unidos y Canadá
+  - México y Brasil
+  - Unión Europea
+  - Taiwán, Japón y Corea
+
+guarantees:
+  - title: Trazable hasta la bobina
+    body: Cada caja lleva un número de lote que remite a la bobina de acero, a la corrida de tratamiento térmico y al informe de pruebas.
+  - title: Las piezas aprobadas siguen aprobadas
+    body: Una pieza aprobada por tus ingenieros se fabrica siempre de la misma manera hasta que tú apruebes un cambio.
+  - title: Suministro desde dos plantas
+    body: Las piezas de programa pueden fabricarse en Monterrey y en Taichung, así que una planta puede respaldar a la otra.
+
+strengths:
+  - title: Plantas propias
+    body: Conformado, tratamiento térmico y recubrimiento bajo un mismo techo en Monterrey y en Taichung, sin comprarlos a terceros.
+    icon: factory
+  - title: Ventas en tu región
+    body: Las oficinas de ventas de Charlotte, Monterrey, Róterdam y Taichung cotizan en tu moneda y en tu zona horaria.
+    icon: globe
+  - title: Soporte de ingeniería
+    body: Los ingenieros de aplicaciones te ayudan a elegir el grado, el recubrimiento y el método de apriete, y prueban uniones en nuestro laboratorio.
+    icon: gauge
+  - title: Logística de programas
+    body: Kanban, inventario en consignación y entregas justo en secuencia para programas de vehículos y de ferrocarril.
+    icon: truck
+
+strengthsImage:
+  alt: Un ingeniero de aplicaciones de Meridian realizando una prueba de par y tensión en el laboratorio de Charlotte
+
+# How products are tested, for the quality page.
+inspection:
+  - title: Pruebas de dureza y de tracción
+    body: Cada lote de tratamiento térmico se prueba en dureza, y se estiran hasta la rotura piezas de cada lote.
+  - title: Pruebas de par y tensión
+    body: Las piezas recubiertas se prueban en un banco de par y tensión para confirmar el coeficiente de fricción que pide el plano.
+  - title: Pruebas de niebla salina
+    body: Los recubrimientos se prueban en la cámara de niebla salina durante las horas que exige la norma de cada cliente.
+  - title: Selección óptica
+    body: Las piezas automotrices críticas para la seguridad pasan una selección por cámara al 100 % para detectar defectos de longitud, rosca y cabeza.
+
+# The lines and machines across the plants, for /locations.
+equipment:
+  - name: Máquinas de conformado en frío de seis matrices
+    site: Monterrey
+    detail: Forman la cabeza de pernos de brida y pernos de rueda de M6 a M20, hasta 180 piezas por minuto.
+  - name: Hornos continuos de banda de malla
+    site: Monterrey
+    detail: Dos líneas que templan y revienen 4 toneladas de piezas por hora con atmósfera controlada.
+  - name: Prensas de forja en caliente
+    site: Taichung
+    detail: Forjan pernos de torre, pernos de anclaje y pernos de riel hasta M72 y 1.2 m de largo.
+    image:
+      alt: Una prensa de forja en caliente en la planta de Taichung con una preforma de perno al rojo vivo
+  - name: Laminado de rosca después del tratamiento térmico
+    site: Taichung
+    detail: Lamina la rosca de los pernos de torre y de pala con clasificación a fatiga después del temple, para una vida útil más larga.
+  - name: Líneas de recubrimiento de laminillas de zinc
+    site: Monterrey y Taichung
+    detail: Líneas de inmersión y centrifugado y de aspersión para los sistemas de laminillas de zinc que especifican los fabricantes de vehículos y los parques eólicos.
+
+# The company's history, oldest first, for the about page.
+timeline:
+  - year: 1961
+    title: Fundación en Charlotte
+    body: Dos hermanos abren un almacén de pernos y tuercas que abastece a las fábricas textiles de las Carolinas.
+  - year: 1978
+    title: Pernos estructurales para el sureste de EE. UU.
+    body: Meridian empieza a fabricar pernos estructurales de alta resistencia para edificios de acero y puentes.
+  - year: 1994
+    title: Abre la planta de Monterrey
+    body: Conformado en frío y tratamiento térmico cerca de las plantas de vehículos del norte de México.
+  - year: 2008
+    title: La planta de Taichung se une al grupo
+    body: Forja en caliente para diámetros grandes y una base para clientes de toda Asia.
+  - year: 2016
+    title: Primeros pernos de torre para parques eólicos
+  - year: 2024
+    title: Aprobación ferroviaria bajo ISO/TS 22163
+    body: Clips y pernos de vía aprobados por tres ferrocarriles de Norteamérica.
+
+# Files that belong to no one product, listed first on /downloads.
+downloads:
+  - label: Catálogo de productos 2026 (PDF)
+    href: /downloads/meridian-catalogue-2026.pdf
+  - label: Informe anual 2025 (PDF)
+    href: /downloads/meridian-annual-review-2025.pdf
+
+enquiry:
+  quantities:
+    - Menos de 10,000 al año
+    - 10,000 – 100,000 al año
+    - 100,000 – 1 millón al año
+    - Más de 1 millón al año
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: 1.4 mil millones, label: Elementos de fijación enviados en 2025 }
+  - { value: "2,150", label: Personas en tres países }
+  - { value: "38", label: Países a los que enviamos }
+  - { count: industries, label: Industrias para las que fabricamos piezas }
+salesContacts:
+  - region: Norteamérica
+    name: Dana Whitfield, directora de ventas
+    phone: +1 704 555 0144
+    phoneHref: tel:+17045550144
+    email: na.sales@example-meridianfastening.com
+  - region: Norteamérica
+    name: Mesa de ferrocarril y transporte público
+    phone: +1 704 555 0130 ext. 2
+    phoneHref: tel:+17045550130,2
+    email: rail@example-meridianfastening.com
+  - region: México y Latinoamérica
+    name: Rodrigo Saldívar, gerente regional
+    phone: +52 81 5550 2210
+    email: latam.sales@example-meridianfastening.com
+  - region: Europa y Medio Oriente
+    name: Jana Novák, cuentas clave
+    phone: +31 10 555 0172
+    email: emea.sales@example-meridianfastening.com
+  - region: Asia-Pacífico
+    email: apac.sales@example-meridianfastening.com

@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../../.astro/collections/customers.schema.json
+#
+# The companies that build with our parts. Every entry needs a unique `id`.
+# Logos live in public/customers/. Field docs: the customer schema in
+# @sycamore-lab/astro-business-schemas.
+- id: halden-motors
+  name: Halden Motors
+  logo: /customers/halden-motors.svg
+  group: Fabricantes de vehículos
+  featured: true
+- id: arroyo-trucks
+  name: Arroyo Trucks
+  logo: /customers/arroyo-trucks.svg
+  group: Fabricantes de vehículos
+  featured: true
+- id: kestrel-automotive
+  name: Kestrel Automotive
+  logo: /customers/kestrel-automotive.svg
+  group: Fabricantes de vehículos
+  featured: true
+- id: norvale-powertrain
+  name: Norvale Powertrain
+  logo: /customers/norvale-powertrain.svg
+  group: Fabricantes de vehículos
+- id: brisa-vehiculos
+  name: Brisa Vehículos
+  logo: /customers/brisa-vehiculos.svg
+  group: Fabricantes de vehículos
+- id: tallgrass-coachworks
+  name: Tallgrass Coachworks
+  group: Fabricantes de vehículos
+- id: ironwood-steel-erectors
+  name: Ironwood Steel Erectors
+  logo: /customers/ironwood-steel-erectors.svg
+  group: Construcción e infraestructura
+  featured: true
+- id: cobalt-bay-bridge
+  name: Cobalt Bay Bridge Partners
+  logo: /customers/cobalt-bay-bridge.svg
+  url: https://example-cobaltbaybridge.com
+  group: Construcción e infraestructura
+  featured: true
+- id: sierra-madre-concretos
+  name: Sierra Madre Concretos
+  logo: /customers/sierra-madre-concretos.svg
+  group: Construcción e infraestructura
+- id: pinecrest-builders
+  name: Pinecrest Builders
+  logo: /customers/pinecrest-builders.svg
+  group: Construcción e infraestructura
+- id: harbor-state-transit
+  name: Harbor State Transit
+  group: Construcción e infraestructura
+- id: piedmont-southern-railway
+  name: Piedmont Southern Railway
+  logo: /customers/piedmont-southern-railway.svg
+  group: Ferrocarril y energía
+  featured: true
+- id: lakeshore-railcar
+  name: Lakeshore Railcar
+  logo: /customers/lakeshore-railcar.svg
+  group: Ferrocarril y energía
+- id: northwind-renewables
+  name: Northwind Renewables
+  logo: /customers/northwind-renewables.svg
+  colorLogo: true
+  group: Ferrocarril y energía
+  featured: true
+- id: solano-offshore-wind
+  name: Solano Offshore Wind
+  logo: /customers/solano-offshore-wind.svg
+  group: Ferrocarril y energía
+  featured: true
+- id: great-plains-energy
+  name: Great Plains Energy Co-op
+  logo: /customers/great-plains-energy.svg
+  group: Ferrocarril y energía
