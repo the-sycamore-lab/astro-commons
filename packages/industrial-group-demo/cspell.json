@@ -5,6 +5,7 @@
   "ignorePaths": ["package-lock.json", ".lighthouse/"],
   "words": [
     "apac",
+    "Archivo",
     "AREMA",
     "ASTM",
     "autodiscover",
@@ -12,10 +13,12 @@
     "baseplates",
     "Bevestiging",
     "bevestiging",
+    "Brisa",
     "Callum",
     "carolinabolt",
     "Coachworks",
     "coachworks",
+    "CONCRETOS",
     "dasharray",
     "datasheets",
     "eclisas",
@@ -79,6 +82,7 @@
     "térmicamente",
     "uncracked",
     "vehiculos",
+    "VEHÍCULOS",
     "Waalhaven",
     "Zincado",
     "Zuidzijde"
