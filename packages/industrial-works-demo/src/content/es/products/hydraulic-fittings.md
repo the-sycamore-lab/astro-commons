@@ -4,7 +4,7 @@ summary: Adaptadores, tapones y conexiones banjo con roscas SAE y BSPP, con prue
 category: turned-parts
 order: 3
 images:
-  - alt: Adaptadores hidráulicos con sellos de anillo
+  - alt: Adaptadores hidráulicos con juntas tóricas
 highlights:
   - Roscas SAE, NPT, BSPP y métricas
   - Recubrimiento de zinc-níquel con proveedores aprobados

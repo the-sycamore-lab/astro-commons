@@ -1,6 +1,6 @@
 ---
 title: Dentro de la celda de chapa metálica
-summary: Dos minutos con el láser de fibra y las prensas plegadoras, desde una lámina plana hasta el costado de un gabinete formado.
+summary: Dos minutos con el láser de fibra y las prensas plegadoras, desde una chapa plana hasta el costado de un gabinete formado.
 date: 2026-05-14
 media:
   - type: embed

@@ -59,7 +59,7 @@ equipment:
   - name: Torno tipo suizo
     detail: Piezas pequeñas y largas a partir de barra, desde 2 mm de diámetro.
   - name: Láser de fibra y prensas plegadoras
-    detail: Lámina de hasta 3 × 1.5 m y 20 mm de espesor, doblada en prensas plegadoras de 135 toneladas.
+    detail: Chapa de hasta 3 × 1.5 m y 20 mm de espesor, doblada en prensas plegadoras de 135 toneladas.
   - name: Máquina de medición por coordenadas
     detail: Cada primer artículo y la inspección final, con un informe por cada lote.
 process:

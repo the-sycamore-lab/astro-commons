@@ -13,4 +13,4 @@ media:
     caption: "Después: una sola preparación, con los barrenos y las caras cortados desde un mismo datum."
 ---
 
-Los barrenos se desviaban unas décimas cada vez que la pieza cambiaba de máquina. Una sola sujeción en la máquina de cinco ejes redujo el ciclo en un tercio, y desde entonces los informes de la CMM mantienen los barrenos de rodamientos dentro de la mitad de su tolerancia.
+Los barrenos se desviaban unas pocas diezmilésimas de pulgada (0.0001 in) cada vez que la pieza cambiaba de máquina. Una sola sujeción en la máquina de cinco ejes redujo el ciclo en un tercio, y desde entonces los informes de la CMM mantienen los barrenos de rodamientos dentro de la mitad de su tolerancia.

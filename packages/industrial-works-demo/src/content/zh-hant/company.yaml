@@ -107,3 +107,7 @@ stats:
     label: 同在一個廠房
   - value: "2"
     label: 班次，每週五天
+
+contact:
+  address:
+    city: 大急流城

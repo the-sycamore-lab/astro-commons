@@ -78,7 +78,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       processes: "製程",
       materials: "材料",
       tolerance: "公差",
-      capacity: "產能",
+      capacity: "加工範圍",
     },
     quality: {
       title: "品質",

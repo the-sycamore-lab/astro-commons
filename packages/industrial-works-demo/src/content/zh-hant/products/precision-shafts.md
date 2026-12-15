@@ -9,7 +9,7 @@ images:
 highlights:
   - 直徑精度 ±0.0003 in
   - 鍵槽、平面與橫向孔在車床上銑削完成
-  - 透過核可廠商進行硬化與研磨
+  - 透過核可廠商進行淬火與研磨
 minimumOrder: 25 件
 leadTime: 圖面核准後 3–4 週
 specs:

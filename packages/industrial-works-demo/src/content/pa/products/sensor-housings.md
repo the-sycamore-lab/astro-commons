@@ -11,6 +11,6 @@ highlights:
 minimumOrder: 50 ਨਗ
 leadTime: 3–4 ਹਫ਼ਤੇ
 specs:
-  - label: ਘੇਰਾ
+  - label: ਵੱਧ ਤੋਂ ਵੱਧ ਆਕਾਰ
     value: 150 × 150 × 100 mm ਤੱਕ
 ---

@@ -1,6 +1,6 @@
 ---
 title: Carcasas de reductores
-summary: Carcasas de aluminio y de hierro dúctil con barrenos de rodamientos mantenidos a pocas décimas, fresadas en una o dos preparaciones.
+summary: Carcasas de aluminio y de hierro dúctil con barrenos de rodamientos mantenidos a unas pocas diezmilésimas de pulgada (0.0001 in), fresadas en una o dos preparaciones.
 category: milled-housings
 sku: BW-GH-0650
 featured: true
