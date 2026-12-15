@@ -166,7 +166,7 @@ export const companySchema = z.object({
       }),
     )
     .default([]),
-  /** The machines and lines across the plants, for EquipmentSection on /locations. */
+  /** The machines and lines across the plants, for EquipmentSection on /locations and the about page. */
   equipment: z
     .array(
       z.object({

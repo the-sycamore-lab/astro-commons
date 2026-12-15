@@ -32,24 +32,35 @@ const productsHref = getRelativeLocaleUrl(locale, "/products");
   <section class="section">
     <div class="wrap">
       <SectionHeading title={title} intro={intro} />
-      <table class="data-table">
+      <table class="data-table" role="table">
         <caption class="sr-only">{title}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{columns.category}</th>
-            <th scope="col" class="hidden lg:table-cell">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">
+              {columns.category}
+            </th>
+            <th scope="col" role="columnheader" class="hidden lg:table-cell">
               {columns.summary}
             </th>
-            <th scope="col" class="text-right">
+            <th scope="col" role="columnheader" class="text-right">
               {columns.count}
             </th>
-            {hasPartNumbers && <th scope="col">{columns.partNumbers}</th>}
+            {hasPartNumbers && (
+              <th scope="col" role="columnheader">
+                {columns.partNumbers}
+              </th>
+            )}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {categories.map((category) => (
-            <tr>
-              <th scope="row" data-label={columns.category} class="font-normal">
+            <tr role="row">
+              <th
+                scope="row"
+                role="rowheader"
+                data-label={columns.category}
+                class="font-normal"
+              >
                 <a
                   href={category.href}
                   class="text-lg font-medium hover:underline hover:decoration-1 hover:underline-offset-4"
@@ -58,12 +69,14 @@ const productsHref = getRelativeLocaleUrl(locale, "/products");
                 </a>
               </th>
               <td
+                role="cell"
                 data-label={columns.summary}
                 class="hidden max-w-md font-narrative text-base-content/80 lg:table-cell"
               >
                 {category.summary}
               </td>
               <td
+                role="cell"
                 data-label={columns.count}
                 class="figure text-3xl md:text-right md:text-4xl"
               >
@@ -71,6 +84,7 @@ const productsHref = getRelativeLocaleUrl(locale, "/products");
               </td>
               {hasPartNumbers && (
                 <td
+                  role="cell"
                   data-label={columns.partNumbers}
                   class="part-number text-sm"
                 >

@@ -12,6 +12,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getText, listLocations } from "../../content/server";
 import { Icon, SectionHeading } from "../ui";
+import LocationTableRow from "./location-table-row.astro";
 import { getLocationRows } from "./location-views";
 
 interface Props {
@@ -45,69 +46,44 @@ const locationsHref = getRelativeLocaleUrl(locale, "/locations");
   <section class={sectionClass}>
     <div class="wrap">
       {showHeading && <SectionHeading title={title} intro={intro} />}
-      <table class="data-table">
+      <table class="data-table" role="table">
         <caption class="sr-only">{title}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{columns.site}</th>
-            <th scope="col">{columns.role}</th>
-            <th scope="col">{columns.address}</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">
+              {columns.site}
+            </th>
+            <th scope="col" role="columnheader">
+              {columns.role}
+            </th>
+            <th scope="col" role="columnheader">
+              {columns.address}
+            </th>
             {hasHeadcount && (
-              <th scope="col" class="md:text-right">
+              <th scope="col" role="columnheader" class="md:text-right">
                 {columns.headcount}
               </th>
             )}
-            {hasCertificates && <th scope="col">{columns.certificates}</th>}
-            {hasPositions && <th scope="col">{columns.coordinates}</th>}
+            {hasCertificates && (
+              <th scope="col" role="columnheader">
+                {columns.certificates}
+              </th>
+            )}
+            {hasPositions && (
+              <th scope="col" role="columnheader">
+                {columns.coordinates}
+              </th>
+            )}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map((row) => (
-            <tr>
-              <th
-                scope="row"
-                data-label={columns.site}
-                class="text-lg leading-snug font-medium"
-              >
-                {row.name}
-              </th>
-              <td data-label={columns.role}>{row.role}</td>
-              <td data-label={columns.address} class="text-[0.95rem]">
-                <div>
-                  {row.addressLines.map((line) => (
-                    <span class="block">{line}</span>
-                  ))}
-                </div>
-              </td>
-              {hasHeadcount && (
-                <td
-                  data-label={columns.headcount}
-                  class="figure text-3xl md:text-right"
-                >
-                  {row.headcount}
-                </td>
-              )}
-              {hasCertificates && (
-                <td data-label={columns.certificates} class="text-[0.95rem]">
-                  {row.certificates}
-                </td>
-              )}
-              {hasPositions && (
-                <td data-label={columns.coordinates} class="text-sm">
-                  {row.mapHref && (
-                    <a
-                      href={row.mapHref}
-                      class="link tabular-nums link-hover"
-                      rel="noopener"
-                      target="_blank"
-                    >
-                      {row.position}
-                      <span class="sr-only">{row.mapLabel}</span>
-                    </a>
-                  )}
-                </td>
-              )}
-            </tr>
+            <LocationTableRow
+              row={row}
+              hasHeadcount={hasHeadcount}
+              hasCertificates={hasCertificates}
+              hasPositions={hasPositions}
+            />
           ))}
         </tbody>
       </table>

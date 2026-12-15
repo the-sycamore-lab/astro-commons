@@ -11,7 +11,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Basic info.** Name, phone, fax, email, the head office's address with the embedded map, opening hours and social profiles, on the contact page and in the footer, and in the `Organization` structured data of every page, with a sales contact point per regional sales contact and each plant or office as a place.
 - **Calls to action.** Industries and regional sales lead: the hero puts "Industries we serve" first and "Contact sales" second (or "View products" first without industries); the header and the CTA band put "Contact sales" first, then the quote form and the phone. The contact page lists the sales offices by region above the form. `ContactLinks` follows with a button for every other channel `contact` sets: text, WhatsApp (with a prefilled message), Messenger, Instagram, any other platform in `messaging`, and email. Each is left out when its field is unset.
 - **Industries.** One Markdown file per industry in `industries/` (`title`, `summary`, optional `image`, the ids of its `products`), the story of what the company supplies to it as the body. `IndustriesSection` shows them as the rows of a segment table with each one's number of products set large; `/industries/[industry]` shows its story, its products and the case studies whose `industry` names it.
-- **Locations.** `locations.yaml` lists the plants, offices and warehouses: name, role, address, and optionally headcount, certificates and coordinates. `LocationsSection` shows them as a table (coordinates as text linking to a map site, no embedded map API) that reflows into blocks on a phone; `/locations` adds `EquipmentSection`, the lines and machines across the plants.
+- **Locations.** `locations.yaml` lists the plants, offices and warehouses: name, role, address, and optionally headcount, certificates and coordinates. `LocationsSection` shows them as a table (coordinates as text linking to a map site, no embedded map API) that reflows into blocks on a phone; `/locations` and the about page add `EquipmentSection`, the lines and machines across the plants.
 - **Regional sales.** `salesContacts` in `company.yaml` (a region, and optionally a name, phone and email): `SalesContactsSection` lists them by region at the top of the contact page, and the CTA band shows the first four regions.
 - **History.** `timeline` in `company.yaml` (year, title, optional note): `TimelineSection` on the about page, each year set as a large figure.
 - **Products.** Product lines (categories, in `order`) and products, one Markdown file each, the description as the body. A product has a part number (`sku`) on its card and datasheet, photos (a gallery whose thumbnails swap the large photo in place), features, a specification table (`specs`, then minimum order and lead time), datasheets and other downloads, the industries that use it, and the products related to it. No prices: the quote button opens the request form with the product filled in.
@@ -114,7 +114,7 @@ salesContacts: # by region on the contact page; only `region` is required
   - { region: Asia Pacific, email: apac.sales@… }
 timeline: # the about page, oldest first
   - { year: 1961, title: Founded in Charlotte, body: … }
-equipment: # /locations
+equipment: # /locations and /about
   - { name: Six-die cold formers, site: Monterrey, detail: … }
 hours:
   - { days: Mon–Fri, time: 8am – 6pm Eastern }

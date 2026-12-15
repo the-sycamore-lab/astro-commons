@@ -1,9 +1,8 @@
 /**
  * What a group with several sites adds to the catalogue: the industries it
  * serves, its plants and offices, its sales contacts and its distributors by
- * region. Entry ids
- * keep their locale; an industry's `products` and a work's `industry` are
- * bare ids.
+ * region. Entry ids keep their locale; an industry's `products` and a work's
+ * `industry` are bare ids.
  */
 import {
   defaultLocale,

@@ -19,7 +19,7 @@ export function getOrganizationExtras({
         contactType: "sales",
         areaServed: contact.region,
         name: contact.name,
-        telephone: contact.phone,
+        telephone: getTelephone(contact),
         email: contact.email,
       })),
     ),
@@ -61,4 +61,11 @@ function getPostalAddress(address: Address): Record<string, unknown> {
 
 function listOrUndefined<T>(items: T[]): T[] | undefined {
   return items.length > 0 ? items : undefined;
+}
+
+function getTelephone({ phone, phoneHref }: SalesContact): string | undefined {
+  if (!phoneHref) {
+    return phone;
+  }
+  return phoneHref.replace(/^tel:/, "").split(/[,;]/)[0];
 }
