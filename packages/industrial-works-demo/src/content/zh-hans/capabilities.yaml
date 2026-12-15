@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../.astro/collections/capabilities.schema.json
+#
+# What we can make, shown on the home page and /capabilities. Every entry
+# needs a unique `id`; `order` sets the order. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-industrial-works.
+
+- id: cnc-milling
+  order: 1
+  title: CNC 铣削
+  summary: 用棒料、板材和铸件加工壳体、阀块和板件，使用三轴和五轴加工中心。
+  processes:
+    - 五轴铣削
+    - 三轴铣削
+    - 卧式批量铣削
+    - 螺纹铣削和攻丝
+  materials:
+    - 6061 和 7075 铝合金
+    - 303、304 和 316 不锈钢
+    - 4140 和 1018 钢
+    - 5 级钛合金
+    - PEEK 和聚甲醛
+  tolerance: ±0.0005 in
+  capacity: 零件最大 40 × 20 × 25 in
+  image:
+    alt: 五轴加工中心正在精加工阀块
+- id: cnc-turning
+  order: 2
+  title: CNC 车削
+  summary: 轴、销、接头和衬套，一次装夹完成车削和铣削，或在瑞士型车床上由棒料直接切削。
+  processes:
+    - 动力刀具车削
+    - 瑞士型车削
+    - 滚丝
+    - 无心磨削（外协）
+  materials:
+    - 12L14 和 1144 钢
+    - 303 和 17-4 PH 不锈钢
+    - 360 黄铜
+    - 6061 铝合金
+  tolerance: 直径公差 ±0.0003 in
+  capacity: 直径 2 mm 至 300 mm
+  image:
+    alt: 瑞士型车床正在加工一批小型不锈钢销
+- id: sheet-metal
+  order: 3
+  title: 钣金和焊接
+  summary: 机箱、支架和防护罩用光纤激光切割，折弯机成形，并在我们自己的焊接工位焊接。
+  processes:
+    - 光纤激光切割
+    - 折弯机成形
+    - MIG 和 TIG 焊接
+    - 五金件压铆
+  materials:
+    - 冷轧钢和镀锌钢
+    - 304 和 316 不锈钢
+    - 5052 铝合金
+  tolerance: 折弯特征公差 ±0.005 in
+  capacity: 板材最大 120 × 60 in，厚 3/4 in
+  image:
+    alt: 折弯机正在折弯不锈钢机箱面板
+- id: assembly-finishing
+  order: 4
+  title: 装配和表面处理
+  summary: 我们制造的零件和您寄来的零件，经装配、测试、贴标并成套配货，表面处理由认可的外部供应商完成。
+  processes:
+    - 机械装配
+    - 压力和泄漏测试
+    - 阳极氧化和粉末喷涂（认可供应商）
+    - 成套配货和贴标
+  materials:
+    - 您的物料清单
+  capacity: 组件重量最大 300 lb

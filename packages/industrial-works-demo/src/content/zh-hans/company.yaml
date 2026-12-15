@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-works.
+
+tagline: 按图纸进行 CNC 加工和钣金，密歇根州大急流城
+description: Brightwater Precision 在密歇根州大急流城按客户图纸进行零件的机械加工、成形和装配。从原型到批量生产，通过 ISO 9001 和 AS9100 认证，并用自有的 CMM 检验。
+heroImage:
+  alt: 五轴加工中心正在 Brightwater 切削铝制壳体
+  callout: 3 号制造单元，五轴加工，两班制
+hours:
+  - days: 周一至周五
+    time: 上午 6 点至晚上 11:30，两班制
+  - days: 办公室
+    time: 周一至周五 上午 7:30 至下午 5 点
+credentials:
+  insured: 已投保，产品责任险 500 万美元
+affiliations:
+  - Precision Machined Products Association of West Michigan
+  - Grand Rapids Area Manufacturers Council
+exportMarkets:
+  - 加拿大
+  - 墨西哥
+  - 德国
+guarantees:
+  - title: 批量生产前先做首件
+    body: 您批准首件及其检验报告之后，才会开始批量生产。
+  - title: 超出公差就重做
+    body: 不符合您图纸的零件由我们承担成本重做，并向您说明原因。
+  - title: 按报价的发货日期
+    body: 订单确认书上的发货日期，就是零件离开我们装货码头的日期。
+strengths:
+  - title: 机械加工和钣金同在一个厂房
+    body: 铣削、车削、激光切割、成形、焊接和装配都在同一座工厂内完成，零件不必在不同工厂之间等卡车运输。
+    icon: factory
+  - title: 工程师逐张审阅图纸
+    body: 报价之前，工程师会检查您的公差，并建议哪里调整能让零件更便宜。
+    icon: ruler
+  - title: 从原型到批量生产
+    body: 一件或一万件，都在同样的机床上，用同样的程序和同样的检验计划。
+    icon: layers
+  - title: 发货前先检验
+    body: 首件、过程和最终检验都在我们自有的 CMM 上进行，报告随零件一起装箱。
+    icon: caliper
+strengthsImage:
+  alt: 成品铝制壳体整齐排列在检验台上
+equipment:
+  - name: 五轴加工中心
+    detail: 复杂的壳体和阀块一次装夹完成，工件最大 650 mm 立方。
+    image:
+      alt: 五轴加工中心打开舱门的样子
+  - name: 卧式加工中心
+    detail: 双托盘机床上的批量生产，装载下一个工件时仍在持续切削。
+    image:
+      alt: 卧式加工中心的托盘交换器
+  - name: 带动力刀具的 CNC 车床
+    detail: 直径最大 300 mm 的车削零件，在同一次装夹中完成铣削和钻孔。
+  - name: 瑞士型车床
+    detail: 用棒料加工小而长的零件，直径最小 2 mm。
+  - name: 光纤激光和折弯机
+    detail: 板材最大 3 × 1.5 m、厚 20 mm，用 135 吨折弯机成形。
+  - name: 三坐标测量机
+    detail: 每个首件和最终检验都在此进行，每个批次都附报告。
+process:
+  - title: 图纸审阅
+    body: 请发来图纸或模型。工程师会检查，并询问不清楚的地方。
+  - title: 报价
+    body: 按数量给出单价和发货日期，在两个工作日内提供。
+  - title: 首件
+    body: 我们先做出第一个零件，连同检验报告寄给您批准。
+  - title: 批量生产
+    body: 用同一个程序生产，每个班次都做过程检查。
+  - title: 检验和发货
+    body: 在 CMM 上做最终检验，连同报告一起包装发货。
+inspection:
+  - title: 首件检验
+    body: 每个新项目的第一个零件，都会按图纸上的每个尺寸测量，需要时提供 AS9102 报告。
+  - title: 三坐标测量
+    body: 壳体和阀块在恒温室内，用我们的 CMM 测量。
+  - title: 过程检查
+    body: 操作员按固定间隔检查关键尺寸并记录，在偏差变成废品之前就能发现。
+  - title: 材料证明
+    body: 每个批次都可追溯到钢厂的材料证明，需要时随零件一起发货。
+enquiry:
+  quantities:
+    - 原型（1 – 10）
+    - 10 – 100
+    - 100 – 1,000
+    - 1,000 – 10,000
+    - 超过 10,000
+  materials:
+    - 铝
+    - 不锈钢
+    - 碳钢
+    - 黄铜或铜
+    - 钛
+    - 塑料
+    - 尚未确定
+stats:
+  - value: ±0.0005 in
+    label: 我们能保持的最严公差
+  - count: customers
+    suffix: +
+    label: 我们为其制造零件的公司
+  - value: 65,000 sq ft
+    label: 同在一个厂房
+  - value: "2"
+    label: 班次，每周五天

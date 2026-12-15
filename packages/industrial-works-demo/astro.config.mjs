@@ -5,10 +5,10 @@ import { defineConfig } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   site: "https://example-brightwaterprecision.com",
-  // Each locale other than English would have its pages in src/pages/<locale>/ and its content in src/content/<locale>/.
+  // Each locale other than English has its pages in src/pages/<locale>/ and its content in src/content/<locale>/.
   i18n: {
     defaultLocale: "en",
-    locales: ["en"],
+    locales: ["en", "es", "zh-hant", "zh-hans", "pa"],
   },
   integrations: [
     industrialWorks({

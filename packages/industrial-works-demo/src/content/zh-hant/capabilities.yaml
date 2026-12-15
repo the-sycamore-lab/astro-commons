@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../.astro/collections/capabilities.schema.json
+#
+# What we can make, shown on the home page and /capabilities. Every entry
+# needs a unique `id`; `order` sets the order. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-industrial-works.
+
+- id: cnc-milling
+  order: 1
+  title: CNC 銑削
+  summary: 以棒料、板材與鑄件加工外殼、油路塊與板件，使用三軸與五軸綜合加工機。
+  processes:
+    - 五軸銑削
+    - 三軸銑削
+    - 臥式量產銑削
+    - 螺紋銑削與攻牙
+  materials:
+    - 6061 與 7075 鋁合金
+    - 303、304 與 316 不鏽鋼
+    - 4140 與 1018 鋼
+    - 5 級鈦合金
+    - PEEK 與縮醛樹脂
+  tolerance: ±0.0005 in
+  capacity: 零件尺寸最大 40 × 20 × 25 in
+  image:
+    alt: 五軸綜合加工機正在精修油路塊
+- id: cnc-turning
+  order: 2
+  title: CNC 車削
+  summary: 軸類、插銷、接頭與襯套，以單次夾持完成車削與銑削，或以瑞士型車床由棒料直接切削。
+  processes:
+    - 動力刀具車削
+    - 瑞士型車削
+    - 滾牙
+    - 無心研磨（外包）
+  materials:
+    - 12L14 與 1144 鋼
+    - 303 與 17-4 PH 不鏽鋼
+    - 360 黃銅
+    - 6061 鋁合金
+  tolerance: 直徑公差 ±0.0003 in
+  capacity: 直徑 2 mm 至 300 mm
+  image:
+    alt: 瑞士型車床正在加工一批小型不鏽鋼插銷
+- id: sheet-metal
+  order: 3
+  title: 鈑金與焊接
+  summary: 機殼、支架與護罩以光纖雷射切割、折床成形，並在我們自己的焊接工作站焊接。
+  processes:
+    - 光纖雷射切割
+    - 折床成形
+    - MIG 與 TIG 焊接
+    - 五金件壓入
+  materials:
+    - 冷軋鋼與鍍鋅鋼
+    - 304 與 316 不鏽鋼
+    - 5052 鋁合金
+  tolerance: 折彎特徵公差 ±0.005 in
+  capacity: 板材最大 120 × 60 in，厚 3/4 in
+  image:
+    alt: 折床正在折彎不鏽鋼機殼面板
+- id: assembly-finishing
+  order: 4
+  title: 組裝與表面處理
+  summary: 我們製造的零件與您寄來的零件，經組裝、測試、貼標並成套備料，表面處理由核可的外部廠商完成。
+  processes:
+    - 機械組裝
+    - 壓力與洩漏測試
+    - 陽極處理與粉體塗裝（核可廠商）
+    - 成套備料與貼標
+  materials:
+    - 您的物料清單
+  capacity: 組件重量最大 300 lb

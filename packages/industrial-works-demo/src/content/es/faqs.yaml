@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`; `order` sets
+# the order. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-works.
+
+- id: quote
+  order: 1
+  question: ¿Qué necesitan para cotizar una pieza?
+  answer: Un plano (PDF) y, si lo tienes, un modelo 3D (STEP), con el material, el acabado y las cantidades. Envía un enlace a los archivos con el formulario de cotización. Cotizamos en un plazo de dos días hábiles.
+  home: true
+- id: files
+  order: 2
+  question: ¿Qué formatos de archivo aceptan?
+  answer: Planos en PDF, modelos STEP e IGES y patrones planos en DXF. Los archivos nativos de SolidWorks e Inventor también sirven.
+  home: true
+- id: minimum
+  order: 3
+  question: ¿Hacen prototipos y series pequeñas?
+  answer: Sí. Hacemos prototipos sueltos y series de diez piezas, en las mismas máquinas y con la misma inspección que la producción.
+  home: true
+- id: lead-time
+  order: 4
+  question: ¿Cuánto tarda un pedido?
+  answer: La mayoría de las piezas maquinadas se envían de tres a cinco semanas después de que apruebes el primer artículo. Las piezas de chapa metálica suelen salir más rápido. Pídenos una fecha urgente.
+- id: inspection
+  order: 5
+  question: ¿Envían informes de inspección?
+  answer: Cada primer artículo se envía con un informe dimensional completo de nuestra CMM, en formato AS9102 cuando lo necesites. Los informes por lote y los certificados de material están disponibles a petición.
+- id: shipping
+  order: 6
+  question: ¿Envían fuera de Estados Unidos?
+  answer: Sí, a Canadá, México y Alemania cada semana, y a cualquier otro lugar a petición. Las piezas se empacan para que no se muevan, con la documentación dentro de la caja.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-works.
+
+- id: kestrel
+  quote: 他们没等我们开口，就把我们的壳体改成一次装夹，之后孔径报告就一直很无聊。这正是我们对机加工厂的期待。
+  author: Renata Okafor
+  role: 供应链经理
+  company: Kestrel Hydraulics
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  featured: true
+- id: northfield
+  quote: 老供应商漏掉了一次改版。Brightwater 在周一就把新支架送到了我们的码头。
+  author: Tom Haverkamp
+  role: 厂长
+  company: Northfield Conveyor Systems
+  rating: 5
+  source: Google
+  date: 2025-12-03
+  featured: true
+- id: clearwell
+  quote: 首件报告是所有供应商中最清楚的。我们的来料检验现在只要打个勾。
+  author: Mei Lindqvist
+  role: 质量工程师
+  company: Clearwell Diagnostics
+  rating: 5
+  date: 2026-04-28
+  featured: true
