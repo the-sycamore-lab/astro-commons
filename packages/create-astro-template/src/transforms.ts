@@ -1,5 +1,5 @@
 import type { Document } from "yaml";
-import { isMap, parseDocument, visit } from "yaml";
+import { isMap, isSeq, parseDocument, visit, YAMLSeq } from "yaml";
 
 import { UsageError } from "./usage-error.ts";
 
@@ -98,6 +98,22 @@ function deleteIn(document: Document, keyPath: readonly string[]): void {
   if (parentPath.length > 0 && isMap(parent) && parent.items.length === 0) {
     deleteIn(document, parentPath);
   }
+}
+
+/**
+ * Empties each of `keys` that holds a list, keeping the file's comments. A key that is absent, or holds anything
+ * but a list, is left as it is: another theme's `stats` is a map of figures.
+ */
+export function emptyYamlKeys(yaml: string, keys: readonly string[]): string {
+  const document = parseDocument(yaml);
+  for (const key of keys) {
+    if (isSeq(document.get(key))) {
+      const empty = new YAMLSeq();
+      empty.flow = true;
+      document.set(key, empty);
+    }
+  }
+  return document.toString({ lineWidth: 0 });
 }
 
 /** A Markdown or MDX page without its body: the frontmatter alone, or an MDX layout tag with no children. */

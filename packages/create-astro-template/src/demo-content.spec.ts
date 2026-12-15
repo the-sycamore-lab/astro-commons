@@ -5,6 +5,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { parse } from "yaml";
 
 import type { CreatedProject } from "./test-project.mock.ts";
 import { createTestProject, repoDir, themes } from "./test-project.mock.ts";
@@ -115,13 +116,63 @@ describe("createProject with --locales and --blank", () => {
           }
         }
         expect(await project.readAll(`${folder}/works`)).toBe("");
-        expect(await project.readAll(`${folder}/services`)).not.toBe("");
+        const kept = project.exists(`${folder}/services`)
+          ? "services"
+          : "products";
+        expect(await project.readAll(`${folder}/${kept}`)).not.toBe("");
       }
       const about = project.exists("src/pages/about.mdx")
         ? await project.read("src/pages/about.mdx")
         : await project.read("src/pages/about.md");
       expect(about).toMatch(/(?:^---|\/>|^><\/AboutLayout>)\n$/mu);
       expect(await project.read("README.md")).toContain("emptied");
+    },
+  );
+
+  it.each(themes)(
+    "empties the lists and company facts a blank %s project makes up",
+    async (theme) => {
+      const project = await create(theme, undefined, ["--blank"]);
+      const emptyList = /^(?:#.*\n)*\n?\[\]\n$/u;
+      const companyFiles = [
+        "src/content/company.yaml",
+        ...project.options.locales.map(
+          (locale) => `src/content/${locale}/company.yaml`,
+        ),
+      ].filter((file) => project.exists(file));
+      expect(companyFiles.length).toBeGreaterThan(0);
+      for (const file of companyFiles) {
+        const company = parse(await project.read(file)) as Record<
+          string,
+          unknown
+        >;
+        for (const key of madeUpCompanyKeys) {
+          const value = company[key];
+          expect(Array.isArray(value) ? value : []).toEqual([]);
+        }
+      }
+      for (const locale of project.options.locales) {
+        for (const list of madeUpIndustrialLists) {
+          const file = `src/content/${locale}/${list}.yaml`;
+          if (project.exists(file)) {
+            expect(await project.read(file)).toMatch(emptyList);
+          }
+        }
+      }
+    },
+  );
+
+  it.each(themes.filter((theme) => theme.startsWith("industrial-")))(
+    "has the lists and company facts to empty in %s",
+    async (theme) => {
+      const project = await create(theme);
+      expect(await project.read("src/content/en/customers.yaml")).toContain(
+        "- id:",
+      );
+      const company = parse(
+        await project.read("src/content/en/company.yaml"),
+      ) as Record<string, unknown>;
+      expect(company["stats"]).toEqual(expect.any(Array));
     },
   );
 
@@ -140,3 +191,20 @@ describe("createProject with --locales and --blank", () => {
     expect(readme).toContain("@sycamore-lab/astro-business-schemas");
   });
 });
+
+const madeUpIndustrialLists = [
+  "customers",
+  "distributors",
+  "locations",
+  "capabilities",
+] as const;
+
+const madeUpCompanyKeys = [
+  "stats",
+  "certificates",
+  "inspection",
+  "timeline",
+  "salesContacts",
+  "equipment",
+  "downloads",
+] as const;
