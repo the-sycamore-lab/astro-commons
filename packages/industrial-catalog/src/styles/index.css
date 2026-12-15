@@ -64,7 +64,7 @@
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;
-  color: color-mix(in oklab, currentColor 70%, transparent);
+  color: color-mix(in oklab, currentColor 82%, transparent);
 }
 
 /* Section rhythm: one place to control vertical spacing between page sections. */
