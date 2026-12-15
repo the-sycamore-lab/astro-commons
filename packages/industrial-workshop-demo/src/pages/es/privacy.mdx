@@ -10,6 +10,8 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const emailHref =
+  company.contact.email && `mailto:${company.contact.email}`;
 
 <PrivacyLayout title="Política de privacidad">
 
@@ -17,7 +19,13 @@ export const company = entry.data;
 
 El sitio no usa cookies de publicidad ni de seguimiento.
 
-Para saber qué datos tenemos sobre ti o pedir que se borren, escribe a <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+{emailHref && (
+
+  <p>
+    Para saber qué datos tenemos sobre ti o pedir que se borren, escribe a{" "}
+    <a href={emailHref}>{company.contact.email}</a>.
+  </p>
+)}
 
 Reemplaza esta página con la política del cliente antes del lanzamiento.
 

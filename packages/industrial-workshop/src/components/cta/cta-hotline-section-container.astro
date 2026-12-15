@@ -5,7 +5,8 @@
  * from lg up, and `bottom` under a rule. Fill it with the parts
  * CtaHotlineSection uses (HotlineNote, CallButton, WhatsAppButton,
  * EnquireButton, ContactLinks) to build a CTA that leaves some of them out.
- * Without contact.phone the default headline asks for an enquiry instead of
+ * Renders nothing when `hotline`, `actions` and `bottom` all render nothing,
+ * since there is then no way to reach the business. Without contact.phone the default headline asks for an enquiry instead of
  * a call.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -31,39 +32,45 @@ const {
   title = hasPhone ? wording.title : wording.titleWithoutPhone,
   intro = hasPhone ? wording.intro : wording.introWithoutPhone,
 } = Astro.props;
-const hasActions = Astro.slots.has("actions");
+const hotline = (await Astro.slots.render("hotline")).trim();
+const actions = (await Astro.slots.render("actions")).trim();
 const bottom = (await Astro.slots.render("bottom")).trim();
+const hasHotline = hotline !== "";
+const hasActions = actions !== "";
 const hasBottom = bottom !== "";
+const hasWayToAsk = hasHotline || hasActions || hasBottom;
 ---
 
-<section class="my-14 bg-neutral text-neutral-content sm:my-20">
-  <div
-    class="perforation [--hole:var(--color-base-100)]"
-    aria-hidden="true"
-  ></div>
-  <div class="wrap py-14 sm:py-20">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
-      <div>
-        <h2 class="font-display text-4xl sm:text-6xl">{title}</h2>
-        <p class="mt-5 max-w-xl text-lg opacity-80">{intro}</p>
+{hasWayToAsk && (
+  <section class="my-14 bg-neutral text-neutral-content sm:my-20">
+    <div
+      class="perforation [--hole:var(--color-base-100)]"
+      aria-hidden="true"
+    ></div>
+    <div class="wrap py-14 sm:py-20">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+        <div>
+          <h2 class="font-display text-4xl sm:text-6xl">{title}</h2>
+          <p class="mt-5 max-w-xl text-lg opacity-80">{intro}</p>
+        </div>
+        <div>
+          {hasHotline && <Fragment set:html={hotline} />}
+          {hasActions && (
+            <div class="mt-6 flex flex-wrap gap-3">
+              <Fragment set:html={actions} />
+            </div>
+          )}
+        </div>
       </div>
-      <div>
-        <slot name="hotline" />
-        {hasActions && (
-          <div class="mt-6 flex flex-wrap gap-3">
-            <slot name="actions" />
-          </div>
-        )}
-      </div>
+      {hasBottom && (
+        <div class="mt-12 border-t border-neutral-content/20 pt-8">
+          <Fragment set:html={bottom} />
+        </div>
+      )}
     </div>
-    {hasBottom && (
-      <div class="mt-12 border-t border-neutral-content/20 pt-8">
-        <Fragment set:html={bottom} />
-      </div>
-    )}
-  </div>
-  <div
-    class="perforation [--hole:var(--color-base-100)]"
-    aria-hidden="true"
-  ></div>
-</section>
+    <div
+      class="perforation [--hole:var(--color-base-100)]"
+      aria-hidden="true"
+    ></div>
+  </section>
+)}

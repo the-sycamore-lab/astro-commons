@@ -2,7 +2,8 @@
 /**
  * CtaSplitSection's frame: the headline and optional intro, then `panels`
  * side by side on one ticket, torn apart by dashed rules (stacked on a
- * phone), and `bottom` under it. Fill it with the parts CtaSplitSection uses
+ * phone), and `bottom` under it. Renders nothing when `panels` and `bottom`
+ * both render nothing. Fill it with the parts CtaSplitSection uses
  * (CallUsPanel, WriteToUsPanel, ContactLinks) to build a CTA that leaves some of them out.
  */
 import { getText } from "../../content/server";
@@ -11,18 +12,25 @@ import type { CtaComponentProps } from "./cta-component-props";
 type Props = CtaComponentProps;
 const text = await getText(Astro.currentLocale);
 const { title = text.cta.split.title, intro } = Astro.props;
-const hasPanels = Astro.slots.has("panels");
+const panels = (await Astro.slots.render("panels")).trim();
+const bottom = (await Astro.slots.render("bottom")).trim();
+const hasPanels = panels !== "";
+const hasWayToAsk = hasPanels || bottom !== "";
 ---
 
-<section class="section">
-  <div class="wrap">
-    <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
-    {intro && <p class="mt-4 max-w-xl text-lg text-base-content/75">{intro}</p>}
-    {hasPanels && (
-      <div class="mt-10 flex flex-col divide-y-2 divide-dashed divide-base-content/30 ticket lg:flex-row lg:divide-x-2 lg:divide-y-0">
-        <slot name="panels" />
-      </div>
-    )}
-    <slot name="bottom" />
-  </div>
-</section>
+{hasWayToAsk && (
+  <section class="section">
+    <div class="wrap">
+      <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+      {intro && (
+        <p class="mt-4 max-w-xl text-lg text-base-content/75">{intro}</p>
+      )}
+      {hasPanels && (
+        <div class="mt-10 flex flex-col divide-y-2 divide-dashed divide-base-content/30 ticket lg:flex-row lg:divide-x-2 lg:divide-y-0">
+          <Fragment set:html={panels} />
+        </div>
+      )}
+      <Fragment set:html={bottom} />
+    </div>
+  </section>
+)}
