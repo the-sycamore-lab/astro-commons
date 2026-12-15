@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-group.
+- id: halden
+  quote: Meridian 九年来一直为我们两座工厂供应法兰螺栓，由他们的两座工厂轮流发货。飓风封闭一座港口时，另一座工厂照常发货，我们的产线从未停过。
+  author: Teresa Lindqvist
+  role: 紧固件采购经理
+  company: Halden Motors
+  rating: 5
+  source: Google
+  date: 2026-03-11
+  featured: true
+- id: northwind
+  quote: 每箱塔筒螺栓送达时都标明所属机组，箱内附试验报告。在有 48 台机组的现场，这让我的施工班组省下好几天。
+  author: Callum Reyes
+  role: 施工经理
+  company: Northwind Renewables
+  rating: 5
+  source: Google
+  date: 2025-10-02
+  featured: true
+- id: piedmont
+  quote: 他们的铁路业务窗口一个月内就完成了弹条批准，首批货通过我们的趾端荷载检验，一件退货也没有。
+  author: Ayesha Grant
+  role: 轨道材料工程师
+  company: Piedmont Southern Railway
+  featured: true

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`; `order` keeps
+# them in this file's order. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+- id: who-to-ask
+  order: 1
+  question: 向谁获取报价？
+  answer: 请联系零件交货所在国家的销售办事处。该办事处掌握您的价格、按您的币种报价，并安排生产零件的工厂。联系页面列出了各地区的办事处。
+  home: true
+- id: minimum-order
+  order: 2
+  question: 起订量是多少？
+  answer: 视零件而定。标准库存的结构螺栓和锚栓几千件起订；按您图纸制造的零件则以一个生产批量起订，通常为 50,000 件。各产品页面标明其起订量。
+  home: true
+- id: lead-time
+  order: 3
+  question: 新零件需要多长时间？
+  answer: 从图纸批准到首批量产批次需六至八周，包含您所在行业要求的样品和 PPAP。后续订单按看板或排程发货。
+  home: true
+- id: which-plant
+  order: 4
+  question: 我的零件由哪座工厂生产？
+  answer: M20 以下的冷镦零件来自蒙特雷；热锻和大直径零件来自台中。项目用零件可在两座工厂都获得批准，因此一座可以替另一座分担。
+- id: certificates
+  order: 5
+  question: 零件附有证明文件吗？
+  answer: 每批发货都附有批号和符合 EN 10204 3.1 的检验证明。每个批次的材料证明和试验报告均归档保存十五年。
+- id: shipping
+  order: 6
+  question: 从哪里发货？
+  answer: 项目用零件直接从工厂发货。库存零件从我们位于夏洛特和鹿特丹的仓库发货，通常在两个工作日内。

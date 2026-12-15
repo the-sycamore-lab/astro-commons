@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../../.astro/collections/customers.schema.json
+#
+# The companies that build with our parts. Every entry needs a unique `id`.
+# Logos live in public/customers/. Field docs: the customer schema in
+# @sycamore-lab/astro-business-schemas.
+- id: halden-motors
+  name: Halden Motors
+  logo: /customers/halden-motors.svg
+  group: 车辆制造商
+  featured: true
+- id: arroyo-trucks
+  name: Arroyo Trucks
+  logo: /customers/arroyo-trucks.svg
+  group: 车辆制造商
+  featured: true
+- id: kestrel-automotive
+  name: Kestrel Automotive
+  logo: /customers/kestrel-automotive.svg
+  group: 车辆制造商
+  featured: true
+- id: norvale-powertrain
+  name: Norvale Powertrain
+  logo: /customers/norvale-powertrain.svg
+  group: 车辆制造商
+- id: brisa-vehiculos
+  name: Brisa Vehículos
+  logo: /customers/brisa-vehiculos.svg
+  group: 车辆制造商
+- id: tallgrass-coachworks
+  name: Tallgrass Coachworks
+  group: 车辆制造商
+- id: ironwood-steel-erectors
+  name: Ironwood Steel Erectors
+  logo: /customers/ironwood-steel-erectors.svg
+  group: 建筑与基础设施
+  featured: true
+- id: cobalt-bay-bridge
+  name: Cobalt Bay Bridge Partners
+  logo: /customers/cobalt-bay-bridge.svg
+  url: https://example-cobaltbaybridge.com
+  group: 建筑与基础设施
+  featured: true
+- id: sierra-madre-concretos
+  name: Sierra Madre Concretos
+  logo: /customers/sierra-madre-concretos.svg
+  group: 建筑与基础设施
+- id: pinecrest-builders
+  name: Pinecrest Builders
+  logo: /customers/pinecrest-builders.svg
+  group: 建筑与基础设施
+- id: harbor-state-transit
+  name: Harbor State Transit
+  group: 建筑与基础设施
+- id: piedmont-southern-railway
+  name: Piedmont Southern Railway
+  logo: /customers/piedmont-southern-railway.svg
+  group: 铁路与能源
+  featured: true
+- id: lakeshore-railcar
+  name: Lakeshore Railcar
+  logo: /customers/lakeshore-railcar.svg
+  group: 铁路与能源
+- id: northwind-renewables
+  name: Northwind Renewables
+  logo: /customers/northwind-renewables.svg
+  colorLogo: true
+  group: 铁路与能源
+  featured: true
+- id: solano-offshore-wind
+  name: Solano Offshore Wind
+  logo: /customers/solano-offshore-wind.svg
+  group: 铁路与能源
+  featured: true
+- id: great-plains-energy
+  name: Great Plains Energy Co-op
+  logo: /customers/great-plains-energy.svg
+  group: 铁路与能源

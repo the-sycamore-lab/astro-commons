@@ -1,0 +1,7 @@
+---
+layout: ../../../layouts/industry-layout.astro
+---
+
+import { getIndustryPageStaticPaths } from "@sycamore-lab/astro-industrial-group/server";
+
+export const getStaticPaths = () => getIndustryPageStaticPaths("zh-hans");

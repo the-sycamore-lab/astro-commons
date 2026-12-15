@@ -1,0 +1,32 @@
+import { collectionIds } from "@sycamore-lab/astro-industrial-group/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-industrial-group/server";
+import { singletonEntryIds } from "@sycamore-lab/astro-industrial-group/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const emailHref =
+  company.contact.email && `mailto:${company.contact.email}`;
+
+<PrivacyLayout title="隐私政策">
+
+{company.legalName} 仅将您通过报价表单或电子邮件提供的信息（姓名、公司、邮箱、电话和您询问的零件）用于报价、处理订单和回复您。我们不会出售或分享这些信息。
+
+本网站不使用广告或跟踪类 Cookie。
+
+{emailHref && (
+
+  <p>
+    如要查询我们持有您的哪些信息或要求删除，请发邮件至
+    <a href={emailHref}>{company.contact.email}</a>。
+  </p>
+)}
+
+上线前，请用客户自己的政策替换本页。
+
+</PrivacyLayout>
