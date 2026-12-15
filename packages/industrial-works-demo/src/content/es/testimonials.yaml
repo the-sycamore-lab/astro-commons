@@ -4,7 +4,7 @@
 # src/content/schemas.ts in @sycamore-lab/astro-industrial-works.
 
 - id: kestrel
-  quote: Pasaron nuestra carcasa a una sola preparación sin que lo pidiéramos, y los informes de los barrenos han sido aburridos desde entonces. Eso es lo que queremos de un taller de maquinado.
+  quote: Pasaron nuestra carcasa a una sola preparación sin que lo pidiéramos, y los informes de los barrenos no han tenido nada que reportar desde entonces. Eso es lo que queremos de un taller de maquinado.
   author: Renata Okafor
   role: Gerente de cadena de suministro
   company: Kestrel Hydraulics
@@ -24,7 +24,7 @@
 - id: clearwell
   quote: Los informes de primer artículo son los más claros que recibimos de cualquier proveedor. Nuestra inspección de recepción ahora solo marca la casilla.
   author: Mei Lindqvist
-  role: Ingeniera de calidad
+  role: Ingeniería de calidad
   company: Clearwell Diagnostics
   rating: 5
   date: 2026-04-28

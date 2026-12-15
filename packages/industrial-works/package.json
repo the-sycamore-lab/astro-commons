@@ -1,7 +1,7 @@
 {
   "name": "@sycamore-lab/astro-industrial-works",
   "version": "0.1.0",
-  "description": "Astro sections, layouts and content schemas for the sites of industrial manufacturers: product catalogues, customers, works and enquiries.",
+  "description": "Astro sections, layouts and content schemas for the sites of mid-size contract manufacturers: an engineering-drawing design with capabilities, parts, customers, works and enquiries.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/the-sycamore-lab/astro-commons.git",

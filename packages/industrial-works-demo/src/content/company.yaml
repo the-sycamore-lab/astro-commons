@@ -67,7 +67,7 @@ certificates:
     number: AS-2021-01186
     issuer: Lakeshore Quality Registrars
     validUntil: 2027-08-31
-  - name: ITAR registration
+  - name: ITAR
     number: M-48213
 
 social:
