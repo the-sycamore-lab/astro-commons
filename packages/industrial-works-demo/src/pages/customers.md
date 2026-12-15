@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/customers-layout.astro
 title: Customers
-heading: Who we print for
-intro: Roasters, sauce makers, farms, knitters and candle makers, most of them within a day’s drive of Paterson.
-description: The coffee roasters, food makers, apparel brands and shops whose labels and tags Marlow Label Co. prints.
+heading: Who we make parts for
+intro: Makers of hydraulics, conveyors, robots, farm machines, diagnostics and surgical tools, most of them in the Midwest.
+description: The equipment makers and medical and laboratory companies whose parts Brightwater Precision machines, forms and assembles.
 ---

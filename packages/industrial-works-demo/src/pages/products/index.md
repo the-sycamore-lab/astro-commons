@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/products-layout.astro
-title: Products
-heading: Labels, tags and sleeves, made to order
-intro: Everything we print and finish in Paterson. Pick a category, or send us what you have in mind.
-description: Custom roll labels, stickers, hang tags, packaging sleeves and foil finishing from Marlow Label Co. in Paterson, NJ. Runs from 500 pieces.
-categoriesTitle: By category
+title: Parts
+heading: Example parts, made to print
+intro: A few of the parts we make in each family. Send your own drawing and we will quote it.
+description: Example turned parts, milled housings, sheet-metal enclosures and assemblies made to the customer's drawing by Brightwater Precision in Grand Rapids, MI.
+categoriesTitle: By part family
 ---

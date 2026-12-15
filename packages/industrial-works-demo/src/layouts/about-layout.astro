@@ -2,7 +2,6 @@
 import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-works/server";
 import {
   CredentialsSection,
-  EquipmentSection,
   getText,
   PageHeader,
   ProcessSection,
@@ -35,7 +34,6 @@ const text = await getText(Astro.currentLocale);
     <slot />
   </ProseSection>
   <StatsSection />
-  <EquipmentSection />
   <StrengthsSection />
   <ProcessSection />
   <CredentialsSection />

@@ -2,26 +2,29 @@
 #
 # Customers' quotes. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-industrial-works.
-- id: brickyard
-  quote: We used to stamp every bag by hand. Now the labels come on a roll, the foil is perfect and the reorder takes one email.
-  author: Dana Whitcombe
-  role: Owner
-  company: Brickyard Coffee Roasters
+- id: kestrel
+  quote: They moved our housing to one setup without being asked, and the bore reports have been boring ever since. That's what we want from a machine shop.
+  author: Renata Okafor
+  role: Supply chain manager
+  company: Kestrel Hydraulics
   rating: 5
   source: Google
-  date: 2026-07-02
+  date: 2026-09-12
   featured: true
-- id: kettle-ridge
-  quote: They answered the phone on a Thursday evening and had corrected labels on our dock by Saturday.
-  author: Luis Ferreira
-  role: Operations
-  company: Kettle Ridge Farms
+- id: northfield
+  quote: A revision slipped through with our old supplier. Brightwater had the new brackets on our dock on Monday.
+  author: Tom Haverkamp
+  role: Plant manager
+  company: Northfield Conveyor Systems
   rating: 5
   source: Google
-  date: 2025-11-20
+  date: 2025-12-03
   featured: true
-- id: northgate
-  quote: The printed proof on the real kraft board saved us from a color we would have hated.
-  author: Priya Raman
-  company: Northgate Apparel
+- id: clearwell
+  quote: The first-article reports are the clearest we get from any supplier. Our incoming inspection just checks the box now.
+  author: Mei Lindqvist
+  role: Quality engineer
+  company: Clearwell Diagnostics
   rating: 5
+  date: 2026-04-28
+  featured: true

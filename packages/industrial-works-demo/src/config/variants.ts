@@ -25,10 +25,10 @@ export const {
   CtaSection,
 } = defineVariants(catalog, {
   ...defaults,
-  Header: catalog.Header.TicketHeader, // TicketHeader | CounterHeader
-  Footer: catalog.Footer.ColumnsFooter, // ColumnsFooter | StubFooter
-  HeroSection: catalog.HeroSection.HeroPhotoSection, // HeroPhotoSection | HeroTicketSection
-  ProductsSection: catalog.ProductsSection.ProductsCardsSection, // ProductsCardsSection | ProductsIndexSection
-  CustomersSection: catalog.CustomersSection.CustomersStripSection, // CustomersStripSection | CustomersWallSection
-  CtaSection: catalog.CtaSection.CtaHotlineSection, // CtaHotlineSection | CtaSplitSection
+  Header: catalog.Header.TitleBlockHeader, // TitleBlockHeader | SheetTabsHeader
+  Footer: catalog.Footer.TitleBlockFooter, // TitleBlockFooter | MarginFooter
+  HeroSection: catalog.HeroSection.HeroDrawingSection, // HeroDrawingSection | HeroSpecSection
+  ProductsSection: catalog.ProductsSection.ProductsViewsSection, // ProductsViewsSection | ProductsPartsListSection
+  CustomersSection: catalog.CustomersSection.CustomersRuleSection, // CustomersRuleSection | CustomersGridSection
+  CtaSection: catalog.CtaSection.CtaRfqSection, // CtaRfqSection | CtaTwoViewSection
 });

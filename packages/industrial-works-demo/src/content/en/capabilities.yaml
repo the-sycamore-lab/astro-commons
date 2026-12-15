@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../../.astro/collections/capabilities.schema.json
+#
+# What we can make, shown on the home page and /capabilities. Every entry
+# needs a unique `id`; `order` sets the order. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-industrial-works.
+- id: cnc-milling
+  order: 1
+  title: CNC milling
+  summary: Housings, manifolds and plates from bar, plate and castings, on three- and five-axis machining centers.
+  processes:
+    - Five-axis milling
+    - Three-axis milling
+    - Horizontal production milling
+    - Thread milling and tapping
+  materials:
+    - 6061 and 7075 aluminum
+    - 303, 304 and 316 stainless
+    - 4140 and 1018 steel
+    - Titanium grade 5
+    - PEEK and acetal
+  tolerance: ±0.0005 in
+  capacity: Parts up to 40 × 20 × 25 in
+  image:
+    alt: A five-axis machining center finishing a manifold
+- id: cnc-turning
+  order: 2
+  title: CNC turning
+  summary: Shafts, pins, fittings and bushings, turned and milled in one setup or cut from bar on the Swiss-type lathe.
+  processes:
+    - Live-tool turning
+    - Swiss-type turning
+    - Thread rolling
+    - Centerless grinding (outsourced)
+  materials:
+    - 12L14 and 1144 steel
+    - 303 and 17-4 PH stainless
+    - 360 brass
+    - 6061 aluminum
+  tolerance: ±0.0003 in on diameters
+  capacity: 2 mm to 300 mm diameter
+  image:
+    alt: The Swiss-type lathe with a run of small stainless pins
+- id: sheet-metal
+  order: 3
+  title: Sheet metal and welding
+  summary: Enclosures, brackets and guards cut on the fiber laser, formed on press brakes and welded in our own booths.
+  processes:
+    - Fiber laser cutting
+    - Press brake forming
+    - MIG and TIG welding
+    - Hardware insertion
+  materials:
+    - Cold-rolled and galvanized steel
+    - 304 and 316 stainless
+    - 5052 aluminum
+  tolerance: ±0.005 in on formed features
+  capacity: Sheet up to 120 × 60 in, 3/4 in thick
+  image:
+    alt: A press brake bending a stainless enclosure panel
+- id: assembly-finishing
+  order: 4
+  title: Assembly and finishing
+  summary: Parts we make, and the ones you send, assembled, tested, labeled and kitted, with finishes from approved vendors.
+  processes:
+    - Mechanical assembly
+    - Pressure and leak testing
+    - Anodizing and powder coat (approved vendors)
+    - Kitting and labeling
+  materials:
+    - Your bill of materials
+  capacity: Sub-assemblies up to 300 lb

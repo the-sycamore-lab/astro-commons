@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M8 14h48v36H8z" />
-  <circle cx="18" cy="24" r="4" class="hole" />
-  <path d="M28 22h20v4H28zM28 32h20v4H28zM16 42h32v2H16z" class="ink" />
+  <rect width="64" height="64" class="paper" />
+  <path class="ink" fill-rule="evenodd" d="M4 4h56v56H4Z M9 9v46h46V9Z" />
+  <path class="ink" fill-rule="evenodd" d="M32 14a18 18 0 1 0 0 36a18 18 0 1 0 0-36Z M32 18a14 14 0 1 1 0 28a14 14 0 1 1 0-28Z" />
+  <path class="pencil" d="M30.5 6h3v52h-3ZM6 30.5h52v3H6Z" />
   <style>
-    path:first-child { fill: #a8231b; }
-    .hole, .ink { fill: #f1e7d3; }
+    .paper { fill: #ecebe2; }
+    .ink { fill: #24272b; }
+    .pencil { fill: #1d4f91; }
     @media (prefers-color-scheme: dark) {
-      path:first-child { fill: #e0553f; }
-      .hole, .ink { fill: #221c15; }
+      .paper { fill: #1b1d20; }
+      .ink { fill: #e3e1d6; }
+      .pencil { fill: #8db8f0; }
     }
   </style>
 </svg>

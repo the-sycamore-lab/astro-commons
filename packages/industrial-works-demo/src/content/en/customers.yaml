@@ -1,61 +1,61 @@
 # yaml-language-server: $schema=../../../.astro/collections/customers.schema.json
 #
-# The companies we print for. Every entry needs a unique `id`. Logos live in
-# public/customers/. Field docs: the customer schema in
-# @sycamore-lab/astro-business-schemas.
-- id: brickyard-coffee
-  name: Brickyard Coffee Roasters
-  logo: /customers/brickyard-coffee.svg
-  group: Food and drink
+# The companies we make parts for (all invented for the demo). Every entry
+# needs a unique `id`. Logos live in public/customers/. Field docs: the
+# customer schema in @sycamore-lab/astro-business-schemas.
+- id: kestrel-hydraulics
+  name: Kestrel Hydraulics
+  logo: /customers/kestrel-hydraulics.svg
+  group: Industrial equipment
   featured: true
-- id: halsey-hot-sauce
-  name: Halsey Hot Sauce
-  logo: /customers/halsey-hot-sauce.svg
-  url: https://example-halseyhotsauce.com
-  group: Food and drink
+- id: northfield-conveyor
+  name: Northfield Conveyor Systems
+  logo: /customers/northfield-conveyor.svg
+  url: https://example-northfieldconveyor.com
+  group: Industrial equipment
   featured: true
-- id: kettle-ridge
-  name: Kettle Ridge Farms
-  logo: /customers/kettle-ridge.svg
-  group: Food and drink
+- id: clearwell-diagnostics
+  name: Clearwell Diagnostics
+  logo: /customers/clearwell-diagnostics.svg
+  group: Medical and laboratory
   featured: true
-- id: northgate-apparel
-  name: Northgate Apparel
-  logo: /customers/northgate-apparel.svg
-  group: Apparel and home
-  featured: true
-- id: pine-and-pollen
-  name: Pine & Pollen Apothecary
-  logo: /customers/pine-and-pollen.svg
+- id: harrow-vale
+  name: Harrow & Vale Robotics
+  logo: /customers/harrow-vale.svg
   colorLogo: true
-  group: Apparel and home
+  group: Industrial equipment
   featured: true
-- id: ostrander-knitworks
-  name: Ostrander Knitworks
-  group: Apparel and home
+- id: larkspur-surgical
+  name: Larkspur Surgical
+  logo: /customers/larkspur-surgical.svg
+  group: Medical and laboratory
   featured: true
-- id: bayside-candle
-  name: Bayside Candle Works
-  logo: /customers/bayside-candle.svg
-  group: Apparel and home
-- id: passaic-falls-brewing
-  name: Passaic Falls Brewing
-  group: Food and drink
-- id: ashby-hollow-honey
-  name: Ashby Hollow Honey Co.
-  logo: /customers/ashby-hollow-honey.svg
-  group: Food and drink
+- id: duneline-pumps
+  name: Duneline Pumps
+  group: Industrial equipment
   featured: true
-- id: millrace-soap
-  name: Millrace Soap & Sundry
-  logo: /customers/millrace-soap.svg
-  group: Apparel and home
+- id: ironleaf-agritech
+  name: Ironleaf Agritech
+  logo: /customers/ironleaf-agritech.svg
+  group: Industrial equipment
   featured: true
-- id: quillfeather-bakery
-  name: Quillfeather Bakery
-  logo: /customers/quillfeather-bakery.svg
-  group: Food and drink
-- id: hollis-and-vane
-  name: Hollis & Vane Leather Goods
-  logo: /customers/hollis-and-vane.svg
-  group: Apparel and home
+- id: meridale-instruments
+  name: Meridale Lab Instruments
+  logo: /customers/meridale-instruments.svg
+  group: Medical and laboratory
+  featured: true
+- id: tamarack-tools
+  name: Tamarack Power Tools
+  logo: /customers/tamarack-tools.svg
+  group: Industrial equipment
+- id: pinecrest-orthotics
+  name: Pinecrest Orthotics
+  logo: /customers/pinecrest-orthotics.svg
+  group: Medical and laboratory
+- id: osprey-optics
+  name: Osprey Optics
+  logo: /customers/osprey-optics.svg
+  group: Medical and laboratory
+- id: saltmarsh-fluidics
+  name: Saltmarsh Fluidics
+  group: Medical and laboratory

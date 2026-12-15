@@ -2,6 +2,6 @@
 layout: ../layouts/faq-layout.astro
 title: Questions
 heading: Common questions
-intro: Quotes, minimums, lead times, proofs, samples and shipping. If yours isn’t here, call the floor.
-description: Answers about ordering custom labels and tags from Marlow Label Co. on quotes, minimum orders, lead times, proofs, samples and shipping.
+intro: Quotes, files, prototypes, lead times, inspection reports and shipping. If yours isn’t here, ask an engineer.
+description: Answers about having parts made by Brightwater Precision, on quotes, file formats, prototypes, lead times, inspection reports and shipping.
 ---

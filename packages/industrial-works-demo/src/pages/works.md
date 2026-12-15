@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/works-layout.astro
-title: Our work
-heading: Jobs off the floor
-intro: What the customer needed, what we printed, and how it went.
-description: Recent label, tag and sleeve jobs printed by Marlow Label Co., with photos, a press video and the story of each.
+title: Projects
+heading: Recent projects
+intro: What the customer needed, what we changed, and how the parts turned out.
+description: Recent machining, sheet-metal and assembly projects by Brightwater Precision, with photos, a machining video and the story of each.
 ---

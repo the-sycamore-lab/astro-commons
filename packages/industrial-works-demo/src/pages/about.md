@@ -1,11 +1,11 @@
 ---
 layout: ../layouts/about-layout.astro
 title: About
-heading: A label shop with its own floor
-intro: Three generations, six machines and one building on Railroad Avenue.
-description: Marlow Label Co. has printed labels and tags in Paterson, New Jersey, since 1987, on its own presses.
+heading: A contract shop that reads the drawing first
+intro: Founded in 1994 with two lathes, now machining and sheet metal under one roof in Grand Rapids.
+description: Brightwater Precision has machined parts to its customers' drawings in Grand Rapids, Michigan, since 1994, and added sheet metal and assembly along the way.
 ---
 
-Ray Marlow bought his first press in 1987 to print labels for the bakeries on his street. His daughter runs the floor today, and the building on Railroad Avenue now holds six machines, from presses to finishing line.
+Ana and Pete Brightwater opened the shop in 1994 with two used lathes and one customer. Thirty years later the plant on Thornapple Industrial Drive runs two shifts, with five-axis milling, turning, a fiber laser and press brakes, and an assembly line.
 
-We still work the way he did: the person who answers the phone knows the presses, every job gets a proof, and a reorder comes off the same plates as the first run.
+The way we work hasn't changed: an engineer reads every drawing before we quote, every new part gets a first article, and the people who run the machines check their own parts.

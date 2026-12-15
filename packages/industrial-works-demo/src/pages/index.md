@@ -1,5 +1,5 @@
 ---
 layout: ../layouts/home-layout.astro
-productsTitle: What we print
-productsIntro: Four lines of work, all on our own presses. Every job starts with the product and the quantity.
+productsTitle: Parts we make
+productsIntro: Examples from four part families. Yours will be made to your own drawing, on the same machines.
 ---
