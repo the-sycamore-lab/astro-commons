@@ -45,7 +45,8 @@ export type ProductCategoryListing = {
 };
 
 /**
- * Products, featured first, then by `order`. `category` keeps the products of
+ * Products, featured first, then in catalogue order (their category's
+ * `order`, then their own). `category` keeps the products of
  * that category id (without locale). A product naming a category that has no
  * file fails the build.
  */
@@ -61,9 +62,17 @@ export async function listProducts(
     products.map(withBareId),
     categories.map(({ id }) => destructureLocalizedId(id).id),
   );
+  const categoryOrder = new Map(
+    categories.map((entry) => [
+      destructureLocalizedId(entry.id).id,
+      entry.data.order,
+    ]),
+  );
   const sorted = products.toSorted(
     (a, b) =>
       Number(b.data.featured) - Number(a.data.featured) ||
+      categoryOrder.get(a.data.category)! -
+        categoryOrder.get(b.data.category)! ||
       a.data.order - b.data.order,
   );
   const inCategory = category
