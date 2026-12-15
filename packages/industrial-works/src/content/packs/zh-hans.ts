@@ -11,20 +11,15 @@ export async function zhHans(locale: string): Promise<LocalePack> {
   return {
     nav: {
       links: {
-        // TODO: translate
-        capabilities: "Capabilities",
-        // TODO: translate
-        products: "Parts",
-        // TODO: translate
-        quality: "Quality",
+        capabilities: "加工能力",
+        products: "零件",
+        quality: "质量",
         customers: "客户",
-        // TODO: translate
-        works: "Projects",
+        works: "项目",
         about: "关于我们",
         faq: "常见问题",
         contact: "联系我们",
-        // TODO: translate
-        enquiry: "Request a quote",
+        enquiry: "申请报价",
         home: "首页",
       },
       main: "主导航",
@@ -35,147 +30,101 @@ export async function zhHans(locale: string): Promise<LocalePack> {
     skipToContent: "跳到正文",
     menu: "菜单",
     logoHome: `${name} 首页`,
-    // TODO: translate
-    enquire: "Request a quote",
+    enquire: "申请报价",
     callPhone: "拨打 {phone}",
-    // TODO: translate
-    drawingNumber: "Drawing {number}",
+    drawingNumber: "图号 {number}",
     switchToDark: "切换到深色模式",
     switchToLight: "切换到浅色模式",
     photoPlaceholder: "照片：",
     stars: "{score} 星（满分 5 星）",
     hero: {
-      // TODO: translate
-      title: "Parts made to your drawing.",
-      // TODO: translate
+      title: "按您的图纸制造的零件。",
       intro: city
-        ? `${name} machines and fabricates parts to print in ${city}, from the first article to the production run. Send the drawing and the quantity, and we quote.`
-        : `${name} machines and fabricates parts to print, from the first article to the production run. Send the drawing and the quantity, and we quote.`,
+        ? `${name} 在 ${city} 按图纸进行零件的机械加工与制造，从首件到批量生产。请提供图纸和数量，我们为您报价。`
+        : `${name} 按图纸进行零件的机械加工与制造，从首件到批量生产。请提供图纸和数量，我们为您报价。`,
       spec: {
         founded: "创立于",
-        // TODO: translate
-        location: "Plant",
-        // TODO: translate
-        certified: "Certified",
-        // TODO: translate
-        hours: "Open",
+        location: "厂房",
+        certified: "认证",
+        hours: "营业时间",
       },
     },
     products: {
-      // TODO: translate
-      title: "Parts we make",
-      // TODO: translate
-      intro:
-        "Examples from each part family. Yours will be made to your own drawing.",
-      // TODO: translate
-      seeAll: "All parts",
-      // TODO: translate
-      count: "{count} example parts",
-      // TODO: translate
-      countOne: "1 example part",
+      title: "我们制造的零件",
+      intro: "每个零件系列的示例。您的零件将按您自己的图纸制造。",
+      seeAll: "全部零件",
+      count: "{count} 个示例零件",
+      countOne: "1 个示例零件",
       featured: {
-        // TODO: translate
-        title: "Recent parts",
-        // TODO: translate
-        intro: "A few of the parts that run on our floor every month.",
+        title: "近期零件",
+        intro: "每个月在我们厂房里生产的部分零件。",
       },
       detail: {
-        // TODO: translate
-        sku: "Part number",
-        // TODO: translate
-        highlights: "What it takes",
+        sku: "零件编号",
+        highlights: "制作要点",
         specs: "规格参数",
         minimumOrder: "起订量",
         leadTime: "交货周期",
         downloads: "资料下载",
-        // TODO: translate
-        related: "Related parts",
-        // TODO: translate
-        enquire: "Request a quote for this part",
+        related: "相关零件",
+        enquire: "为此零件申请报价",
         showImage: "查看第 {number} 张照片",
       },
     },
     capabilities: {
-      // TODO: translate
-      title: "What we can make",
-      // TODO: translate
-      intro:
-        "The processes, materials and tolerances we work to, under one roof.",
-      // TODO: translate
-      seeAll: "All capabilities",
-      // TODO: translate
-      processes: "Processes",
-      // TODO: translate
-      materials: "Materials",
-      // TODO: translate
-      tolerance: "Tolerance",
-      // TODO: translate
-      capacity: "Capacity",
+      title: "我们能制造什么",
+      intro: "我们在同一厂房内提供的工艺、材料与公差。",
+      seeAll: "全部加工能力",
+      processes: "工艺",
+      materials: "材料",
+      tolerance: "公差",
+      capacity: "产能",
     },
     quality: {
-      // TODO: translate
-      title: "Quality",
-      // TODO: translate
-      intro:
-        "The certificates we hold and how every part is checked before it ships.",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      number: "Certificate no.",
-      // TODO: translate
-      issuer: "Issued by",
-      // TODO: translate
-      validUntil: "Valid until",
-      // TODO: translate
-      document: "{name} certificate (PDF)",
-      // TODO: translate
-      inspection: "How we inspect",
-      // TODO: translate
-      seeAll: "Our quality system",
+      title: "质量",
+      intro: "我们持有的证书，以及每个零件出货前如何检验。",
+      certificates: "证书",
+      number: "证书编号",
+      issuer: "颁发机构",
+      validUntil: "有效期至",
+      document: "{name} 证书（PDF）",
+      inspection: "我们如何检验",
+      seeAll: "我们的质量体系",
     },
     customers: {
-      // TODO: translate
-      title: "Who we make parts for",
+      title: "我们为哪些客户制造零件",
       intro: "",
       seeAll: "全部客户",
       otherGroup: "以及",
     },
     works: {
-      // TODO: translate
-      title: "Projects",
+      title: "项目",
       intro: "几个近期的案例：客户的需求、我们做了什么，以及最终效果。",
-      // TODO: translate
-      seeAll: "All projects",
-      // TODO: translate
-      readStory: "Read the project",
-      // TODO: translate
-      productTitle: "Projects with this part",
+      seeAll: "全部项目",
+      readStory: "阅读项目详情",
+      productTitle: "使用此零件的项目",
       play: "播放视频",
     },
     stats: {
       title: "数据一览",
     },
     strengths: {
-      // TODO: translate
-      title: "Why buyers choose us",
+      title: "采购为何选择我们",
       intro: "",
     },
     equipment: {
-      // TODO: translate
-      title: "Machines on the floor",
+      title: "车间里的机床",
       intro: "",
     },
     process: {
-      // TODO: translate
-      title: "From drawing to delivery",
+      title: "从图纸到交货",
       intro: "",
     },
     testimonials: {
       title: "客户评价",
     },
     credentials: {
-      // TODO: translate
-      title: "Why buyers trust us",
+      title: "采购为何信任我们",
       reviewCount: "{count} 条评价",
       platformLink: "{platform} 上的评价",
       experience: "从业经验",
@@ -196,30 +145,20 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "邮箱",
-      // TODO: translate
-      whatsappMessage: `Hi ${name}, I’d like a quote on a part.`,
+      whatsappMessage: `您好，${name}，我想咨询一个零件的报价。`,
     },
     cta: {
       rfq: {
-        // TODO: translate
-        title: "Send us the drawing.",
-        // TODO: translate
+        title: "把图纸发给我们。",
         intro:
-          "A drawing or a model, the material and the quantity are enough. An engineer reads every request and quotes within two business days.",
+          "提供图纸或模型、材料和数量即可。每份需求都由工程师亲自阅读，并在两个工作日内报价。",
       },
       twoView: {
-        // TODO: translate
-        title: "Start a project",
-        // TODO: translate
-        quoteTitle: "Request a quote",
-        // TODO: translate
-        quoteBody:
-          "Send a link to your drawings, the material and the quantity. We quote within two business days.",
-        // TODO: translate
-        callTitle: "Talk to an engineer",
-        // TODO: translate
-        callBody:
-          "For a question about a design, a tolerance or a rush order, call us.",
+        title: "开始项目",
+        quoteTitle: "申请报价",
+        quoteBody: "请提供图纸链接、材料和数量。我们会在两个工作日内报价。",
+        callTitle: "与工程师聊聊",
+        callBody: "如对设计、公差或加急订单有疑问，请来电。",
       },
     },
     faq: {
@@ -227,15 +166,12 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       all: "全部问题",
     },
     enquiry: {
-      // TODO: translate
-      title: "Request a quote",
-      // TODO: translate
+      title: "申请报价",
       intro:
-        "The drawing, the material and the quantity are enough to start. An engineer reads every request and replies within two business days.",
+        "提供图纸、材料和数量即可开始。每份需求都由工程师亲自阅读，并在两个工作日内回复。",
     },
     contact: {
-      // TODO: translate
-      addressTitle: "Plant",
+      addressTitle: "厂房",
       phoneTitle: "电话",
       faxTitle: "传真",
       emailTitle: "邮箱",
@@ -243,8 +179,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       mapTitle: `前往 ${name} 的地图`,
     },
     footer: {
-      // TODO: translate
-      drawnBy: "Drawn by",
+      drawnBy: "绘制",
       company: "公司",
       pages: "页面",
       social: "其他平台",
@@ -255,26 +190,17 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       company: "公司名称",
       email: "邮箱",
       phone: "电话",
-      // TODO: translate
-      product: "Part",
+      product: "零件",
       quantity: "数量",
-      // TODO: translate
-      material: "Material",
-      // TODO: translate
-      drawingsUrl: "Link to your drawings",
-      // TODO: translate
+      material: "材料",
+      drawingsUrl: "图纸链接",
       drawingsHint:
-        "A shared folder or a file transfer link to your drawings or models (PDF, STEP, DXF).",
-      // TODO: translate
-      message: "Tell us about the part",
-      // TODO: translate
-      submit: "Send request",
-      // TODO: translate
-      reply:
-        "We reply within two business days. Your details and drawings are only used to quote.",
+        "您的图纸或模型（PDF、STEP、DXF）的共享文件夹或文件传输链接。",
+      message: "请介绍一下这个零件",
+      submit: "提交需求",
+      reply: "我们会在两个工作日内回复。您的资料和图纸仅用于报价。",
       notification: {
-        // TODO: translate
-        subject: `New quote request from the ${name} website`,
+        subject: `${name} 网站的新报价需求`,
         from: `${name} 网站`,
       },
     },

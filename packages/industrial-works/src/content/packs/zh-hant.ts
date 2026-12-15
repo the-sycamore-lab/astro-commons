@@ -11,20 +11,15 @@ export async function zhHant(locale: string): Promise<LocalePack> {
   return {
     nav: {
       links: {
-        // TODO: translate
-        capabilities: "Capabilities",
-        // TODO: translate
-        products: "Parts",
-        // TODO: translate
-        quality: "Quality",
+        capabilities: "加工能力",
+        products: "零件",
+        quality: "品質",
         customers: "客戶",
-        // TODO: translate
-        works: "Projects",
+        works: "專案",
         about: "關於我們",
         faq: "常見問題",
         contact: "聯絡我們",
-        // TODO: translate
-        enquiry: "Request a quote",
+        enquiry: "申請報價",
         home: "首頁",
       },
       main: "主選單",
@@ -35,147 +30,101 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     skipToContent: "跳到主要內容",
     menu: "選單",
     logoHome: `${name} 首頁`,
-    // TODO: translate
-    enquire: "Request a quote",
+    enquire: "申請報價",
     callPhone: "撥打 {phone}",
-    // TODO: translate
-    drawingNumber: "Drawing {number}",
+    drawingNumber: "圖號 {number}",
     switchToDark: "切換為深色模式",
     switchToLight: "切換為淺色模式",
     photoPlaceholder: "照片：",
     stars: "{score} 顆星（滿分 5 顆）",
     hero: {
-      // TODO: translate
-      title: "Parts made to your drawing.",
-      // TODO: translate
+      title: "依您的圖面製造的零件。",
       intro: city
-        ? `${name} machines and fabricates parts to print in ${city}, from the first article to the production run. Send the drawing and the quantity, and we quote.`
-        : `${name} machines and fabricates parts to print, from the first article to the production run. Send the drawing and the quantity, and we quote.`,
+        ? `${name} 在 ${city} 依圖面進行零件的機械加工與製造，從首件到量產。請提供圖面與數量，我們為您報價。`
+        : `${name} 依圖面進行零件的機械加工與製造，從首件到量產。請提供圖面與數量，我們為您報價。`,
       spec: {
         founded: "創立於",
-        // TODO: translate
-        location: "Plant",
-        // TODO: translate
-        certified: "Certified",
-        // TODO: translate
-        hours: "Open",
+        location: "廠房",
+        certified: "認證",
+        hours: "營業時間",
       },
     },
     products: {
-      // TODO: translate
-      title: "Parts we make",
-      // TODO: translate
-      intro:
-        "Examples from each part family. Yours will be made to your own drawing.",
-      // TODO: translate
-      seeAll: "All parts",
-      // TODO: translate
-      count: "{count} example parts",
-      // TODO: translate
-      countOne: "1 example part",
+      title: "我們製造的零件",
+      intro: "各類零件的範例。您的零件將依您自己的圖面製造。",
+      seeAll: "全部零件",
+      count: "{count} 款範例零件",
+      countOne: "1 款範例零件",
       featured: {
-        // TODO: translate
-        title: "Recent parts",
-        // TODO: translate
-        intro: "A few of the parts that run on our floor every month.",
+        title: "近期零件",
+        intro: "每個月在我們廠房內生產的部分零件。",
       },
       detail: {
-        // TODO: translate
-        sku: "Part number",
-        // TODO: translate
-        highlights: "What it takes",
+        sku: "零件編號",
+        highlights: "製作重點",
         specs: "規格",
         minimumOrder: "最低訂購量",
         leadTime: "交期",
         downloads: "下載",
-        // TODO: translate
-        related: "Related parts",
-        // TODO: translate
-        enquire: "Request a quote for this part",
+        related: "相關零件",
+        enquire: "為此零件申請報價",
         showImage: "顯示第 {number} 張照片",
       },
     },
     capabilities: {
-      // TODO: translate
-      title: "What we can make",
-      // TODO: translate
-      intro:
-        "The processes, materials and tolerances we work to, under one roof.",
-      // TODO: translate
-      seeAll: "All capabilities",
-      // TODO: translate
-      processes: "Processes",
-      // TODO: translate
-      materials: "Materials",
-      // TODO: translate
-      tolerance: "Tolerance",
-      // TODO: translate
-      capacity: "Capacity",
+      title: "我們能製造什麼",
+      intro: "我們在同一個廠房內所能提供的製程、材料與公差。",
+      seeAll: "全部加工能力",
+      processes: "製程",
+      materials: "材料",
+      tolerance: "公差",
+      capacity: "產能",
     },
     quality: {
-      // TODO: translate
-      title: "Quality",
-      // TODO: translate
-      intro:
-        "The certificates we hold and how every part is checked before it ships.",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      number: "Certificate no.",
-      // TODO: translate
-      issuer: "Issued by",
-      // TODO: translate
-      validUntil: "Valid until",
-      // TODO: translate
-      document: "{name} certificate (PDF)",
-      // TODO: translate
-      inspection: "How we inspect",
-      // TODO: translate
-      seeAll: "Our quality system",
+      title: "品質",
+      intro: "我們持有的證書，以及每個零件出貨前如何檢驗。",
+      certificates: "證書",
+      number: "證書編號",
+      issuer: "核發單位",
+      validUntil: "有效期限",
+      document: "{name} 證書（PDF）",
+      inspection: "我們如何檢驗",
+      seeAll: "我們的品質系統",
     },
     customers: {
-      // TODO: translate
-      title: "Who we make parts for",
+      title: "我們為哪些客戶製造零件",
       intro: "",
       seeAll: "全部客戶",
       otherGroup: "還有",
     },
     works: {
-      // TODO: translate
-      title: "Projects",
+      title: "專案",
       intro: "幾件近期的案子：客戶的需求、我們的做法，以及最後的成果。",
-      // TODO: translate
-      seeAll: "All projects",
-      // TODO: translate
-      readStory: "Read the project",
-      // TODO: translate
-      productTitle: "Projects with this part",
+      seeAll: "全部專案",
+      readStory: "閱讀專案內容",
+      productTitle: "使用此零件的專案",
       play: "播放影片",
     },
     stats: {
       title: "數字說話",
     },
     strengths: {
-      // TODO: translate
-      title: "Why buyers choose us",
+      title: "採購為何選擇我們",
       intro: "",
     },
     equipment: {
-      // TODO: translate
-      title: "Machines on the floor",
+      title: "廠內機台",
       intro: "",
     },
     process: {
-      // TODO: translate
-      title: "From drawing to delivery",
+      title: "從圖面到交貨",
       intro: "",
     },
     testimonials: {
       title: "客戶的評語",
     },
     credentials: {
-      // TODO: translate
-      title: "Why buyers trust us",
+      title: "採購為何信任我們",
       reviewCount: "{count} 則評價",
       platformLink: "{platform} 上的評價",
       experience: "經驗",
@@ -196,30 +145,20 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "電子郵件",
-      // TODO: translate
-      whatsappMessage: `Hi ${name}, I’d like a quote on a part.`,
+      whatsappMessage: `您好，${name}，我想詢問一個零件的報價。`,
     },
     cta: {
       rfq: {
-        // TODO: translate
-        title: "Send us the drawing.",
-        // TODO: translate
+        title: "把圖面寄給我們。",
         intro:
-          "A drawing or a model, the material and the quantity are enough. An engineer reads every request and quotes within two business days.",
+          "提供圖面或模型、材料與數量即可。每份需求都由工程師親自閱讀，並於兩個工作天內報價。",
       },
       twoView: {
-        // TODO: translate
-        title: "Start a project",
-        // TODO: translate
-        quoteTitle: "Request a quote",
-        // TODO: translate
-        quoteBody:
-          "Send a link to your drawings, the material and the quantity. We quote within two business days.",
-        // TODO: translate
-        callTitle: "Talk to an engineer",
-        // TODO: translate
-        callBody:
-          "For a question about a design, a tolerance or a rush order, call us.",
+        title: "開始專案",
+        quoteTitle: "申請報價",
+        quoteBody: "請提供圖面連結、材料與數量。我們會在兩個工作天內報價。",
+        callTitle: "與工程師談談",
+        callBody: "若對設計、公差或急單有疑問，請來電。",
       },
     },
     faq: {
@@ -227,15 +166,12 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       all: "全部問題",
     },
     enquiry: {
-      // TODO: translate
-      title: "Request a quote",
-      // TODO: translate
+      title: "申請報價",
       intro:
-        "The drawing, the material and the quantity are enough to start. An engineer reads every request and replies within two business days.",
+        "提供圖面、材料與數量即可開始。每份需求都由工程師親自閱讀，並於兩個工作天內回覆。",
     },
     contact: {
-      // TODO: translate
-      addressTitle: "Plant",
+      addressTitle: "廠房",
       phoneTitle: "電話",
       faxTitle: "傳真",
       emailTitle: "電子郵件",
@@ -243,8 +179,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       mapTitle: `前往 ${name} 的地圖`,
     },
     footer: {
-      // TODO: translate
-      drawnBy: "Drawn by",
+      drawnBy: "繪製",
       company: "公司",
       pages: "頁面",
       social: "其他平台",
@@ -255,26 +190,17 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       company: "公司名稱",
       email: "電子郵件",
       phone: "電話",
-      // TODO: translate
-      product: "Part",
+      product: "零件",
       quantity: "數量",
-      // TODO: translate
-      material: "Material",
-      // TODO: translate
-      drawingsUrl: "Link to your drawings",
-      // TODO: translate
+      material: "材料",
+      drawingsUrl: "圖面連結",
       drawingsHint:
-        "A shared folder or a file transfer link to your drawings or models (PDF, STEP, DXF).",
-      // TODO: translate
-      message: "Tell us about the part",
-      // TODO: translate
-      submit: "Send request",
-      // TODO: translate
-      reply:
-        "We reply within two business days. Your details and drawings are only used to quote.",
+        "您的圖面或模型（PDF、STEP、DXF）的共用資料夾或檔案傳輸連結。",
+      message: "請告訴我們這個零件的狀況",
+      submit: "送出需求",
+      reply: "我們會在兩個工作天內回覆。您的資料與圖面僅用於報價。",
       notification: {
-        // TODO: translate
-        subject: `New quote request from the ${name} website`,
+        subject: `${name} 網站的新報價需求`,
         from: `${name} 網站`,
       },
     },

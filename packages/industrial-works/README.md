@@ -17,7 +17,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **About the plant.** Strengths, equipment (on the home page and `/capabilities`), how a part goes from drawing to delivery (numbered steps) and export markets, all in `company.yaml`.
 - **Requests for quote.** A form (name, company, email, phone, part, quantity, material, a link to the drawings, message) emailed through [Web3Forms](https://web3forms.com) on its own `/enquiry` page. The drawings are a link to a shared folder or a transfer, not an upload. `?product=<title>` in the page's URL fills in the part, so every quote button can name what it is for.
 - **SEO.** Static HTML, canonical and Open Graph tags (with a share picture once `image` is set in `company.yaml` or passed by a page) and a sitemap. Structured data: `LocalBusiness` with address, hours, phone and fax (or `Organization` without an address and hours), `WebSite` on the home page, `BreadcrumbList` under each breadcrumb, `ItemList` on part-family pages, `Product` on part pages, `FAQPage` beside the FAQs, and `VideoObject` for a project's video when it has a `poster` and the project has a `date`. `seo: { index: false }` in the integration's options keeps the site out of search results: `noindex` on every page.
-- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. The wording packs for `es`, `zh-hant`, `zh-hans` and `pa` keep the shared keys translated; the keys this theme adds or rewords are English, marked `// TODO: translate`, until they are translated.
+- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. The wording packs for `es`, `zh-hant`, `zh-hans` and `pa` are fully translated.
 
 ## Install
 

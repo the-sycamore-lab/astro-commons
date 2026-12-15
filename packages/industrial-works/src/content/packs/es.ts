@@ -11,20 +11,15 @@ export async function es(locale: string): Promise<LocalePack> {
   return {
     nav: {
       links: {
-        // TODO: translate
-        capabilities: "Capabilities",
-        // TODO: translate
-        products: "Parts",
-        // TODO: translate
-        quality: "Quality",
+        capabilities: "Capacidades",
+        products: "Piezas",
+        quality: "Calidad",
         customers: "Clientes",
-        // TODO: translate
-        works: "Projects",
+        works: "Proyectos",
         about: "Nosotros",
         faq: "Preguntas",
         contact: "Contacto",
-        // TODO: translate
-        enquiry: "Request a quote",
+        enquiry: "Solicitar cotización",
         home: "Inicio",
       },
       main: "Principal",
@@ -35,152 +30,109 @@ export async function es(locale: string): Promise<LocalePack> {
     skipToContent: "Saltar al contenido",
     menu: "Menú",
     logoHome: `Inicio de ${name}`,
-    // TODO: translate
-    enquire: "Request a quote",
+    enquire: "Solicitar cotización",
     callPhone: "Llamar al {phone}",
-    // TODO: translate
-    drawingNumber: "Drawing {number}",
+    drawingNumber: "Plano {number}",
     switchToDark: "Cambiar al modo oscuro",
     switchToLight: "Cambiar al modo claro",
     photoPlaceholder: "Foto:",
     stars: "{score} de 5 estrellas",
     hero: {
-      // TODO: translate
-      title: "Parts made to your drawing.",
-      // TODO: translate
+      title: "Piezas fabricadas según tu plano.",
       intro: city
-        ? `${name} machines and fabricates parts to print in ${city}, from the first article to the production run. Send the drawing and the quantity, and we quote.`
-        : `${name} machines and fabricates parts to print, from the first article to the production run. Send the drawing and the quantity, and we quote.`,
+        ? `${name} maquina y fabrica piezas según plano en ${city}, desde el primer artículo hasta la serie de producción. Envíanos el plano y la cantidad, y te cotizamos.`
+        : `${name} maquina y fabrica piezas según plano, desde el primer artículo hasta la serie de producción. Envíanos el plano y la cantidad, y te cotizamos.`,
       spec: {
         founded: "Fundada en",
-        // TODO: translate
-        location: "Plant",
-        // TODO: translate
-        certified: "Certified",
-        // TODO: translate
-        hours: "Open",
+        location: "Planta",
+        certified: "Certificada",
+        hours: "Horario",
       },
     },
     products: {
-      // TODO: translate
-      title: "Parts we make",
-      // TODO: translate
+      title: "Piezas que fabricamos",
       intro:
-        "Examples from each part family. Yours will be made to your own drawing.",
-      // TODO: translate
-      seeAll: "All parts",
-      // TODO: translate
-      count: "{count} example parts",
-      // TODO: translate
-      countOne: "1 example part",
+        "Ejemplos de cada familia de piezas. La tuya se fabricará según tu propio plano.",
+      seeAll: "Todas las piezas",
+      count: "{count} piezas de ejemplo",
+      countOne: "1 pieza de ejemplo",
       featured: {
-        // TODO: translate
-        title: "Recent parts",
-        // TODO: translate
-        intro: "A few of the parts that run on our floor every month.",
+        title: "Piezas recientes",
+        intro: "Algunas de las piezas que pasan por nuestra planta cada mes.",
       },
       detail: {
-        // TODO: translate
-        sku: "Part number",
-        // TODO: translate
-        highlights: "What it takes",
+        sku: "Número de pieza",
+        highlights: "Lo que se necesita",
         specs: "Especificaciones",
         minimumOrder: "Pedido mínimo",
         leadTime: "Plazo de entrega",
         downloads: "Descargas",
-        // TODO: translate
-        related: "Related parts",
-        // TODO: translate
-        enquire: "Request a quote for this part",
+        related: "Piezas relacionadas",
+        enquire: "Solicitar cotización de esta pieza",
         showImage: "Ver la foto {number}",
       },
     },
     capabilities: {
-      // TODO: translate
-      title: "What we can make",
-      // TODO: translate
+      title: "Lo que podemos fabricar",
       intro:
-        "The processes, materials and tolerances we work to, under one roof.",
-      // TODO: translate
-      seeAll: "All capabilities",
-      // TODO: translate
-      processes: "Processes",
-      // TODO: translate
-      materials: "Materials",
-      // TODO: translate
-      tolerance: "Tolerance",
-      // TODO: translate
-      capacity: "Capacity",
+        "Los procesos, materiales y tolerancias con los que trabajamos, bajo un mismo techo.",
+      seeAll: "Todas las capacidades",
+      processes: "Procesos",
+      materials: "Materiales",
+      tolerance: "Tolerancia",
+      capacity: "Capacidad",
     },
     quality: {
-      // TODO: translate
-      title: "Quality",
-      // TODO: translate
+      title: "Calidad",
       intro:
-        "The certificates we hold and how every part is checked before it ships.",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      number: "Certificate no.",
-      // TODO: translate
-      issuer: "Issued by",
-      // TODO: translate
-      validUntil: "Valid until",
-      // TODO: translate
-      document: "{name} certificate (PDF)",
-      // TODO: translate
-      inspection: "How we inspect",
-      // TODO: translate
-      seeAll: "Our quality system",
+        "Los certificados que tenemos y cómo se revisa cada pieza antes de enviarse.",
+      certificates: "Certificados",
+      number: "N.º de certificado",
+      issuer: "Emitido por",
+      validUntil: "Válido hasta",
+      document: "Certificado {name} (PDF)",
+      inspection: "Cómo inspeccionamos",
+      seeAll: "Nuestro sistema de calidad",
     },
     customers: {
-      // TODO: translate
-      title: "Who we make parts for",
+      title: "Para quién fabricamos piezas",
       intro: "",
       seeAll: "Todos los clientes",
       otherGroup: "Y también",
     },
     works: {
-      // TODO: translate
-      title: "Projects",
+      title: "Proyectos",
       intro:
         "Algunos trabajos recientes: lo que necesitaba el cliente, lo que hicimos y cómo resultó.",
-      // TODO: translate
-      seeAll: "All projects",
-      // TODO: translate
-      readStory: "Read the project",
-      // TODO: translate
-      productTitle: "Projects with this part",
+      seeAll: "Todos los proyectos",
+      readStory: "Leer el proyecto",
+      productTitle: "Proyectos con esta pieza",
       play: "Reproducir video",
     },
     stats: {
       title: "En cifras",
     },
     strengths: {
-      // TODO: translate
-      title: "Why buyers choose us",
+      title: "Por qué nos eligen los compradores",
       intro: "",
     },
     equipment: {
-      // TODO: translate
-      title: "Machines on the floor",
+      title: "Máquinas en planta",
       intro: "",
     },
     process: {
-      // TODO: translate
-      title: "From drawing to delivery",
+      title: "Del plano a la entrega",
       intro: "",
     },
     testimonials: {
       title: "Lo que dicen nuestros clientes",
     },
     credentials: {
-      // TODO: translate
-      title: "Why buyers trust us",
+      title: "Por qué confían en nosotros los compradores",
       reviewCount: "{count} reseñas",
       platformLink: "Reseñas en {platform}",
       experience: "Experiencia",
-      years: "{years} años en el oficio",
+      years: "{years} años en el negocio",
       certifications: "Certificaciones",
       affiliations: "Miembro de",
       insurance: "Seguro",
@@ -197,30 +149,22 @@ export async function es(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "Correo",
-      // TODO: translate
-      whatsappMessage: `Hi ${name}, I’d like a quote on a part.`,
+      whatsappMessage: `Hola ${name}, quisiera una cotización de una pieza.`,
     },
     cta: {
       rfq: {
-        // TODO: translate
-        title: "Send us the drawing.",
-        // TODO: translate
+        title: "Envíanos el plano.",
         intro:
-          "A drawing or a model, the material and the quantity are enough. An engineer reads every request and quotes within two business days.",
+          "Basta con un plano o un modelo, el material y la cantidad. Un ingeniero lee cada solicitud y cotiza en un plazo de dos días hábiles.",
       },
       twoView: {
-        // TODO: translate
-        title: "Start a project",
-        // TODO: translate
-        quoteTitle: "Request a quote",
-        // TODO: translate
+        title: "Inicia un proyecto",
+        quoteTitle: "Solicitar cotización",
         quoteBody:
-          "Send a link to your drawings, the material and the quantity. We quote within two business days.",
-        // TODO: translate
-        callTitle: "Talk to an engineer",
-        // TODO: translate
+          "Envíanos un enlace a tus planos, el material y la cantidad. Cotizamos en un plazo de dos días hábiles.",
+        callTitle: "Habla con un ingeniero",
         callBody:
-          "For a question about a design, a tolerance or a rush order, call us.",
+          "Si tienes una duda sobre un diseño, una tolerancia o un pedido urgente, llámanos.",
       },
     },
     faq: {
@@ -228,15 +172,12 @@ export async function es(locale: string): Promise<LocalePack> {
       all: "Todas las preguntas",
     },
     enquiry: {
-      // TODO: translate
-      title: "Request a quote",
-      // TODO: translate
+      title: "Solicitar cotización",
       intro:
-        "The drawing, the material and the quantity are enough to start. An engineer reads every request and replies within two business days.",
+        "Basta con el plano, el material y la cantidad para empezar. Un ingeniero lee cada solicitud y responde en un plazo de dos días hábiles.",
     },
     contact: {
-      // TODO: translate
-      addressTitle: "Plant",
+      addressTitle: "Planta",
       phoneTitle: "Teléfono",
       faxTitle: "Fax",
       emailTitle: "Correo",
@@ -244,8 +185,7 @@ export async function es(locale: string): Promise<LocalePack> {
       mapTitle: `Mapa para llegar a ${name}`,
     },
     footer: {
-      // TODO: translate
-      drawnBy: "Drawn by",
+      drawnBy: "Dibujado por",
       company: "Empresa",
       pages: "Páginas",
       social: "En otros sitios",
@@ -256,26 +196,18 @@ export async function es(locale: string): Promise<LocalePack> {
       company: "Empresa",
       email: "Correo",
       phone: "Teléfono",
-      // TODO: translate
-      product: "Part",
+      product: "Pieza",
       quantity: "Cantidad",
-      // TODO: translate
       material: "Material",
-      // TODO: translate
-      drawingsUrl: "Link to your drawings",
-      // TODO: translate
+      drawingsUrl: "Enlace a tus planos",
       drawingsHint:
-        "A shared folder or a file transfer link to your drawings or models (PDF, STEP, DXF).",
-      // TODO: translate
-      message: "Tell us about the part",
-      // TODO: translate
-      submit: "Send request",
-      // TODO: translate
+        "Una carpeta compartida o un enlace de transferencia de archivos con tus planos o modelos (PDF, STEP, DXF).",
+      message: "Cuéntanos sobre la pieza",
+      submit: "Enviar solicitud",
       reply:
-        "We reply within two business days. Your details and drawings are only used to quote.",
+        "Respondemos en un plazo de dos días hábiles. Tus datos y planos solo se usan para cotizar.",
       notification: {
-        // TODO: translate
-        subject: `New quote request from the ${name} website`,
+        subject: `Nueva solicitud de cotización desde el sitio web de ${name}`,
         from: `Sitio web de ${name}`,
       },
     },

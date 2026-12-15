@@ -10,20 +10,15 @@ export async function pa(locale: string): Promise<LocalePack> {
   return {
     nav: {
       links: {
-        // TODO: translate
-        capabilities: "Capabilities",
-        // TODO: translate
-        products: "Parts",
-        // TODO: translate
-        quality: "Quality",
+        capabilities: "ਸਮਰੱਥਾਵਾਂ",
+        products: "ਪੁਰਜ਼ੇ",
+        quality: "ਗੁਣਵੱਤਾ",
         customers: "ਗਾਹਕ",
-        // TODO: translate
-        works: "Projects",
+        works: "ਪ੍ਰੋਜੈਕਟ",
         about: "ਸਾਡੇ ਬਾਰੇ",
         faq: "ਸਵਾਲ",
         contact: "ਸੰਪਰਕ",
-        // TODO: translate
-        enquiry: "Request a quote",
+        enquiry: "ਕੀਮਤ ਮੰਗੋ",
         home: "ਮੁੱਖ ਪੰਨਾ",
       },
       main: "ਮੁੱਖ",
@@ -34,148 +29,104 @@ export async function pa(locale: string): Promise<LocalePack> {
     skipToContent: "ਸਮੱਗਰੀ ’ਤੇ ਜਾਓ",
     menu: "ਮੀਨੂ",
     logoHome: `${name} ਮੁੱਖ ਪੰਨਾ`,
-    // TODO: translate
-    enquire: "Request a quote",
+    enquire: "ਕੀਮਤ ਮੰਗੋ",
     callPhone: "{phone} ’ਤੇ ਕਾਲ ਕਰੋ",
-    // TODO: translate
-    drawingNumber: "Drawing {number}",
+    drawingNumber: "ਡਰਾਇੰਗ {number}",
     switchToDark: "ਗੂੜ੍ਹੇ ਮੋਡ ਵਿੱਚ ਬਦਲੋ",
     switchToLight: "ਹਲਕੇ ਮੋਡ ਵਿੱਚ ਬਦਲੋ",
     photoPlaceholder: "ਫੋਟੋ:",
     stars: "5 ਵਿੱਚੋਂ {score} ਤਾਰੇ",
     hero: {
-      // TODO: translate
-      title: "Parts made to your drawing.",
-      // TODO: translate
+      title: "ਤੁਹਾਡੀ ਡਰਾਇੰਗ ਮੁਤਾਬਕ ਬਣੇ ਪੁਰਜ਼ੇ।",
       intro: city
-        ? `${name} machines and fabricates parts to print in ${city}, from the first article to the production run. Send the drawing and the quantity, and we quote.`
-        : `${name} machines and fabricates parts to print, from the first article to the production run. Send the drawing and the quantity, and we quote.`,
+        ? `${name} ${city} ਵਿੱਚ ਡਰਾਇੰਗ ਮੁਤਾਬਕ ਪੁਰਜ਼ਿਆਂ ਦੀ ਮਸ਼ੀਨਿੰਗ ਅਤੇ ਨਿਰਮਾਣ ਕਰਦੀ ਹੈ, ਪਹਿਲੇ ਪੁਰਜ਼ੇ ਤੋਂ ਲੈ ਕੇ ਪੂਰੇ ਉਤਪਾਦਨ ਤੱਕ। ਸਾਨੂੰ ਡਰਾਇੰਗ ਅਤੇ ਮਾਤਰਾ ਭੇਜੋ, ਅਸੀਂ ਕੀਮਤ ਦੱਸਾਂਗੇ।`
+        : `${name} ਡਰਾਇੰਗ ਮੁਤਾਬਕ ਪੁਰਜ਼ਿਆਂ ਦੀ ਮਸ਼ੀਨਿੰਗ ਅਤੇ ਨਿਰਮਾਣ ਕਰਦੀ ਹੈ, ਪਹਿਲੇ ਪੁਰਜ਼ੇ ਤੋਂ ਲੈ ਕੇ ਪੂਰੇ ਉਤਪਾਦਨ ਤੱਕ। ਸਾਨੂੰ ਡਰਾਇੰਗ ਅਤੇ ਮਾਤਰਾ ਭੇਜੋ, ਅਸੀਂ ਕੀਮਤ ਦੱਸਾਂਗੇ।`,
       spec: {
         founded: "ਸਥਾਪਨਾ",
-        // TODO: translate
-        location: "Plant",
-        // TODO: translate
-        certified: "Certified",
-        // TODO: translate
-        hours: "Open",
+        location: "ਕਾਰਖ਼ਾਨਾ",
+        certified: "ਪ੍ਰਮਾਣਿਤ",
+        hours: "ਸਮਾਂ",
       },
     },
     products: {
-      // TODO: translate
-      title: "Parts we make",
-      // TODO: translate
+      title: "ਅਸੀਂ ਬਣਾਉਂਦੇ ਪੁਰਜ਼ੇ",
       intro:
-        "Examples from each part family. Yours will be made to your own drawing.",
-      // TODO: translate
-      seeAll: "All parts",
-      // TODO: translate
-      count: "{count} example parts",
-      // TODO: translate
-      countOne: "1 example part",
+        "ਹਰ ਕਿਸਮ ਦੇ ਪੁਰਜ਼ਿਆਂ ਦੀਆਂ ਮਿਸਾਲਾਂ। ਤੁਹਾਡਾ ਪੁਰਜ਼ਾ ਤੁਹਾਡੀ ਆਪਣੀ ਡਰਾਇੰਗ ਮੁਤਾਬਕ ਬਣੇਗਾ।",
+      seeAll: "ਸਾਰੇ ਪੁਰਜ਼ੇ",
+      count: "{count} ਮਿਸਾਲੀ ਪੁਰਜ਼ੇ",
+      countOne: "1 ਮਿਸਾਲੀ ਪੁਰਜ਼ਾ",
       featured: {
-        // TODO: translate
-        title: "Recent parts",
-        // TODO: translate
-        intro: "A few of the parts that run on our floor every month.",
+        title: "ਹਾਲੀਆ ਪੁਰਜ਼ੇ",
+        intro: "ਹਰ ਮਹੀਨੇ ਸਾਡੇ ਕਾਰਖ਼ਾਨੇ ਵਿੱਚ ਬਣਨ ਵਾਲੇ ਕੁਝ ਪੁਰਜ਼ੇ।",
       },
       detail: {
-        // TODO: translate
-        sku: "Part number",
-        // TODO: translate
-        highlights: "What it takes",
+        sku: "ਪੁਰਜ਼ਾ ਨੰਬਰ",
+        highlights: "ਇਸ ਨੂੰ ਬਣਾਉਣ ਲਈ ਕੀ ਲੱਗਦਾ ਹੈ",
         specs: "ਵੇਰਵੇ",
         minimumOrder: "ਘੱਟੋ-ਘੱਟ ਆਰਡਰ",
         leadTime: "ਤਿਆਰੀ ਦਾ ਸਮਾਂ",
         downloads: "ਡਾਊਨਲੋਡ",
-        // TODO: translate
-        related: "Related parts",
-        // TODO: translate
-        enquire: "Request a quote for this part",
+        related: "ਸੰਬੰਧਿਤ ਪੁਰਜ਼ੇ",
+        enquire: "ਇਸ ਪੁਰਜ਼ੇ ਦੀ ਕੀਮਤ ਮੰਗੋ",
         showImage: "ਫੋਟੋ {number} ਦਿਖਾਓ",
       },
     },
     capabilities: {
-      // TODO: translate
-      title: "What we can make",
-      // TODO: translate
-      intro:
-        "The processes, materials and tolerances we work to, under one roof.",
-      // TODO: translate
-      seeAll: "All capabilities",
-      // TODO: translate
-      processes: "Processes",
-      // TODO: translate
-      materials: "Materials",
-      // TODO: translate
-      tolerance: "Tolerance",
-      // TODO: translate
-      capacity: "Capacity",
+      title: "ਅਸੀਂ ਕੀ ਬਣਾ ਸਕਦੇ ਹਾਂ",
+      intro: "ਇੱਕੋ ਛੱਤ ਹੇਠ ਸਾਡੀਆਂ ਪ੍ਰਕਿਰਿਆਵਾਂ, ਸਮੱਗਰੀ ਅਤੇ ਟੌਲਰੈਂਸ।",
+      seeAll: "ਸਾਰੀਆਂ ਸਮਰੱਥਾਵਾਂ",
+      processes: "ਪ੍ਰਕਿਰਿਆਵਾਂ",
+      materials: "ਸਮੱਗਰੀ",
+      tolerance: "ਟੌਲਰੈਂਸ",
+      capacity: "ਆਕਾਰ ਦੀ ਹੱਦ",
     },
     quality: {
-      // TODO: translate
-      title: "Quality",
-      // TODO: translate
+      title: "ਗੁਣਵੱਤਾ",
       intro:
-        "The certificates we hold and how every part is checked before it ships.",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      number: "Certificate no.",
-      // TODO: translate
-      issuer: "Issued by",
-      // TODO: translate
-      validUntil: "Valid until",
-      // TODO: translate
-      document: "{name} certificate (PDF)",
-      // TODO: translate
-      inspection: "How we inspect",
-      // TODO: translate
-      seeAll: "Our quality system",
+        "ਸਾਡੇ ਕੋਲ ਮੌਜੂਦ ਪ੍ਰਮਾਣ ਪੱਤਰ ਅਤੇ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਪੁਰਜ਼ੇ ਦੀ ਜਾਂਚ ਕਿਵੇਂ ਹੁੰਦੀ ਹੈ।",
+      certificates: "ਪ੍ਰਮਾਣ ਪੱਤਰ",
+      number: "ਪ੍ਰਮਾਣ ਪੱਤਰ ਨੰ.",
+      issuer: "ਜਾਰੀ ਕਰਤਾ",
+      validUntil: "ਇਸ ਤੱਕ ਜਾਇਜ਼",
+      document: "{name} ਪ੍ਰਮਾਣ ਪੱਤਰ (PDF)",
+      inspection: "ਅਸੀਂ ਜਾਂਚ ਕਿਵੇਂ ਕਰਦੇ ਹਾਂ",
+      seeAll: "ਸਾਡੀ ਗੁਣਵੱਤਾ ਪ੍ਰਣਾਲੀ",
     },
     customers: {
-      // TODO: translate
-      title: "Who we make parts for",
+      title: "ਅਸੀਂ ਕਿਨ੍ਹਾਂ ਲਈ ਪੁਰਜ਼ੇ ਬਣਾਉਂਦੇ ਹਾਂ",
       intro: "",
       seeAll: "ਸਾਰੇ ਗਾਹਕ",
       otherGroup: "ਅਤੇ ਹੋਰ",
     },
     works: {
-      // TODO: translate
-      title: "Projects",
+      title: "ਪ੍ਰੋਜੈਕਟ",
       intro:
         "ਕੁਝ ਤਾਜ਼ਾ ਕੰਮ: ਗਾਹਕ ਨੂੰ ਕੀ ਚਾਹੀਦਾ ਸੀ, ਅਸੀਂ ਕੀ ਬਣਾਇਆ, ਅਤੇ ਨਤੀਜਾ ਕਿਵੇਂ ਰਿਹਾ।",
-      // TODO: translate
-      seeAll: "All projects",
-      // TODO: translate
-      readStory: "Read the project",
-      // TODO: translate
-      productTitle: "Projects with this part",
+      seeAll: "ਸਾਰੇ ਪ੍ਰੋਜੈਕਟ",
+      readStory: "ਪ੍ਰੋਜੈਕਟ ਪੜ੍ਹੋ",
+      productTitle: "ਇਸ ਪੁਰਜ਼ੇ ਵਾਲੇ ਪ੍ਰੋਜੈਕਟ",
       play: "ਵੀਡੀਓ ਚਲਾਓ",
     },
     stats: {
       title: "ਅੰਕੜਿਆਂ ਵਿੱਚ",
     },
     strengths: {
-      // TODO: translate
-      title: "Why buyers choose us",
+      title: "ਖ਼ਰੀਦਦਾਰ ਸਾਨੂੰ ਕਿਉਂ ਚੁਣਦੇ ਹਨ",
       intro: "",
     },
     equipment: {
-      // TODO: translate
-      title: "Machines on the floor",
+      title: "ਕਾਰਖ਼ਾਨੇ ਦੀਆਂ ਮਸ਼ੀਨਾਂ",
       intro: "",
     },
     process: {
-      // TODO: translate
-      title: "From drawing to delivery",
+      title: "ਡਰਾਇੰਗ ਤੋਂ ਸਪੁਰਦਗੀ ਤੱਕ",
       intro: "",
     },
     testimonials: {
       title: "ਸਾਡੇ ਗਾਹਕਾਂ ਵੱਲੋਂ",
     },
     credentials: {
-      // TODO: translate
-      title: "Why buyers trust us",
+      title: "ਖ਼ਰੀਦਦਾਰ ਸਾਡੇ ’ਤੇ ਭਰੋਸਾ ਕਿਉਂ ਕਰਦੇ ਹਨ",
       reviewCount: "{count} ਸਮੀਖਿਆਵਾਂ",
       platformLink: "{platform} ’ਤੇ ਸਮੀਖਿਆਵਾਂ",
       experience: "ਤਜਰਬਾ",
@@ -196,30 +147,22 @@ export async function pa(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "ਈਮੇਲ",
-      // TODO: translate
-      whatsappMessage: `Hi ${name}, I’d like a quote on a part.`,
+      whatsappMessage: `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}, ਮੈਨੂੰ ਇੱਕ ਪੁਰਜ਼ੇ ਦੀ ਕੀਮਤ ਚਾਹੀਦੀ ਹੈ।`,
     },
     cta: {
       rfq: {
-        // TODO: translate
-        title: "Send us the drawing.",
-        // TODO: translate
+        title: "ਸਾਨੂੰ ਡਰਾਇੰਗ ਭੇਜੋ।",
         intro:
-          "A drawing or a model, the material and the quantity are enough. An engineer reads every request and quotes within two business days.",
+          "ਡਰਾਇੰਗ ਜਾਂ ਮਾਡਲ, ਸਮੱਗਰੀ ਅਤੇ ਮਾਤਰਾ ਕਾਫ਼ੀ ਹਨ। ਹਰ ਬੇਨਤੀ ਇੱਕ ਇੰਜੀਨੀਅਰ ਪੜ੍ਹਦਾ ਹੈ ਅਤੇ ਦੋ ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਵਿੱਚ ਕੀਮਤ ਦੱਸਦਾ ਹੈ।",
       },
       twoView: {
-        // TODO: translate
-        title: "Start a project",
-        // TODO: translate
-        quoteTitle: "Request a quote",
-        // TODO: translate
+        title: "ਪ੍ਰੋਜੈਕਟ ਸ਼ੁਰੂ ਕਰੋ",
+        quoteTitle: "ਕੀਮਤ ਮੰਗੋ",
         quoteBody:
-          "Send a link to your drawings, the material and the quantity. We quote within two business days.",
-        // TODO: translate
-        callTitle: "Talk to an engineer",
-        // TODO: translate
+          "ਆਪਣੀਆਂ ਡਰਾਇੰਗਾਂ ਦਾ ਲਿੰਕ, ਸਮੱਗਰੀ ਅਤੇ ਮਾਤਰਾ ਭੇਜੋ। ਅਸੀਂ ਦੋ ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਵਿੱਚ ਕੀਮਤ ਦੱਸਦੇ ਹਾਂ।",
+        callTitle: "ਇੰਜੀਨੀਅਰ ਨਾਲ ਗੱਲ ਕਰੋ",
         callBody:
-          "For a question about a design, a tolerance or a rush order, call us.",
+          "ਡਿਜ਼ਾਈਨ, ਟੌਲਰੈਂਸ ਜਾਂ ਜ਼ਰੂਰੀ ਆਰਡਰ ਬਾਰੇ ਸਵਾਲ ਹੋਵੇ ਤਾਂ ਸਾਨੂੰ ਕਾਲ ਕਰੋ।",
       },
     },
     faq: {
@@ -227,15 +170,12 @@ export async function pa(locale: string): Promise<LocalePack> {
       all: "ਸਾਰੇ ਸਵਾਲ",
     },
     enquiry: {
-      // TODO: translate
-      title: "Request a quote",
-      // TODO: translate
+      title: "ਕੀਮਤ ਮੰਗੋ",
       intro:
-        "The drawing, the material and the quantity are enough to start. An engineer reads every request and replies within two business days.",
+        "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਡਰਾਇੰਗ, ਸਮੱਗਰੀ ਅਤੇ ਮਾਤਰਾ ਕਾਫ਼ੀ ਹਨ। ਹਰ ਬੇਨਤੀ ਇੱਕ ਇੰਜੀਨੀਅਰ ਪੜ੍ਹਦਾ ਹੈ ਅਤੇ ਦੋ ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦਾ ਹੈ।",
     },
     contact: {
-      // TODO: translate
-      addressTitle: "Plant",
+      addressTitle: "ਕਾਰਖ਼ਾਨਾ",
       phoneTitle: "ਫ਼ੋਨ",
       faxTitle: "ਫ਼ੈਕਸ",
       emailTitle: "ਈਮੇਲ",
@@ -243,8 +183,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       mapTitle: `${name} ਤੱਕ ਦਾ ਨਕਸ਼ਾ`,
     },
     footer: {
-      // TODO: translate
-      drawnBy: "Drawn by",
+      drawnBy: "ਡਰਾਇੰਗ ਕਰਤਾ",
       company: "ਕੰਪਨੀ",
       pages: "ਪੰਨੇ",
       social: "ਹੋਰ ਥਾਵਾਂ ’ਤੇ",
@@ -255,26 +194,18 @@ export async function pa(locale: string): Promise<LocalePack> {
       company: "ਕੰਪਨੀ",
       email: "ਈਮੇਲ",
       phone: "ਫ਼ੋਨ",
-      // TODO: translate
-      product: "Part",
+      product: "ਪੁਰਜ਼ਾ",
       quantity: "ਮਾਤਰਾ",
-      // TODO: translate
-      material: "Material",
-      // TODO: translate
-      drawingsUrl: "Link to your drawings",
-      // TODO: translate
+      material: "ਸਮੱਗਰੀ",
+      drawingsUrl: "ਤੁਹਾਡੀਆਂ ਡਰਾਇੰਗਾਂ ਦਾ ਲਿੰਕ",
       drawingsHint:
-        "A shared folder or a file transfer link to your drawings or models (PDF, STEP, DXF).",
-      // TODO: translate
-      message: "Tell us about the part",
-      // TODO: translate
-      submit: "Send request",
-      // TODO: translate
+        "ਤੁਹਾਡੀਆਂ ਡਰਾਇੰਗਾਂ ਜਾਂ ਮਾਡਲਾਂ (PDF, STEP, DXF) ਦਾ ਸਾਂਝਾ ਫੋਲਡਰ ਜਾਂ ਫ਼ਾਈਲ ਟ੍ਰਾਂਸਫ਼ਰ ਲਿੰਕ।",
+      message: "ਸਾਨੂੰ ਪੁਰਜ਼ੇ ਬਾਰੇ ਦੱਸੋ",
+      submit: "ਬੇਨਤੀ ਭੇਜੋ",
       reply:
-        "We reply within two business days. Your details and drawings are only used to quote.",
+        "ਅਸੀਂ ਦੋ ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦੇ ਹਾਂ। ਤੁਹਾਡਾ ਵੇਰਵਾ ਅਤੇ ਡਰਾਇੰਗਾਂ ਸਿਰਫ਼ ਕੀਮਤ ਦੱਸਣ ਲਈ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
       notification: {
-        // TODO: translate
-        subject: `New quote request from the ${name} website`,
+        subject: `${name} ਦੀ ਵੈੱਬਸਾਈਟ ਤੋਂ ਕੀਮਤ ਦੀ ਨਵੀਂ ਬੇਨਤੀ`,
         from: `${name} ਵੈੱਬਸਾਈਟ`,
       },
     },
