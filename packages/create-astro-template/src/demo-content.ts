@@ -39,8 +39,10 @@ export async function keepLocales(
 /**
  * Empties what a demo makes up about its company and a client has to earn or write: reviews, the team,
  * specials, past works and the about page's story, and the industrial demos' customers, distributors, plants,
- * capabilities and company facts: figures, certificates, equipment, testing, history, sales contacts and downloads. What every site needs stays as an example to write
- * over: contact details, services and wording, and the ratings, which the demos' reviews pages read.
+ * capabilities and company facts: figures, certificates, equipment, testing,
+ * history, sales contacts and downloads. What every site needs stays as an
+ * example to write over: contact details, services and wording, and the
+ * ratings, which the demos' reviews pages read.
  */
 export async function emptyMadeUpContent(target: string): Promise<void> {
   const contentDir = path.join(target, "src", "content");

@@ -64,7 +64,7 @@ A demo is a complete site for a company that doesn't exist. Most of it is worth 
 
 The pages stay, and the site builds, with a warning from Astro for each empty collection. Only a list is emptied: a key that holds a map, such as the handyman demos' `stats`, stays. The `industrial-group` demo's industries (`industries/*.md`) are kept, like services: they are the structure its pages and products hang on, and the customer logos in `public/customers/` stay for the client to delete. The navigation links to the works page only once there is a work. Most other sections keep their heading over an empty list ("Recent reviews", "Current specials"), and the about page keeps the story's title, so until a collection is filled, take its sections out of the layouts in `src/layouts/`. The generated README says how to remove a page.
 
-`ratings` in `company.yaml` is not emptied, although the demo's scores are made up: the demos' reviews pages read the first rating, and fail to build without one. Replace it with the client's, with the contact details and the address.
+`ratings` in `company.yaml` is not emptied, although the demo's scores are made up: the demos' reviews pages read the first rating, and fail to build without one. Replace it with the client's, with the contact details and the address. `credentials` stays too, including `credentials.certifications`, which the industrial themes' credentials section falls back to when `certificates` is empty: replace it as well.
 
 ## Themes
 

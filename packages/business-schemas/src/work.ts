@@ -53,7 +53,10 @@ export const workSchema = z.object({
   product: z.string().optional(),
   /** Id of the customer the job was for. */
   customer: z.string().optional(),
-  /** The customer's industry, e.g. "Retail". */
+  /**
+   * The customer's industry, e.g. "Retail". A theme with an industries
+   * collection (industrial-group) treats it as that collection's entry id.
+   */
   industry: z.string().optional(),
   media: z.array(workMediaSchema).default([]),
   /** Featured jobs come first. */
