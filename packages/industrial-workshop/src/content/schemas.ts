@@ -139,6 +139,8 @@ export const faqSchema = z.object({
   answer: z.string(),
   /** Also show it in the home page's short FAQ. */
   home: z.boolean().default(false),
+  /** Where it sits in the list: lower numbers first; equal numbers keep the file's order. */
+  order: z.number().default(0),
 });
 
 export type Company = z.output<typeof companySchema>;

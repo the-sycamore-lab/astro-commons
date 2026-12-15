@@ -116,6 +116,24 @@ export async function listTestimonials(
   return pick(list, featuredOnly, limit);
 }
 
+/**
+ * The FAQs by `order`, then in the file's order. `homeOnly` keeps those marked
+ * for the home page.
+ */
+export async function listFaqs(
+  { homeOnly = false }: FaqsQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.faqs>[]> {
+  const list = await getLocalizedCollection(locale, collectionIds.faqs);
+  return list
+    .filter((faq) => !homeOnly || faq.data.home)
+    .toSorted((a, b) => a.data.order - b.data.order);
+}
+
+export type FaqsQuery = {
+  homeOnly?: boolean;
+};
+
 export type TestimonialsQuery = {
   featuredOnly?: boolean;
   limit?: number;

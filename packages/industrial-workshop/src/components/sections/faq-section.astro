@@ -1,10 +1,9 @@
 ---
 /** FAQ as an accordion, with FAQPage structured data. Renders nothing without questions. */
-import { getLocalizedCollection } from "@sycamore-lab/astro-i18n/server";
 import { getFaqPageJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getText } from "../../content/server";
+import { getText, listFaqs } from "../../content/server";
 import { Icon, SectionHeading } from "../ui";
 
 interface Props {
@@ -15,8 +14,7 @@ interface Props {
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
 const { title = text.faq.title, intro, homeOnly = false } = Astro.props;
-const allFaqs = await getLocalizedCollection(locale, collectionIds.faqs);
-const faqs = homeOnly ? allFaqs.filter((faq) => faq.data.home) : allFaqs;
+const faqs = await listFaqs({ homeOnly }, locale);
 const faqHref = getRelativeLocaleUrl(locale, "/faq");
 const hasFaqs = faqs.length > 0;
 const faqPage = getFaqPageJsonLd(

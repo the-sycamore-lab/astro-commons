@@ -62,7 +62,7 @@ Each theme file defines daisyUI's `light` and `dark` themes and a headline voice
 
 `industrialWorkshop()` registers Archivo as `--font-brand` (headlines and text) and Martian Mono as `--font-brand-mono` (route-card labels).
 
-**4. Describe the company** in `src/content/en/`: the company's details in `company.yaml`, one Markdown file per entry in `product-categories/`, `products/` and `works/`, and the lists `customers.yaml`, `testimonials.yaml` and `faqs.yaml`. Optional fields can be left out: whatever displays them, from a label to a whole section, is then left out too.
+**4. Describe the company** in `src/content/en/`: the company's details in `company.yaml`, one Markdown file per entry in `product-categories/`, `products/` and `works/`, and the lists `customers.yaml`, `testimonials.yaml` and `faqs.yaml`. Optional fields can be left out: whatever displays them, from a label to a whole section, is then left out too. In `faqs.yaml`, `order` (a number, default 0) sets where a question sits: lower numbers first, equal numbers in the file's order.
 
 ```yaml
 # company.yaml

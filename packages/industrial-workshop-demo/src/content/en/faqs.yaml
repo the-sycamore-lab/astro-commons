@@ -3,23 +3,29 @@
 # Frequently asked questions. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-industrial-workshop.
 - id: quote
+  order: 1
   question: How do I get a quote?
   answer: Send the product, the size, the quantity and your artwork through the enquiry form, or call the floor. We quote within one business day.
   home: true
 - id: minimum
+  order: 2
   question: What is the smallest order?
   answer: 500 labels or tags for most products, 250 for die-cut stickers. Reorders of the same job can be smaller.
   home: true
 - id: lead-time
+  order: 3
   question: How long does an order take?
   answer: Most jobs ship 7 to 10 business days after you approve the proof. Rush jobs can ship in 48 hours.
   home: true
 - id: proof
+  order: 4
   question: Will I see a proof?
   answer: Always. A digital proof by email for every job, and a printed proof on the real stock if you ask.
 - id: samples
+  order: 5
   question: Can I see your work first?
   answer: Ask for the sample pack and we post stocks, finishes and a few finished jobs to you, free.
 - id: shipping
+  order: 6
   question: Where do you ship, and how?
   answer: Anywhere in the US by UPS or freight, and to Canada, Mexico and the United Kingdom. Orders leave the floor the day they are packed, and local customers can pick up on Railroad Avenue.
