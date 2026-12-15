@@ -9,7 +9,7 @@ import type { ProductImage } from "@sycamore-lab/astro-business-schemas/content"
 import { fillWording } from "@sycamore-lab/astro-i18n/server";
 
 import { getText } from "../../content/server";
-import { Photo } from "../ui";
+import { getPublicUrl, Photo } from "../ui";
 
 interface Props {
   images: ProductImage[];
@@ -20,6 +20,7 @@ const [lead] = images;
 const mainClass = "aspect-square w-full";
 const thumbnails = images.map((image, index) => ({
   ...image,
+  href: getPublicUrl(image.src),
   label: fillWording(text.products.detail.showImage, {
     number: String(index + 1),
   }),
@@ -48,7 +49,7 @@ const hasThumbnails = thumbnails.length > 1;
           <li>
             {image.src ? (
               <a
-                href={image.src}
+                href={image.href}
                 class="block ticket p-1 aria-current:border-primary aria-current:outline-2 aria-current:outline-primary"
                 aria-label={image.label}
                 aria-current={image.current}

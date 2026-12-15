@@ -7,6 +7,7 @@ export { default as LanguageSwitcher } from "./language-switcher.astro";
 export { default as Logo } from "./logo.astro";
 export { default as LogoMark } from "./logo-mark.astro";
 export { default as Photo } from "./photo.astro";
+export * from "./public-url";
 export { default as SectionHeading } from "./section-heading.astro";
 export { default as Stars } from "./stars.astro";
 export { default as ThemeToggle } from "./theme-toggle.astro";

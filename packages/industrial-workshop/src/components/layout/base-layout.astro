@@ -36,6 +36,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
+import { getPublicUrl } from "../ui";
 
 interface Props {
   title?: string;
@@ -67,18 +68,18 @@ const fullTitle = title
     ? `${company.name} | ${company.tagline}`
     : company.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = image && new URL(image, Astro.site).href;
+const imageUrl = image && new URL(getPublicUrl(image), Astro.site).href;
 const businessImageUrl =
-  company.image && new URL(company.image, Astro.site).href;
+  company.image && new URL(getPublicUrl(company.image), Astro.site).href;
 const twitterCard = imageUrl ? "summary_large_image" : "summary";
 const address = company.contact.address;
 const hasHours = (company.hours ?? []).length > 0;
 const businessType =
   company.businessType ??
   (address && hasHours ? "LocalBusiness" : "Organization");
-// The site may live under a sub-path (`base`), which a root-relative "/favicon.svg" would miss.
-const faviconHref = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`;
-const logoUrl = company.logo.svg && new URL(company.logo.svg, Astro.site).href;
+const faviconHref = getPublicUrl("/favicon.svg");
+const logoUrl =
+  company.logo.svg && new URL(getPublicUrl(company.logo.svg), Astro.site).href;
 const leadRating = company.ratings[0];
 
 const businessId = getBusinessId(Astro.site);

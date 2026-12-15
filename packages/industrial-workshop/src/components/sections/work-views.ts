@@ -16,7 +16,7 @@ export type WorkView = {
   title: string;
   summary: string;
   media: WorkMedia[];
-  /** The first screenshot or video, for a card; none makes a written card. */
+  /** The first photo or video, for a card; none makes a written card. */
   cover?: WorkMedia;
   /** Month and year, in the locale. */
   dateLabel?: string;

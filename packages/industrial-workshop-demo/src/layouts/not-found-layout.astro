@@ -8,12 +8,16 @@ import {
 
 import Layout from "./layout.astro";
 
-type Props = PageLayoutProps<{ title: string; heading: string }>;
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  homeLink: string;
+}>;
 const props = unpackPageLayoutProps(Astro.props);
 ---
 
 <Layout title={props.title}>
-  <MessageSection title={props.heading}>
+  <MessageSection title={props.heading} homeLinkLabel={props.homeLink}>
     <slot />
   </MessageSection>
 </Layout>

@@ -6,6 +6,8 @@
  */
 import type { CustomerData } from "@sycamore-lab/astro-business-schemas/content";
 
+import { getPublicUrl } from "../ui";
+
 interface Props {
   customer: CustomerData;
   class?: string;
@@ -15,6 +17,7 @@ const Tag = customer.url ? "a" : "div";
 const linkAttributes = customer.url
   ? { href: customer.url, rel: "noopener nofollow", target: "_blank" }
   : {};
+const logoSrc = getPublicUrl(customer.logo);
 const logoClass = customer.colorLogo ? "" : "customer-logo";
 ---
 
@@ -26,9 +29,9 @@ const logoClass = customer.colorLogo ? "" : "customer-logo";
     className,
   ]}
 >
-  {customer.logo ? (
+  {logoSrc ? (
     <img
-      src={customer.logo}
+      src={logoSrc}
       alt={customer.name}
       class:list={["h-10 w-auto max-w-full object-contain", logoClass]}
       loading="lazy"

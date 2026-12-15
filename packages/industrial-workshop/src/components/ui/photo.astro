@@ -4,6 +4,7 @@
  * placeholder framed by printer's crop marks says which shot belongs here.
  */
 import { getText } from "../../content/server";
+import { getPublicUrl } from "./public-url";
 
 interface Props {
   src?: string;
@@ -22,15 +23,16 @@ const {
   priority = false,
 } = Astro.props;
 const text = await getText(Astro.currentLocale);
+const imageSrc = getPublicUrl(src);
 const shot = brief ?? alt;
 const loading = priority ? "eager" : "lazy";
 const decoding = priority ? "sync" : "async";
 const fetchPriority = priority ? "high" : undefined;
 ---
 
-{src ? (
+{imageSrc ? (
   <img
-    src={src}
+    src={imageSrc}
     alt={alt}
     class:list={["object-cover", className]}
     loading={loading}

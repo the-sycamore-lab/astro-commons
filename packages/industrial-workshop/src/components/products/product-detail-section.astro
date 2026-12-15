@@ -21,7 +21,13 @@ import { render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { collectionIds, getText } from "../../content/server";
-import { Breadcrumbs, CallButton, EnquireButton, Icon } from "../ui";
+import {
+  Breadcrumbs,
+  CallButton,
+  EnquireButton,
+  getPublicUrl,
+  Icon,
+} from "../ui";
 import ProductGallery from "./product-gallery.astro";
 import { getProductTickets } from "./product-views";
 
@@ -61,7 +67,11 @@ const facts = [
 const hasImages = data.images.length > 0;
 const hasHighlights = data.highlights.length > 0;
 const hasFacts = facts.length > 0;
-const hasDownloads = data.downloads.length > 0;
+const downloads = data.downloads.map((download) => ({
+  ...download,
+  href: getPublicUrl(download.href),
+}));
+const hasDownloads = downloads.length > 0;
 const hasDetails = hasBody || hasDownloads;
 const layoutClass = hasImages
   ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16"
@@ -72,7 +82,7 @@ const productData = getProductJsonLd({
   description: data.summary,
   url: new URL(ticket.href, absoluteBase).href,
   image: data.images.flatMap((image) =>
-    image.src ? [new URL(image.src, absoluteBase).href] : [],
+    image.src ? [new URL(getPublicUrl(image.src), absoluteBase).href] : [],
   ),
   sku: data.sku,
   category: category.data.title,
@@ -149,7 +159,7 @@ const productData = getProductJsonLd({
             {text.products.detail.downloads}
           </h2>
           <ul class="mt-3 space-y-2">
-            {data.downloads.map((download) => (
+            {downloads.map((download) => (
               <li>
                 <a
                   href={download.href}

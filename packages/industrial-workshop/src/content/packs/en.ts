@@ -34,7 +34,6 @@ export async function en(locale: string): Promise<LocalePack> {
     ticketNumber: "No. {number}",
     switchToDark: "Switch to dark mode",
     switchToLight: "Switch to light mode",
-    readMore: "Read more",
     photoPlaceholder: "Photo:",
     stars: "{score} out of 5 stars",
     hero: {

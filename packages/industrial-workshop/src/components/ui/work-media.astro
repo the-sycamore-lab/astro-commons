@@ -1,6 +1,6 @@
 ---
 /**
- * One screenshot, photo or video of a past project, with its caption. A
+ * One photo or video of a past job, with its caption. A
  * self-hosted video loads nothing until played; an embedded one shows its
  * poster and a play button, and loads the player only on click.
  */
@@ -9,6 +9,7 @@ import type { WorkMedia } from "@sycamore-lab/astro-business-schemas/content";
 import { getText } from "../../content/server";
 import Icon from "./icon.astro";
 import Photo from "./photo.astro";
+import { getPublicUrl } from "./public-url";
 
 interface Props {
   item: WorkMedia;
@@ -26,6 +27,9 @@ const caption = hideCaption ? undefined : item.caption;
 const text = await getText(Astro.currentLocale);
 const playLabel =
   item.type === "embed" ? `${text.works.play}: ${item.title}` : "";
+const videoSrc = item.type === "video" ? getPublicUrl(item.src) : undefined;
+const videoPoster =
+  item.type === "video" ? getPublicUrl(item.poster) : undefined;
 const frameClass = `rounded-box ${className}`;
 const embedSrc =
   item.type === "embed"
@@ -39,8 +43,8 @@ const embedSrc =
   )}
   {item.type === "video" && (
     <video
-      src={item.src}
-      poster={item.poster}
+      src={videoSrc}
+      poster={videoPoster}
       controls
       preload="none"
       playsinline

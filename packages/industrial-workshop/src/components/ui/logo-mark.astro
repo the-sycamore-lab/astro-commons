@@ -8,6 +8,7 @@
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import { collectionIds, singletonEntryIds } from "../../content/server";
+import { getPublicUrl } from "./public-url";
 
 interface Props {
   class?: string;
@@ -23,8 +24,9 @@ const {
   collectionIds.company,
   singletonEntryIds.company,
 );
-const maskStyle = logo.svg
-  ? `--logo-src: url("${logo.svg}"); aspect-ratio: ${logo.ratio};`
+const logoSrc = getPublicUrl(logo.svg);
+const maskStyle = logoSrc
+  ? `--logo-src: url("${logoSrc}"); aspect-ratio: ${logo.ratio};`
   : undefined;
 const role = decorative ? undefined : "img";
 const label = decorative ? undefined : logo.text;
@@ -48,7 +50,7 @@ const showImage = Boolean(logo.svg) && !logo.monochrome;
 )}
 {showImage && (
   <img
-    src={logo.svg}
+    src={logoSrc}
     alt={alt}
     class:list={["inline-block w-auto max-w-full align-middle", className]}
   />

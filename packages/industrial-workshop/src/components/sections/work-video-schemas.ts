@@ -1,3 +1,4 @@
+import { getPublicUrl } from "../ui";
 import type { WorkView } from "./work-views";
 
 /**
@@ -17,10 +18,12 @@ export function getWorkVideoSchemas(
         "@type": "VideoObject",
         name: item.type === "embed" ? item.title : work.title,
         description: item.caption ?? work.summary,
-        thumbnailUrl: new URL(item.poster, site).href,
+        thumbnailUrl: new URL(getPublicUrl(item.poster), site).href,
         uploadDate: work.dateTime,
         contentUrl:
-          item.type === "video" ? new URL(item.src, site).href : undefined,
+          item.type === "video"
+            ? new URL(getPublicUrl(item.src), site).href
+            : undefined,
         embedUrl: item.type === "embed" ? item.url : undefined,
       };
     }),

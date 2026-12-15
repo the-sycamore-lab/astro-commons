@@ -43,8 +43,6 @@ export const textSchema = z.object({
   ticketNumber: z.string().optional(),
   switchToDark: z.string().optional(),
   switchToLight: z.string().optional(),
-  /** Link from a card to its page. */
-  readMore: z.string().optional(),
   /** Before the alt text on a photo that has no `src` yet. */
   photoPlaceholder: z.string().optional(),
   /** Spoken label of a row of stars. `{score}` is the rating, e.g. 4.9. */
