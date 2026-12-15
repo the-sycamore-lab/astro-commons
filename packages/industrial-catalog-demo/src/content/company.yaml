@@ -4,11 +4,11 @@
 # addresses, links. Each language's own company.yaml is laid over this file key
 # by key, so a key written in both takes the language's value.
 
-name: Marlow Label Co.
-legalName: Marlow Label Company LLC
-founded: 1987
+name: Halvorsen Valve & Fitting
+legalName: Halvorsen Valve & Fitting Co.
+founded: 1958
 logo:
-  text: Marlow Label Co.
+  text: Halvorsen Valve & Fitting
   # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
   svg: /logo.svg
   ratio: 1
@@ -17,44 +17,57 @@ logo:
 # image: /images/share.jpg
 
 contact:
-  phone: (973) 555-0148
-  phoneHref: tel:+19735550148
-  fax: (973) 555-0149
-  email: orders@example-marlowlabel.com
+  phone: (918) 555-0162
+  phoneHref: tel:+19185550162
+  fax: (918) 555-0163
+  email: sales@example-halvorsenvalve.com
   # Each channel set here gets its own button; delete one to drop it.
-  sms: sms:+19735550148
-  whatsapp: "19735550148"
-  messenger: example.marlowlabel
-  instagram: example.marlowlabel
+  sms: sms:+19185550162
+  whatsapp: "19185550162"
+  messenger: example.halvorsenvalve
+  instagram: example.halvorsenvalve
   messaging:
     - label: WeChat
-      url: https://example-marlowlabel.com/wechat
+      url: https://example-halvorsenvalve.com/wechat
   address:
-    street: 118 Railroad Ave, Unit 4
-    city: Paterson
-    region: NJ
-    postalCode: "07501"
+    street: 4120 Industrial Pkwy
+    city: Tulsa
+    region: OK
+    postalCode: "74116"
     country: US
   # Decimal degrees, for search engines; right-click the spot in a maps app to copy them.
   geo:
-    latitude: 40.9168
-    longitude: -74.1718
-  mapEmbed: https://www.openstreetmap.org/export/embed.html?bbox=-74.1818%2C40.9118%2C-74.1618%2C40.9218&layer=mapnik&marker=40.9168%2C-74.1718
+    latitude: 36.1745
+    longitude: -95.8618
+  mapEmbed: https://www.openstreetmap.org/export/embed.html?bbox=-95.8718%2C36.1695%2C-95.8518%2C36.1795&layer=mapnik&marker=36.1745%2C-95.8618
 
 # Scores on review platforms, the one to lead with first. Each links to the profile so visitors can check it.
 ratings:
   - platform: Google
-    score: 4.8
-    count: 61
-    url: https://g.page/r/example-marlow-label/review
+    score: 4.7
+    count: 52
+    url: https://g.page/r/example-halvorsen-valve/review
 
+# With `certificates` below, these names are not shown: the certificates are.
+# Keep them for a site that drops the certificates list.
 credentials:
   certifications:
     - ISO 9001:2015
-    - FSC Chain of Custody
+    - API Spec 6D
+
+# The certificates on the quality page. A `document` is a PDF in public/ or a full URL.
+certificates:
+  - name: ISO 9001:2015
+    number: QMS-2018-07731
+    issuer: Redbud Quality Registrars
+    validUntil: 2027-11-30
+    document: /certificates/iso-9001-2015.pdf
+  - name: API Spec 6D
+    number: 6D-1142
+  - name: NSF/ANSI 61 drinking water
 
 social:
   - label: LinkedIn
-    url: https://www.linkedin.com/company/example-marlow-label
-  - label: Instagram
-    url: https://www.instagram.com/example.marlowlabel
+    url: https://www.linkedin.com/company/example-halvorsen-valve
+  - label: YouTube
+    url: https://www.youtube.com/@example-halvorsenvalve

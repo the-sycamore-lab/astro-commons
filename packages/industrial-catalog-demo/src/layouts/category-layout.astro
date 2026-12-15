@@ -6,7 +6,6 @@ import {
   getText,
   PageHeader,
   ProductListSection,
-  SamplesSection,
 } from "@sycamore-lab/astro-industrial-catalog/server";
 import type { MDXLayoutProps } from "astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -41,6 +40,5 @@ const productsHref = getRelativeLocaleUrl(locale, "/products");
     ]}
   />
   <ProductListSection category={Astro.params.category!} />
-  <SamplesSection />
   <CtaSection />
 </Layout>

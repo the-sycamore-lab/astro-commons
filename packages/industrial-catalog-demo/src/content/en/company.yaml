@@ -4,99 +4,83 @@
 # shows them is then left out. Field docs: src/content/schemas.ts in
 # @sycamore-lab/astro-industrial-catalog.
 
-tagline: Custom labels, stickers and hang tags, Paterson NJ
-description: Marlow Label Co. prints custom labels, stickers, hang tags and packaging sleeves on its own presses in Paterson, New Jersey. Runs from 500 pieces, proofs before every job, and a person on the phone who runs the floor.
+tagline: Industrial valves, fittings and actuators, Tulsa OK
+description: Halvorsen Valve & Fitting designs and makes ball valves, check valves, fittings and actuators in Tulsa, Oklahoma, and sells them through distributors across the central US, Canada and Mexico. Every valve is tested before it ships.
 
 heroImage:
-  alt: A six-color flexo press running kraft roll labels on the Marlow floor
+  alt: The Halvorsen range laid out on the test bench, from a quarter-inch fitting to a six-inch flanged valve
 
 hours:
   - days: Mon–Fri
     time: 7am – 5pm
   - days: Sat
-    time: 8am – noon, pickups only
+    time: Will-call pickups 8am – noon
 
 credentials:
-  insured: Insured, $2M product liability
+  insured: Product liability insured, $5M
 
 affiliations:
-  - Label Printers Guild of New Jersey
-  - Paterson Makers Association
+  - Valve Makers Council of the Southwest
+  - Tulsa Regional Manufacturers Alliance
 
 exportMarkets:
   - Canada
   - Mexico
-  - United Kingdom
+  - Colombia
 
 guarantees:
-  - title: A proof before the press
-    body: Nothing runs until you have approved a digital or printed proof.
-  - title: Reprinted if we got it wrong
-    body: A misprint, a wrong die or a missed date is ours to fix, at no charge.
-  - title: The date you were given
-    body: The ship date on your order confirmation is the date it leaves the floor.
+  - title: Tested before it ships
+    body: Every valve is shell- and seat-tested, and the test is logged against the heat number on its body.
+  - title: Five years on the body
+    body: A body or bonnet that fails in normal service within five years is replaced at no charge.
+  - title: Same part number, same part
+    body: A part number never changes what it fits. When we improve a part, it gets a new number.
 
 strengths:
-  - title: Our own floor
-    body: Six machines, from press to finishing line, under one roof in Paterson. Nothing is sent out.
+  - title: Made in Tulsa since 1958
+    body: Bodies are machined, assembled and tested in our own plant, so we can answer for every part.
     icon: factory
-  - title: Short runs welcome
-    body: Start at 500 labels. Reorders keep your plates and settings, so the second run is cheaper.
-    icon: layers
-  - title: Proofs you can hold
-    body: Ask for a printed proof on the real stock before you commit to the run.
-    icon: ruler
-  - title: Shipped the same day it's done
-    body: Packed on the floor and handed to the carrier that afternoon, across the US and abroad.
+  - title: A distributor near you
+    body: Our distributors keep the range on the shelf, so most parts are a short drive away.
     icon: truck
+  - title: Datasheets you can build from
+    body: Every part has a datasheet with its dimensions, materials and pressure ratings, free to download.
+    icon: file
+  - title: Engineers on the phone
+    body: Call the plant and talk to the people who design the valves about sizing, materials and special builds.
+    icon: gauge
 
 strengthsImage:
-  alt: Rolls of finished labels stacked on the packing bench
+  alt: A Halvorsen engineer checking a flanged valve on the test bench
 
-equipment:
-  - name: Six-color flexo press
-    detail: Roll labels and stickers up to 330 mm wide, water-based and UV inks.
-    image:
-      alt: The flexo press with its six print stations open
-  - name: Digital label press
-    detail: Short runs and variable data, each label different if it needs to be.
-    image:
-      alt: The digital press printing a run of numbered labels
-  - name: Letterpress
-    detail: Cotton board tags and fine stationery, with a deep impression you can feel.
-  - name: Hot-foil and embossing line
-    detail: Gold, silver and colored foils, blind and registered embossing.
-  - name: Rotary die-cutter
-    detail: Any shape, kiss-cut on the roll or cut through to single stickers.
-  - name: Flatbed cutter
-    detail: Tags, sleeves and sheets cut and creased to your die.
+# How products are tested, for the quality page.
+inspection:
+  - title: Shell test
+    body: Every valve body is pressurized to 1.5 times its rating with water and held until the gauge stays still.
+  - title: Seat test
+    body: Each seat is tested closed with air and water to API 598, and must show no visible leakage.
+  - title: Material certificates
+    body: Bodies, balls and stems arrive with mill certificates; we keep them on file by heat number for ten years.
+  - title: First-article inspection
+    body: The first part from every new tool or program is measured in full before the run goes on.
 
-process:
-  - title: Enquiry
-    body: Send the product, the quantity and your artwork, or ask us what would work.
-  - title: Artwork check
-    body: We check bleed, colors and the die line, and send a quote with a ship date.
-  - title: Proof
-    body: A digital proof by email, or a printed one on the real stock.
-  - title: Production
-    body: Printed, finished and inspected on our floor in Paterson.
-  - title: Shipping
-    body: Packed and handed to the carrier the day the run is done.
-
-samples:
-  title: Ask for our sample pack
-  body: Stocks, finishes, foils and a few of our favorite jobs in one envelope, free to any business in the US.
+# Files that belong to no one product, listed first on /downloads.
+downloads:
+  - label: Full catalogue 2026 (PDF)
+    href: /downloads/halvorsen-catalogue-2026.pdf
+  - label: Valve installation and maintenance guide (PDF)
+    href: /downloads/halvorsen-installation-guide.pdf
 
 enquiry:
   quantities:
-    - 500 – 1,000
-    - 1,000 – 5,000
-    - 5,000 – 25,000
-    - Over 25,000
+    - 1 – 10
+    - 10 – 100
+    - 100 – 1,000
+    - Over 1,000
 
 # Figures with their labels, in the order shown.
 stats:
-  - { value: "6", label: Machines on our floor }
-  - { count: customers, suffix: +, label: Brands we print for }
-  - { value: "500", label: Labels is the smallest run }
-  - { value: 48 h, label: Rush turnaround }
+  - { value: "1958", label: Making valves in Tulsa }
+  - { count: products, label: Parts in this catalogue }
+  - { count: distributors, label: Distributors stocking the range }
+  - { value: 48 h, label: To ship a stock part }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 60" width="222" height="60">
+  <path d="M30 14a16 16 0 1 0 0.01 0ZM30 22a8 8 0 1 1-0.01 0Z" transform="translate(2 2)" fill="#6b3f1d" fill-rule="evenodd" />
+  <text x="64" y="32" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#6b3f1d">Larkhollow</text>
+  <text x="65" y="50" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#6b3f1d">BREWING</text>
+</svg>

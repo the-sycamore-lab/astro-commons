@@ -5,7 +5,6 @@ import {
   EnquirySection,
   getText,
   PageHeader,
-  ProcessSection,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-industrial-catalog/server";
 
@@ -28,5 +27,4 @@ const text = await getText(Astro.currentLocale);
     crumbs={[{ label: text.nav.links.enquiry }]}
   />
   <EnquirySection />
-  <ProcessSection />
 </Layout>

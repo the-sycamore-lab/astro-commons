@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/products-layout.astro
 title: Products
-heading: Labels, tags and sleeves, made to order
-intro: Everything we print and finish in Paterson. Pick a category, or send us what you have in mind.
-description: Custom roll labels, stickers, hang tags, packaging sleeves and foil finishing from Marlow Label Co. in Paterson, NJ. Runs from 500 pieces.
-categoriesTitle: By category
+heading: The Halvorsen range
+intro: Ball valves, check valves, fittings and actuators, each with its part number, its specifications and its datasheet.
+description: Ball valves, check valves, compression and pipe fittings and valve actuators from Halvorsen Valve & Fitting in Tulsa, OK, with part numbers, specifications and datasheets.
+categoriesTitle: By section
 ---

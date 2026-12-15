@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/contact-layout.astro
 title: Contact
-heading: Come by the workshop
-intro: Pickups, press checks and a coffee, on Railroad Avenue in Paterson.
-description: The address, phone, fax, email and hours of Marlow Label Co., a label printer in Paterson, NJ.
+heading: The plant in Tulsa
+intro: Talk to sales or an engineer, pick up a will-call order, or come and see the test bench.
+description: The address, phone, fax, email and hours of Halvorsen Valve & Fitting, a valve maker in Tulsa, OK, and where to find a distributor.
 ---

@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/works-layout.astro
-title: Our work
-heading: Jobs off the floor
-intro: What the customer needed, what we printed, and how it went.
-description: Recent label, tag and sleeve jobs printed by Marlow Label Co., with photos, a press video and the story of each.
+title: Case studies
+heading: Where our parts went to work
+intro: What the site needed, what we supplied and how it has held up.
+description: Case studies of Halvorsen valves, fittings and actuators at a water plant, a brewery and a gas gathering line, with photos and video.
 ---

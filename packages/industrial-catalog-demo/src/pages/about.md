@@ -1,11 +1,11 @@
 ---
 layout: ../layouts/about-layout.astro
 title: About
-heading: A label shop with its own floor
-intro: Three generations, six machines and one building on Railroad Avenue.
-description: Marlow Label Co. has printed labels and tags in Paterson, New Jersey, since 1987, on its own presses.
+heading: Valve makers since 1958
+intro: One plant in Tulsa, four product lines and a catalogue that keeps its part numbers.
+description: Halvorsen Valve & Fitting has designed and made industrial valves and fittings in Tulsa, Oklahoma, since 1958.
 ---
 
-Ray Marlow bought his first press in 1987 to print labels for the bakeries on his street. His daughter runs the floor today, and the building on Railroad Avenue now holds six machines, from presses to finishing line.
+Arne Halvorsen opened a valve repair shop beside the Tulsa refineries in 1958 and started making his own ball valves when the parts he needed were weeks away. The company still makes every body, ball and stem in its own plant.
 
-We still work the way he did: the person who answers the phone knows the presses, every job gets a proof, and a reorder comes off the same plates as the first run.
+The catalogue has grown to four product lines sold through distributors across the central US, Canada and Mexico. What hasn't changed is that a part number means one part, and that every valve is tested before it ships.
