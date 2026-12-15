@@ -17,7 +17,7 @@ A site built with it is a small project that fills in the company's details in Y
 - **Customers.** The companies that specify the products, with an optional logo (painted in the theme's ink unless `colorLogo`), link and group: a row or a directory of the featured ones on the home page, and every one, grouped, on `/customers`.
 - **Requests for quote.** A form (name, company, email, phone, part number or product, quantity, message) emailed through [Web3Forms](https://web3forms.com) on its own `/enquiry` page. `?product=<title>` in the page's URL fills in the product, so every quote button can name what it is for.
 - **SEO.** Static HTML, canonical and Open Graph tags (with a share picture once `image` is set in `company.yaml` or passed by a page) and a sitemap. Structured data: `LocalBusiness` with address, hours, phone and fax (or `Organization` without an address and hours), `WebSite` on the home page, `BreadcrumbList` under each breadcrumb, `ItemList` on category pages, `Product` on product pages, `FAQPage` beside the FAQs, and `VideoObject` for a case study's video when it has a `poster` and the case study has a `date`. `seo: { index: false }` in the integration's options keeps the site out of search results: `noindex` on every page.
-- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. The wording packs for `es`, `zh-hant`, `zh-hans` and `pa` have every key; the keys this theme adds are still English in them, marked `// TODO: translate`.
+- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. The wording packs for `es`, `zh-hant`, `zh-hans` and `pa` have every key.
 
 ## Install
 

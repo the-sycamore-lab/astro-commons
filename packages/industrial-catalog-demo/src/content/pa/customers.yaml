@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/customers.schema.json
+#
+# The companies whose plants run on our parts. Every entry needs a unique `id`.
+# Logos live in public/customers/. Field docs: the customer schema in
+# @sycamore-lab/astro-business-schemas.
+- id: bramblecrest-midstream
+  name: Bramblecrest Midstream
+  logo: /customers/bramblecrest-midstream.svg
+  group: ਤੇਲ, ਗੈਸ ਅਤੇ ਰਸਾਇਣ
+  featured: true
+- id: sandplum-refining
+  name: Sandplum Refining
+  logo: /customers/sandplum-refining.svg
+  url: https://example-sandplumrefining.com
+  group: ਤੇਲ, ਗੈਸ ਅਤੇ ਰਸਾਇਣ
+  featured: true
+- id: arkose-field-services
+  name: Arkose Field Services
+  logo: /customers/arkose-field-services.svg
+  group: ਤੇਲ, ਗੈਸ ਅਤੇ ਰਸਾਇਣ
+  featured: true
+- id: switchgrass-process
+  name: Switchgrass Process Systems
+  logo: /customers/switchgrass-process.svg
+  group: ਤੇਲ, ਗੈਸ ਅਤੇ ਰਸਾਇਣ
+  featured: true
+- id: westvale-chemical
+  name: Westvale Chemical
+  logo: /customers/westvale-chemical.svg
+  colorLogo: true
+  group: ਤੇਲ, ਗੈਸ ਅਤੇ ਰਸਾਇਣ
+- id: hartline-boiler
+  name: Hartline Boiler Works
+  group: ਤੇਲ, ਗੈਸ ਅਤੇ ਰਸਾਇਣ
+- id: juniper-flats-water
+  name: Juniper Flats Water District
+  logo: /customers/juniper-flats-water.svg
+  group: ਪਾਣੀ, ਖਾਣ-ਪੀਣ ਅਤੇ ਖੇਤੀ
+  featured: true
+- id: larkhollow-brewing
+  name: Larkhollow Brewing
+  logo: /customers/larkhollow-brewing.svg
+  group: ਪਾਣੀ, ਖਾਣ-ਪੀਣ ਅਤੇ ਖੇਤੀ
+  featured: true
+- id: pecanwood-dairy
+  name: Pecanwood Dairy Co-op
+  logo: /customers/pecanwood-dairy.svg
+  group: ਪਾਣੀ, ਖਾਣ-ਪੀਣ ਅਤੇ ਖੇਤੀ
+  featured: true
+- id: turnrow-irrigation
+  name: Turnrow Irrigation
+  logo: /customers/turnrow-irrigation.svg
+  group: ਪਾਣੀ, ਖਾਣ-ਪੀਣ ਅਤੇ ਖੇਤੀ
+  featured: true
+- id: ironbark-fire
+  name: Ironbark Fire Protection
+  logo: /customers/ironbark-fire.svg
+  group: ਪਾਣੀ, ਖਾਣ-ਪੀਣ ਅਤੇ ਖੇਤੀ
+- id: coldsprings-utilities
+  name: Coldsprings Municipal Utilities
+  group: ਪਾਣੀ, ਖਾਣ-ਪੀਣ ਅਤੇ ਖੇਤੀ

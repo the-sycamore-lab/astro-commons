@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-catalog.
+
+tagline: 工业阀门、管件与执行器，俄克拉何马州塔尔萨
+description: Halvorsen Valve & Fitting 在俄克拉何马州塔尔萨设计并制造球阀、止回阀、管件和执行器，通过经销商销售到美国中部、加拿大和墨西哥。每只阀门出厂前都经过测试。
+
+heroImage:
+  alt: Halvorsen 全系列产品摆放在试验台上，从四分之一英寸的管件到六英寸的法兰阀门
+
+hours:
+  - days: 周一至周五
+    time: 上午 7 点至下午 5 点
+  - days: 周六
+    time: 预约自提，上午 8 点至中午
+credentials:
+  insured: 已投保产品责任险，500 万美元
+
+affiliations:
+  - Valve Makers Council of the Southwest
+  - Tulsa Regional Manufacturers Alliance
+
+exportMarkets:
+  - 加拿大
+  - 墨西哥
+  - 哥伦比亚
+
+guarantees:
+  - title: 出厂前先测试
+    body: 每只阀门都做壳体试验和阀座试验，并按阀体上的炉号记录试验结果。
+  - title: 阀体五年质保
+    body: 阀体或阀盖在正常使用下五年内失效，我们免费更换。
+  - title: 型号相同，零件就相同
+    body: 型号所对应的适配范围绝不改变。我们改进零件时，会给它新的型号。
+
+strengths:
+  - title: 1958 年起在塔尔萨制造
+    body: 阀体在我们自己的工厂加工、装配和测试，所以每个零件我们都能负责。
+    icon: factory
+  - title: 您附近就有经销商
+    body: 我们的经销商备有全系列现货，所以大多数产品开车一小段路就能拿到。
+    icon: truck
+  - title: 可据以设计的数据表
+    body: 每个型号都有数据表，载明尺寸、材质和额定压力，可免费下载。
+    icon: file
+  - title: 工程师接听电话
+    body: 打电话到工厂，直接和设计阀门的人讨论选型、材质和特殊定制。
+    icon: gauge
+
+strengthsImage:
+  alt: Halvorsen 工程师在试验台上检查法兰阀门
+
+inspection:
+  - title: 壳体试验
+    body: 每个阀体都用水加压到额定压力的 1.5 倍，并保压到压力表稳定不动为止。
+  - title: 阀座试验
+    body: 每个阀座按 API 598 在关闭状态下用空气和水试验，不得有任何可见泄漏。
+  - title: 材质证明
+    body: 阀体、球体和阀杆都附有钢厂材质证明；我们按炉号归档，保存十年。
+  - title: 首件检验
+    body: 每套新工装或新程序的第一个零件都要完整测量，之后才继续批量生产。
+
+downloads:
+  - label: 2026 年版完整产品目录（PDF）
+    href: /downloads/halvorsen-catalogue-2026.pdf
+  - label: 阀门安装与维护指南（PDF）
+    href: /downloads/halvorsen-installation-guide.pdf
+
+enquiry:
+  quantities:
+    - 1 – 10
+    - 10 – 100
+    - 100 – 1,000
+    - 超过 1,000
+
+stats:
+  - { value: "1958", label: 在塔尔萨制造阀门 }
+  - { count: products, label: 本目录收录的型号 }
+  - { count: distributors, label: 备有全系列的经销商 }
+  - { value: 48 h, label: 现货发货所需时间 }
+
+contact:
+  address:
+    city: 塔尔萨

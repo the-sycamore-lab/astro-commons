@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../.astro/collections/distributors.schema.json
+#
+# The distributors that stock our parts, grouped by `region` in the order the
+# regions first appear. Every entry needs a unique `id`; `order` keeps them in
+# this file's order. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-catalog.
+- id: red-river-industrial
+  order: 1
+  name: Red River Industrial Supply
+  region: ਓਕਲਾਹੋਮਾ ਅਤੇ ਕੰਸਾਸ
+  area: ਓਕਲਾਹੋਮਾ ਸਿਟੀ ਅਤੇ ਕੇਂਦਰੀ ਓਕਲਾਹੋਮਾ
+  phone: (405) 555-0118
+  email: valves@example-redriverindustrial.com
+  url: https://example-redriverindustrial.com
+- id: green-country-pipe
+  order: 2
+  name: Green Country Pipe & Valve
+  region: ਓਕਲਾਹੋਮਾ ਅਤੇ ਕੰਸਾਸ
+  area: ਟਲਸਾ ਅਤੇ ਉੱਤਰ-ਪੂਰਬੀ ਓਕਲਾਹੋਮਾ
+  phone: (918) 555-0177
+  email: counter@example-greencountrypipe.com
+- id: prairie-flow
+  order: 3
+  name: Prairie Flow Supply
+  region: ਓਕਲਾਹੋਮਾ ਅਤੇ ਕੰਸਾਸ
+  area: ਵਿਚੀਟਾ ਅਤੇ ਦੱਖਣ-ਕੇਂਦਰੀ ਕੰਸਾਸ
+  phone: (316) 555-0140
+  url: https://example-prairieflow.com
+- id: gulfline-valve
+  order: 4
+  name: Gulfline Valve Supply
+  region: ਟੈਕਸਸ
+  area: ਹਿਊਸਟਨ, ਬੋਮੌਂਟ ਅਤੇ ਖਾੜੀ ਤੱਟ
+  phone: (713) 555-0191 ਐਕਸਟੈਂਸ਼ਨ 2
+  phoneHref: tel:+17135550191,2
+  email: sales@example-gulflinevalve.com
+  url: https://example-gulflinevalve.com
+- id: caprock-industrial
+  order: 5
+  name: Caprock Industrial
+  region: ਟੈਕਸਸ
+  area: ਲਬੌਕ, ਮਿਡਲੈਂਡ ਅਤੇ ਪਰਮੀਅਨ ਬੇਸਿਨ
+  phone: (432) 555-0126
+- id: front-range-process
+  order: 6
+  name: Front Range Process Supply
+  region: ਰੌਕੀ ਪਹਾੜ
+  area: ਡੈਨਵਰ ਅਤੇ ਕੋਲੋਰਾਡੋ ਦੀ ਫ਼ਰੰਟ ਰੇਂਜ
+  email: orders@example-frontrangeprocess.com
+  url: https://example-frontrangeprocess.com
+- id: basin-fittings
+  order: 7
+  name: Basin Fittings
+  region: ਰੌਕੀ ਪਹਾੜ
+- id: northern-plains-flow
+  order: 8
+  name: Northern Plains Flow Control
+  region: ਕੈਨੇਡਾ
+  area: ਐਲਬਰਟਾ ਅਤੇ ਸਸਕੈਚਵਨ
+  phone: (403) 555-0154
+  email: sales@example-northernplainsflow.ca
+  url: https://example-northernplainsflow.ca
+- id: valvulas-del-norte
+  order: 9
+  name: Válvulas del Norte
+  region: ਮੈਕਸੀਕੋ
+  area: ਮੌਂਟੇਰੇ ਅਤੇ ਉੱਤਰੀ ਮੈਕਸੀਕੋ
+  phone: +52 81 5550 0172
+  url: https://example-valvulasdelnorte.mx
