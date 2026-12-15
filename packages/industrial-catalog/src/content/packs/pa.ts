@@ -11,20 +11,15 @@ export async function pa(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         products: "ਉਤਪਾਦ",
-        // TODO: translate
-        distributors: "Distributors",
-        // TODO: translate
-        downloads: "Downloads",
-        // TODO: translate
-        quality: "Quality",
+        distributors: "ਡਿਸਟ੍ਰੀਬਿਊਟਰ",
+        downloads: "ਡਾਊਨਲੋਡ",
+        quality: "ਗੁਣਵੱਤਾ",
         customers: "ਗਾਹਕ",
-        // TODO: translate
-        works: "Case studies",
+        works: "ਕੇਸ ਸਟੱਡੀਆਂ",
         about: "ਸਾਡੇ ਬਾਰੇ",
         faq: "ਸਵਾਲ",
         contact: "ਸੰਪਰਕ",
-        // TODO: translate
-        enquiry: "Request a quote",
+        enquiry: "ਕੀਮਤ ਮੰਗੋ",
         home: "ਮੁੱਖ ਪੰਨਾ",
       },
       main: "ਮੁੱਖ",
@@ -35,106 +30,76 @@ export async function pa(locale: string): Promise<LocalePack> {
     skipToContent: "ਸਮੱਗਰੀ ’ਤੇ ਜਾਓ",
     menu: "ਮੀਨੂ",
     logoHome: `${name} ਮੁੱਖ ਪੰਨਾ`,
-    // TODO: translate
-    enquire: "Request a quote",
-    // TODO: translate
-    findDistributor: "Find a distributor",
+    enquire: "ਕੀਮਤ ਮੰਗੋ",
+    findDistributor: "ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਲੱਭੋ",
     callPhone: "{phone} ’ਤੇ ਕਾਲ ਕਰੋ",
-    // TODO: translate
-    folio: "p. {number}",
+    folio: "ਪੰਨਾ {number}",
     switchToDark: "ਗੂੜ੍ਹੇ ਮੋਡ ਵਿੱਚ ਬਦਲੋ",
     switchToLight: "ਹਲਕੇ ਮੋਡ ਵਿੱਚ ਬਦਲੋ",
     photoPlaceholder: "ਫੋਟੋ:",
     stars: "5 ਵਿੱਚੋਂ {score} ਤਾਰੇ",
     hero: {
-      // TODO: translate
-      title: "The full range, by part number.",
-      // TODO: translate
+      title: "ਪੂਰੀ ਰੇਂਜ, ਪਾਰਟ ਨੰਬਰ ਮੁਤਾਬਕ।",
       intro: city
-        ? `${name} designs and makes its own product lines in ${city}. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`
-        : `${name} designs and makes its own product lines. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`,
-      // TODO: translate
-      browse: "Browse the range",
-      // TODO: translate
-      contents: "In this catalogue",
-      // TODO: translate
-      edition: "Catalogue {year}",
+        ? `${name} ${city} ਵਿੱਚ ਆਪਣੀਆਂ ਉਤਪਾਦ ਲਾਈਨਾਂ ਖ਼ੁਦ ਡਿਜ਼ਾਈਨ ਕਰਦੀ ਅਤੇ ਬਣਾਉਂਦੀ ਹੈ। ਪੁਰਜ਼ਾ ਲੱਭੋ, ਉਸ ਦੀ ਡਾਟਾਸ਼ੀਟ ਡਾਊਨਲੋਡ ਕਰੋ, ਅਤੇ ਆਪਣੇ ਨੇੜਲੇ ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਤੋਂ ਜਾਂ ਸਿੱਧਾ ਫ਼ੈਕਟਰੀ ਤੋਂ ਖ਼ਰੀਦੋ।`
+        : `${name} ਆਪਣੀਆਂ ਉਤਪਾਦ ਲਾਈਨਾਂ ਖ਼ੁਦ ਡਿਜ਼ਾਈਨ ਕਰਦੀ ਅਤੇ ਬਣਾਉਂਦੀ ਹੈ। ਪੁਰਜ਼ਾ ਲੱਭੋ, ਉਸ ਦੀ ਡਾਟਾਸ਼ੀਟ ਡਾਊਨਲੋਡ ਕਰੋ, ਅਤੇ ਆਪਣੇ ਨੇੜਲੇ ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਤੋਂ ਜਾਂ ਸਿੱਧਾ ਫ਼ੈਕਟਰੀ ਤੋਂ ਖ਼ਰੀਦੋ।`,
+      browse: "ਪੂਰੀ ਰੇਂਜ ਵੇਖੋ",
+      contents: "ਇਸ ਕੈਟਾਲਾਗ ਵਿੱਚ",
+      edition: "ਕੈਟਾਲਾਗ {year}",
     },
     products: {
-      // TODO: translate
-      title: "The range",
-      // TODO: translate
+      title: "ਰੇਂਜ",
       intro:
-        "Every product line we make, by section. Each part has its number, its specifications and its datasheet.",
-      // TODO: translate
-      seeAll: "The full range",
-      // TODO: translate
-      count: "{count} parts",
-      // TODO: translate
-      countOne: "1 part",
-      // TODO: translate
-      index: "Catalogue sections",
-      // TODO: translate
-      section: "Section",
+        "ਸਾਡੀ ਬਣਾਈ ਹਰ ਉਤਪਾਦ ਲਾਈਨ, ਭਾਗ ਮੁਤਾਬਕ। ਹਰ ਪੁਰਜ਼ੇ ਦਾ ਆਪਣਾ ਨੰਬਰ, ਵੇਰਵੇ ਅਤੇ ਡਾਟਾਸ਼ੀਟ ਹੈ।",
+      seeAll: "ਪੂਰੀ ਰੇਂਜ",
+      count: "{count} ਪੁਰਜ਼ੇ",
+      countOne: "1 ਪੁਰਜ਼ਾ",
+      index: "ਕੈਟਾਲਾਗ ਦੇ ਭਾਗ",
+      section: "ਭਾਗ",
       featured: {
-        // TODO: translate
-        title: "Most specified",
-        // TODO: translate
+        title: "ਸਭ ਤੋਂ ਵੱਧ ਮੰਗੇ ਜਾਣ ਵਾਲੇ",
         intro:
-          "The parts distributors keep on the shelf and engineers ask for by number.",
+          "ਉਹ ਪੁਰਜ਼ੇ ਜੋ ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਸ਼ੈਲਫ਼ ’ਤੇ ਰੱਖਦੇ ਹਨ ਅਤੇ ਇੰਜੀਨੀਅਰ ਨੰਬਰ ਲੈ ਕੇ ਮੰਗਦੇ ਹਨ।",
       },
       detail: {
-        // TODO: translate
-        sku: "Part No.",
-        // TODO: translate
-        highlights: "Features",
+        sku: "ਪਾਰਟ ਨੰਬਰ",
+        highlights: "ਖ਼ਾਸੀਅਤਾਂ",
         specs: "ਵੇਰਵੇ",
         minimumOrder: "ਘੱਟੋ-ਘੱਟ ਆਰਡਰ",
-        leadTime: "ਤਿਆਰੀ ਦਾ ਸਮਾਂ",
-        // TODO: translate
-        downloads: "Datasheets and downloads",
-        // TODO: translate
-        related: "Related parts",
-        // TODO: translate
-        enquire: "Request a quote for this part",
+        leadTime: "ਡਿਲੀਵਰੀ ਦਾ ਸਮਾਂ",
+        downloads: "ਡਾਟਾਸ਼ੀਟਾਂ ਅਤੇ ਡਾਊਨਲੋਡ",
+        related: "ਸੰਬੰਧਿਤ ਪੁਰਜ਼ੇ",
+        enquire: "ਇਸ ਪੁਰਜ਼ੇ ਦੀ ਕੀਮਤ ਮੰਗੋ",
         showImage: "ਫੋਟੋ {number} ਦਿਖਾਓ",
       },
     },
     customers: {
-      // TODO: translate
-      title: "Specified by",
+      title: "ਇਨ੍ਹਾਂ ਵੱਲੋਂ ਚੁਣੇ ਗਏ",
       intro: "",
       seeAll: "ਸਾਰੇ ਗਾਹਕ",
       otherGroup: "ਅਤੇ ਹੋਰ",
     },
     works: {
-      // TODO: translate
-      title: "Case studies",
-      // TODO: translate
+      title: "ਕੇਸ ਸਟੱਡੀਆਂ",
       intro:
-        "Where our parts went to work: what the site needed, what we supplied, and how it has held up.",
-      // TODO: translate
-      seeAll: "All case studies",
-      // TODO: translate
-      readStory: "Read the case study",
-      // TODO: translate
-      productTitle: "Where this part is installed",
+        "ਸਾਡੇ ਪੁਰਜ਼ੇ ਕਿੱਥੇ ਕੰਮ ਆਏ: ਥਾਂ ਨੂੰ ਕੀ ਲੋੜ ਸੀ, ਅਸੀਂ ਕੀ ਸਪਲਾਈ ਕੀਤਾ, ਅਤੇ ਇਹ ਕਿੰਨਾ ਟਿਕਿਆ ਹੈ।",
+      seeAll: "ਸਾਰੀਆਂ ਕੇਸ ਸਟੱਡੀਆਂ",
+      readStory: "ਕੇਸ ਸਟੱਡੀ ਪੜ੍ਹੋ",
+      productTitle: "ਇਹ ਪੁਰਜ਼ਾ ਕਿੱਥੇ ਲੱਗਿਆ ਹੈ",
       play: "ਵੀਡੀਓ ਚਲਾਓ",
     },
     stats: {
       title: "ਅੰਕੜਿਆਂ ਵਿੱਚ",
     },
     strengths: {
-      // TODO: translate
-      title: "Why buy from the maker",
+      title: "ਨਿਰਮਾਤਾ ਤੋਂ ਹੀ ਕਿਉਂ ਖ਼ਰੀਦੋ",
       intro: "",
     },
     testimonials: {
       title: "ਸਾਡੇ ਗਾਹਕਾਂ ਵੱਲੋਂ",
     },
     credentials: {
-      // TODO: translate
-      title: "Approvals and credentials",
+      title: "ਮਨਜ਼ੂਰੀਆਂ ਅਤੇ ਯੋਗਤਾਵਾਂ",
       reviewCount: "{count} ਸਮੀਖਿਆਵਾਂ",
       platformLink: "{platform} ’ਤੇ ਸਮੀਖਿਆਵਾਂ",
       experience: "ਤਜਰਬਾ",
@@ -155,102 +120,68 @@ export async function pa(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "ਈਮੇਲ",
-      // TODO: translate
-      whatsappMessage: `Hi ${name}, I’d like to ask about a part.`,
+      whatsappMessage: `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}, ਮੈਂ ਇੱਕ ਪੁਰਜ਼ੇ ਬਾਰੇ ਪੁੱਛਣਾ ਹੈ।`,
     },
     cta: {
       distributor: {
-        // TODO: translate
-        title: "Buy it near you.",
-        // TODO: translate
+        title: "ਆਪਣੇ ਨੇੜੇ ਖ਼ਰੀਦੋ।",
         intro:
-          "Our distributors keep the range in stock. Find the one that covers your area, or ask the factory for a quote.",
-        // TODO: translate
-        titleWithoutDistributors: "Ask the factory.",
-        // TODO: translate
+          "ਸਾਡੇ ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਪੂਰੀ ਰੇਂਜ ਸਟਾਕ ਵਿੱਚ ਰੱਖਦੇ ਹਨ। ਆਪਣੇ ਇਲਾਕੇ ਵਾਲਾ ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਲੱਭੋ, ਜਾਂ ਫ਼ੈਕਟਰੀ ਤੋਂ ਕੀਮਤ ਮੰਗੋ।",
+        titleWithoutDistributors: "ਫ਼ੈਕਟਰੀ ਤੋਂ ਪੁੱਛੋ।",
         introWithoutDistributors:
-          "Send the part number and the quantity, and we’ll quote within one business day.",
+          "ਪਾਰਟ ਨੰਬਰ ਅਤੇ ਮਾਤਰਾ ਭੇਜੋ, ਅਸੀਂ ਇੱਕ ਕੰਮ ਵਾਲੇ ਦਿਨ ਦੇ ਅੰਦਰ ਕੀਮਤ ਦੱਸਾਂਗੇ।",
       },
       twoWays: {
-        // TODO: translate
-        title: "Two ways to buy",
-        // TODO: translate
-        distributorTitle: "Through a distributor",
-        // TODO: translate
+        title: "ਖ਼ਰੀਦਣ ਦੇ ਦੋ ਤਰੀਕੇ",
+        distributorTitle: "ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਰਾਹੀਂ",
         distributorBody:
-          "Stock parts, local delivery and the account terms you already have.",
-        // TODO: translate
-        factoryTitle: "From the factory",
-        // TODO: translate
+          "ਸਟਾਕ ਵਾਲੇ ਪੁਰਜ਼ੇ, ਸਥਾਨਕ ਡਿਲੀਵਰੀ ਅਤੇ ਖਾਤੇ ਦੀਆਂ ਉਹ ਸ਼ਰਤਾਂ ਜੋ ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਤੋਂ ਹਨ।",
+        factoryTitle: "ਫ਼ੈਕਟਰੀ ਤੋਂ ਸਿੱਧਾ",
         factoryBody:
-          "Project quantities, special builds and anything not on the shelf, quoted by us.",
+          "ਪ੍ਰੋਜੈਕਟ ਮਾਤਰਾਵਾਂ, ਖ਼ਾਸ ਆਰਡਰ ’ਤੇ ਬਣੇ ਪੁਰਜ਼ੇ ਅਤੇ ਜੋ ਵੀ ਸ਼ੈਲਫ਼ ’ਤੇ ਨਹੀਂ ਹੈ, ਉਸ ਦੀ ਕੀਮਤ ਅਸੀਂ ਦੱਸਦੇ ਹਾਂ।",
       },
     },
     distributors: {
-      // TODO: translate
-      title: "Find a distributor",
-      // TODO: translate
+      title: "ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਲੱਭੋ",
       intro:
-        "Our parts are stocked by distributors across the region. Buy from the one that covers your area, or ask us for a quote.",
-      // TODO: translate
-      seeAll: "All distributors",
-      // TODO: translate
-      area: "Covers",
-      // TODO: translate
-      phone: "Phone",
-      // TODO: translate
-      email: "Email",
-      // TODO: translate
-      website: "Website",
+        "ਸਾਡੇ ਪੁਰਜ਼ੇ ਪੂਰੇ ਖੇਤਰ ਦੇ ਡਿਸਟ੍ਰੀਬਿਊਟਰਾਂ ਕੋਲ ਸਟਾਕ ਵਿੱਚ ਹੁੰਦੇ ਹਨ। ਆਪਣੇ ਇਲਾਕੇ ਵਾਲੇ ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਤੋਂ ਖ਼ਰੀਦੋ, ਜਾਂ ਸਾਡੇ ਤੋਂ ਕੀਮਤ ਮੰਗੋ।",
+      seeAll: "ਸਾਰੇ ਡਿਸਟ੍ਰੀਬਿਊਟਰ",
+      area: "ਇਲਾਕਾ",
+      phone: "ਫ਼ੋਨ",
+      email: "ਈਮੇਲ",
+      website: "ਵੈੱਬਸਾਈਟ",
     },
     downloads: {
-      // TODO: translate
-      title: "Downloads",
-      // TODO: translate
+      title: "ਡਾਊਨਲੋਡ",
       intro:
-        "Datasheets for every part that has one, and our catalogues and guides, as PDFs.",
-      // TODO: translate
-      general: "Catalogues and guides",
-      // TODO: translate
-      products: "Datasheets by part",
-      // TODO: translate
-      seeAll: "All downloads",
+        "ਹਰ ਉਸ ਪੁਰਜ਼ੇ ਦੀ ਡਾਟਾਸ਼ੀਟ ਜਿਸ ਦੀ ਹੈ, ਅਤੇ ਸਾਡੇ ਕੈਟਾਲਾਗ ਤੇ ਗਾਈਡਾਂ, PDF ਵਿੱਚ।",
+      general: "ਕੈਟਾਲਾਗ ਅਤੇ ਗਾਈਡਾਂ",
+      products: "ਪੁਰਜ਼ੇ ਮੁਤਾਬਕ ਡਾਟਾਸ਼ੀਟਾਂ",
+      seeAll: "ਸਾਰੇ ਡਾਊਨਲੋਡ",
     },
     quality: {
-      // TODO: translate
-      title: "Quality",
-      // TODO: translate
+      title: "ਗੁਣਵੱਤਾ",
       intro:
-        "The certificates we hold, with their numbers so you can check them, and how every part is tested before it ships.",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      number: "No.",
-      // TODO: translate
-      issuer: "Issued by",
-      // TODO: translate
-      validUntil: "Valid until",
-      // TODO: translate
+        "ਸਾਡੇ ਕੋਲ ਮੌਜੂਦ ਸਰਟੀਫ਼ਿਕੇਟ, ਉਨ੍ਹਾਂ ਦੇ ਨੰਬਰਾਂ ਸਮੇਤ ਤਾਂ ਜੋ ਤੁਸੀਂ ਜਾਂਚ ਸਕੋ, ਅਤੇ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਪੁਰਜ਼ੇ ਦੀ ਜਾਂਚ ਕਿਵੇਂ ਹੁੰਦੀ ਹੈ।",
+      certificates: "ਸਰਟੀਫ਼ਿਕੇਟ",
+      number: "ਨੰਬਰ",
+      issuer: "ਜਾਰੀ ਕਰਤਾ",
+      validUntil: "ਇਸ ਤਾਰੀਖ਼ ਤੱਕ ਵੈਧ",
       document: "{name} (PDF)",
-      // TODO: translate
-      inspection: "How we test",
-      // TODO: translate
-      seeAll: "Our quality system",
+      inspection: "ਅਸੀਂ ਜਾਂਚ ਕਿਵੇਂ ਕਰਦੇ ਹਾਂ",
+      seeAll: "ਸਾਡੀ ਗੁਣਵੱਤਾ ਪ੍ਰਣਾਲੀ",
     },
     faq: {
       title: "ਆਮ ਸਵਾਲ",
       all: "ਸਾਰੇ ਸਵਾਲ",
     },
     enquiry: {
-      // TODO: translate
-      title: "Request a quote",
-      // TODO: translate
+      title: "ਕੀਮਤ ਮੰਗੋ",
       intro:
-        "The part number and the quantity are enough to start. An engineer reads every request and replies within one business day.",
+        "ਪਾਰਟ ਨੰਬਰ ਅਤੇ ਮਾਤਰਾ ਨਾਲ ਸ਼ੁਰੂ ਕਰਨਾ ਕਾਫ਼ੀ ਹੈ। ਇੰਜੀਨੀਅਰ ਹਰ ਬੇਨਤੀ ਪੜ੍ਹਦਾ ਹੈ ਅਤੇ ਇੱਕ ਕੰਮ ਵਾਲੇ ਦਿਨ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦਾ ਹੈ।",
     },
     contact: {
-      // TODO: translate
-      addressTitle: "Factory",
+      addressTitle: "ਫ਼ੈਕਟਰੀ",
       phoneTitle: "ਫ਼ੋਨ",
       faxTitle: "ਫ਼ੈਕਸ",
       emailTitle: "ਈਮੇਲ",
@@ -268,18 +199,14 @@ export async function pa(locale: string): Promise<LocalePack> {
       company: "ਕੰਪਨੀ",
       email: "ਈਮੇਲ",
       phone: "ਫ਼ੋਨ",
-      // TODO: translate
-      product: "Part number or product",
+      product: "ਪਾਰਟ ਨੰਬਰ ਜਾਂ ਉਤਪਾਦ",
       quantity: "ਮਾਤਰਾ",
-      // TODO: translate
-      message: "Tell us about the application",
-      // TODO: translate
-      submit: "Send request",
+      message: "ਸਾਨੂੰ ਆਪਣੀ ਵਰਤੋਂ ਬਾਰੇ ਦੱਸੋ",
+      submit: "ਬੇਨਤੀ ਭੇਜੋ",
       reply:
         "ਅਸੀਂ ਇੱਕ ਕੰਮ ਵਾਲੇ ਦਿਨ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦੇ ਹਾਂ। ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਜਵਾਬ ਦੇਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।",
       notification: {
-        // TODO: translate
-        subject: `New quote request from the ${name} website`,
+        subject: `${name} ਦੀ ਵੈੱਬਸਾਈਟ ਤੋਂ ਕੀਮਤ ਦੀ ਨਵੀਂ ਬੇਨਤੀ`,
         from: `${name} ਵੈੱਬਸਾਈਟ`,
       },
     },

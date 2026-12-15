@@ -12,20 +12,15 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         products: "產品",
-        // TODO: translate
-        distributors: "Distributors",
-        // TODO: translate
-        downloads: "Downloads",
-        // TODO: translate
-        quality: "Quality",
+        distributors: "經銷商",
+        downloads: "下載",
+        quality: "品質",
         customers: "客戶",
-        // TODO: translate
-        works: "Case studies",
+        works: "應用案例",
         about: "關於我們",
         faq: "常見問題",
         contact: "聯絡我們",
-        // TODO: translate
-        enquiry: "Request a quote",
+        enquiry: "索取報價",
         home: "首頁",
       },
       main: "主選單",
@@ -36,106 +31,75 @@ export async function zhHant(locale: string): Promise<LocalePack> {
     skipToContent: "跳到主要內容",
     menu: "選單",
     logoHome: `${name} 首頁`,
-    // TODO: translate
-    enquire: "Request a quote",
-    // TODO: translate
-    findDistributor: "Find a distributor",
+    enquire: "索取報價",
+    findDistributor: "尋找經銷商",
     callPhone: "撥打 {phone}",
-    // TODO: translate
-    folio: "p. {number}",
+    folio: "第 {number} 頁",
     switchToDark: "切換為深色模式",
     switchToLight: "切換為淺色模式",
     photoPlaceholder: "照片：",
     stars: "{score} 顆星（滿分 5 顆）",
     hero: {
-      // TODO: translate
-      title: "The full range, by part number.",
-      // TODO: translate
+      title: "完整產品系列，依料號查詢。",
       intro: city
-        ? `${name} designs and makes its own product lines in ${city}. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`
-        : `${name} designs and makes its own product lines. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`,
-      // TODO: translate
-      browse: "Browse the range",
-      // TODO: translate
-      contents: "In this catalogue",
-      // TODO: translate
-      edition: "Catalogue {year}",
+        ? `${name} 在 ${city} 自行設計並製造多條產品線。查詢料號、下載規格書，並向您附近的經銷商採購，或直接向工廠購買。`
+        : `${name} 自行設計並製造多條產品線。查詢料號、下載規格書，並向您附近的經銷商採購，或直接向工廠購買。`,
+      browse: "瀏覽全系列產品",
+      contents: "本型錄內容",
+      edition: "{year} 年版型錄",
     },
     products: {
-      // TODO: translate
-      title: "The range",
-      // TODO: translate
+      title: "產品系列",
       intro:
-        "Every product line we make, by section. Each part has its number, its specifications and its datasheet.",
-      // TODO: translate
-      seeAll: "The full range",
-      // TODO: translate
-      count: "{count} parts",
-      // TODO: translate
-      countOne: "1 part",
-      // TODO: translate
-      index: "Catalogue sections",
-      // TODO: translate
-      section: "Section",
+        "我們製造的每條產品線，依分類排列。每個料號都附有編號、規格與規格書。",
+      seeAll: "完整產品系列",
+      count: "{count} 個料號",
+      countOne: "1 個料號",
+      index: "型錄分類",
+      section: "分類",
       featured: {
-        // TODO: translate
-        title: "Most specified",
-        // TODO: translate
-        intro:
-          "The parts distributors keep on the shelf and engineers ask for by number.",
+        title: "最常被指定採用",
+        intro: "經銷商備有現貨、工程師直接指名料號訂購的產品。",
       },
       detail: {
-        // TODO: translate
-        sku: "Part No.",
-        // TODO: translate
-        highlights: "Features",
+        sku: "料號",
+        highlights: "特點",
         specs: "規格",
         minimumOrder: "最低訂購量",
         leadTime: "交期",
-        // TODO: translate
-        downloads: "Datasheets and downloads",
-        // TODO: translate
-        related: "Related parts",
-        // TODO: translate
-        enquire: "Request a quote for this part",
+        downloads: "規格書與下載",
+        related: "相關料號",
+        enquire: "索取此料號的報價",
         showImage: "顯示第 {number} 張照片",
       },
     },
     customers: {
-      // TODO: translate
-      title: "Specified by",
+      title: "指定採用單位",
       intro: "",
       seeAll: "全部客戶",
       otherGroup: "還有",
     },
     works: {
-      // TODO: translate
-      title: "Case studies",
-      // TODO: translate
+      title: "應用案例",
       intro:
-        "Where our parts went to work: what the site needed, what we supplied, and how it has held up.",
-      // TODO: translate
-      seeAll: "All case studies",
-      // TODO: translate
-      readStory: "Read the case study",
-      // TODO: translate
-      productTitle: "Where this part is installed",
+        "我們的產品用在哪裡：現場需要什麼、我們提供了什麼，以及長期使用的表現。",
+      seeAll: "全部案例",
+      readStory: "閱讀案例",
+      productTitle: "此產品安裝在哪裡",
       play: "播放影片",
     },
     stats: {
       title: "數字說話",
     },
     strengths: {
-      // TODO: translate
-      title: "Why buy from the maker",
+      title: "為什麼直接向製造商採購",
       intro: "",
     },
     testimonials: {
       title: "客戶的評語",
     },
     credentials: {
-      // TODO: translate
-      title: "Approvals and credentials",
+      title: "核准與資格",
       reviewCount: "{count} 則評價",
       platformLink: "{platform} 上的評價",
       experience: "經驗",
@@ -156,102 +120,64 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "電子郵件",
-      // TODO: translate
-      whatsappMessage: `Hi ${name}, I’d like to ask about a part.`,
+      whatsappMessage: `您好，${name}，我想詢問一個料號的相關資訊。`,
     },
     cta: {
       distributor: {
-        // TODO: translate
-        title: "Buy it near you.",
-        // TODO: translate
+        title: "就近採購。",
         intro:
-          "Our distributors keep the range in stock. Find the one that covers your area, or ask the factory for a quote.",
-        // TODO: translate
-        titleWithoutDistributors: "Ask the factory.",
-        // TODO: translate
+          "我們的經銷商備有全系列現貨。找到服務您所在地區的經銷商，或向工廠索取報價。",
+        titleWithoutDistributors: "直接洽詢工廠。",
         introWithoutDistributors:
-          "Send the part number and the quantity, and we’ll quote within one business day.",
+          "請提供料號與數量，我們會在一個工作天內報價。",
       },
       twoWays: {
-        // TODO: translate
-        title: "Two ways to buy",
-        // TODO: translate
-        distributorTitle: "Through a distributor",
-        // TODO: translate
-        distributorBody:
-          "Stock parts, local delivery and the account terms you already have.",
-        // TODO: translate
-        factoryTitle: "From the factory",
-        // TODO: translate
-        factoryBody:
-          "Project quantities, special builds and anything not on the shelf, quoted by us.",
+        title: "兩種購買方式",
+        distributorTitle: "透過經銷商",
+        distributorBody: "現貨、在地配送，以及您既有的帳戶條件。",
+        factoryTitle: "直接向工廠採購",
+        factoryBody: "專案數量、特殊訂製，以及貨架上沒有的品項，由我們報價。",
       },
     },
     distributors: {
-      // TODO: translate
-      title: "Find a distributor",
-      // TODO: translate
+      title: "尋找經銷商",
       intro:
-        "Our parts are stocked by distributors across the region. Buy from the one that covers your area, or ask us for a quote.",
-      // TODO: translate
-      seeAll: "All distributors",
-      // TODO: translate
-      area: "Covers",
-      // TODO: translate
-      phone: "Phone",
-      // TODO: translate
-      email: "Email",
-      // TODO: translate
-      website: "Website",
+        "我們的產品由各地經銷商備貨。請向服務您所在地區的經銷商採購，或向我們索取報價。",
+      seeAll: "全部經銷商",
+      area: "服務區域",
+      phone: "電話",
+      email: "電子郵件",
+      website: "網站",
     },
     downloads: {
-      // TODO: translate
-      title: "Downloads",
-      // TODO: translate
-      intro:
-        "Datasheets for every part that has one, and our catalogues and guides, as PDFs.",
-      // TODO: translate
-      general: "Catalogues and guides",
-      // TODO: translate
-      products: "Datasheets by part",
-      // TODO: translate
-      seeAll: "All downloads",
+      title: "下載",
+      intro: "每個料號的規格書（若有），以及我們的型錄與指南，皆為 PDF 檔案。",
+      general: "型錄與指南",
+      products: "各料號規格書",
+      seeAll: "全部下載",
     },
     quality: {
-      // TODO: translate
-      title: "Quality",
-      // TODO: translate
-      intro:
-        "The certificates we hold, with their numbers so you can check them, and how every part is tested before it ships.",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      number: "No.",
-      // TODO: translate
-      issuer: "Issued by",
-      // TODO: translate
-      validUntil: "Valid until",
-      // TODO: translate
-      document: "{name} (PDF)",
-      // TODO: translate
-      inspection: "How we test",
-      // TODO: translate
-      seeAll: "Our quality system",
+      title: "品質",
+      intro: "我們持有的證書及其編號（供您查驗），以及每項產品出貨前如何測試。",
+      certificates: "證書",
+      number: "編號",
+      issuer: "發證機構",
+      validUntil: "有效期限",
+      document: "{name}（PDF）",
+      inspection: "我們如何測試",
+      seeAll: "我們的品質系統",
     },
     faq: {
       title: "常見問題",
       all: "全部問題",
     },
     enquiry: {
-      // TODO: translate
-      title: "Request a quote",
-      // TODO: translate
+      title: "索取報價",
       intro:
-        "The part number and the quantity are enough to start. An engineer reads every request and replies within one business day.",
+        "提供料號與數量即可開始。工程師會親自閱讀每份需求，並於一個工作天內回覆。",
     },
     contact: {
-      // TODO: translate
-      addressTitle: "Factory",
+      addressTitle: "工廠",
       phoneTitle: "電話",
       faxTitle: "傳真",
       emailTitle: "電子郵件",
@@ -269,17 +195,13 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       company: "公司名稱",
       email: "電子郵件",
       phone: "電話",
-      // TODO: translate
-      product: "Part number or product",
+      product: "料號或產品",
       quantity: "數量",
-      // TODO: translate
-      message: "Tell us about the application",
-      // TODO: translate
-      submit: "Send request",
+      message: "請告訴我們應用情況",
+      submit: "送出需求",
       reply: "我們會在一個工作天內回覆。您的資料僅用於回覆您。",
       notification: {
-        // TODO: translate
-        subject: `New quote request from the ${name} website`,
+        subject: `${name} 網站的新報價需求`,
         from: `${name} 網站`,
       },
     },

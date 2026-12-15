@@ -12,20 +12,15 @@ export async function es(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         products: "Productos",
-        // TODO: translate
-        distributors: "Distributors",
-        // TODO: translate
-        downloads: "Downloads",
-        // TODO: translate
-        quality: "Quality",
+        distributors: "Distribuidores",
+        downloads: "Descargas",
+        quality: "Calidad",
         customers: "Clientes",
-        // TODO: translate
-        works: "Case studies",
+        works: "Casos de estudio",
         about: "Nosotros",
         faq: "Preguntas",
         contact: "Contacto",
-        // TODO: translate
-        enquiry: "Request a quote",
+        enquiry: "Solicitar cotización",
         home: "Inicio",
       },
       main: "Principal",
@@ -36,106 +31,76 @@ export async function es(locale: string): Promise<LocalePack> {
     skipToContent: "Saltar al contenido",
     menu: "Menú",
     logoHome: `Inicio de ${name}`,
-    // TODO: translate
-    enquire: "Request a quote",
-    // TODO: translate
-    findDistributor: "Find a distributor",
+    enquire: "Solicitar cotización",
+    findDistributor: "Encuentra un distribuidor",
     callPhone: "Llamar al {phone}",
-    // TODO: translate
-    folio: "p. {number}",
+    folio: "pág. {number}",
     switchToDark: "Cambiar al modo oscuro",
     switchToLight: "Cambiar al modo claro",
     photoPlaceholder: "Foto:",
     stars: "{score} de 5 estrellas",
     hero: {
-      // TODO: translate
-      title: "The full range, by part number.",
-      // TODO: translate
+      title: "Toda la gama, por número de parte.",
       intro: city
-        ? `${name} designs and makes its own product lines in ${city}. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`
-        : `${name} designs and makes its own product lines. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`,
-      // TODO: translate
-      browse: "Browse the range",
-      // TODO: translate
-      contents: "In this catalogue",
-      // TODO: translate
-      edition: "Catalogue {year}",
+        ? `${name} diseña y fabrica sus propias líneas de productos en ${city}. Busca la pieza, descarga su ficha técnica y cómprala con un distribuidor cercano o directamente en la fábrica.`
+        : `${name} diseña y fabrica sus propias líneas de productos. Busca la pieza, descarga su ficha técnica y cómprala con un distribuidor cercano o directamente en la fábrica.`,
+      browse: "Ver la gama",
+      contents: "En este catálogo",
+      edition: "Catálogo {year}",
     },
     products: {
-      // TODO: translate
-      title: "The range",
-      // TODO: translate
+      title: "La gama",
       intro:
-        "Every product line we make, by section. Each part has its number, its specifications and its datasheet.",
-      // TODO: translate
-      seeAll: "The full range",
-      // TODO: translate
-      count: "{count} parts",
-      // TODO: translate
-      countOne: "1 part",
-      // TODO: translate
-      index: "Catalogue sections",
-      // TODO: translate
-      section: "Section",
+        "Todas las líneas de productos que fabricamos, por sección. Cada pieza tiene su número, sus especificaciones y su ficha técnica.",
+      seeAll: "Toda la gama",
+      count: "{count} piezas",
+      countOne: "1 pieza",
+      index: "Secciones del catálogo",
+      section: "Sección",
       featured: {
-        // TODO: translate
-        title: "Most specified",
-        // TODO: translate
+        title: "Las más especificadas",
         intro:
-          "The parts distributors keep on the shelf and engineers ask for by number.",
+          "Las piezas que los distribuidores tienen en existencia y que los ingenieros piden por número.",
       },
       detail: {
-        // TODO: translate
-        sku: "Part No.",
-        // TODO: translate
-        highlights: "Features",
+        sku: "N.º de parte",
+        highlights: "Características",
         specs: "Especificaciones",
         minimumOrder: "Pedido mínimo",
         leadTime: "Plazo de entrega",
-        // TODO: translate
-        downloads: "Datasheets and downloads",
-        // TODO: translate
-        related: "Related parts",
-        // TODO: translate
-        enquire: "Request a quote for this part",
+        downloads: "Fichas técnicas y descargas",
+        related: "Piezas relacionadas",
+        enquire: "Solicitar cotización de esta pieza",
         showImage: "Ver la foto {number}",
       },
     },
     customers: {
-      // TODO: translate
-      title: "Specified by",
+      title: "Especificado por",
       intro: "",
       seeAll: "Todos los clientes",
       otherGroup: "Y también",
     },
     works: {
-      // TODO: translate
-      title: "Case studies",
-      // TODO: translate
+      title: "Casos de estudio",
       intro:
-        "Where our parts went to work: what the site needed, what we supplied, and how it has held up.",
-      // TODO: translate
-      seeAll: "All case studies",
-      // TODO: translate
-      readStory: "Read the case study",
-      // TODO: translate
-      productTitle: "Where this part is installed",
+        "Dónde han trabajado nuestras piezas: qué necesitaba la instalación, qué suministramos y cómo ha resistido el uso.",
+      seeAll: "Todos los casos de estudio",
+      readStory: "Leer el caso de estudio",
+      productTitle: "Dónde está instalada esta pieza",
       play: "Reproducir video",
     },
     stats: {
       title: "En cifras",
     },
     strengths: {
-      // TODO: translate
-      title: "Why buy from the maker",
+      title: "Por qué comprar al fabricante",
       intro: "",
     },
     testimonials: {
       title: "Lo que dicen nuestros clientes",
     },
     credentials: {
-      // TODO: translate
-      title: "Approvals and credentials",
+      title: "Aprobaciones y acreditaciones",
       reviewCount: "{count} reseñas",
       platformLink: "Reseñas en {platform}",
       experience: "Experiencia",
@@ -156,102 +121,68 @@ export async function es(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "Correo",
-      // TODO: translate
-      whatsappMessage: `Hi ${name}, I’d like to ask about a part.`,
+      whatsappMessage: `Hola ${name}, quisiera hacer una consulta sobre una pieza.`,
     },
     cta: {
       distributor: {
-        // TODO: translate
-        title: "Buy it near you.",
-        // TODO: translate
+        title: "Cómpralo cerca de ti.",
         intro:
-          "Our distributors keep the range in stock. Find the one that covers your area, or ask the factory for a quote.",
-        // TODO: translate
-        titleWithoutDistributors: "Ask the factory.",
-        // TODO: translate
+          "Nuestros distribuidores tienen la gama en existencia. Encuentra el que atiende tu zona o pide una cotización a la fábrica.",
+        titleWithoutDistributors: "Pregunta a la fábrica.",
         introWithoutDistributors:
-          "Send the part number and the quantity, and we’ll quote within one business day.",
+          "Envíanos el número de parte y la cantidad, y cotizamos en un plazo de un día hábil.",
       },
       twoWays: {
-        // TODO: translate
-        title: "Two ways to buy",
-        // TODO: translate
-        distributorTitle: "Through a distributor",
-        // TODO: translate
+        title: "Dos formas de comprar",
+        distributorTitle: "Con un distribuidor",
         distributorBody:
-          "Stock parts, local delivery and the account terms you already have.",
-        // TODO: translate
-        factoryTitle: "From the factory",
-        // TODO: translate
+          "Piezas en existencia, entrega local y las condiciones de cuenta que ya tienes.",
+        factoryTitle: "Directo de fábrica",
         factoryBody:
-          "Project quantities, special builds and anything not on the shelf, quoted by us.",
+          "Cantidades para proyectos, fabricaciones especiales y todo lo que no está en existencia, cotizado por nosotros.",
       },
     },
     distributors: {
-      // TODO: translate
-      title: "Find a distributor",
-      // TODO: translate
+      title: "Encuentra un distribuidor",
       intro:
-        "Our parts are stocked by distributors across the region. Buy from the one that covers your area, or ask us for a quote.",
-      // TODO: translate
-      seeAll: "All distributors",
-      // TODO: translate
-      area: "Covers",
-      // TODO: translate
-      phone: "Phone",
-      // TODO: translate
-      email: "Email",
-      // TODO: translate
-      website: "Website",
+        "Nuestras piezas están en existencia con distribuidores de toda la región. Compra con el que atiende tu zona o pídenos una cotización.",
+      seeAll: "Todos los distribuidores",
+      area: "Cobertura",
+      phone: "Teléfono",
+      email: "Correo",
+      website: "Sitio web",
     },
     downloads: {
-      // TODO: translate
-      title: "Downloads",
-      // TODO: translate
+      title: "Descargas",
       intro:
-        "Datasheets for every part that has one, and our catalogues and guides, as PDFs.",
-      // TODO: translate
-      general: "Catalogues and guides",
-      // TODO: translate
-      products: "Datasheets by part",
-      // TODO: translate
-      seeAll: "All downloads",
+        "Las fichas técnicas de cada pieza que tiene una, y nuestros catálogos y guías, en PDF.",
+      general: "Catálogos y guías",
+      products: "Fichas técnicas por pieza",
+      seeAll: "Todas las descargas",
     },
     quality: {
-      // TODO: translate
-      title: "Quality",
-      // TODO: translate
+      title: "Calidad",
       intro:
-        "The certificates we hold, with their numbers so you can check them, and how every part is tested before it ships.",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      number: "No.",
-      // TODO: translate
-      issuer: "Issued by",
-      // TODO: translate
-      validUntil: "Valid until",
-      // TODO: translate
+        "Los certificados que tenemos, con sus números para que puedas verificarlos, y cómo se prueba cada pieza antes de enviarla.",
+      certificates: "Certificados",
+      number: "N.º",
+      issuer: "Emitido por",
+      validUntil: "Válido hasta",
       document: "{name} (PDF)",
-      // TODO: translate
-      inspection: "How we test",
-      // TODO: translate
-      seeAll: "Our quality system",
+      inspection: "Cómo probamos",
+      seeAll: "Nuestro sistema de calidad",
     },
     faq: {
       title: "Preguntas frecuentes",
       all: "Todas las preguntas",
     },
     enquiry: {
-      // TODO: translate
-      title: "Request a quote",
-      // TODO: translate
+      title: "Solicitar cotización",
       intro:
-        "The part number and the quantity are enough to start. An engineer reads every request and replies within one business day.",
+        "Basta con el número de parte y la cantidad para empezar. Un ingeniero lee cada solicitud y responde en un plazo de un día hábil.",
     },
     contact: {
-      // TODO: translate
-      addressTitle: "Factory",
+      addressTitle: "Fábrica",
       phoneTitle: "Teléfono",
       faxTitle: "Fax",
       emailTitle: "Correo",
@@ -269,18 +200,14 @@ export async function es(locale: string): Promise<LocalePack> {
       company: "Empresa",
       email: "Correo",
       phone: "Teléfono",
-      // TODO: translate
-      product: "Part number or product",
+      product: "Número de parte o producto",
       quantity: "Cantidad",
-      // TODO: translate
-      message: "Tell us about the application",
-      // TODO: translate
-      submit: "Send request",
+      message: "Cuéntanos sobre la aplicación",
+      submit: "Enviar solicitud",
       reply:
         "Respondemos en un día hábil. Tus datos solo se usan para responderte.",
       notification: {
-        // TODO: translate
-        subject: `New quote request from the ${name} website`,
+        subject: `Nueva solicitud de cotización desde el sitio web de ${name}`,
         from: `Sitio web de ${name}`,
       },
     },
