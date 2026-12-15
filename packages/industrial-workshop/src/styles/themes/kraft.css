@@ -14,11 +14,11 @@
   --color-base-200: #f1e7d3;
   --color-base-300: #c4aa7e;
   --color-base-content: #1f1a13;
-  --color-primary: #a8231b;
+  --color-primary: #9e2019;
   --color-primary-content: #f8efe0;
   --color-secondary: #3a3127;
   --color-secondary-content: #f1e7d3;
-  --color-accent: #a8231b;
+  --color-accent: #9e2019;
   --color-accent-content: #f8efe0;
   --color-neutral: #1f1a13;
   --color-neutral-content: #ecdfc4;
@@ -28,7 +28,7 @@
   --color-success-content: #f1e7d3;
   --color-warning: #8a5a00;
   --color-warning-content: #f8efe0;
-  --color-error: #a8231b;
+  --color-error: #9e2019;
   --color-error-content: #f8efe0;
   --radius-selector: 0.125rem;
   --radius-field: 0.125rem;
