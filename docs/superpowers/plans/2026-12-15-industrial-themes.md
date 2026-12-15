@@ -82,7 +82,7 @@ productSchema: {
 customerSchema: { name; logo?: string; url?: string; group?: string; featured = false; colorLogo = false }
 // stat.ts
 statSchema: { value: string; label: string }
-// work.ts: workSchema gains  product?: string; customer?: string
+// work.ts: workSchema gains  product?: string; customer?: string; industry?: string
 // contact.ts: contactSchema gains  fax?: string
 
 // product-views.ts (exported from ./server); `T extends { id: string; data: ProductData }`
@@ -158,7 +158,8 @@ samples: { title, body } # the "ask for our sample pack" line
 enquiry: { quantities: [string] } # choices for the quantity field; a free-text field without it
 ```
 
-- [ ] **Step 1:** Copy `packages/home-studio` to `packages/industrial-workshop`; rename package, Nx project,
+- [ ] **Step 1:** Copy `packages/home-studio` to `packages/industrial-workshop` (then `npm install` at the
+  root so the workspace links it; commit the `package-lock.json` change); rename package, Nx project,
   integration (`industrialWorkshop`), options type, README title, cspell. Remove services, use cases, guides and
   booking (collections, schemas, queries, paths, sections, wording keys, nav entries). Leave the components that
   remain compiling; their redesign is Task 3.
@@ -273,14 +274,14 @@ Works, Process, Samples, Credentials, Testimonials, Faq (home only), Cta.
 
 ---
 
-### Tasks 6, 7, 8: `industrial-works`, `industrial-catalog`, `industrial-group`
+### Shared instructions for Tasks 6, 7 and 8
 
-Independent of each other; each starts after Task 5 as a copy of `industrial-workshop` and its demo, and each
+Run one after another (they share the lockfile and root files); each starts after Task 5 as a copy of `industrial-workshop` and its demo, and each
 runs Task 3's design steps, Task 4's steps 2 to 7 and Task 5's steps for its own packages. Names not listed are
 the builder's, within the design idea. Each keeps the six catalog slots with two variants named for its design,
 and every shared section.
 
-**Task 6: `industrial-works`** (mid-size contract manufacturer)
+### Task 6: `industrial-works` (mid-size contract manufacturer)
 
 - Design: engineering drawing. Title block (drawn by, sheet, revision) as the page header and footer motif,
   dimension lines and leader callouts on photos, a sheet grid with zone letters, technical lettering.
@@ -296,7 +297,7 @@ and every shared section.
 - Demo: Brightwater Precision, Grand Rapids MI: CNC machining and sheet metal. Categories are part families
   (turned parts, milled housings, sheet-metal enclosures, assemblies); products are example parts.
 
-**Task 7: `industrial-catalog`** (mid-size, own product lines)
+### Task 7: `industrial-catalog` (mid-size, own product lines)
 
 - Design: parts catalogue. Part numbers set large, index tabs down the page edge for categories, ruled spec
   tables, page-corner folios. Themes `enamel` (default: enamel-sign white, deep green, red) and `galvanized`
@@ -310,7 +311,7 @@ and every shared section.
 - Demo: Halvorsen Valve & Fitting, Tulsa OK: ball valves, check valves, fittings, actuators; sixteen products
   with part numbers and spec tables; placeholder PDF datasheets in `public/downloads/`.
 
-**Task 8: `industrial-group`** (large exporter, several plants)
+### Task 8: `industrial-group` (large exporter, several plants)
 
 - Design: datasheet and annual report. Restrained grid, very large figures, hairline rules, locations as a
   table with coordinates rather than a map API. Themes `steel` (default) and `cobalt`.
@@ -318,7 +319,7 @@ and every shared section.
   lists `salesContacts` by region above the form; enquiry form adds `country`.
 - Adds everything Task 7 adds, plus: `industries/*.md` collection (`title`, `summary`, `image?`,
   `products: [id]`) with `IndustriesSection`, `/industries/` and `/industries/[slug]/` (its products and the
-  works whose new `industry` field names it; add `industry?: string` to `workSchema` in business-schemas);
+  works whose `industry` field names it);
   `locations.yaml` (`name`, `role` plant | office | warehouse as free text, `address`, `headcount?`,
   `certificates: [string]`, `geo?`) with `LocationsSection` and `/locations/`; `company.yaml`
   `salesContacts: [{ region, name?, phone?, email? }]` and `timeline: [{ year, title, body? }]` with
