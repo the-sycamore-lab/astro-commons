@@ -18,7 +18,7 @@ interface Props {
 const { images } = Astro.props;
 const text = await getText(Astro.currentLocale);
 const [lead] = images;
-const mainClass = "aspect-square w-full";
+const mainClass = "aspect-4/3 w-full";
 const thumbnails = images.map((image, index) => ({
   ...image,
   href: getPublicUrl(image.src),
@@ -61,14 +61,14 @@ const hasThumbnails = thumbnails.length > 1;
                 <Photo
                   src={image.src}
                   alt={image.alt}
-                  class="aspect-square w-full"
+                  class="aspect-4/3 w-full"
                 />
               </a>
             ) : (
               <div class="sheet p-1">
                 <Photo
                   alt={image.alt}
-                  class="aspect-square w-full p-1! [&>span]:hidden"
+                  class="aspect-4/3 w-full p-1! [&>span]:hidden"
                 />
               </div>
             )}
