@@ -1,0 +1,36 @@
+---
+/**
+ * The contact page's body: the enquiry form beside the company's email, phone,
+ * address and hours. The email and phone show when contact sets them. When the
+ * form has nowhere to send (no Web3Forms key and no contact.email) it goes with
+ * its title and intro, and the details take the full width.
+ * Built from EnquirySectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { EnquiryForm } from "../forms";
+import { ContactLinks } from "../ui";
+import AddressBlock from "./address-block.astro";
+import EmailBlock from "./email-block.astro";
+import EnquirySectionContainer from "./enquiry-section-container.astro";
+import HoursBlock from "./hours-block.astro";
+import PhoneBlock from "./phone-block.astro";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const text = await getText(Astro.currentLocale);
+---
+
+<EnquirySectionContainer {...Astro.props}>
+  <EnquiryForm slot="form" />
+  <EmailBlock slot="details" />
+  <PhoneBlock slot="details" />
+  <AddressBlock slot="details" />
+  <HoursBlock slot="details" />
+  <ContactLinks
+    slot="details"
+    title={text.contactLinks.title}
+    exclude={["call", "email"]}
+  />
+</EnquirySectionContainer>

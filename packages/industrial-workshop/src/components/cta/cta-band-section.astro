@@ -1,0 +1,27 @@
+---
+/**
+ * CTA variant: a full-width band in inverted ink with a headline and the
+ * enquiry button. The default; the strongest contrast on the page.
+ * Built from CtaBandSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { ContactLinks, EnquireButton } from "../ui";
+import CtaBandSectionContainer from "./cta-band-section-container.astro";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+---
+
+<CtaBandSectionContainer {...Astro.props}>
+  <EnquireButton
+    slot="actions"
+    class="border-neutral-content bg-neutral-content text-neutral btn-lg hover:bg-neutral-content/85"
+  />
+  <ContactLinks
+    slot="bottom"
+    class="mt-12 border-t border-neutral-content/20 pt-8"
+    buttonClass="border-neutral-content/30 btn-outline text-neutral-content hover:border-neutral-content hover:bg-neutral-content hover:text-neutral"
+    title={text.contactLinks.title}
+  />
+</CtaBandSectionContainer>

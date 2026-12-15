@@ -1,0 +1,28 @@
+---
+/**
+ * CtaSplitSection's frame: the headline and optional intro, `panels` side by
+ * side in hairline-ruled cards, and `bottom` under them. Fill it with the
+ * parts CtaSplitSection uses (EnquireOptionCard, ContactLinks) to build a CTA
+ * that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.split.title, intro } = Astro.props;
+const hasPanels = Astro.slots.has("panels");
+---
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="font-display text-4xl sm:text-5xl">{title}</h2>
+    {intro && <p class="mt-4 max-w-xl text-lg text-base-content/70">{intro}</p>}
+    {hasPanels && (
+      <div class="mt-12 grid gap-px overflow-hidden rounded-box border hairline bg-base-300">
+        <slot name="panels" />
+      </div>
+    )}
+    <slot name="bottom" />
+  </div>
+</section>

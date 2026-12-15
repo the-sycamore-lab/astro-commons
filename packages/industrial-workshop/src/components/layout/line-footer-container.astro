@@ -1,0 +1,20 @@
+---
+/**
+ * LineFooter's frame: one row over a hairline, `start` on the left and `end`
+ * in quieter type on the right. Fill it with the parts LineFooter uses
+ * (FooterNavLinks, EmailLink, PrivacyLink, CopyrightLine) to build a footer
+ * that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+---
+
+<footer class="mt-8 border-t hairline">
+  <div class="wrap flex flex-col gap-6 py-10 text-sm lg:flex-row lg:items-center lg:justify-between">
+    <slot name="start" />
+    {hasEnd && (
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-base-content/60">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+</footer>

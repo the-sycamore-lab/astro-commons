@@ -1,0 +1,20 @@
+---
+/**
+ * CTA variant: a panel offering to write to us, with a sentence on what
+ * happens next.
+ * Built from CtaSplitSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { ContactLinks } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+import CtaSplitSectionContainer from "./cta-split-section-container.astro";
+import EnquireOptionCard from "./enquire-option-card.astro";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+---
+
+<CtaSplitSectionContainer {...Astro.props}>
+  <EnquireOptionCard slot="panels" />
+  <ContactLinks slot="bottom" class="mt-8" title={text.contactLinks.title} />
+</CtaSplitSectionContainer>
