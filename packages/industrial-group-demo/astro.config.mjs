@@ -8,7 +8,7 @@ export default defineConfig({
   // Each locale other than English has its pages in src/pages/<locale>/ and its content in src/content/<locale>/.
   i18n: {
     defaultLocale: "en",
-    locales: ["en", "es", "zh-hant", "zh-hans"],
+    locales: ["en", "es", "zh-hant", "zh-hans", "pa"],
   },
   integrations: [
     industrialGroup({
