@@ -10,6 +10,8 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const emailHref =
+  company.contact.email && `mailto:${company.contact.email}`;
 
 <PrivacyLayout title="隐私政策">
 
@@ -17,7 +19,13 @@ export const company = entry.data;
 
 本网站不使用广告或跟踪 Cookie。
 
-如需查询我们持有您的哪些信息，或要求删除，请发邮件至 <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>。
+{emailHref && (
+
+  <p>
+    如需查询我们持有您的哪些信息，或要求删除，请发邮件至{" "}
+    <a href={emailHref}>{company.contact.email}</a>。
+  </p>
+)}
 
 上线前，请用客户自己的政策替换本页。
 

@@ -10,6 +10,8 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const emailHref =
+  company.contact.email && `mailto:${company.contact.email}`;
 
 <PrivacyLayout title="Privacy policy">
 
@@ -17,7 +19,13 @@ export const company = entry.data;
 
 The site doesn’t use advertising or tracking cookies.
 
-To ask what we hold about you or to have it deleted, email <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.
+{emailHref && (
+
+  <p>
+    To ask what we hold about you or to have it deleted, email{" "}
+    <a href={emailHref}>{company.contact.email}</a>.
+  </p>
+)}
 
 Replace this page with the client’s own policy before launch.
 

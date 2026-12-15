@@ -10,6 +10,8 @@ export const entry = await getLocalizedEntry(
   singletonEntryIds.company,
 );
 export const company = entry.data;
+export const emailHref =
+  company.contact.email && `mailto:${company.contact.email}`;
 
 <PrivacyLayout title="ਗੋਪਨੀਯਤਾ ਨੀਤੀ">
 
@@ -17,7 +19,13 @@ export const company = entry.data;
 
 ਇਹ ਸਾਈਟ ਇਸ਼ਤਿਹਾਰਾਂ ਜਾਂ ਪਿੱਛਾ ਕਰਨ ਵਾਲੀਆਂ ਕੁਕੀਜ਼ ਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕਰਦੀ।
 
-ਇਹ ਪੁੱਛਣ ਲਈ ਕਿ ਸਾਡੇ ਕੋਲ ਤੁਹਾਡੇ ਬਾਰੇ ਕੀ ਹੈ, ਜਾਂ ਉਸ ਨੂੰ ਮਿਟਾਉਣ ਲਈ, ਇੱਥੇ ਈਮੇਲ ਕਰੋ: <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>।
+{emailHref && (
+
+  <p>
+    ਇਹ ਪੁੱਛਣ ਲਈ ਕਿ ਸਾਡੇ ਕੋਲ ਤੁਹਾਡੇ ਬਾਰੇ ਕੀ ਹੈ, ਜਾਂ ਉਸ ਨੂੰ ਮਿਟਾਉਣ ਲਈ, ਇੱਥੇ ਈਮੇਲ ਕਰੋ:{" "}
+    <a href={emailHref}>{company.contact.email}</a>।
+  </p>
+)}
 
 ਲਾਂਚ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਪੰਨੇ ਨੂੰ ਗਾਹਕ ਦੀ ਆਪਣੀ ਨੀਤੀ ਨਾਲ ਬਦਲ ਦਿਓ।
 
