@@ -9,89 +9,52 @@ export function zhHansGroupText(): GroupPack {
   return {
     cta: {
       salesDesk: {
-        // TODO: translate
-        title: "Talk to the sales office for your region",
-        // TODO: translate
+        title: "联系您所在地区的销售办事处",
         intro:
-          "Every region has its own sales team, in its own time zone and language. Tell them the part and the volume, and they will quote.",
+          "每个地区都有自己的销售团队，使用当地时区和语言。告诉他们零件和数量，他们就会报价。",
       },
       correspondence: {
-        // TODO: translate
-        title: "Write to us, or call",
-        // TODO: translate
-        writeTitle: "Write to us",
-        // TODO: translate
-        writeBody:
-          "Send the part numbers, the volumes and the delivery country. A quote comes back within two business days.",
-        // TODO: translate
-        callTitle: "Call us",
-        // TODO: translate
-        callBody:
-          "For a running programme, a delivery date or a question about a drawing.",
+        title: "来信或来电",
+        writeTitle: "给我们写信",
+        writeBody: "请提供型号、数量和交货国家。报价会在两个工作日内回复。",
+        callTitle: "给我们打电话",
+        callBody: "适用于进行中的项目、交货日期，或图纸相关问题。",
       },
     },
     industries: {
-      // TODO: translate
-      title: "Industries we serve",
-      // TODO: translate
-      intro:
-        "The markets our parts go into, and what we make for each of them.",
-      // TODO: translate
-      seeAll: "All industries",
-      // TODO: translate
-      more: "{industry}: products and case studies",
-      // TODO: translate
-      products: "Products for this industry",
-      // TODO: translate
-      works: "Case studies",
+      title: "我们服务的行业",
+      intro: "我们的零件所应用的市场，以及我们为各行业生产的产品。",
+      seeAll: "全部行业",
+      more: "{industry}：产品与案例",
+      products: "此行业的产品",
+      works: "案例",
     },
     locations: {
-      // TODO: translate
-      title: "Plants and offices",
-      // TODO: translate
-      intro:
-        "Where we make, stock and sell, with what each site holds and where to find it.",
-      // TODO: translate
-      seeAll: "All locations",
-      // TODO: translate
-      site: "Site",
-      // TODO: translate
-      role: "Role",
-      // TODO: translate
-      address: "Address",
-      // TODO: translate
-      headcount: "People",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      coordinates: "Coordinates",
-      // TODO: translate
-      map: "{name} on a map",
-      // TODO: translate
-      position: "{latitude}, {longitude}",
+      title: "工厂与办事处",
+      intro: "我们制造、存储和销售的地点，包括各地点的内容和位置。",
+      seeAll: "全部地点",
+      site: "地点",
+      role: "职能",
+      address: "地址",
+      headcount: "人员",
+      certificates: "证书",
+      coordinates: "坐标",
+      map: "{name} 地图位置",
+      position: "{latitude}，{longitude}",
     },
     sales: {
-      // TODO: translate
-      title: "Sales offices",
-      // TODO: translate
-      intro:
-        "Talk to the team for your region first: they hold your prices, stock and delivery dates.",
-      // TODO: translate
-      phone: "Phone",
-      // TODO: translate
-      email: "Email",
+      title: "销售办事处",
+      intro: "请先联系您所在地区的团队：价格、库存和交货日期由他们掌握。",
+      phone: "电话",
+      email: "邮箱",
     },
     timeline: {
-      // TODO: translate
-      title: "Our history",
-      // TODO: translate
+      title: "公司历程",
       intro: "",
     },
     equipment: {
-      // TODO: translate
-      title: "Lines and machines",
-      // TODO: translate
-      intro: "What runs in our plants.",
+      title: "生产线与设备",
+      intro: "我们工厂里运转的设备。",
     },
   };
 }

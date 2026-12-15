@@ -13,7 +13,7 @@
     city: Charlotte
     region: NC
     postalCode: "28273"
-    country: United States
+    country: US
   headcount: 140
   geo: { latitude: 35.1220, longitude: -80.9520 }
 - id: monterrey

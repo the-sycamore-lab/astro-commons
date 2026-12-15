@@ -9,89 +9,57 @@ export function esGroupText(): GroupPack {
   return {
     cta: {
       salesDesk: {
-        // TODO: translate
-        title: "Talk to the sales office for your region",
-        // TODO: translate
+        title: "Habla con la oficina de ventas de tu región",
         intro:
-          "Every region has its own sales team, in its own time zone and language. Tell them the part and the volume, and they will quote.",
+          "Cada región tiene su propio equipo de ventas, en su zona horaria y su idioma. Cuéntales la pieza y el volumen, y te cotizarán.",
       },
       correspondence: {
-        // TODO: translate
-        title: "Write to us, or call",
-        // TODO: translate
-        writeTitle: "Write to us",
-        // TODO: translate
+        title: "Escríbenos o llámanos",
+        writeTitle: "Escríbenos",
         writeBody:
-          "Send the part numbers, the volumes and the delivery country. A quote comes back within two business days.",
-        // TODO: translate
-        callTitle: "Call us",
-        // TODO: translate
+          "Envía los números de parte, los volúmenes y el país de entrega. La cotización llega en dos días hábiles.",
+        callTitle: "Llámanos",
         callBody:
-          "For a running programme, a delivery date or a question about a drawing.",
+          "Para un programa en curso, una fecha de entrega o una duda sobre un plano.",
       },
     },
     industries: {
-      // TODO: translate
-      title: "Industries we serve",
-      // TODO: translate
+      title: "Industrias a las que atendemos",
       intro:
-        "The markets our parts go into, and what we make for each of them.",
-      // TODO: translate
-      seeAll: "All industries",
-      // TODO: translate
-      more: "{industry}: products and case studies",
-      // TODO: translate
-      products: "Products for this industry",
-      // TODO: translate
-      works: "Case studies",
+        "Los mercados a los que van nuestras piezas y lo que fabricamos para cada uno.",
+      seeAll: "Todas las industrias",
+      more: "{industry}: productos y casos prácticos",
+      products: "Productos para esta industria",
+      works: "Casos prácticos",
     },
     locations: {
-      // TODO: translate
-      title: "Plants and offices",
-      // TODO: translate
+      title: "Plantas y oficinas",
       intro:
-        "Where we make, stock and sell, with what each site holds and where to find it.",
-      // TODO: translate
-      seeAll: "All locations",
-      // TODO: translate
-      site: "Site",
-      // TODO: translate
-      role: "Role",
-      // TODO: translate
-      address: "Address",
-      // TODO: translate
-      headcount: "People",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      coordinates: "Coordinates",
-      // TODO: translate
-      map: "{name} on a map",
-      // TODO: translate
+        "Dónde fabricamos, almacenamos y vendemos, con lo que tiene cada sede y cómo llegar.",
+      seeAll: "Todas las ubicaciones",
+      site: "Sede",
+      role: "Función",
+      address: "Dirección",
+      headcount: "Personal",
+      certificates: "Certificados",
+      coordinates: "Coordenadas",
+      map: "{name} en el mapa",
       position: "{latitude}, {longitude}",
     },
     sales: {
-      // TODO: translate
-      title: "Sales offices",
-      // TODO: translate
+      title: "Oficinas de ventas",
       intro:
-        "Talk to the team for your region first: they hold your prices, stock and delivery dates.",
-      // TODO: translate
-      phone: "Phone",
-      // TODO: translate
-      email: "Email",
+        "Habla primero con el equipo de tu región: ellos manejan tus precios, inventario y fechas de entrega.",
+      phone: "Teléfono",
+      email: "Correo",
     },
     timeline: {
-      // TODO: translate
-      title: "Our history",
-      // TODO: translate
+      title: "Nuestra historia",
       intro: "",
     },
     equipment: {
-      // TODO: translate
-      title: "Lines and machines",
-      // TODO: translate
-      intro: "What runs in our plants.",
+      title: "Líneas y máquinas",
+      intro: "Lo que opera en nuestras plantas.",
     },
   };
 }

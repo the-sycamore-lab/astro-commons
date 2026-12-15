@@ -9,89 +9,57 @@ export function paGroupText(): GroupPack {
   return {
     cta: {
       salesDesk: {
-        // TODO: translate
-        title: "Talk to the sales office for your region",
-        // TODO: translate
+        title: "ਆਪਣੇ ਖੇਤਰ ਦੇ ਵਿਕਰੀ ਦਫ਼ਤਰ ਨਾਲ ਗੱਲ ਕਰੋ",
         intro:
-          "Every region has its own sales team, in its own time zone and language. Tell them the part and the volume, and they will quote.",
+          "ਹਰ ਖੇਤਰ ਦੀ ਆਪਣੀ ਵਿਕਰੀ ਟੀਮ ਹੈ, ਆਪਣੇ ਸਮਾਂ ਖੇਤਰ ਅਤੇ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ। ਉਨ੍ਹਾਂ ਨੂੰ ਪੁਰਜ਼ਾ ਅਤੇ ਮਾਤਰਾ ਦੱਸੋ, ਉਹ ਕੋਟੇਸ਼ਨ ਦੇਣਗੇ।",
       },
       correspondence: {
-        // TODO: translate
-        title: "Write to us, or call",
-        // TODO: translate
-        writeTitle: "Write to us",
-        // TODO: translate
+        title: "ਸਾਨੂੰ ਲਿਖੋ, ਜਾਂ ਫ਼ੋਨ ਕਰੋ",
+        writeTitle: "ਸਾਨੂੰ ਲਿਖੋ",
         writeBody:
-          "Send the part numbers, the volumes and the delivery country. A quote comes back within two business days.",
-        // TODO: translate
-        callTitle: "Call us",
-        // TODO: translate
+          "ਪਾਰਟ ਨੰਬਰ, ਮਾਤਰਾਵਾਂ ਅਤੇ ਡਿਲੀਵਰੀ ਵਾਲਾ ਦੇਸ਼ ਭੇਜੋ। ਕੋਟੇਸ਼ਨ ਦੋ ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਵਿੱਚ ਮੁੜ ਆਉਂਦੀ ਹੈ।",
+        callTitle: "ਸਾਨੂੰ ਫ਼ੋਨ ਕਰੋ",
         callBody:
-          "For a running programme, a delivery date or a question about a drawing.",
+          "ਚੱਲ ਰਹੇ ਪ੍ਰੋਗਰਾਮ, ਡਿਲੀਵਰੀ ਦੀ ਤਾਰੀਖ਼ ਜਾਂ ਡਰਾਇੰਗ ਬਾਰੇ ਸਵਾਲ ਲਈ।",
       },
     },
     industries: {
-      // TODO: translate
-      title: "Industries we serve",
-      // TODO: translate
+      title: "ਅਸੀਂ ਜਿਨ੍ਹਾਂ ਉਦਯੋਗਾਂ ਦੀ ਸੇਵਾ ਕਰਦੇ ਹਾਂ",
       intro:
-        "The markets our parts go into, and what we make for each of them.",
-      // TODO: translate
-      seeAll: "All industries",
-      // TODO: translate
-      more: "{industry}: products and case studies",
-      // TODO: translate
-      products: "Products for this industry",
-      // TODO: translate
-      works: "Case studies",
+        "ਉਹ ਬਾਜ਼ਾਰ ਜਿੱਥੇ ਸਾਡੇ ਪੁਰਜ਼ੇ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਅਸੀਂ ਹਰ ਇੱਕ ਲਈ ਕੀ ਬਣਾਉਂਦੇ ਹਾਂ।",
+      seeAll: "ਸਾਰੇ ਉਦਯੋਗ",
+      more: "{industry}: ਉਤਪਾਦ ਅਤੇ ਕੇਸ ਸਟੱਡੀਆਂ",
+      products: "ਇਸ ਉਦਯੋਗ ਲਈ ਉਤਪਾਦ",
+      works: "ਕੇਸ ਸਟੱਡੀਆਂ",
     },
     locations: {
-      // TODO: translate
-      title: "Plants and offices",
-      // TODO: translate
+      title: "ਪਲਾਂਟ ਅਤੇ ਦਫ਼ਤਰ",
       intro:
-        "Where we make, stock and sell, with what each site holds and where to find it.",
-      // TODO: translate
-      seeAll: "All locations",
-      // TODO: translate
-      site: "Site",
-      // TODO: translate
-      role: "Role",
-      // TODO: translate
-      address: "Address",
-      // TODO: translate
-      headcount: "People",
-      // TODO: translate
-      certificates: "Certificates",
-      // TODO: translate
-      coordinates: "Coordinates",
-      // TODO: translate
-      map: "{name} on a map",
-      // TODO: translate
+        "ਜਿੱਥੇ ਅਸੀਂ ਬਣਾਉਂਦੇ, ਸਟਾਕ ਕਰਦੇ ਅਤੇ ਵੇਚਦੇ ਹਾਂ, ਹਰ ਥਾਂ ਕੀ ਹੈ ਅਤੇ ਉਹ ਕਿੱਥੇ ਮਿਲੇਗੀ।",
+      seeAll: "ਸਾਰੇ ਟਿਕਾਣੇ",
+      site: "ਥਾਂ",
+      role: "ਭੂਮਿਕਾ",
+      address: "ਪਤਾ",
+      headcount: "ਲੋਕ",
+      certificates: "ਪ੍ਰਮਾਣ-ਪੱਤਰ",
+      coordinates: "ਧੁਰੇ-ਅੰਕ",
+      map: "ਨਕਸ਼ੇ ’ਤੇ {name}",
       position: "{latitude}, {longitude}",
     },
     sales: {
-      // TODO: translate
-      title: "Sales offices",
-      // TODO: translate
+      title: "ਵਿਕਰੀ ਦਫ਼ਤਰ",
       intro:
-        "Talk to the team for your region first: they hold your prices, stock and delivery dates.",
-      // TODO: translate
-      phone: "Phone",
-      // TODO: translate
-      email: "Email",
+        "ਪਹਿਲਾਂ ਆਪਣੇ ਖੇਤਰ ਦੀ ਟੀਮ ਨਾਲ ਗੱਲ ਕਰੋ: ਤੁਹਾਡੀਆਂ ਕੀਮਤਾਂ, ਸਟਾਕ ਅਤੇ ਡਿਲੀਵਰੀ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ ਉਨ੍ਹਾਂ ਕੋਲ ਹਨ।",
+      phone: "ਫ਼ੋਨ",
+      email: "ਈਮੇਲ",
     },
     timeline: {
-      // TODO: translate
-      title: "Our history",
-      // TODO: translate
+      title: "ਸਾਡਾ ਇਤਿਹਾਸ",
       intro: "",
     },
     equipment: {
-      // TODO: translate
-      title: "Lines and machines",
-      // TODO: translate
-      intro: "What runs in our plants.",
+      title: "ਲਾਈਨਾਂ ਅਤੇ ਮਸ਼ੀਨਾਂ",
+      intro: "ਸਾਡੇ ਪਲਾਂਟਾਂ ਵਿੱਚ ਕੀ ਚੱਲਦਾ ਹੈ।",
     },
   };
 }
