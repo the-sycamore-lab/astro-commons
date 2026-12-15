@@ -109,12 +109,12 @@ Product ids passed to the helpers are bare ids (no locale prefix); callers strip
     for `{id:"p1", category:"nope"}`; does not throw when all match.
   - `getEnquiryHref("/enquiry/", "Tags & 標籤 #2/3")` → `"/enquiry/?product=Tags%20%26%20%E6%A8%99%E7%B1%A4%20%232%2F3"`;
     without a title → `"/enquiry/"`.
-  In `structured-data.spec.ts`: `getProductJsonLd` yields `@type: "Product"`, no `offers` key, and omits `sku`,
-  `image`, `brand` when unset; `getItemListJsonLd` yields `ItemList` with `ListItem`s positioned from 1.
+    In `structured-data.spec.ts`: `getProductJsonLd` yields `@type: "Product"`, no `offers` key, and omits `sku`,
+    `image`, `brand` when unset; `getItemListJsonLd` yields `ItemList` with `ListItem`s positioned from 1.
 - [ ] **Step 2:** `npx nx test business-schemas` and `npx nx test seo` (use each package's vitest target name
-  from its `project.json`): new tests FAIL.
+      from its `project.json`): new tests FAIL.
 - [ ] **Step 3:** Implement the schemas and helpers with the signatures above, doc comments on every field as
-  in `work.ts`.
+      in `work.ts`.
 - [ ] **Step 4:** Tests PASS; `npx nx check business-schemas` and `npx nx check seo` pass.
 - [ ] **Step 5:** Commit `feat(business-schemas): product, customer and stat schemas`.
 
@@ -146,7 +146,11 @@ hasPageContent(path, locale?)                    // "/products", "/customers", "
 ratings, credentials, affiliations, guarantees, image, and adds:
 
 ```yaml
-stats: [{ value: "20+", label: Years printing labels }, { count: customers, suffix: "+", label: Brands we print for }]
+stats:
+  [
+    { value: "20+", label: Years printing labels },
+    { count: customers, suffix: "+", label: Brands we print for },
+  ]
 # A stat is either statSchema ({ value, label }) or, theme-local, { count, suffix?, label } where `count` is
 # products | customers | works. `listStats` resolves a count to `value` ("42+"); a count of zero drops the stat.
 strengths: [{ title, body, icon? }]
@@ -159,16 +163,16 @@ enquiry: { quantities: [string] } # choices for the quantity field; a free-text 
 ```
 
 - [ ] **Step 1:** Copy `packages/home-studio` to `packages/industrial-workshop` (then `npm install` at the
-  root so the workspace links it; commit the `package-lock.json` change); rename package, Nx project,
-  integration (`industrialWorkshop`), options type, README title, cspell. Remove services, use cases, guides and
-  booking (collections, schemas, queries, paths, sections, wording keys, nav entries). Leave the components that
-  remain compiling; their redesign is Task 3.
+      root so the workspace links it; commit the `package-lock.json` change); rename package, Nx project,
+      integration (`industrialWorkshop`), options type, README title, cspell. Remove services, use cases, guides and
+      booking (collections, schemas, queries, paths, sections, wording keys, nav entries). Leave the components that
+      remain compiling; their redesign is Task 3.
 - [ ] **Step 2:** Add the collections, schemas, queries, paths and `hasPageContent` entries above.
-  `listProducts` calls `assertProductCategories` so a bad `category` fails the build.
+      `listProducts` calls `assertProductCategories` so a bad `category` fails the build.
 - [ ] **Step 3:** Update `text-schema.ts` and `packs/en.yaml` (or its file type) for the new areas: nav
-  (products, customers, works, about, faq, contact, enquiry), products, customers, stats, strengths, equipment,
-  process, samples, enquiry form (name, company, email, phone, product, quantity, message), CTA channel labels.
-  Leave the other four packs as copies of English for now, marked for Task 5.
+      (products, customers, works, about, faq, contact, enquiry), products, customers, stats, strengths, equipment,
+      process, samples, enquiry form (name, company, email, phone, product, quantity, message), CTA channel labels.
+      Leave the other four packs as copies of English for now, marked for Task 5.
 - [ ] **Step 4:** `npx nx check industrial-workshop` passes.
 - [ ] **Step 5:** Commit.
 
@@ -184,14 +188,14 @@ process yellow accent), each a `light` and `dark` daisyUI pair in `src/styles/th
 
 **Catalog (default first):**
 
-| Slot               | Variants                                                                                             |
-| ------------------ | ---------------------------------------------------------------------------------------------------- |
-| `Header`           | `TicketHeader` (logo, links, phone, quote button), `CounterHeader` (phone row over the links)        |
-| `Footer`           | `ColumnsFooter`, `StubFooter` (compact tear-off stub)                                                |
+| Slot               | Variants                                                                                              |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
+| `Header`           | `TicketHeader` (logo, links, phone, quote button), `CounterHeader` (phone row over the links)         |
+| `Footer`           | `ColumnsFooter`, `StubFooter` (compact tear-off stub)                                                 |
 | `HeroSection`      | `HeroPhotoSection` (headline, two buttons, photo), `HeroTicketSection` (headline over a facts ticket) |
-| `ProductsSection`  | `ProductsCardsSection` (category cards with counts), `ProductsIndexSection` (numbered rows)          |
-| `CustomersSection` | `CustomersStripSection` (one row), `CustomersWallSection` (grid)                                     |
-| `CtaSection`       | `CtaHotlineSection` (phone-led band), `CtaSplitSection` (write to us / call us)                      |
+| `ProductsSection`  | `ProductsCardsSection` (category cards with counts), `ProductsIndexSection` (numbered rows)           |
+| `CustomersSection` | `CustomersStripSection` (one row), `CustomersWallSection` (grid)                                      |
+| `CtaSection`       | `CtaHotlineSection` (phone-led band), `CtaSplitSection` (write to us / call us)                       |
 
 `ProductsSection` props: `title?`, `intro?`, `seeAll?`. `CustomersSection` props: `featuredOnly?`, `seeAll?`,
 `title?`.
@@ -219,7 +223,7 @@ process yellow accent), each a `light` and `dark` daisyUI pair in `src/styles/th
 
 - [ ] **Step 1:** Themes, fonts (registered in `integration.ts`), `styles/index.css`.
 - [ ] **Step 2:** Layout components, then the catalog variants, then the single-style sections; update
-  `variant-catalog.ts` and the barrels.
+      `variant-catalog.ts` and the barrels.
 - [ ] **Step 3:** `npx nx fix industrial-workshop && npx nx check industrial-workshop` pass.
 - [ ] **Step 4:** Commit.
 
@@ -244,19 +248,19 @@ Home order: Hero, Stats, Products (categories), FeaturedProducts, Strengths, Cus
 Works, Process, Samples, Credentials, Testimonials, Faq (home only), Cta.
 
 - [ ] **Step 1:** Copy and rename the demo; write `astro.config.mjs` with only `en` for now, `variants.ts`,
-  layouts, pages, content, `public/` (favicon, logo, customer wordmarks).
+      layouts, pages, content, `public/` (favicon, logo, customer wordmarks).
 - [ ] **Step 2:** `npx nx build industrial-workshop-demo` succeeds; `npx nx check industrial-workshop-demo` passes.
 - [ ] **Step 3: Browser checks** against `npx nx run industrial-workshop-demo:run` with Playwright: home,
-  `/products/`, a category, the six-image product, `/customers/`, `/works/`, `/contact/`, `/enquiry/` at 390px
-  and 1280px, in `kraft` and `press-blue`, light and dark. Fix what looks broken. Check: clicking a product's
-  quote button lands on `/enquiry/` with the product field filled, including for a product titled with `&`.
-  Cycle every catalog slot's variants with the switcher.
+      `/products/`, a category, the six-image product, `/customers/`, `/works/`, `/contact/`, `/enquiry/` at 390px
+      and 1280px, in `kraft` and `press-blue`, light and dark. Fix what looks broken. Check: clicking a product's
+      quote button lands on `/enquiry/` with the product field filled, including for a product titled with `&`.
+      Cycle every catalog slot's variants with the switcher.
 - [ ] **Step 4: Deletion checks.** One at a time, remove from the demo content and rebuild, confirming no empty
-  heading, box or dead link, then restore: all customers; all featured flags on customers; one category's
-  products; `stats`; `equipment`; `ratings` and `credentials`; `contact.phone`; all works; all FAQs.
+      heading, box or dead link, then restore: all customers; all featured flags on customers; one category's
+      products; `stats`; `equipment`; `ratings` and `credentials`; `contact.phone`; all works; all FAQs.
 - [ ] **Step 5:** `npx nx lighthouse industrial-workshop-demo`; compare with `npx nx lighthouse home-studio-demo`.
 - [ ] **Step 6:** Write `packages/industrial-workshop/README.md` ("What it covers" naming the four required
-  features, setup, catalog table, optional fields) in the shape of `home-studio`'s.
+      features, setup, catalog table, optional fields) in the shape of `home-studio`'s.
 - [ ] **Step 7:** Commit.
 
 ---
@@ -265,12 +269,12 @@ Works, Process, Samples, Credentials, Testimonials, Faq (home only), Cta.
 
 - [ ] **Step 1:** Translate the wording packs (`es`, `zh-hant`, `zh-hans`, `pa`) from `en`.
 - [ ] **Step 2:** Add the four locales to the demo's `astro.config.mjs`, `src/content/<locale>/` and
-  `src/pages/<locale>/`, translated from English. Company facts shared by all locales move to
-  `src/content/company.yaml` as the other demos do.
+      `src/pages/<locale>/`, translated from English. Company facts shared by all locales move to
+      `src/content/company.yaml` as the other demos do.
 - [ ] **Step 3:** Invoke `astro:verify-translations` on the demo and fix what it finds.
 - [ ] **Step 4:** Delete one product from `es`, build, confirm no `es` page links to it, restore.
 - [ ] **Step 5:** `check` on both packages and `build` on the demo pass; add new words to the packages'
-  `cspell.json`. Commit.
+      `cspell.json`. Commit.
 
 ---
 
@@ -332,14 +336,14 @@ and every shared section.
 ### Task 9: Repository documentation and final checks
 
 - [ ] **Step 1:** Root `README.md`: the intro sentence, the "Packages" table rows, and "Themes" (a paragraph and
-  table for the industrial family, shaped like the handyman table). `packages/create-astro-template/README.md`
-  theme table. Themes are found on their own (`describeTheme` needs `packages/<name>`, its `-demo`, and
-  `company.yaml` with `name` and `logo.text`).
+      table for the industrial family, shaped like the handyman table). `packages/create-astro-template/README.md`
+      theme table. Themes are found on their own (`describeTheme` needs `packages/<name>`, its `-demo`, and
+      `company.yaml` with `name` and `logo.text`).
 - [ ] **Step 1b:** `--blank` must also empty the industrial demos' invented content. In
-  `packages/create-astro-template/src/demo-content.ts` add to the made-up lists: `customers.yaml`,
-  `distributors.yaml`, `locations.yaml`, `capabilities.yaml`, and the `company.yaml` keys `stats`,
-  `certificates`, `timeline`, `salesContacts`, `equipment` (follow how the existing lists and keys are emptied;
-  add spec cases and the README "Blank projects" rows). Each industrial demo must build after `--blank`.
+      `packages/create-astro-template/src/demo-content.ts` add to the made-up lists: `customers.yaml`,
+      `distributors.yaml`, `locations.yaml`, `capabilities.yaml`, and the `company.yaml` keys `stats`,
+      `certificates`, `timeline`, `salesContacts`, `equipment` (follow how the existing lists and keys are emptied;
+      add spec cases and the README "Blank projects" rows). Each industrial demo must build after `--blank`.
 - [ ] **Step 2:** `npx nx test create-astro-template`, `npx nx run-many -t check`, and `npx nx run-many -t build`
-  over the four demos pass.
+      over the four demos pass.
 - [ ] **Step 3:** Commit.
