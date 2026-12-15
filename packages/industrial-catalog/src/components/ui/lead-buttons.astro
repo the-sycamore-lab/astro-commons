@@ -1,0 +1,38 @@
+---
+/**
+ * The catalogue's lead calls to action: "Find a distributor" first and the
+ * quote button second; without distributors, the quote button leads alone in
+ * the lead style. Each renders nothing without its page; the wrapper goes
+ * with them.
+ */
+import { hasPageContent } from "../../content/server";
+import DistributorButton from "./distributor-button.astro";
+import EnquireButton from "./enquire-button.astro";
+
+interface Props {
+  class?: string;
+  /** Classes for the button that leads. */
+  leadClass?: string;
+  /** Classes for the quote button while it comes second, e.g. to hide it on small screens. */
+  secondClass?: string;
+}
+const {
+  class: className = "flex flex-wrap items-center gap-3",
+  leadClass = "btn-primary",
+  secondClass = "btn-outline",
+} = Astro.props;
+const locale = Astro.currentLocale!;
+const [hasDistributors, hasEnquiry] = await Promise.all([
+  hasPageContent("/distributors", locale),
+  hasPageContent("/enquiry", locale),
+]);
+const hasButtons = hasDistributors || hasEnquiry;
+const enquireClass = hasDistributors ? secondClass : leadClass;
+---
+
+{hasButtons && (
+  <div class={className}>
+    <DistributorButton class={leadClass} />
+    <EnquireButton class={enquireClass} />
+  </div>
+)}

@@ -1,7 +1,7 @@
-export { default as CallUsPanel } from "./call-us-panel.astro";
 export * from "./cta-component-props";
-export { default as CtaHotlineSection } from "./cta-hotline-section.astro";
-export { default as CtaHotlineSectionContainer } from "./cta-hotline-section-container.astro";
-export { default as CtaSplitSection } from "./cta-split-section.astro";
-export { default as CtaSplitSectionContainer } from "./cta-split-section-container.astro";
-export { default as WriteToUsPanel } from "./write-to-us-panel.astro";
+export { default as CtaDistributorSection } from "./cta-distributor-section.astro";
+export { default as CtaDistributorSectionContainer } from "./cta-distributor-section-container.astro";
+export { default as CtaTwoWaysSection } from "./cta-two-ways-section.astro";
+export { default as CtaTwoWaysSectionContainer } from "./cta-two-ways-section-container.astro";
+export { default as DistributorPanel } from "./distributor-panel.astro";
+export { default as FactoryPanel } from "./factory-panel.astro";

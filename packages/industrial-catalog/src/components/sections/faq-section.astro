@@ -37,10 +37,10 @@ const faqPage = getFaqPageJsonLd(
           </a>
         )}
       </div>
-      <div class="ticket px-5 sm:px-7">
+      <div class="rounded-box border hairline bg-base-200 px-5 sm:px-7">
         {faqs.map((faq) => (
           <details class="group border-b hairline last:border-b-0">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-bold tracking-tight">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold">
               {faq.data.question}
               <Icon
                 name="plus"

@@ -1,4 +1,7 @@
-import type { ProductImage } from "@sycamore-lab/astro-business-schemas/content";
+import type {
+  ProductImage,
+  ProductSpec,
+} from "@sycamore-lab/astro-business-schemas/content";
 import {
   destructureLocalizedId,
   fillWording,
@@ -11,110 +14,101 @@ import {
   getProductPath,
   getText,
   listProductCategories,
-  listProducts,
 } from "../../content/server";
 
 /**
- * Products as their tickets show them. Each takes its catalogue number from
- * its place in the whole catalogue (categories by `order`, then products by
- * `order`), so a product keeps its number whichever list it appears in.
+ * Products as their catalogue cards show them: the part number (`sku`) when
+ * set, the first photo, the first rows of the spec table, and the letter of
+ * the catalogue section (category) the product is in.
  */
-export async function getProductTickets(
+export async function getCatalogCards(
   products: ProductEntry[],
   locale: string,
-): Promise<ProductTicketView[]> {
-  const text = await getText(locale);
-  const numbers = await getCatalogueNumbers(locale);
-  return products.map((product) => {
-    const id = destructureLocalizedId(product.id).id;
-    const number = String(numbers.get(id) ?? 0).padStart(4, "0");
-    return {
-      id,
-      title: product.data.title,
-      summary: product.data.summary,
-      href: getRelativeLocaleUrl(locale, getProductPath(product)),
-      ticketNumber: fillWording(text.ticketNumber, { number }),
-      image: product.data.images[0],
-      facts: [
-        {
-          label: text.products.detail.minimumOrder,
-          value: product.data.minimumOrder,
-        },
-        { label: text.products.detail.leadTime, value: product.data.leadTime },
-      ].filter((fact): fact is ProductFact => Boolean(fact.value)),
-    };
-  });
+): Promise<CatalogCardView[]> {
+  const letters = new Map(
+    (await getCategoryViews(locale)).map((category) => [
+      category.id,
+      category.letter,
+    ]),
+  );
+  return products.map((product) => ({
+    id: destructureLocalizedId(product.id).id,
+    title: product.data.title,
+    summary: product.data.summary,
+    href: getRelativeLocaleUrl(locale, getProductPath(product)),
+    partNumber: product.data.sku,
+    image: product.data.images[0],
+    specs: product.data.specs.slice(0, cardSpecRows),
+    letter: letters.get(product.data.category) ?? "",
+  }));
 }
 
-/** A product category's listing, as the products sections show it. */
+/**
+ * The product categories that hold a product, as the catalogue's sections:
+ * each lettered A, B, C… in `order`, with its number of products.
+ */
 export async function getCategoryViews(
   locale: string,
 ): Promise<CategoryView[]> {
   const text = await getText(locale);
-  return (await listProductCategories(locale)).map(({ entry, count }) => ({
-    id: destructureLocalizedId(entry.id).id,
-    title: entry.data.title,
-    summary: entry.data.summary,
-    image: entry.data.image,
-    href: getRelativeLocaleUrl(
-      locale,
-      `/products/${destructureLocalizedId(entry.id).id}`,
-    ),
-    countLabel:
-      count === 1
-        ? text.products.countOne
-        : fillWording(text.products.count, {
-            count: count.toLocaleString(locale),
-          }),
-  }));
+  return (await listProductCategories(locale)).map(
+    ({ entry, count }, index) => {
+      const id = destructureLocalizedId(entry.id).id;
+      return {
+        id,
+        letter: getSectionLetter(index),
+        title: entry.data.title,
+        summary: entry.data.summary,
+        image: entry.data.image,
+        href: getRelativeLocaleUrl(locale, `/products/${id}`),
+        count,
+        countLabel:
+          count === 1
+            ? text.products.countOne
+            : fillWording(text.products.count, {
+                count: count.toLocaleString(locale),
+              }),
+      };
+    },
+  );
 }
 
-export type ProductTicketView = {
+/** A catalogue section's letter from its place: A, B, … Z, then AA, AB… */
+export function getSectionLetter(index: number): string {
+  const letter = String.fromCodePoint(65 + (index % 26));
+  return index < 26
+    ? letter
+    : getSectionLetter(Math.floor(index / 26) - 1) + letter;
+}
+
+export type CatalogCardView = {
   id: string;
   title: string;
   summary: string;
   href: string;
-  /** "No. 0007" */
-  ticketNumber: string;
-  /** The first photo, for the ticket. */
+  /** The product's `sku`, set large as its part number. */
+  partNumber?: string;
+  /** The first photo, for the card. */
   image?: ProductImage;
-  /** Minimum order and lead time, each when set. */
-  facts: ProductFact[];
+  /** The first rows of the product's spec table. */
+  specs: ProductSpec[];
+  /** The letter of the product's catalogue section. */
+  letter: string;
 };
-
-export type ProductFact = { label: string; value: string };
 
 export type CategoryView = {
   id: string;
+  /** "A", the section's thumb-index letter. */
+  letter: string;
   title: string;
   summary: string;
   image?: { src?: string; alt: string };
   href: string;
-  /** "12 products" */
+  count: number;
+  /** "12 parts" */
   countLabel: string;
 };
 
 type ProductEntry = CollectionEntry<typeof collectionIds.products>;
 
-async function getCatalogueNumbers(
-  locale: string,
-): Promise<Map<string, number>> {
-  const [categories, products] = await Promise.all([
-    listProductCategories(locale),
-    listProducts({}, locale),
-  ]);
-  const categoryOrder = categories.map(
-    ({ entry }) => destructureLocalizedId(entry.id).id,
-  );
-  const catalogue = products.toSorted(
-    (a, b) =>
-      categoryOrder.indexOf(a.data.category) -
-        categoryOrder.indexOf(b.data.category) || a.data.order - b.data.order,
-  );
-  return new Map(
-    catalogue.map((product, index) => [
-      destructureLocalizedId(product.id).id,
-      index + 1,
-    ]),
-  );
-}
+const cardSpecRows = 3;

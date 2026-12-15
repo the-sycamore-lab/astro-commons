@@ -40,7 +40,7 @@ const hasWorks = works.length > 0;
           class="grid scroll-mt-8 gap-8 border-t-[3px] border-base-content pt-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16"
         >
           <div class="flex flex-wrap items-baseline gap-x-5 gap-y-3 lg:flex-col">
-            <span class="label-mono opacity-75">{work.number}</span>
+            <span class="field-label">{work.number}</span>
             <WorkMeta work={work} class="lg:flex-col" />
           </div>
           <article class="min-w-0">
@@ -61,9 +61,9 @@ const hasWorks = works.length > 0;
                 </div>
               </>
             ) : (
-              <div class="mt-8 ticket p-7 sm:p-12">
-                <Icon name="tag" size={28} class="text-primary" />
-                <p class="mt-8 max-w-2xl text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
+              <div class="mt-8 rounded-box border-l-[6px] border-neutral bg-base-200 p-7 sm:p-12">
+                <Icon name="file" size={28} class="text-accent" />
+                <p class="mt-8 max-w-2xl text-2xl leading-snug font-medium sm:text-3xl">
                   {work.summary}
                 </p>
               </div>

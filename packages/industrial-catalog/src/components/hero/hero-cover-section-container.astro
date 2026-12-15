@@ -1,0 +1,63 @@
+---
+/**
+ * HeroCoverSection's frame: the catalogue's cover. The edition line
+ * ("Catalogue 2026") and the tagline over a heavy rule, `media` across the
+ * page, and an enamel plate with the headline, intro and `actions` lapping
+ * over the bottom right of `media` from sm up. Without `media` (or when it renders nothing)
+ * the plate stands on its own. Fill it with the parts HeroCoverSection uses
+ * (CoverImage, BrowseButton, DistributorButton, EnquireButton) to build a
+ * hero that leaves some of them out.
+ */
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  data: { tagline },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const { title = text.hero.title, intro = text.hero.intro } = Astro.props;
+const edition = fillWording(text.hero.edition, {
+  year: String(new Date().getFullYear()),
+});
+const actions = (await Astro.slots.render("actions")).trim();
+const hasActions = actions !== "";
+const media = (await Astro.slots.render("media")).trim();
+const hasMedia = media !== "";
+const plateClass = hasMedia
+  ? "relative mt-4 sm:mx-8 sm:-mt-24 lg:mr-12 lg:ml-auto lg:max-w-3xl"
+  : "";
+---
+
+<section class="wrap pt-6 pb-4 sm:pt-10">
+  <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b-[3px] border-base-content pb-2">
+    <p class="part-number text-3xl text-accent sm:text-4xl">{edition}</p>
+    {tagline && <p class="text-sm text-base-content/75">{tagline}</p>}
+  </div>
+  <div class="mt-6">
+    {hasMedia && <Fragment set:html={media} />}
+    <div class:list={["plate plate-holes px-7 py-10 sm:p-12", plateClass]}>
+      <h1 class="font-display text-5xl sm:text-7xl">{title}</h1>
+      <p class="mt-6 max-w-xl text-lg text-neutral-content/85">{intro}</p>
+      {hasActions && (
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Fragment set:html={actions} />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

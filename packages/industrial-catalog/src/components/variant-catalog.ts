@@ -9,35 +9,35 @@ import type {
   VariantCatalog,
 } from "@sycamore-lab/astro-component-variation/server";
 
-import { CtaHotlineSection, CtaSplitSection } from "./cta";
-import { CustomersStripSection, CustomersWallSection } from "./customers";
-import { HeroPhotoSection, HeroTicketSection } from "./hero";
+import { CtaDistributorSection, CtaTwoWaysSection } from "./cta";
+import { CustomersDirectorySection, CustomersPlateSection } from "./customers";
+import { HeroCoverSection, HeroRangeSection } from "./hero";
 import {
-  ColumnsFooter,
-  CounterHeader,
-  StubFooter,
-  TicketHeader,
+  BackCoverFooter,
+  CatalogBarHeader,
+  ColophonFooter,
+  IndexTabsHeader,
 } from "./layout";
-import { ProductsCardsSection, ProductsIndexSection } from "./products";
+import { ProductsContentsSection, ProductsDividersSection } from "./products";
 
 /** The library's variants, grouped by slot. */
 export const catalog = {
-  Header: { TicketHeader, CounterHeader },
-  Footer: { ColumnsFooter, StubFooter },
-  HeroSection: { HeroPhotoSection, HeroTicketSection },
-  ProductsSection: { ProductsCardsSection, ProductsIndexSection },
-  CustomersSection: { CustomersStripSection, CustomersWallSection },
-  CtaSection: { CtaHotlineSection, CtaSplitSection },
+  Header: { CatalogBarHeader, IndexTabsHeader },
+  Footer: { ColophonFooter, BackCoverFooter },
+  HeroSection: { HeroRangeSection, HeroCoverSection },
+  ProductsSection: { ProductsDividersSection, ProductsContentsSection },
+  CustomersSection: { CustomersPlateSection, CustomersDirectorySection },
+  CtaSection: { CtaDistributorSection, CtaTwoWaysSection },
 } satisfies VariantCatalog;
 
 /** Sensible picks for `catalog`, to spread under a client's own picks. */
 export const defaults: Picks<Catalog> = {
-  Header: TicketHeader,
-  Footer: ColumnsFooter,
-  HeroSection: HeroPhotoSection,
-  ProductsSection: ProductsCardsSection,
-  CustomersSection: CustomersStripSection,
-  CtaSection: CtaHotlineSection,
+  Header: CatalogBarHeader,
+  Footer: ColophonFooter,
+  HeroSection: HeroRangeSection,
+  ProductsSection: ProductsDividersSection,
+  CustomersSection: CustomersPlateSection,
+  CtaSection: CtaDistributorSection,
 };
 
 export type Catalog = typeof catalog;

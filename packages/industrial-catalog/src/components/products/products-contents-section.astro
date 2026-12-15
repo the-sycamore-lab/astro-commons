@@ -1,0 +1,94 @@
+---
+/**
+ * Products variant: the catalogue's contents page. Each product category is
+ * an entry with its section letter, name and number of parts on a dotted
+ * leader, and under it each of its products with its part number (when set)
+ * at the end of the leader, all linking to their pages. Renders nothing
+ * without a category that holds a product.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  getText,
+  listProducts,
+  sortInCatalogueOrder,
+} from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import { getCatalogCards, getCategoryViews } from "./product-views";
+import type { ProductsComponentProps } from "./products-component-props";
+
+type Props = ProductsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.products.title,
+  intro = text.products.intro,
+  seeAll = false,
+} = Astro.props;
+const products = await sortInCatalogueOrder(
+  await listProducts({}, locale),
+  locale,
+);
+const cards = await getCatalogCards(products, locale);
+const categories = (await getCategoryViews(locale)).map((category) => ({
+  ...category,
+  products: cards.filter((card) => card.letter === category.letter),
+}));
+const hasCategories = categories.length > 0;
+const productsHref = getRelativeLocaleUrl(locale, "/products");
+---
+
+{hasCategories && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ol class="grid gap-x-16 gap-y-10 lg:grid-cols-2">
+        {categories.map((category) => (
+          <li>
+            <a
+              href={category.href}
+              class="group flex items-end gap-3 border-b-2 border-base-content pb-2"
+            >
+              <span class="index-tab self-center">{category.letter}</span>
+              <span class="font-display text-3xl group-hover:underline">
+                {category.title}
+              </span>
+              <span class="dot-leader" aria-hidden="true"></span>
+              <span class="pb-1 text-sm whitespace-nowrap text-base-content/75">
+                {category.countLabel}
+              </span>
+            </a>
+            <ul class="mt-2">
+              {category.products.map((product) => (
+                <li>
+                  <a
+                    href={product.href}
+                    class="group flex items-end gap-3 py-1.5 pl-12"
+                  >
+                    <span class="group-hover:underline">{product.title}</span>
+                    {product.partNumber && (
+                      <>
+                        <span class="dot-leader" aria-hidden="true"></span>
+                        <span class="part-number text-lg text-accent">
+                          {product.partNumber}
+                        </span>
+                      </>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={productsHref} class="btn btn-outline">
+            <span>{text.products.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

@@ -12,12 +12,20 @@ export async function es(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         products: "Productos",
+        // TODO: translate
+        distributors: "Distributors",
+        // TODO: translate
+        downloads: "Downloads",
+        // TODO: translate
+        quality: "Quality",
         customers: "Clientes",
-        works: "Nuestro trabajo",
+        // TODO: translate
+        works: "Case studies",
         about: "Nosotros",
         faq: "Preguntas",
         contact: "Contacto",
-        enquiry: "Pedir cotización",
+        // TODO: translate
+        enquiry: "Request a quote",
         home: "Inicio",
       },
       main: "Principal",
@@ -28,87 +36,106 @@ export async function es(locale: string): Promise<LocalePack> {
     skipToContent: "Saltar al contenido",
     menu: "Menú",
     logoHome: `Inicio de ${name}`,
-    enquire: "Pedir cotización",
-    hotline: "Línea directa",
+    // TODO: translate
+    enquire: "Request a quote",
+    // TODO: translate
+    findDistributor: "Find a distributor",
     callPhone: "Llamar al {phone}",
-    ticketNumber: "N.º {number}",
-    sectionNumber: "Hoja {number}",
+    // TODO: translate
+    folio: "p. {number}",
     switchToDark: "Cambiar al modo oscuro",
     switchToLight: "Cambiar al modo claro",
     photoPlaceholder: "Foto:",
     stars: "{score} de 5 estrellas",
     hero: {
-      title: "Hecho a pedido, en nuestra propia planta.",
+      // TODO: translate
+      title: "The full range, by part number.",
+      // TODO: translate
       intro: city
-        ? `${name} fabrica a pedido en ${city}. Cuéntanos el producto y la cantidad: cotizamos, hacemos una muestra, producimos el trabajo y lo enviamos.`
-        : `${name} fabrica a pedido. Cuéntanos el producto y la cantidad: cotizamos, hacemos una muestra, producimos el trabajo y lo enviamos.`,
-      ticket: {
-        founded: "Fundada en",
-        location: "Taller",
-        hours: "Planta abierta",
-      },
+        ? `${name} designs and makes its own product lines in ${city}. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`
+        : `${name} designs and makes its own product lines. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`,
+      // TODO: translate
+      browse: "Browse the range",
+      // TODO: translate
+      contents: "In this catalogue",
+      // TODO: translate
+      edition: "Catalogue {year}",
     },
     products: {
-      title: "Nuestros productos",
+      // TODO: translate
+      title: "The range",
+      // TODO: translate
       intro:
-        "Todo lo que fabricamos, por categoría. Dinos qué necesitas y en qué cantidad, y te cotizamos.",
-      seeAll: "Todos los productos",
-      count: "{count} productos",
-      countOne: "1 producto",
+        "Every product line we make, by section. Each part has its number, its specifications and its datasheet.",
+      // TODO: translate
+      seeAll: "The full range",
+      // TODO: translate
+      count: "{count} parts",
+      // TODO: translate
+      countOne: "1 part",
+      // TODO: translate
+      index: "Catalogue sections",
+      // TODO: translate
+      section: "Section",
       featured: {
-        title: "Los más pedidos",
-        intro: "Los trabajos que vuelven a la planta cada semana.",
+        // TODO: translate
+        title: "Most specified",
+        // TODO: translate
+        intro:
+          "The parts distributors keep on the shelf and engineers ask for by number.",
       },
       detail: {
-        sku: "SKU",
-        highlights: "Lo destacado",
+        // TODO: translate
+        sku: "Part No.",
+        // TODO: translate
+        highlights: "Features",
         specs: "Especificaciones",
         minimumOrder: "Pedido mínimo",
         leadTime: "Plazo de entrega",
-        downloads: "Descargas",
-        related: "Productos relacionados",
-        enquire: "Pedir cotización de este producto",
+        // TODO: translate
+        downloads: "Datasheets and downloads",
+        // TODO: translate
+        related: "Related parts",
+        // TODO: translate
+        enquire: "Request a quote for this part",
         showImage: "Ver la foto {number}",
       },
     },
     customers: {
-      title: "Para quién fabricamos",
+      // TODO: translate
+      title: "Specified by",
       intro: "",
       seeAll: "Todos los clientes",
       otherGroup: "Y también",
     },
     works: {
-      title: "Nuestro trabajo",
+      // TODO: translate
+      title: "Case studies",
+      // TODO: translate
       intro:
-        "Algunos trabajos recientes: lo que necesitaba el cliente, lo que hicimos y cómo resultó.",
-      seeAll: "Todos los trabajos",
-      readStory: "Leer la historia",
-      productTitle: "Trabajos hechos con este producto",
+        "Where our parts went to work: what the site needed, what we supplied, and how it has held up.",
+      // TODO: translate
+      seeAll: "All case studies",
+      // TODO: translate
+      readStory: "Read the case study",
+      // TODO: translate
+      productTitle: "Where this part is installed",
       play: "Reproducir video",
     },
     stats: {
       title: "En cifras",
     },
     strengths: {
-      title: "Por qué nos eligen",
+      // TODO: translate
+      title: "Why buy from the maker",
       intro: "",
-    },
-    equipment: {
-      title: "Con qué lo fabricamos",
-      intro: "",
-    },
-    process: {
-      title: "Cómo funciona un pedido",
-      intro: "",
-    },
-    samples: {
-      action: "Pedir el paquete de muestras",
     },
     testimonials: {
       title: "Lo que dicen nuestros clientes",
     },
     credentials: {
-      title: "Por qué confían en nosotros",
+      // TODO: translate
+      title: "Approvals and credentials",
       reviewCount: "{count} reseñas",
       platformLink: "Reseñas en {platform}",
       experience: "Experiencia",
@@ -129,38 +156,102 @@ export async function es(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "Correo",
-      whatsappMessage: `Hola, ${name}. Quisiera preguntar por sus productos.`,
+      // TODO: translate
+      whatsappMessage: `Hi ${name}, I’d like to ask about a part.`,
     },
     cta: {
-      hotline: {
-        title: "Llama a la planta.",
+      distributor: {
+        // TODO: translate
+        title: "Buy it near you.",
+        // TODO: translate
         intro:
-          "Quien contesta maneja las máquinas. Dinos qué necesitas y te decimos cómo y para cuándo.",
-        titleWithoutPhone: "Empieza un trabajo.",
-        introWithoutPhone:
-          "Dinos el producto y la cantidad, y te decimos cómo y para cuándo.",
+          "Our distributors keep the range in stock. Find the one that covers your area, or ask the factory for a quote.",
+        // TODO: translate
+        titleWithoutDistributors: "Ask the factory.",
+        // TODO: translate
+        introWithoutDistributors:
+          "Send the part number and the quantity, and we’ll quote within one business day.",
       },
-      split: {
-        title: "Empieza un trabajo",
-        writeTitle: "Escríbenos",
-        writeBody:
-          "Envía el producto, la cantidad y un enlace a tu arte. Cotizamos en un día hábil.",
-        callTitle: "Llámanos",
-        callBody:
-          "Para un trabajo urgente o una duda rápida, llama a la planta.",
+      twoWays: {
+        // TODO: translate
+        title: "Two ways to buy",
+        // TODO: translate
+        distributorTitle: "Through a distributor",
+        // TODO: translate
+        distributorBody:
+          "Stock parts, local delivery and the account terms you already have.",
+        // TODO: translate
+        factoryTitle: "From the factory",
+        // TODO: translate
+        factoryBody:
+          "Project quantities, special builds and anything not on the shelf, quoted by us.",
       },
+    },
+    distributors: {
+      // TODO: translate
+      title: "Find a distributor",
+      // TODO: translate
+      intro:
+        "Our parts are stocked by distributors across the region. Buy from the one that covers your area, or ask us for a quote.",
+      // TODO: translate
+      seeAll: "All distributors",
+      // TODO: translate
+      area: "Covers",
+      // TODO: translate
+      phone: "Phone",
+      // TODO: translate
+      email: "Email",
+      // TODO: translate
+      website: "Website",
+    },
+    downloads: {
+      // TODO: translate
+      title: "Downloads",
+      // TODO: translate
+      intro:
+        "Datasheets for every part that has one, and our catalogues and guides, as PDFs.",
+      // TODO: translate
+      general: "Catalogues and guides",
+      // TODO: translate
+      products: "Datasheets by part",
+      // TODO: translate
+      seeAll: "All downloads",
+    },
+    quality: {
+      // TODO: translate
+      title: "Quality",
+      // TODO: translate
+      intro:
+        "The certificates we hold, with their numbers so you can check them, and how every part is tested before it ships.",
+      // TODO: translate
+      certificates: "Certificates",
+      // TODO: translate
+      number: "No.",
+      // TODO: translate
+      issuer: "Issued by",
+      // TODO: translate
+      validUntil: "Valid until",
+      // TODO: translate
+      document: "{name} (PDF)",
+      // TODO: translate
+      inspection: "How we test",
+      // TODO: translate
+      seeAll: "Our quality system",
     },
     faq: {
       title: "Preguntas frecuentes",
       all: "Todas las preguntas",
     },
     enquiry: {
-      title: "Pide una cotización",
+      // TODO: translate
+      title: "Request a quote",
+      // TODO: translate
       intro:
-        "Con el producto y la cantidad basta para empezar. Leemos cada solicitud nosotros mismos y respondemos en un día hábil.",
+        "The part number and the quantity are enough to start. An engineer reads every request and replies within one business day.",
     },
     contact: {
-      addressTitle: "Taller",
+      // TODO: translate
+      addressTitle: "Factory",
       phoneTitle: "Teléfono",
       faxTitle: "Fax",
       emailTitle: "Correo",
@@ -178,14 +269,18 @@ export async function es(locale: string): Promise<LocalePack> {
       company: "Empresa",
       email: "Correo",
       phone: "Teléfono",
-      product: "Producto",
+      // TODO: translate
+      product: "Part number or product",
       quantity: "Cantidad",
-      message: "Cuéntanos qué necesitas",
-      submit: "Enviar solicitud",
+      // TODO: translate
+      message: "Tell us about the application",
+      // TODO: translate
+      submit: "Send request",
       reply:
         "Respondemos en un día hábil. Tus datos solo se usan para responderte.",
       notification: {
-        subject: `Nueva solicitud desde el sitio web de ${name}`,
+        // TODO: translate
+        subject: `New quote request from the ${name} website`,
         from: `Sitio web de ${name}`,
       },
     },

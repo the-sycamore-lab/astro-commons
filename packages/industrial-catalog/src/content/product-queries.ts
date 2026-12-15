@@ -3,6 +3,7 @@
  * Entry ids keep their locale; business-schemas' helpers take bare ids, so
  * entries pass through `withBareId` first.
  */
+import type { ProductDownload } from "@sycamore-lab/astro-business-schemas/content";
 import {
   assertProductCategories,
   countProductsByCategory,
@@ -12,11 +13,13 @@ import {
   defaultLocale,
   destructureLocalizedId,
   getLocalizedCollection,
+  getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
 import type { CollectionEntry } from "astro:content";
 
 import { collectionIds } from "./collection-ids";
 import { pick } from "./pick";
+import { singletonEntryIds } from "./singleton-entry-ids";
 
 /**
  * The product categories that hold at least one product in this locale, by
@@ -98,6 +101,55 @@ export async function listRelatedProducts(
   );
   return pickRelatedProducts(withBareId(product), products.map(withBareId)).map(
     ({ id }) => entriesById.get(id)!,
+  );
+}
+
+/**
+ * Every download: company.yaml's own `downloads` (catalogues, guides) and,
+ * in catalogue order, each product that lists any with its files.
+ */
+export async function listDownloads(
+  locale: string = defaultLocale,
+): Promise<DownloadListing> {
+  const [
+    {
+      data: { downloads },
+    },
+    products,
+  ] = await Promise.all([
+    getLocalizedEntry(locale, collectionIds.company, singletonEntryIds.company),
+    listProducts({}, locale),
+  ]);
+  return {
+    general: downloads,
+    products: (await sortInCatalogueOrder(products, locale)).filter(
+      (product) => product.data.downloads.length > 0,
+    ),
+  };
+}
+
+export type DownloadListing = {
+  /** company.yaml's downloads. */
+  general: ProductDownload[];
+  /** The products that list a download. */
+  products: ProductEntry[];
+};
+
+/**
+ * Products in catalogue order: their category's `order`, then their own,
+ * ignoring `featured`.
+ */
+export async function sortInCatalogueOrder(
+  products: ProductEntry[],
+  locale: string = defaultLocale,
+): Promise<ProductEntry[]> {
+  const categories = (await listProductCategories(locale)).map(
+    ({ entry }) => destructureLocalizedId(entry.id).id,
+  );
+  return products.toSorted(
+    (a, b) =>
+      categories.indexOf(a.data.category) -
+        categories.indexOf(b.data.category) || a.data.order - b.data.order,
   );
 }
 

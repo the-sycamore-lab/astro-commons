@@ -1,0 +1,49 @@
+---
+/**
+ * Where to buy: the distributors grouped by region under a section heading,
+ * `limit` keeping the first ones, with a link to /distributors when
+ * `seeAll`. Renders nothing without distributors.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listDistributorRegions } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import DistributorRegions from "./distributor-regions.astro";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  /** Show the first distributors only, across regions. */
+  limit?: number;
+  /** Show a link to /distributors under them. */
+  seeAll?: boolean;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.distributors.title,
+  intro = text.distributors.intro,
+  limit,
+  seeAll = false,
+} = Astro.props;
+const hasDistributors =
+  (await listDistributorRegions({ limit }, locale)).length > 0;
+const distributorsHref = getRelativeLocaleUrl(locale, "/distributors");
+---
+
+{hasDistributors && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <DistributorRegions limit={limit} />
+      {seeAll && (
+        <p class="mt-10">
+          <a href={distributorsHref} class="btn btn-outline">
+            <span>{text.distributors.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

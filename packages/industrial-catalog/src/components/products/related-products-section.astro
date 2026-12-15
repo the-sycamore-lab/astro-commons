@@ -8,8 +8,8 @@ import type { CollectionEntry } from "astro:content";
 import type { collectionIds } from "../../content/server";
 import { getText, listRelatedProducts } from "../../content/server";
 import { SectionHeading } from "../ui";
-import ProductTicket from "./product-ticket.astro";
-import { getProductTickets } from "./product-views";
+import CatalogCard from "./catalog-card.astro";
+import { getCatalogCards } from "./product-views";
 
 interface Props {
   product: CollectionEntry<typeof collectionIds.products>;
@@ -18,7 +18,7 @@ interface Props {
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
 const { product, title = text.products.detail.related } = Astro.props;
-const products = await getProductTickets(
+const products = await getCatalogCards(
   await listRelatedProducts(product, locale),
   locale,
 );
@@ -32,7 +32,7 @@ const hasProducts = products.length > 0;
       <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((related) => (
           <li>
-            <ProductTicket product={related} />
+            <CatalogCard product={related} />
           </li>
         ))}
       </ul>

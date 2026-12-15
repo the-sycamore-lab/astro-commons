@@ -1,3 +1,4 @@
+export * from "./catalog-text-schema";
 export * from "./collection-ids";
 export * from "./collections";
 export * from "./schemas";

@@ -1,7 +1,8 @@
 ---
 /**
  * The company's figures (company.yaml `stats`, a count resolved from its
- * collection) rubber-stamped in a row. Renders nothing without figures.
+ * collection) set large in the sign face, each against a plate-colored bar,
+ * in one row between heavy rules. Renders nothing without figures.
  */
 import { getText, listStats } from "../../content/server";
 
@@ -19,11 +20,13 @@ const hasStats = stats.length > 0;
   <section class="py-10 sm:py-14">
     <div class="wrap">
       <h2 class="sr-only">{title}</h2>
-      <ul class="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:grid-cols-4">
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-8 border-y-[3px] border-base-content py-8 lg:grid-cols-4">
         {stats.map((stat) => (
-          <li class="flex flex-col justify-between stamp p-4 odd:-rotate-1 even:rotate-[0.6deg] sm:p-5">
-            <p class="font-display text-4xl sm:text-5xl">{stat.value}</p>
-            <p class="mt-3 label-mono font-semibold">{stat.label}</p>
+          <li class="border-l-[6px] border-neutral pl-4">
+            <p class="part-number text-5xl text-accent sm:text-6xl">
+              {stat.value}
+            </p>
+            <p class="mt-2 text-sm text-base-content/80">{stat.label}</p>
           </li>
         ))}
       </ul>

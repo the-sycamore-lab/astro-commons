@@ -49,7 +49,7 @@ export function industrialCatalog(
           // would repeat every locale.
           ...(config.i18n ? {} : { i18n: englishOnly }),
           vite: { plugins: [tailwindcss()] },
-          fonts: [brandFont, monoFont],
+          fonts: [brandFont, displayFont],
           integrations: [
             mdx(),
             sitemap({
@@ -104,20 +104,23 @@ type FontFamily = NonNullable<
   >["fonts"]
 >[0];
 
-/** Archivo: the sturdy grotesque of the headlines and body copy. */
+/** IBM Plex Sans: body copy and the specification tables, with figures of one width. */
 const brandFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Archivo",
-  weights: ["100 900"],
+  name: "IBM Plex Sans",
+  weights: ["400", "500", "600"],
   styles: ["normal"],
   cssVariable: "--font-brand",
 };
 
-/** Martian Mono for the route-card labels: ticket numbers, field names, facts. */
-const monoFont: FontFamily = {
+/**
+ * Big Shoulders, after the condensed lettering of enamel signs:
+ * headlines, part numbers and figures.
+ */
+const displayFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Martian Mono",
-  weights: ["300 700"],
+  name: "Big Shoulders",
+  weights: ["700", "800", "900"],
   styles: ["normal"],
-  cssVariable: "--font-brand-mono",
+  cssVariable: "--font-brand-display",
 };

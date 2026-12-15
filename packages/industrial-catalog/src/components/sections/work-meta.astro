@@ -11,12 +11,7 @@ const hasMeta = Boolean(work.dateLabel || work.product || work.customer);
 ---
 
 {hasMeta && (
-  <ul
-    class:list={[
-      "flex flex-wrap gap-x-5 gap-y-1.5 label-mono text-base-content/75",
-      className,
-    ]}
-  >
+  <ul class:list={["flex flex-wrap gap-x-5 gap-y-1.5 field-label", className]}>
     {work.dateLabel && (
       <li>
         <time datetime={work.dateTime}>{work.dateLabel}</time>

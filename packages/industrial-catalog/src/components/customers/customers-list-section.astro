@@ -1,6 +1,6 @@
 ---
 /**
- * Every customer, for the customers page, as ruled walls of logos grouped by
+ * Every customer, for the customers page, as ruled directories of logos grouped by
  * `group` in the order the groups first appear. Customers with no group come
  * last, under their own heading only when others have one. Renders nothing
  * without customers.
@@ -40,7 +40,7 @@ const hasCustomers = customers.length > 0;
             {group.title}
           </h2>
         )}
-        <ul class="grid grid-cols-2 grid-rules ticket sm:grid-cols-3 lg:grid-cols-4">
+        <ul class="grid grid-cols-2 ruled-grid rounded-box border hairline bg-base-200 sm:grid-cols-3 lg:grid-cols-4">
           {group.customers.map((customer) => (
             <li>
               <CustomerTile customer={customer} class="h-full min-h-32" />

@@ -18,15 +18,15 @@ const links = nav.map((item) => {
 ---
 
 <nav aria-label={text.nav.main} class:list={["hidden lg:block", className]}>
-  <ul class="flex items-center gap-6 text-[0.95rem] font-semibold">
+  <ul class="flex items-center gap-5 text-[0.95rem] font-medium">
     {links.map((item) => (
       <li>
         <a
           href={item.href}
           aria-current={item.current}
           class:list={[
-            "border-b-2 border-transparent py-1 whitespace-nowrap transition-colors hover:border-base-content",
-            item.active && "border-primary!",
+            "border-b-[3px] border-transparent py-1 whitespace-nowrap transition-colors hover:border-base-content/40",
+            item.active && "border-accent!",
           ]}
         >
           {item.label}

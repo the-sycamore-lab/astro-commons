@@ -22,6 +22,7 @@ export default defineConfig([
           whitelist: [
             "customer-logo",
             "enquiry-form",
+            "folio-counter",
             "logo-mask",
             "mobile-nav",
             "mode-icon-moon",
@@ -30,7 +31,6 @@ export default defineConfig([
             "product-gallery",
             "prose-catalog",
             "theme-toggle",
-            "ticket-counter",
           ],
         },
       ],

@@ -1,5 +1,11 @@
 import { z } from "astro/zod";
 
+import {
+  distributorsTextSchema,
+  downloadsTextSchema,
+  qualityTextSchema,
+} from "./catalog-text-schema";
+
 /**
  * The wording the library's components use: interface labels, headings and
  * button text, and the copy each company words differently. Lives in
@@ -15,6 +21,9 @@ export const textSchema = z.object({
       links: z
         .object({
           products: z.string().optional(),
+          distributors: z.string().optional(),
+          downloads: z.string().optional(),
+          quality: z.string().optional(),
           customers: z.string().optional(),
           works: z.string().optional(),
           about: z.string().optional(),
@@ -35,14 +44,12 @@ export const textSchema = z.object({
   logoHome: z.string().optional(),
   /** The button that leads to the enquiry form. */
   enquire: z.string().optional(),
-  /** Label of the phone number, as the line customers call. */
-  hotline: z.string().optional(),
+  /** The button that leads to the distributors page. */
+  findDistributor: z.string().optional(),
   /** Spoken label of a call button that shows only its icon. `{phone}` is the number. */
   callPhone: z.string().optional(),
-  /** A product's catalogue number. `{number}` is the number, e.g. 0142. */
-  ticketNumber: z.string().optional(),
-  /** A section's number down the page. `{number}` is the number, e.g. 03. */
-  sectionNumber: z.string().optional(),
+  /** A section's page number in the corner of its heading. `{number}` is the number, e.g. 04. */
+  folio: z.string().optional(),
   switchToDark: z.string().optional(),
   switchToLight: z.string().optional(),
   /** Before the alt text on a photo that has no `src` yet. */
@@ -53,17 +60,12 @@ export const textSchema = z.object({
     .object({
       title: z.string().optional(),
       intro: z.string().optional(),
-      /** Labels of the facts on HeroTicketSection's ticket. */
-      ticket: z
-        .object({
-          /** Before the year in company.founded. */
-          founded: z.string().optional(),
-          /** Before the city the company works in. */
-          location: z.string().optional(),
-          /** Before the first line of company.hours. */
-          hours: z.string().optional(),
-        })
-        .optional(),
+      /** The button to /products. */
+      browse: z.string().optional(),
+      /** Over the list of product categories. */
+      contents: z.string().optional(),
+      /** HeroCoverSection's edition line. `{year}` is the current year. */
+      edition: z.string().optional(),
     })
     .optional(),
   products: z
@@ -75,6 +77,10 @@ export const textSchema = z.object({
       count: z.string().optional(),
       /** Under a category's name when it holds one product. */
       countOne: z.string().optional(),
+      /** Spoken name of the category index down the page edge. */
+      index: z.string().optional(),
+      /** Before a category's index letter, e.g. "Section". */
+      section: z.string().optional(),
       /** FeaturedProductsSection's heading and intro. */
       featured: z
         .object({
@@ -84,7 +90,7 @@ export const textSchema = z.object({
         .optional(),
       detail: z
         .object({
-          /** Label before a product's SKU. */
+          /** Label before a product's part number (its `sku`). */
           sku: z.string().optional(),
           highlights: z.string().optional(),
           specs: z.string().optional(),
@@ -137,27 +143,6 @@ export const textSchema = z.object({
       intro: z.string().optional(),
     })
     .optional(),
-  /** Over company.equipment. */
-  equipment: z
-    .object({
-      title: z.string().optional(),
-      intro: z.string().optional(),
-    })
-    .optional(),
-  /** Over company.process. */
-  process: z
-    .object({
-      title: z.string().optional(),
-      intro: z.string().optional(),
-    })
-    .optional(),
-  /** Around company.samples. */
-  samples: z
-    .object({
-      /** The button that leads to the enquiry form for the sample pack. */
-      action: z.string().optional(),
-    })
-    .optional(),
   testimonials: z
     .object({
       title: z.string().optional(),
@@ -205,27 +190,32 @@ export const textSchema = z.object({
     .optional(),
   cta: z
     .object({
-      hotline: z
+      /** CtaDistributorSection's band. */
+      distributor: z
         .object({
           title: z.string().optional(),
           intro: z.string().optional(),
-          /** The headline in place of `title` when contact has no phone. */
-          titleWithoutPhone: z.string().optional(),
-          /** The intro in place of `intro` when contact has no phone. */
-          introWithoutPhone: z.string().optional(),
+          /** The headline in place of `title` without distributors. */
+          titleWithoutDistributors: z.string().optional(),
+          /** The intro in place of `intro` without distributors. */
+          introWithoutDistributors: z.string().optional(),
         })
         .optional(),
-      split: z
+      /** CtaTwoWaysSection's two panels. */
+      twoWays: z
         .object({
           title: z.string().optional(),
-          writeTitle: z.string().optional(),
-          writeBody: z.string().optional(),
-          callTitle: z.string().optional(),
-          callBody: z.string().optional(),
+          distributorTitle: z.string().optional(),
+          distributorBody: z.string().optional(),
+          factoryTitle: z.string().optional(),
+          factoryBody: z.string().optional(),
         })
         .optional(),
     })
     .optional(),
+  distributors: distributorsTextSchema.optional(),
+  downloads: downloadsTextSchema.optional(),
+  quality: qualityTextSchema.optional(),
   faq: z
     .object({
       title: z.string().optional(),

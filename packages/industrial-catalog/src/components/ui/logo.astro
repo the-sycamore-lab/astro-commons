@@ -34,11 +34,13 @@ const showName = !logo.svg || !logo.wordmark;
 
 <a
   href={homeHref}
-  class:list={["inline-flex items-center gap-2.5", className]}
+  class:list={["inline-flex min-w-0 items-center gap-2.5", className]}
   aria-label={text.logoHome}
 >
   {showMark && <LogoMark class="h-7" decorative />}
   {showName && (
-    <span class="text-xl font-extrabold tracking-tight">{logo.text}</span>
+    <span class="font-display text-xl leading-none sm:text-2xl sm:whitespace-nowrap">
+      {logo.text}
+    </span>
   )}
 </a>

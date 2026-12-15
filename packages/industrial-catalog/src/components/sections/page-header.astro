@@ -16,7 +16,9 @@ const hasActions = Astro.slots.has("default");
 
 <section class="wrap pt-8 pb-14 sm:pt-12 sm:pb-20">
   <Breadcrumbs items={crumbs} />
-  <h1 class="mt-10 max-w-4xl font-display text-5xl sm:text-7xl">{title}</h1>
+  <h1 class="mt-10 max-w-4xl border-b-[3px] border-base-content pb-4 font-display text-6xl sm:text-8xl">
+    {title}
+  </h1>
   {intro && (
     <p class="mt-6 max-w-2xl text-lg text-base-content/70 sm:text-xl">
       {intro}

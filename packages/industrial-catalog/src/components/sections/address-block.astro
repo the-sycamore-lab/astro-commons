@@ -10,7 +10,7 @@ const hasAddress = addressLines.length > 0;
 
 {hasAddress && (
   <div class="p-5 sm:p-6">
-    <h2 class="label-mono opacity-75">{text.contact.addressTitle}</h2>
+    <h2 class="field-label">{text.contact.addressTitle}</h2>
     <address class="mt-2 text-lg font-semibold not-italic">
       {addressLines.map((line) => (
         <p>{line}</p>

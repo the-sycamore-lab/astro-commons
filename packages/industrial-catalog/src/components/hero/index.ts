@@ -1,7 +1,7 @@
-export { default as FactsTicket } from "./facts-ticket.astro";
+export { default as CoverImage } from "./cover-image.astro";
 export * from "./hero-component-props";
-export { default as HeroPhotoBlock } from "./hero-photo-block.astro";
-export { default as HeroPhotoSection } from "./hero-photo-section.astro";
-export { default as HeroPhotoSectionContainer } from "./hero-photo-section-container.astro";
-export { default as HeroTicketSection } from "./hero-ticket-section.astro";
-export { default as HeroTicketSectionContainer } from "./hero-ticket-section-container.astro";
+export { default as HeroCoverSection } from "./hero-cover-section.astro";
+export { default as HeroCoverSectionContainer } from "./hero-cover-section-container.astro";
+export { default as HeroRangeSection } from "./hero-range-section.astro";
+export { default as HeroRangeSectionContainer } from "./hero-range-section-container.astro";
+export { default as RangeContents } from "./range-contents.astro";

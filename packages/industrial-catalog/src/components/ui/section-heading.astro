@@ -1,8 +1,9 @@
 ---
 /**
- * A section's title under a heavy rule, with the section's sheet number
- * ("Sheet 03", counted down the page) at the rule's end, and the intro beside
- * the title on wide screens. Anything in the slot goes under the intro.
+ * A section's title over a heavy rule, as a catalogue page's running head,
+ * with the page number (the folio, counted down the page) in a plate-colored
+ * corner tab at the rule's end, and the intro under the rule. Anything in the
+ * slot goes under the intro.
  */
 import { getText } from "../../content/server";
 
@@ -22,24 +23,26 @@ const {
   stacked = false,
 } = Astro.props;
 const text = await getText(Astro.currentLocale);
-const [numberBefore, numberAfter] = text.sectionNumber.split("{number}");
-const columns = stacked
-  ? ""
-  : "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16";
+const [folioBefore, folioAfter] = text.folio.split("{number}");
+const introClass = stacked ? "max-w-xl" : "max-w-2xl";
 ---
 
-<div class:list={["mb-10 sm:mb-14", className]}>
-  <p
-    class="border-t-[3px] border-base-content pt-2 text-right label-mono text-base-content/70"
-    aria-hidden="true"
-  >
-    {numberBefore}
-    <span class="ticket-counter"></span>
-    {numberAfter}
-  </p>
-  <div class:list={["mt-4 grid gap-4", columns]}>
-    <Tag class="font-display text-4xl sm:text-5xl">{title}</Tag>
-    {intro && <p class="max-w-xl text-lg text-base-content/75">{intro}</p>}
+<div class:list={["mb-10 sm:mb-12", className]}>
+  <div class="flex items-end justify-between gap-6 border-b-[3px] border-base-content">
+    <Tag class="pb-3 font-display text-4xl sm:text-6xl">{title}</Tag>
+    <p
+      class="shrink-0 rounded-t-md bg-neutral px-3 pt-1.5 pb-1 part-number text-lg text-neutral-content"
+      aria-hidden="true"
+    >
+      {folioBefore}
+      <span class="folio-counter"></span>
+      {folioAfter}
+    </p>
   </div>
+  {intro && (
+    <p class:list={["mt-4 text-lg text-base-content/75", introClass]}>
+      {intro}
+    </p>
+  )}
   <slot />
 </div>

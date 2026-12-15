@@ -1,6 +1,6 @@
 /**
  * Data shapes for the collections this library defines itself: the company,
- * testimonials and FAQs (products, customers and works use the shared schemas
+ * distributors, testimonials and FAQs (products, customers and works use the shared schemas
  * of business-schemas). A client can `.extend()` these, and can change a default with `.default()` so it no
  * longer has to fill a field in. Wording is the exception: its shape is in
  * ./text-schema.ts and its defaults in the locale packs in ./packs/, so they
@@ -13,6 +13,7 @@ import {
   contactSchema,
   credentialsSchema,
   hoursSchema,
+  productDownloadSchema,
   ratingsSchema,
   statSchema,
 } from "@sycamore-lab/astro-business-schemas/content";
@@ -26,9 +27,23 @@ const imageSlot = z.object({
   alt: z.string(),
 });
 
+/** A certificate the company holds, as the quality page lists it. */
+const certificateSchema = z.object({
+  /** As it should read, e.g. "ISO 9001:2015". */
+  name: z.string(),
+  /** The certificate's number, e.g. "QMS-48213". */
+  number: z.string().optional(),
+  /** Who issued it, e.g. the registrar's name. */
+  issuer: z.string().optional(),
+  /** The date it runs out, e.g. 2028-03-31. */
+  validUntil: z.coerce.date().optional(),
+  /** The certificate as a PDF: a path in public/ ("/certificates/iso-9001.pdf") or a full URL. */
+  document: z.string().optional(),
+});
+
 /** A figure that counts a collection: "42+" from 42 products and a "+" suffix. */
 const countedStat = z.object({
-  count: z.enum(["products", "customers", "works"]),
+  count: z.enum(["products", "customers", "works", "distributors"]),
   /** Written after the count, e.g. "+". */
   suffix: z.string().optional(),
   label: z.string(),
@@ -38,7 +53,7 @@ const countedStat = z.object({
 export const companySchema = z.object({
   name: z.string(),
   legalName: z.string().optional(),
-  /** One line under the name, used in the page title and the hero's eyebrow. */
+  /** One line under the name, used in the page title and on the catalogue's cover. */
   tagline: z.string().optional(),
   description: z.string(),
   /** The year the company was founded. CredentialsSection shows the years in business. */
@@ -73,7 +88,7 @@ export const companySchema = z.object({
    * ideally 1200×630. A page can pass its own to the layout.
    */
   image: z.string().optional(),
-  /** The photo HeroPhotoSection shows beside the headline: the floor, a press, a finished job. */
+  /** The photo on the catalogue's cover (HeroCoverSection) and beside the range (HeroRangeSection): the range laid out, a part, the plant. */
   heroImage: imageSlot.optional(),
   contact: contactSchema,
   hours: hoursSchema.optional(),
@@ -83,33 +98,33 @@ export const companySchema = z.object({
    * the structured data's AggregateRating.
    */
   ratings: ratingsSchema,
-  /** Insurance, license and certifications (e.g. "ISO 9001"). */
+  /**
+   * Insurance, license and certifications (e.g. "ISO 9001"). With
+   * `certificates` set, CredentialsSection names those instead of
+   * `certifications`, so a certificate is typed once.
+   */
   credentials: credentialsSchema.optional(),
+  /** Certificates with their number, issuer, expiry and PDF, for the quality page. */
+  certificates: z.array(certificateSchema).default([]),
+  /** How products are tested, e.g. { title: Shell test, body: … }, for the quality page. */
+  inspection: z.array(point).default([]),
   /** Organizations the company belongs to, e.g. "the regional chamber of commerce". */
   affiliations: z.array(z.string()).default([]),
   /** Promises the company makes to every customer, shown by CredentialsSection. */
   guarantees: z.array(point).default([]),
-  /** Figures shown as a row of big numbers, e.g. "20+ Years printing labels". */
+  /** Figures shown as a row of big numbers, e.g. "60+ Years making valves". */
   stats: z.array(z.union([statSchema, countedStat])).default([]),
   /** Reasons to buy from the company, each with the name of an icon. */
   strengths: z.array(point.extend({ icon: z.string().optional() })).default([]),
   strengthsImage: imageSlot.optional(),
-  /** The machines and tools in the workshop. */
-  equipment: z
-    .array(
-      z.object({
-        name: z.string(),
-        detail: z.string(),
-        image: imageSlot.optional(),
-      }),
-    )
-    .default([]),
-  /** How an order goes from enquiry to delivery, in order. */
-  process: z.array(point).default([]),
   /** Countries or regions the company ships to. */
   exportMarkets: z.array(z.string()).default([]),
-  /** The offer of a sample pack, shown beside the enquiry form. */
-  samples: point.optional(),
+  /**
+   * Files that belong to no one product: the full catalogue, a price-free
+   * product guide, installation manuals. Listed first on /downloads, e.g.
+   * { label: "Full catalogue (PDF, 4.2 MB)", href: /downloads/catalogue.pdf }.
+   */
+  downloads: z.array(productDownloadSchema).default([]),
   /** Choices for the enquiry form's quantity field; free text without them. */
   enquiry: z
     .object({
@@ -118,6 +133,26 @@ export const companySchema = z.object({
     .prefault({}),
   /** Profiles linked from the footer, e.g. { label: LinkedIn, url: … }. */
   social: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+});
+
+/**
+ * A company that stocks and sells the products. Lives in
+ * src/content/<locale>/distributors.yaml; DistributorsSection groups them by
+ * `region`, in the order the regions first appear.
+ */
+export const distributorSchema = z.object({
+  name: z.string(),
+  /** The heading it is listed under, e.g. "Texas and Oklahoma", "Canada". */
+  region: z.string(),
+  /** Where it delivers or which cities it covers, as visitors read it. */
+  area: z.string().optional(),
+  /** As visitors read it, e.g. "(918) 555-0190"; the call link dials its digits. */
+  phone: z.string().optional(),
+  email: z.string().optional(),
+  /** The distributor's website. */
+  url: z.string().optional(),
+  /** Where it sits in the list: lower numbers first; equal numbers keep the file's order. */
+  order: z.number().default(0),
 });
 
 export const testimonialSchema = z.object({
@@ -144,5 +179,7 @@ export const faqSchema = z.object({
 });
 
 export type Company = z.output<typeof companySchema>;
+export type CertificateData = z.output<typeof certificateSchema>;
+export type DistributorData = z.output<typeof distributorSchema>;
 export type TestimonialData = z.output<typeof testimonialSchema>;
 export type FaqData = z.output<typeof faqSchema>;

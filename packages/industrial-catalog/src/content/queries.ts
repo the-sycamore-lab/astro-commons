@@ -67,6 +67,59 @@ export async function getCompanyAddressLines(
   ].filter(Boolean) as string[];
 }
 
+/**
+ * The names of the company's certifications: its `certificates` when it has
+ * any, else `credentials.certifications`, so a certificate is typed once.
+ */
+export async function listCertificationNames(
+  locale: string = defaultLocale,
+): Promise<string[]> {
+  const {
+    data: { certificates, credentials },
+  } = await getLocalizedEntry(
+    locale,
+    collectionIds.company,
+    singletonEntryIds.company,
+  );
+  return certificates.length > 0
+    ? certificates.map((certificate) => certificate.name)
+    : (credentials?.certifications ?? []);
+}
+
+/**
+ * The distributors grouped by `region`, the regions in the order they first
+ * appear, each region's distributors by `order`, then in the file's order.
+ * `limit` keeps the first distributors, across regions.
+ */
+export async function listDistributorRegions(
+  { limit }: DistributorsQuery = {},
+  locale: string = defaultLocale,
+): Promise<DistributorRegion[]> {
+  const sorted = (
+    await getLocalizedCollection(locale, collectionIds.distributors)
+  ).toSorted((a, b) => a.data.order - b.data.order);
+  const kept = limit ? sorted.slice(0, limit) : sorted;
+  const regions = new Map<string, DistributorRegion>();
+  for (const entry of kept) {
+    const region = regions.get(entry.data.region) ?? {
+      region: entry.data.region,
+      distributors: [],
+    };
+    region.distributors.push(entry);
+    regions.set(entry.data.region, region);
+  }
+  return [...regions.values()];
+}
+
+export type DistributorsQuery = {
+  limit?: number;
+};
+
+export type DistributorRegion = {
+  region: string;
+  distributors: CollectionEntry<typeof collectionIds.distributors>[];
+};
+
 /** Customers, featured first. */
 export async function listCustomers(
   { featuredOnly = false }: CustomersQuery = {},
@@ -187,22 +240,26 @@ export type WorksCoverImage = { src: string; alt: string };
 
 async function getStatCounts(
   locale: string,
-): Promise<Record<"products" | "customers" | "works", number>> {
-  const [products, customers, works] = await Promise.all([
+): Promise<
+  Record<"products" | "customers" | "works" | "distributors", number>
+> {
+  const [products, customers, works, distributors] = await Promise.all([
     getLocalizedCollection(locale, collectionIds.products),
     getLocalizedCollection(locale, collectionIds.customers),
     getLocalizedCollection(locale, collectionIds.works),
+    getLocalizedCollection(locale, collectionIds.distributors),
   ]);
   return {
     products: products.length,
     customers: customers.length,
     works: works.length,
+    distributors: distributors.length,
   };
 }
 
 /**
  * The pack with a site's overrides over it, group by group: overriding one key
- * keeps the rest of its group. A list such as `process.steps` is replaced whole.
+ * keeps the rest of its group.
  */
 function layerText<T>(pack: T, overrides: unknown): T {
   if (!isGroup(pack) || !isGroup(overrides)) {

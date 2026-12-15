@@ -12,12 +12,15 @@ export async function en(locale: string): Promise<LocalePack> {
     nav: {
       links: {
         products: "Products",
+        distributors: "Distributors",
+        downloads: "Downloads",
+        quality: "Quality",
         customers: "Customers",
-        works: "Our work",
+        works: "Case studies",
         about: "About",
         faq: "Questions",
         contact: "Contact",
-        enquiry: "Get a quote",
+        enquiry: "Request a quote",
         home: "Home",
       },
       main: "Main",
@@ -28,87 +31,76 @@ export async function en(locale: string): Promise<LocalePack> {
     skipToContent: "Skip to content",
     menu: "Menu",
     logoHome: `${name} home`,
-    enquire: "Get a quote",
-    hotline: "Hotline",
+    enquire: "Request a quote",
+    findDistributor: "Find a distributor",
     callPhone: "Call {phone}",
-    ticketNumber: "No. {number}",
-    sectionNumber: "Sheet {number}",
+    folio: "p. {number}",
     switchToDark: "Switch to dark mode",
     switchToLight: "Switch to light mode",
     photoPlaceholder: "Photo:",
     stars: "{score} out of 5 stars",
     hero: {
-      title: "Made to order on our own floor.",
+      title: "The full range, by part number.",
       intro: city
-        ? `${name} makes to order in ${city}. Send us the product and the quantity: we quote, make a sample, run the job and ship it.`
-        : `${name} makes to order. Send us the product and the quantity: we quote, make a sample, run the job and ship it.`,
-      ticket: {
-        founded: "Established",
-        location: "Workshop",
-        hours: "Floor open",
-      },
+        ? `${name} designs and makes its own product lines in ${city}. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`
+        : `${name} designs and makes its own product lines. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`,
+      browse: "Browse the range",
+      contents: "In this catalogue",
+      edition: "Catalogue {year}",
     },
     products: {
-      title: "Our products",
+      title: "The range",
       intro:
-        "Everything we make, by category. Tell us what you need and in what quantity, and we’ll quote.",
-      seeAll: "All products",
-      count: "{count} products",
-      countOne: "1 product",
+        "Every product line we make, by section. Each part has its number, its specifications and its datasheet.",
+      seeAll: "The full range",
+      count: "{count} parts",
+      countOne: "1 part",
+      index: "Catalogue sections",
+      section: "Section",
       featured: {
-        title: "Most ordered",
-        intro: "The jobs that come back to the floor every week.",
+        title: "Most specified",
+        intro:
+          "The parts distributors keep on the shelf and engineers ask for by number.",
       },
       detail: {
-        sku: "SKU",
-        highlights: "Highlights",
+        sku: "Part No.",
+        highlights: "Features",
         specs: "Specifications",
         minimumOrder: "Minimum order",
         leadTime: "Lead time",
-        downloads: "Downloads",
-        related: "Related products",
-        enquire: "Get a quote for this product",
+        downloads: "Datasheets and downloads",
+        related: "Related parts",
+        enquire: "Request a quote for this part",
         showImage: "Show photo {number}",
       },
     },
     customers: {
-      title: "Who we make for",
+      title: "Specified by",
       intro: "",
       seeAll: "All customers",
       otherGroup: "And also",
     },
     works: {
-      title: "Our work",
+      title: "Case studies",
       intro:
-        "A few recent jobs: what the customer needed, what we made, and how it turned out.",
-      seeAll: "All jobs",
-      readStory: "Read the story",
-      productTitle: "Jobs made with this product",
+        "Where our parts went to work: what the site needed, what we supplied, and how it has held up.",
+      seeAll: "All case studies",
+      readStory: "Read the case study",
+      productTitle: "Where this part is installed",
       play: "Play video",
     },
     stats: {
       title: "In numbers",
     },
     strengths: {
-      title: "Why customers choose us",
+      title: "Why buy from the maker",
       intro: "",
-    },
-    equipment: {
-      title: "What we make it with",
-      intro: "",
-    },
-    process: {
-      title: "How an order works",
-      intro: "",
-    },
-    samples: {
-      action: "Ask for the sample pack",
     },
     testimonials: {
       title: "From our customers",
     },
     credentials: {
-      title: "Why customers trust us",
+      title: "Approvals and credentials",
       reviewCount: "{count} reviews",
       platformLink: "Reviews on {platform}",
       experience: "Experience",
@@ -129,37 +121,68 @@ export async function en(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "Email",
-      whatsappMessage: `Hi ${name}, I’d like to ask about your products.`,
+      whatsappMessage: `Hi ${name}, I’d like to ask about a part.`,
     },
     cta: {
-      hotline: {
-        title: "Call the floor.",
+      distributor: {
+        title: "Buy it near you.",
         intro:
-          "The person who answers runs the presses. Tell us what you need and we’ll tell you how and by when.",
-        titleWithoutPhone: "Start a job.",
-        introWithoutPhone:
-          "Tell us the product and the quantity, and we’ll tell you how and by when.",
+          "Our distributors keep the range in stock. Find the one that covers your area, or ask the factory for a quote.",
+        titleWithoutDistributors: "Ask the factory.",
+        introWithoutDistributors:
+          "Send the part number and the quantity, and we’ll quote within one business day.",
       },
-      split: {
-        title: "Start a job",
-        writeTitle: "Write to us",
-        writeBody:
-          "Send the product, the quantity and a link to your artwork. We quote within one business day.",
-        callTitle: "Call us",
-        callBody: "For a rush job or a quick question, call the floor.",
+      twoWays: {
+        title: "Two ways to buy",
+        distributorTitle: "Through a distributor",
+        distributorBody:
+          "Stock parts, local delivery and the account terms you already have.",
+        factoryTitle: "From the factory",
+        factoryBody:
+          "Project quantities, special builds and anything not on the shelf, quoted by us.",
       },
+    },
+    distributors: {
+      title: "Find a distributor",
+      intro:
+        "Our parts are stocked by distributors across the region. Buy from the one that covers your area, or ask us for a quote.",
+      seeAll: "All distributors",
+      area: "Covers",
+      phone: "Phone",
+      email: "Email",
+      website: "Website",
+    },
+    downloads: {
+      title: "Downloads",
+      intro:
+        "Datasheets for every part that has one, and our catalogues and guides, as PDFs.",
+      general: "Catalogues and guides",
+      products: "Datasheets by part",
+      seeAll: "All downloads",
+    },
+    quality: {
+      title: "Quality",
+      intro:
+        "The certificates we hold, with their numbers so you can check them, and how every part is tested before it ships.",
+      certificates: "Certificates",
+      number: "No.",
+      issuer: "Issued by",
+      validUntil: "Valid until",
+      document: "{name} (PDF)",
+      inspection: "How we test",
+      seeAll: "Our quality system",
     },
     faq: {
       title: "Common questions",
       all: "All questions",
     },
     enquiry: {
-      title: "Ask for a quote",
+      title: "Request a quote",
       intro:
-        "The product and quantity are enough to start. We read every enquiry ourselves and reply within one business day.",
+        "The part number and the quantity are enough to start. An engineer reads every request and replies within one business day.",
     },
     contact: {
-      addressTitle: "Workshop",
+      addressTitle: "Factory",
       phoneTitle: "Phone",
       faxTitle: "Fax",
       emailTitle: "Email",
@@ -177,14 +200,14 @@ export async function en(locale: string): Promise<LocalePack> {
       company: "Company",
       email: "Email",
       phone: "Phone",
-      product: "Product",
+      product: "Part number or product",
       quantity: "Quantity",
-      message: "Tell us what you need",
-      submit: "Send enquiry",
+      message: "Tell us about the application",
+      submit: "Send request",
       reply:
         "We reply within one business day. Your details are only used to answer you.",
       notification: {
-        subject: `New enquiry from the ${name} website`,
+        subject: `New quote request from the ${name} website`,
         from: `${name} website`,
       },
     },

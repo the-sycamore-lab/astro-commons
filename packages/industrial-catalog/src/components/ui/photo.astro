@@ -1,7 +1,7 @@
 ---
 /**
  * A photo. Pass `src` once the client supplies the image; until then a
- * placeholder framed by printer's crop marks says which shot belongs here.
+ * placeholder on a halftone screen says which shot belongs here.
  */
 import { getText } from "../../content/server";
 import { getPublicUrl } from "./public-url";
@@ -44,48 +44,27 @@ const fetchPriority = priority ? "high" : undefined;
     role="img"
     aria-label={alt}
     class:list={[
-      "photo-slot relative flex flex-col justify-end overflow-hidden bg-base-300 p-5 text-left text-base-content/85",
+      "photo-slot relative flex flex-col justify-end overflow-hidden bg-base-300 p-4 text-left text-base-content/85",
       className,
     ]}
   >
-    <span class="flex flex-col gap-1" aria-hidden="true">
-      <span class="label-mono">{text.photoPlaceholder}</span>
-      <span class="max-w-sm text-sm leading-snug">{shot}</span>
+    <span
+      class="flex max-w-sm flex-col gap-1 self-start rounded-field bg-base-100 px-3 py-2"
+      aria-hidden="true"
+    >
+      <span class="field-label">{text.photoPlaceholder}</span>
+      <span class="text-sm leading-snug">{shot}</span>
     </span>
   </div>
 )}
 
 <style>
-  /* Crop marks in the four corners, as on a printer's proof. */
+  /* A halftone screen, as a catalogue prints a picture that is still to come. */
   .photo-slot {
-    --mark: color-mix(in oklab, var(--color-base-content) 45%, transparent);
-    background-image:
-      linear-gradient(var(--mark), var(--mark)),
-      linear-gradient(var(--mark), var(--mark)),
-      linear-gradient(var(--mark), var(--mark)),
-      linear-gradient(var(--mark), var(--mark)),
-      linear-gradient(var(--mark), var(--mark)),
-      linear-gradient(var(--mark), var(--mark)),
-      linear-gradient(var(--mark), var(--mark)),
-      linear-gradient(var(--mark), var(--mark));
-    background-repeat: no-repeat;
-    background-size:
-      1rem 1px,
-      1px 1rem,
-      1rem 1px,
-      1px 1rem,
-      1rem 1px,
-      1px 1rem,
-      1rem 1px,
-      1px 1rem;
-    background-position:
-      0.5rem 0.75rem,
-      0.75rem 0.5rem,
-      calc(100% - 0.5rem) 0.75rem,
-      calc(100% - 0.75rem) 0.5rem,
-      0.5rem calc(100% - 0.75rem),
-      0.75rem calc(100% - 0.5rem),
-      calc(100% - 0.5rem) calc(100% - 0.75rem),
-      calc(100% - 0.75rem) calc(100% - 0.5rem);
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-base-content) 22%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 0.5rem 0.5rem;
   }
 </style>

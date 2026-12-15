@@ -1,14 +1,16 @@
 ---
 /**
- * Every product of one category, as hang tags, for the category's page,
- * with ItemList structured data. Renders nothing when the category holds no
- * product.
+ * Every product of one category, as catalogue cards, for the category's page,
+ * with the thumb index of every category down the page edge (a row of tabs
+ * above the cards on a phone) and ItemList structured data. Renders nothing
+ * when the category holds no product.
  */
 import { getItemListJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
 
 import { listProducts } from "../../content/server";
-import ProductTicket from "./product-ticket.astro";
-import { getProductTickets } from "./product-views";
+import CatalogCard from "./catalog-card.astro";
+import CategoryIndex from "./category-index.astro";
+import { getCatalogCards } from "./product-views";
 
 interface Props {
   /** The category's id, without locale. */
@@ -16,7 +18,7 @@ interface Props {
 }
 const { category } = Astro.props;
 const locale = Astro.currentLocale!;
-const products = await getProductTickets(
+const products = await getCatalogCards(
   await listProducts({ category }, locale),
   locale,
 );
@@ -32,13 +34,19 @@ const itemList = getItemListJsonLd(
 
 {hasProducts && (
   <section class="wrap pb-20">
-    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {products.map((product) => (
-        <li>
-          <ProductTicket product={product} as="h2" />
-        </li>
-      ))}
-    </ul>
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_3rem] lg:gap-6">
+      <CategoryIndex
+        current={category}
+        class="lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:-mr-10 lg:self-start"
+      />
+      <ul class="grid gap-6 sm:grid-cols-2 lg:col-start-1 lg:row-start-1 xl:grid-cols-3">
+        {products.map((product) => (
+          <li>
+            <CatalogCard product={product} as="h2" />
+          </li>
+        ))}
+      </ul>
+    </div>
     <JsonLd data={itemList} />
   </section>
 )}

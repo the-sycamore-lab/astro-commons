@@ -1,7 +1,7 @@
 ---
 /**
  * Why customers choose the company (company.yaml `strengths`), each with its
- * icon, as ruled fields of a ticket, beside `strengthsImage` when set.
+ * icon, as the rows of a ruled table, beside `strengthsImage` when set.
  * Renders nothing without strengths.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -32,9 +32,6 @@ const hasStrengths = strengths.length > 0;
 const layoutClass = strengthsImage
   ? "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
   : "";
-const listClass = strengthsImage
-  ? "sm:grid-cols-2"
-  : "sm:grid-cols-2 lg:grid-cols-3";
 ---
 
 {hasStrengths && (
@@ -42,18 +39,18 @@ const listClass = strengthsImage
     <div class="wrap">
       <SectionHeading title={title} intro={intro} />
       <div class:list={["grid gap-8 lg:gap-12", layoutClass]}>
-        <ul class:list={["grid grid-rules ticket", listClass]}>
+        <ul class="self-start ruled">
           {strengths.map((strength) => (
-            <li class="p-6 sm:p-7">
+            <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 gap-y-1 py-5 sm:grid-cols-[2rem_minmax(0,14rem)_minmax(0,1fr)] sm:gap-x-6">
               <Icon
                 name={strength.icon ?? "check"}
                 size={28}
-                class="text-primary"
+                class="text-accent"
               />
-              <h3 class="mt-5 text-xl font-bold tracking-tight">
-                {strength.title}
-              </h3>
-              <p class="mt-2 text-base-content/75">{strength.body}</p>
+              <h3 class="text-lg font-semibold">{strength.title}</h3>
+              <p class="col-start-2 text-base-content/75 sm:col-start-auto">
+                {strength.body}
+              </p>
             </li>
           ))}
         </ul>

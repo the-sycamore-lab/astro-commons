@@ -1,6 +1,6 @@
 ---
 /**
- * ContactSection's frame: `details` as ruled fields of a ticket, `links`
+ * ContactSection's frame: `details` as ruled cells on the card stock, `links`
  * under them, and `map` beside them from lg up. Without `map` (or when it
  * renders nothing) the details take the full width. Fill it with the parts
  * ContactSection uses (AddressBlock, PhoneBlock, FaxBlock, EmailBlock,
@@ -21,7 +21,12 @@ const detailsGrid = hasMap ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   <div class:list={["grid gap-8 lg:gap-12", layoutClass]}>
     <div>
       {hasDetails && (
-        <div class:list={["grid grid-rules ticket", detailsGrid]}>
+        <div
+          class:list={[
+            "grid ruled-grid rounded-box border hairline bg-base-200",
+            detailsGrid,
+          ]}
+        >
           <Fragment set:html={details} />
         </div>
       )}

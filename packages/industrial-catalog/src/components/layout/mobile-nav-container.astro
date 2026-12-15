@@ -3,7 +3,7 @@
  * MobileNav's frame: the menu button and the panel it opens, with `links` in
  * a column and `actions` in a row under them. Uses <details> so it works
  * without JavaScript. Fill it with the parts MobileNav uses (MobileNavLinks,
- * CallButton, EnquireButton) to build a menu that leaves some of them out.
+ * LeadButtons, CallButton) to build a menu that leaves some of them out.
  */
 import { getText } from "../../content/server";
 import { Icon } from "../ui";
@@ -19,7 +19,7 @@ const hasActions = Astro.slots.has("actions");
   >
     <Icon name="menu" size={22} />
   </summary>
-  <div class="absolute inset-x-0 top-full z-40 bg-base-100">
+  <div class="absolute inset-x-0 top-full z-40 border-b-[3px] border-base-content bg-base-100">
     <ul class="wrap flex flex-col py-6">
       <slot name="links" />
       {hasActions && (
@@ -28,7 +28,6 @@ const hasActions = Astro.slots.has("actions");
         </li>
       )}
     </ul>
-    <div class="perforation" aria-hidden="true"></div>
   </div>
 </details>
 
