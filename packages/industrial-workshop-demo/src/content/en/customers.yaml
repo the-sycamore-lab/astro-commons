@@ -41,3 +41,21 @@
 - id: passaic-falls-brewing
   name: Passaic Falls Brewing
   group: Food and drink
+- id: ashby-hollow-honey
+  name: Ashby Hollow Honey Co.
+  logo: /customers/ashby-hollow-honey.svg
+  group: Food and drink
+  featured: true
+- id: millrace-soap
+  name: Millrace Soap & Sundry
+  logo: /customers/millrace-soap.svg
+  group: Apparel and home
+  featured: true
+- id: quillfeather-bakery
+  name: Quillfeather Bakery
+  logo: /customers/quillfeather-bakery.svg
+  group: Food and drink
+- id: hollis-and-vane
+  name: Hollis & Vane Leather Goods
+  logo: /customers/hollis-and-vane.svg
+  group: Apparel and home

@@ -1,7 +1,8 @@
 ---
-/** The /products page: every category, then the products we make most. */
+/** The /products page: every category, the products we make most, then why to trust us. */
 import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-workshop/server";
 import {
+  CredentialsSection,
   FeaturedProductsSection,
   getText,
   PageHeader,
@@ -31,6 +32,7 @@ const text = await getText(Astro.currentLocale);
   />
   <ProductsSection title={props.categoriesTitle} intro="" />
   <FeaturedProductsSection />
+  <CredentialsSection />
   <SamplesSection />
   <CtaSection />
 </Layout>

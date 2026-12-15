@@ -1,8 +1,9 @@
 ---
-/** The /contact page: where the workshop is and every way to reach it. */
+/** The /contact page: where the workshop is, every way to reach it, and why to trust it. */
 import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-workshop/server";
 import {
   ContactSection,
+  CredentialsSection,
   getText,
   PageHeader,
   SamplesSection,
@@ -28,5 +29,6 @@ const text = await getText(Astro.currentLocale);
     crumbs={[{ label: text.nav.links.contact }]}
   />
   <ContactSection />
+  <CredentialsSection />
   <SamplesSection />
 </Layout>

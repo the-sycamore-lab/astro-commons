@@ -20,3 +20,6 @@
 - id: samples
   question: Can I see your work first?
   answer: Ask for the sample pack and we post stocks, finishes and a few finished jobs to you, free.
+- id: shipping
+  question: Where do you ship, and how?
+  answer: Anywhere in the US by UPS or freight, and to Canada, Mexico and the United Kingdom. Orders leave the floor the day they are packed, and local customers can pick up on Railroad Avenue.

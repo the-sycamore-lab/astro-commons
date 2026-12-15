@@ -4,6 +4,8 @@
   "import": ["../../cspell.json"],
   "ignorePaths": ["package-lock.json", ".lighthouse/"],
   "words": [
+    "ashby",
+    "Ashby",
     "autodiscover",
     "bayside",
     "Bayside",
@@ -12,6 +14,7 @@
     "Ferreira",
     "halsey",
     "Halsey",
+    "hollis",
     "Knitworks",
     "knitworks",
     "lhci",
@@ -25,6 +28,8 @@
     "Passaic",
     "passaic",
     "Priya",
+    "quillfeather",
+    "Quillfeather",
     "Raman",
     "Whitcombe"
   ]

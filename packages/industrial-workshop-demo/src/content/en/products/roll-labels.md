@@ -6,13 +6,20 @@ sku: ML-RL-100
 featured: true
 order: 1
 images:
-  - alt: Rolls of custom labels in three sizes
+  - src: /products/roll-labels-1.webp
+    alt: Three rolls of cream labels with red print on the packing bench
     caption: Three sizes from one job, on 3-inch cores.
-  - alt: A jar with a kraft label and gold foil
-  - alt: Clear film labels on amber bottles
-  - alt: Labels coming off the rewinder
-  - alt: Close-up of a matte varnish label
-  - alt: Boxes of finished rolls ready to ship
+  - src: /products/roll-labels-2.webp
+    alt: Rolls of kraft labels printed in brown
+  - src: /products/roll-labels-3.webp
+    alt: Rolls of white labels printed in teal
+  - src: /products/roll-labels-4.webp
+    alt: Rolls of labels printed in black on bright white stock
+    caption: Bright white stock, one color.
+  - src: /products/roll-labels-5.webp
+    alt: Rolls of labels printed in green
+  - src: /products/roll-labels-6.webp
+    alt: Rolls of labels printed in violet on kraft-colored stock
 highlights:
   - Paper, kraft, white or clear film, and freezer-grade stock
   - Any die shape, kiss-cut on the roll
@@ -22,7 +29,7 @@ leadTime: 7–10 business days after proof
 specs:
   - { label: Width, value: Up to 330 mm }
   - { label: Colors, value: Up to 6 spot or CMYK + white }
-  - { label: Finish, value: Gloss, matte or soft-touch varnish }
+  - { label: Finish, value: "Gloss, matte or soft-touch varnish" }
 downloads:
   - label: Artwork guide (PDF)
     href: /downloads/marlow-artwork-guide.pdf
