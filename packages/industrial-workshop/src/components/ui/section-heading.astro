@@ -1,21 +1,45 @@
 ---
-/** A section's title, with its intro beside it on wide screens. */
+/**
+ * A section's title under a heavy rule, with the section's ticket number
+ * ("No. 0003", counted down the page) at the rule's end, and the intro beside
+ * the title on wide screens. Anything in the slot goes under the intro.
+ */
+import { getText } from "../../content/server";
+
 interface Props {
   title: string;
   intro?: string;
   class?: string;
   as?: "h1" | "h2";
+  /** Keep the intro under the title on wide screens, e.g. in a narrow column. */
+  stacked?: boolean;
 }
-const { title, intro, class: className = "", as: Tag = "h2" } = Astro.props;
+const {
+  title,
+  intro,
+  class: className = "",
+  as: Tag = "h2",
+  stacked = false,
+} = Astro.props;
+const text = await getText(Astro.currentLocale);
+const [numberBefore, numberAfter] = text.ticketNumber.split("{number}");
+const columns = stacked
+  ? ""
+  : "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16";
 ---
 
-<div
-  class:list={[
-    "mb-12 grid gap-5 sm:mb-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16",
-    className,
-  ]}
->
-  <Tag class="font-display text-4xl sm:text-5xl">{title}</Tag>
-  {intro && <p class="max-w-xl text-lg text-base-content/70">{intro}</p>}
+<div class:list={["mb-10 sm:mb-14", className]}>
+  <p
+    class="flex items-center justify-end border-t-[3px] border-base-content pt-2 label-mono text-base-content/70"
+    aria-hidden="true"
+  >
+    {numberBefore}
+    <span class="ticket-counter"></span>
+    {numberAfter}
+  </p>
+  <div class:list={["mt-4 grid gap-4", columns]}>
+    <Tag class="font-display text-4xl sm:text-5xl">{title}</Tag>
+    {intro && <p class="max-w-xl text-lg text-base-content/75">{intro}</p>}
+  </div>
   <slot />
 </div>

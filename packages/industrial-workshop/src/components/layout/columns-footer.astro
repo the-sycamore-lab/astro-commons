@@ -1,24 +1,24 @@
 ---
 /**
- * Footer variant: a closing statement in large type, then the company's
- * details, every page and social profiles in columns. The email
- * and phone show when contact sets them, and the details column goes when
- * there is no address either.
- * The default.
+ * Footer variant: the hotline in large type on an ink band, then the
+ * company's details, its hours, every page and the social profiles in
+ * columns. Each column goes when it has nothing to show. The default.
  * Built from ColumnsFooterContainer and parts a site can recompose.
  */
 import ColumnsFooterContainer from "./columns-footer-container.astro";
 import CompanyColumn from "./company-column.astro";
 import CopyrightLine from "./copyright-line.astro";
+import HotlineNote from "./hotline-note.astro";
+import HoursColumn from "./hours-column.astro";
 import PagesColumn from "./pages-column.astro";
 import PrivacyLink from "./privacy-link.astro";
 import SocialColumn from "./social-column.astro";
-import StatementNote from "./statement-note.astro";
 ---
 
 <ColumnsFooterContainer>
-  <StatementNote slot="top" />
+  <HotlineNote slot="top" />
   <CompanyColumn slot="columns" />
+  <HoursColumn slot="columns" />
   <PagesColumn slot="columns" />
   <SocialColumn slot="columns" />
   <CopyrightLine slot="bottom" mark />

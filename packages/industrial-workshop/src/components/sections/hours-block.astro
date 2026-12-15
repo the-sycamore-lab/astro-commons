@@ -20,13 +20,13 @@ const hasHours = hours.length > 0;
 ---
 
 {hasHours && (
-  <div>
-    <h2 class="label-mono text-base-content/55">{text.contact.hoursTitle}</h2>
+  <div class="p-5 sm:p-6">
+    <h2 class="label-mono opacity-75">{text.contact.hoursTitle}</h2>
     <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
       {hours.map((entry) => (
         <>
-          <dt class="text-base-content/65">{entry.days}</dt>
-          <dd>{entry.time}</dd>
+          <dt class="text-base-content/75">{entry.days}</dt>
+          <dd class="font-semibold">{entry.time}</dd>
         </>
       ))}
     </dl>

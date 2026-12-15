@@ -1,0 +1,51 @@
+---
+/**
+ * CtaHotlineSection's frame: an ink band torn along perforations, with the
+ * headline and intro on the left and `hotline` over `actions` on the right
+ * from lg up, and `bottom` under a rule. Fill it with the parts
+ * CtaHotlineSection uses (HotlineNote, CallButton, WhatsAppButton,
+ * EnquireButton, ContactLinks) to build a CTA that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.hotline.title, intro = text.cta.hotline.intro } =
+  Astro.props;
+const hasActions = Astro.slots.has("actions");
+const bottom = (await Astro.slots.render("bottom")).trim();
+const hasBottom = bottom !== "";
+---
+
+<section class="my-16 bg-neutral text-neutral-content sm:my-24">
+  <div
+    class="perforation [--hole:var(--color-base-100)]"
+    aria-hidden="true"
+  ></div>
+  <div class="wrap py-14 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+      <div>
+        <h2 class="font-display text-4xl sm:text-6xl">{title}</h2>
+        <p class="mt-5 max-w-xl text-lg opacity-80">{intro}</p>
+      </div>
+      <div>
+        <slot name="hotline" />
+        {hasActions && (
+          <div class="mt-6 flex flex-wrap gap-3">
+            <slot name="actions" />
+          </div>
+        )}
+      </div>
+    </div>
+    {hasBottom && (
+      <div class="mt-12 border-t border-neutral-content/20 pt-8">
+        <Fragment set:html={bottom} />
+      </div>
+    )}
+  </div>
+  <div
+    class="perforation [--hole:var(--color-base-100)]"
+    aria-hidden="true"
+  ></div>
+</section>

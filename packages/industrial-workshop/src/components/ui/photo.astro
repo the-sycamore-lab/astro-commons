@@ -1,7 +1,7 @@
 ---
 /**
- * A screenshot or photo. Pass `src` once the client supplies the image; until
- * then a placeholder drawn as a browser window says which shot belongs here.
+ * A photo. Pass `src` once the client supplies the image; until then a
+ * placeholder framed by printer's crop marks says which shot belongs here.
  */
 import { getText } from "../../content/server";
 
@@ -42,21 +42,48 @@ const fetchPriority = priority ? "high" : undefined;
     role="img"
     aria-label={alt}
     class:list={[
-      "flex flex-col overflow-hidden border hairline bg-base-200 text-left text-base-content/55",
+      "photo-slot relative flex flex-col justify-end overflow-hidden bg-base-300 p-5 text-left text-base-content/70",
       className,
     ]}
   >
-    <span
-      class="flex shrink-0 gap-1.5 border-b hairline px-3 py-2.5"
-      aria-hidden="true"
-    >
-      <span class="size-2 rounded-full border border-current" />
-      <span class="size-2 rounded-full border border-current" />
-      <span class="size-2 rounded-full border border-current" />
-    </span>
-    <span class="flex flex-1 flex-col justify-end gap-1 p-4" aria-hidden="true">
+    <span class="flex flex-col gap-1" aria-hidden="true">
       <span class="label-mono">{text.photoPlaceholder}</span>
-      <span class="max-w-sm text-sm text-base-content/70">{shot}</span>
+      <span class="max-w-sm text-sm leading-snug">{shot}</span>
     </span>
   </div>
 )}
+
+<style>
+  /* Crop marks in the four corners, as on a printer's proof. */
+  .photo-slot {
+    --mark: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+    background-image:
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark));
+    background-repeat: no-repeat;
+    background-size:
+      1rem 1px,
+      1px 1rem,
+      1rem 1px,
+      1px 1rem,
+      1rem 1px,
+      1px 1rem,
+      1rem 1px,
+      1px 1rem;
+    background-position:
+      0.5rem 0.75rem,
+      0.75rem 0.5rem,
+      calc(100% - 0.5rem) 0.75rem,
+      calc(100% - 0.75rem) 0.5rem,
+      0.5rem calc(100% - 0.75rem),
+      0.75rem calc(100% - 0.5rem),
+      calc(100% - 0.5rem) calc(100% - 0.75rem),
+      calc(100% - 0.75rem) calc(100% - 0.5rem);
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+/**
+ * Header variant: an ink band with the hotline and the hours, like the sign
+ * over a trade counter, over a row with the logo, the links and the quote
+ * button. For a shop whose phone rings all day.
+ * Built from CounterHeaderContainer and parts a site can recompose.
+ */
+import { EnquireButton, Logo } from "../ui";
+import CounterBar from "./counter-bar.astro";
+import CounterHeaderContainer from "./counter-header-container.astro";
+import HeaderControls from "./header-controls.astro";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+---
+
+<CounterHeaderContainer>
+  <CounterBar slot="top" />
+  <HeaderControls slot="controls" />
+  <Logo slot="start" />
+  <NavLinks slot="nav" />
+  <EnquireButton slot="end" class="hidden btn-primary btn-sm sm:inline-flex" />
+  <MobileNav slot="end" />
+</CounterHeaderContainer>

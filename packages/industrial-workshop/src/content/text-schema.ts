@@ -35,6 +35,12 @@ export const textSchema = z.object({
   logoHome: z.string().optional(),
   /** The button that leads to the enquiry form. */
   enquire: z.string().optional(),
+  /** Label of the phone number, as the line customers call. */
+  hotline: z.string().optional(),
+  /** Spoken label of a call button that shows only its icon. `{phone}` is the number. */
+  callPhone: z.string().optional(),
+  /** A ticket number on a product or section. `{number}` is the number, e.g. 0142. */
+  ticketNumber: z.string().optional(),
   switchToDark: z.string().optional(),
   switchToLight: z.string().optional(),
   /** Link from a card to its page. */
@@ -47,6 +53,17 @@ export const textSchema = z.object({
     .object({
       title: z.string().optional(),
       intro: z.string().optional(),
+      /** Labels of the facts on HeroTicketSection's ticket. */
+      ticket: z
+        .object({
+          /** Before the year in company.founded. */
+          founded: z.string().optional(),
+          /** Before the city the company works in. */
+          location: z.string().optional(),
+          /** Before the first line of company.hours. */
+          hours: z.string().optional(),
+        })
+        .optional(),
     })
     .optional(),
   products: z
@@ -54,10 +71,17 @@ export const textSchema = z.object({
       title: z.string().optional(),
       intro: z.string().optional(),
       seeAll: z.string().optional(),
-      /** Heading over the product categories. */
-      categories: z.string().optional(),
       /** Under a category's name. `{count}` is its number of products. */
       count: z.string().optional(),
+      /** Under a category's name when it holds one product. */
+      countOne: z.string().optional(),
+      /** FeaturedProductsSection's heading and intro. */
+      featured: z
+        .object({
+          title: z.string().optional(),
+          intro: z.string().optional(),
+        })
+        .optional(),
       detail: z
         .object({
           /** Label before a product's SKU. */
@@ -72,6 +96,8 @@ export const textSchema = z.object({
           related: z.string().optional(),
           /** The button to the enquiry form with the product filled in. */
           enquire: z.string().optional(),
+          /** Spoken label of a gallery thumbnail. `{number}` is its place. */
+          showImage: z.string().optional(),
         })
         .optional(),
     })
@@ -81,6 +107,8 @@ export const textSchema = z.object({
       title: z.string().optional(),
       intro: z.string().optional(),
       seeAll: z.string().optional(),
+      /** The heading of customers with no `group`, when others have one. */
+      otherGroup: z.string().optional(),
     })
     .optional(),
   works: z
@@ -123,12 +151,6 @@ export const textSchema = z.object({
       intro: z.string().optional(),
     })
     .optional(),
-  /** Over company.exportMarkets. */
-  exportMarkets: z
-    .object({
-      title: z.string().optional(),
-    })
-    .optional(),
   /** Around company.samples. */
   samples: z
     .object({
@@ -160,6 +182,8 @@ export const textSchema = z.object({
       /** Shown when credentials.bonded is true. */
       bonded: z.string().optional(),
       license: z.string().optional(),
+      /** Label before company.exportMarkets. */
+      exportMarkets: z.string().optional(),
       /** Heading over company.guarantees. */
       guarantees: z.string().optional(),
     })
@@ -181,7 +205,7 @@ export const textSchema = z.object({
     .optional(),
   cta: z
     .object({
-      band: z
+      hotline: z
         .object({
           title: z.string().optional(),
           intro: z.string().optional(),
@@ -190,8 +214,10 @@ export const textSchema = z.object({
       split: z
         .object({
           title: z.string().optional(),
-          enquireTitle: z.string().optional(),
-          enquireBody: z.string().optional(),
+          writeTitle: z.string().optional(),
+          writeBody: z.string().optional(),
+          callTitle: z.string().optional(),
+          callBody: z.string().optional(),
         })
         .optional(),
     })
@@ -202,20 +228,27 @@ export const textSchema = z.object({
       all: z.string().optional(),
     })
     .optional(),
+  /** EnquirySection, the body of the /enquiry page. */
+  enquiry: z
+    .object({
+      title: z.string().optional(),
+      intro: z.string().optional(),
+    })
+    .optional(),
+  /** ContactSection, the body of the /contact page. */
   contact: z
     .object({
-      formTitle: z.string().optional(),
-      formIntro: z.string().optional(),
-      emailTitle: z.string().optional(),
+      addressTitle: z.string().optional(),
       phoneTitle: z.string().optional(),
-      /** Heading over the address. */
-      companyTitle: z.string().optional(),
+      faxTitle: z.string().optional(),
+      emailTitle: z.string().optional(),
       hoursTitle: z.string().optional(),
+      /** Spoken title of the embedded map. */
+      mapTitle: z.string().optional(),
     })
     .optional(),
   footer: z
     .object({
-      statement: z.string().optional(),
       company: z.string().optional(),
       pages: z.string().optional(),
       social: z.string().optional(),

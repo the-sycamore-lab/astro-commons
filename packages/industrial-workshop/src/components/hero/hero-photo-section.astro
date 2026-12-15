@@ -1,0 +1,21 @@
+---
+/**
+ * Hero variant: a heavy headline with the intro, the hotline and the quote
+ * button, beside company.heroImage hung like a tag. The default. Without
+ * heroImage the headline takes the full width; without a phone the quote
+ * button stands alone.
+ * Built from HeroPhotoSectionContainer and parts a site can recompose.
+ */
+import { CallButton, EnquireButton } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+import HeroPhotoBlock from "./hero-photo-block.astro";
+import HeroPhotoSectionContainer from "./hero-photo-section-container.astro";
+
+type Props = HeroComponentProps;
+---
+
+<HeroPhotoSectionContainer {...Astro.props}>
+  <CallButton slot="actions" class="btn-lg btn-primary" />
+  <EnquireButton slot="actions" class="btn-outline btn-lg" />
+  <HeroPhotoBlock slot="media" />
+</HeroPhotoSectionContainer>

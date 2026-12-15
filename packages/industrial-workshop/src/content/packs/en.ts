@@ -28,25 +28,37 @@ export async function en(locale: string): Promise<LocalePack> {
     skipToContent: "Skip to content",
     menu: "Menu",
     logoHome: `${name} home`,
-    enquire: "Send an enquiry",
+    enquire: "Get a quote",
+    hotline: "Hotline",
+    callPhone: "Call {phone}",
+    ticketNumber: "No. {number}",
     switchToDark: "Switch to dark mode",
     switchToLight: "Switch to light mode",
     readMore: "Read more",
     photoPlaceholder: "Photo:",
     stars: "{score} out of 5 stars",
     hero: {
-      title: "Made to order, made to last.",
+      title: "Made to order on our own floor.",
       intro: city
-        ? `${name} is a manufacturer in ${city}. We make products to your specification, in small runs or large, and ship them where you need them.`
-        : `${name} is a manufacturer. We make products to your specification, in small runs or large, and ship them where you need them.`,
+        ? `${name} makes to order in ${city}. Send us the product and the quantity: we quote, make a sample, run the job and ship it.`
+        : `${name} makes to order. Send us the product and the quantity: we quote, make a sample, run the job and ship it.`,
+      ticket: {
+        founded: "Established",
+        location: "Workshop",
+        hours: "Floor open",
+      },
     },
     products: {
       title: "Our products",
       intro:
         "Everything we make, by category. Tell us what you need and in what quantity, and we’ll quote.",
       seeAll: "All products",
-      categories: "Product categories",
       count: "{count} products",
+      countOne: "1 product",
+      featured: {
+        title: "Most ordered",
+        intro: "The jobs that come back to the floor every week.",
+      },
       detail: {
         sku: "SKU",
         highlights: "Highlights",
@@ -55,13 +67,15 @@ export async function en(locale: string): Promise<LocalePack> {
         leadTime: "Lead time",
         downloads: "Downloads",
         related: "Related products",
-        enquire: "Enquire about this product",
+        enquire: "Get a quote for this product",
+        showImage: "Show photo {number}",
       },
     },
     customers: {
       title: "Who we make for",
       intro: "",
       seeAll: "All customers",
+      otherGroup: "And also",
     },
     works: {
       title: "Our work",
@@ -87,9 +101,6 @@ export async function en(locale: string): Promise<LocalePack> {
       title: "How an order works",
       intro: "",
     },
-    exportMarkets: {
-      title: "We ship to",
-    },
     samples: {
       action: "Ask for the sample pack",
     },
@@ -107,6 +118,7 @@ export async function en(locale: string): Promise<LocalePack> {
       insurance: "Insurance",
       bonded: "Bonded",
       license: "License",
+      exportMarkets: "Ships to",
       guarantees: "Our promises",
     },
     contactLinks: {
@@ -120,33 +132,38 @@ export async function en(locale: string): Promise<LocalePack> {
       whatsappMessage: `Hi ${name}, I’d like to ask about your products.`,
     },
     cta: {
-      band: {
-        title: "Need something made?",
+      hotline: {
+        title: "Call the floor.",
         intro:
-          "Tell us what you need and in what quantity. We’ll reply within one business day.",
+          "The person who answers runs the presses. Tell us what you need and we’ll tell you how and by when.",
       },
       split: {
-        title: "Start an order",
-        enquireTitle: "Write to us",
-        enquireBody:
-          "Send the product, the quantity and a few lines about what you need. We’ll reply within one business day.",
+        title: "Start a job",
+        writeTitle: "Write to us",
+        writeBody:
+          "Send the product, the quantity and a link to your artwork. We quote within one business day.",
+        callTitle: "Call us",
+        callBody: "For a rush job or a quick question, call the floor.",
       },
     },
     faq: {
       title: "Common questions",
       all: "All questions",
     },
+    enquiry: {
+      title: "Ask for a quote",
+      intro:
+        "The product and quantity are enough to start. We read every enquiry ourselves and reply within one business day.",
+    },
     contact: {
-      formTitle: "Tell us what you need",
-      formIntro:
-        "The product and quantity are enough to start. We read every message ourselves and reply within one business day.",
-      emailTitle: "Email",
+      addressTitle: "Workshop",
       phoneTitle: "Phone",
-      companyTitle: "Address",
+      faxTitle: "Fax",
+      emailTitle: "Email",
       hoursTitle: "Hours",
+      mapTitle: `Map to ${name}`,
     },
     footer: {
-      statement: "Made to order, made to last.",
       company: "Company",
       pages: "Pages",
       social: "Elsewhere",

@@ -29,19 +29,20 @@ const faqPage = getFaqPageJsonLd(
 
 {hasFaqs && (
   <section class="section">
-    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20">
+    <div class="wrap grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
       <div>
-        <SectionHeading title={title} intro={intro} class="lg:block" />
+        <SectionHeading title={title} intro={intro} stacked />
         {homeOnly && (
-          <a href={faqHref} class="link font-medium link-hover">
-            {text.faq.all} <span aria-hidden="true">→</span>
+          <a href={faqHref} class="btn btn-outline">
+            <span>{text.faq.all}</span>
+            <Icon name="arrow" size={18} />
           </a>
         )}
       </div>
-      <div class="border-t hairline">
+      <div class="ticket px-5 sm:px-7">
         {faqs.map((faq) => (
-          <details class="group border-b hairline">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-medium">
+          <details class="group border-b hairline last:border-b-0">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-bold tracking-tight">
               {faq.data.question}
               <Icon
                 name="plus"
@@ -49,7 +50,7 @@ const faqPage = getFaqPageJsonLd(
                 class="shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none"
               />
             </summary>
-            <p class="max-w-2xl pb-7 text-base-content/70">{faq.data.answer}</p>
+            <p class="max-w-2xl pb-6 text-base-content/80">{faq.data.answer}</p>
           </details>
         ))}
       </div>

@@ -1,0 +1,68 @@
+---
+/**
+ * Products variant: one card per product category, with its photo, summary
+ * and its number of products stamped on it. The default. Renders nothing
+ * without a category that holds a product.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import { Icon, Photo, SectionHeading } from "../ui";
+import { getCategoryViews } from "./product-views";
+import type { ProductsComponentProps } from "./products-component-props";
+
+type Props = ProductsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.products.title,
+  intro = text.products.intro,
+  seeAll = false,
+} = Astro.props;
+const categories = await getCategoryViews(locale);
+const hasCategories = categories.length > 0;
+const productsHref = getRelativeLocaleUrl(locale, "/products");
+---
+
+{hasCategories && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {categories.map((category) => (
+          <li class="group relative flex flex-col ticket p-3">
+            <div class="relative">
+              <Photo
+                src={category.image?.src}
+                alt={category.image?.alt ?? category.title}
+                class="aspect-square w-full"
+              />
+              <p class="absolute right-3 bottom-3 -rotate-3 stamp bg-base-200 px-2 py-1 label-mono font-semibold">
+                {category.countLabel}
+              </p>
+            </div>
+            <h3 class="mt-5 px-2 font-display text-2xl">
+              <a
+                href={category.href}
+                class="group-hover:underline after:absolute after:inset-0"
+              >
+                {category.title}
+              </a>
+            </h3>
+            <p class="mt-2 mb-3 flex-1 px-2 text-base-content/75">
+              {category.summary}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={productsHref} class="btn btn-outline">
+            <span>{text.products.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

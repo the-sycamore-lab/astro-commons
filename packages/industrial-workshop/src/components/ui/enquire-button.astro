@@ -1,5 +1,5 @@
 ---
-/** Leads to the enquiry form on /contact. */
+/** Leads to the enquiry form on /enquiry, with a product's title filled in when given. */
 import { getEnquiryHref } from "@sycamore-lab/astro-business-schemas/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -15,7 +15,7 @@ interface Props {
 const { class: className = "btn-primary", label, product } = Astro.props;
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
-const href = `${getEnquiryHref(getRelativeLocaleUrl(locale, "/contact"), product)}#enquiry`;
+const href = getEnquiryHref(getRelativeLocaleUrl(locale, "/enquiry"), product);
 const buttonText = label ?? text.enquire;
 ---
 

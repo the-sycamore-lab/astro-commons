@@ -5,9 +5,12 @@
  * `footer` slots with the variants picked in src/config/variants.ts.
  *
  * Expects the client's layout to import its global.css (which imports the
- * library's styles and a theme), and the fonts registered as `--font-brand`,
- * `--font-brand-mono` and `--font-brand-serif` (the industrialWorkshop() integration
- * does this).
+ * library's styles and a theme), and the fonts registered as `--font-brand`
+ * and `--font-brand-mono` (the industrialWorkshop() integration does this).
+ *
+ * The structured data describes the company as a `LocalBusiness` when it
+ * sets an address and hours, else as an `Organization`, unless
+ * company.businessType names the type.
  */
 import {
   colorMode,
@@ -69,13 +72,19 @@ const businessImageUrl =
   company.image && new URL(company.image, Astro.site).href;
 const twitterCard = imageUrl ? "summary_large_image" : "summary";
 const address = company.contact.address;
+const hasHours = (company.hours ?? []).length > 0;
+const businessType =
+  company.businessType ??
+  (address && hasHours ? "LocalBusiness" : "Organization");
+// The site may live under a sub-path (`base`), which a root-relative "/favicon.svg" would miss.
+const faviconHref = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`;
 const logoUrl = company.logo.svg && new URL(company.logo.svg, Astro.site).href;
 const leadRating = company.ratings[0];
 
 const businessId = getBusinessId(Astro.site);
 const business = getBusinessJsonLd({
   id: businessId,
-  type: company.businessType,
+  type: businessType,
   name: company.legalName ?? company.name,
   description: company.description,
   url: Astro.site?.toString(),
@@ -83,6 +92,7 @@ const business = getBusinessJsonLd({
   logo: logoUrl,
   telephone: company.contact.phone,
   email: company.contact.email,
+  faxNumber: company.contact.fax,
   founded: company.founded,
   address,
   geo: company.contact.geo,
@@ -107,7 +117,7 @@ const website = isHome
     <meta charset="utf-8" />
     <ColorModeScript />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <RobotsMeta />
@@ -126,7 +136,6 @@ const website = isHome
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-brand" preload />
     <Font cssVariable="--font-brand-mono" />
-    <Font cssVariable="--font-brand-serif" />
     <JsonLd data={business} />
     {website && <JsonLd data={website} />}
     <slot name="head" />

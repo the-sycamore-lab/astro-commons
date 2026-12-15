@@ -7,7 +7,10 @@ const nav = await getNav(Astro.currentLocale!);
 
 {nav.map((item) => (
   <li>
-    <a href={item.href} class="block py-2 font-display text-3xl">
+    <a
+      href={item.href}
+      class="block border-b hairline py-3 font-display text-3xl"
+    >
       {item.label}
     </a>
   </li>

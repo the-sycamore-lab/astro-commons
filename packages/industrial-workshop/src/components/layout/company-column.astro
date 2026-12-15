@@ -1,7 +1,7 @@
 ---
 /**
- * Footer column with the company's address, email and phone, each when company
- * sets it. Renders nothing when none is set.
+ * Footer column with the company's address, phone, fax and email, each when
+ * company sets it. Renders nothing when none is set.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -23,32 +23,47 @@ const {
 const text = await getText(locale);
 const addressLines = await getCompanyAddressLines(locale);
 const emailHref = contact.email && `mailto:${contact.email}`;
-const hasDetails = Boolean(
-  addressLines.length > 0 || contact.email || contact.phone,
-);
+const hasLines = Boolean(contact.email || contact.phone || contact.fax);
+const hasDetails = addressLines.length > 0 || hasLines;
 ---
 
 {hasDetails && (
   <div>
-    <h2 class="label-mono text-neutral-content/55">{text.footer.company}</h2>
+    <h2 class="label-mono opacity-65">{text.footer.company}</h2>
     <address class="mt-4 space-y-1 not-italic">
       {addressLines.map((line) => (
         <p>{line}</p>
       ))}
-      {emailHref && (
-        <p class="pt-2">
-          <a href={emailHref} class="link break-all link-hover">
-            {contact.email}
-          </a>
-        </p>
-      )}
-      {contact.phone && (
-        <p>
-          <a href={contact.phoneHref} class="link link-hover">
-            {contact.phone}
-          </a>
-        </p>
-      )}
     </address>
+    {hasLines && (
+      <dl class="mt-3 grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1">
+        {contact.phone && (
+          <>
+            <dt class="label-mono opacity-65">{text.contact.phoneTitle}</dt>
+            <dd>
+              <a href={contact.phoneHref} class="link link-hover">
+                {contact.phone}
+              </a>
+            </dd>
+          </>
+        )}
+        {contact.fax && (
+          <>
+            <dt class="label-mono opacity-65">{text.contact.faxTitle}</dt>
+            <dd>{contact.fax}</dd>
+          </>
+        )}
+        {emailHref && (
+          <>
+            <dt class="label-mono opacity-65">{text.contact.emailTitle}</dt>
+            <dd>
+              <a href={emailHref} class="link break-all link-hover">
+                {contact.email}
+              </a>
+            </dd>
+          </>
+        )}
+      </dl>
+    )}
   </div>
 )}

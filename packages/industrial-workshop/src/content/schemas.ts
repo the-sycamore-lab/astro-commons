@@ -43,8 +43,12 @@ export const companySchema = z.object({
   description: z.string(),
   /** The year the company was founded. CredentialsSection shows the years in business. */
   founded: z.number().optional(),
-  /** schema.org type, e.g. "Organization", "LocalBusiness"… */
-  businessType: z.string().default("Organization"),
+  /**
+   * schema.org type, e.g. "Organization", "LocalBusiness"… Left out, it is
+   * "LocalBusiness" when the company sets an address and hours, else
+   * "Organization".
+   */
+  businessType: z.string().optional(),
   logo: z.object({
     /** The company's name as the header sets it, and the logo's spoken name. */
     text: z.string(),
@@ -69,6 +73,8 @@ export const companySchema = z.object({
    * ideally 1200×630. A page can pass its own to the layout.
    */
   image: z.string().optional(),
+  /** The photo HeroPhotoSection shows beside the headline: the floor, a press, a finished job. */
+  heroImage: imageSlot.optional(),
   contact: contactSchema,
   hours: hoursSchema.optional(),
   /**

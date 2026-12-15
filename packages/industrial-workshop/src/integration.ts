@@ -49,7 +49,7 @@ export function industrialWorkshop(
           // would repeat every locale.
           ...(config.i18n ? {} : { i18n: englishOnly }),
           vite: { plugins: [tailwindcss()] },
-          fonts: [brandFont, monoFont, serifFont],
+          fonts: [brandFont, monoFont],
           integrations: [
             mdx(),
             sitemap({
@@ -104,29 +104,20 @@ type FontFamily = NonNullable<
   >["fonts"]
 >[0];
 
-/** Geist for body copy and, in the graphite theme, headlines. */
+/** Archivo: the sturdy grotesque of the headlines and body copy. */
 const brandFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Geist",
+  name: "Archivo",
   weights: ["100 900"],
   styles: ["normal"],
   cssVariable: "--font-brand",
 };
 
-/** Geist Mono for the small labels: section numbers, eyebrows, metadata. */
+/** Martian Mono for the route-card labels: ticket numbers, field names, facts. */
 const monoFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Geist Mono",
-  weights: ["400 500"],
+  name: "Martian Mono",
+  weights: ["300 700"],
   styles: ["normal"],
   cssVariable: "--font-brand-mono",
-};
-
-/** Instrument Serif, the headline face of the paper theme. */
-const serifFont: FontFamily = {
-  provider: fontProviders.google(),
-  name: "Instrument Serif",
-  weights: ["400"],
-  styles: ["normal", "italic"],
-  cssVariable: "--font-brand-serif",
 };

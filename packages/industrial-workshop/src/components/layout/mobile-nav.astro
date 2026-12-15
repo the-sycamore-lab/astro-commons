@@ -1,14 +1,16 @@
 ---
 /**
- * Small-screen menu with every page. Uses <details> so it works without JavaScript.
+ * Small-screen menu with every page, the hotline and the quote button. Uses
+ * <details> so it works without JavaScript.
  * Built from MobileNavContainer and parts a site can recompose.
  */
-import { EnquireButton } from "../ui";
+import { CallButton, EnquireButton } from "../ui";
 import MobileNavContainer from "./mobile-nav-container.astro";
 import MobileNavLinks from "./mobile-nav-links.astro";
 ---
 
 <MobileNavContainer>
   <MobileNavLinks slot="links" />
+  <CallButton slot="actions" class="btn-outline" />
   <EnquireButton slot="actions" />
 </MobileNavContainer>

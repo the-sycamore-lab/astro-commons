@@ -1,20 +1,29 @@
 ---
 /**
- * CTA variant: a panel offering to write to us, with a sentence on what
- * happens next.
+ * CTA variant: one ticket torn in two, "call us" with the hotline and
+ * WhatsApp leading, "write to us" with the quote button beside it, then every
+ * other channel. Without a phone or WhatsApp the writing half takes the whole
+ * ticket.
  * Built from CtaSplitSectionContainer and parts a site can recompose.
  */
 import { getText } from "../../content/server";
 import { ContactLinks } from "../ui";
+import CallUsPanel from "./call-us-panel.astro";
 import type { CtaComponentProps } from "./cta-component-props";
 import CtaSplitSectionContainer from "./cta-split-section-container.astro";
-import EnquireOptionCard from "./enquire-option-card.astro";
+import WriteToUsPanel from "./write-to-us-panel.astro";
 
 type Props = CtaComponentProps;
 const text = await getText(Astro.currentLocale);
 ---
 
 <CtaSplitSectionContainer {...Astro.props}>
-  <EnquireOptionCard slot="panels" />
-  <ContactLinks slot="bottom" class="mt-8" title={text.contactLinks.title} />
+  <CallUsPanel slot="panels" />
+  <WriteToUsPanel slot="panels" />
+  <ContactLinks
+    slot="bottom"
+    class="mt-8"
+    title={text.contactLinks.title}
+    exclude={["call", "whatsapp"]}
+  />
 </CtaSplitSectionContainer>

@@ -20,13 +20,17 @@ export default defineConfig([
           // Hooks for component <style> blocks and the prose base styles,
           // which the plugin can't see.
           whitelist: [
+            "customer-logo",
             "enquiry-form",
             "logo-mask",
             "mobile-nav",
             "mode-icon-moon",
             "mode-icon-sun",
+            "photo-slot",
+            "product-gallery",
             "prose-workshop",
             "theme-toggle",
+            "ticket-counter",
           ],
         },
       ],

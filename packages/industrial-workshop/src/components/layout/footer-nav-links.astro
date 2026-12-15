@@ -1,5 +1,5 @@
 ---
-/** Every page in one wrapping row, as LineFooter shows them. */
+/** Every page in one wrapping row, as StubFooter shows them. */
 import { getText } from "../../content/server";
 import { getNav } from "./nav";
 
@@ -9,7 +9,7 @@ const nav = await getNav(locale);
 ---
 
 <nav aria-label={text.nav.footer}>
-  <ul class="flex flex-wrap gap-x-6 gap-y-2">
+  <ul class="flex flex-wrap gap-x-5 gap-y-2 font-semibold">
     {nav.map((item) => (
       <li>
         <a href={item.href} class="link link-hover">
