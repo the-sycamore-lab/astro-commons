@@ -6,19 +6,19 @@ sku: ML-RL-100
 featured: true
 order: 1
 images:
-  - src: /products/roll-labels-1.webp
+  - src: /images/products/roll-labels-1.webp
     alt: Three rolls of cream labels with red print on the packing bench
     caption: Three sizes from one job, on 3-inch cores.
-  - src: /products/roll-labels-2.webp
+  - src: /images/products/roll-labels-2.webp
     alt: Rolls of kraft labels printed in brown
-  - src: /products/roll-labels-3.webp
+  - src: /images/products/roll-labels-3.webp
     alt: Rolls of white labels printed in teal
-  - src: /products/roll-labels-4.webp
+  - src: /images/products/roll-labels-4.webp
     alt: Rolls of labels printed in black on bright white stock
     caption: Bright white stock, one color.
-  - src: /products/roll-labels-5.webp
+  - src: /images/products/roll-labels-5.webp
     alt: Rolls of labels printed in green
-  - src: /products/roll-labels-6.webp
+  - src: /images/products/roll-labels-6.webp
     alt: Rolls of labels printed in violet on kraft-colored stock
 highlights:
   - Paper, kraft, white or clear film, and freezer-grade stock
