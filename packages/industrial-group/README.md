@@ -135,7 +135,7 @@ certificates: # the quality page; their names lead CredentialsSection
     number: IATF-0418722
     issuer: Northgate Certification Services
     validUntil: 2027-06-30
-    document: /certificates/iatf-16949.pdf # in public/, or a full URL
+    document: /certificates/quality-certificate.pdf # in public/, or a full URL
 inspection:
   - { title: Torque-tension testing, body: … }
 downloads: # listed first on /downloads and shown on the home page
