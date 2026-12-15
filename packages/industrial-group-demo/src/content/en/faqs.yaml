@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-group.
+- id: where-to-buy
+  order: 1
+  question: Can I buy straight from you?
+  answer: Stock parts are fastest from a distributor near you, on the account terms you already have. For project quantities, special builds or anything not on the shelf, ask us for a quote.
+  home: true
+- id: part-numbers
+  order: 2
+  question: How do I read a part number?
+  answer: The letters name the product line and the suffix the end connection or option, so HV-BV2-T is a two-piece ball valve with threaded ends. The datasheet lists every option.
+  home: true
+- id: cross-reference
+  order: 3
+  question: Can you match a valve from another maker?
+  answer: Send us the other maker's part number or a photo of the nameplate, and an engineer will find the Halvorsen part that fits the same line.
+  home: true
+- id: lead-time
+  order: 4
+  question: How long does an order take?
+  answer: Stock parts ship within 48 hours. Valves with actuators are mounted and tested in one to two weeks; special builds are quoted with their own date.
+- id: test-reports
+  order: 5
+  question: Do valves come with test reports?
+  answer: Every valve is tested before it ships. Ask for the test report and material certificates with your order and they are packed with the valves at no charge.
+- id: specials
+  order: 6
+  question: Do you make special builds?
+  answer: Yes. Other seat materials, extended stems, oxygen cleaning and special end connections are quoted on request.

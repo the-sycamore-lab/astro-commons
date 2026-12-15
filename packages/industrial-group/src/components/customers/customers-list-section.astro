@@ -1,0 +1,53 @@
+---
+/**
+ * Every customer, for the customers page, as ruled directories of logos grouped by
+ * `group` in the order the groups first appear. Customers with no group come
+ * last, under their own heading only when others have one. Renders nothing
+ * without customers.
+ */
+import { getText, listCustomers } from "../../content/server";
+import CustomerTile from "./customer-tile.astro";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const customers = (await listCustomers({}, locale)).map(
+  (customer) => customer.data,
+);
+const groupNames = [
+  ...new Set(customers.flatMap((customer) => customer.group ?? [])),
+];
+const ungrouped = customers.filter((customer) => !customer.group);
+const hasGroups = groupNames.length > 0;
+const groups = [
+  ...groupNames.map((name) => ({
+    title: name,
+    customers: customers.filter((customer) => customer.group === name),
+  })),
+  {
+    title: hasGroups ? text.customers.otherGroup : undefined,
+    customers: ungrouped,
+  },
+].filter((group) => group.customers.length > 0);
+const hasCustomers = customers.length > 0;
+---
+
+{hasCustomers && (
+  <section class="wrap space-y-14 pb-20">
+    {groups.map((group) => (
+      <div>
+        {group.title && (
+          <h2 class="mb-5 border-t-[3px] border-base-content pt-3 font-display text-2xl sm:text-3xl">
+            {group.title}
+          </h2>
+        )}
+        <ul class="grid grid-cols-2 ruled-grid rounded-box border hairline bg-base-200 sm:grid-cols-3 lg:grid-cols-4">
+          {group.customers.map((customer) => (
+            <li>
+              <CustomerTile customer={customer} class="h-full min-h-32" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+)}

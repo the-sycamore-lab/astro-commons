@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+
+tagline: Industrial valves, fittings and actuators, Tulsa OK
+description: Halvorsen Valve & Fitting designs and makes ball valves, check valves, fittings and actuators in Tulsa, Oklahoma, and sells them through distributors across the central US, Canada and Mexico. Every valve is tested before it ships.
+
+heroImage:
+  alt: The Halvorsen range laid out on the test bench, from a quarter-inch fitting to a six-inch flanged valve
+
+hours:
+  - days: Mon–Fri
+    time: 7am – 5pm
+  - days: Sat
+    time: Will-call pickups 8am – noon
+
+credentials:
+  insured: Product liability insured, $5M
+
+affiliations:
+  - Valve Makers Council of the Southwest
+  - Tulsa Regional Manufacturers Alliance
+
+exportMarkets:
+  - Canada
+  - Mexico
+  - Colombia
+
+guarantees:
+  - title: Tested before it ships
+    body: Every valve is shell- and seat-tested, and the test is logged against the heat number on its body.
+  - title: Five years on the body
+    body: A body or bonnet that fails in normal service within five years is replaced at no charge.
+  - title: Same part number, same part
+    body: A part number never changes what it fits. When we improve a part, it gets a new number.
+
+strengths:
+  - title: Made in Tulsa since 1958
+    body: Bodies are machined, assembled and tested in our own plant, so we can answer for every part.
+    icon: factory
+  - title: A distributor near you
+    body: Our distributors keep the range on the shelf, so most parts are a short drive away.
+    icon: truck
+  - title: Datasheets you can build from
+    body: Every part has a datasheet with its dimensions, materials and pressure ratings, free to download.
+    icon: file
+  - title: Engineers on the phone
+    body: Call the plant and talk to the people who design the valves about sizing, materials and special builds.
+    icon: gauge
+
+strengthsImage:
+  alt: A Halvorsen engineer checking a flanged valve on the test bench
+
+# How products are tested, for the quality page.
+inspection:
+  - title: Shell test
+    body: Every valve body is pressurized to 1.5 times its rating with water and held until the gauge stays still.
+  - title: Seat test
+    body: Each seat is tested closed with air and water to API 598, and must show no visible leakage.
+  - title: Material certificates
+    body: Bodies, balls and stems arrive with mill certificates; we keep them on file by heat number for ten years.
+  - title: First-article inspection
+    body: The first part from every new tool or program is measured in full before the run goes on.
+
+# Files that belong to no one product, listed first on /downloads.
+downloads:
+  - label: Full catalogue 2026 (PDF)
+    href: /downloads/halvorsen-catalogue-2026.pdf
+  - label: Valve installation and maintenance guide (PDF)
+    href: /downloads/halvorsen-installation-guide.pdf
+
+enquiry:
+  quantities:
+    - 1 – 10
+    - 10 – 100
+    - 100 – 1,000
+    - Over 1,000
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: "1958", label: Making valves in Tulsa }
+  - { count: products, label: Parts in this catalogue }
+  - { count: distributors, label: Distributors stocking the range }
+  - { value: 48 h, label: To ship a stock part }

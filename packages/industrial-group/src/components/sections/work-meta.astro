@@ -1,0 +1,32 @@
+---
+/** A job's date, product and customer, as small mono labels, each left out when unset. */
+import type { WorkView } from "./work-views";
+
+interface Props {
+  work: WorkView;
+  class?: string;
+}
+const { work, class: className = "" } = Astro.props;
+const hasMeta = Boolean(work.dateLabel || work.product || work.customer);
+---
+
+{hasMeta && (
+  <ul class:list={["flex flex-wrap gap-x-5 gap-y-1.5 field-label", className]}>
+    {work.dateLabel && (
+      <li>
+        <time datetime={work.dateTime}>{work.dateLabel}</time>
+      </li>
+    )}
+    {work.product && (
+      <li>
+        <a
+          href={work.product.href}
+          class="link text-base-content link-hover underline-offset-4"
+        >
+          {work.product.title}
+        </a>
+      </li>
+    )}
+    {work.customer && <li>{work.customer}</li>}
+  </ul>
+)}

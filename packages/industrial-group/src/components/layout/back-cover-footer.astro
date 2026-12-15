@@ -1,0 +1,28 @@
+---
+/**
+ * Footer variant: the catalogue's back cover, compact. One enamel plate with
+ * the logo and every page on the left and the phone and email on the right
+ * (each when contact sets it), the copyright under it.
+ * Built from BackCoverFooterContainer and parts a site can recompose.
+ */
+import { CallButton, Logo } from "../ui";
+import BackCoverFooterContainer from "./back-cover-footer-container.astro";
+import CopyrightLine from "./copyright-line.astro";
+import EmailLink from "./email-link.astro";
+import FooterNavLinks from "./footer-nav-links.astro";
+import PrivacyLink from "./privacy-link.astro";
+---
+
+<BackCoverFooterContainer>
+  <div slot="start" class="flex flex-col gap-4">
+    <Logo />
+    <FooterNavLinks />
+  </div>
+  <CallButton
+    slot="end"
+    class="border-neutral-content/60 bg-transparent text-neutral-content btn-sm hover:bg-neutral-content hover:text-neutral"
+  />
+  <EmailLink slot="end" />
+  <CopyrightLine slot="bottom" />
+  <PrivacyLink slot="bottom" />
+</BackCoverFooterContainer>

@@ -1,0 +1,87 @@
+/*
+ * Galvanized: hot-dip zinc. Spangled zinc greys for the paper and the card,
+ * a dark zinc plate with a safety-yellow rim, safety-yellow buttons and
+ * dark-ochre part numbers (yellow itself is too light to read on grey).
+ * Import after the library's styles (@sycamore-lab/astro-industrial-group/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #d6dadd;
+  --color-base-200: #e9ebed;
+  --color-base-300: #b9bfc4;
+  --color-base-content: #14181b;
+  --color-primary: #f2c200;
+  --color-primary-content: #14181b;
+  --color-secondary: #2b3237;
+  --color-secondary-content: #e9ebed;
+  --color-accent: #5e4700;
+  --color-accent-content: #f6f7f8;
+  --color-neutral: #2b3237;
+  --color-neutral-content: #eef0f1;
+  --color-info: #23476b;
+  --color-info-content: #f6f7f8;
+  --color-success: #285a3a;
+  --color-success-content: #f6f7f8;
+  --color-warning: #5e4700;
+  --color-warning-content: #f6f7f8;
+  --color-error: #9a1f16;
+  --color-error-content: #f6f7f8;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --plate-trim: #f2c200;
+  --plate-action: #f2c200;
+  --plate-action-content: #14181b;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #1a1e21;
+  --color-base-200: #23282c;
+  --color-base-300: #353c41;
+  --color-base-content: #e3e6e8;
+  --color-primary: #f5c518;
+  --color-primary-content: #14181b;
+  --color-secondary: #353c41;
+  --color-secondary-content: #e3e6e8;
+  --color-accent: #f5c518;
+  --color-accent-content: #14181b;
+  --color-neutral: #353d43;
+  --color-neutral-content: #eef0f1;
+  --color-info: #8fb6e0;
+  --color-info-content: #1a1e21;
+  --color-success: #7cc79a;
+  --color-success-content: #1a1e21;
+  --color-warning: #f5c518;
+  --color-warning-content: #1a1e21;
+  --color-error: #ff8a7a;
+  --color-error-content: #1a1e21;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --plate-trim: #f5c518;
+  --plate-action: #f5c518;
+  --plate-action-content: #14181b;
+}
+
+/* Sign-face voice, shared by light and dark: a touch heavier on zinc. */
+:root {
+  --display-weight: 900;
+  --display-tracking: 0.01em;
+  --display-leading: 0.95;
+}

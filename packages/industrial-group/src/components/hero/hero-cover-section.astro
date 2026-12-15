@@ -1,0 +1,23 @@
+---
+/**
+ * Hero variant: the catalogue's cover. The edition and tagline over the cover
+ * photograph (company.heroImage), and the headline, intro, "Browse the
+ * range", "Find a distributor" and the quote button on an enamel plate
+ * lapping over its foot (under it on a phone). Without heroImage the plate
+ * stands alone.
+ * Built from HeroCoverSectionContainer and parts a site can recompose.
+ */
+import { BrowseButton, DistributorButton, EnquireButton } from "../ui";
+import CoverImage from "./cover-image.astro";
+import type { HeroComponentProps } from "./hero-component-props";
+import HeroCoverSectionContainer from "./hero-cover-section-container.astro";
+
+type Props = HeroComponentProps;
+---
+
+<HeroCoverSectionContainer {...Astro.props}>
+  <CoverImage slot="media" />
+  <BrowseButton slot="actions" class="btn-plate" />
+  <DistributorButton slot="actions" class="btn-outline btn-plate-outline" />
+  <EnquireButton slot="actions" class="btn-outline btn-plate-outline" />
+</HeroCoverSectionContainer>

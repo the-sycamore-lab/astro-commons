@@ -1,0 +1,32 @@
+---
+/**
+ * CTA variant: a plate-colored band that sends buyers to a distributor near
+ * them, with the quote and the phone after it and every other channel under a
+ * rule. The default. Without distributors the quote leads and the headline
+ * asks the factory; each channel goes when contact leaves it out.
+ * Built from CtaDistributorSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { CallButton, ContactLinks, LeadButtons } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+import CtaDistributorSectionContainer from "./cta-distributor-section-container.astro";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+---
+
+<CtaDistributorSectionContainer {...Astro.props}>
+  <LeadButtons
+    slot="actions"
+    class="contents"
+    leadClass="btn-lg btn-plate"
+    secondClass="btn-outline btn-lg btn-plate-outline"
+  />
+  <CallButton slot="actions" class="btn-outline btn-lg btn-plate-outline" />
+  <ContactLinks
+    slot="bottom"
+    title={text.contactLinks.title}
+    buttonClass="btn-outline btn-plate-outline"
+    exclude={["call"]}
+  />
+</CtaDistributorSectionContainer>

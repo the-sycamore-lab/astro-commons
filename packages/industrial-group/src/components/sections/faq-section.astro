@@ -1,0 +1,58 @@
+---
+/** FAQ as an accordion, with FAQPage structured data. Renders nothing without questions. */
+import { getFaqPageJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listFaqs } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  homeOnly?: boolean;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.faq.title, intro, homeOnly = false } = Astro.props;
+const faqs = await listFaqs({ homeOnly }, locale);
+const faqHref = getRelativeLocaleUrl(locale, "/faq");
+const hasFaqs = faqs.length > 0;
+const faqPage = getFaqPageJsonLd(
+  faqs.map((faq) => ({
+    question: faq.data.question,
+    answer: faq.data.answer,
+  })),
+);
+---
+
+{hasFaqs && (
+  <section class="section">
+    <div class="wrap grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+      <div>
+        <SectionHeading title={title} intro={intro} stacked />
+        {homeOnly && (
+          <a href={faqHref} class="btn btn-outline">
+            <span>{text.faq.all}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        )}
+      </div>
+      <div class="rounded-box border hairline bg-base-200 px-5 sm:px-7">
+        {faqs.map((faq) => (
+          <details class="group border-b hairline last:border-b-0">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold">
+              {faq.data.question}
+              <Icon
+                name="plus"
+                size={20}
+                class="shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none"
+              />
+            </summary>
+            <p class="max-w-2xl pb-6 text-base-content/80">{faq.data.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <JsonLd data={faqPage} />
+  </section>
+)}

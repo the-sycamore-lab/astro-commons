@@ -1,0 +1,42 @@
+---
+/** For each locale's products/[category]/[product].mdx: one page per product. */
+import {
+  collectionIds,
+  getLocalizedEntry,
+  getText,
+  ProductDetailSection,
+  RelatedProductsSection,
+  WorksSection,
+} from "@sycamore-lab/astro-industrial-group/server";
+import type { MDXLayoutProps } from "astro";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = MDXLayoutProps<Record<string, never>>;
+const locale = Astro.currentLocale!;
+const product = await getLocalizedEntry(
+  locale,
+  collectionIds.products,
+  Astro.params.product!,
+);
+const { title, summary, images } = product.data;
+const text = await getText(locale);
+const cover = images.find((image) => image.src);
+---
+
+<Layout
+  title={title}
+  description={summary}
+  image={cover?.src}
+  imageAlt={cover?.alt}
+>
+  <ProductDetailSection product={product} />
+  <WorksSection
+    product={Astro.params.product}
+    title={text.works.productTitle}
+    limit={2}
+  />
+  <RelatedProductsSection product={product} />
+  <CtaSection />
+</Layout>

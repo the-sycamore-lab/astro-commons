@@ -1,0 +1,34 @@
+---
+/** The /quality page: the certificates and how every part is tested. */
+import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-group/server";
+import {
+  getText,
+  PageHeader,
+  QualitySection,
+  TestimonialsSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-industrial-group/server";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(Astro.currentLocale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.heading}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.quality }]}
+  />
+  <QualitySection />
+  <TestimonialsSection />
+  <CtaSection />
+</Layout>

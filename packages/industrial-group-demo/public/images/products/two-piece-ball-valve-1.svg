@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f4f5f0"/><rect x="24" y="24" width="752" height="752" fill="none" stroke="#2b3237" stroke-opacity=".25"/>
+  <g fill="none" stroke="#2b3237" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M120 360h90v80h-90zM590 360h90v80h-90z"/>
+    <path d="M210 330h380v140H210z"/>
+    <path d="M300 330v140M500 330v140"/>
+    <path d="M380 330v-90h40v90"/>
+    <path d="M360 240h80v-30h-80z"/>
+    <path d="M400 225h260l20 20h-280z" fill="#0f4a35" fill-opacity=".85"/>
+    <circle cx="400" cy="400" r="40"/>
+  </g>
+  <text x="48" y="748" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#2b3237">HV-BV2-T  front view, lever open</text>
+</svg>

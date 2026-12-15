@@ -1,0 +1,42 @@
+---
+/**
+ * The phone label over the number set large in the sign face, linked to call
+ * it. Renders nothing without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  /** Sizes the number, replacing the default large type. */
+  class?: string;
+}
+const { class: className = "text-4xl sm:text-5xl" } = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: {
+    contact: { phone, phoneHref },
+  },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+{phone && (
+  <p>
+    <span class="block field-label">{text.contact.phoneTitle}</span>
+    <a
+      href={phoneHref}
+      class:list={["mt-1 inline-block part-number hover:underline", className]}
+    >
+      {phone}
+    </a>
+  </p>
+)}
