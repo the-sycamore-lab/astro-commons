@@ -1,0 +1,4 @@
+# Leads of the verify-translations skill that were checked and are as intended.
+# One per line: KIND, file, where, then a comment with the reason.
+
+VALUE src/content/es/products/die-cut-stickers.md minimumOrder  # "stickers" is the word the Spanish trade uses too

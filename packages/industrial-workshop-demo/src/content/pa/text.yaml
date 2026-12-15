@@ -5,6 +5,6 @@
 # The wording is used as written. Field docs: src/content/text-schema.ts in
 # @sycamore-lab/astro-industrial-workshop.
 hero:
-  title: ਲੇਬਲ, ਟੈਗ ਅਤੇ ਸਲੀਵ, ਸਾਡੀ ਆਪਣੀ ਫ਼ੈਕਟਰੀ ਵਿੱਚ ਛਪੇ।
+  title: ਲੇਬਲ, ਟੈਗ ਅਤੇ ਸਲੀਵ, ਆਪਣੀ ਫ਼ੈਕਟਰੀ ਵਿੱਚ ਛਪੇ।
 customers:
   title: ਇਨ੍ਹਾਂ ਲਈ ਛਪਿਆ
