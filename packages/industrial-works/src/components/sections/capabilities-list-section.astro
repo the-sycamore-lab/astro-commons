@@ -1,0 +1,86 @@
+---
+/**
+ * The capabilities page: each capability as a full drawing, anchored by its
+ * id. The photo in a zoned frame with the tolerance dimensioned under it,
+ * beside the name, the summary and a title block of its processes,
+ * materials, tolerance and capacity. Each field goes when unset; renders
+ * nothing without capabilities.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+
+import { getText, listCapabilities } from "../../content/server";
+import { DimensionLine, Photo, SheetFrame } from "../ui";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const capabilities = (await listCapabilities({}, locale)).map((capability) => {
+  const { processes, materials, tolerance, capacity } = capability.data;
+  const fields = [
+    { label: text.capabilities.processes, lines: processes },
+    { label: text.capabilities.materials, lines: materials },
+    { label: text.capabilities.tolerance, lines: tolerance ? [tolerance] : [] },
+    { label: text.capabilities.capacity, lines: capacity ? [capacity] : [] },
+  ].filter((field) => field.lines.length > 0);
+  return {
+    ...capability.data,
+    slug: destructureLocalizedId(capability.id).id,
+    fields,
+    hasFields: fields.length > 0,
+    layoutClass: capability.data.image
+      ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
+      : "",
+  };
+});
+const hasCapabilities = capabilities.length > 0;
+---
+
+{hasCapabilities && (
+  <section class="wrap pb-16">
+    <ul class="space-y-20 sm:space-y-28">
+      {capabilities.map((capability) => (
+        <li
+          id={capability.slug}
+          class:list={[
+            "grid scroll-mt-8 gap-10 lg:gap-16",
+            capability.layoutClass,
+          ]}
+        >
+          {capability.image && (
+            <div>
+              <SheetFrame class="bg-base-200" columns={3} rows={2}>
+                <Photo
+                  src={capability.image.src}
+                  alt={capability.image.alt}
+                  class="aspect-4/3 w-full"
+                />
+              </SheetFrame>
+              <DimensionLine
+                label={capability.tolerance}
+                name={text.capabilities.tolerance}
+                class="mt-4"
+              />
+            </div>
+          )}
+          <div>
+            <h2 class="font-display text-5xl">{capability.title}</h2>
+            <p class="mt-4 max-w-xl text-lg text-base-content/85">
+              {capability.summary}
+            </p>
+            {capability.hasFields && (
+              <dl class="mt-8 grid cells border-[1.5px] border-base-content/80 bg-base-200 sm:grid-cols-2">
+                {capability.fields.map((field) => (
+                  <div class="p-5">
+                    <dt class="lettering opacity-80">{field.label}</dt>
+                    {field.lines.map((line) => (
+                      <dd class="mt-1 font-semibold">{line}</dd>
+                    ))}
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

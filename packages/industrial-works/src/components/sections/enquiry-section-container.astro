@@ -1,10 +1,10 @@
 ---
 /**
- * EnquirySection's frame: the form's title and intro over `form` on a ticket,
+ * EnquirySection's frame: the form's title and intro over `form` on an outlined sheet,
  * beside `aside`. When `form` is left empty or has nowhere to send (no
  * Web3Forms key and no contact.email), it goes with its title and intro and
  * `aside` takes the full width; with neither, nothing is left. Fill it with
- * the parts EnquirySection uses (EnquiryForm, HotlineNote, ContactLinks) to
+ * the parts EnquirySection uses (EnquiryForm, PhoneNote, ContactLinks) to
  * build an enquiry page that leaves some of them out.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -44,14 +44,14 @@ const layoutClass =
   <section class="wrap pb-20">
     <div class={layoutClass}>
       {hasForm && (
-        <div class="ticket p-5 ticket-notched [--notch-y:5.5rem] sm:p-8">
-          <h2 class="font-display text-3xl sm:text-4xl">{title}</h2>
-          <p class="mt-3 max-w-xl text-base-content/80">{intro}</p>
-          <div
-            class="my-7 perforation [--hole:var(--color-base-100)]"
-            aria-hidden="true"
-          ></div>
-          <slot name="form" />
+        <div class="border-[1.5px] border-base-content/80 bg-base-200">
+          <div class="border-b hairline p-5 sm:p-8">
+            <h2 class="font-display text-4xl">{title}</h2>
+            <p class="mt-3 max-w-xl text-base-content/85">{intro}</p>
+          </div>
+          <div class="p-5 sm:p-8">
+            <slot name="form" />
+          </div>
         </div>
       )}
       {hasAside && (

@@ -1,4 +1,7 @@
-import type { ProductImage } from "@sycamore-lab/astro-business-schemas/content";
+import type {
+  ProductImage,
+  ProductSpec,
+} from "@sycamore-lab/astro-business-schemas/content";
 import {
   destructureLocalizedId,
   fillWording,
@@ -15,14 +18,14 @@ import {
 } from "../../content/server";
 
 /**
- * Products as their tickets show them. Each takes its catalogue number from
+ * Products as their part cards show them. Each takes its drawing number from
  * its place in the whole catalogue (categories by `order`, then products by
- * `order`), so a product keeps its number whichever list it appears in.
+ * `order`), so a part keeps its number whichever list it appears in.
  */
-export async function getProductTickets(
+export async function getPartViews(
   products: ProductEntry[],
   locale: string,
-): Promise<ProductTicketView[]> {
+): Promise<PartView[]> {
   const text = await getText(locale);
   const numbers = await getCatalogueNumbers(locale);
   return products.map((product) => {
@@ -33,15 +36,16 @@ export async function getProductTickets(
       title: product.data.title,
       summary: product.data.summary,
       href: getRelativeLocaleUrl(locale, getProductPath(product)),
-      ticketNumber: fillWording(text.ticketNumber, { number }),
+      drawingNumber: fillWording(text.drawingNumber, { number }),
       image: product.data.images[0],
+      leadSpec: product.data.specs[0],
       facts: [
         {
           label: text.products.detail.minimumOrder,
           value: product.data.minimumOrder,
         },
         { label: text.products.detail.leadTime, value: product.data.leadTime },
-      ].filter((fact): fact is ProductFact => Boolean(fact.value)),
+      ].filter((fact): fact is PartFact => Boolean(fact.value)),
     };
   });
 }
@@ -69,20 +73,22 @@ export async function getCategoryViews(
   }));
 }
 
-export type ProductTicketView = {
+export type PartView = {
   id: string;
   title: string;
   summary: string;
   href: string;
-  /** "No. 0007" */
-  ticketNumber: string;
-  /** The first photo, for the ticket. */
+  /** "Drawing 0007" */
+  drawingNumber: string;
+  /** The first photo, for the card. */
   image?: ProductImage;
+  /** The first of `specs`, dimensioned under the card's photo. */
+  leadSpec?: ProductSpec;
   /** Minimum order and lead time, each when set. */
-  facts: ProductFact[];
+  facts: PartFact[];
 };
 
-export type ProductFact = { label: string; value: string };
+export type PartFact = { label: string; value: string };
 
 export type CategoryView = {
   id: string;
@@ -90,7 +96,7 @@ export type CategoryView = {
   summary: string;
   image?: { src?: string; alt: string };
   href: string;
-  /** "12 products" */
+  /** "12 example parts" */
   countLabel: string;
 };
 

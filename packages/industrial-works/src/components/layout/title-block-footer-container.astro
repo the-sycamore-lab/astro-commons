@@ -1,0 +1,37 @@
+---
+/**
+ * TitleBlockFooter's frame: the drawing's title block, an outlined grid of
+ * ruled fields on the sheet stock. `top` fills the first row, `columns` the
+ * fields under it, and `bottom` a closing row of small print. A row goes
+ * when its slot renders nothing. Fill it with the parts TitleBlockFooter uses
+ * (CompanyNote, CompanyColumn, HoursColumn, PagesColumn, SocialColumn,
+ * CopyrightLine, PrivacyLink) to build a footer that leaves some of them out.
+ */
+const top = (await Astro.slots.render("top")).trim();
+const columns = (await Astro.slots.render("columns")).trim();
+const hasTop = top !== "";
+const hasColumns = columns !== "";
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="mt-8 pb-8">
+  <div class="wrap">
+    <div class="border-[1.5px] border-base-content/80 bg-base-200">
+      {hasTop && (
+        <div class="border-b hairline p-5 sm:px-7">
+          <Fragment set:html={top} />
+        </div>
+      )}
+      {hasColumns && (
+        <div class="grid cells *:p-5 sm:grid-cols-2 sm:*:px-7 lg:grid-cols-4">
+          <Fragment set:html={columns} />
+        </div>
+      )}
+      {hasBottom && (
+        <div class="flex flex-col gap-2 border-t hairline px-5 py-3 text-sm text-base-content/80 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <slot name="bottom" />
+        </div>
+      )}
+    </div>
+  </div>
+</footer>

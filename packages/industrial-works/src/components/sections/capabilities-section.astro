@@ -1,0 +1,94 @@
+---
+/**
+ * The capabilities (src/content/<locale>/capabilities.yaml) as small drawing
+ * sheets: the photo with the tolerance dimensioned under it, the name, the
+ * summary and the processes, with a link to the capabilities page. Each part
+ * goes when unset. Renders nothing without capabilities.
+ */
+import { destructureLocalizedId } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { CapabilitiesQuery } from "../../content/server";
+import { getText, listCapabilities } from "../../content/server";
+import { DimensionLine, Icon, Photo, SectionHeading } from "../ui";
+
+type Props = CapabilitiesQuery & {
+  title?: string;
+  intro?: string;
+  /** Show a link to /capabilities under them. */
+  seeAll?: boolean;
+};
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.capabilities.title,
+  intro = text.capabilities.intro,
+  seeAll = false,
+  ...query
+} = Astro.props;
+const capabilitiesHref = getRelativeLocaleUrl(locale, "/capabilities");
+const capabilities = (await listCapabilities(query, locale)).map(
+  (capability) => ({
+    ...capability.data,
+    href: `${capabilitiesHref}#${destructureLocalizedId(capability.id).id}`,
+    hasProcesses: capability.data.processes.length > 0,
+  }),
+);
+const hasCapabilities = capabilities.length > 0;
+const columns =
+  capabilities.length > 3 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-3";
+---
+
+{hasCapabilities && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class:list={["grid gap-6", columns]}>
+        {capabilities.map((capability) => (
+          <li class="group relative flex flex-col sheet p-3 transition-colors hover:border-base-content/80">
+            {capability.image && (
+              <Photo
+                src={capability.image.src}
+                alt={capability.image.alt}
+                class="aspect-4/3 w-full"
+              />
+            )}
+            <DimensionLine
+              label={capability.tolerance}
+              name={text.capabilities.tolerance}
+              class="mt-3"
+            />
+            <div class="flex flex-1 flex-col px-2 pt-4 pb-2">
+              <h3 class="font-display text-2xl">
+                <a
+                  href={capability.href}
+                  class="group-hover:underline after:absolute after:inset-0"
+                >
+                  {capability.title}
+                </a>
+              </h3>
+              <p class="mt-2 text-base-content/85">{capability.summary}</p>
+              {capability.hasProcesses && (
+                <ul class="mt-4 flex flex-wrap gap-1.5">
+                  {capability.processes.map((process) => (
+                    <li class="border hairline px-2 py-0.5 lettering">
+                      {process}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={capabilitiesHref} class="btn btn-outline">
+            <span>{text.capabilities.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

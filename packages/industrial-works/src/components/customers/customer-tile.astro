@@ -38,9 +38,7 @@ const logoClass = customer.colorLogo ? "" : "customer-logo";
       decoding="async"
     />
   ) : (
-    <span class="text-lg leading-tight font-extrabold tracking-tight">
-      {customer.name}
-    </span>
+    <span class="font-display text-xl leading-tight">{customer.name}</span>
   )}
 </Tag>
 
@@ -48,7 +46,7 @@ const logoClass = customer.colorLogo ? "" : "customer-logo";
   /* Any logo file, painted in the ink so a wall of mixed logos reads as one. */
   .customer-logo {
     filter: grayscale(1) brightness(0);
-    opacity: 0.82;
+    opacity: 0.85;
   }
   :global([data-theme="dark"]) .customer-logo {
     filter: grayscale(1) brightness(0) invert(0.9);

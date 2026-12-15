@@ -1,0 +1,47 @@
+---
+/**
+ * Customers variant: the customers' logos in the ruled cells of a sheet laid
+ * on graph paper, under a section heading. Renders nothing without customers.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listCustomers } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import CustomerTile from "./customer-tile.astro";
+import type { CustomersComponentProps } from "./customers-component-props";
+
+type Props = CustomersComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.customers.title, seeAll = false, ...query } = Astro.props;
+const customers = (await listCustomers(query, locale)).map(
+  (customer) => customer.data,
+);
+const hasCustomers = customers.length > 0;
+const customersHref = getRelativeLocaleUrl(locale, "/customers");
+---
+
+{hasCustomers && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={text.customers.intro} />
+      <div class="border-[1.5px] border-base-content/80 sheet-grid p-3 sm:p-6">
+        <ul class="grid grid-cols-2 cells border hairline bg-base-200 sm:grid-cols-3 lg:grid-cols-4">
+          {customers.map((customer) => (
+            <li>
+              <CustomerTile customer={customer} class="h-full min-h-32" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={customersHref} class="btn btn-outline">
+            <span>{text.customers.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

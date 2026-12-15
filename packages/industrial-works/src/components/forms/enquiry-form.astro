@@ -1,8 +1,10 @@
 ---
 /**
- * Product enquiry: name, business, email, phone, the product, the quantity
- * and a message. The quantity is a choice when company.yaml lists
- * `enquiry.quantities`, free text otherwise. The product is filled from
+ * Request for quote: name, company, email, phone, the part, the quantity,
+ * the material, a link to the drawings and a message. The quantity and the
+ * material are a choice when company.yaml lists `enquiry.quantities` or
+ * `enquiry.materials`, free text otherwise. The drawings are a link (a
+ * shared folder or a transfer), not an upload. The part is filled from
  * `?product=<title>` in the URL.
  * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails
  * the enquiry and redirects to the client's /thanks page. Falls back to a mailto
@@ -39,9 +41,11 @@ const { data: company } = await getLocalizedEntry(
 const text = await getText(locale);
 // Enquiry emails go to the company, so they're worded in its own language.
 const emailText = await getText(defaultLocale);
-const { quantities } = company.enquiry;
+const { quantities, materials } = company.enquiry;
 const hasQuantities = quantities.length > 0;
+const hasMaterials = materials.length > 0;
 const action = getFormAction(company.contact.email);
+const drawingsHintId = `${id}-drawings-hint`;
 const enctype = web3FormsKey ? undefined : "text/plain";
 const subject = emailText.form.notification.subject;
 const fromName = emailText.form.notification.from;
@@ -107,7 +111,7 @@ const thanksUrl =
         placeholder={text.form.product}
       />
     </label>
-    <label class="floating-label sm:col-span-2">
+    <label class="floating-label">
       <span>{text.form.quantity}</span>
       {hasQuantities ? (
         <select class="select w-full select-lg" name="quantity">
@@ -124,6 +128,39 @@ const thanksUrl =
         />
       )}
     </label>
+    <label class="floating-label sm:col-span-2">
+      <span>{text.form.material}</span>
+      {hasMaterials ? (
+        <select class="select w-full select-lg" name="material">
+          <option value="" disabled selected></option>
+          {materials.map((material) => (
+            <option>{material}</option>
+          ))}
+        </select>
+      ) : (
+        <input
+          class="input w-full input-lg"
+          name="material"
+          placeholder={text.form.material}
+        />
+      )}
+    </label>
+    <div class="sm:col-span-2">
+      <label class="floating-label">
+        <span>{text.form.drawingsUrl}</span>
+        <input
+          class="input w-full input-lg"
+          name="drawings"
+          type="url"
+          inputmode="url"
+          placeholder={text.form.drawingsUrl}
+          aria-describedby={drawingsHintId}
+        />
+      </label>
+      <p id={drawingsHintId} class="mt-1.5 text-sm text-base-content/85">
+        {text.form.drawingsHint}
+      </p>
+    </div>
     <label class="floating-label sm:col-span-2">
       <span>{text.form.message}</span>
       <textarea
@@ -151,7 +188,7 @@ const thanksUrl =
       aria-hidden="true"
     />
     <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-      <p class="max-w-md text-sm text-base-content/75">{text.form.reply}</p>
+      <p class="max-w-md text-sm text-base-content/85">{text.form.reply}</p>
       <button class="btn btn-lg btn-primary" type="submit">
         {text.form.submit}
       </button>
@@ -160,7 +197,7 @@ const thanksUrl =
 )}
 
 <script>
-  // Fill the product from the query string, e.g. /enquiry?product=Kraft%20hang%20tags
+  // Fill the part from the query string, e.g. /enquiry?product=Turned%20shafts
   const product = new URLSearchParams(location.search).get("product");
   document
     .querySelectorAll<HTMLFormElement>("form.enquiry-form")

@@ -1,0 +1,22 @@
+---
+/**
+ * A panel asking for the drawings, with what happens next and the quote
+ * button. Renders nothing while there is no enquiry page.
+ */
+import { getText, hasPageContent } from "../../content/server";
+import { EnquireButton } from "../ui";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const hasEnquiryPage = await hasPageContent("/enquiry", locale);
+---
+
+{hasEnquiryPage && (
+  <div class="flex flex-1 flex-col p-7 sm:p-10">
+    <h3 class="font-display text-4xl">{text.cta.twoView.quoteTitle}</h3>
+    <p class="mt-3 mb-8 max-w-sm text-base-content/85">
+      {text.cta.twoView.quoteBody}
+    </p>
+    <EnquireButton class="mt-auto self-start btn-lg btn-primary" />
+  </div>
+)}

@@ -22,7 +22,12 @@ import { localizedFile, localizedGlob } from "@sycamore-lab/astro-i18n/content";
 import { defineCollection } from "astro:content";
 
 import { collectionIds } from "./collection-ids";
-import { companySchema, faqSchema, testimonialSchema } from "./schemas";
+import {
+  capabilitySchema,
+  companySchema,
+  faqSchema,
+  testimonialSchema,
+} from "./schemas";
 import { textSchema } from "./text-schema";
 
 export const collections = {
@@ -45,6 +50,10 @@ export const collections = {
   [collectionIds.products]: defineCollection({
     loader: localizedGlob({ base: "products", pattern: "**/*.md" }),
     schema: productSchema,
+  }),
+  [collectionIds.capabilities]: defineCollection({
+    loader: localizedFile("capabilities.yaml"),
+    schema: capabilitySchema,
   }),
   [collectionIds.customers]: defineCollection({
     loader: localizedFile("customers.yaml"),

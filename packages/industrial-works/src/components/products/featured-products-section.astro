@@ -1,14 +1,14 @@
 ---
 /**
- * The products marked `featured`, as hang tags, with a link to every product.
+ * The products marked `featured`, as part sheets, with a link to every product.
  * Renders nothing without a featured product.
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getText, listProducts } from "../../content/server";
 import { Icon, SectionHeading } from "../ui";
-import ProductTicket from "./product-ticket.astro";
-import { getProductTickets } from "./product-views";
+import PartCard from "./part-card.astro";
+import { getPartViews } from "./product-views";
 
 interface Props {
   title?: string;
@@ -22,7 +22,7 @@ const {
   intro = text.products.featured.intro,
   limit,
 } = Astro.props;
-const products = await getProductTickets(
+const products = await getPartViews(
   await listProducts({ featuredOnly: true, limit }, locale),
   locale,
 );
@@ -37,7 +37,7 @@ const productsHref = getRelativeLocaleUrl(locale, "/products");
       <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((product) => (
           <li>
-            <ProductTicket product={product} />
+            <PartCard product={product} />
           </li>
         ))}
       </ul>

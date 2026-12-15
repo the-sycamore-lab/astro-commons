@@ -1,0 +1,74 @@
+---
+/**
+ * Products variant: one view per product category, two to a row on wide
+ * screens, each its photo with the number of example parts dimensioned under
+ * it, beside its name and summary. The default. Renders nothing without a
+ * category that holds a product.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import { DimensionLine, Icon, Photo, SectionHeading } from "../ui";
+import { getCategoryViews } from "./product-views";
+import type { ProductsComponentProps } from "./products-component-props";
+
+type Props = ProductsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.products.title,
+  intro = text.products.intro,
+  seeAll = false,
+} = Astro.props;
+const categories = await getCategoryViews(locale);
+const hasCategories = categories.length > 0;
+const productsHref = getRelativeLocaleUrl(locale, "/products");
+---
+
+{hasCategories && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-6 lg:grid-cols-2">
+        {categories.map((category) => (
+          <li class="group relative grid sheet p-3 transition-colors hover:border-base-content/80 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] sm:gap-6">
+            <div>
+              <Photo
+                src={category.image?.src}
+                alt={category.image?.alt ?? category.title}
+                class="aspect-4/3 w-full"
+              />
+              <DimensionLine label={category.countLabel} class="mt-3" />
+            </div>
+            <div class="flex flex-col px-2 pt-5 pb-2 sm:px-0 sm:pt-2 sm:pr-3">
+              <h3 class="font-display text-3xl">
+                <a
+                  href={category.href}
+                  class="group-hover:underline after:absolute after:inset-0"
+                >
+                  {category.title}
+                </a>
+              </h3>
+              <p class="mt-3 text-base-content/80">{category.summary}</p>
+              <span class="mt-auto self-end pt-4">
+                <Icon
+                  name="arrow"
+                  class="block text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                  size={28}
+                />
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={productsHref} class="btn btn-outline">
+            <span>{text.products.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

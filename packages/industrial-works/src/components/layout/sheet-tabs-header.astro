@@ -1,0 +1,28 @@
+---
+/**
+ * Header variant: a strip with the phone and the hours over the logo and the
+ * quote button, and every main page as a tab under them, like the sheets of
+ * a drawing set. For a site with many pages to show at once.
+ * Built from SheetTabsHeaderContainer and parts a site can recompose.
+ */
+import { CallButton, EnquireButton, Logo } from "../ui";
+import HeaderControls from "./header-controls.astro";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+import PhoneLine from "./phone-line.astro";
+import SheetTabsHeaderContainer from "./sheet-tabs-header-container.astro";
+---
+
+<SheetTabsHeaderContainer>
+  <PhoneLine slot="top" />
+  <HeaderControls slot="controls" />
+  <Logo slot="start" />
+  <EnquireButton slot="end" class="hidden btn-primary sm:inline-flex" />
+  <CallButton
+    slot="end"
+    label=""
+    class="btn-square btn-ghost btn-sm sm:hidden"
+  />
+  <MobileNav slot="end" />
+  <NavLinks slot="nav" tabs />
+</SheetTabsHeaderContainer>

@@ -1,0 +1,21 @@
+---
+/**
+ * Hero variant: a headline across the page over a title block of the
+ * company's facts (founded, plant, first certification, hours), with
+ * "Request a quote" first and the phone second beside the intro. For a
+ * company with no photo yet, or one that leads with its certificates.
+ * Built from HeroSpecSectionContainer and parts a site can recompose.
+ */
+import { CallButton, EnquireButton } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+import HeroSpecSectionContainer from "./hero-spec-section-container.astro";
+import SpecBlock from "./spec-block.astro";
+
+type Props = HeroComponentProps;
+---
+
+<HeroSpecSectionContainer {...Astro.props}>
+  <EnquireButton slot="actions" class="btn-lg btn-primary" />
+  <CallButton slot="actions" class="btn-outline btn-lg" />
+  <SpecBlock slot="spec" />
+</HeroSpecSectionContainer>

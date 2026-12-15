@@ -1,0 +1,82 @@
+/*
+ * Anodize: machined aluminum. Bead-blasted grey for the page, a paler plate
+ * for panels (base-200), near-black lettering, and one anodize orange for the
+ * quote button, the callouts and the dimensions. Dark-leaning: its dark mode
+ * is the deep grey of a hard-anodized part.
+ * Import after the library's styles (@sycamore-lab/astro-industrial-works/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #c9ccd0;
+  --color-base-200: #dcdfe2;
+  --color-base-300: #b2b6bc;
+  --color-base-content: #15181c;
+  --color-primary: #86330a;
+  --color-primary-content: #fbf3ec;
+  --color-secondary: #3b4148;
+  --color-secondary-content: #e9ebed;
+  --color-accent: #86330a;
+  --color-accent-content: #fbf3ec;
+  --color-neutral: #1f2327;
+  --color-neutral-content: #e9ebed;
+  --color-info: #1f4f8a;
+  --color-info-content: #fbf3ec;
+  --color-success: #2d6a3e;
+  --color-success-content: #fbf3ec;
+  --color-warning: #7a4f00;
+  --color-warning-content: #fbf3ec;
+  --color-error: #9c1f16;
+  --color-error-content: #fbf3ec;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #26292d;
+  --color-base-200: #30343a;
+  --color-base-300: #454a52;
+  --color-base-content: #e7e9eb;
+  --color-primary: #ff8a3d;
+  --color-primary-content: #1a1208;
+  --color-secondary: #3b4148;
+  --color-secondary-content: #e7e9eb;
+  --color-accent: #ff8a3d;
+  --color-accent-content: #1a1208;
+  --color-neutral: #17191c;
+  --color-neutral-content: #e7e9eb;
+  --color-info: #8db8f0;
+  --color-info-content: #17191c;
+  --color-success: #8fc79a;
+  --color-success-content: #17191c;
+  --color-warning: #e3b04b;
+  --color-warning-content: #17191c;
+  --color-error: #f08a7e;
+  --color-error-content: #17191c;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark */
+:root {
+  --display-weight: 700;
+  --display-tracking: 0;
+  --display-leading: 1;
+}

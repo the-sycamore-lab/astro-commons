@@ -37,10 +37,12 @@ const hasWorks = works.length > 0;
       {works.map((work) => (
         <li
           id={work.slug}
-          class="grid scroll-mt-8 gap-8 border-t-[3px] border-base-content pt-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16"
+          class="grid scroll-mt-8 gap-8 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16"
         >
           <div class="flex flex-wrap items-baseline gap-x-5 gap-y-3 lg:flex-col">
-            <span class="label-mono opacity-75">{work.number}</span>
+            <span class="balloon text-lg" aria-hidden="true">
+              {work.number}
+            </span>
             <WorkMeta work={work} class="lg:flex-col" />
           </div>
           <article class="min-w-0">
@@ -49,7 +51,7 @@ const hasWorks = works.length > 0;
             </h2>
             {work.hasMedia ? (
               <>
-                <p class="mt-5 max-w-2xl text-lg text-base-content/75">
+                <p class="mt-5 max-w-2xl text-lg text-base-content/85">
                   {work.summary}
                 </p>
                 <div
@@ -61,15 +63,15 @@ const hasWorks = works.length > 0;
                 </div>
               </>
             ) : (
-              <div class="mt-8 ticket p-7 sm:p-12">
-                <Icon name="tag" size={28} class="text-primary" />
-                <p class="mt-8 max-w-2xl text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
+              <div class="mt-8 border-[1.5px] border-base-content/80 sheet-grid p-7 sm:p-12">
+                <Icon name="file" size={30} class="text-primary" />
+                <p class="mt-8 max-w-2xl font-display text-3xl leading-tight sm:text-4xl">
                   {work.summary}
                 </p>
               </div>
             )}
             {work.hasBody && (
-              <div class="prose-workshop mt-10 max-w-2xl text-lg">
+              <div class="prose-drawing mt-10 max-w-2xl text-lg">
                 <work.Content />
               </div>
             )}

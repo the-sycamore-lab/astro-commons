@@ -1,0 +1,63 @@
+---
+/**
+ * CtaTwoViewSection's frame: the headline and optional intro, then `panels`
+ * side by side like two views of one part, parted by a centre line (stacked
+ * on a phone), and `bottom` under them. Renders nothing when `panels` and
+ * `bottom` both render nothing. Fill it with the parts CtaTwoViewSection uses
+ * (QuotePanel, CallPanel, ContactLinks) to build a CTA that leaves some of
+ * them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.twoView.title, intro } = Astro.props;
+const panels = (await Astro.slots.render("panels")).trim();
+const bottom = (await Astro.slots.render("bottom")).trim();
+const hasPanels = panels !== "";
+const hasWayToAsk = hasPanels || bottom !== "";
+---
+
+{hasWayToAsk && (
+  <section class="section">
+    <div class="wrap">
+      <h2 class="font-display text-5xl">{title}</h2>
+      {intro && (
+        <p class="mt-4 max-w-xl text-lg text-base-content/85">{intro}</p>
+      )}
+      {hasPanels && (
+        <div class="two-views mt-10 flex flex-col border-[1.5px] border-base-content/80 bg-base-200 lg:flex-row">
+          <Fragment set:html={panels} />
+        </div>
+      )}
+      <Fragment set:html={bottom} />
+    </div>
+  </section>
+)}
+
+<style>
+  /* A centre line between the two views, across on a phone, down from lg. */
+  .two-views > :global(* + *) {
+    background: repeating-linear-gradient(
+        90deg,
+        var(--color-primary) 0 1.25rem,
+        transparent 1.25rem 1.625rem,
+        var(--color-primary) 1.625rem 1.875rem,
+        transparent 1.875rem 2.25rem
+      )
+      top / 100% 1px no-repeat;
+  }
+  @media (width >= 64rem) {
+    .two-views > :global(* + *) {
+      background: repeating-linear-gradient(
+          180deg,
+          var(--color-primary) 0 1.25rem,
+          transparent 1.25rem 1.625rem,
+          var(--color-primary) 1.625rem 1.875rem,
+          transparent 1.875rem 2.25rem
+        )
+        left / 1px 100% no-repeat;
+    }
+  }
+</style>

@@ -1,8 +1,8 @@
 ---
 /**
- * Why customers choose the company (company.yaml `strengths`), each with its
- * icon, as ruled fields of a ticket, beside `strengthsImage` when set.
- * Renders nothing without strengths.
+ * Why buyers choose the company (company.yaml `strengths`), each with its
+ * icon, as ruled rows beside `strengthsImage` drawn in a zoned frame when
+ * set. Renders nothing without strengths.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
@@ -11,7 +11,7 @@ import {
   getText,
   singletonEntryIds,
 } from "../../content/server";
-import { Icon, Photo, SectionHeading } from "../ui";
+import { Icon, Photo, SectionHeading, SheetFrame } from "../ui";
 
 interface Props {
   title?: string;
@@ -30,40 +30,40 @@ const { title = text.strengths.title, intro = text.strengths.intro } =
   Astro.props;
 const hasStrengths = strengths.length > 0;
 const layoutClass = strengthsImage
-  ? "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+  ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start"
   : "";
-const listClass = strengthsImage
-  ? "sm:grid-cols-2"
-  : "sm:grid-cols-2 lg:grid-cols-3";
+const listClass = strengthsImage ? "" : "md:grid-cols-2 md:gap-x-12";
 ---
 
 {hasStrengths && (
   <section class="section">
     <div class="wrap">
       <SectionHeading title={title} intro={intro} />
-      <div class:list={["grid gap-8 lg:gap-12", layoutClass]}>
-        <ul class:list={["grid grid-rules ticket", listClass]}>
+      <div class:list={["grid gap-10 lg:gap-16", layoutClass]}>
+        {strengthsImage && (
+          <SheetFrame class="bg-base-200" columns={3} rows={3}>
+            <Photo
+              src={strengthsImage.src}
+              alt={strengthsImage.alt}
+              class="aspect-4/3 w-full"
+            />
+          </SheetFrame>
+        )}
+        <ul class:list={["grid", listClass]}>
           {strengths.map((strength) => (
-            <li class="p-6 sm:p-7">
+            <li class="flex gap-5 border-t hairline py-6">
               <Icon
                 name={strength.icon ?? "check"}
-                size={28}
-                class="text-primary"
+                size={30}
+                class="shrink-0 text-primary"
               />
-              <h3 class="mt-5 text-xl font-bold tracking-tight">
-                {strength.title}
-              </h3>
-              <p class="mt-2 text-base-content/75">{strength.body}</p>
+              <div>
+                <h3 class="font-display text-2xl">{strength.title}</h3>
+                <p class="mt-1 text-base-content/85">{strength.body}</p>
+              </div>
             </li>
           ))}
         </ul>
-        {strengthsImage && (
-          <Photo
-            src={strengthsImage.src}
-            alt={strengthsImage.alt}
-            class="aspect-4/3 w-full rounded-box lg:aspect-auto lg:h-full"
-          />
-        )}
       </div>
     </div>
   </section>

@@ -1,0 +1,29 @@
+---
+/**
+ * CTA variant: two views side by side, "Request a quote" with the quote
+ * button first and "Talk to an engineer" with the phone and WhatsApp second,
+ * then every other channel. Without an enquiry page the call view takes the
+ * whole sheet, and the other way round.
+ * Built from CtaTwoViewSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { ContactLinks } from "../ui";
+import CallPanel from "./call-panel.astro";
+import type { CtaComponentProps } from "./cta-component-props";
+import CtaTwoViewSectionContainer from "./cta-two-view-section-container.astro";
+import QuotePanel from "./quote-panel.astro";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+---
+
+<CtaTwoViewSectionContainer {...Astro.props}>
+  <QuotePanel slot="panels" />
+  <CallPanel slot="panels" />
+  <ContactLinks
+    slot="bottom"
+    class="mt-8"
+    title={text.contactLinks.title}
+    exclude={["call", "whatsapp"]}
+  />
+</CtaTwoViewSectionContainer>

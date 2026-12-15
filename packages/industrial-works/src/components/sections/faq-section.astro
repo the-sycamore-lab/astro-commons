@@ -37,18 +37,18 @@ const faqPage = getFaqPageJsonLd(
           </a>
         )}
       </div>
-      <div class="ticket px-5 sm:px-7">
+      <div class="border-[1.5px] border-base-content/80 bg-base-200 px-5 sm:px-7">
         {faqs.map((faq) => (
           <details class="group border-b hairline last:border-b-0">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-bold tracking-tight">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-xl">
               {faq.data.question}
               <Icon
                 name="plus"
                 size={20}
-                class="shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                class="shrink-0 text-primary transition-transform group-open:rotate-45 motion-reduce:transition-none"
               />
             </summary>
-            <p class="max-w-2xl pb-6 text-base-content/80">{faq.data.answer}</p>
+            <p class="max-w-2xl pb-6 text-base-content/85">{faq.data.answer}</p>
           </details>
         ))}
       </div>

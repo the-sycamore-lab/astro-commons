@@ -49,7 +49,7 @@ export function industrialWorks(
           // would repeat every locale.
           ...(config.i18n ? {} : { i18n: englishOnly }),
           vite: { plugins: [tailwindcss()] },
-          fonts: [brandFont, monoFont],
+          fonts: [brandFont, letteringFont],
           integrations: [
             mdx(),
             sitemap({
@@ -104,20 +104,23 @@ type FontFamily = NonNullable<
   >["fonts"]
 >[0];
 
-/** Archivo: the sturdy grotesque of the headlines and body copy. */
+/** Barlow, after the DIN lettering of road signs and standards: body copy. */
 const brandFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Archivo",
-  weights: ["100 900"],
+  name: "Barlow",
+  weights: ["400", "500", "600", "700"],
   styles: ["normal"],
   cssVariable: "--font-brand",
 };
 
-/** Martian Mono for the route-card labels: ticket numbers, field names, facts. */
-const monoFont: FontFamily = {
+/**
+ * Barlow Condensed for the technical lettering: headlines, title-block field
+ * names, drawing numbers and dimensions.
+ */
+const letteringFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Martian Mono",
-  weights: ["300 700"],
+  name: "Barlow Condensed",
+  weights: ["500", "600", "700"],
   styles: ["normal"],
-  cssVariable: "--font-brand-mono",
+  cssVariable: "--font-brand-lettering",
 };

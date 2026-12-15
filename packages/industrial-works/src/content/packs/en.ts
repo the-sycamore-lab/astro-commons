@@ -11,13 +11,15 @@ export async function en(locale: string): Promise<LocalePack> {
   return {
     nav: {
       links: {
-        products: "Products",
+        capabilities: "Capabilities",
+        products: "Parts",
+        quality: "Quality",
         customers: "Customers",
-        works: "Our work",
+        works: "Projects",
         about: "About",
         faq: "Questions",
         contact: "Contact",
-        enquiry: "Get a quote",
+        enquiry: "Request a quote",
         home: "Home",
       },
       main: "Main",
@@ -28,87 +30,105 @@ export async function en(locale: string): Promise<LocalePack> {
     skipToContent: "Skip to content",
     menu: "Menu",
     logoHome: `${name} home`,
-    enquire: "Get a quote",
-    hotline: "Hotline",
+    enquire: "Request a quote",
     callPhone: "Call {phone}",
-    ticketNumber: "No. {number}",
-    sectionNumber: "Sheet {number}",
+    drawingNumber: "Drawing {number}",
     switchToDark: "Switch to dark mode",
     switchToLight: "Switch to light mode",
     photoPlaceholder: "Photo:",
     stars: "{score} out of 5 stars",
     hero: {
-      title: "Made to order on our own floor.",
+      title: "Parts made to your drawing.",
       intro: city
-        ? `${name} makes to order in ${city}. Send us the product and the quantity: we quote, make a sample, run the job and ship it.`
-        : `${name} makes to order. Send us the product and the quantity: we quote, make a sample, run the job and ship it.`,
-      ticket: {
+        ? `${name} machines and fabricates parts to print in ${city}, from the first article to the production run. Send the drawing and the quantity, and we quote.`
+        : `${name} machines and fabricates parts to print, from the first article to the production run. Send the drawing and the quantity, and we quote.`,
+      spec: {
         founded: "Established",
-        location: "Workshop",
-        hours: "Floor open",
+        location: "Plant",
+        certified: "Certified",
+        hours: "Open",
       },
     },
     products: {
-      title: "Our products",
+      title: "Parts we make",
       intro:
-        "Everything we make, by category. Tell us what you need and in what quantity, and we’ll quote.",
-      seeAll: "All products",
-      count: "{count} products",
-      countOne: "1 product",
+        "Examples from each part family. Yours will be made to your own drawing.",
+      seeAll: "All parts",
+      count: "{count} example parts",
+      countOne: "1 example part",
       featured: {
-        title: "Most ordered",
-        intro: "The jobs that come back to the floor every week.",
+        title: "Recent parts",
+        intro: "A few of the parts that run on our floor every month.",
       },
       detail: {
-        sku: "SKU",
-        highlights: "Highlights",
+        sku: "Part number",
+        highlights: "What it takes",
         specs: "Specifications",
         minimumOrder: "Minimum order",
         leadTime: "Lead time",
         downloads: "Downloads",
-        related: "Related products",
-        enquire: "Get a quote for this product",
+        related: "Related parts",
+        enquire: "Request a quote for this part",
         showImage: "Show photo {number}",
       },
     },
+    capabilities: {
+      title: "What we can make",
+      intro:
+        "The processes, materials and tolerances we work to, under one roof.",
+      seeAll: "All capabilities",
+      processes: "Processes",
+      materials: "Materials",
+      tolerance: "Tolerance",
+      capacity: "Capacity",
+    },
+    quality: {
+      title: "Quality",
+      intro:
+        "The certificates we hold and how every part is checked before it ships.",
+      certificates: "Certificates",
+      number: "Certificate no.",
+      issuer: "Issued by",
+      validUntil: "Valid until",
+      document: "{name} certificate (PDF)",
+      inspection: "How we inspect",
+      seeAll: "Our quality system",
+    },
     customers: {
-      title: "Who we make for",
+      title: "Who we make parts for",
       intro: "",
       seeAll: "All customers",
       otherGroup: "And also",
     },
     works: {
-      title: "Our work",
+      title: "Projects",
       intro:
         "A few recent jobs: what the customer needed, what we made, and how it turned out.",
-      seeAll: "All jobs",
-      readStory: "Read the story",
-      productTitle: "Jobs made with this product",
+      seeAll: "All projects",
+      readStory: "Read the project",
+      productTitle: "Projects with this part",
       play: "Play video",
     },
     stats: {
       title: "In numbers",
     },
     strengths: {
-      title: "Why customers choose us",
+      title: "Why buyers choose us",
       intro: "",
     },
     equipment: {
-      title: "What we make it with",
+      title: "Machines on the floor",
       intro: "",
     },
     process: {
-      title: "How an order works",
+      title: "From drawing to delivery",
       intro: "",
-    },
-    samples: {
-      action: "Ask for the sample pack",
     },
     testimonials: {
       title: "From our customers",
     },
     credentials: {
-      title: "Why customers trust us",
+      title: "Why buyers trust us",
       reviewCount: "{count} reviews",
       platformLink: "Reviews on {platform}",
       experience: "Experience",
@@ -129,24 +149,22 @@ export async function en(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "Email",
-      whatsappMessage: `Hi ${name}, I’d like to ask about your products.`,
+      whatsappMessage: `Hi ${name}, I’d like a quote on a part.`,
     },
     cta: {
-      hotline: {
-        title: "Call the floor.",
+      rfq: {
+        title: "Send us the drawing.",
         intro:
-          "The person who answers runs the presses. Tell us what you need and we’ll tell you how and by when.",
-        titleWithoutPhone: "Start a job.",
-        introWithoutPhone:
-          "Tell us the product and the quantity, and we’ll tell you how and by when.",
+          "A drawing or a model, the material and the quantity are enough. An engineer reads every request and quotes within two business days.",
       },
-      split: {
-        title: "Start a job",
-        writeTitle: "Write to us",
-        writeBody:
-          "Send the product, the quantity and a link to your artwork. We quote within one business day.",
-        callTitle: "Call us",
-        callBody: "For a rush job or a quick question, call the floor.",
+      twoView: {
+        title: "Start a project",
+        quoteTitle: "Request a quote",
+        quoteBody:
+          "Send a link to your drawings, the material and the quantity. We quote within two business days.",
+        callTitle: "Talk to an engineer",
+        callBody:
+          "For a question about a design, a tolerance or a rush order, call us.",
       },
     },
     faq: {
@@ -154,12 +172,12 @@ export async function en(locale: string): Promise<LocalePack> {
       all: "All questions",
     },
     enquiry: {
-      title: "Ask for a quote",
+      title: "Request a quote",
       intro:
-        "The product and quantity are enough to start. We read every enquiry ourselves and reply within one business day.",
+        "The drawing, the material and the quantity are enough to start. An engineer reads every request and replies within two business days.",
     },
     contact: {
-      addressTitle: "Workshop",
+      addressTitle: "Plant",
       phoneTitle: "Phone",
       faxTitle: "Fax",
       emailTitle: "Email",
@@ -167,6 +185,7 @@ export async function en(locale: string): Promise<LocalePack> {
       mapTitle: `Map to ${name}`,
     },
     footer: {
+      drawnBy: "Drawn by",
       company: "Company",
       pages: "Pages",
       social: "Elsewhere",
@@ -177,14 +196,18 @@ export async function en(locale: string): Promise<LocalePack> {
       company: "Company",
       email: "Email",
       phone: "Phone",
-      product: "Product",
+      product: "Part",
       quantity: "Quantity",
-      message: "Tell us what you need",
-      submit: "Send enquiry",
+      material: "Material",
+      drawingsUrl: "Link to your drawings",
+      drawingsHint:
+        "A shared folder or a file transfer link to your drawings or models (PDF, STEP, DXF).",
+      message: "Tell us about the part",
+      submit: "Send request",
       reply:
-        "We reply within one business day. Your details are only used to answer you.",
+        "We reply within two business days. Your details and drawings are only used to quote.",
       notification: {
-        subject: `New enquiry from the ${name} website`,
+        subject: `New quote request from the ${name} website`,
         from: `${name} website`,
       },
     },

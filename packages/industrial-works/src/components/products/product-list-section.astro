@@ -1,14 +1,14 @@
 ---
 /**
- * Every product of one category, as hang tags, for the category's page,
+ * Every product of one category, as part sheets, for the category's page,
  * with ItemList structured data. Renders nothing when the category holds no
  * product.
  */
 import { getItemListJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
 
 import { listProducts } from "../../content/server";
-import ProductTicket from "./product-ticket.astro";
-import { getProductTickets } from "./product-views";
+import PartCard from "./part-card.astro";
+import { getPartViews } from "./product-views";
 
 interface Props {
   /** The category's id, without locale. */
@@ -16,7 +16,7 @@ interface Props {
 }
 const { category } = Astro.props;
 const locale = Astro.currentLocale!;
-const products = await getProductTickets(
+const products = await getPartViews(
   await listProducts({ category }, locale),
   locale,
 );
@@ -35,7 +35,7 @@ const itemList = getItemListJsonLd(
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (
         <li>
-          <ProductTicket product={product} as="h2" />
+          <PartCard product={product} as="h2" />
         </li>
       ))}
     </ul>

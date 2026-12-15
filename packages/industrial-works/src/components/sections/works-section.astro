@@ -37,7 +37,7 @@ const worksHref = getRelativeLocaleUrl(locale, "/works");
         {works.map((work) => (
           <li class="flex flex-col">
             {work.cover ? (
-              <div class="ticket p-3">
+              <div class="sheet p-3">
                 <WorkMedia
                   item={work.cover}
                   class="aspect-16/10 w-full"
@@ -45,9 +45,9 @@ const worksHref = getRelativeLocaleUrl(locale, "/works");
                 />
               </div>
             ) : (
-              <div class="flex aspect-16/10 flex-col justify-between ticket p-7 sm:p-10">
-                <Icon name="tag" size={28} class="text-primary" />
-                <p class="max-w-md text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
+              <div class="flex aspect-16/10 flex-col justify-between border-[1.5px] border-base-content/80 sheet-grid p-7 sm:p-10">
+                <Icon name="file" size={30} class="text-primary" />
+                <p class="max-w-md font-display text-3xl leading-tight sm:text-4xl">
                   {work.summary}
                 </p>
               </div>
@@ -63,7 +63,7 @@ const worksHref = getRelativeLocaleUrl(locale, "/works");
                 </a>
               </h3>
               {work.cover && (
-                <p class="mt-3 max-w-lg text-base-content/75">{work.summary}</p>
+                <p class="mt-3 max-w-lg text-base-content/85">{work.summary}</p>
               )}
               <span
                 class="mt-4 inline-flex items-center gap-2 font-semibold"

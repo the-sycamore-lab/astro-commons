@@ -7,6 +7,7 @@ export const collectionIds = {
   text: "text",
   productCategories: "productCategories",
   products: "products",
+  capabilities: "capabilities",
   customers: "customers",
   works: "works",
   testimonials: "testimonials",

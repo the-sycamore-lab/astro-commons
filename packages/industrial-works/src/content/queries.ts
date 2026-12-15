@@ -67,6 +67,43 @@ export async function getCompanyAddressLines(
   ].filter(Boolean) as string[];
 }
 
+/**
+ * The capabilities by `order`, then in the file's order. `limit` keeps the
+ * first ones.
+ */
+export async function listCapabilities(
+  { limit }: CapabilitiesQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.capabilities>[]> {
+  const list = (
+    await getLocalizedCollection(locale, collectionIds.capabilities)
+  ).toSorted((a, b) => a.data.order - b.data.order);
+  return limit ? list.slice(0, limit) : list;
+}
+
+export type CapabilitiesQuery = {
+  limit?: number;
+};
+
+/**
+ * The names of the company's certifications: its `certificates` when it has
+ * any, else `credentials.certifications`, so a certificate is typed once.
+ */
+export async function listCertificationNames(
+  locale: string = defaultLocale,
+): Promise<string[]> {
+  const {
+    data: { certificates, credentials },
+  } = await getLocalizedEntry(
+    locale,
+    collectionIds.company,
+    singletonEntryIds.company,
+  );
+  return certificates.length > 0
+    ? certificates.map((certificate) => certificate.name)
+    : (credentials?.certifications ?? []);
+}
+
 /** Customers, featured first. */
 export async function listCustomers(
   { featuredOnly = false }: CustomersQuery = {},

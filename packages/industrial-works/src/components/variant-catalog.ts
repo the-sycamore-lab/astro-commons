@@ -9,35 +9,35 @@ import type {
   VariantCatalog,
 } from "@sycamore-lab/astro-component-variation/server";
 
-import { CtaHotlineSection, CtaSplitSection } from "./cta";
-import { CustomersStripSection, CustomersWallSection } from "./customers";
-import { HeroPhotoSection, HeroTicketSection } from "./hero";
+import { CtaRfqSection, CtaTwoViewSection } from "./cta";
+import { CustomersGridSection, CustomersRuleSection } from "./customers";
+import { HeroDrawingSection, HeroSpecSection } from "./hero";
 import {
-  ColumnsFooter,
-  CounterHeader,
-  StubFooter,
-  TicketHeader,
+  MarginFooter,
+  SheetTabsHeader,
+  TitleBlockFooter,
+  TitleBlockHeader,
 } from "./layout";
-import { ProductsCardsSection, ProductsIndexSection } from "./products";
+import { ProductsPartsListSection, ProductsViewsSection } from "./products";
 
 /** The library's variants, grouped by slot. */
 export const catalog = {
-  Header: { TicketHeader, CounterHeader },
-  Footer: { ColumnsFooter, StubFooter },
-  HeroSection: { HeroPhotoSection, HeroTicketSection },
-  ProductsSection: { ProductsCardsSection, ProductsIndexSection },
-  CustomersSection: { CustomersStripSection, CustomersWallSection },
-  CtaSection: { CtaHotlineSection, CtaSplitSection },
+  Header: { TitleBlockHeader, SheetTabsHeader },
+  Footer: { TitleBlockFooter, MarginFooter },
+  HeroSection: { HeroDrawingSection, HeroSpecSection },
+  ProductsSection: { ProductsViewsSection, ProductsPartsListSection },
+  CustomersSection: { CustomersRuleSection, CustomersGridSection },
+  CtaSection: { CtaRfqSection, CtaTwoViewSection },
 } satisfies VariantCatalog;
 
 /** Sensible picks for `catalog`, to spread under a client's own picks. */
 export const defaults: Picks<Catalog> = {
-  Header: TicketHeader,
-  Footer: ColumnsFooter,
-  HeroSection: HeroPhotoSection,
-  ProductsSection: ProductsCardsSection,
-  CustomersSection: CustomersStripSection,
-  CtaSection: CtaHotlineSection,
+  Header: TitleBlockHeader,
+  Footer: TitleBlockFooter,
+  HeroSection: HeroDrawingSection,
+  ProductsSection: ProductsViewsSection,
+  CustomersSection: CustomersRuleSection,
+  CtaSection: CtaRfqSection,
 };
 
 export type Catalog = typeof catalog;

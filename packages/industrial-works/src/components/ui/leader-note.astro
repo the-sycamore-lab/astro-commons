@@ -1,0 +1,56 @@
+---
+/**
+ * A note with a leader line, as a callout on a drawing: the text in a ruled
+ * box and a line running up from it to a dot on what it names. The caller
+ * places it (e.g. `absolute bottom-4 left-4`) over a photo. Renders nothing
+ * without `text`.
+ */
+interface Props {
+  text?: string;
+  class?: string;
+}
+const { text, class: className = "" } = Astro.props;
+---
+
+{text && (
+  <p
+    class:list={[
+      "leader-note max-w-64 border border-base-content/70 bg-base-200 px-3 py-2 text-sm leading-snug",
+      className,
+    ]}
+  >
+    {text}
+  </p>
+)}
+
+<style>
+  .leader-note {
+    --leader-color: var(--color-primary);
+  }
+  .leader-note:not(.absolute) {
+    position: relative;
+  }
+  /* The leader: a line up and to the right from the box's top edge … */
+  .leader-note::before {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    bottom: 100%;
+    width: 1px;
+    height: 3.5rem;
+    background: var(--leader-color);
+    transform-origin: bottom;
+    rotate: 35deg;
+  }
+  /* … ending in a dot on the part it names. */
+  .leader-note::after {
+    content: "";
+    position: absolute;
+    left: calc(1.5rem + 3.5rem * 0.574 - 0.25rem);
+    bottom: calc(100% + 3.5rem * 0.819 - 0.25rem);
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--leader-color);
+  }
+</style>

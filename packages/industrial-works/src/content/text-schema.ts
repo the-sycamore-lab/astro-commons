@@ -1,5 +1,10 @@
 import { z } from "astro/zod";
 
+import {
+  capabilitiesTextSchema,
+  qualityTextSchema,
+} from "./capabilities-text-schema";
+
 /**
  * The wording the library's components use: interface labels, headings and
  * button text, and the copy each company words differently. Lives in
@@ -14,7 +19,9 @@ export const textSchema = z.object({
     .object({
       links: z
         .object({
+          capabilities: z.string().optional(),
           products: z.string().optional(),
+          quality: z.string().optional(),
           customers: z.string().optional(),
           works: z.string().optional(),
           about: z.string().optional(),
@@ -35,14 +42,10 @@ export const textSchema = z.object({
   logoHome: z.string().optional(),
   /** The button that leads to the enquiry form. */
   enquire: z.string().optional(),
-  /** Label of the phone number, as the line customers call. */
-  hotline: z.string().optional(),
   /** Spoken label of a call button that shows only its icon. `{phone}` is the number. */
   callPhone: z.string().optional(),
-  /** A product's catalogue number. `{number}` is the number, e.g. 0142. */
-  ticketNumber: z.string().optional(),
-  /** A section's number down the page. `{number}` is the number, e.g. 03. */
-  sectionNumber: z.string().optional(),
+  /** A part's drawing number. `{number}` is its place in the catalogue, e.g. 0142. */
+  drawingNumber: z.string().optional(),
   switchToDark: z.string().optional(),
   switchToLight: z.string().optional(),
   /** Before the alt text on a photo that has no `src` yet. */
@@ -53,13 +56,15 @@ export const textSchema = z.object({
     .object({
       title: z.string().optional(),
       intro: z.string().optional(),
-      /** Labels of the facts on HeroTicketSection's ticket. */
-      ticket: z
+      /** Field names of the facts in HeroSpecSection's title block. */
+      spec: z
         .object({
           /** Before the year in company.founded. */
           founded: z.string().optional(),
           /** Before the city the company works in. */
           location: z.string().optional(),
+          /** Before the company's first certification. */
+          certified: z.string().optional(),
           /** Before the first line of company.hours. */
           hours: z.string().optional(),
         })
@@ -102,6 +107,8 @@ export const textSchema = z.object({
         .optional(),
     })
     .optional(),
+  capabilities: capabilitiesTextSchema.optional(),
+  quality: qualityTextSchema.optional(),
   customers: z
     .object({
       title: z.string().optional(),
@@ -151,13 +158,6 @@ export const textSchema = z.object({
       intro: z.string().optional(),
     })
     .optional(),
-  /** Around company.samples. */
-  samples: z
-    .object({
-      /** The button that leads to the enquiry form for the sample pack. */
-      action: z.string().optional(),
-    })
-    .optional(),
   testimonials: z
     .object({
       title: z.string().optional(),
@@ -205,21 +205,19 @@ export const textSchema = z.object({
     .optional(),
   cta: z
     .object({
-      hotline: z
+      /** CtaRfqSection's headline and intro. */
+      rfq: z
         .object({
           title: z.string().optional(),
           intro: z.string().optional(),
-          /** The headline in place of `title` when contact has no phone. */
-          titleWithoutPhone: z.string().optional(),
-          /** The intro in place of `intro` when contact has no phone. */
-          introWithoutPhone: z.string().optional(),
         })
         .optional(),
-      split: z
+      /** CtaTwoViewSection: the headline, then the quote and the call panels. */
+      twoView: z
         .object({
           title: z.string().optional(),
-          writeTitle: z.string().optional(),
-          writeBody: z.string().optional(),
+          quoteTitle: z.string().optional(),
+          quoteBody: z.string().optional(),
           callTitle: z.string().optional(),
           callBody: z.string().optional(),
         })
@@ -253,6 +251,8 @@ export const textSchema = z.object({
     .optional(),
   footer: z
     .object({
+      /** The title block's field name before the company's name. */
+      drawnBy: z.string().optional(),
       company: z.string().optional(),
       pages: z.string().optional(),
       social: z.string().optional(),
@@ -267,6 +267,11 @@ export const textSchema = z.object({
       phone: z.string().optional(),
       product: z.string().optional(),
       quantity: z.string().optional(),
+      material: z.string().optional(),
+      /** The field for a link to the customer's drawings or models. */
+      drawingsUrl: z.string().optional(),
+      /** Under the drawings field: where the files can be shared from. */
+      drawingsHint: z.string().optional(),
       message: z.string().optional(),
       submit: z.string().optional(),
       /** Under the form. */

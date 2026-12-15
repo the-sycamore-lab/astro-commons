@@ -1,6 +1,6 @@
 ---
 /**
- * The map embedded from contact.mapEmbed, on ticket stock. It loads when it
+ * The map embedded from contact.mapEmbed, in an outlined frame. It loads when it
  * scrolls into view. Renders nothing without mapEmbed.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -25,7 +25,7 @@ const text = await getText(locale);
 ---
 
 {mapEmbed && (
-  <div class="ticket p-3">
+  <div class="sheet p-3">
     <iframe
       src={mapEmbed}
       title={text.contact.mapTitle}

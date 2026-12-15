@@ -1,0 +1,47 @@
+---
+/**
+ * CtaRfqSection's frame: a sheet outlined on graph paper, the headline and
+ * intro on the left, `actions` on the right from lg up, and `bottom` under a
+ * centre line. Renders nothing when `actions` and `bottom` both render
+ * nothing, since there is then no way to ask. Fill it with the parts
+ * CtaRfqSection uses (EnquireButton, CallButton, ContactLinks) to build a CTA
+ * that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.rfq.title, intro = text.cta.rfq.intro } = Astro.props;
+const actions = (await Astro.slots.render("actions")).trim();
+const bottom = (await Astro.slots.render("bottom")).trim();
+const hasActions = actions !== "";
+const hasBottom = bottom !== "";
+const hasWayToAsk = hasActions || hasBottom;
+---
+
+{hasWayToAsk && (
+  <section class="my-14 sheet-grid py-14 sm:my-20 sm:py-20">
+    <div class="wrap">
+      <div class="border-[1.5px] border-base-content/80 bg-base-200 p-6 sm:p-10 lg:p-14">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+          <div>
+            <h2 class="font-display text-5xl sm:text-6xl">{title}</h2>
+            <p class="mt-5 max-w-xl text-lg text-base-content/85">{intro}</p>
+          </div>
+          {hasActions && (
+            <div class="flex flex-wrap gap-3 lg:flex-col lg:items-stretch">
+              <Fragment set:html={actions} />
+            </div>
+          )}
+        </div>
+        {hasBottom && (
+          <div class="mt-10">
+            <div class="mb-8 chain-line" aria-hidden="true"></div>
+            <Fragment set:html={bottom} />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}

@@ -6,7 +6,7 @@
  *
  * Expects the client's layout to import its global.css (which imports the
  * library's styles and a theme), and the fonts registered as `--font-brand`
- * and `--font-brand-mono` (the industrialWorks() integration does this).
+ * and `--font-brand-lettering` (the industrialWorks() integration does this).
  *
  * The structured data describes the company as a `LocalBusiness` when it
  * sets an address and hours, else as an `Organization`, unless
@@ -136,7 +136,7 @@ const website = isHome
     <meta name="twitter:card" content={twitterCard} />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-brand" preload />
-    <Font cssVariable="--font-brand-mono" />
+    <Font cssVariable="--font-brand-lettering" preload />
     <JsonLd data={business} />
     {website && <JsonLd data={website} />}
     <slot name="head" />
