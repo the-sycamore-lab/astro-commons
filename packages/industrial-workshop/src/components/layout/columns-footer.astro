@@ -1,14 +1,14 @@
 ---
 /**
- * Footer variant: the hotline in large type on an ink band, then the
- * company's details, its hours, every page and the social profiles in
- * columns. Each column goes when it has nothing to show. The default.
+ * Footer variant: an ink band torn along a perforation, with the company's
+ * name in large type, then its details, its hours, every page and the social
+ * profiles in columns. Each column goes when it has nothing to show. The default.
  * Built from ColumnsFooterContainer and parts a site can recompose.
  */
 import ColumnsFooterContainer from "./columns-footer-container.astro";
 import CompanyColumn from "./company-column.astro";
+import CompanyNote from "./company-note.astro";
 import CopyrightLine from "./copyright-line.astro";
-import HotlineNote from "./hotline-note.astro";
 import HoursColumn from "./hours-column.astro";
 import PagesColumn from "./pages-column.astro";
 import PrivacyLink from "./privacy-link.astro";
@@ -16,11 +16,11 @@ import SocialColumn from "./social-column.astro";
 ---
 
 <ColumnsFooterContainer>
-  <HotlineNote slot="top" />
+  <CompanyNote slot="top" />
   <CompanyColumn slot="columns" />
   <HoursColumn slot="columns" />
   <PagesColumn slot="columns" />
   <SocialColumn slot="columns" />
-  <CopyrightLine slot="bottom" mark />
+  <CopyrightLine slot="bottom" />
   <PrivacyLink slot="bottom" />
 </ColumnsFooterContainer>

@@ -57,7 +57,7 @@
 
 /* Section rhythm: one place to control vertical spacing between page sections. */
 @utility section {
-  padding-block: clamp(4rem, 9vw, 7rem);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
 }
 
 /* Page width and gutters. */

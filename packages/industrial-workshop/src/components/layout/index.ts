@@ -6,6 +6,7 @@ export { default as BaseLayout } from "./base-layout.astro";
 export { default as ColumnsFooter } from "./columns-footer.astro";
 export { default as ColumnsFooterContainer } from "./columns-footer-container.astro";
 export { default as CompanyColumn } from "./company-column.astro";
+export { default as CompanyNote } from "./company-note.astro";
 export { default as CopyrightLine } from "./copyright-line.astro";
 export { default as CounterBar } from "./counter-bar.astro";
 export { default as CounterHeader } from "./counter-header.astro";

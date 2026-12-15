@@ -17,7 +17,7 @@ export async function en(locale: string): Promise<LocalePack> {
         about: "About",
         faq: "Questions",
         contact: "Contact",
-        enquiry: "Enquiry",
+        enquiry: "Get a quote",
         home: "Home",
       },
       main: "Main",

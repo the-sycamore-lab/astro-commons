@@ -44,11 +44,11 @@ const hasFacts = product.facts.length > 0;
         class="perforation [--hole:var(--color-base-100)]"
         aria-hidden="true"
       ></div>
-      <dl class="grid grid-cols-2 gap-4 px-5 py-4">
+      <dl class="space-y-1.5 px-5 py-4">
         {product.facts.map((fact) => (
-          <div>
-            <dt class="label-mono opacity-70">{fact.label}</dt>
-            <dd class="font-semibold">{fact.value}</dd>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="shrink-0 label-mono opacity-70">{fact.label}</dt>
+            <dd class="text-right text-sm font-semibold">{fact.value}</dd>
           </div>
         ))}
       </dl>
