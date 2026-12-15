@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company in every language: names, phone numbers,
+# addresses, links. Each language's own company.yaml is laid over this file key
+# by key, so a key written in both takes the language's value.
+
+name: Marlow Label Co.
+legalName: Marlow Label Company LLC
+founded: 1987
+logo:
+  text: Marlow Label Co.
+  # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
+  svg: /logo.svg
+  ratio: 1
+
+# The picture shown when a page is shared, and with the business in search results (1200×630).
+# image: /images/share.jpg
+
+contact:
+  phone: (973) 555-0148
+  phoneHref: tel:+19735550148
+  fax: (973) 555-0149
+  email: orders@example-marlowlabel.com
+  # Each channel set here gets its own button; delete one to drop it.
+  sms: sms:+19735550148
+  whatsapp: "19735550148"
+  messenger: example.marlowlabel
+  instagram: example.marlowlabel
+  messaging:
+    - label: WeChat
+      url: https://example-marlowlabel.com/wechat
+  address:
+    street: 118 Railroad Ave, Unit 4
+    city: Paterson
+    region: NJ
+    postalCode: "07501"
+    country: US
+  # Decimal degrees, for search engines; right-click the spot in a maps app to copy them.
+  geo:
+    latitude: 40.9168
+    longitude: -74.1718
+  mapEmbed: https://www.openstreetmap.org/export/embed.html?bbox=-74.1818%2C40.9118%2C-74.1618%2C40.9218&layer=mapnik&marker=40.9168%2C-74.1718
+
+# Scores on review platforms, the one to lead with first. Each links to the profile so visitors can check it.
+ratings:
+  - platform: Google
+    score: 4.8
+    count: 61
+    url: https://g.page/r/example-marlow-label/review
+
+credentials:
+  certifications:
+    - ISO 9001:2015
+    - FSC Chain of Custody
+
+stats:
+  - { value: "6", label: Presses on our floor }
+  - { count: customers, suffix: +, label: Brands we print for }
+  - { value: "500", label: Labels is the smallest run }
+  - { value: 48 h, label: Rush turnaround }
+
+social:
+  - label: LinkedIn
+    url: https://www.linkedin.com/company/example-marlow-label
+  - label: Instagram
+    url: https://www.instagram.com/example.marlowlabel

@@ -1,0 +1,32 @@
+---
+/** The /contact page: where the workshop is and every way to reach it. */
+import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-workshop/server";
+import {
+  ContactSection,
+  getText,
+  PageHeader,
+  SamplesSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-industrial-workshop/server";
+
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(Astro.currentLocale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.heading}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.contact }]}
+  />
+  <ContactSection />
+  <SamplesSection />
+</Layout>

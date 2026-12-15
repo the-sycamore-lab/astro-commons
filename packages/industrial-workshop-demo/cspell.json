@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "import": ["../../cspell.json"],
+  "ignorePaths": ["package-lock.json", ".lighthouse/"],
+  "words": [
+    "autodiscover",
+    "bayside",
+    "Bayside",
+    "CMYK",
+    "evenodd",
+    "Ferreira",
+    "halsey",
+    "Halsey",
+    "Knitworks",
+    "knitworks",
+    "lhci",
+    "Marlow",
+    "marlow",
+    "marlowlabel",
+    "northgate",
+    "Northgate",
+    "ostrander",
+    "Ostrander",
+    "Passaic",
+    "passaic",
+    "Priya",
+    "Raman",
+    "Whitcombe"
+  ]
+}
