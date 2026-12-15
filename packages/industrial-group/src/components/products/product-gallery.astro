@@ -32,13 +32,13 @@ const hasThumbnails = thumbnails.length > 1;
 
 {lead && (
   <div class="product-gallery">
-    <figure class="rounded-box border hairline bg-base-200 p-3">
+    <figure>
       <div data-gallery-main data-image-class={mainClass}>
         <Photo src={lead.src} alt={lead.alt} class={mainClass} priority />
       </div>
       <p class="sr-only" aria-live="polite" data-gallery-status></p>
       <figcaption
-        class="px-1 pt-3 text-sm text-base-content/70"
+        class="pt-3 text-sm text-base-content/75"
         hidden={!lead.caption}
         data-gallery-caption
       >

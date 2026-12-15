@@ -1,0 +1,29 @@
+---
+/**
+ * Header variant in two tiers: a small row with the phone and hours and the
+ * language and color controls, the logo with "Industries we serve" and
+ * "Contact sales", and every primary page on a contents line between
+ * hairlines. For a group with many pages to lay out.
+ * Built from ContentsHeaderContainer and parts a site can recompose.
+ */
+import { LeadButtons, Logo } from "../ui";
+import ContentsHeaderContainer from "./contents-header-container.astro";
+import ContentsNavLinks from "./contents-nav-links.astro";
+import HeaderControls from "./header-controls.astro";
+import MobileNav from "./mobile-nav.astro";
+import PhoneLine from "./phone-line.astro";
+---
+
+<ContentsHeaderContainer>
+  <PhoneLine slot="top" />
+  <HeaderControls slot="controls" />
+  <Logo slot="start" />
+  <LeadButtons
+    slot="end"
+    class="hidden items-center gap-2 sm:flex"
+    leadClass="btn-primary btn-sm"
+    secondClass="hidden btn-outline btn-sm md:inline-flex"
+  />
+  <MobileNav slot="end" />
+  <ContentsNavLinks slot="nav" />
+</ContentsHeaderContainer>

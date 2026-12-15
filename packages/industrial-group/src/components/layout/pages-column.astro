@@ -9,7 +9,9 @@ const nav = await getNav(locale);
 ---
 
 <nav aria-label={text.nav.footer}>
-  <h2 class="font-display text-xl">{text.footer.pages}</h2>
+  <h2 class="border-b hairline pb-2 text-sm font-semibold">
+    {text.footer.pages}
+  </h2>
   <ul class="mt-4 space-y-1">
     {nav.map((item) => (
       <li>

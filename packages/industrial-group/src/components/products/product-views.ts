@@ -14,101 +14,111 @@ import {
   getProductPath,
   getText,
   listProductCategories,
+  listProducts,
+  sortInCatalogueOrder,
 } from "../../content/server";
 
 /**
- * Products as their catalogue cards show them: the part number (`sku`) when
- * set, the first photo, the first rows of the spec table, and the letter of
- * the catalogue section (category) the product is in.
+ * Products as their datasheet cards show them: the part number (`sku`) when
+ * set, the first photo, and the first rows of the spec table.
  */
-export async function getCatalogCards(
+export async function getDatasheetCards(
   products: ProductEntry[],
   locale: string,
-): Promise<CatalogCardView[]> {
-  const letters = new Map(
-    (await getCategoryViews(locale)).map((category) => [
-      category.id,
-      category.letter,
-    ]),
-  );
+): Promise<DatasheetCardView[]> {
   return products.map((product) => ({
     id: destructureLocalizedId(product.id).id,
+    category: product.data.category,
     title: product.data.title,
     summary: product.data.summary,
     href: getRelativeLocaleUrl(locale, getProductPath(product)),
     partNumber: product.data.sku,
     image: product.data.images[0],
     specs: product.data.specs.slice(0, cardSpecRows),
-    letter: letters.get(product.data.category) ?? "",
   }));
 }
 
 /**
- * The product categories that hold a product, as the catalogue's sections:
- * each lettered A, B, C… in `order`, with its number of products.
+ * The product categories that hold a product, in `order`, each with its
+ * number of products (worded, and split around the figure so it can be set
+ * large) and the range of its part numbers, lowest to highest.
  */
 export async function getCategoryViews(
   locale: string,
 ): Promise<CategoryView[]> {
   const text = await getText(locale);
-  return (await listProductCategories(locale)).map(
-    ({ entry, count }, index) => {
-      const id = destructureLocalizedId(entry.id).id;
-      return {
-        id,
-        letter: getSectionLetter(index),
-        title: entry.data.title,
-        summary: entry.data.summary,
-        image: entry.data.image,
-        href: getRelativeLocaleUrl(locale, `/products/${id}`),
-        count,
-        countLabel:
-          count === 1
-            ? text.products.countOne
-            : fillWording(text.products.count, {
-                count: count.toLocaleString(locale),
-              }),
-      };
-    },
+  const products = await sortInCatalogueOrder(
+    await listProducts({}, locale),
+    locale,
   );
+  return (await listProductCategories(locale)).map(({ entry, count }) => {
+    const id = destructureLocalizedId(entry.id).id;
+    const countFigure = count.toLocaleString(locale);
+    const countLabel =
+      count === 1
+        ? text.products.countOne
+        : fillWording(text.products.count, { count: countFigure });
+    const [countBefore = "", ...countRest] = countLabel.split(countFigure);
+    const partNumbers = products
+      .filter((product) => product.data.category === id)
+      .flatMap((product) => product.data.sku ?? [])
+      .toSorted((a, b) => a.localeCompare(b, "en", { numeric: true }));
+    return {
+      id,
+      title: entry.data.title,
+      summary: entry.data.summary,
+      image: entry.data.image,
+      href: getRelativeLocaleUrl(locale, `/products/${id}`),
+      count,
+      countFigure,
+      countLabel,
+      countBefore: countBefore.trim(),
+      countAfter: countRest.join(countFigure).trim(),
+      partNumberRange: getRange(partNumbers),
+    };
+  });
 }
 
-/** A catalogue section's letter from its place: A, B, … Z, then AA, AB… */
-export function getSectionLetter(index: number): string {
-  const letter = String.fromCodePoint(65 + (index % 26));
-  return index < 26
-    ? letter
-    : getSectionLetter(Math.floor(index / 26) - 1) + letter;
-}
-
-export type CatalogCardView = {
+export type DatasheetCardView = {
   id: string;
+  /** The id of the product's category. */
+  category: string;
   title: string;
   summary: string;
   href: string;
-  /** The product's `sku`, set large as its part number. */
+  /** The product's `sku`, shown as its part number. */
   partNumber?: string;
   /** The first photo, for the card. */
   image?: ProductImage;
   /** The first rows of the product's spec table. */
   specs: ProductSpec[];
-  /** The letter of the product's catalogue section. */
-  letter: string;
 };
 
 export type CategoryView = {
   id: string;
-  /** "A", the section's thumb-index letter. */
-  letter: string;
   title: string;
   summary: string;
   image?: { src?: string; alt: string };
   href: string;
   count: number;
-  /** "12 parts" */
+  /** `count` written for the locale. */
+  countFigure: string;
+  /** "12 products" */
   countLabel: string;
+  /** The words of `countLabel` before and after its figure. */
+  countBefore: string;
+  countAfter: string;
+  /** "MFS-1020 – MFS-1180", the lowest and highest part number; undefined without any. */
+  partNumberRange?: string;
 };
 
 type ProductEntry = CollectionEntry<typeof collectionIds.products>;
 
 const cardSpecRows = 3;
+
+function getRange(values: string[]): string | undefined {
+  if (values.length === 0) return undefined;
+  const first = values[0];
+  const last = values.at(-1)!;
+  return first === last ? first : `${first} – ${last}`;
+}

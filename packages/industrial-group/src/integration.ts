@@ -104,23 +104,23 @@ type FontFamily = NonNullable<
   >["fonts"]
 >[0];
 
-/** IBM Plex Sans: body copy and the specification tables, with figures of one width. */
+/**
+ * Hanken Grotesk: headings set light and large, the key figures, tables and
+ * controls.
+ */
 const brandFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "IBM Plex Sans",
-  weights: ["400", "500", "600"],
+  name: "Hanken Grotesk",
+  weights: ["300", "400", "500", "600"],
   styles: ["normal"],
   cssVariable: "--font-brand",
 };
 
-/**
- * Big Shoulders, after the condensed lettering of enamel signs:
- * headlines, part numbers and figures.
- */
+/** Source Serif 4: the report's narrative, in intros, summaries, quotes and long text. */
 const displayFont: FontFamily = {
   provider: fontProviders.google(),
-  name: "Big Shoulders",
-  weights: ["700", "800", "900"],
+  name: "Source Serif 4",
+  weights: ["400", "600"],
   styles: ["normal"],
   cssVariable: "--font-brand-display",
 };

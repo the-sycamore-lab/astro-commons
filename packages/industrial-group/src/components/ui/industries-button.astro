@@ -1,0 +1,28 @@
+---
+/**
+ * "Industries we serve": leads to /industries. Renders nothing while the
+ * industries collection is empty.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, hasPageContent } from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = "btn-primary", label } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const hasIndustries = await hasPageContent("/industries", locale);
+const href = getRelativeLocaleUrl(locale, "/industries");
+const buttonText = label ?? text.hero.industries;
+---
+
+{hasIndustries && (
+  <a href={href} class:list={["btn", className]}>
+    <span>{buttonText}</span>
+    <Icon name="arrow" size={18} />
+  </a>
+)}

@@ -1,24 +1,40 @@
 ---
 /**
- * Rows of label and value as a catalogue's ruled specification table: a
- * heavy rule over the first row and under the last, hairlines between,
- * values in figures of one width. `caption` names the table. Renders nothing
- * without a row.
+ * Rows of label and value as a datasheet's specification table: a rule in
+ * the ink over the first row, hairlines between and under the last, values
+ * in figures of one width. `caption` names the table visibly, `label`
+ * names it for screen readers only, and `labelledBy` points it at the id of
+ * the heading over it. Renders nothing without a row.
  */
 interface Props {
   rows: { label: string; value: string }[];
   caption?: string;
+  /** The table's spoken name, e.g. the product it describes. */
+  label?: string;
+  /** The id of the heading that names the table. */
+  labelledBy?: string;
   class?: string;
   /** Smaller type and tighter rows, e.g. on a card. */
   compact?: boolean;
 }
-const { rows, caption, class: className = "", compact = false } = Astro.props;
+const {
+  rows,
+  caption,
+  label,
+  labelledBy,
+  class: className = "",
+  compact = false,
+} = Astro.props;
 const hasRows = rows.length > 0;
 const cellClass = compact ? "py-1.5 text-sm" : "py-2.5";
 ---
 
 {hasRows && (
-  <table class:list={["w-full border-collapse text-left ruled", className]}>
+  <table
+    class:list={["w-full border-collapse text-left ruled", className]}
+    aria-label={label}
+    aria-labelledby={labelledBy}
+  >
     {caption && <caption class="pb-2 text-left field-label">{caption}</caption>}
     <tbody>
       {rows.map((row) => (

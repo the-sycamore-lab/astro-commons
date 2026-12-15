@@ -1,12 +1,11 @@
 ---
 /**
- * A section's title over a heavy rule, as a catalogue page's running head,
- * with the page number (the folio, counted down the page) in a plate-colored
- * corner tab at the rule's end, and the intro under the rule. Anything in the
- * slot goes under the intro.
+ * A section's heading as an annual report sets it: a rule in the ink across
+ * the page, the title in the light grotesque in the first five columns, and
+ * the intro in the narrative serif in a column of its own beside it (under
+ * it on a phone, or when `stacked`). Anything in the slot goes under the
+ * intro.
  */
-import { getText } from "../../content/server";
-
 interface Props {
   title: string;
   intro?: string;
@@ -22,27 +21,35 @@ const {
   as: Tag = "h2",
   stacked = false,
 } = Astro.props;
-const text = await getText(Astro.currentLocale);
-const [folioBefore, folioAfter] = text.folio.split("{number}");
-const introClass = stacked ? "max-w-xl" : "max-w-2xl";
+const hasSlot = Astro.slots.has("default");
+const titleClass = stacked
+  ? "col-span-4 lg:col-span-12"
+  : "col-span-4 lg:col-span-5";
+const introClass = stacked
+  ? "col-span-4 mt-4 max-w-xl lg:col-span-12"
+  : "col-span-4 mt-4 max-w-2xl lg:col-span-6 lg:col-start-7 lg:mt-1";
+const slotClass =
+  intro || stacked ? introClass : `${introClass} lg:row-start-1`;
 ---
 
-<div class:list={["mb-10 sm:mb-12", className]}>
-  <div class="flex items-end justify-between gap-6 border-b-[3px] border-base-content">
-    <Tag class="pb-3 font-display text-4xl sm:text-6xl">{title}</Tag>
-    <p
-      class="shrink-0 rounded-t-md bg-neutral px-3 pt-1.5 pb-1 part-number text-lg text-neutral-content"
-      aria-hidden="true"
-    >
-      {folioBefore}
-      <span class="folio-counter"></span>
-      {folioAfter}
-    </p>
+<div
+  class:list={["mb-10 border-t border-base-content pt-5 sm:mb-14", className]}
+>
+  <div class="report-grid">
+    <Tag class:list={["font-display text-4xl sm:text-5xl", titleClass]}>
+      {title}
+    </Tag>
+    {intro && (
+      <p
+        class:list={["font-narrative text-lg text-base-content/80", introClass]}
+      >
+        {intro}
+      </p>
+    )}
+    {hasSlot && (
+      <div class={slotClass}>
+        <slot />
+      </div>
+    )}
   </div>
-  {intro && (
-    <p class:list={["mt-4 text-lg text-base-content/75", introClass]}>
-      {intro}
-    </p>
-  )}
-  <slot />
 </div>

@@ -1,0 +1,55 @@
+---
+/**
+ * CtaSalesDeskSection's frame: a band in the closing color across the page,
+ * the headline and intro in the first seven columns and `actions` beside
+ * them, `offices` under a rule and `bottom` under them. Renders nothing when
+ * `actions`, `offices` and `bottom` all render nothing, since there is then
+ * no way to ask. Fill it with the parts CtaSalesDeskSection uses
+ * (ContactSalesButton, EnquireButton, CallButton, SalesOfficesList,
+ * ContactLinks) to build a CTA that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.salesDesk.title, intro = text.cta.salesDesk.intro } =
+  Astro.props;
+const actions = (await Astro.slots.render("actions")).trim();
+const offices = (await Astro.slots.render("offices")).trim();
+const bottom = (await Astro.slots.render("bottom")).trim();
+const hasActions = actions !== "";
+const hasOffices = offices !== "";
+const hasBottom = bottom !== "";
+const hasWayToAsk = hasActions || hasOffices || hasBottom;
+---
+
+{hasWayToAsk && (
+  <section class="mt-14 bg-neutral text-neutral-content sm:mt-20">
+    <div class="wrap py-16 sm:py-24">
+      <div class="report-grid gap-y-10">
+        <div class="col-span-4 lg:col-span-7">
+          <h2 class="font-display text-4xl sm:text-6xl">{title}</h2>
+          <p class="mt-6 max-w-xl font-narrative text-lg text-neutral-content/85">
+            {intro}
+          </p>
+        </div>
+        {hasActions && (
+          <div class="col-span-4 flex flex-wrap content-end gap-3 lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-stretch">
+            <Fragment set:html={actions} />
+          </div>
+        )}
+      </div>
+      {hasOffices && (
+        <div class="mt-14">
+          <Fragment set:html={offices} />
+        </div>
+      )}
+      {hasBottom && (
+        <div class="mt-10 border-t border-neutral-content/30 pt-8">
+          <Fragment set:html={bottom} />
+        </div>
+      )}
+    </div>
+  </section>
+)}

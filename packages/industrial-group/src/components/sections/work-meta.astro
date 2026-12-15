@@ -1,5 +1,5 @@
 ---
-/** A job's date, product and customer, as small mono labels, each left out when unset. */
+/** A case study's date, industry, product and customer, as small labels, each left out when unset. */
 import type { WorkView } from "./work-views";
 
 interface Props {
@@ -7,7 +7,9 @@ interface Props {
   class?: string;
 }
 const { work, class: className = "" } = Astro.props;
-const hasMeta = Boolean(work.dateLabel || work.product || work.customer);
+const hasMeta = Boolean(
+  work.dateLabel || work.industry || work.product || work.customer,
+);
 ---
 
 {hasMeta && (
@@ -15,6 +17,20 @@ const hasMeta = Boolean(work.dateLabel || work.product || work.customer);
     {work.dateLabel && (
       <li>
         <time datetime={work.dateTime}>{work.dateLabel}</time>
+      </li>
+    )}
+    {work.industry && (
+      <li>
+        {work.industry.href ? (
+          <a
+            href={work.industry.href}
+            class="link text-base-content link-hover underline-offset-4"
+          >
+            {work.industry.title}
+          </a>
+        ) : (
+          work.industry.title
+        )}
       </li>
     )}
     {work.product && (

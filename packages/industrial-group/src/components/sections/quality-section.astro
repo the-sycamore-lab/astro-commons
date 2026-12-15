@@ -66,7 +66,7 @@ const inspectionClass = hasCertificates ? "mt-20" : "";
         <ul class="ruled">
           {register.map((certificate) => (
             <li class="grid gap-4 py-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)_minmax(0,1fr)] lg:items-center lg:gap-8">
-              <h3 class="flex items-center gap-3 font-display text-3xl">
+              <h3 class="flex items-center gap-3 text-2xl font-light">
                 <Icon name="award" size={26} class="shrink-0 text-accent" />
                 {certificate.name}
               </h3>
@@ -101,8 +101,10 @@ const inspectionClass = hasCertificates ? "mt-20" : "";
             <li class="flex gap-5 border-t hairline py-6">
               <Icon name="gauge" size={30} class="shrink-0 text-accent" />
               <div>
-                <h3 class="text-xl font-semibold">{method.title}</h3>
-                <p class="mt-1 text-base-content/80">{method.body}</p>
+                <h3 class="text-xl font-medium">{method.title}</h3>
+                <p class="mt-1 font-narrative text-base-content/80">
+                  {method.body}
+                </p>
               </div>
             </li>
           ))}

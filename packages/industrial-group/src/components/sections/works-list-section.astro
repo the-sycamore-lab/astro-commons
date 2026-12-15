@@ -1,10 +1,10 @@
 ---
 /**
- * The works page: every job in src/content/works/, numbered, with all its
- * photos and videos and the story of the job. A job with no media reads as a
- * written card. Each job is anchored by its id. Videos with a poster, in a
- * dated job, also get VideoObject structured data. Renders nothing when there
- * are no jobs.
+ * The works page: every case study in src/content/works/, numbered, with all its
+ * photos and videos and the story of the case study. A case study with no media reads as a
+ * written card. Each case study is anchored by its id. Videos with a poster, in a
+ * dated case study, also get VideoObject structured data. Renders nothing when there
+ * are no case studies.
  */
 import { render } from "astro:content";
 
@@ -37,7 +37,7 @@ const hasWorks = works.length > 0;
       {works.map((work) => (
         <li
           id={work.slug}
-          class="grid scroll-mt-8 gap-8 border-t-[3px] border-base-content pt-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16"
+          class="grid scroll-mt-8 gap-8 border-t border-base-content pt-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16"
         >
           <div class="flex flex-wrap items-baseline gap-x-5 gap-y-3 lg:flex-col">
             <span class="field-label">{work.number}</span>
@@ -49,7 +49,7 @@ const hasWorks = works.length > 0;
             </h2>
             {work.hasMedia ? (
               <>
-                <p class="mt-5 max-w-2xl text-lg text-base-content/75">
+                <p class="mt-5 max-w-2xl font-narrative text-lg text-base-content/80">
                   {work.summary}
                 </p>
                 <div
@@ -61,15 +61,15 @@ const hasWorks = works.length > 0;
                 </div>
               </>
             ) : (
-              <div class="mt-8 rounded-box border-l-[6px] border-neutral bg-base-200 p-7 sm:p-12">
+              <div class="mt-8 border-y hairline py-8 sm:py-12">
                 <Icon name="file" size={28} class="text-accent" />
-                <p class="mt-8 max-w-2xl text-2xl leading-snug font-medium sm:text-3xl">
+                <p class="mt-6 max-w-2xl font-narrative text-2xl leading-snug sm:text-3xl">
                   {work.summary}
                 </p>
               </div>
             )}
             {work.hasBody && (
-              <div class="prose-catalog mt-10 max-w-2xl text-lg">
+              <div class="prose-report mt-10 max-w-2xl text-lg">
                 <work.Content />
               </div>
             )}

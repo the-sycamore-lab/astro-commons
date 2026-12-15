@@ -1,0 +1,36 @@
+---
+/**
+ * The report's imprint: the logo mark and the company's name set large and
+ * light, the tagline under it and the description in the narrative serif
+ * beside it, each when set.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { LogoMark } from "../ui";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const {
+  data: { name, tagline, description },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+<div class:list={["report-grid gap-y-6", className]}>
+  <div class="col-span-4 lg:col-span-5">
+    <p class="flex items-center gap-3 font-display text-3xl sm:text-4xl">
+      <LogoMark class="h-8 sm:h-9" decorative />
+      <span>{name}</span>
+    </p>
+    {tagline && <p class="mt-2 text-sm text-base-content/75">{tagline}</p>}
+  </div>
+  <p class="col-span-4 max-w-2xl font-narrative text-base-content/80 lg:col-span-6 lg:col-start-7">
+    {description}
+  </p>
+</div>

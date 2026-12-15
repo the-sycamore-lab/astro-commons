@@ -8,12 +8,14 @@
  */
 import {
   defaultLocale,
+  destructureLocalizedId,
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
 import type { CollectionEntry } from "astro:content";
 
 import { collectionIds } from "./collection-ids";
+import { assertWorkIndustries } from "./group-queries";
 import type { LocalePack } from "./packs";
 import { getPack } from "./packs";
 import { pick } from "./pick";
@@ -85,40 +87,6 @@ export async function listCertificationNames(
     ? certificates.map((certificate) => certificate.name)
     : (credentials?.certifications ?? []);
 }
-
-/**
- * The distributors grouped by `region`, the regions in the order they first
- * appear, each region's distributors by `order`, then in the file's order.
- * `limit` keeps the first distributors, across regions.
- */
-export async function listDistributorRegions(
-  { limit }: DistributorsQuery = {},
-  locale: string = defaultLocale,
-): Promise<DistributorRegion[]> {
-  const sorted = (
-    await getLocalizedCollection(locale, collectionIds.distributors)
-  ).toSorted((a, b) => a.data.order - b.data.order);
-  const kept = limit ? sorted.slice(0, limit) : sorted;
-  const regions = new Map<string, DistributorRegion>();
-  for (const entry of kept) {
-    const region = regions.get(entry.data.region) ?? {
-      region: entry.data.region,
-      distributors: [],
-    };
-    region.distributors.push(entry);
-    regions.set(entry.data.region, region);
-  }
-  return [...regions.values()];
-}
-
-export type DistributorsQuery = {
-  limit?: number;
-};
-
-export type DistributorRegion = {
-  region: string;
-  distributors: CollectionEntry<typeof collectionIds.distributors>[];
-};
 
 /** Customers, featured first. */
 export async function listCustomers(
@@ -193,34 +161,45 @@ export type TestimonialsQuery = {
 };
 
 /**
- * Past jobs, featured first, then newest first; undated jobs last.
- * `product` and `customer` keep the jobs linked to that product or customer id
- * (without locale).
+ * Case studies, featured first, then newest first; undated case studies last.
+ * `product`, `customer` and `industry` keep the case studies linked to that
+ * id (without locale). A case study naming an industry that has no file fails the
+ * build, once the site has industries.
  */
 export async function listWorks(
-  { product, customer, featuredOnly = false, limit }: WorksQuery = {},
+  { product, customer, industry, featuredOnly = false, limit }: WorksQuery = {},
   locale: string = defaultLocale,
 ): Promise<CollectionEntry<typeof collectionIds.works>[]> {
-  let list = (await getLocalizedCollection(locale, collectionIds.works)).sort(
+  const [works, industries] = await Promise.all([
+    getLocalizedCollection(locale, collectionIds.works),
+    getLocalizedCollection(locale, collectionIds.industries),
+  ]);
+  assertWorkIndustries(
+    works,
+    industries.map(({ id }) => destructureLocalizedId(id).id),
+  );
+  let list = works.sort(
     (a, b) =>
       Number(b.data.featured) - Number(a.data.featured) ||
       (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
   );
   if (product) list = list.filter((work) => work.data.product === product);
   if (customer) list = list.filter((work) => work.data.customer === customer);
+  if (industry) list = list.filter((work) => work.data.industry === industry);
   return pick(list, featuredOnly, limit);
 }
 
 export type WorksQuery = {
   product?: string;
   customer?: string;
+  industry?: string;
   featuredOnly?: boolean;
   limit?: number;
 };
 
 /**
- * The first job photo that has a file, in `listWorks` order, for the link
- * preview of a page about those jobs. None until a job has a photo with `src`.
+ * The first case study photo that has a file, in `listWorks` order, for the link
+ * preview of a page about those case studies. None until a case study has a photo with `src`.
  */
 export async function getWorksCoverImage(
   query: WorksQuery = {},
@@ -240,22 +219,33 @@ export type WorksCoverImage = { src: string; alt: string };
 
 async function getStatCounts(
   locale: string,
-): Promise<
-  Record<"products" | "customers" | "works" | "distributors", number>
-> {
-  const [products, customers, works, distributors] = await Promise.all([
-    getLocalizedCollection(locale, collectionIds.products),
-    getLocalizedCollection(locale, collectionIds.customers),
-    getLocalizedCollection(locale, collectionIds.works),
-    getLocalizedCollection(locale, collectionIds.distributors),
-  ]);
-  return {
-    products: products.length,
-    customers: customers.length,
-    works: works.length,
-    distributors: distributors.length,
-  };
+): Promise<Record<CountedCollection, number>> {
+  const counted = [
+    "products",
+    "customers",
+    "works",
+    "distributors",
+    "industries",
+    "locations",
+  ] as const;
+  const lengths = await Promise.all(
+    counted.map(
+      async (name) =>
+        (await getLocalizedCollection(locale, collectionIds[name])).length,
+    ),
+  );
+  return Object.fromEntries(
+    counted.map((name, index) => [name, lengths[index]]),
+  ) as Record<CountedCollection, number>;
 }
+
+type CountedCollection =
+  | "products"
+  | "customers"
+  | "works"
+  | "distributors"
+  | "industries"
+  | "locations";
 
 /**
  * The pack with a site's overrides over it, group by group: overriding one key

@@ -1,4 +1,5 @@
 import { getCompanyFacts } from "./company-facts";
+import { esGroupText } from "./es-group";
 import type { LocalePack } from "./locale-pack";
 
 /**
@@ -11,7 +12,11 @@ export async function es(locale: string): Promise<LocalePack> {
   return {
     nav: {
       links: {
+        // TODO: translate
+        industries: "Industries",
         products: "Productos",
+        // TODO: translate
+        locations: "Locations",
         // TODO: translate
         distributors: "Distributors",
         // TODO: translate
@@ -40,49 +45,54 @@ export async function es(locale: string): Promise<LocalePack> {
     enquire: "Request a quote",
     // TODO: translate
     findDistributor: "Find a distributor",
-    callPhone: "Llamar al {phone}",
     // TODO: translate
-    folio: "p. {number}",
+    contactSales: "Contact sales",
+    callPhone: "Llamar al {phone}",
     switchToDark: "Cambiar al modo oscuro",
     switchToLight: "Cambiar al modo claro",
     photoPlaceholder: "Foto:",
     stars: "{score} de 5 estrellas",
     hero: {
       // TODO: translate
-      title: "The full range, by part number.",
+      title: "Made in our own plants, shipped to the industries that build.",
       // TODO: translate
       intro: city
-        ? `${name} designs and makes its own product lines in ${city}. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`
-        : `${name} designs and makes its own product lines. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`,
+        ? `${name} is run from ${city} and makes every part in plants it owns. Find what we supply to your industry, and talk to the sales office for your region.`
+        : `${name} makes every part in plants it owns. Find what we supply to your industry, and talk to the sales office for your region.`,
       // TODO: translate
-      browse: "Browse the range",
+      industries: "Industries we serve",
       // TODO: translate
-      contents: "In this catalogue",
+      browse: "View products",
       // TODO: translate
-      edition: "Catalogue {year}",
+      markets: "Markets served",
     },
     products: {
       // TODO: translate
-      title: "The range",
+      title: "Product lines",
       // TODO: translate
       intro:
-        "Every product line we make, by section. Each part has its number, its specifications and its datasheet.",
+        "Every line we make, with its part numbers, specifications and datasheets.",
       // TODO: translate
-      seeAll: "The full range",
+      seeAll: "All products",
       // TODO: translate
-      count: "{count} parts",
+      count: "{count} products",
       // TODO: translate
-      countOne: "1 part",
-      // TODO: translate
-      index: "Catalogue sections",
-      // TODO: translate
-      section: "Section",
+      countOne: "1 product",
+      schedule: {
+        // TODO: translate
+        category: "Product line",
+        // TODO: translate
+        summary: "Summary",
+        // TODO: translate
+        count: "Products",
+        // TODO: translate
+        partNumbers: "Part numbers",
+      },
       featured: {
         // TODO: translate
         title: "Most specified",
         // TODO: translate
-        intro:
-          "The parts distributors keep on the shelf and engineers ask for by number.",
+        intro: "The parts our customers order most, across every line.",
       },
       detail: {
         // TODO: translate
@@ -95,15 +105,17 @@ export async function es(locale: string): Promise<LocalePack> {
         // TODO: translate
         downloads: "Datasheets and downloads",
         // TODO: translate
-        related: "Related parts",
+        related: "Related products",
         // TODO: translate
-        enquire: "Request a quote for this part",
+        industries: "Used in",
+        // TODO: translate
+        enquire: "Request a quote for this product",
         showImage: "Ver la foto {number}",
       },
     },
     customers: {
       // TODO: translate
-      title: "Specified by",
+      title: "Customers include",
       intro: "",
       seeAll: "Todos los clientes",
       otherGroup: "Y también",
@@ -119,15 +131,16 @@ export async function es(locale: string): Promise<LocalePack> {
       // TODO: translate
       readStory: "Read the case study",
       // TODO: translate
-      productTitle: "Where this part is installed",
+      productTitle: "Where this product is at work",
       play: "Reproducir video",
     },
     stats: {
-      title: "En cifras",
+      // TODO: translate
+      title: "In figures",
     },
     strengths: {
       // TODO: translate
-      title: "Why buy from the maker",
+      title: "Why buyers choose us",
       intro: "",
     },
     testimonials: {
@@ -135,7 +148,7 @@ export async function es(locale: string): Promise<LocalePack> {
     },
     credentials: {
       // TODO: translate
-      title: "Approvals and credentials",
+      title: "Approvals and memberships",
       reviewCount: "{count} reseñas",
       platformLink: "Reseñas en {platform}",
       experience: "Experiencia",
@@ -157,42 +170,15 @@ export async function es(locale: string): Promise<LocalePack> {
       instagram: "Instagram",
       email: "Correo",
       // TODO: translate
-      whatsappMessage: `Hi ${name}, I’d like to ask about a part.`,
+      whatsappMessage: `Hi ${name}, I’d like to talk to sales about a product.`,
     },
-    cta: {
-      distributor: {
-        // TODO: translate
-        title: "Buy it near you.",
-        // TODO: translate
-        intro:
-          "Our distributors keep the range in stock. Find the one that covers your area, or ask the factory for a quote.",
-        // TODO: translate
-        titleWithoutDistributors: "Ask the factory.",
-        // TODO: translate
-        introWithoutDistributors:
-          "Send the part number and the quantity, and we’ll quote within one business day.",
-      },
-      twoWays: {
-        // TODO: translate
-        title: "Two ways to buy",
-        // TODO: translate
-        distributorTitle: "Through a distributor",
-        // TODO: translate
-        distributorBody:
-          "Stock parts, local delivery and the account terms you already have.",
-        // TODO: translate
-        factoryTitle: "From the factory",
-        // TODO: translate
-        factoryBody:
-          "Project quantities, special builds and anything not on the shelf, quoted by us.",
-      },
-    },
+    ...esGroupText(),
     distributors: {
       // TODO: translate
       title: "Find a distributor",
       // TODO: translate
       intro:
-        "Our parts are stocked by distributors across the region. Buy from the one that covers your area, or ask us for a quote.",
+        "Our parts are also stocked by distributors. Buy from the one that covers your area, or ask us for a quote.",
       // TODO: translate
       seeAll: "All distributors",
       // TODO: translate
@@ -209,11 +195,11 @@ export async function es(locale: string): Promise<LocalePack> {
       title: "Downloads",
       // TODO: translate
       intro:
-        "Datasheets for every part that has one, and our catalogues and guides, as PDFs.",
+        "Datasheets for every product that has one, and our catalogues and reports, as PDFs.",
       // TODO: translate
-      general: "Catalogues and guides",
+      general: "Catalogues and reports",
       // TODO: translate
-      products: "Datasheets by part",
+      products: "Datasheets by product",
       // TODO: translate
       seeAll: "All downloads",
     },
@@ -222,7 +208,7 @@ export async function es(locale: string): Promise<LocalePack> {
       title: "Quality",
       // TODO: translate
       intro:
-        "The certificates we hold, with their numbers so you can check them, and how every part is tested before it ships.",
+        "The certificates we hold, with their numbers so you can check them, and how every batch is tested before it ships.",
       // TODO: translate
       certificates: "Certificates",
       // TODO: translate
@@ -247,11 +233,11 @@ export async function es(locale: string): Promise<LocalePack> {
       title: "Request a quote",
       // TODO: translate
       intro:
-        "The part number and the quantity are enough to start. An engineer reads every request and replies within one business day.",
+        "The part number, the annual volume and the delivery country are enough to start. The sales office for that country replies within two business days.",
     },
     contact: {
       // TODO: translate
-      addressTitle: "Factory",
+      addressTitle: "Head office",
       phoneTitle: "Teléfono",
       faxTitle: "Fax",
       emailTitle: "Correo",
@@ -270,14 +256,18 @@ export async function es(locale: string): Promise<LocalePack> {
       email: "Correo",
       phone: "Teléfono",
       // TODO: translate
-      product: "Part number or product",
-      quantity: "Cantidad",
+      product: "Product or part number",
       // TODO: translate
-      message: "Tell us about the application",
+      quantity: "Annual volume",
+      // TODO: translate
+      country: "Delivery country",
+      // TODO: translate
+      message: "Tell us about the programme",
       // TODO: translate
       submit: "Send request",
+      // TODO: translate
       reply:
-        "Respondemos en un día hábil. Tus datos solo se usan para responderte.",
+        "We reply within two business days. Your details are only used to answer you.",
       notification: {
         // TODO: translate
         subject: `New quote request from the ${name} website`,

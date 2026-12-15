@@ -1,0 +1,62 @@
+---
+/**
+ * The company's history (company.yaml `timeline`), oldest first, as the rows
+ * of a report's chronology: the year set as a large figure in the first
+ * columns, the event and its note (when set) beside it. Renders nothing
+ * without an entry.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const {
+  data: { timeline },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.timeline.title, intro = text.timeline.intro } =
+  Astro.props;
+const entries = timeline.map((entry) => ({
+  ...entry,
+  year: String(entry.year),
+}));
+const hasEntries = entries.length > 0;
+---
+
+{hasEntries && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ol class="border-b hairline">
+        {entries.map((entry) => (
+          <li class="report-grid gap-y-2 border-t hairline py-6 sm:py-8">
+            <p class="col-span-4 figure text-5xl sm:text-6xl lg:col-span-3">
+              {entry.year}
+            </p>
+            <div class="col-span-4 lg:col-span-7 lg:col-start-6">
+              <h3 class="text-xl font-medium">{entry.title}</h3>
+              {entry.body && (
+                <p class="mt-2 max-w-2xl font-narrative text-base-content/80">
+                  {entry.body}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

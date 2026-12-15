@@ -1,0 +1,91 @@
+---
+/**
+ * The industries the company serves as the rows of a report's segment table:
+ * the industry's name, its summary in the narrative serif, and the number of
+ * products it uses set as a large figure (left out when it lists none), each
+ * row linking to the industry's page. With `seeAll`, a link to /industries
+ * under the rows. Renders nothing without an industry.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import { getIndustryViews } from "./industry-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  /** Show a link to /industries under the rows. */
+  seeAll?: boolean;
+  /** Leave the section heading out, on a page whose header already names it; the industries' names become h2. */
+  untitled?: boolean;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.industries.title,
+  intro = text.industries.intro,
+  seeAll = false,
+  untitled = false,
+} = Astro.props;
+const Tag = untitled ? "h2" : "h3";
+const industries = (await getIndustryViews(locale)).map((industry) => ({
+  ...industry,
+  hasCount: industry.count > 0,
+}));
+const hasIndustries = industries.length > 0;
+const showHeading = !untitled;
+const sectionClass = untitled ? "pb-16 sm:pb-24" : "section";
+const industriesHref = getRelativeLocaleUrl(locale, "/industries");
+---
+
+{hasIndustries && (
+  <section class={sectionClass}>
+    <div class="wrap">
+      {showHeading && <SectionHeading title={title} intro={intro} />}
+      <ul class="border-b hairline">
+        {industries.map((industry) => (
+          <li class="group relative report-grid gap-y-3 border-t hairline py-7 sm:py-9">
+            <Tag class="col-span-4 font-display text-3xl sm:text-4xl lg:col-span-4">
+              <a
+                href={industry.href}
+                aria-label={industry.moreLabel}
+                class="group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 after:absolute after:inset-0"
+              >
+                {industry.title}
+              </a>
+            </Tag>
+            <p class="col-span-4 max-w-xl font-narrative text-base-content/80 lg:col-span-5 lg:col-start-6">
+              {industry.summary}
+            </p>
+            {industry.hasCount && (
+              <p class="col-span-4 flex items-baseline gap-3 lg:col-span-2 lg:col-start-11 lg:flex-col lg:items-end lg:gap-1">
+                {industry.countBefore && (
+                  <span class="text-sm text-base-content/75">
+                    {industry.countBefore}
+                  </span>
+                )}
+                <span class="figure text-5xl sm:text-6xl">
+                  {industry.countFigure}
+                </span>
+                {industry.countAfter && (
+                  <span class="text-sm text-base-content/75">
+                    {industry.countAfter}
+                  </span>
+                )}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={industriesHref} class="btn btn-outline">
+            <span>{text.industries.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

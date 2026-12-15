@@ -5,6 +5,12 @@ import {
   downloadsTextSchema,
   qualityTextSchema,
 } from "./catalog-text-schema";
+import {
+  industriesTextSchema,
+  locationsTextSchema,
+  salesTextSchema,
+  sectionTextSchema,
+} from "./group-text-schema";
 
 /**
  * The wording the library's components use: interface labels, headings and
@@ -20,7 +26,9 @@ export const textSchema = z.object({
     .object({
       links: z
         .object({
+          industries: z.string().optional(),
           products: z.string().optional(),
+          locations: z.string().optional(),
           distributors: z.string().optional(),
           downloads: z.string().optional(),
           quality: z.string().optional(),
@@ -46,10 +54,10 @@ export const textSchema = z.object({
   enquire: z.string().optional(),
   /** The button that leads to the distributors page. */
   findDistributor: z.string().optional(),
+  /** The button that leads to the contact page and its sales offices. */
+  contactSales: z.string().optional(),
   /** Spoken label of a call button that shows only its icon. `{phone}` is the number. */
   callPhone: z.string().optional(),
-  /** A section's page number in the corner of its heading. `{number}` is the number, e.g. 04. */
-  folio: z.string().optional(),
   switchToDark: z.string().optional(),
   switchToLight: z.string().optional(),
   /** Before the alt text on a photo that has no `src` yet. */
@@ -60,12 +68,12 @@ export const textSchema = z.object({
     .object({
       title: z.string().optional(),
       intro: z.string().optional(),
-      /** The button to /products. */
+      /** The button to /industries. */
+      industries: z.string().optional(),
+      /** The button to /products, when there are no industries to lead with. */
       browse: z.string().optional(),
-      /** Over the list of product categories. */
-      contents: z.string().optional(),
-      /** HeroCoverSection's edition line. `{year}` is the current year. */
-      edition: z.string().optional(),
+      /** HeroMarketsSection's heading over the industries. */
+      markets: z.string().optional(),
     })
     .optional(),
   products: z
@@ -77,10 +85,15 @@ export const textSchema = z.object({
       count: z.string().optional(),
       /** Under a category's name when it holds one product. */
       countOne: z.string().optional(),
-      /** Spoken name of the category index down the page edge. */
-      index: z.string().optional(),
-      /** Before a category's index letter, e.g. "Section". */
-      section: z.string().optional(),
+      /** ProductsScheduleSection's column heads. */
+      schedule: z
+        .object({
+          category: z.string().optional(),
+          summary: z.string().optional(),
+          count: z.string().optional(),
+          partNumbers: z.string().optional(),
+        })
+        .optional(),
       /** FeaturedProductsSection's heading and intro. */
       featured: z
         .object({
@@ -102,6 +115,8 @@ export const textSchema = z.object({
           related: z.string().optional(),
           /** The button to the enquiry form with the product filled in. */
           enquire: z.string().optional(),
+          /** Label before the industries that use the product. */
+          industries: z.string().optional(),
           /** Spoken label of a gallery thumbnail. `{number}` is its place. */
           showImage: z.string().optional(),
         })
@@ -122,7 +137,7 @@ export const textSchema = z.object({
       title: z.string().optional(),
       intro: z.string().optional(),
       seeAll: z.string().optional(),
-      /** Link from a job's card to its story on /works. */
+      /** Link from a case study's card to its story on /works. */
       readStory: z.string().optional(),
       /** WorksSection's title on a product page. */
       productTitle: z.string().optional(),
@@ -190,29 +205,30 @@ export const textSchema = z.object({
     .optional(),
   cta: z
     .object({
-      /** CtaDistributorSection's band. */
-      distributor: z
+      /** CtaSalesDeskSection's band. */
+      salesDesk: z
         .object({
           title: z.string().optional(),
           intro: z.string().optional(),
-          /** The headline in place of `title` without distributors. */
-          titleWithoutDistributors: z.string().optional(),
-          /** The intro in place of `intro` without distributors. */
-          introWithoutDistributors: z.string().optional(),
         })
         .optional(),
-      /** CtaTwoWaysSection's two panels. */
-      twoWays: z
+      /** CtaCorrespondenceSection's two columns. */
+      correspondence: z
         .object({
           title: z.string().optional(),
-          distributorTitle: z.string().optional(),
-          distributorBody: z.string().optional(),
-          factoryTitle: z.string().optional(),
-          factoryBody: z.string().optional(),
+          writeTitle: z.string().optional(),
+          writeBody: z.string().optional(),
+          callTitle: z.string().optional(),
+          callBody: z.string().optional(),
         })
         .optional(),
     })
     .optional(),
+  industries: industriesTextSchema.optional(),
+  locations: locationsTextSchema.optional(),
+  sales: salesTextSchema.optional(),
+  timeline: sectionTextSchema.optional(),
+  equipment: sectionTextSchema.optional(),
   distributors: distributorsTextSchema.optional(),
   downloads: downloadsTextSchema.optional(),
   quality: qualityTextSchema.optional(),
@@ -257,6 +273,7 @@ export const textSchema = z.object({
       phone: z.string().optional(),
       product: z.string().optional(),
       quantity: z.string().optional(),
+      country: z.string().optional(),
       message: z.string().optional(),
       submit: z.string().optional(),
       /** Under the form. */

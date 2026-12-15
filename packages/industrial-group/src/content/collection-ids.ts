@@ -8,6 +8,8 @@ export const collectionIds = {
   productCategories: "productCategories",
   products: "products",
   customers: "customers",
+  industries: "industries",
+  locations: "locations",
   distributors: "distributors",
   works: "works",
   testimonials: "testimonials",

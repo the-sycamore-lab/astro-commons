@@ -22,12 +22,14 @@ const hasHours = hours.length > 0;
 
 {hasHours && (
   <div>
-    <h2 class="font-display text-xl">{text.contact.hoursTitle}</h2>
+    <h2 class="border-b hairline pb-2 text-sm font-semibold">
+      {text.contact.hoursTitle}
+    </h2>
     <dl class="mt-4 space-y-2">
       {hours.map((entry) => (
         <div>
-          <dt class="opacity-70">{entry.days}</dt>
-          <dd class="font-semibold">{entry.time}</dd>
+          <dt class="text-base-content/75">{entry.days}</dt>
+          <dd class="font-medium">{entry.time}</dd>
         </div>
       ))}
     </dl>

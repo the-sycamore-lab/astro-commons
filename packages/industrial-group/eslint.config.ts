@@ -22,14 +22,13 @@ export default defineConfig([
           whitelist: [
             "customer-logo",
             "enquiry-form",
-            "folio-counter",
             "logo-mask",
             "mobile-nav",
             "mode-icon-moon",
             "mode-icon-sun",
             "photo-slot",
             "product-gallery",
-            "prose-catalog",
+            "prose-report",
             "theme-toggle",
           ],
         },
@@ -40,13 +39,7 @@ export default defineConfig([
     // A locale pack is one function holding a table of wording, so it's
     // as long as the table.
     name: "industrial-group/locale-packs",
-    files: [
-      "src/content/packs/en.ts",
-      "src/content/packs/es.ts",
-      "src/content/packs/pa.ts",
-      "src/content/packs/zh-hans.ts",
-      "src/content/packs/zh-hant.ts",
-    ],
+    files: ["src/content/packs/*.ts"],
     rules: {
       "max-lines-per-function": "off",
     },

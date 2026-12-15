@@ -8,8 +8,8 @@ import type { CollectionEntry } from "astro:content";
 import type { collectionIds } from "../../content/server";
 import { getText, listRelatedProducts } from "../../content/server";
 import { SectionHeading } from "../ui";
-import CatalogCard from "./catalog-card.astro";
-import { getCatalogCards } from "./product-views";
+import DatasheetCard from "./datasheet-card.astro";
+import { getDatasheetCards } from "./product-views";
 
 interface Props {
   product: CollectionEntry<typeof collectionIds.products>;
@@ -18,7 +18,7 @@ interface Props {
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
 const { product, title = text.products.detail.related } = Astro.props;
-const products = await getCatalogCards(
+const products = await getDatasheetCards(
   await listRelatedProducts(product, locale),
   locale,
 );
@@ -29,10 +29,10 @@ const hasProducts = products.length > 0;
   <section class="section">
     <div class="wrap">
       <SectionHeading title={title} />
-      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((related) => (
           <li>
-            <CatalogCard product={related} />
+            <DatasheetCard product={related} />
           </li>
         ))}
       </ul>

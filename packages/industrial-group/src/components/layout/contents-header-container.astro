@@ -1,0 +1,44 @@
+---
+/**
+ * ContentsHeader's frame, two tiers like a report's cover and contents line:
+ * a top row with `start` on the left and `end` on the right, then `nav` from
+ * lg up as a contents line between hairlines, with `top` (a line of facts)
+ * and `controls` above it all in small type. That small row goes when `top`
+ * and `controls` render nothing. Fill it with the parts ContentsHeader uses
+ * (PhoneLine, HeaderControls, Logo, LeadButtons, MobileNav, ContentsNavLinks)
+ * to build a header that leaves some of them out.
+ */
+const top = (await Astro.slots.render("top")).trim();
+const controls = (await Astro.slots.render("controls")).trim();
+const hasBand = Boolean(top || controls);
+const hasNav = Astro.slots.has("nav");
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="relative z-30 bg-base-100">
+  {hasBand && (
+    <div class="border-b hairline text-sm">
+      <div class="wrap flex min-h-10 items-center justify-between gap-4 py-1">
+        <Fragment set:html={top} />
+        <div class="ml-auto flex items-center">
+          <Fragment set:html={controls} />
+        </div>
+      </div>
+    </div>
+  )}
+  <div class="wrap flex h-16 items-center justify-between gap-4 sm:h-24">
+    <slot name="start" />
+    {hasEnd && (
+      <div class="flex items-center gap-2">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+  {hasNav && (
+    <div class="hidden border-y border-y-base-content/20 lg:block">
+      <div class="wrap">
+        <slot name="nav" />
+      </div>
+    </div>
+  )}
+</header>

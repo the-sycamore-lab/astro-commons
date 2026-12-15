@@ -6,12 +6,16 @@ import {
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { collectionIds, getProductPath } from "../../content/server";
+import {
+  collectionIds,
+  getIndustryPath,
+  getProductPath,
+} from "../../content/server";
 
-/** A past job as WorksSection and WorksListSection show it. */
+/** A case study as WorksSection and WorksListSection show it. */
 export type WorkView = {
   entry: CollectionEntry<typeof collectionIds.works>;
-  /** The id without its locale, also the job's anchor on the works page. */
+  /** The id without its locale, also the case study's anchor on the works page. */
   slug: string;
   title: string;
   summary: string;
@@ -23,23 +27,29 @@ export type WorkView = {
   /** ISO date, for <time datetime>. */
   dateTime?: string;
   product?: { title: string; href: string };
-  /** The name of the customer the job was for. */
+  /** The name of the customer the case study was for. */
   customer?: string;
-  /** The job on the works page. */
+  /**
+   * The industry: its page when the site has an industry with that id, else
+   * the text as written.
+   */
+  industry?: { title: string; href?: string };
+  /** The case study on the works page. */
   href: string;
 };
 
 /**
- * Jobs with their product and customer looked up, ready to render. The company
- * has no service or area pages, so a job's `service` and `area` are not shown.
+ * Case studies with their product, customer and industry looked up, ready to render. The company
+ * has no service or area pages, so a case study's `service` and `area` are not shown.
  */
 export async function getWorkViews(
   works: CollectionEntry<typeof collectionIds.works>[],
   locale: string,
 ): Promise<WorkView[]> {
-  const [products, customers] = await Promise.all([
+  const [products, customers, industries] = await Promise.all([
     getLocalizedCollection(locale, collectionIds.products),
     getLocalizedCollection(locale, collectionIds.customers),
+    getLocalizedCollection(locale, collectionIds.industries),
   ]);
   return works.map((entry) => {
     const { title, summary, media, date } = entry.data;
@@ -70,7 +80,29 @@ export async function getWorkViews(
         href: getRelativeLocaleUrl(locale, getProductPath(product)),
       },
       customer: customer?.data.name,
+      industry: getIndustryLink(entry.data.industry, industries, locale),
       href: `${getRelativeLocaleUrl(locale, "/works")}#${slug}`,
     };
   });
+}
+
+/**
+ * A case study's industry: its page when an industry has that id, else the
+ * text as written; undefined without one.
+ */
+function getIndustryLink(
+  industry: string | undefined,
+  industries: CollectionEntry<typeof collectionIds.industries>[],
+  locale: string,
+): WorkView["industry"] {
+  if (!industry) return undefined;
+  const entry = industries.find(
+    (candidate) => destructureLocalizedId(candidate.id).id === industry,
+  );
+  return entry
+    ? {
+        title: entry.data.title,
+        href: getRelativeLocaleUrl(locale, getIndustryPath(entry)),
+      }
+    : { title: industry };
 }

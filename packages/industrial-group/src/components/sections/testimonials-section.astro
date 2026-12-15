@@ -40,15 +40,15 @@ const columns =
       <SectionHeading title={title} />
       <div class:list={["grid gap-6", columns]}>
         {testimonials.map((testimonial) => (
-          <figure class="flex flex-col rounded-b-box border-t-[3px] border-base-content bg-base-200 p-6 sm:p-8">
+          <figure class="flex flex-col border-t border-base-content pt-6">
             {testimonial.rating && (
               <Stars rating={testimonial.rating} class="mb-5 text-accent" />
             )}
-            <blockquote class="mb-8 text-xl leading-snug font-medium sm:text-2xl">
+            <blockquote class="mb-8 font-narrative text-xl leading-snug sm:text-2xl">
               <q>{testimonial.quote}</q>
             </blockquote>
             <figcaption class="mt-auto flex flex-wrap gap-x-3 border-t hairline pt-5 text-base-content/75">
-              <span class="font-semibold text-base-content">
+              <span class="font-medium text-base-content">
                 {testimonial.author}
               </span>
               {testimonial.byline && <span>{testimonial.byline}</span>}

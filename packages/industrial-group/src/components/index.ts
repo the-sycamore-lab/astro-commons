@@ -2,6 +2,7 @@ export * from "./cta";
 export * from "./customers";
 export * from "./forms";
 export * from "./hero";
+export * from "./industries";
 export * from "./layout";
 export * from "./products";
 export * from "./sections";

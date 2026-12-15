@@ -1,19 +1,20 @@
 ---
 /**
- * The catalogue's lead calls to action: "Find a distributor" first and the
- * quote button second; without distributors, the quote button leads alone in
- * the lead style. Each renders nothing without its page; the wrapper goes
- * with them.
+ * The group's lead calls to action: "Industries we serve" first and "Contact
+ * sales" second. Without industries, "View products" leads in their place;
+ * without products either, "Contact sales" leads alone in the lead style.
+ * Renders nothing, wrapper included, when none of them has somewhere to go.
  */
-import { hasPageContent } from "../../content/server";
-import DistributorButton from "./distributor-button.astro";
-import EnquireButton from "./enquire-button.astro";
+import { hasPageContent, hasSalesChannel } from "../../content/server";
+import BrowseButton from "./browse-button.astro";
+import ContactSalesButton from "./contact-sales-button.astro";
+import IndustriesButton from "./industries-button.astro";
 
 interface Props {
   class?: string;
   /** Classes for the button that leads. */
   leadClass?: string;
-  /** Classes for the quote button while it comes second, e.g. to hide it on small screens. */
+  /** Classes for "Contact sales" while it comes second, e.g. to hide it on small screens. */
   secondClass?: string;
 }
 const {
@@ -22,17 +23,23 @@ const {
   secondClass = "btn-outline",
 } = Astro.props;
 const locale = Astro.currentLocale!;
-const [hasDistributors, hasEnquiry] = await Promise.all([
-  hasPageContent("/distributors", locale),
-  hasPageContent("/enquiry", locale),
+const [hasIndustries, hasProducts, hasSales] = await Promise.all([
+  hasPageContent("/industries", locale),
+  hasPageContent("/products", locale),
+  hasSalesChannel(locale),
 ]);
-const hasButtons = hasDistributors || hasEnquiry;
-const enquireClass = hasDistributors ? secondClass : leadClass;
+const hasLead = hasIndustries || hasProducts;
+const salesClass = hasLead ? secondClass : leadClass;
+const hasButtons = hasLead || hasSales;
 ---
 
 {hasButtons && (
   <div class={className}>
-    <DistributorButton class={leadClass} />
-    <EnquireButton class={enquireClass} />
+    {hasIndustries ? (
+      <IndustriesButton class={leadClass} />
+    ) : (
+      <BrowseButton class={leadClass} />
+    )}
+    <ContactSalesButton class={salesClass} />
   </div>
 )}

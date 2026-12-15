@@ -1,0 +1,35 @@
+---
+/**
+ * ImprintFooter's frame, the report's back matter: `top` over a rule in the
+ * ink, `columns` in a grid under it, and `bottom` in a closing row over a
+ * hairline. Fill it with the parts ImprintFooter uses (ImprintNote,
+ * CompanyColumn, LocationsColumn, HoursColumn, PagesColumn, SocialColumn,
+ * CopyrightLine, PrivacyLink) to build a footer that leaves some of them out.
+ * The grid takes as many columns as there are parts that render.
+ */
+const top = (await Astro.slots.render("top")).trim();
+const hasTop = top !== "";
+const columns = (await Astro.slots.render("columns")).trim();
+const hasColumns = columns !== "";
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="mt-10 border-t border-base-content bg-base-200">
+  <div class="wrap pt-12 pb-10 sm:pt-16">
+    {hasTop && (
+      <div class="mb-14">
+        <Fragment set:html={top} />
+      </div>
+    )}
+    {hasColumns && (
+      <div class="grid gap-10 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col">
+        <Fragment set:html={columns} />
+      </div>
+    )}
+    {hasBottom && (
+      <div class="mt-14 flex flex-col gap-4 border-t hairline pt-5 text-sm text-base-content/75 sm:flex-row sm:items-center sm:justify-between">
+        <slot name="bottom" />
+      </div>
+    )}
+  </div>
+</footer>

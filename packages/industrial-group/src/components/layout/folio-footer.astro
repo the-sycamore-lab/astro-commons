@@ -1,0 +1,25 @@
+---
+/**
+ * Footer variant, compact as a page's folio line: the logo and every page on
+ * the left, the phone and email on the right (each when contact sets it), the
+ * copyright and privacy link under a hairline.
+ * Built from FolioFooterContainer and parts a site can recompose.
+ */
+import { CallButton, Logo } from "../ui";
+import CopyrightLine from "./copyright-line.astro";
+import EmailLink from "./email-link.astro";
+import FolioFooterContainer from "./folio-footer-container.astro";
+import FooterNavLinks from "./footer-nav-links.astro";
+import PrivacyLink from "./privacy-link.astro";
+---
+
+<FolioFooterContainer>
+  <div slot="start" class="flex flex-col gap-4">
+    <Logo />
+    <FooterNavLinks />
+  </div>
+  <CallButton slot="end" class="btn-outline btn-sm" />
+  <EmailLink slot="end" />
+  <CopyrightLine slot="bottom" />
+  <PrivacyLink slot="bottom" />
+</FolioFooterContainer>

@@ -26,6 +26,8 @@ import {
   companySchema,
   distributorSchema,
   faqSchema,
+  industrySchema,
+  locationSchema,
   testimonialSchema,
 } from "./schemas";
 import { textSchema } from "./text-schema";
@@ -55,6 +57,16 @@ export const collections = {
     loader: localizedFile("customers.yaml"),
     schema: customerSchema,
   }),
+  // One Markdown file per industry in industries/. `products` are ids of files in products/.
+  [collectionIds.industries]: defineCollection({
+    loader: localizedGlob({ base: "industries", pattern: "**/*.md" }),
+    schema: industrySchema,
+  }),
+  // Plants, offices and warehouses, as the table on /locations.
+  [collectionIds.locations]: defineCollection({
+    loader: localizedFile("locations.yaml"),
+    schema: locationSchema,
+  }),
   // Grouped by `region` on /distributors.
   [collectionIds.distributors]: defineCollection({
     loader: localizedFile("distributors.yaml"),
@@ -68,8 +80,8 @@ export const collections = {
     loader: localizedFile("faqs.yaml"),
     schema: faqSchema,
   }),
-  // One Markdown file per job in works/, the story of the job as its body.
-  // `product` is the id of a file in products/.
+  // One Markdown file per case study in works/, the story of the case study as its body.
+  // `product` is the id of a file in products/, `industry` of a file in industries/.
   [collectionIds.works]: defineCollection({
     loader: localizedGlob({ base: "works", pattern: "**/*.md" }),
     schema: workSchema,

@@ -1,7 +1,7 @@
 ---
 /**
- * Product enquiry: name, business, email, phone, the product, the quantity
- * and a message. The quantity is a choice when company.yaml lists
+ * Product enquiry: name, business, email, phone, the product, the quantity,
+ * the delivery country and a message. The quantity is a choice when company.yaml lists
  * `enquiry.quantities`, free text otherwise. The product is filled from
  * `?product=<title>` in the URL.
  * Posts to Web3Forms when the WEB3_FORMS_KEY env variable is set, which emails
@@ -125,6 +125,15 @@ const thanksUrl =
       )}
     </label>
     <label class="floating-label sm:col-span-2">
+      <span>{text.form.country}</span>
+      <input
+        class="input w-full input-lg"
+        name="country"
+        autocomplete="country-name"
+        placeholder={text.form.country}
+      />
+    </label>
+    <label class="floating-label sm:col-span-2">
       <span>{text.form.message}</span>
       <textarea
         class="textarea w-full textarea-lg"
@@ -160,7 +169,7 @@ const thanksUrl =
 )}
 
 <script>
-  // Fill the product from the query string, e.g. /enquiry?product=Kraft%20hang%20tags
+  // Fill the product from the query string, e.g. /enquiry?product=Hose%20barbs%20%26%20adapters
   const product = new URLSearchParams(location.search).get("product");
   document
     .querySelectorAll<HTMLFormElement>("form.enquiry-form")

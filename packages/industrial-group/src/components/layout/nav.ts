@@ -4,11 +4,12 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { getText, hasPageContent } from "../../content/server";
 
 /**
- * Navigation: the standard pages. A page that only lists something (products,
- * distributors, downloads, quality, case studies, customers, FAQ) is linked
- * once it has something to list. `primaryOnly` keeps the ones the header
- * shows (products, distributors, downloads, quality, about, contact); the
- * header's buttons lead to the distributors and enquiry pages.
+ * Navigation: the standard pages. A page that only lists something
+ * (industries, products, locations, distributors, downloads, quality, case
+ * studies, customers, FAQ) is linked once it has something to list.
+ * `primaryOnly` keeps the ones the header shows (industries, products,
+ * locations, downloads, about, contact); the header's button leads to the
+ * contact page and its sales offices.
  */
 export async function getNav(
   locale: string = defaultLocale,
@@ -45,10 +46,12 @@ const standardPages: {
   path: string;
   primary: boolean;
 }[] = [
+  { label: "industries", path: "/industries", primary: true },
   { label: "products", path: "/products", primary: true },
-  { label: "distributors", path: "/distributors", primary: true },
+  { label: "locations", path: "/locations", primary: true },
+  { label: "distributors", path: "/distributors", primary: false },
   { label: "downloads", path: "/downloads", primary: true },
-  { label: "quality", path: "/quality", primary: true },
+  { label: "quality", path: "/quality", primary: false },
   { label: "works", path: "/works", primary: false },
   { label: "customers", path: "/customers", primary: false },
   { label: "about", path: "/about", primary: true },

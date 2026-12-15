@@ -29,7 +29,9 @@ const hasDetails = addressLines.length > 0 || hasLines;
 
 {hasDetails && (
   <div>
-    <h2 class="font-display text-xl">{text.footer.company}</h2>
+    <h2 class="border-b hairline pb-2 text-sm font-semibold">
+      {text.footer.company}
+    </h2>
     <address class="mt-4 space-y-1 not-italic">
       {addressLines.map((line) => (
         <p>{line}</p>

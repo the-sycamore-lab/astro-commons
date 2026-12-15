@@ -1,5 +1,6 @@
 /**
- * The standard pages that exist only to list one collection, the quality
+ * The standard pages that exist only to list one collection (industries and
+ * locations among them), the quality
  * page (certificates and test methods), the downloads page (every product's
  * files and the company's own), and the enquiry page, which needs somewhere
  * to send an enquiry. With nothing to show for a
@@ -44,6 +45,24 @@ export function removeLocaleFromRoutePattern(routePattern: string): string {
   const [first, ...rest] = routePattern.split("/").filter(Boolean);
   const segments = locales.includes(first) ? rest : [first, ...rest];
   return `/${segments.join("/")}`;
+}
+
+/**
+ * Whether the contact page has someone to reach: a sales contact in
+ * company.yaml, a form destination or any contact channel. "Contact sales"
+ * buttons render only then.
+ */
+export async function hasSalesChannel(
+  locale: string = defaultLocale,
+): Promise<boolean> {
+  const {
+    data: { salesContacts },
+  } = await getLocalizedEntry(
+    locale,
+    collectionIds.company,
+    singletonEntryIds.company,
+  );
+  return salesContacts.length > 0 || (await hasEnquiryChannel(locale));
 }
 
 async function hasEnquiryChannel(locale: string): Promise<boolean> {
@@ -91,6 +110,8 @@ const pageCollections: Record<string, PageCollectionId | undefined> = {
   "/products": collectionIds.products,
   "/customers": collectionIds.customers,
   "/distributors": collectionIds.distributors,
+  "/industries": collectionIds.industries,
+  "/locations": collectionIds.locations,
   "/works": collectionIds.works,
   "/faq": collectionIds.faqs,
 };
@@ -99,5 +120,7 @@ type PageCollectionId =
   | typeof collectionIds.products
   | typeof collectionIds.customers
   | typeof collectionIds.distributors
+  | typeof collectionIds.industries
+  | typeof collectionIds.locations
   | typeof collectionIds.works
   | typeof collectionIds.faqs;

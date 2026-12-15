@@ -1,7 +1,7 @@
-export { default as CoverImage } from "./cover-image.astro";
+export { default as ExhibitImage } from "./exhibit-image.astro";
 export * from "./hero-component-props";
-export { default as HeroCoverSection } from "./hero-cover-section.astro";
-export { default as HeroCoverSectionContainer } from "./hero-cover-section-container.astro";
-export { default as HeroRangeSection } from "./hero-range-section.astro";
-export { default as HeroRangeSectionContainer } from "./hero-range-section-container.astro";
-export { default as RangeContents } from "./range-contents.astro";
+export { default as HeroExhibitSection } from "./hero-exhibit-section.astro";
+export { default as HeroExhibitSectionContainer } from "./hero-exhibit-section-container.astro";
+export { default as HeroMarketsSection } from "./hero-markets-section.astro";
+export { default as HeroMarketsSectionContainer } from "./hero-markets-section-container.astro";
+export { default as MarketsList } from "./markets-list.astro";

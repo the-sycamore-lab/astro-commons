@@ -1,0 +1,48 @@
+---
+/**
+ * The industries as a short list of the markets served: each industry's name
+ * and its number of products on a hairline row, linking to its page, under
+ * the "Markets served" heading. Renders nothing without an industry.
+ */
+import { getText } from "../../content/server";
+import { getIndustryViews } from "../industries";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const industries = (await getIndustryViews(locale)).map((industry) => ({
+  ...industry,
+  hasCount: industry.count > 0,
+}));
+const hasIndustries = industries.length > 0;
+---
+
+{hasIndustries && (
+  <nav aria-labelledby="markets-served" class={className}>
+    <h2 id="markets-served" class="field-label">
+      {text.hero.markets}
+    </h2>
+    <ul class="mt-3 ruled">
+      {industries.map((industry) => (
+        <li>
+          <a
+            href={industry.href}
+            class="group flex items-baseline justify-between gap-4 py-3"
+          >
+            <span class="text-xl font-light group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 sm:text-2xl">
+              {industry.title}
+            </span>
+            {industry.hasCount && (
+              <span class="shrink-0 text-sm text-base-content/75 tabular-nums">
+                {industry.countLabel}
+              </span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

@@ -1,8 +1,9 @@
 ---
 /**
- * The company's figures (company.yaml `stats`, a count resolved from its
- * collection) set large in the sign face, each against a plate-colored bar,
- * in one row between heavy rules. Renders nothing without figures.
+ * The company's key figures (company.yaml `stats`, a count resolved from its
+ * collection) as an annual report sets them: very large and light, each over
+ * its label in the narrative serif, between hairlines that split the row.
+ * Renders nothing without figures.
  */
 import { getText, listStats } from "../../content/server";
 
@@ -17,16 +18,18 @@ const hasStats = stats.length > 0;
 ---
 
 {hasStats && (
-  <section class="py-10 sm:py-14">
+  <section class="py-12 sm:py-16">
     <div class="wrap">
-      <h2 class="sr-only">{title}</h2>
-      <ul class="grid grid-cols-2 gap-x-6 gap-y-8 border-y-[3px] border-base-content py-8 lg:grid-cols-4">
+      <h2 class="field-label">{title}</h2>
+      <ul class="mt-4 grid border-t border-base-content sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
         {stats.map((stat) => (
-          <li class="border-l-[6px] border-neutral pl-4">
-            <p class="part-number text-5xl text-accent sm:text-6xl">
+          <li class="border-b hairline py-8 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0">
+            <p class="figure text-[clamp(3.75rem,7.5vw,6.75rem)] whitespace-nowrap">
               {stat.value}
             </p>
-            <p class="mt-2 text-sm text-base-content/80">{stat.label}</p>
+            <p class="mt-5 max-w-56 font-narrative text-base-content/80">
+              {stat.label}
+            </p>
           </li>
         ))}
       </ul>

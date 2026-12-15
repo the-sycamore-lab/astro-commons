@@ -47,8 +47,8 @@ const layoutClass = strengthsImage
                 size={28}
                 class="text-accent"
               />
-              <h3 class="text-lg font-semibold">{strength.title}</h3>
-              <p class="col-start-2 text-base-content/75 sm:col-start-auto">
+              <h3 class="text-lg font-medium">{strength.title}</h3>
+              <p class="col-start-2 font-narrative text-base-content/80 sm:col-start-auto">
                 {strength.body}
               </p>
             </li>
@@ -58,7 +58,7 @@ const layoutClass = strengthsImage
           <Photo
             src={strengthsImage.src}
             alt={strengthsImage.alt}
-            class="aspect-4/3 w-full rounded-box lg:aspect-auto lg:h-full"
+            class="aspect-4/3 w-full lg:aspect-auto lg:h-full"
           />
         )}
       </div>

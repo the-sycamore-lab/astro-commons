@@ -1,4 +1,5 @@
 import { getCompanyFacts } from "./company-facts";
+import { enGroupText } from "./en-group";
 import type { LocalePack } from "./locale-pack";
 
 /**
@@ -11,7 +12,9 @@ export async function en(locale: string): Promise<LocalePack> {
   return {
     nav: {
       links: {
+        industries: "Industries",
         products: "Products",
+        locations: "Locations",
         distributors: "Distributors",
         downloads: "Downloads",
         quality: "Quality",
@@ -33,34 +36,37 @@ export async function en(locale: string): Promise<LocalePack> {
     logoHome: `${name} home`,
     enquire: "Request a quote",
     findDistributor: "Find a distributor",
+    contactSales: "Contact sales",
     callPhone: "Call {phone}",
-    folio: "p. {number}",
     switchToDark: "Switch to dark mode",
     switchToLight: "Switch to light mode",
     photoPlaceholder: "Photo:",
     stars: "{score} out of 5 stars",
     hero: {
-      title: "The full range, by part number.",
+      title: "Made in our own plants, shipped to the industries that build.",
       intro: city
-        ? `${name} designs and makes its own product lines in ${city}. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`
-        : `${name} designs and makes its own product lines. Look up the part, download its datasheet, and buy from a distributor near you or straight from the factory.`,
-      browse: "Browse the range",
-      contents: "In this catalogue",
-      edition: "Catalogue {year}",
+        ? `${name} is run from ${city} and makes every part in plants it owns. Find what we supply to your industry, and talk to the sales office for your region.`
+        : `${name} makes every part in plants it owns. Find what we supply to your industry, and talk to the sales office for your region.`,
+      industries: "Industries we serve",
+      browse: "View products",
+      markets: "Markets served",
     },
     products: {
-      title: "The range",
+      title: "Product lines",
       intro:
-        "Every product line we make, by section. Each part has its number, its specifications and its datasheet.",
-      seeAll: "The full range",
-      count: "{count} parts",
-      countOne: "1 part",
-      index: "Catalogue sections",
-      section: "Section",
+        "Every line we make, with its part numbers, specifications and datasheets.",
+      seeAll: "All products",
+      count: "{count} products",
+      countOne: "1 product",
+      schedule: {
+        category: "Product line",
+        summary: "Summary",
+        count: "Products",
+        partNumbers: "Part numbers",
+      },
       featured: {
         title: "Most specified",
-        intro:
-          "The parts distributors keep on the shelf and engineers ask for by number.",
+        intro: "The parts our customers order most, across every line.",
       },
       detail: {
         sku: "Part No.",
@@ -69,13 +75,14 @@ export async function en(locale: string): Promise<LocalePack> {
         minimumOrder: "Minimum order",
         leadTime: "Lead time",
         downloads: "Datasheets and downloads",
-        related: "Related parts",
-        enquire: "Request a quote for this part",
+        related: "Related products",
+        industries: "Used in",
+        enquire: "Request a quote for this product",
         showImage: "Show photo {number}",
       },
     },
     customers: {
-      title: "Specified by",
+      title: "Customers include",
       intro: "",
       seeAll: "All customers",
       otherGroup: "And also",
@@ -86,21 +93,21 @@ export async function en(locale: string): Promise<LocalePack> {
         "Where our parts went to work: what the site needed, what we supplied, and how it has held up.",
       seeAll: "All case studies",
       readStory: "Read the case study",
-      productTitle: "Where this part is installed",
+      productTitle: "Where this product is at work",
       play: "Play video",
     },
     stats: {
-      title: "In numbers",
+      title: "In figures",
     },
     strengths: {
-      title: "Why buy from the maker",
+      title: "Why buyers choose us",
       intro: "",
     },
     testimonials: {
       title: "From our customers",
     },
     credentials: {
-      title: "Approvals and credentials",
+      title: "Approvals and memberships",
       reviewCount: "{count} reviews",
       platformLink: "Reviews on {platform}",
       experience: "Experience",
@@ -121,31 +128,13 @@ export async function en(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "Email",
-      whatsappMessage: `Hi ${name}, I’d like to ask about a part.`,
+      whatsappMessage: `Hi ${name}, I’d like to talk to sales about a product.`,
     },
-    cta: {
-      distributor: {
-        title: "Buy it near you.",
-        intro:
-          "Our distributors keep the range in stock. Find the one that covers your area, or ask the factory for a quote.",
-        titleWithoutDistributors: "Ask the factory.",
-        introWithoutDistributors:
-          "Send the part number and the quantity, and we’ll quote within one business day.",
-      },
-      twoWays: {
-        title: "Two ways to buy",
-        distributorTitle: "Through a distributor",
-        distributorBody:
-          "Stock parts, local delivery and the account terms you already have.",
-        factoryTitle: "From the factory",
-        factoryBody:
-          "Project quantities, special builds and anything not on the shelf, quoted by us.",
-      },
-    },
+    ...enGroupText(),
     distributors: {
       title: "Find a distributor",
       intro:
-        "Our parts are stocked by distributors across the region. Buy from the one that covers your area, or ask us for a quote.",
+        "Our parts are also stocked by distributors. Buy from the one that covers your area, or ask us for a quote.",
       seeAll: "All distributors",
       area: "Covers",
       phone: "Phone",
@@ -155,15 +144,15 @@ export async function en(locale: string): Promise<LocalePack> {
     downloads: {
       title: "Downloads",
       intro:
-        "Datasheets for every part that has one, and our catalogues and guides, as PDFs.",
-      general: "Catalogues and guides",
-      products: "Datasheets by part",
+        "Datasheets for every product that has one, and our catalogues and reports, as PDFs.",
+      general: "Catalogues and reports",
+      products: "Datasheets by product",
       seeAll: "All downloads",
     },
     quality: {
       title: "Quality",
       intro:
-        "The certificates we hold, with their numbers so you can check them, and how every part is tested before it ships.",
+        "The certificates we hold, with their numbers so you can check them, and how every batch is tested before it ships.",
       certificates: "Certificates",
       number: "No.",
       issuer: "Issued by",
@@ -179,10 +168,10 @@ export async function en(locale: string): Promise<LocalePack> {
     enquiry: {
       title: "Request a quote",
       intro:
-        "The part number and the quantity are enough to start. An engineer reads every request and replies within one business day.",
+        "The part number, the annual volume and the delivery country are enough to start. The sales office for that country replies within two business days.",
     },
     contact: {
-      addressTitle: "Factory",
+      addressTitle: "Head office",
       phoneTitle: "Phone",
       faxTitle: "Fax",
       emailTitle: "Email",
@@ -200,12 +189,13 @@ export async function en(locale: string): Promise<LocalePack> {
       company: "Company",
       email: "Email",
       phone: "Phone",
-      product: "Part number or product",
-      quantity: "Quantity",
-      message: "Tell us about the application",
+      product: "Product or part number",
+      quantity: "Annual volume",
+      country: "Delivery country",
+      message: "Tell us about the programme",
       submit: "Send request",
       reply:
-        "We reply within one business day. Your details are only used to answer you.",
+        "We reply within two business days. Your details are only used to answer you.",
       notification: {
         subject: `New quote request from the ${name} website`,
         from: `${name} website`,

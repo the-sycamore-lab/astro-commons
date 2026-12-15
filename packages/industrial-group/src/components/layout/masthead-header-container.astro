@@ -1,0 +1,27 @@
+---
+/**
+ * MastheadHeader's frame: one quiet row on the stock, `start` on the left,
+ * `nav` beside it from lg up and `end` on the right, over a hairline. Fill it
+ * with the parts MastheadHeader uses (Logo, NavLinks, CallButton,
+ * HeaderControls, ContactSalesButton, MobileNav) to build a header that
+ * leaves some of them out.
+ */
+const hasNav = Astro.slots.has("nav");
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="relative z-30 border-b hairline bg-base-100">
+  <div class="wrap flex h-16 items-center justify-between gap-4 sm:h-18 lg:gap-10">
+    <slot name="start" />
+    {hasNav && (
+      <div class="hidden flex-1 lg:flex">
+        <slot name="nav" />
+      </div>
+    )}
+    {hasEnd && (
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+</header>

@@ -8,9 +8,10 @@
  * library's styles and a theme), and the fonts registered as `--font-brand`
  * and `--font-brand-display` (the industrialGroup() integration does this).
  *
- * The structured data describes the company as a `LocalBusiness` when it
- * sets an address and hours, else as an `Organization`, unless
- * company.businessType names the type.
+ * The structured data describes the company as an `Organization` (a group
+ * with several sites is not one local business), unless
+ * company.businessType names another type, with a sales contact point per
+ * company.salesContacts entry and each of the locations as a place.
  */
 import {
   colorMode,
@@ -34,9 +35,11 @@ import { Font } from "astro:assets";
 import {
   collectionIds,
   getText,
+  listLocations,
   singletonEntryIds,
 } from "../../content/server";
 import { getPublicUrl } from "../ui";
+import { getOrganizationExtras } from "./organization-json-ld";
 
 interface Props {
   title?: string;
@@ -72,34 +75,36 @@ const imageUrl = image && new URL(getPublicUrl(image), Astro.site).href;
 const businessImageUrl =
   company.image && new URL(getPublicUrl(company.image), Astro.site).href;
 const twitterCard = imageUrl ? "summary_large_image" : "summary";
-const address = company.contact.address;
-const hasHours = (company.hours ?? []).length > 0;
-const businessType =
-  company.businessType ??
-  (address && hasHours ? "LocalBusiness" : "Organization");
+const businessType = company.businessType ?? "Organization";
+const locations = (await listLocations(locale)).map(({ data }) => data);
 const faviconHref = getPublicUrl("/favicon.svg");
 const logoUrl =
   company.logo.svg && new URL(getPublicUrl(company.logo.svg), Astro.site).href;
 const leadRating = company.ratings[0];
 
 const businessId = getBusinessId(Astro.site);
-const business = getBusinessJsonLd({
-  id: businessId,
-  type: businessType,
-  name: company.legalName ?? company.name,
-  description: company.description,
-  url: Astro.site?.toString(),
-  image: businessImageUrl,
-  logo: logoUrl,
-  telephone: company.contact.phone,
-  email: company.contact.email,
-  faxNumber: company.contact.fax,
-  founded: company.founded,
-  address,
-  geo: company.contact.geo,
-  rating: leadRating,
-  sameAs: company.social.map((profile) => profile.url),
-});
+const business = {
+  ...getBusinessJsonLd({
+    id: businessId,
+    type: businessType,
+    name: company.legalName ?? company.name,
+    description: company.description,
+    url: Astro.site?.toString(),
+    image: businessImageUrl,
+    logo: logoUrl,
+    telephone: company.contact.phone,
+    email: company.contact.email,
+    faxNumber: company.contact.fax,
+    founded: company.founded,
+    address: company.contact.address,
+    rating: leadRating,
+    sameAs: company.social.map((profile) => profile.url),
+  }),
+  ...getOrganizationExtras({
+    salesContacts: company.salesContacts,
+    locations,
+  }),
+};
 const isHome = removeLocaleFromPath(Astro.url.pathname) === "/";
 const website = isHome
   ? getWebSiteJsonLd({

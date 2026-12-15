@@ -1,0 +1,36 @@
+---
+/**
+ * CTA variant: a band that sends buyers to the sales office for their
+ * region. "Contact sales", the quote and the phone beside the headline, the
+ * first four sales regions with their contacts under it, and every other
+ * channel last. The default. Each goes when its data is unset; without any,
+ * nothing is left.
+ * Built from CtaSalesDeskSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import {
+  CallButton,
+  ContactLinks,
+  ContactSalesButton,
+  EnquireButton,
+} from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+import CtaSalesDeskSectionContainer from "./cta-sales-desk-section-container.astro";
+import SalesOfficesList from "./sales-offices-list.astro";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+---
+
+<CtaSalesDeskSectionContainer {...Astro.props}>
+  <ContactSalesButton slot="actions" class="btn-lg btn-band" />
+  <EnquireButton slot="actions" class="btn-outline btn-band-outline btn-lg" />
+  <CallButton slot="actions" class="btn-outline btn-band-outline btn-lg" />
+  <SalesOfficesList slot="offices" regions={4} />
+  <ContactLinks
+    slot="bottom"
+    title={text.contactLinks.title}
+    buttonClass="btn-outline btn-band-outline"
+    exclude={["call"]}
+  />
+</CtaSalesDeskSectionContainer>

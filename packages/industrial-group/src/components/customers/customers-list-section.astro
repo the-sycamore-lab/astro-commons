@@ -1,6 +1,6 @@
 ---
 /**
- * Every customer, for the customers page, as ruled directories of logos grouped by
+ * Every customer, for the customers page, as matrices of logos grouped by
  * `group` in the order the groups first appear. Customers with no group come
  * last, under their own heading only when others have one. Renders nothing
  * without customers.
@@ -27,7 +27,12 @@ const groups = [
     title: hasGroups ? text.customers.otherGroup : undefined,
     customers: ungrouped,
   },
-].filter((group) => group.customers.length > 0);
+]
+  .filter((group) => group.customers.length > 0)
+  .map((group) => ({
+    ...group,
+    count: group.customers.length.toLocaleString(locale),
+  }));
 const hasCustomers = customers.length > 0;
 ---
 
@@ -36,11 +41,12 @@ const hasCustomers = customers.length > 0;
     {groups.map((group) => (
       <div>
         {group.title && (
-          <h2 class="mb-5 border-t-[3px] border-base-content pt-3 font-display text-2xl sm:text-3xl">
-            {group.title}
+          <h2 class="mb-5 flex items-baseline justify-between gap-4 border-t border-base-content pt-4 font-display text-3xl sm:text-4xl">
+            <span>{group.title}</span>
+            <span class="figure text-4xl sm:text-5xl">{group.count}</span>
           </h2>
         )}
-        <ul class="grid grid-cols-2 ruled-grid rounded-box border hairline bg-base-200 sm:grid-cols-3 lg:grid-cols-4">
+        <ul class="grid grid-cols-2 ruled-grid border-y hairline sm:grid-cols-3 lg:grid-cols-6">
           {group.customers.map((customer) => (
             <li>
               <CustomerTile customer={customer} class="h-full min-h-32" />

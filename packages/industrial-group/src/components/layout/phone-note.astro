@@ -1,6 +1,6 @@
 ---
 /**
- * The phone label over the number set large in the sign face, linked to call
+ * The phone label over the number set as a large figure, linked to call
  * it. Renders nothing without contact.phone.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -34,7 +34,10 @@ const text = await getText(locale);
     <span class="block field-label">{text.contact.phoneTitle}</span>
     <a
       href={phoneHref}
-      class:list={["mt-1 inline-block part-number hover:underline", className]}
+      class:list={[
+        "mt-1 inline-block figure hover:underline hover:decoration-1",
+        className,
+      ]}
     >
       {phone}
     </a>

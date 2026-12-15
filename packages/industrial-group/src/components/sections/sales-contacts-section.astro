@@ -1,0 +1,27 @@
+---
+/**
+ * The sales offices by region (company.yaml `salesContacts`), for the top of
+ * the contact page: the section heading over every region's column with its
+ * contacts' names, phones and emails. Renders nothing without a sales
+ * contact, so the contact page falls back to the company's own channels.
+ */
+import { getText, listSalesRegions } from "../../content/server";
+import { SalesOfficesList } from "../cta";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.sales.title, intro = text.sales.intro } = Astro.props;
+const hasRegions = (await listSalesRegions(locale)).length > 0;
+---
+
+{hasRegions && (
+  <section class="wrap pb-16">
+    <SectionHeading title={title} intro={intro} />
+    <SalesOfficesList />
+  </section>
+)}

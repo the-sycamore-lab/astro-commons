@@ -1,14 +1,14 @@
 ---
 /**
- * The products marked `featured`, as catalogue cards, with a link to every product.
+ * The products marked `featured`, as datasheet cards, with a link to every product.
  * Renders nothing without a featured product.
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import { getText, listProducts } from "../../content/server";
 import { Icon, SectionHeading } from "../ui";
-import CatalogCard from "./catalog-card.astro";
-import { getCatalogCards } from "./product-views";
+import DatasheetCard from "./datasheet-card.astro";
+import { getDatasheetCards } from "./product-views";
 
 interface Props {
   title?: string;
@@ -22,7 +22,7 @@ const {
   intro = text.products.featured.intro,
   limit,
 } = Astro.props;
-const products = await getCatalogCards(
+const products = await getDatasheetCards(
   await listProducts({ featuredOnly: true, limit }, locale),
   locale,
 );
@@ -34,10 +34,10 @@ const productsHref = getRelativeLocaleUrl(locale, "/products");
   <section class="section">
     <div class="wrap">
       <SectionHeading title={title} intro={intro} />
-      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((product) => (
           <li>
-            <CatalogCard product={product} />
+            <DatasheetCard product={product} />
           </li>
         ))}
       </ul>

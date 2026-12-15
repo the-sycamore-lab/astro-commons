@@ -1,8 +1,8 @@
 ---
 /**
  * Where to buy: the distributors grouped by region under a section heading,
- * `limit` keeping the first ones, with a link to /distributors when
- * `seeAll`. Renders nothing without distributors.
+ * `regions` keeping the first regions (each whole), with a link to
+ * /distributors when `seeAll`. Renders nothing without distributors.
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
@@ -13,8 +13,8 @@ import DistributorRegions from "./distributor-regions.astro";
 interface Props {
   title?: string;
   intro?: string;
-  /** Show the first distributors only, across regions. */
-  limit?: number;
+  /** Show the first regions only, each with all its distributors. */
+  regions?: number;
   /** Show a link to /distributors under them. */
   seeAll?: boolean;
 }
@@ -23,19 +23,19 @@ const text = await getText(locale);
 const {
   title = text.distributors.title,
   intro = text.distributors.intro,
-  limit,
+  regions: regionLimit,
   seeAll = false,
 } = Astro.props;
-const hasDistributors =
-  (await listDistributorRegions({ limit }, locale)).length > 0;
+const regions = await listDistributorRegions({ regions: regionLimit }, locale);
+const hasRegions = regions.length > 0;
 const distributorsHref = getRelativeLocaleUrl(locale, "/distributors");
 ---
 
-{hasDistributors && (
+{hasRegions && (
   <section class="section">
     <div class="wrap">
       <SectionHeading title={title} intro={intro} />
-      <DistributorRegions limit={limit} />
+      <DistributorRegions regions={regions} />
       {seeAll && (
         <p class="mt-10">
           <a href={distributorsHref} class="btn btn-outline">

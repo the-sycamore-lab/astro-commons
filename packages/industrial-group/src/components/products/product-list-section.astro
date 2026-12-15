@@ -1,6 +1,6 @@
 ---
 /**
- * Every product of one category, as catalogue cards, for the category's page,
+ * Every product of one category, as datasheet cards, for the category's page,
  * with the thumb index of every category down the page edge (a row of tabs
  * above the cards on a phone) and ItemList structured data. Renders nothing
  * when the category holds no product.
@@ -8,9 +8,8 @@
 import { getItemListJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
 
 import { listProducts } from "../../content/server";
-import CatalogCard from "./catalog-card.astro";
-import CategoryIndex from "./category-index.astro";
-import { getCatalogCards } from "./product-views";
+import DatasheetCard from "./datasheet-card.astro";
+import { getDatasheetCards } from "./product-views";
 
 interface Props {
   /** The category's id, without locale. */
@@ -18,7 +17,7 @@ interface Props {
 }
 const { category } = Astro.props;
 const locale = Astro.currentLocale!;
-const products = await getCatalogCards(
+const products = await getDatasheetCards(
   await listProducts({ category }, locale),
   locale,
 );
@@ -34,19 +33,13 @@ const itemList = getItemListJsonLd(
 
 {hasProducts && (
   <section class="wrap pb-20">
-    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_3rem] lg:gap-6">
-      <CategoryIndex
-        current={category}
-        class="lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:-mr-10 lg:self-start"
-      />
-      <ul class="grid gap-6 sm:grid-cols-2 lg:col-start-1 lg:row-start-1 xl:grid-cols-3">
-        {products.map((product) => (
-          <li>
-            <CatalogCard product={product} as="h2" />
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {products.map((product) => (
+        <li>
+          <DatasheetCard product={product} as="h2" />
+        </li>
+      ))}
+    </ul>
     <JsonLd data={itemList} />
   </section>
 )}
