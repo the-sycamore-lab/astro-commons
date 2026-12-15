@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-works.
+
+tagline: Custom labels, stickers and hang tags, Paterson NJ
+description: Marlow Label Co. prints custom labels, stickers, hang tags and packaging sleeves on its own presses in Paterson, New Jersey. Runs from 500 pieces, proofs before every job, and a person on the phone who runs the floor.
+
+heroImage:
+  alt: A six-color flexo press running kraft roll labels on the Marlow floor
+
+hours:
+  - days: Mon–Fri
+    time: 7am – 5pm
+  - days: Sat
+    time: 8am – noon, pickups only
+
+credentials:
+  insured: Insured, $2M product liability
+
+affiliations:
+  - Label Printers Guild of New Jersey
+  - Paterson Makers Association
+
+exportMarkets:
+  - Canada
+  - Mexico
+  - United Kingdom
+
+guarantees:
+  - title: A proof before the press
+    body: Nothing runs until you have approved a digital or printed proof.
+  - title: Reprinted if we got it wrong
+    body: A misprint, a wrong die or a missed date is ours to fix, at no charge.
+  - title: The date you were given
+    body: The ship date on your order confirmation is the date it leaves the floor.
+
+strengths:
+  - title: Our own floor
+    body: Six machines, from press to finishing line, under one roof in Paterson. Nothing is sent out.
+    icon: factory
+  - title: Short runs welcome
+    body: Start at 500 labels. Reorders keep your plates and settings, so the second run is cheaper.
+    icon: layers
+  - title: Proofs you can hold
+    body: Ask for a printed proof on the real stock before you commit to the run.
+    icon: ruler
+  - title: Shipped the same day it's done
+    body: Packed on the floor and handed to the carrier that afternoon, across the US and abroad.
+    icon: truck
+
+strengthsImage:
+  alt: Rolls of finished labels stacked on the packing bench
+
+equipment:
+  - name: Six-color flexo press
+    detail: Roll labels and stickers up to 330 mm wide, water-based and UV inks.
+    image:
+      alt: The flexo press with its six print stations open
+  - name: Digital label press
+    detail: Short runs and variable data, each label different if it needs to be.
+    image:
+      alt: The digital press printing a run of numbered labels
+  - name: Letterpress
+    detail: Cotton board tags and fine stationery, with a deep impression you can feel.
+  - name: Hot-foil and embossing line
+    detail: Gold, silver and colored foils, blind and registered embossing.
+  - name: Rotary die-cutter
+    detail: Any shape, kiss-cut on the roll or cut through to single stickers.
+  - name: Flatbed cutter
+    detail: Tags, sleeves and sheets cut and creased to your die.
+
+process:
+  - title: Enquiry
+    body: Send the product, the quantity and your artwork, or ask us what would work.
+  - title: Artwork check
+    body: We check bleed, colors and the die line, and send a quote with a ship date.
+  - title: Proof
+    body: A digital proof by email, or a printed one on the real stock.
+  - title: Production
+    body: Printed, finished and inspected on our floor in Paterson.
+  - title: Shipping
+    body: Packed and handed to the carrier the day the run is done.
+
+samples:
+  title: Ask for our sample pack
+  body: Stocks, finishes, foils and a few of our favorite jobs in one envelope, free to any business in the US.
+
+enquiry:
+  quantities:
+    - 500 – 1,000
+    - 1,000 – 5,000
+    - 5,000 – 25,000
+    - Over 25,000
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: "6", label: Machines on our floor }
+  - { count: customers, suffix: +, label: Brands we print for }
+  - { value: "500", label: Labels is the smallest run }
+  - { value: 48 h, label: Rush turnaround }

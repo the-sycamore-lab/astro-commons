@@ -1,0 +1,38 @@
+---
+/**
+ * ColumnsFooter's frame on an ink band with a perforated top edge: `top`
+ * above, `columns` in a grid under a rule, and `bottom` in a closing row.
+ * The rule goes with `top` when it renders nothing. Fill it with the parts
+ * ColumnsFooter uses (CompanyNote, CompanyColumn, HoursColumn, PagesColumn,
+ * SocialColumn, CopyrightLine, PrivacyLink) to build a footer that leaves
+ * some of them out.
+ */
+const top = (await Astro.slots.render("top")).trim();
+const hasTop = top !== "";
+const hasColumns = Astro.slots.has("columns");
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="mt-8 bg-neutral text-neutral-content">
+  <div
+    class="perforation translate-y-3 [--hole:var(--color-base-100)]"
+    aria-hidden="true"
+  ></div>
+  <div class="wrap pt-14 pb-10 sm:pt-20">
+    {hasTop && (
+      <div class="mb-12 border-b border-neutral-content/20 pb-12">
+        <Fragment set:html={top} />
+      </div>
+    )}
+    {hasColumns && (
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <slot name="columns" />
+      </div>
+    )}
+    {hasBottom && (
+      <div class="mt-16 flex flex-col gap-4 border-t border-neutral-content/20 pt-6 text-sm text-neutral-content/65 sm:flex-row sm:items-center sm:justify-between">
+        <slot name="bottom" />
+      </div>
+    )}
+  </div>
+</footer>

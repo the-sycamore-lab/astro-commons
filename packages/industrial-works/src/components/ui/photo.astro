@@ -1,0 +1,91 @@
+---
+/**
+ * A photo. Pass `src` once the client supplies the image; until then a
+ * placeholder framed by printer's crop marks says which shot belongs here.
+ */
+import { getText } from "../../content/server";
+import { getPublicUrl } from "./public-url";
+
+interface Props {
+  src?: string;
+  alt: string;
+  class?: string;
+  /** Describes the shot for the placeholder, e.g. "Label printing press" */
+  brief?: string;
+  /** For the one photo at the top of a page: loads at once, ahead of the others. */
+  priority?: boolean;
+}
+const {
+  src,
+  alt,
+  class: className = "",
+  brief,
+  priority = false,
+} = Astro.props;
+const text = await getText(Astro.currentLocale);
+const imageSrc = getPublicUrl(src);
+const shot = brief ?? alt;
+const loading = priority ? "eager" : "lazy";
+const decoding = priority ? "sync" : "async";
+const fetchPriority = priority ? "high" : undefined;
+---
+
+{imageSrc ? (
+  <img
+    src={imageSrc}
+    alt={alt}
+    class:list={["object-cover", className]}
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchPriority}
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={[
+      "photo-slot relative flex flex-col justify-end overflow-hidden bg-base-300 p-5 text-left text-base-content/85",
+      className,
+    ]}
+  >
+    <span class="flex flex-col gap-1" aria-hidden="true">
+      <span class="label-mono">{text.photoPlaceholder}</span>
+      <span class="max-w-sm text-sm leading-snug">{shot}</span>
+    </span>
+  </div>
+)}
+
+<style>
+  /* Crop marks in the four corners, as on a printer's proof. */
+  .photo-slot {
+    --mark: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+    background-image:
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark));
+    background-repeat: no-repeat;
+    background-size:
+      1rem 1px,
+      1px 1rem,
+      1rem 1px,
+      1px 1rem,
+      1rem 1px,
+      1px 1rem,
+      1rem 1px,
+      1px 1rem;
+    background-position:
+      0.5rem 0.75rem,
+      0.75rem 0.5rem,
+      calc(100% - 0.5rem) 0.75rem,
+      calc(100% - 0.75rem) 0.5rem,
+      0.5rem calc(100% - 0.75rem),
+      0.75rem calc(100% - 0.5rem),
+      calc(100% - 0.5rem) calc(100% - 0.75rem),
+      calc(100% - 0.75rem) calc(100% - 0.5rem);
+  }
+</style>
