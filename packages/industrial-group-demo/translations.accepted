@@ -1,0 +1,103 @@
+SHAPE src/content/es/company.yaml salesContacts[0].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[0].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[0].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[0].phoneHref  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[0].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[1].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[1].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[1].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[1].phoneHref  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[1].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[2].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[2].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[2].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[2].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[3].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[3].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[3].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[3].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[4].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/es/company.yaml salesContacts[4].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+VALUE src/content/es/company.yaml equipment[0].site  # a place name written the same in Spanish
+VALUE src/content/es/company.yaml equipment[1].site  # a place name written the same in Spanish
+VALUE src/content/es/company.yaml equipment[2].site  # a place name written the same in Spanish
+VALUE src/content/es/company.yaml equipment[3].site  # a place name written the same in Spanish
+VALUE src/content/es/locations.yaml [0].name  # a place name written the same in Spanish
+VALUE src/content/es/locations.yaml [0].geo  # coordinates are the same in every locale
+VALUE src/content/es/locations.yaml [1].geo  # coordinates are the same in every locale
+VALUE src/content/es/locations.yaml [2].geo  # coordinates are the same in every locale
+VALUE src/content/es/products/lockbolt.md specs[1].label  # "Collar" and "Material" are the Spanish words too
+VALUE src/content/es/products/rail-clip.md specs[1].label  # "Collar" and "Material" are the Spanish words too
+VALUE src/content/es/products/wedge-anchor.md specs[2].label  # "Collar" and "Material" are the Spanish words too
+SHAPE src/content/pa/company.yaml salesContacts[0].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[0].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[0].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[0].phoneHref  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[0].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[1].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[1].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[1].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[1].phoneHref  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[1].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[2].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[2].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[2].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[2].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[3].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[3].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[3].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[3].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[4].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml salesContacts[4].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/pa/company.yaml contact.address.city  # local-script city override by design
+VALUE src/content/pa/locations.yaml [0].geo  # coordinates are the same in every locale
+VALUE src/content/pa/locations.yaml [1].geo  # coordinates are the same in every locale
+VALUE src/content/pa/locations.yaml [2].geo  # coordinates are the same in every locale
+SHAPE src/content/zh-hans/company.yaml salesContacts[0].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[0].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[0].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[0].phoneHref  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[0].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[1].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[1].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[1].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[1].phoneHref  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[1].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[2].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[2].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[2].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[2].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[3].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[3].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[3].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[3].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[4].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml salesContacts[4].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hans/company.yaml contact.address.city  # local-script city override by design
+VALUE src/content/zh-hans/locations.yaml [0].geo  # coordinates are the same in every locale
+VALUE src/content/zh-hans/locations.yaml [1].geo  # coordinates are the same in every locale
+VALUE src/content/zh-hans/locations.yaml [2].geo  # coordinates are the same in every locale
+SHAPE src/content/zh-hant/company.yaml salesContacts[0].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[0].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[0].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[0].phoneHref  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[0].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[1].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[1].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[1].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[1].phoneHref  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[1].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[2].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[2].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[2].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[2].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[3].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[3].name  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[3].phone  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[3].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[4].region  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml salesContacts[4].email  # the shared list is replaced whole by a locale, so each locale repeats it with translated regions and roles and the same phones and emails
+SHAPE src/content/zh-hant/company.yaml contact.address.city  # local-script city override by design
+VALUE src/content/zh-hant/locations.yaml [0].geo  # coordinates are the same in every locale
+VALUE src/content/zh-hant/locations.yaml [1].geo  # coordinates are the same in every locale
+VALUE src/content/zh-hant/locations.yaml [2].geo  # coordinates are the same in every locale
