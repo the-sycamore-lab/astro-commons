@@ -48,7 +48,7 @@ export async function es(locale: string): Promise<LocalePack> {
       intro: city
         ? `${name} opera desde ${city} y fabrica cada pieza en plantas propias. Encuentra lo que suministramos a tu industria y habla con la oficina de ventas de tu región.`
         : `${name} fabrica cada pieza en plantas propias. Encuentra lo que suministramos a tu industria y habla con la oficina de ventas de tu región.`,
-      industries: "Industrias a las que atendemos",
+      industries: "Industrias que atendemos",
       browse: "Ver productos",
       markets: "Mercados que atendemos",
     },
@@ -117,7 +117,7 @@ export async function es(locale: string): Promise<LocalePack> {
       certifications: "Certificaciones",
       affiliations: "Miembro de",
       insurance: "Seguro",
-      bonded: "Afianzada",
+      bonded: "Con fianza",
       license: "Licencia",
       exportMarkets: "Enviamos a",
       guarantees: "Nuestras promesas",

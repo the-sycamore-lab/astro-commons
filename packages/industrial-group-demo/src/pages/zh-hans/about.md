@@ -3,7 +3,7 @@ layout: ../../layouts/about-layout.astro
 title: 关于我们
 heading: 自 1961 年起制造紧固件
 intro: 从夏洛特的一座家族仓库，发展为两座工厂、四个销售办事处，客户遍及 38 个国家。
-description: Meridian Fastening Systems 自 1961 年起，在墨西哥蒙特雷和中国台湾台中的自有工厂生产螺栓、螺母、锚栓和轨道紧固件。
+description: Meridian Fastening Systems 自 1961 年起，在墨西哥蒙特雷和台湾台中的自有工厂生产螺栓、螺母、锚栓和轨道紧固件。
 ---
 
 Meridian 于 1961 年创立，起初是卡罗来纳纺织厂旁的螺栓和螺母仓库。纺织厂陆续关闭后，公司转向钢结构安装商，接着服务进驻美国南部的车辆制造商，并开始自行制造零件。

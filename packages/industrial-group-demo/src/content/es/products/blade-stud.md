@@ -10,7 +10,7 @@ specs:
     value: M30 a M42
   - label: Clase
     value: 10.9, con clasificación a fatiga
-minimumOrder: Una turbina
+minimumOrder: Un aerogenerador
 leadTime: 10 semanas
 order: 3
 ---

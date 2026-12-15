@@ -10,7 +10,7 @@ highlights:
   - 螺母已润滑，预拉力一致
 specs:
   - label: 标准
-    value: ASTM F3125 Grade F1852
+    value: ASTM F3125 等级 F1852
   - label: 直径
     value: 5/8 英寸至 1-1/8 英寸
   - label: 尾部梅花头

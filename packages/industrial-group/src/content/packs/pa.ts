@@ -127,7 +127,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       messenger: "Messenger",
       instagram: "Instagram",
       email: "ਈਮੇਲ",
-      whatsappMessage: `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}, ਮੈਂ ਇੱਕ ਉਤਪਾਦ ਬਾਰੇ ਵਿਕਰੀ ਨਾਲ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ।`,
+      whatsappMessage: `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}, ਮੈਨੂੰ ਇੱਕ ਉਤਪਾਦ ਬਾਰੇ ਵਿਕਰੀ ਨਾਲ ਗੱਲ ਕਰਨੀ ਹੈ।`,
     },
     ...paGroupText(),
     distributors: {

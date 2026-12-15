@@ -5,7 +5,7 @@
 # @sycamore-lab/astro-industrial-group.
 
 tagline: 为各建设行业供应紧固件，自 1961 年起
-description: Meridian Fastening Systems 在墨西哥蒙特雷和中国台湾台中的自有工厂生产螺栓、螺母、锚栓和轨道紧固件，并从北卡罗来纳州夏洛特销售给 38 个国家的车辆制造商、建筑商、铁路公司和风电场。
+description: Meridian Fastening Systems 在墨西哥蒙特雷和台湾台中的自有工厂生产螺栓、螺母、锚栓和轨道紧固件，并从北卡罗来纳州夏洛特销售给 38 个国家的车辆制造商、建筑商、铁路公司和风电场。
 
 heroImage:
   alt: 冷镦成形的法兰螺栓从蒙特雷工厂的冷镦线下线
@@ -17,7 +17,7 @@ hours:
     time: 按各地区办公时间
 
 credentials:
-  insured: 已投保产品责任险和产品召回险，5,000 万美元
+  insured: 已投保产品责任险和产品召回险，5000 万美元
 
 affiliations:
   - Industrial Fasteners Institute
@@ -28,7 +28,7 @@ exportMarkets:
   - 美国和加拿大
   - 墨西哥和巴西
   - 欧盟
-  - 中国台湾、日本和韩国
+  - 台湾、日本和韩国
 
 guarantees:
   - title: 可追溯到钢卷
@@ -134,7 +134,7 @@ salesContacts:
     email: na.sales@example-meridianfastening.com
   - region: 北美
     name: 铁路与轨道交通窗口
-    phone: +1 704 555 0130 ext. 2
+    phone: +1 704 555 0130 分机 2
     phoneHref: tel:+17045550130,2
     email: rail@example-meridianfastening.com
   - region: 墨西哥和拉丁美洲

@@ -7,7 +7,7 @@ images:
   - alt: 檢驗台上的基礎錨栓
 specs:
   - label: 等級
-    value: ASTM A615 Grade 75、10.9
+    value: ASTM A615 等級 75、10.9
   - label: 長度
     value: 最長 4.2 m
 minimumOrder: 一座基礎

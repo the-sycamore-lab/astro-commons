@@ -17,7 +17,7 @@ hours:
     time: 依各地區辦公時間
 
 credentials:
-  insured: 已投保產品責任險與產品召回險，5,000 萬美元
+  insured: 已投保產品責任險與產品召回險，5000 萬美元
 
 affiliations:
   - Industrial Fasteners Institute
@@ -134,7 +134,7 @@ salesContacts:
     email: na.sales@example-meridianfastening.com
   - region: 北美
     name: 鐵路與軌道運輸窗口
-    phone: +1 704 555 0130 ext. 2
+    phone: +1 704 555 0130 分機 2
     phoneHref: tel:+17045550130,2
     email: rail@example-meridianfastening.com
   - region: 墨西哥與拉丁美洲

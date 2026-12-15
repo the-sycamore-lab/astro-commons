@@ -3,7 +3,7 @@
 # Customers' quotes. Every entry needs a unique `id`. Field docs:
 # src/content/schemas.ts in @sycamore-lab/astro-industrial-group.
 - id: halden
-  quote: Meridian 九年來一直為我們兩座廠房供應法蘭螺栓，由他們的兩座廠房輪流出貨。颶風封閉一座港口時，另一座廠房照常出貨，我們的產線從未停過。
+  quote: Meridian 九年來一直為我們兩座廠房供應法蘭螺栓，由他們的兩座廠房供貨。颶風封閉一座港口時，另一座廠房照常出貨，我們的產線從未停過。
   author: Teresa Lindqvist
   role: 扣件採購經理
   company: Halden Motors

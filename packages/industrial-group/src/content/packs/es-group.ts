@@ -24,7 +24,7 @@ export function esGroupText(): GroupPack {
       },
     },
     industries: {
-      title: "Industrias a las que atendemos",
+      title: "Industrias que atendemos",
       intro:
         "Los mercados a los que van nuestras piezas y lo que fabricamos para cada uno.",
       seeAll: "Todas las industrias",

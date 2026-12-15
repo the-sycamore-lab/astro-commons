@@ -10,7 +10,7 @@ highlights:
   - 螺帽已潤滑，預拉力一致
 specs:
   - label: 標準
-    value: ASTM F3125 Grade F1852
+    value: ASTM F3125 等級 F1852
   - label: 直徑
     value: 5/8 吋至 1-1/8 吋
   - label: 尾部梅花頭

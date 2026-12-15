@@ -10,7 +10,7 @@ specs:
     value: M24 a M36
   - label: Clase
     value: "10.9"
-minimumOrder: Una turbina
+minimumOrder: Un aerogenerador
 leadTime: 10 semanas
 order: 4
 ---

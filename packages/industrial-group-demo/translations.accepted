@@ -101,3 +101,4 @@ SHAPE src/content/zh-hant/company.yaml contact.address.city  # local-script city
 VALUE src/content/zh-hant/locations.yaml [0].geo  # coordinates are the same in every locale
 VALUE src/content/zh-hant/locations.yaml [1].geo  # coordinates are the same in every locale
 VALUE src/content/zh-hant/locations.yaml [2].geo  # coordinates are the same in every locale
+VALUE src/content/es/distributors.yaml [0].phone  # "ext." is the Spanish abbreviation too

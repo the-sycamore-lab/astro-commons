@@ -7,7 +7,7 @@ images:
   - alt: 检验台上的基础地脚螺栓
 specs:
   - label: 等级
-    value: ASTM A615 Grade 75、10.9
+    value: ASTM A615 等级 75、10.9
   - label: 长度
     value: 最长 4.2 m
 minimumOrder: 一座基础

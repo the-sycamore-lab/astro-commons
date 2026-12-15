@@ -37,7 +37,7 @@
     street: No. 18, Jingke Road, Nantun District
     city: Taichung
     postalCode: "408"
-    country: 中国台湾
+    country: 台湾
   headcount: 860
   certificates: [ISO 9001, ISO/TS 22163, ISO 14001]
   geo: { latitude: 24.1846, longitude: 120.6127 }

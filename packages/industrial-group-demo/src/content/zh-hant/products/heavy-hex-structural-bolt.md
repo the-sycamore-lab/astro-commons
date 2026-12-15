@@ -10,7 +10,7 @@ highlights:
   - 每批次進行旋轉能力試驗
 specs:
   - label: 標準
-    value: ASTM F3125 Grade A325
+    value: ASTM F3125 等級 A325
   - label: 直徑
     value: 1/2 吋至 1-1/2 吋
   - label: 表面處理

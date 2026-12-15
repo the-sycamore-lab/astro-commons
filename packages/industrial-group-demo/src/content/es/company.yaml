@@ -128,7 +128,7 @@ stats:
   - { count: industries, label: Industrias para las que fabricamos piezas }
 salesContacts:
   - region: Norteamérica
-    name: Dana Whitfield, directora de ventas
+    name: Dana Whitfield, Dirección de ventas
     phone: +1 704 555 0144
     phoneHref: tel:+17045550144
     email: na.sales@example-meridianfastening.com

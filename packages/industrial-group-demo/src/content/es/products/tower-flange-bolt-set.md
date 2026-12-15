@@ -15,7 +15,7 @@ specs:
     value: M36 a M72
   - label: Recubrimiento
     value: Laminillas de zinc o galvanizado por inmersión en caliente
-minimumOrder: Una turbina
+minimumOrder: Un aerogenerador
 leadTime: 10 – 12 semanas
 downloads:
   - label: Ficha técnica del juego de pernos para brida de torre (PDF)

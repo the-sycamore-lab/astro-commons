@@ -88,7 +88,7 @@ certificates:
     validUntil: 2028-02-28
   - name: ISO 14001:2015
     number: EMS-2014-30418
-  - name: ISO/TS 22163 (rail)
+  - name: ISO/TS 22163
 
 social:
   - label: LinkedIn

@@ -7,7 +7,7 @@ images:
   - alt: 檢驗台上的楔型錨栓
 specs:
   - label: 認證
-    value: ICC-ES、ETA option 1
+    value: ICC-ES、ETA 選項 1
   - label: 直徑
     value: 3/8 吋至 1 吋
   - label: 材質

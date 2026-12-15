@@ -10,7 +10,7 @@ highlights:
   - 每批次进行旋转能力试验
 specs:
   - label: 标准
-    value: ASTM F3125 Grade A325
+    value: ASTM F3125 等级 A325
   - label: 直径
     value: 1/2 英寸至 1-1/2 英寸
   - label: 表面处理
