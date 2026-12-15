@@ -119,7 +119,7 @@ guarantees:
   - title: A proof before the press
     body: Nothing runs until you approve a proof.
 stats:
-  - { value: "6", label: Presses on our floor }
+  - { value: "6", label: Machines on our floor }
   - { count: customers, suffix: +, label: Brands we print for } # products | customers | works
 strengths:
   - { title: Our own floor, body: Nothing is sent out., icon: factory }

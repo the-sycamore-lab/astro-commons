@@ -38,7 +38,7 @@ guarantees:
 
 strengths:
   - title: Our own floor
-    body: Six presses and the finishing line under one roof in Paterson. Nothing is sent out.
+    body: Six machines, from press to finishing line, under one roof in Paterson. Nothing is sent out.
     icon: factory
   - title: Short runs welcome
     body: Start at 500 labels. Reorders keep your plates and settings, so the second run is cheaper.
@@ -62,10 +62,14 @@ equipment:
     detail: Short runs and variable data, each label different if it needs to be.
     image:
       alt: The digital press printing a run of numbered labels
+  - name: Letterpress
+    detail: Cotton board tags and fine stationery, with a deep impression you can feel.
   - name: Hot-foil and embossing line
     detail: Gold, silver and colored foils, blind and registered embossing.
   - name: Rotary die-cutter
     detail: Any shape, kiss-cut on the roll or cut through to single stickers.
+  - name: Flatbed cutter
+    detail: Tags, sleeves and sheets cut and creased to your die.
 
 process:
   - title: Enquiry
