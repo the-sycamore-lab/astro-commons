@@ -1,21 +1,23 @@
 # @sycamore-lab/astro-industrial-works
 
-[Astro](https://astro.build) sections, layouts and content schemas for the site of a small manufacturer with its own floor: a label printer, a sign shop, a machine shop, a workshop that makes products to order. The look is a job ticket (route-card labels in a mono face, numbered sheets, rubber-stamped facts, perforated edges), and every page leads to a call or an enquiry with a product and a quantity, never a price or a cart. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
+[Astro](https://astro.build) sections, layouts and content schemas for the site of a mid-size contract manufacturer, a shop that makes parts to its customers' drawings: CNC machining, sheet metal, fabrication, assembly. The look is an engineering drawing (a title block for the header and footer, sheet frames with zone letters, dimension lines and leader notes on photos, detail balloons and centre lines, technical lettering), and every page leads to a request for quote with the drawing, the material and the quantity, never a price or a cart. Styled with [Tailwind CSS](https://tailwindcss.com) and [daisyUI](https://daisyui.com).
 
 A site built with it is a small project that fills in the company's details in YAML and Markdown, and keeps short page and layout files that stack the library's sections.
 
 ## What it covers
 
-- **Past works.** A portfolio of jobs, one Markdown file each in `works/`, each optionally linked to the product it made and the customer it was for: photos (before/after pairs included), self-hosted videos and embedded ones (YouTube, Vimeo) that load nothing until played, and written job cards for jobs with no media. `WorksSection` shows them as cards on the home page and, filtered by `product`, on product pages; `WorksListSection` tells each job's story on `/works`.
-- **Credentials.** `CredentialsSection` stamps the certifications ("ISO 9001:2015") first, then shows years in business, affiliations, export markets, insurance and license, the score on each review platform (Google, Trustpilot, Alibaba…) with stars, review count and a link to the profile, and the company's guarantees, each only when set. Testimonials can carry a rating, source and date. `StatsSection` stamps the company's figures, including counts of its products, customers or works.
-- **Basic info.** Name, phone, fax, email, address with the embedded map, opening hours and social profiles, on the contact page and in the footer, and in the `LocalBusiness` (or `Organization`) structured data of every page.
-- **Calls to action.** The phone leads: the header, the hero and the CTA section put the call button first, and the hero and the CTA follow it with WhatsApp and "Get a quote". `ContactLinks` follows with a button for every other channel `contact` sets: text, WhatsApp (with a prefilled message), Messenger, Instagram, any other platform in `messaging`, and email. Each is left out when its field is unset.
-- **Products.** Product categories and products, one Markdown file each, the description as the body. A product has photos (a gallery whose thumbnails swap the large photo in place), highlights, a SKU, specifications, minimum order, lead time and downloads, and names the products related to it. Each product carries a catalogue number from its place in the catalogue. No prices: its quote button opens the enquiry form with the product filled in.
-- **Customers.** The companies the business makes for, with an optional logo (painted in the theme's ink unless `colorLogo`), link and group: a strip or a wall of the featured ones on the home page, and every one, grouped, on `/customers`.
-- **About the workshop.** Strengths, equipment, how an order works (numbered operations), export markets and the offer of a sample pack, all in `company.yaml`.
-- **Enquiries.** A form (name, company, email, phone, product, quantity, message) emailed through [Web3Forms](https://web3forms.com) on its own `/enquiry` page. `?product=<title>` in the page's URL fills in the product, so every quote button can name what it is for.
-- **SEO.** Static HTML, canonical and Open Graph tags (with a share picture once `image` is set in `company.yaml` or passed by a page) and a sitemap. Structured data: `LocalBusiness` with address, hours, phone and fax (or `Organization` without an address and hours), `WebSite` on the home page, `BreadcrumbList` under each breadcrumb, `ItemList` on category pages, `Product` on product pages, `FAQPage` beside the FAQs, and `VideoObject` for a job's video when it has a `poster` and the job has a `date`. `seo: { index: false }` in the integration's options keeps the site out of search results: `noindex` on every page.
-- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. The wording packs for `es`, `zh-hant`, `zh-hans` and `pa` are English until they are translated.
+- **Past works.** Projects, one Markdown file each in `works/`, each optionally linked to the part it made and the customer it was for: photos (before/after pairs included), self-hosted videos and embedded ones (YouTube, Vimeo) that load nothing until played, and written project cards for projects with no media. `WorksSection` shows them as cards on the home page and, filtered by `product`, on part pages; `WorksListSection` tells each project's story on `/works`.
+- **Credentials.** `CredentialsSection` leads with the certifications: the names of `certificates` when the company lists any, else `credentials.certifications`, so a certificate is typed once. A link to `/quality` follows when that page exists. Then years in business, affiliations, export markets, insurance and license, the score on each review platform (Google, Trustpilot…) with stars, review count and a link to the profile, and the company's guarantees, each only when set. Testimonials can carry a rating, source and date. `StatsSection` sets the company's figures in a ruled strip, including counts of its parts, customers or projects.
+- **Basic info.** Name, phone, fax, email, address with the embedded map, opening hours and social profiles, on the contact page and in the footer's title block, and in the `LocalBusiness` (or `Organization`) structured data of every page.
+- **Calls to action.** The request for quote leads: the header, the hero and the CTA section put "Request a quote" first and the phone second. `ContactLinks` follows with a button for every other channel `contact` sets: text, WhatsApp (with a prefilled message), Messenger, Instagram, any other platform in `messaging`, and email. Each is left out when its field is unset.
+- **Capabilities.** `capabilities.yaml` lists what the company can make: each capability's processes, materials, tightest tolerance, capacity and photo. `CapabilitiesSection` shows them on the home page as small drawing sheets with the tolerance dimensioned under the photo; `CapabilitiesListSection` draws each one in full on `/capabilities`, with the equipment and the process under them.
+- **Quality.** `certificates` in `company.yaml` (name, number, issuer, expiry date and a PDF) and `inspection` (how parts are checked). `QualitySection` lists them on `/quality` as a certificate register and a list of inspection methods.
+- **Parts.** Part families (product categories) and example parts (products), one Markdown file each, the description as the body. A part has photos (a gallery whose thumbnails swap the large photo in place), highlights, a part number, specifications, minimum order, lead time and downloads, and names the parts related to it. Each part carries a drawing number from its place in the catalogue, and its first spec is dimensioned under its photo on its card. No prices: its quote button opens the request form with the part filled in.
+- **Customers.** The companies the business makes parts for, with an optional logo (painted in the theme's ink unless `colorLogo`), link and group: a row or a grid of the featured ones on the home page, and every one, grouped, on `/customers`.
+- **About the plant.** Strengths, equipment (on the home page and `/capabilities`), how a part goes from drawing to delivery (numbered steps) and export markets, all in `company.yaml`.
+- **Requests for quote.** A form (name, company, email, phone, part, quantity, material, a link to the drawings, message) emailed through [Web3Forms](https://web3forms.com) on its own `/enquiry` page. The drawings are a link to a shared folder or a transfer, not an upload. `?product=<title>` in the page's URL fills in the part, so every quote button can name what it is for.
+- **SEO.** Static HTML, canonical and Open Graph tags (with a share picture once `image` is set in `company.yaml` or passed by a page) and a sitemap. Structured data: `LocalBusiness` with address, hours, phone and fax (or `Organization` without an address and hours), `WebSite` on the home page, `BreadcrumbList` under each breadcrumb, `ItemList` on part-family pages, `Product` on part pages, `FAQPage` beside the FAQs, and `VideoObject` for a project's video when it has a `poster` and the project has a `date`. `seo: { index: false }` in the integration's options keeps the site out of search results: `noindex` on every page.
+- **Languages.** Translated pages, content and interface wording, a language switcher and hreflang links. The wording packs for `es`, `zh-hant`, `zh-hans` and `pa` keep the shared keys translated; the keys this theme adds or rewords are English, marked `// TODO: translate`, until they are translated.
 
 ## Install
 
@@ -33,7 +35,7 @@ import { industrialWorks } from "@sycamore-lab/astro-industrial-works/integratio
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://example-workshop.com",
+  site: "https://example-works.com",
   integrations: [industrialWorks()],
 });
 ```
@@ -52,123 +54,143 @@ export { collections } from "@sycamore-lab/astro-industrial-works/content";
 ```css
 /* src/styles/global.css */
 @import "@sycamore-lab/astro-industrial-works/styles";
-@import "@sycamore-lab/astro-industrial-works/styles/themes/kraft.css"; /* or press-blue.css */
+@import "@sycamore-lab/astro-industrial-works/styles/themes/vellum.css"; /* or anodize.css */
 ```
 
 Each theme file defines daisyUI's `light` and `dark` themes and a headline voice:
 
-- **`kraft.css`**: kraft-paper page, manila tickets, black ink and a stamp red; brown board and cream ink in dark mode.
-- **`press-blue.css`**: cool white, press blue and a process-yellow call button; deep navy in dark mode. Square corners.
+- **`vellum.css`**: drafting-film cream-grey page, a brighter sheet for panels, graphite lines and one blue pencil; a graphite board in dark mode.
+- **`anodize.css`**: bead-blasted aluminum grey, near-black lettering and one anodize orange; the deep grey of a hard-anodized part in dark mode. Heavier headlines.
 
-`industrialWorks()` registers Archivo as `--font-brand` (headlines and text) and Martian Mono as `--font-brand-mono` (route-card labels).
+Both have square corners. `industrialWorks()` registers Barlow as `--font-brand` (text) and Barlow Condensed as `--font-brand-lettering` (headlines, field names, drawing numbers and dimensions).
 
-**4. Describe the company** in `src/content/en/`: the company's details in `company.yaml`, one Markdown file per entry in `product-categories/`, `products/` and `works/`, and the lists `customers.yaml`, `testimonials.yaml` and `faqs.yaml`. Optional fields can be left out: whatever displays them, from a label to a whole section, is then left out too. In `faqs.yaml`, `order` (a number, default 0) sets where a question sits: lower numbers first, equal numbers in the file's order.
+**4. Describe the company** in `src/content/en/`: the company's details in `company.yaml`, one Markdown file per entry in `product-categories/`, `products/` and `works/`, and the lists `capabilities.yaml`, `customers.yaml`, `testimonials.yaml` and `faqs.yaml`. Optional fields can be left out: whatever displays them, from a label to a whole section, is then left out too. In `faqs.yaml` and `capabilities.yaml`, `order` (a number, default 0) sets where an entry sits: lower numbers first, equal numbers in the file's order.
 
 ```yaml
 # company.yaml
-name: Marlow Label Co.
-legalName: Marlow Label Company LLC # the footer's copyright and the privacy page
-tagline: Custom labels, stickers and hang tags, Paterson NJ
-description: Marlow Label Co. prints custom labels … # the home page's description
-founded: 1987 # shown as years in business
+name: Brightwater Precision
+legalName: Brightwater Precision Manufacturing, Inc. # the footer's copyright and the privacy page
+tagline: CNC machining and sheet metal to print, Grand Rapids MI
+description: Brightwater Precision machines, forms and assembles parts … # the home page's description
+founded: 1994 # shown as years in business
 logo:
-  text: Marlow Label Co. # set beside the mark and read out by screen readers
+  text: Brightwater Precision # set beside the mark and read out by screen readers
   svg: /logo.svg # in public/; without it the name is set as text
   ratio: 1 # width ÷ height of the SVG
   monochrome: true # paint it in the theme's ink (default); false shows the file's own colors
   wordmark: false # true when the SVG already spells the name
 image: /images/share.jpg # the link-preview picture, 1200×630
-heroImage: { src: /images/floor.jpg, alt: The flexo press on our floor } # beside the hero headline
+heroImage: # drawn as a view in a zoned frame beside the hero headline
+  src: /images/cell-3.jpg
+  alt: A five-axis machining center cutting an aluminum housing
+  callout: Cell 3, five-axis machining # pointed at the photo by a leader line
 contact:
-  phone: (973) 555-0148
-  phoneHref: tel:+19735550148
-  fax: (973) 555-0149
-  email: orders@your-workshop.com
-  sms: sms:+19735550148
-  whatsapp: "19735550148" # digits only
+  phone: (616) 555-0172
+  phoneHref: tel:+16165550172
+  fax: (616) 555-0173
+  email: quotes@your-company.com
+  sms: sms:+16165550172
+  whatsapp: "16165550172" # digits only
   messenger: your.page # Facebook page username
   instagram: your.handle
   messaging:
     - { label: WeChat, url: https://… }
   address:
-    street: 118 Railroad Ave
-    city: Paterson
-    region: NJ
-    postalCode: "07501"
+    street: 4120 Thornapple Industrial Dr SE
+    city: Grand Rapids
+    region: MI
+    postalCode: "49512"
     country: US
-  geo: { latitude: 40.9168, longitude: -74.1718 }
+  geo: { latitude: 42.8862, longitude: -85.5571 }
   mapEmbed: https://www.openstreetmap.org/export/embed.html?… # the map on the contact page
 hours:
-  - { days: Mon–Fri, time: 7am – 5pm }
+  - { days: Mon–Fri, time: 6am – 11:30pm, two shifts }
 social:
   - { label: LinkedIn, url: https://www.linkedin.com/company/… }
 ```
 
-The facts that build trust and describe the floor:
+The facts that build trust and describe the plant:
 
 ```yaml
 ratings: # the first also feeds the structured data's AggregateRating
-  - { platform: Google, score: 4.8, count: 61, url: https://g.page/r/… }
+  - { platform: Google, score: 4.7, count: 38, url: https://g.page/r/… }
 credentials:
-  certifications: [ISO 9001:2015, FSC Chain of Custody]
-  insured: Insured, $2M product liability
+  certifications: [ISO 9001:2015, AS9100D] # shown only while `certificates` is empty
+  insured: Insured, $5M product liability
   license: … # as it should read
-affiliations: [Label Printers Guild of New Jersey]
-exportMarkets: [Canada, Mexico, United Kingdom]
+certificates: # the quality page; their names lead CredentialsSection
+  - name: ISO 9001:2015
+    number: QMS-2019-04417
+    issuer: Lakeshore Quality Registrars
+    validUntil: 2027-08-31
+    document: /certificates/iso-9001-2015.pdf # in public/, or a full URL
+inspection:
+  - { title: Coordinate measuring, body: Housings are measured on our CMM. }
+affiliations: [Grand Rapids Area Manufacturers Council]
+exportMarkets: [Canada, Mexico, Germany]
 guarantees:
-  - title: A proof before the press
-    body: Nothing runs until you approve a proof.
+  - title: A first article before the run
+    body: Production starts only after you approve the first part.
 stats:
-  - { value: "6", label: Machines on our floor }
-  - { count: customers, suffix: +, label: Brands we print for } # products | customers | works
+  - { value: "±0.0005 in", label: Tightest tolerance we hold }
+  - { count: customers, suffix: +, label: Companies we make parts for } # products | customers | works
 strengths:
-  - { title: Our own floor, body: Nothing is sent out., icon: factory }
-strengthsImage: { alt: Rolls of finished labels on the packing bench }
+  - { title: Engineers read every drawing, body: …, icon: ruler }
+strengthsImage: { alt: Finished housings on the inspection bench }
 equipment:
-  - name: Six-color flexo press
-    detail: Up to 330 mm wide.
-    image: { alt: The press } # leave out src until the photo exists
+  - name: Five-axis machining centers
+    detail: Complex housings in one setup.
+    image: { alt: The machine } # leave out src until the photo exists
 process:
-  - { title: Enquiry, body: Send the product and the quantity. }
-samples:
-  title: Ask for our sample pack
-  body: Stocks and finishes in one envelope.
-enquiry:
-  quantities: # choices for the form's quantity field; free text without them
-    - "500 – 1,000"
-    - "1,000 – 5,000"
+  - { title: Drawing review, body: An engineer checks the drawing. }
+enquiry: # choices for the form's fields; free text without them
+  quantities: [Prototype (1 – 10), 10 – 100]
+  materials: [Aluminum, Stainless steel]
 ```
 
-A `count` stat shows the number of products, customers or works in the language, with its `suffix`; a count of zero leaves the stat out. Without `phone` (and `phoneHref`), the number leaves the header, hero, footer and contact page, and the hotline CTA asks for a job instead of a call. Without `email`, the address leaves them too, and the enquiry form, which falls back to a `mailto:` when `WEB3_FORMS_KEY` is unset, is left out when it has nowhere to send. With no channel at all, `/enquiry` and every quote button go.
-
-A product names its category by id, and a product with an unknown category fails the build. A category with no product is left out of the listings and gets no page.
+A `count` stat shows the number of parts, customers or projects in the language, with its `suffix`; a count of zero leaves the stat out. Without `phone` (and `phoneHref`), the number leaves the header, hero, CTA, footer and contact page, and "Request a quote" stands alone. Without `email`, the address leaves them too, and the request form, which falls back to a `mailto:` when `WEB3_FORMS_KEY` is unset, is left out when it has nowhere to send. With no channel at all, `/enquiry`, every quote button and the CTA section go.
 
 ```yaml
-# products/roll-labels.md
+# capabilities.yaml
+- id: cnc-milling
+  order: 1
+  title: CNC milling
+  summary: Housings, manifolds and plates on three- and five-axis machines.
+  processes: [Five-axis milling, Thread milling]
+  materials: [6061 and 7075 aluminum, 303 and 316 stainless]
+  tolerance: ±0.0005 in # dimensioned under the photo
+  capacity: Parts up to 40 × 20 × 25 in
+  image: { alt: A five-axis machining center finishing a manifold }
+```
+
+A part names its family by id, and a part with an unknown family fails the build. A family with no part is left out of the listings and gets no page.
+
+```yaml
+# products/gearbox-housings.md
 ---
-title: Custom roll labels
-summary: Labels on the roll for hand or machine application.
-category: labels-and-stickers
-sku: ML-RL-100
+title: Gearbox housings
+summary: Aluminum and ductile-iron housings with bearing bores held to a few tenths.
+category: milled-housings
+sku: BW-GH-0650 # shown as the part number
 featured: true # shown first, and in FeaturedProductsSection
 order: 1
 images: # the first is the large one; leave out src until the photo exists
-  - src: /images/products/roll-labels-1.webp
-    alt: Three rolls of labels
-    caption: Three sizes from one job.
+  - src: /images/products/gearbox-housing-1.svg
+    alt: Drawing of a gearbox housing, front view
+    caption: Bearing bores and mating face, machined in one setup.
 highlights:
-  - Any die shape, kiss-cut on the roll
-minimumOrder: 500 labels
-leadTime: 7–10 business days after proof
-specs:
-  - { label: Width, value: Up to 330 mm }
+  - Five-axis, so faces and bores share one datum
+minimumOrder: 10 pieces
+leadTime: 4–6 weeks after drawing approval
+specs: # the first is dimensioned under the photo on the part's card
+  - { label: Envelope, value: Up to 650 × 650 × 500 mm }
 downloads:
-  - { label: Artwork guide (PDF), href: /downloads/artwork-guide.pdf }
-related: [die-cut-stickers]
+  - { label: Housing design guide (PDF), href: /downloads/design-guide.pdf }
+related: [sensor-housings]
 ---
 ```
 
-A job's media is a list of `image` (`src`, `alt`, `caption`), `video` (`src` and `poster` of a file in `public/`) and `embed` (`url`, `title`) items, and `product` and `customer` link it by id. A customer is `{ id, name, logo, url, group, featured, colorLogo }`, each but `id` and `name` optional; a customer without a logo shows its name.
+A project's media is a list of `image` (`src`, `alt`, `caption`), `video` (`src` and `poster` of a file in `public/`) and `embed` (`url`, `title`) items, and `product` and `customer` link it by id. A customer is `{ id, name, logo, url, group, featured, colorLogo }`, each but `id` and `name` optional; a customer without a logo shows its name.
 
 **5. Pick the variants** of the sections that come in more than one style:
 
@@ -189,52 +211,52 @@ export const {
   CtaSection,
 } = defineVariants(catalog, {
   ...defaults,
-  HeroSection: catalog.HeroSection.HeroTicketSection,
+  HeroSection: catalog.HeroSection.HeroSpecSection,
 });
 ```
 
-| Slot               | Variants (default first)                                                                                                                                          |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Header`           | `TicketHeader` (logo, links, the number, "Get a quote" over a perforated edge), `CounterHeader` (an ink band with the hotline and hours on top)                   |
-| `Footer`           | `ColumnsFooter` (company, hours, pages and social columns), `StubFooter` (a ticket stub: links, call button, email)                                               |
-| `HeroSection`      | `HeroPhotoSection` (headline, call, WhatsApp and quote buttons, `heroImage` on a ticket), `HeroTicketSection` (headline beside a ticket of founded, place, hours) |
-| `ProductsSection`  | `ProductsCardsSection` (category cards with a stamped count), `ProductsIndexSection` (numbered route-card rows)                                                   |
-| `CustomersSection` | `CustomersStripSection` (one ruled row of logos), `CustomersWallSection` (a ruled wall of logos)                                                                  |
-| `CtaSection`       | `CtaHotlineSection` (an ink band led by the number), `CtaSplitSection` (call us or write to us, on one torn ticket); both end with `ContactLinks`                 |
+| Slot               | Variants (default first)                                                                                                                                                                  |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Header`           | `TitleBlockHeader` (logo, links, "Request a quote" and the number in the ruled fields of a title block), `SheetTabsHeader` (a strip with the phone and hours, the pages as sheet tabs)    |
+| `Footer`           | `TitleBlockFooter` (the title block: drawn by, company, hours, pages and social fields), `MarginFooter` (a scale bar over the links, quote button, phone and email)                       |
+| `HeroSection`      | `HeroDrawingSection` (headline, quote and call buttons, `heroImage` in a zoned frame with its callout, on graph paper), `HeroSpecSection` (headline over a title block of facts)          |
+| `ProductsSection`  | `ProductsViewsSection` (part families as views with the part count dimensioned), `ProductsPartsListSection` (the families as a drawing's parts list, with item balloons)                  |
+| `CustomersSection` | `CustomersRuleSection` (one row of logos under a centre line), `CustomersGridSection` (a ruled grid of logos on graph paper)                                                              |
+| `CtaSection`       | `CtaRfqSection` (a request for quote on an outlined sheet), `CtaTwoViewSection` (request a quote or talk to an engineer, two views parted by a centre line); both end with `ContactLinks` |
 
 `ProductsSection` takes `title`, `intro` and `seeAll`; `CustomersSection` takes `title`, `featuredOnly` and `seeAll`; the others take `title` and `intro`. On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
 **Recomposing.** The headers, footers, mobile menu, heroes, CTAs and the contact, enquiry and message pages' bodies are also sold in parts, for a site that wants one without some of its blocks. Each is a `…Container` (the frame, with named slots) filled with parts that read their own data and render nothing without it:
 
-- `TicketHeaderContainer` (slots `start`, `nav`, `end`): `Logo`, `NavLinks`, `CallButton`, `HeaderControls` (language switcher and light/dark toggle), `EnquireButton` and `MobileNav`. `CounterHeaderContainer` (`top`, `controls`, `start`, `nav`, `end`): `CounterBar` (hotline and first hours line), `HeaderControls`, `Logo`, `NavLinks`, `EnquireButton`, `MobileNav`.
-- `MobileNavContainer` (`links`, `actions`): `MobileNavLinks`, `CallButton`, `EnquireButton`.
-- `ColumnsFooterContainer` (`top`, `columns`, `bottom`): `CompanyNote`, `CompanyColumn`, `HoursColumn`, `PagesColumn`, `SocialColumn`, `CopyrightLine`, `PrivacyLink`. `StubFooterContainer` (`start`, `end`, `bottom`): `FooterNavLinks`, `CallButton`, `EmailLink`, `CopyrightLine`, `PrivacyLink`.
-- `HeroPhotoSectionContainer` (`actions`, `media`): `CallButton`, `WhatsAppButton`, `EnquireButton`, `HeroPhotoBlock`. `HeroTicketSectionContainer` (`actions`, `ticket`): `CallButton`, `WhatsAppButton`, `EnquireButton`, `FactsTicket`.
-- `CtaHotlineSectionContainer` (`hotline`, `actions`, `bottom`): `HotlineNote`, `CallButton`, `WhatsAppButton`, `EnquireButton`, `ContactLinks`. `CtaSplitSectionContainer` (`panels`, `bottom`): `CallUsPanel`, `WriteToUsPanel`, `ContactLinks`.
-- `ContactSectionContainer` (`details`, `links`, `map`): `AddressBlock`, `HoursBlock`, `PhoneBlock`, `FaxBlock`, `EmailBlock`, `ContactLinks`, `MapBlock`. `EnquirySectionContainer` (`form`, `aside`): `EnquiryForm`, `HotlineNote`, `ContactLinks`. `MessageSectionContainer` (the wording in the default slot, `actions`, `bottom`): `EnquireButton`, `HomeLinkLine`.
+- `TitleBlockHeaderContainer` (slots `start`, `nav`, `end`): `Logo`, `NavLinks`, `EnquireButton`, `CallButton`, `HeaderControls` (language switcher and light/dark toggle) and `MobileNav`. `SheetTabsHeaderContainer` (`top`, `controls`, `start`, `end`, `nav`): `PhoneLine` (phone and first hours line), `HeaderControls`, `Logo`, `EnquireButton`, `CallButton`, `MobileNav`, `NavLinks` (with `tabs`).
+- `MobileNavContainer` (`links`, `actions`): `MobileNavLinks`, `EnquireButton`, `CallButton`.
+- `TitleBlockFooterContainer` (`top`, `columns`, `bottom`): `CompanyNote` ("Drawn by" with the mark and name), `CompanyColumn`, `HoursColumn`, `PagesColumn`, `SocialColumn`, `CopyrightLine`, `PrivacyLink`. `MarginFooterContainer` (`start`, `end`, `bottom`): `FooterNavLinks`, `EnquireButton`, `CallButton`, `EmailLink`, `CopyrightLine`, `PrivacyLink`.
+- `HeroDrawingSectionContainer` (`actions`, `media`): `EnquireButton`, `CallButton`, `HeroDrawingBlock`. `HeroSpecSectionContainer` (`actions`, `spec`): `EnquireButton`, `CallButton`, `SpecBlock`.
+- `CtaRfqSectionContainer` (`actions`, `bottom`): `EnquireButton`, `CallButton`, `ContactLinks`. `CtaTwoViewSectionContainer` (`panels`, `bottom`): `QuotePanel`, `CallPanel`, `ContactLinks`.
+- `ContactSectionContainer` (`details`, `links`, `map`): `AddressBlock`, `HoursBlock`, `PhoneBlock`, `FaxBlock`, `EmailBlock`, `ContactLinks`, `MapBlock`. `EnquirySectionContainer` (`form`, `aside`): `EnquiryForm`, `PhoneNote`, `ContactLinks`. `MessageSectionContainer` (the wording in the default slot, `actions`, `bottom`): `EnquireButton`, `HomeLinkLine`.
 
-Section containers take the section's `title` and `intro` with the same default wording. A slot whose wrapper would leave an empty row, grid or ticket behind is skipped when nothing is put in it. Build the component in a file of the site's own and use it in place of the original (picking it as the variant where the original is one), e.g. a `Header`:
+Section containers take the section's `title` and `intro` with the same default wording. A slot whose wrapper would leave an empty row, grid or sheet behind is skipped when nothing is put in it; a CTA container with nothing in its slots renders nothing. Build the component in a file of the site's own and use it in place of the original (picking it as the variant where the original is one), e.g. a `Header`:
 
 ```astro
 ---
-// src/components/header.astro: TicketHeader without the phone number
+// src/components/header.astro: TitleBlockHeader without the phone number
 import {
   EnquireButton,
   HeaderControls,
   Logo,
   MobileNav,
   NavLinks,
-  TicketHeaderContainer,
+  TitleBlockHeaderContainer,
 } from "@sycamore-lab/astro-industrial-works/server";
 ---
 
-<TicketHeaderContainer>
+<TitleBlockHeaderContainer>
   <Logo slot="start" />
   <NavLinks slot="nav" />
-  <HeaderControls slot="end" />
   <EnquireButton slot="end" class="btn-sm btn-primary" />
+  <HeaderControls slot="end" />
   <MobileNav slot="end" />
-</TicketHeaderContainer>
+</TitleBlockHeaderContainer>
 ```
 
 **6. Stack sections into pages.**
@@ -263,11 +285,12 @@ type Props = BaseLayoutProps;
 ---
 // src/layouts/home-layout.astro
 import {
+  CapabilitiesSection,
   CredentialsSection,
+  EquipmentSection,
   FaqSection,
   FeaturedProductsSection,
   ProcessSection,
-  SamplesSection,
   StatsSection,
   StrengthsSection,
   TestimonialsSection,
@@ -286,39 +309,40 @@ import Layout from "./layout.astro";
 <Layout>
   <HeroSection />
   <StatsSection />
+  <CustomersSection featuredOnly seeAll />
+  <CapabilitiesSection seeAll />
+  <ProcessSection />
   <ProductsSection seeAll />
   <FeaturedProductsSection limit={4} />
-  <StrengthsSection />
-  <CustomersSection featuredOnly seeAll />
+  <EquipmentSection />
   <WorksSection limit={2} />
-  <ProcessSection />
-  <SamplesSection />
   <CredentialsSection />
+  <StrengthsSection />
   <TestimonialsSection featuredOnly limit={3} />
   <FaqSection homeOnly />
   <CtaSection />
 </Layout>
 ```
 
-The sections read the company's details themselves. Most take `title` and `intro` to override their default wording.
+The sections read the company's details themselves. Most take `title` and `intro` to override their default wording. Each `SectionHeading` on a page takes the next detail letter (A, B, C…) in its balloon.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-industrial-works/server`: `PageHeader`, `StatsSection`, `FeaturedProductsSection`, `ProductListSection` (a category's products), `ProductDetailSection` (a product page's body), `RelatedProductsSection`, `CustomersListSection` (the customers page), `StrengthsSection`, `EquipmentSection`, `ProcessSection`, `SamplesSection`, `CredentialsSection` (on the home, products, about and contact pages), `TestimonialsSection`, `WorksSection`, `WorksListSection` (the works page), `FaqSection`, `ContactSection` (the contact page), `EnquirySection` (the enquiry page), `ProseSection` and `MessageSection`. The UI blocks include `CallButton`, `WhatsAppButton`, `EnquireButton` (takes `product` to fill the form), `ContactLinks` (a button per contact channel; takes `title`, `lead`, `exclude` and `buttonClass`), `ProductTicket`, `ProductGallery`, `CustomerTile`, `Stars`, `Logo`, `LogoMark`, `Icon`, `Photo` (a placeholder framed by crop marks until `src` is set) and `WorkMedia`.
+Sections with a single style are imported straight from `@sycamore-lab/astro-industrial-works/server`: `PageHeader`, `StatsSection`, `CapabilitiesSection` (takes `limit` and `seeAll`), `CapabilitiesListSection` (the capabilities page), `QualitySection` (the quality page), `FeaturedProductsSection`, `ProductListSection` (a family's parts), `ProductDetailSection` (a part page's body), `RelatedProductsSection`, `CustomersListSection` (the customers page), `StrengthsSection`, `EquipmentSection`, `ProcessSection`, `CredentialsSection` (on the home, parts, about and contact pages), `TestimonialsSection`, `WorksSection`, `WorksListSection` (the works page), `FaqSection`, `ContactSection` (the contact page), `EnquirySection` (the enquiry page), `ProseSection` and `MessageSection`. The UI blocks include `CallButton`, `WhatsAppButton`, `EnquireButton` (takes `product` to fill the form), `ContactLinks` (a button per contact channel; takes `title`, `lead`, `exclude` and `buttonClass`), `PartCard`, `ProductGallery`, `CustomerTile`, `SheetFrame` (a frame with zone letters and numbers), `DimensionLine` (a dimension with arrowheads and a lettered value), `LeaderNote` (a callout with a leader line), `SectionHeading`, `Stars`, `Logo`, `LogoMark`, `Icon`, `Photo` (a hatched placeholder until `src` is set) and `WorkMedia`.
 
-Pages read their data with `listProductCategories`, `listProducts`, `listRelatedProducts`, `getProductPath`, `listCustomers`, `listWorks`, `listStats`, `listTestimonials` and `getText`. `getProductCategoryPageStaticPaths` and `getProductPageStaticPaths` give `products/[category]/index.mdx` and `products/[category]/[product].mdx` their paths. Content paths to files in `public/` (logos, photos, videos, downloads) follow a sub-path `base` through `getPublicUrl`.
+Pages read their data with `listCapabilities`, `listCertificationNames`, `listProductCategories`, `listProducts`, `listRelatedProducts`, `getProductPath`, `listCustomers`, `listWorks`, `listStats`, `listTestimonials`, `listFaqs` and `getText`. `getProductCategoryPageStaticPaths` and `getProductPageStaticPaths` give `products/[category]/index.mdx` and `products/[category]/[product].mdx` their paths. Content paths to files in `public/` (logos, photos, videos, downloads, certificates) follow a sub-path `base` through `getPublicUrl`.
 
-The header, footer and buttons link to the standard pages: `/products`, `/customers`, `/works`, `/about`, `/faq`, `/contact`, `/enquiry` and `/privacy`, plus `/thanks` for the enquiry form. A site keeps a page file for each.
+The header, footer and buttons link to the standard pages: `/capabilities`, `/products`, `/quality`, `/works`, `/customers`, `/about`, `/faq`, `/contact`, `/enquiry` and `/privacy`, plus `/thanks` for the request form. A site keeps a page file for each.
 
-A page that only lists a collection follows the content: while the collection is empty for a locale, the links to the page go, the page isn't built (a 404 on the dev server) and the sitemap leaves it out. That covers `/products` (`products/`), `/customers` (`customers.yaml`), `/works` (`works/`) and `/faq` (`faqs.yaml`). So a client with no FAQs empties `faqs.yaml` to `[]` and leaves `src/pages/faq.md` alone. `/enquiry` follows `company.yaml` the same way: it goes when the form has nowhere to send and `contact` sets no other channel. Keep a collection filled or empty in every locale together, since the language switcher and the hreflang links expect each page in every locale.
+A page that only lists a collection follows the content: while the collection is empty for a locale, the links to the page go, the page isn't built (a 404 on the dev server) and the sitemap leaves it out. That covers `/capabilities` (`capabilities.yaml`), `/products` (`products/`), `/customers` (`customers.yaml`), `/works` (`works/`) and `/faq` (`faqs.yaml`). So a client with no FAQs empties `faqs.yaml` to `[]` and leaves `src/pages/faq.md` alone. `/quality` follows `company.yaml`: it goes while both `certificates` and `inspection` are empty. `/enquiry` goes when the form has nowhere to send and `contact` sets no other channel. Keep a collection filled or empty in every locale together, since the language switcher and the hreflang links expect each page in every locale.
 
 ## Enquiry emails
 
-The enquiry form emails the company through Web3Forms. Get an access key on [web3forms.com](https://web3forms.com) and set it in `.env`, or in your host's build settings:
+The request form emails the company through Web3Forms. Get an access key on [web3forms.com](https://web3forms.com) and set it in `.env`, or in your host's build settings:
 
 ```sh
 WEB3_FORMS_KEY=your-access-key
 ```
 
-After an enquiry, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead.
+After a request, the visitor is sent to the site's `/thanks` page, at the `site` set in `astro.config.mjs`. With no key set, the form opens the visitor's email app instead.
 
 ## Languages
 
@@ -331,8 +355,8 @@ i18n: {
 },
 ```
 
-Locale tags are lowercase (`zh-hant`, not `zh-Hant`). Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `text.yaml`, which falls back to the library's wording for that language. What reads the same in every language, such as the phone number and the address, can be written once in a file outside the language folders (`src/content/company.yaml`); each language's file of the same name is laid over it key by key. The build fails when a page is missing from a language.
+Locale tags are lowercase (`zh-hant`, not `zh-Hant`). Each language then has its own complete content folder (`src/content/es/`) and its own page files (`src/pages/es/`). Nothing falls back to another language, apart from the wording in `text.yaml`, which falls back to the library's wording for that language. What reads the same in every language, such as the phone number, the address and the certificate numbers, can be written once in a file outside the language folders (`src/content/company.yaml`); each language's file of the same name is laid over it key by key. The build fails when a page is missing from a language.
 
 ## More
 
-The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has a complete example site in `packages/industrial-works-demo`: Marlow Label Co., a custom label printer in Paterson, New Jersey. Copying it is the quickest way to start a new site.
+The schemas in `src/content/` document every content field, and the barrels in `src/` list every component and helper. The [repository](https://github.com/the-sycamore-lab/astro-commons) has a complete example site in `packages/industrial-works-demo`: Brightwater Precision, a CNC machining and sheet-metal shop in Grand Rapids, Michigan. Copying it is the quickest way to start a new site.

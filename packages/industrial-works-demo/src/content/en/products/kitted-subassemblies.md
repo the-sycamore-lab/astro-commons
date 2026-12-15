@@ -7,7 +7,7 @@ images:
   - alt: "Labeled kits of parts and hardware in bins"
 highlights:
   - "Kitted to your bill of materials"
-  - "Barcoded labels for your stockroom"
+  - "Bar-code labels for your stockroom"
 minimumOrder: "100 kits"
 leadTime: "2 weeks after parts are ready"
 ---
