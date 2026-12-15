@@ -5,14 +5,32 @@
  * from lg up, and `bottom` under a rule. Fill it with the parts
  * CtaHotlineSection uses (HotlineNote, CallButton, WhatsAppButton,
  * EnquireButton, ContactLinks) to build a CTA that leaves some of them out.
+ * Without contact.phone the default headline asks for an enquiry instead of
+ * a call.
  */
-import { getText } from "../../content/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
 import type { CtaComponentProps } from "./cta-component-props";
 
 type Props = CtaComponentProps;
-const text = await getText(Astro.currentLocale);
-const { title = text.cta.hotline.title, intro = text.cta.hotline.intro } =
-  Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const company = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const hasPhone = Boolean(company.data.contact.phone);
+const wording = text.cta.hotline;
+const {
+  title = hasPhone ? wording.title : wording.titleWithoutPhone,
+  intro = hasPhone ? wording.intro : wording.introWithoutPhone,
+} = Astro.props;
 const hasActions = Astro.slots.has("actions");
 const bottom = (await Astro.slots.render("bottom")).trim();
 const hasBottom = bottom !== "";

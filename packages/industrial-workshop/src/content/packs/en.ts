@@ -136,6 +136,9 @@ export async function en(locale: string): Promise<LocalePack> {
         title: "Call the floor.",
         intro:
           "The person who answers runs the presses. Tell us what you need and we’ll tell you how and by when.",
+        titleWithoutPhone: "Start a job.",
+        introWithoutPhone:
+          "Tell us the product and the quantity, and we’ll tell you how and by when.",
       },
       split: {
         title: "Start a job",

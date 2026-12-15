@@ -209,6 +209,10 @@ export const textSchema = z.object({
         .object({
           title: z.string().optional(),
           intro: z.string().optional(),
+          /** The headline in place of `title` when contact has no phone. */
+          titleWithoutPhone: z.string().optional(),
+          /** The intro in place of `intro` when contact has no phone. */
+          introWithoutPhone: z.string().optional(),
         })
         .optional(),
       split: z
