@@ -1,0 +1,70 @@
+---
+/**
+ * Why buyers choose the company (company.yaml `strengths`), each with its
+ * icon, as ruled rows beside `strengthsImage` drawn in a zoned frame when
+ * set. Renders nothing without strengths.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, Photo, SectionHeading, SheetFrame } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const {
+  data: { strengths, strengthsImage },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.strengths.title, intro = text.strengths.intro } =
+  Astro.props;
+const hasStrengths = strengths.length > 0;
+const layoutClass = strengthsImage
+  ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start"
+  : "";
+const listClass = strengthsImage ? "" : "md:grid-cols-2 md:gap-x-12";
+---
+
+{hasStrengths && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <div class:list={["grid gap-10 lg:gap-16", layoutClass]}>
+        {strengthsImage && (
+          <SheetFrame class="bg-base-200" columns={3} rows={3}>
+            <Photo
+              src={strengthsImage.src}
+              alt={strengthsImage.alt}
+              class="aspect-4/3 w-full"
+            />
+          </SheetFrame>
+        )}
+        <ul class:list={["grid", listClass]}>
+          {strengths.map((strength) => (
+            <li class="flex gap-5 border-t hairline py-6">
+              <Icon
+                name={strength.icon ?? "check"}
+                size={30}
+                class="shrink-0 text-primary"
+              />
+              <div>
+                <h3 class="font-display text-2xl">{strength.title}</h3>
+                <p class="mt-1 text-base-content/85">{strength.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}

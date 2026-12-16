@@ -1,0 +1,41 @@
+---
+/**
+ * One line for the top of a header: the phone number and the first line of
+ * company.hours. Each goes when unset; renders nothing without either.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const { phone, phoneHref } = company.contact;
+const firstHours = company.hours?.[0];
+const hasLine = Boolean(phone || firstHours);
+---
+
+{hasLine && (
+  <div class="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-1">
+    {phone && (
+      <a
+        href={phoneHref}
+        class="flex items-center gap-2 font-medium hover:underline"
+      >
+        <Icon name="phone" size={16} />
+        <span>{phone}</span>
+      </a>
+    )}
+    {firstHours && (
+      <p class="hidden items-center gap-2 text-base-content/80 sm:flex">
+        <Icon name="clock" size={16} />
+        <span>{firstHours.days}</span>
+        <span>{firstHours.time}</span>
+      </p>
+    )}
+  </div>
+)}

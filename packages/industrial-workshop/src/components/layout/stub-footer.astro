@@ -1,0 +1,21 @@
+---
+/**
+ * Footer variant: a compact tear-off stub with the pages on one line, the
+ * phone and email beside them (each when contact sets it) and the copyright.
+ * Built from StubFooterContainer and parts a site can recompose.
+ */
+import { CallButton } from "../ui";
+import CopyrightLine from "./copyright-line.astro";
+import EmailLink from "./email-link.astro";
+import FooterNavLinks from "./footer-nav-links.astro";
+import PrivacyLink from "./privacy-link.astro";
+import StubFooterContainer from "./stub-footer-container.astro";
+---
+
+<StubFooterContainer>
+  <FooterNavLinks slot="start" />
+  <CallButton slot="end" class="btn-primary btn-sm" />
+  <EmailLink slot="end" />
+  <CopyrightLine slot="bottom" />
+  <PrivacyLink slot="bottom" />
+</StubFooterContainer>

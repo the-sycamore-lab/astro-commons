@@ -1,0 +1,78 @@
+---
+/**
+ * Products variant: the product lines as a report's segments, side by side
+ * between rules. Each line's number of products is set as a large figure over
+ * its name, its summary and the range of its part numbers, and links to its
+ * page. The default. Renders nothing without a category that holds a
+ * product.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import { getCategoryViews } from "./product-views";
+import type { ProductsComponentProps } from "./products-component-props";
+
+type Props = ProductsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.products.title,
+  intro = text.products.intro,
+  seeAll = false,
+} = Astro.props;
+const categories = await getCategoryViews(locale);
+const hasCategories = categories.length > 0;
+const productsHref = getRelativeLocaleUrl(locale, "/products");
+---
+
+{hasCategories && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid border-b hairline sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]">
+        {categories.map((category) => (
+          <li class="group relative flex flex-col border-t hairline py-6 sm:border-l sm:px-5 sm:first:border-l-0 sm:first:pl-0">
+            <p class="flex items-baseline gap-2">
+              {category.countBefore && (
+                <span class="text-sm text-base-content/75">
+                  {category.countBefore}
+                </span>
+              )}
+              <span class="figure text-7xl">{category.countFigure}</span>
+              {category.countAfter && (
+                <span class="text-sm text-base-content/75">
+                  {category.countAfter}
+                </span>
+              )}
+            </p>
+            <h3 class="mt-6 text-xl leading-snug font-medium">
+              <a
+                href={category.href}
+                class="group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 after:absolute after:inset-0"
+              >
+                {category.title}
+              </a>
+            </h3>
+            <p class="mt-2 flex-1 font-narrative text-[0.95rem] text-base-content/80">
+              {category.summary}
+            </p>
+            {category.partNumberRange && (
+              <p class="mt-4 part-number text-sm text-base-content/75">
+                {category.partNumberRange}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={productsHref} class="btn btn-outline">
+            <span>{text.products.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

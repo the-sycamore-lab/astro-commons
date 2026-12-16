@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
+- id: where-to-buy
+  order: 1
+  question: 可以直接向工廠購買嗎？
+  answer: 現貨向附近的經銷商採購最快，並可沿用您既有的帳戶條件。專案數量、特殊訂製，或貨架上沒有的品項，請向我們索取報價。
+  home: true
+- id: part-numbers
+  order: 2
+  question: 要怎麼看懂料號？
+  answer: 前面的字母代表產品系列，後綴代表接口型式或選配，因此 HV-BV2-T 是螺紋接口的二件式球閥。規格書列出所有選項。
+  home: true
+- id: cross-reference
+  order: 3
+  question: 可以對照其他廠牌的閥門嗎？
+  answer: 請把對方廠牌的料號或銘牌照片寄給我們，工程師會找出能裝在同一條管線上的 Halvorsen 產品。
+  home: true
+- id: lead-time
+  order: 4
+  question: 訂單需要多久？
+  answer: 現貨在 48 小時內出貨。加裝致動器的閥門一到兩週完成安裝與測試；特殊訂製會另行報價，並註明交期。
+- id: test-reports
+  order: 5
+  question: 閥門附測試報告嗎？
+  answer: 每支閥門出貨前都會測試。訂購時請索取測試報告與材料證明，我們會免費隨閥門一併裝箱。
+- id: specials
+  order: 6
+  question: 可以特殊訂製嗎？
+  answer: 可以。其他閥座材質、加長閥桿、氧氣用清潔處理與特殊接口，都可依需求報價。

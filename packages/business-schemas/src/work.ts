@@ -49,6 +49,15 @@ export const workSchema = z.object({
   service: z.string().optional(),
   /** Id of the area (town, neighborhood) the job was in. */
   area: z.string().optional(),
+  /** Id of the product the job made or used. */
+  product: z.string().optional(),
+  /** Id of the customer the job was for. */
+  customer: z.string().optional(),
+  /**
+   * The customer's industry, e.g. "Retail". A theme with an industries
+   * collection (industrial-group) treats it as that collection's entry id.
+   */
+  industry: z.string().optional(),
   media: z.array(workMediaSchema).default([]),
   /** Featured jobs come first. */
   featured: z.boolean().default(false),

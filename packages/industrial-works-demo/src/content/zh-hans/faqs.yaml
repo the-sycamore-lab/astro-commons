@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`; `order` sets
+# the order. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-works.
+
+- id: quote
+  order: 1
+  question: 报价零件需要提供什么？
+  answer: 图纸（PDF），如果有的话再加上 3D 模型（STEP），并注明材料、表面处理和数量。请通过报价表单附上文件链接。我们会在两个工作日内报价。
+  home: true
+- id: files
+  order: 2
+  question: 你们接受哪些文件格式？
+  answer: PDF 图纸、STEP 和 IGES 模型，以及 DXF 展开图。SolidWorks 和 Inventor 原生文件也可以。
+  home: true
+- id: minimum
+  order: 3
+  question: 你们做原型和小批量吗？
+  answer: 做。我们可做单件原型和十件的小批量，使用与批量生产相同的机床和相同的检验。
+  home: true
+- id: lead-time
+  order: 4
+  question: 一张订单需要多久？
+  answer: 多数机加工零件在您批准首件后三到五周发货。钣金零件通常更快。加急订单请向我们询问交期。
+- id: inspection
+  order: 5
+  question: 你们提供检验报告吗？
+  answer: 每个首件都附有我们 CMM 出具的完整尺寸报告，需要时采用 AS9102 格式。批次报告和材料证明可按要求提供。
+- id: shipping
+  order: 6
+  question: 你们可以发货到美国以外吗？
+  answer: 可以，每周都发货到加拿大、墨西哥和德国，其他地区也可按要求发货。零件会包装固定以防移动，文件放在箱内。

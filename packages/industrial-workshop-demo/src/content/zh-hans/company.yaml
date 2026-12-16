@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-workshop.
+
+tagline: 定制标签、贴纸和吊牌，新泽西州帕特森
+description: Marlow Label Co. 在新泽西州帕特森用自己的印刷机生产定制标签、贴纸、吊牌和包装腰封。500 件起印，每单开印前都先打样，接电话的就是管车间的人。
+
+heroImage:
+  alt: 六色柔版印刷机在 Marlow 车间印制牛皮纸卷筒标签
+
+hours:
+  - days: 周一至周五
+    time: 7:00–17:00
+  - days: 周六
+    time: 8:00–12:00，仅限自提
+
+credentials:
+  insured: 已投保，产品责任险 200 万美元
+
+affiliations:
+  - Label Printers Guild of New Jersey
+  - Paterson Makers Association
+
+exportMarkets:
+  - 加拿大
+  - 墨西哥
+  - 英国
+
+guarantees:
+  - title: 开印前先打样
+    body: 在您确认电子或实物打样之前，绝不开印。
+  - title: 我们出错就重印
+    body: 印错、刀模错误或延误交期，都由我们负责补救，不收费用。
+  - title: 说好的日期
+    body: 订单确认书上的发货日，就是货物离开车间的日子。
+
+strengths:
+  - title: 自己的车间
+    body: 从印刷到后加工共六台机器，全在帕特森同一个屋檐下，没有任何工序外包。
+    icon: factory
+  - title: 小批量也欢迎
+    body: 500 枚标签即可开印。返单沿用您的印版和机台参数，第二次的成本更低。
+    icon: layers
+  - title: 拿得在手上的打样
+    body: 正式下单前，可以要求用实际材质打一份实物样。
+    icon: ruler
+  - title: 完工当天就发货
+    body: 在车间包装完毕，当天下午交给承运商，发往全美和海外。
+    icon: truck
+
+strengthsImage:
+  alt: 包装台上堆叠的成品标签卷
+
+equipment:
+  - name: 六色柔版印刷机
+    detail: 可印最宽 330 mm 的卷筒标签和贴纸，使用水性和 UV 油墨。
+    image:
+      alt: 六个印刷单元全部打开的柔版印刷机
+  - name: 数码标签印刷机
+    detail: 适合小批量和可变数据，需要的话每一枚标签都可以不同。
+    image:
+      alt: 数码印刷机正在印制一批编号标签
+  - name: 凸版印刷机
+    detail: 适用棉质卡纸吊牌和精美文具，压印深，摸得出质感。
+  - name: 烫金与压凸生产线
+    detail: 金色、银色和彩色烫金箔，无色压凸和套准压凸皆可。
+  - name: 圆压圆模切机
+    detail: 任何形状皆可，可在卷筒上半切，或全切成单张贴纸。
+  - name: 平压平模切机
+    detail: 吊牌、腰封和整张纸料，按您的刀模裁切并压线。
+
+process:
+  - title: 咨询
+    body: 告诉我们产品、数量和设计稿，或者直接请我们推荐合适的做法。
+  - title: 稿件检查
+    body: 我们检查出血、颜色和刀模线，并回复报价和发货日。
+  - title: 打样
+    body: 通过邮件发送电子样，或用实际材质打实物样。
+  - title: 生产
+    body: 在帕特森的车间完成印刷、后加工和质检。
+  - title: 发货
+    body: 完工当天包装并交给承运商。
+
+samples:
+  title: 索取我们的样品册
+  body: 把材质、工艺、烫金和几件我们的得意作品装进一个信封，美国境内的企业一律免费寄送。
+
+enquiry:
+  quantities:
+    - 500 – 1,000
+    - 1,000 – 5,000
+    - 5,000 – 25,000
+    - 25,000 以上
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: "6", label: 车间里的机器 }
+  - { count: customers, suffix: +, label: 合作的品牌 }
+  - { value: "500", label: 枚标签起印 }
+  - { value: 48 小时, label: 加急交期 }

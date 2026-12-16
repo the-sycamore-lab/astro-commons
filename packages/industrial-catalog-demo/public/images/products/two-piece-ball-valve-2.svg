@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f4f5f0"/><rect x="24" y="24" width="752" height="752" fill="none" stroke="#2b3237" stroke-opacity=".25"/>
+  <g fill="none" stroke="#2b3237" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="400" cy="420" r="150"/>
+    <circle cx="400" cy="420" r="95"/>
+    <circle cx="400" cy="420" r="55" stroke-dasharray="12 10"/>
+    <path d="M380 270v-80h40v80M350 190h100v-30H350z"/>
+    <g stroke-width="3">
+      <circle cx="290" cy="310" r="12"/><circle cx="510" cy="310" r="12"/><circle cx="290" cy="530" r="12"/><circle cx="510" cy="530" r="12"/>
+    </g>
+  </g>
+  <text x="48" y="748" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#2b3237">HV-BV2-T  end view</text>
+</svg>

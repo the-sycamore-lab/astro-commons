@@ -1,0 +1,28 @@
+---
+/**
+ * "Find a distributor": leads to /distributors. Renders nothing while the
+ * distributors collection is empty.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, hasPageContent } from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = "btn-primary", label } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const hasDistributors = await hasPageContent("/distributors", locale);
+const href = getRelativeLocaleUrl(locale, "/distributors");
+const buttonText = label ?? text.findDistributor;
+---
+
+{hasDistributors && (
+  <a href={href} class:list={["btn", className]}>
+    <Icon name="pin" size={18} />
+    <span>{buttonText}</span>
+  </a>
+)}

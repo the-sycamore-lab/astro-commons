@@ -29,6 +29,7 @@ export function getBusinessJsonLd(business: BusinessJsonLdInput): JsonLd {
     logo: business.logo,
     telephone: business.telephone,
     email: business.email,
+    faxNumber: business.faxNumber,
     foundingDate: business.founded ? String(business.founded) : undefined,
     founder: business.founder
       ? { "@type": "Person", name: business.founder }
@@ -106,6 +107,34 @@ export function getServiceJsonLd(service: ServiceJsonLdInput): JsonLd {
   };
 }
 
+/** A product without `offers`: catalogues list no prices, visitors enquire. */
+export function getProductJsonLd(product: ProductJsonLdInput): JsonLd {
+  return {
+    "@context": schemaContext,
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    url: product.url,
+    image: listOrUndefined(product.image),
+    sku: product.sku,
+    category: product.category,
+    brand: reference(product.brandId),
+  };
+}
+
+export function getItemListJsonLd(items: readonly ItemListInput[]): JsonLd {
+  return {
+    "@context": schemaContext,
+    "@type": "ItemList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}
+
 export function getFaqPageJsonLd(faqs: readonly FaqInput[]): JsonLd {
   return {
     "@context": schemaContext,
@@ -158,6 +187,7 @@ export interface BusinessJsonLdInput {
   logo?: string;
   telephone?: string;
   email?: string;
+  faxNumber?: string;
   /** The year the business opened. */
   founded?: number;
   /** The owner's name. */
@@ -214,6 +244,26 @@ export interface ServiceJsonLdInput {
   businessId?: string;
   /** Names of the towns or districts the service is offered in. */
   areaServed?: readonly string[];
+}
+
+export interface ProductJsonLdInput {
+  name: string;
+  description: string;
+  /** The product page's absolute URL. */
+  url: string;
+  /** Absolute URLs. */
+  image?: readonly string[];
+  sku?: string;
+  /** The product's category: "Woven labels". */
+  category?: string;
+  /** The business that makes it, from `getBusinessId`. */
+  brandId?: string;
+}
+
+export interface ItemListInput {
+  name: string;
+  /** Absolute URL. */
+  url: string;
 }
 
 export interface FaqInput {

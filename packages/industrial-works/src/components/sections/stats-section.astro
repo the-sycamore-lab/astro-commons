@@ -1,0 +1,35 @@
+---
+/**
+ * The company's figures (company.yaml `stats`, a count resolved from its
+ * collection) in the ruled fields of one outlined strip, each figure in large
+ * lettering over its label. Renders nothing without figures.
+ */
+import { getText, listStats } from "../../content/server";
+
+interface Props {
+  title?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.stats.title } = Astro.props;
+const stats = await listStats(locale);
+const hasStats = stats.length > 0;
+---
+
+{hasStats && (
+  <section class="py-10 sm:py-14">
+    <div class="wrap">
+      <h2 class="sr-only">{title}</h2>
+      <ul class="grid grid-cols-2 cells border-[1.5px] border-base-content/80 bg-base-200 lg:auto-cols-fr lg:grid-flow-col">
+        {stats.map((stat) => (
+          <li class="flex flex-col justify-between gap-3 p-5 sm:p-6">
+            <p class="font-display text-4xl text-primary sm:text-6xl">
+              {stat.value}
+            </p>
+            <p class="lettering text-base">{stat.label}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

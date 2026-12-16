@@ -1,0 +1,20 @@
+---
+/**
+ * Hero variant: a statement with the markets served. The headline and intro
+ * over "Industries we serve" and "Contact sales", beside the list of
+ * industries with their number of products. The default. Without industries
+ * the list goes and "View products" leads.
+ * Built from HeroMarketsSectionContainer and parts a site can recompose.
+ */
+import { LeadButtons } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+import HeroMarketsSectionContainer from "./hero-markets-section-container.astro";
+import MarketsList from "./markets-list.astro";
+
+type Props = HeroComponentProps;
+---
+
+<HeroMarketsSectionContainer {...Astro.props}>
+  <LeadButtons slot="actions" />
+  <MarketsList slot="markets" />
+</HeroMarketsSectionContainer>

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
+- id: juniper-flats
+  quote: 整座水廠改建，我們指定採用 Halvorsen 法蘭閥門。經銷商有現貨，貨車卸下來的東西和規格書一致。
+  author: Marisol Okafor
+  role: 水務區工程師
+  company: Juniper Flats Water District
+  rating: 5
+  source: Google
+  date: 2026-05-20
+  featured: true
+- id: larkhollow
+  quote: 我們清洗管線上的致動閥門送來時已經安裝、設定並測試完畢。我們直接鎖上去，之後已經動作了數千次。
+  author: Pete Lindqvist
+  role: 釀酒師傅
+  company: Larkhollow Brewing
+  rating: 5
+  source: Google
+  date: 2026-02-11
+  featured: true
+- id: bramblecrest
+  quote: 有一支逆止閥在星期五故障。我們的經銷商打電話到塔爾薩，星期六替換品就送到現場，測試報告也放在箱子裡。
+  author: Dwayne Castellano
+  role: 維修主管
+  company: Bramblecrest Midstream
+  rating: 5
+  featured: true

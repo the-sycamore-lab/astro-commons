@@ -1,0 +1,25 @@
+---
+/**
+ * CTA variant: a request for quote on an outlined sheet. "Request a quote"
+ * leads, the phone number follows, and every other channel sits under a
+ * centre line. The default. Each channel goes when contact leaves it out.
+ * Built from CtaRfqSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { CallButton, ContactLinks, EnquireButton } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+import CtaRfqSectionContainer from "./cta-rfq-section-container.astro";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+---
+
+<CtaRfqSectionContainer {...Astro.props}>
+  <EnquireButton slot="actions" class="btn-lg btn-primary" />
+  <CallButton slot="actions" class="btn-outline btn-lg" />
+  <ContactLinks
+    slot="bottom"
+    title={text.contactLinks.title}
+    exclude={["call"]}
+  />
+</CtaRfqSectionContainer>

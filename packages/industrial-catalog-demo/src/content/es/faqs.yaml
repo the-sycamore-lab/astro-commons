@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
+- id: where-to-buy
+  order: 1
+  question: ¿Puedo comprarles directamente?
+  answer: Las piezas en existencia se consiguen más rápido con un distribuidor cercano, con las condiciones de cuenta que ya tienes. Para cantidades de proyecto, fabricaciones especiales o lo que no está en existencia, pídenos una cotización.
+  home: true
+- id: part-numbers
+  order: 2
+  question: ¿Cómo se lee un número de parte?
+  answer: Las letras indican la línea de producto y el sufijo la conexión de extremo o la opción; así, HV-BV2-T es una válvula de bola de dos piezas con extremos roscados. La ficha técnica enumera todas las opciones.
+  home: true
+- id: cross-reference
+  order: 3
+  question: ¿Pueden igualar una válvula de otro fabricante?
+  answer: Envíanos el número de parte del otro fabricante o una foto de la placa de datos, y un ingeniero encontrará la pieza Halvorsen que encaja en la misma línea.
+  home: true
+- id: lead-time
+  order: 4
+  question: ¿Cuánto tarda un pedido?
+  answer: Las piezas en existencia se envían en un plazo de 48 horas. Las válvulas con actuador se montan y se prueban en una a dos semanas; las fabricaciones especiales se cotizan con su propia fecha.
+- id: test-reports
+  order: 5
+  question: ¿Las válvulas incluyen informes de prueba?
+  answer: Cada válvula se prueba antes de enviarse. Pide el informe de prueba y los certificados de material con tu pedido y se empacan con las válvulas sin costo.
+- id: specials
+  order: 6
+  question: ¿Hacen fabricaciones especiales?
+  answer: Sí. Otros materiales de asiento, vástagos extendidos, limpieza para oxígeno y conexiones de extremo especiales se cotizan por encargo.

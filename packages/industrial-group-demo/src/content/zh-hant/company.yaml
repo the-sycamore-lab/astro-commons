@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+
+tagline: 為各建設產業供應扣件，自 1961 年起
+description: Meridian Fastening Systems 在墨西哥蒙特雷與台灣台中的自有廠房製造螺栓、螺帽、錨栓與軌道扣件，並從北卡羅來納州夏洛特銷售給 38 個國家的車輛製造商、營造商、鐵路業者與風力發電場。
+
+heroImage:
+  alt: 冷鍛成形的法蘭螺栓從蒙特雷廠的冷鍛成形線下線
+
+hours:
+  - days: 週一至週五
+    time: 上午 8 點至下午 6 點（美東時間）
+  - days: 業務辦事處
+    time: 依各地區辦公時間
+
+credentials:
+  insured: 已投保產品責任險與產品召回險，5000 萬美元
+
+affiliations:
+  - Industrial Fasteners Institute
+  - North American Rail Suppliers Council
+  - Wind Supply Chain Forum
+
+exportMarkets:
+  - 美國與加拿大
+  - 墨西哥與巴西
+  - 歐盟
+  - 台灣、日本與韓國
+
+guarantees:
+  - title: 可追溯至鋼捲
+    body: 每個箱子都標有批號，可追溯到鋼捲、熱處理批次與試驗報告。
+  - title: 核准的零件維持核准狀態
+    body: 經貴公司工程師核准的零件，在您核准變更之前，一律以相同方式製造。
+  - title: 雙廠供貨
+    body: 專案用零件可在蒙特雷與台中兩地生產，因此一座廠房可以替另一座分擔。
+
+strengths:
+  - title: 自有廠房
+    body: 成形、熱處理與塗層在蒙特雷與台中的廠房內一貫完成，而非外購。
+    icon: factory
+  - title: 就近的在地業務
+    body: 夏洛特、蒙特雷、鹿特丹與台中的業務辦事處，以您的幣別與時區報價。
+    icon: globe
+  - title: 工程支援
+    body: 應用工程師協助選擇強度等級、塗層與鎖緊方式，並在我們的實驗室測試接合。
+    icon: gauge
+  - title: 專案物流
+    body: 為車輛與鐵路專案提供看板補貨、寄售庫存與順序供貨。
+    icon: truck
+
+strengthsImage:
+  alt: Meridian 應用工程師在夏洛特實驗室進行扭力—張力試驗
+
+# How products are tested, for the quality page.
+inspection:
+  - title: 硬度與拉伸試驗
+    body: 每個熱處理批次都做硬度試驗，並從每批取樣拉伸至斷裂。
+  - title: 扭力—張力試驗
+    body: 有塗層的零件在扭力—張力試驗台上測試，以確認符合圖面要求的摩擦係數。
+  - title: 鹽霧試驗
+    body: 塗層在鹽霧試驗箱中測試，時數依各客戶標準的要求。
+  - title: 光學篩選
+    body: 與安全相關的汽車零件 100% 通過相機篩選，檢查長度、螺紋與頭部缺陷。
+
+# The lines and machines across the plants, for /locations.
+equipment:
+  - name: 六模冷鍛成形機
+    site: 蒙特雷
+    detail: 冷鍛成形法蘭螺栓與輪胎螺栓，規格 M6 至 M20，每分鐘最高 180 件。
+  - name: 連續網帶爐
+    site: 蒙特雷
+    detail: 兩條生產線在可控氣氛下，每小時淬火並回火 4 公噸零件。
+  - name: 熱鍛壓機
+    site: 台中
+    detail: 鍛造塔筒螺栓、錨栓與軌道螺栓，最大 M72、長度達 1.2 m。
+    image:
+      alt: 台中廠的熱鍛壓機與一支燒紅的螺栓胚料
+  - name: 熱處理後滾牙
+    site: 台中
+    detail: 對有疲勞等級要求的塔筒與葉片螺栓，在硬化後滾製螺紋，以延長使用壽命。
+  - name: 鋅鋁塗層生產線
+    site: 蒙特雷與台中
+    detail: 浸塗離心與噴塗生產線，用於車輛製造商與風力發電場指定的鋅鋁塗層系統。
+
+# The company's history, oldest first, for the about page.
+timeline:
+  - year: 1961
+    title: 創立於夏洛特
+    body: 兩兄弟開設螺栓與螺帽倉庫，供應卡羅來納州的紡織廠。
+  - year: 1978
+    title: 供應美國東南部的結構螺栓
+    body: Meridian 開始製造用於鋼構建築與橋梁的高強度結構螺栓。
+  - year: 1994
+    title: 蒙特雷廠啟用
+    body: 在墨西哥北部車廠附近進行冷鍛成形與熱處理。
+  - year: 2008
+    title: 台中廠加入集團
+    body: 大直徑熱鍛，並作為服務亞洲客戶的據點。
+  - year: 2016
+    title: 首批風力發電場塔筒螺栓
+  - year: 2024
+    title: 取得 ISO/TS 22163 鐵路認證
+    body: 軌夾與軌道螺栓獲三家北美鐵路公司核准。
+
+# Files that belong to no one product, listed first on /downloads.
+downloads:
+  - label: 2026 年產品型錄（PDF）
+    href: /downloads/meridian-catalogue-2026.pdf
+  - label: 2025 年度報告（PDF）
+    href: /downloads/meridian-annual-review-2025.pdf
+
+enquiry:
+  quantities:
+    - 每年少於 10,000 件
+    - 每年 10,000 – 100,000 件
+    - 每年 100,000 – 100 萬件
+    - 每年超過 100 萬件
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: 14 億, label: 2025 年出貨的扣件 }
+  - { value: "2,150", label: 三個國家的員工 }
+  - { value: "38", label: 出貨的國家 }
+  - { count: industries, label: 我們供應零件的產業 }
+salesContacts:
+  - region: 北美
+    name: Dana Whitfield，業務總監
+    phone: +1 704 555 0144
+    phoneHref: tel:+17045550144
+    email: na.sales@example-meridianfastening.com
+  - region: 北美
+    name: 鐵路與軌道運輸窗口
+    phone: +1 704 555 0130 分機 2
+    phoneHref: tel:+17045550130,2
+    email: rail@example-meridianfastening.com
+  - region: 墨西哥與拉丁美洲
+    name: Rodrigo Saldívar，區域經理
+    phone: +52 81 5550 2210
+    email: latam.sales@example-meridianfastening.com
+  - region: 歐洲與中東
+    name: Jana Novák，大客戶業務
+    phone: +31 10 555 0172
+    email: emea.sales@example-meridianfastening.com
+  - region: 亞太地區
+    email: apac.sales@example-meridianfastening.com
+contact:
+  address:
+    city: 夏洛特

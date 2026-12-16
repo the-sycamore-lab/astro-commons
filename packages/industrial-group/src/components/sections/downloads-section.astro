@@ -1,0 +1,50 @@
+---
+/**
+ * The company's own downloads (company.yaml `downloads`: the full catalogue,
+ * guides) under a section heading, with a link to /downloads, which also
+ * lists every product's datasheets. Renders nothing without one of
+ * company.yaml's downloads.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { DownloadList, Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  data: { downloads },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const { title = text.downloads.general, intro = text.downloads.intro } =
+  Astro.props;
+const hasDownloads = downloads.length > 0;
+const downloadsHref = getRelativeLocaleUrl(locale, "/downloads");
+---
+
+{hasDownloads && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <DownloadList downloads={downloads} class="max-w-3xl" />
+      <p class="mt-10">
+        <a href={downloadsHref} class="btn btn-outline">
+          <span>{text.downloads.seeAll}</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      </p>
+    </div>
+  </section>
+)}

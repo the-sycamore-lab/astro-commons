@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-workshop.
+- id: quote
+  order: 1
+  question: 怎么获取报价？
+  answer: 请通过咨询表单发来产品、尺寸、数量和设计稿，或者直接打电话到车间。我们会在一个工作日内报价。
+  home: true
+- id: minimum
+  order: 2
+  question: 起订量是多少？
+  answer: 多数产品为 500 枚标签或吊牌，模切贴纸为 250 枚。同一单的返单可以更少。
+  home: true
+- id: lead-time
+  order: 3
+  question: 订单要多久？
+  answer: 多数订单在您确认打样后 7 至 10 个工作日发货，加急单最快 48 小时内发货。
+  home: true
+- id: proof
+  order: 4
+  question: 我会看到打样吗？
+  answer: 一定会。每单都会通过邮件发送电子样，您也可以要求用实际材质打实物样。
+- id: samples
+  order: 5
+  question: 可以先看看你们的作品吗？
+  answer: 索取样品册，我们会免费寄给您各种材质、工艺和几件成品。
+- id: shipping
+  order: 6
+  question: 发货到哪里？怎么发？
+  answer: 全美各地通过 UPS 或货运发货，也发往加拿大、墨西哥和英国。订单包装完成当天就会出厂，本地客户也可以到 Railroad Avenue 自提。

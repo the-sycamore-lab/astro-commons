@@ -1,0 +1,32 @@
+import { collectionIds } from "@sycamore-lab/astro-industrial-workshop/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-industrial-workshop/server";
+import { singletonEntryIds } from "@sycamore-lab/astro-industrial-workshop/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "pa",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const emailHref =
+  company.contact.email && `mailto:${company.contact.email}`;
+
+<PrivacyLayout title="ਗੋਪਨੀਯਤਾ ਨੀਤੀ">
+
+{company.legalName} ਪੁੱਛਗਿੱਛ ਫ਼ਾਰਮ ਜਾਂ ਈਮੇਲ ਰਾਹੀਂ ਤੁਹਾਡੇ ਭੇਜੇ ਵੇਰਵੇ (ਨਾਂ, ਕੰਪਨੀ, ਈਮੇਲ, ਫ਼ੋਨ ਅਤੇ ਤੁਸੀਂ ਕੀ ਛਪਵਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ) ਸਿਰਫ਼ ਕੋਟੇਸ਼ਨ ਦੇਣ, ਤੁਹਾਡਾ ਆਰਡਰ ਪੂਰਾ ਕਰਨ ਅਤੇ ਤੁਹਾਨੂੰ ਜਵਾਬ ਦੇਣ ਲਈ ਵਰਤਦੀ ਹੈ। ਅਸੀਂ ਇਹ ਵੇਚਦੇ ਜਾਂ ਸਾਂਝੇ ਨਹੀਂ ਕਰਦੇ।
+
+ਇਹ ਸਾਈਟ ਇਸ਼ਤਿਹਾਰੀ ਜਾਂ ਟਰੈਕਿੰਗ ਕੂਕੀਜ਼ ਨਹੀਂ ਵਰਤਦੀ।
+
+{emailHref && (
+
+  <p>
+    ਇਹ ਪੁੱਛਣ ਲਈ ਕਿ ਸਾਡੇ ਕੋਲ ਤੁਹਾਡੇ ਬਾਰੇ ਕੀ ਹੈ, ਜਾਂ ਉਸਨੂੰ ਮਿਟਵਾਉਣ ਲਈ, ਈਮੇਲ ਕਰੋ{" "}
+    <a href={emailHref}>{company.contact.email}</a>।
+  </p>
+)}
+
+ਲਾਂਚ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਪੰਨੇ ਨੂੰ ਗਾਹਕ ਦੀ ਆਪਣੀ ਨੀਤੀ ਨਾਲ ਬਦਲ ਦਿਓ।
+
+</PrivacyLayout>

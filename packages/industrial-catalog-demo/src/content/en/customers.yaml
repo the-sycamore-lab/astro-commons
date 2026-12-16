@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/customers.schema.json
+#
+# The companies whose plants run on our parts. Every entry needs a unique `id`.
+# Logos live in public/customers/. Field docs: the customer schema in
+# @sycamore-lab/astro-business-schemas.
+- id: bramblecrest-midstream
+  name: Bramblecrest Midstream
+  logo: /customers/bramblecrest-midstream.svg
+  group: Oil, gas and chemicals
+  featured: true
+- id: sandplum-refining
+  name: Sandplum Refining
+  logo: /customers/sandplum-refining.svg
+  url: https://example-sandplumrefining.com
+  group: Oil, gas and chemicals
+  featured: true
+- id: arkose-field-services
+  name: Arkose Field Services
+  logo: /customers/arkose-field-services.svg
+  group: Oil, gas and chemicals
+  featured: true
+- id: switchgrass-process
+  name: Switchgrass Process Systems
+  logo: /customers/switchgrass-process.svg
+  group: Oil, gas and chemicals
+  featured: true
+- id: westvale-chemical
+  name: Westvale Chemical
+  logo: /customers/westvale-chemical.svg
+  colorLogo: true
+  group: Oil, gas and chemicals
+- id: hartline-boiler
+  name: Hartline Boiler Works
+  group: Oil, gas and chemicals
+- id: juniper-flats-water
+  name: Juniper Flats Water District
+  logo: /customers/juniper-flats-water.svg
+  group: Water, food and farms
+  featured: true
+- id: larkhollow-brewing
+  name: Larkhollow Brewing
+  logo: /customers/larkhollow-brewing.svg
+  group: Water, food and farms
+  featured: true
+- id: pecanwood-dairy
+  name: Pecanwood Dairy Co-op
+  logo: /customers/pecanwood-dairy.svg
+  group: Water, food and farms
+  featured: true
+- id: turnrow-irrigation
+  name: Turnrow Irrigation
+  logo: /customers/turnrow-irrigation.svg
+  group: Water, food and farms
+  featured: true
+- id: ironbark-fire
+  name: Ironbark Fire Protection
+  logo: /customers/ironbark-fire.svg
+  group: Water, food and farms
+- id: coldsprings-utilities
+  name: Coldsprings Municipal Utilities
+  group: Water, food and farms

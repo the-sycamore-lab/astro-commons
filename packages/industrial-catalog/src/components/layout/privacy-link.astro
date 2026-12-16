@@ -1,0 +1,14 @@
+---
+/** Link to the privacy page. */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const privacyHref = getRelativeLocaleUrl(locale, "/privacy");
+---
+
+<a href={privacyHref} class="link link-hover">
+  {text.footer.privacy}
+</a>

@@ -1,0 +1,39 @@
+---
+/**
+ * CtaCorrespondenceSection's frame: the section heading, then `panels` side
+ * by side (stacked on a phone) and `bottom` under them. Renders nothing when
+ * `panels` and `bottom` both render nothing. Fill it with the parts
+ * CtaCorrespondenceSection uses (WritePanel, CallPanel, ContactLinks) to
+ * build a CTA that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import { SectionHeading } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.correspondence.title, intro } = Astro.props;
+const panels = (await Astro.slots.render("panels")).trim();
+const bottom = (await Astro.slots.render("bottom")).trim();
+const hasPanels = panels !== "";
+const hasBottom = bottom !== "";
+const hasWayToAsk = hasPanels || hasBottom;
+---
+
+{hasWayToAsk && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      {hasPanels && (
+        <div class="flex flex-col gap-12 lg:flex-row lg:gap-8">
+          <Fragment set:html={panels} />
+        </div>
+      )}
+      {hasBottom && (
+        <div class="mt-12">
+          <Fragment set:html={bottom} />
+        </div>
+      )}
+    </div>
+  </section>
+)}

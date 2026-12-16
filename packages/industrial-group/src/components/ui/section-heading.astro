@@ -1,0 +1,55 @@
+---
+/**
+ * A section's heading as an annual report sets it: a rule in the ink across
+ * the page, the title in the light grotesque in the first five columns, and
+ * the intro in the narrative serif in a column of its own beside it (under
+ * it on a phone, or when `stacked`). Anything in the slot goes under the
+ * intro.
+ */
+interface Props {
+  title: string;
+  intro?: string;
+  class?: string;
+  as?: "h1" | "h2";
+  /** Keep the intro under the title on wide screens, e.g. in a narrow column. */
+  stacked?: boolean;
+}
+const {
+  title,
+  intro,
+  class: className = "",
+  as: Tag = "h2",
+  stacked = false,
+} = Astro.props;
+const hasSlot = Astro.slots.has("default");
+const titleClass = stacked
+  ? "col-span-4 lg:col-span-12"
+  : "col-span-4 lg:col-span-5";
+const introClass = stacked
+  ? "col-span-4 mt-4 max-w-xl lg:col-span-12"
+  : "col-span-4 mt-4 max-w-2xl lg:col-span-6 lg:col-start-7 lg:mt-1";
+const slotClass =
+  intro || stacked ? introClass : `${introClass} lg:row-start-1`;
+---
+
+<div
+  class:list={["mb-10 border-t border-base-content pt-5 sm:mb-14", className]}
+>
+  <div class="report-grid">
+    <Tag class:list={["font-display text-4xl sm:text-5xl", titleClass]}>
+      {title}
+    </Tag>
+    {intro && (
+      <p
+        class:list={["font-narrative text-lg text-base-content/80", introClass]}
+      >
+        {intro}
+      </p>
+    )}
+    {hasSlot && (
+      <div class={slotClass}>
+        <slot />
+      </div>
+    )}
+  </div>
+</div>

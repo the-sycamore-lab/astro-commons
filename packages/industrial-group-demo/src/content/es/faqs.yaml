@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`; `order` keeps
+# them in this file's order. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+- id: who-to-ask
+  order: 1
+  question: ¿A quién le pido una cotización?
+  answer: A la oficina de ventas del país al que se entregan las piezas. Ella maneja tus precios, cotiza en tu moneda y reserva la planta que fabricará las piezas. La página de contacto enumera la oficina de cada región.
+  home: true
+- id: minimum-order
+  order: 2
+  question: ¿Cuál es el pedido mínimo?
+  answer: Depende de la pieza. Los pernos estructurales y anclajes de línea empiezan en unos pocos miles de piezas; las piezas hechas a tu plano empiezan en una corrida de producción, normalmente de 50,000 piezas. Cada página de producto indica su mínimo.
+  home: true
+- id: lead-time
+  order: 3
+  question: ¿Cuánto tarda una pieza nueva?
+  answer: De seis a ocho semanas desde un plano aprobado hasta el primer lote de producción, incluidas las muestras y el PPAP cuando tu industria lo pide. Los pedidos repetidos se envían por kanban o según un calendario.
+  home: true
+- id: which-plant
+  order: 4
+  question: ¿Qué planta fabrica mis piezas?
+  answer: Las piezas formadas en frío hasta M20 vienen de Monterrey; las forjadas en caliente y las de gran diámetro, de Taichung. Las piezas de programa pueden aprobarse en ambas plantas, así que una puede respaldar a la otra.
+- id: certificates
+  order: 5
+  question: ¿Las piezas vienen con certificados?
+  answer: Cada envío lleva un número de lote y un certificado de inspección conforme a EN 10204 3.1. Los certificados de material y los informes de pruebas de cada lote se conservan en archivo durante quince años.
+- id: shipping
+  order: 6
+  question: ¿Desde dónde envían?
+  answer: Las piezas de programa se envían directamente desde las plantas. Las piezas de línea se envían desde nuestros almacenes de Charlotte y Róterdam, normalmente en dos días hábiles.

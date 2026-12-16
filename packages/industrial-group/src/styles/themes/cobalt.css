@@ -1,0 +1,76 @@
+/*
+ * Cobalt: the same report in the group's house color. Blue-white stock, navy
+ * ink, figures and buttons in cobalt, a teal marker, and a deep cobalt band
+ * for the closing call to action.
+ * Import after the library's styles (@sycamore-lab/astro-industrial-group/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f4f5f9;
+  --color-base-200: #ffffff;
+  --color-base-300: #d8dcea;
+  --color-base-content: #0d1432;
+  --color-primary: #1f3fb0;
+  --color-primary-content: #f5f7ff;
+  --color-secondary: #2b3560;
+  --color-secondary-content: #f5f7ff;
+  --color-accent: #0e6f63;
+  --color-accent-content: #ffffff;
+  --color-neutral: #14246a;
+  --color-neutral-content: #e9edff;
+  --color-info: #1f3fb0;
+  --color-info-content: #f5f7ff;
+  --color-success: #1f6b45;
+  --color-success-content: #ffffff;
+  --color-warning: #8a5a00;
+  --color-warning-content: #ffffff;
+  --color-error: #a3241b;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --figure: #1f3fb0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0d1230;
+  --color-base-200: #151b3d;
+  --color-base-300: #262e58;
+  --color-base-content: #e4e8f7;
+  --color-primary: #93a8ff;
+  --color-primary-content: #0d1230;
+  --color-secondary: #2b3560;
+  --color-secondary-content: #e4e8f7;
+  --color-accent: #5fd0bd;
+  --color-accent-content: #0d1230;
+  --color-neutral: #0a1a52;
+  --color-neutral-content: #e4e8f7;
+  --color-info: #93a8ff;
+  --color-info-content: #0d1230;
+  --color-success: #6fcf9a;
+  --color-success-content: #0d1230;
+  --color-warning: #e3b04b;
+  --color-warning-content: #0d1230;
+  --color-error: #ff8a7a;
+  --color-error-content: #0d1230;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --figure: #93a8ff;
+}

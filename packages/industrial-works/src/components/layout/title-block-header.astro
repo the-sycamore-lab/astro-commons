@@ -1,0 +1,28 @@
+---
+/**
+ * Header variant: the logo, the links, the quote button and the phone in the
+ * ruled fields of a title block. "Request a quote" leads; the phone follows,
+ * shrinking to its icon below xl. On a phone the quote button moves into the
+ * menu. The default.
+ * Built from TitleBlockHeaderContainer and parts a site can recompose.
+ */
+import { CallButton, EnquireButton, Logo } from "../ui";
+import HeaderControls from "./header-controls.astro";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+import TitleBlockHeaderContainer from "./title-block-header-container.astro";
+---
+
+<TitleBlockHeaderContainer>
+  <Logo slot="start" />
+  <NavLinks slot="nav" />
+  <EnquireButton slot="end" class="hidden btn-primary btn-sm sm:inline-flex" />
+  <CallButton slot="end" class="hidden btn-ghost btn-sm xl:inline-flex" />
+  <CallButton
+    slot="end"
+    label=""
+    class="btn-square btn-ghost btn-sm xl:hidden"
+  />
+  <HeaderControls slot="end" />
+  <MobileNav slot="end" />
+</TitleBlockHeaderContainer>

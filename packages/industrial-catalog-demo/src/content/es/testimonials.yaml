@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
+- id: juniper-flats
+  quote: Especificamos válvulas con bridas Halvorsen para toda la reconstrucción de la planta. El distribuidor las tenía en existencia y las fichas técnicas coincidían con lo que bajó del camión.
+  author: Marisol Okafor
+  role: Ingeniería del distrito
+  company: Juniper Flats Water District
+  rating: 5
+  source: Google
+  date: 2026-05-20
+  featured: true
+- id: larkhollow
+  quote: Las válvulas con actuador de nuestra línea de limpieza llegaron montadas, ajustadas y probadas. Las atornillamos y desde entonces han ciclado miles de veces.
+  author: Pete Lindqvist
+  role: Maestro cervecero
+  company: Larkhollow Brewing
+  rating: 5
+  source: Google
+  date: 2026-02-11
+  featured: true
+- id: bramblecrest
+  quote: Una válvula de retención falló un viernes. Nuestro distribuidor llamó a Tulsa y el sábado ya estaban en el sitio las de reemplazo, con los informes de prueba en la caja.
+  author: Dwayne Castellano
+  role: Supervisor de mantenimiento
+  company: Bramblecrest Midstream
+  rating: 5
+  featured: true

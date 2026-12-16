@@ -1,0 +1,37 @@
+---
+/**
+ * ContactSection's frame: `details` as ruled cells on the card stock, `links`
+ * under them, and `map` beside them from lg up. Without `map` (or when it
+ * renders nothing) the details take the full width. Fill it with the parts
+ * ContactSection uses (AddressBlock, PhoneBlock, FaxBlock, EmailBlock,
+ * HoursBlock, ContactLinks, MapBlock) to build a contact page that leaves
+ * some of them out.
+ */
+const details = (await Astro.slots.render("details")).trim();
+const map = (await Astro.slots.render("map")).trim();
+const hasDetails = details !== "";
+const hasMap = map !== "";
+const layoutClass = hasMap
+  ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
+  : "";
+const detailsGrid = hasMap ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
+---
+
+<section class="wrap pb-20">
+  <div class:list={["grid gap-8 lg:gap-12", layoutClass]}>
+    <div>
+      {hasDetails && (
+        <div
+          class:list={[
+            "grid ruled-grid border-y border-t-base-content border-b-base-content/20",
+            detailsGrid,
+          ]}
+        >
+          <Fragment set:html={details} />
+        </div>
+      )}
+      <slot name="links" />
+    </div>
+    {hasMap && <Fragment set:html={map} />}
+  </div>
+</section>

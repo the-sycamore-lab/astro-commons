@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`; `order` keeps
+# them in this file's order. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+- id: who-to-ask
+  order: 1
+  question: 要向誰索取報價？
+  answer: 請洽零件交貨所在國家的業務辦事處。該辦事處掌握您的價格、以您的幣別報價，並安排製造零件的廠房。聯絡頁面列出各地區的辦事處。
+  home: true
+- id: minimum-order
+  order: 2
+  question: 最低訂購量是多少？
+  answer: 視零件而定。標準庫存的結構螺栓與錨栓幾千件起訂；依您圖面製造的零件則以一個生產批量起訂，通常為 50,000 件。各產品頁面標示其最低訂購量。
+  home: true
+- id: lead-time
+  order: 3
+  question: 新零件需要多久？
+  answer: 從圖面核准到首批量產批次需六至八週，包含您所屬產業要求的樣品與 PPAP。後續訂單依看板或排程出貨。
+  home: true
+- id: which-plant
+  order: 4
+  question: 我的零件由哪座廠房製造？
+  answer: M20 以下的冷鍛零件來自蒙特雷；熱鍛與大直徑零件來自台中。專案用零件可在兩座廠房都取得核准，因此一座可以替另一座分擔。
+- id: certificates
+  order: 5
+  question: 零件附有證明文件嗎？
+  answer: 每批出貨都附有批號與符合 EN 10204 3.1 的檢驗證明。每個批次的材料證明與試驗報告均歸檔保存十五年。
+- id: shipping
+  order: 6
+  question: 從哪裡出貨？
+  answer: 專案用零件直接從廠房出貨。庫存零件從我們位於夏洛特與鹿特丹的倉庫出貨，通常在兩個工作天內。

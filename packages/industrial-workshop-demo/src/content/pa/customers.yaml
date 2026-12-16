@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../.astro/collections/customers.schema.json
+#
+# The companies we print for. Every entry needs a unique `id`. Logos live in
+# public/customers/. Field docs: the customer schema in
+# @sycamore-lab/astro-business-schemas.
+- id: brickyard-coffee
+  name: Brickyard Coffee Roasters
+  logo: /customers/brickyard-coffee.svg
+  group: ਖਾਣ-ਪੀਣ
+  featured: true
+- id: halsey-hot-sauce
+  name: Halsey Hot Sauce
+  logo: /customers/halsey-hot-sauce.svg
+  url: https://example-halseyhotsauce.com
+  group: ਖਾਣ-ਪੀਣ
+  featured: true
+- id: kettle-ridge
+  name: Kettle Ridge Farms
+  logo: /customers/kettle-ridge.svg
+  group: ਖਾਣ-ਪੀਣ
+  featured: true
+- id: northgate-apparel
+  name: Northgate Apparel
+  logo: /customers/northgate-apparel.svg
+  group: ਕੱਪੜੇ ਅਤੇ ਘਰ
+  featured: true
+- id: pine-and-pollen
+  name: Pine & Pollen Apothecary
+  logo: /customers/pine-and-pollen.svg
+  colorLogo: true
+  group: ਕੱਪੜੇ ਅਤੇ ਘਰ
+  featured: true
+- id: ostrander-knitworks
+  name: Ostrander Knitworks
+  group: ਕੱਪੜੇ ਅਤੇ ਘਰ
+  featured: true
+- id: bayside-candle
+  name: Bayside Candle Works
+  logo: /customers/bayside-candle.svg
+  group: ਕੱਪੜੇ ਅਤੇ ਘਰ
+- id: passaic-falls-brewing
+  name: Passaic Falls Brewing
+  group: ਖਾਣ-ਪੀਣ
+- id: ashby-hollow-honey
+  name: Ashby Hollow Honey Co.
+  logo: /customers/ashby-hollow-honey.svg
+  group: ਖਾਣ-ਪੀਣ
+  featured: true
+- id: millrace-soap
+  name: Millrace Soap & Sundry
+  logo: /customers/millrace-soap.svg
+  group: ਕੱਪੜੇ ਅਤੇ ਘਰ
+  featured: true
+- id: quillfeather-bakery
+  name: Quillfeather Bakery
+  logo: /customers/quillfeather-bakery.svg
+  group: ਖਾਣ-ਪੀਣ
+- id: hollis-and-vane
+  name: Hollis & Vane Leather Goods
+  logo: /customers/hollis-and-vane.svg
+  group: ਕੱਪੜੇ ਅਤੇ ਘਰ

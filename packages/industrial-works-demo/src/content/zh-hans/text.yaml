@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Copy this company words differently, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-industrial-works.
+
+hero:
+  title: 按您的图纸加工和成形。
+customers:
+  title: 正在批量生产的零件，客户有

@@ -1,0 +1,76 @@
+/*
+ * Steel: an annual report printed on cool white stock. Graphite ink, figures
+ * in the ink, steel-blue buttons, one oxide-orange marker, and a dark steel
+ * band for the closing call to action. The default.
+ * Import after the library's styles (@sycamore-lab/astro-industrial-group/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #eef1f3;
+  --color-base-200: #ffffff;
+  --color-base-300: #d5dbe0;
+  --color-base-content: #141b22;
+  --color-primary: #1d4466;
+  --color-primary-content: #f4f7fa;
+  --color-secondary: #33414e;
+  --color-secondary-content: #f4f7fa;
+  --color-accent: #a3441b;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1b242d;
+  --color-neutral-content: #e6ebef;
+  --color-info: #1d4466;
+  --color-info-content: #f4f7fa;
+  --color-success: #1f6b45;
+  --color-success-content: #ffffff;
+  --color-warning: #8a5a00;
+  --color-warning-content: #ffffff;
+  --color-error: #a3241b;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --figure: #141b22;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #11161b;
+  --color-base-200: #192028;
+  --color-base-300: #2a333d;
+  --color-base-content: #e2e7eb;
+  --color-primary: #9ec4e2;
+  --color-primary-content: #0d1720;
+  --color-secondary: #33414e;
+  --color-secondary-content: #e2e7eb;
+  --color-accent: #f0996b;
+  --color-accent-content: #11161b;
+  --color-neutral: #1f2b37;
+  --color-neutral-content: #e2e7eb;
+  --color-info: #9ec4e2;
+  --color-info-content: #11161b;
+  --color-success: #6fcf9a;
+  --color-success-content: #11161b;
+  --color-warning: #e3b04b;
+  --color-warning-content: #11161b;
+  --color-error: #ff8a7a;
+  --color-error-content: #11161b;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --figure: #e2e7eb;
+}

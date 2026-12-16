@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+
+tagline: 为各建设行业供应紧固件，自 1961 年起
+description: Meridian Fastening Systems 在墨西哥蒙特雷和台湾台中的自有工厂生产螺栓、螺母、锚栓和轨道紧固件，并从北卡罗来纳州夏洛特销售给 38 个国家的车辆制造商、建筑商、铁路公司和风电场。
+
+heroImage:
+  alt: 冷镦成形的法兰螺栓从蒙特雷工厂的冷镦线下线
+
+hours:
+  - days: 周一至周五
+    time: 上午 8 点至下午 6 点（美国东部时间）
+  - days: 销售办事处
+    time: 按各地区办公时间
+
+credentials:
+  insured: 已投保产品责任险和产品召回险，5000 万美元
+
+affiliations:
+  - Industrial Fasteners Institute
+  - North American Rail Suppliers Council
+  - Wind Supply Chain Forum
+
+exportMarkets:
+  - 美国和加拿大
+  - 墨西哥和巴西
+  - 欧盟
+  - 台湾、日本和韩国
+
+guarantees:
+  - title: 可追溯到钢卷
+    body: 每个箱子都标有批号，可追溯到钢卷、热处理批次和试验报告。
+  - title: 已批准的零件保持批准状态
+    body: 经贵公司工程师批准的零件，在您批准变更之前，一律以相同方式制造。
+  - title: 双工厂供货
+    body: 项目用零件可在蒙特雷和台中两地生产，因此一座工厂可以替另一座分担。
+
+strengths:
+  - title: 自有工厂
+    body: 成形、热处理和涂层在蒙特雷和台中的工厂内一体完成，而非外购。
+    icon: factory
+  - title: 您所在地区的销售
+    body: 夏洛特、蒙特雷、鹿特丹和台中的销售办事处，按您的币种和时区报价。
+    icon: globe
+  - title: 工程支持
+    body: 应用工程师协助选择强度等级、涂层和拧紧方式，并在我们的实验室测试连接。
+    icon: gauge
+  - title: 项目物流
+    body: 为车辆和铁路项目提供看板补货、寄售库存和按序供货。
+    icon: truck
+
+strengthsImage:
+  alt: Meridian 应用工程师在夏洛特实验室进行扭矩—拉力试验
+
+# How products are tested, for the quality page.
+inspection:
+  - title: 硬度和拉伸试验
+    body: 每个热处理批次都做硬度试验，并从每批取样拉伸至断裂。
+  - title: 扭矩—拉力试验
+    body: 有涂层的零件在扭矩—拉力试验台上测试，以确认符合图纸要求的摩擦系数。
+  - title: 盐雾试验
+    body: 涂层在盐雾试验箱中测试，时长按各客户标准的要求。
+  - title: 光学筛选
+    body: 与安全相关的汽车零件 100% 通过相机筛选，检查长度、螺纹和头部缺陷。
+
+# The lines and machines across the plants, for /locations.
+equipment:
+  - name: 六工位冷镦机
+    site: 蒙特雷
+    detail: 冷镦成形法兰螺栓和车轮螺栓，规格 M6 至 M20，每分钟最高 180 件。
+  - name: 连续网带炉
+    site: 蒙特雷
+    detail: 两条生产线在可控气氛下，每小时淬火并回火 4 吨零件。
+  - name: 热锻压力机
+    site: 台中
+    detail: 锻造塔筒螺栓、地脚螺栓和轨道螺栓，最大 M72、长度达 1.2 m。
+    image:
+      alt: 台中工厂的热锻压力机和一根烧红的螺栓坯料
+  - name: 热处理后滚丝
+    site: 台中
+    detail: 对有疲劳等级要求的塔筒和叶片螺栓，在淬硬后滚制螺纹，以延长使用寿命。
+  - name: 锌铝涂层生产线
+    site: 蒙特雷和台中
+    detail: 浸涂离心和喷涂生产线，用于车辆制造商和风电场指定的锌铝涂层体系。
+
+# The company's history, oldest first, for the about page.
+timeline:
+  - year: 1961
+    title: 创立于夏洛特
+    body: 两兄弟开设螺栓和螺母仓库，供应卡罗来纳的纺织厂。
+  - year: 1978
+    title: 供应美国东南部的结构螺栓
+    body: Meridian 开始生产用于钢结构建筑和桥梁的高强度结构螺栓。
+  - year: 1994
+    title: 蒙特雷工厂投产
+    body: 在墨西哥北部整车厂附近进行冷镦成形和热处理。
+  - year: 2008
+    title: 台中工厂加入集团
+    body: 大直径热锻，并作为服务亚洲客户的基地。
+  - year: 2016
+    title: 首批风电场塔筒螺栓
+  - year: 2024
+    title: 获得 ISO/TS 22163 铁路认证
+    body: 轨道扣件弹条和轨道螺栓获三家北美铁路公司批准。
+
+# Files that belong to no one product, listed first on /downloads.
+downloads:
+  - label: 2026 年产品目录（PDF）
+    href: /downloads/meridian-catalogue-2026.pdf
+  - label: 2025 年度报告（PDF）
+    href: /downloads/meridian-annual-review-2025.pdf
+
+enquiry:
+  quantities:
+    - 每年少于 10,000 件
+    - 每年 10,000 – 100,000 件
+    - 每年 100,000 – 100 万件
+    - 每年超过 100 万件
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: 14 亿, label: 2025 年发货的紧固件 }
+  - { value: "2,150", label: 三个国家的员工 }
+  - { value: "38", label: 发货的国家 }
+  - { count: industries, label: 我们供应零件的行业 }
+salesContacts:
+  - region: 北美
+    name: Dana Whitfield，销售总监
+    phone: +1 704 555 0144
+    phoneHref: tel:+17045550144
+    email: na.sales@example-meridianfastening.com
+  - region: 北美
+    name: 铁路与轨道交通窗口
+    phone: +1 704 555 0130 分机 2
+    phoneHref: tel:+17045550130,2
+    email: rail@example-meridianfastening.com
+  - region: 墨西哥和拉丁美洲
+    name: Rodrigo Saldívar，区域经理
+    phone: +52 81 5550 2210
+    email: latam.sales@example-meridianfastening.com
+  - region: 欧洲和中东
+    name: Jana Novák，大客户业务
+    phone: +31 10 555 0172
+    email: emea.sales@example-meridianfastening.com
+  - region: 亚太地区
+    email: apac.sales@example-meridianfastening.com
+contact:
+  address:
+    city: 夏洛特

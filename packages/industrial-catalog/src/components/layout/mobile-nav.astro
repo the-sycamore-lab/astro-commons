@@ -1,0 +1,16 @@
+---
+/**
+ * Small-screen menu with every page, the lead buttons and the phone. Uses
+ * <details> so it works without JavaScript.
+ * Built from MobileNavContainer and parts a site can recompose.
+ */
+import { CallButton, LeadButtons } from "../ui";
+import MobileNavContainer from "./mobile-nav-container.astro";
+import MobileNavLinks from "./mobile-nav-links.astro";
+---
+
+<MobileNavContainer>
+  <MobileNavLinks slot="links" />
+  <LeadButtons slot="actions" />
+  <CallButton slot="actions" class="btn-ghost" />
+</MobileNavContainer>

@@ -1,0 +1,38 @@
+---
+/**
+ * The header's links (see getNav's primaryOnly) as a report's contents line:
+ * evenly spaced, each separated by a hairline, the current page marked by a
+ * rule in the accent along its top.
+ */
+import { getText } from "../../content/server";
+import { getNav } from "./nav";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const nav = await getNav(locale, { primaryOnly: true });
+const path = Astro.url.pathname;
+const links = nav.map((item) => ({
+  ...item,
+  current: path.startsWith(item.href) ? ("page" as const) : undefined,
+}));
+---
+
+<nav aria-label={text.nav.main} class={className}>
+  <ul class="flex divide-x divide-base-content/20 border-x border-x-base-content/20">
+    {links.map((item) => (
+      <li class="flex-1">
+        <a
+          href={item.href}
+          aria-current={item.current}
+          class="-mt-px block border-t-2 border-transparent px-4 py-2.5 text-[0.95rem] whitespace-nowrap transition-colors hover:bg-base-200 aria-[current=page]:border-accent aria-[current=page]:font-medium"
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

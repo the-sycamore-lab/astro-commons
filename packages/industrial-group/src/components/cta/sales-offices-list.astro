@@ -1,0 +1,77 @@
+---
+/**
+ * The sales contacts by region (company.yaml `salesContacts`) as columns
+ * between hairlines: the region, then each contact's name, phone and email,
+ * each only when set. The call link is `phoneHref` when set, else the digits
+ * of `phone`. Colors follow the text around it, so it sits on the band or the
+ * page. Renders nothing without a sales contact.
+ */
+import { getText, listSalesRegions } from "../../content/server";
+
+interface Props {
+  /** Keep the first regions, each whole. */
+  regions?: number;
+  class?: string;
+  /** The region headings' level. */
+  as?: "h2" | "h3";
+}
+const {
+  regions: regionLimit,
+  class: className = "",
+  as: Tag = "h3",
+} = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const all = await listSalesRegions(locale);
+const regions = (regionLimit ? all.slice(0, regionLimit) : all).map(
+  (region) => ({
+    region: region.region,
+    contacts: region.contacts.map((contact) => ({
+      name: contact.name,
+      phone: contact.phone,
+      phoneHref:
+        contact.phone &&
+        (contact.phoneHref ?? `tel:${contact.phone.replaceAll(/[^\d+]/g, "")}`),
+      email: contact.email,
+      emailHref: contact.email && `mailto:${contact.email}`,
+    })),
+  }),
+);
+const hasRegions = regions.length > 0;
+---
+
+{hasRegions && (
+  <ul class:list={["grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4", className]}>
+    {regions.map((region) => (
+      <li class="border-t border-current/30 pt-4 pb-6">
+        <Tag class="text-lg font-medium">{region.region}</Tag>
+        <ul class="mt-2 space-y-3">
+          {region.contacts.map((contact) => (
+            <li class="space-y-0.5 text-[0.95rem]">
+              {contact.name && <p>{contact.name}</p>}
+              {contact.phone && (
+                <p>
+                  <span class="sr-only">{text.sales.phone}</span>
+                  <a
+                    href={contact.phoneHref}
+                    class="link tabular-nums link-hover"
+                  >
+                    {contact.phone}
+                  </a>
+                </p>
+              )}
+              {contact.email && (
+                <p>
+                  <span class="sr-only">{text.sales.email}</span>
+                  <a href={contact.emailHref} class="link break-all link-hover">
+                    {contact.email}
+                  </a>
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+)}

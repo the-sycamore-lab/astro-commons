@@ -1,0 +1,41 @@
+---
+/**
+ * Opens a WhatsApp chat with contact.whatsapp in company.yaml, with the
+ * wording's message prefilled. Renders nothing without contact.whatsapp.
+ */
+import { getWhatsAppHref } from "@sycamore-lab/astro-business-schemas/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const locale = Astro.currentLocale!;
+const {
+  data: { contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { class: className = "btn-outline", label = text.contactLinks.whatsapp } =
+  Astro.props;
+const href =
+  contact.whatsapp &&
+  getWhatsAppHref(contact.whatsapp, text.contactLinks.whatsappMessage);
+---
+
+{href && (
+  <a href={href} class:list={["btn", className]} target="_blank" rel="noopener">
+    <Icon name="whatsapp" size={18} />
+    <span>{label}</span>
+  </a>
+)}

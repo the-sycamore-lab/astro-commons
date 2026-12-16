@@ -1,0 +1,37 @@
+---
+/**
+ * A section's title under its detail reference: a callout balloon with the
+ * section's letter (A, B, C… down the page) on a centre line. The intro sits
+ * beside the title on wide screens; anything in the slot goes under it.
+ */
+interface Props {
+  title: string;
+  intro?: string;
+  class?: string;
+  as?: "h1" | "h2";
+  /** Keep the intro under the title on wide screens, e.g. in a narrow column. */
+  stacked?: boolean;
+}
+const {
+  title,
+  intro,
+  class: className = "",
+  as: Tag = "h2",
+  stacked = false,
+} = Astro.props;
+const columns = stacked
+  ? ""
+  : "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16";
+---
+
+<div class:list={["mb-10 sm:mb-14", className]}>
+  <div class="flex items-center gap-3" aria-hidden="true">
+    <span class="detail-counter balloon text-lg"></span>
+    <span class="chain-line flex-1"></span>
+  </div>
+  <div class:list={["mt-5 grid gap-4", columns]}>
+    <Tag class="font-display text-4xl sm:text-5xl">{title}</Tag>
+    {intro && <p class="max-w-xl text-lg text-base-content/80">{intro}</p>}
+  </div>
+  <slot />
+</div>

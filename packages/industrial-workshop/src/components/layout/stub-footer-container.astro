@@ -1,0 +1,29 @@
+---
+/**
+ * StubFooter's frame: a ticket stub torn along a perforation, with `start`
+ * and `end` on its top line and `bottom` in small type under a rule. Fill it
+ * with the parts StubFooter uses (FooterNavLinks, CallButton, EmailLink,
+ * CopyrightLine, PrivacyLink) to build a footer that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="wrap mt-8 pb-8">
+  <div class="perforation" aria-hidden="true"></div>
+  <div class="mt-4 ticket p-6 ticket-notched [--notch-y:2.25rem] sm:px-8">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <slot name="start" />
+      {hasEnd && (
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <slot name="end" />
+        </div>
+      )}
+    </div>
+    {hasBottom && (
+      <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t hairline pt-4 text-sm text-base-content/65">
+        <slot name="bottom" />
+      </div>
+    )}
+  </div>
+</footer>

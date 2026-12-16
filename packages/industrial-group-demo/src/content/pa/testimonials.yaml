@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-group.
+- id: halden
+  quote: Meridian ਨੌਂ ਸਾਲਾਂ ਤੋਂ ਸਾਡੇ ਦੋ ਪਲਾਂਟਾਂ ਨੂੰ ਫਲੈਂਜ ਬੋਲਟ ਸਪਲਾਈ ਕਰ ਰਹੀ ਹੈ, ਆਪਣੇ ਦੋਵਾਂ ਪਲਾਂਟਾਂ ਤੋਂ। ਜਦੋਂ ਇੱਕ ਤੂਫ਼ਾਨ ਨੇ ਇੱਕ ਬੰਦਰਗਾਹ ਬੰਦ ਕਰ ਦਿੱਤੀ, ਦੂਜੇ ਪਲਾਂਟ ਨੇ ਮਾਲ ਭੇਜਿਆ ਅਤੇ ਸਾਡੀ ਲਾਈਨ ਕਦੇ ਨਹੀਂ ਰੁਕੀ।
+  author: Teresa Lindqvist
+  role: ਖਰੀਦ ਪ੍ਰਬੰਧਕ, ਫਾਸਟਨਰ
+  company: Halden Motors
+  rating: 5
+  source: Google
+  date: 2026-03-11
+  featured: true
+- id: northwind
+  quote: ਟਾਵਰ ਬੋਲਟਾਂ ਦੀ ਹਰ ਪੇਟੀ ਆਪਣੀ ਟਰਬਾਈਨ ਦੇ ਲੇਬਲ ਨਾਲ ਆਉਂਦੀ ਹੈ, ਅੰਦਰ ਟੈਸਟ ਰਿਪੋਰਟਾਂ ਸਮੇਤ। 48 ਟਰਬਾਈਨਾਂ ਵਾਲੀ ਸਾਈਟ ’ਤੇ ਇਹ ਮੇਰੀਆਂ ਟੀਮਾਂ ਦੇ ਦਿਨ ਬਚਾਉਂਦਾ ਹੈ।
+  author: Callum Reyes
+  role: ਉਸਾਰੀ ਪ੍ਰਬੰਧਕ
+  company: Northwind Renewables
+  rating: 5
+  source: Google
+  date: 2025-10-02
+  featured: true
+- id: piedmont
+  quote: ਉਨ੍ਹਾਂ ਦੇ ਰੇਲ ਡੈਸਕ ਨੇ ਇੱਕ ਮਹੀਨੇ ਵਿੱਚ ਕਲਿੱਪ ਦੀ ਮਨਜ਼ੂਰੀ ਪੂਰੀ ਕਰ ਦਿੱਤੀ, ਅਤੇ ਪਹਿਲਾ ਲਾਟ ਸਾਡੀਆਂ ਟੋ-ਲੋਡ ਜਾਂਚਾਂ ਵਿੱਚੋਂ ਇੱਕ ਵੀ ਰਿਜੈਕਟ ਤੋਂ ਬਿਨਾਂ ਪਾਸ ਹੋਇਆ।
+  author: Ayesha Grant
+  role: ਟਰੈਕ ਸਮੱਗਰੀ ਇੰਜੀਨੀਅਰ
+  company: Piedmont Southern Railway
+  featured: true

@@ -1,0 +1,10 @@
+export { default as FeaturedProductsSection } from "./featured-products-section.astro";
+export { default as ProductDetailSection } from "./product-detail-section.astro";
+export { default as ProductGallery } from "./product-gallery.astro";
+export { default as ProductListSection } from "./product-list-section.astro";
+export { default as ProductTicket } from "./product-ticket.astro";
+export * from "./product-views";
+export { default as ProductsCardsSection } from "./products-cards-section.astro";
+export * from "./products-component-props";
+export { default as ProductsIndexSection } from "./products-index-section.astro";
+export { default as RelatedProductsSection } from "./related-products-section.astro";

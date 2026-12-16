@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-works.
+
+tagline: CNC machining and sheet metal to print, Grand Rapids MI
+description: Brightwater Precision machines, forms and assembles parts to the customer's drawing in Grand Rapids, Michigan. Prototypes to production runs, ISO 9001 and AS9100 certified, inspected on our own CMM.
+
+heroImage:
+  alt: A five-axis machining center cutting an aluminum housing at Brightwater
+  callout: Cell 3, five-axis machining, two shifts
+
+hours:
+  - days: Mon–Fri
+    time: 6am – 11:30pm, two shifts
+  - days: Office
+    time: Mon–Fri 7:30am – 5pm
+
+credentials:
+  insured: Insured, $5M product liability
+
+affiliations:
+  - Precision Machined Products Association of West Michigan
+  - Grand Rapids Area Manufacturers Council
+
+exportMarkets:
+  - Canada
+  - Mexico
+  - Germany
+
+guarantees:
+  - title: A first article before the run
+    body: Production starts only after you have approved the first part and its inspection report.
+  - title: Remade if it's out of tolerance
+    body: A part that doesn't meet your drawing is remade at our cost, and we tell you why it happened.
+  - title: The ship date we quoted
+    body: The ship date on your order acknowledgment is the date the parts leave our dock.
+
+strengths:
+  - title: Machining and sheet metal under one roof
+    body: Milling, turning, laser cutting, forming, welding and assembly in one plant, so a part is never waiting on a truck between shops.
+    icon: factory
+  - title: Engineers read every drawing
+    body: Before we quote, an engineer checks your tolerances and suggests where a change would make the part cheaper.
+    icon: ruler
+  - title: Prototype to production
+    body: One part or ten thousand, on the same machines, with the same program and the same inspection plan.
+    icon: layers
+  - title: Inspected before it ships
+    body: First article, in-process and final inspection on our own CMM, with the report packed with the parts.
+    icon: caliper
+
+strengthsImage:
+  alt: Finished aluminum housings lined up on the inspection bench
+
+equipment:
+  - name: Five-axis machining centers
+    detail: Complex housings and manifolds in one setup, up to 650 mm cubes.
+    image:
+      alt: A five-axis machining center with its doors open
+  - name: Horizontal machining center
+    detail: Production runs on a twin-pallet machine that keeps cutting while the next part is loaded.
+    image:
+      alt: The horizontal machining center's pallet changer
+  - name: CNC lathes with live tooling
+    detail: Turned parts up to 300 mm diameter, milled and drilled in the same setup.
+  - name: Swiss-type lathe
+    detail: Small, long parts from bar, down to 2 mm diameter.
+  - name: Fiber laser and press brakes
+    detail: Sheet up to 3 × 1.5 m and 20 mm thick, formed on 135-ton press brakes.
+  - name: Coordinate measuring machine
+    detail: Every first article and the final inspection, with a report for each lot.
+
+process:
+  - title: Drawing review
+    body: Send the drawing or the model. An engineer checks it and asks what is unclear.
+  - title: Quote
+    body: A price per quantity and a ship date, within two business days.
+  - title: First article
+    body: We make the first part and send it with its inspection report for your approval.
+  - title: Production
+    body: The run on the same program, with in-process checks at every shift.
+  - title: Inspection and shipping
+    body: Final inspection on the CMM, then packed with its report and shipped.
+
+inspection:
+  - title: First article inspection
+    body: The first part of every new job is measured against every dimension on the drawing, with an AS9102 report when you need one.
+  - title: Coordinate measuring
+    body: Housings and manifolds are measured on our CMM in a temperature-controlled room.
+  - title: In-process checks
+    body: Operators check the critical dimensions at set intervals and record them, so a drift is caught before it becomes scrap.
+  - title: Material certificates
+    body: Every lot is traceable to its mill certificate, which ships with the parts on request.
+
+enquiry:
+  quantities:
+    - Prototype (1 – 10)
+    - 10 – 100
+    - 100 – 1,000
+    - 1,000 – 10,000
+    - Over 10,000
+  materials:
+    - Aluminum
+    - Stainless steel
+    - Carbon steel
+    - Brass or copper
+    - Titanium
+    - Plastics
+    - Not sure yet
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: "±0.0005 in", label: Tightest tolerance we hold }
+  - { count: customers, suffix: +, label: Companies we make parts for }
+  - { value: "65,000 sq ft", label: Under one roof }
+  - { value: "2", label: "Shifts, five days a week" }

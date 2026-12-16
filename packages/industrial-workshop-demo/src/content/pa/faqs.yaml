@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-workshop.
+- id: quote
+  order: 1
+  question: ਕੋਟੇਸ਼ਨ ਕਿਵੇਂ ਮਿਲੇਗੀ?
+  answer: ਪੁੱਛਗਿੱਛ ਫ਼ਾਰਮ ਰਾਹੀਂ ਉਤਪਾਦ, ਸਾਈਜ਼, ਮਾਤਰਾ ਅਤੇ ਆਰਟਵਰਕ ਭੇਜੋ, ਜਾਂ ਫ਼ੈਕਟਰੀ ਨੂੰ ਫ਼ੋਨ ਕਰੋ। ਅਸੀਂ ਇੱਕ ਕੰਮ ਵਾਲੇ ਦਿਨ ਵਿੱਚ ਕੋਟੇਸ਼ਨ ਦਿੰਦੇ ਹਾਂ।
+  home: true
+- id: minimum
+  order: 2
+  question: ਸਭ ਤੋਂ ਛੋਟਾ ਆਰਡਰ ਕਿੰਨਾ ਹੈ?
+  answer: ਜ਼ਿਆਦਾਤਰ ਉਤਪਾਦਾਂ ਲਈ 500 ਲੇਬਲ ਜਾਂ ਟੈਗ, ਡਾਈ-ਕੱਟ ਸਟਿੱਕਰਾਂ ਲਈ 250। ਇੱਕੋ ਕੰਮ ਦੇ ਦੁਬਾਰਾ ਆਰਡਰ ਇਸ ਤੋਂ ਛੋਟੇ ਹੋ ਸਕਦੇ ਹਨ।
+  home: true
+- id: lead-time
+  order: 3
+  question: ਆਰਡਰ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ?
+  answer: ਜ਼ਿਆਦਾਤਰ ਕੰਮ ਪ੍ਰੂਫ਼ ਮਨਜ਼ੂਰ ਹੋਣ ਤੋਂ 7 ਤੋਂ 10 ਕੰਮ ਵਾਲੇ ਦਿਨਾਂ ਵਿੱਚ ਭੇਜੇ ਜਾਂਦੇ ਹਨ। ਜ਼ਰੂਰੀ ਕੰਮ 48 ਘੰਟਿਆਂ ਵਿੱਚ ਭੇਜੇ ਜਾ ਸਕਦੇ ਹਨ।
+  home: true
+- id: proof
+  order: 4
+  question: ਕੀ ਮੈਨੂੰ ਪ੍ਰੂਫ਼ ਦਿਖਾਇਆ ਜਾਵੇਗਾ?
+  answer: ਹਮੇਸ਼ਾ। ਹਰ ਕੰਮ ਲਈ ਈਮੇਲ ’ਤੇ ਡਿਜੀਟਲ ਪ੍ਰੂਫ਼, ਅਤੇ ਮੰਗਣ ’ਤੇ ਅਸਲੀ ਸਟਾਕ ’ਤੇ ਛਪਿਆ ਪ੍ਰੂਫ਼ ਵੀ।
+- id: samples
+  order: 5
+  question: ਕੀ ਮੈਂ ਪਹਿਲਾਂ ਤੁਹਾਡਾ ਕੰਮ ਦੇਖ ਸਕਦਾ ਹਾਂ?
+  answer: ਨਮੂਨਿਆਂ ਦਾ ਪੈਕ ਮੰਗੋ, ਅਸੀਂ ਸਟਾਕ, ਫ਼ਿਨਿਸ਼ ਅਤੇ ਕੁਝ ਤਿਆਰ ਕੰਮ ਤੁਹਾਨੂੰ ਮੁਫ਼ਤ ਡਾਕ ਰਾਹੀਂ ਭੇਜ ਦਿੰਦੇ ਹਾਂ।
+- id: shipping
+  order: 6
+  question: ਤੁਸੀਂ ਕਿੱਥੇ ਅਤੇ ਕਿਵੇਂ ਭੇਜਦੇ ਹੋ?
+  answer: ਅਮਰੀਕਾ ਵਿੱਚ ਕਿਤੇ ਵੀ UPS ਜਾਂ ਫ਼ਰੇਟ ਰਾਹੀਂ, ਅਤੇ ਕੈਨੇਡਾ, ਮੈਕਸੀਕੋ ਅਤੇ ਯੂਨਾਈਟਡ ਕਿੰਗਡਮ ਨੂੰ। ਆਰਡਰ ਪੈਕ ਹੋਣ ਵਾਲੇ ਦਿਨ ਹੀ ਫ਼ੈਕਟਰੀ ਤੋਂ ਨਿਕਲ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਸਥਾਨਕ ਗਾਹਕ Railroad Avenue ਤੋਂ ਆ ਕੇ ਚੁੱਕ ਸਕਦੇ ਹਨ।

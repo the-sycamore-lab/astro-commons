@@ -1,0 +1,28 @@
+---
+/**
+ * Footer variant: the report's imprint. The company's name and description,
+ * then its head office, its locations, its hours, every page and the social
+ * profiles in columns, each going when it has nothing to show. The default.
+ * Built from ImprintFooterContainer and parts a site can recompose.
+ */
+import CompanyColumn from "./company-column.astro";
+import CopyrightLine from "./copyright-line.astro";
+import HoursColumn from "./hours-column.astro";
+import ImprintFooterContainer from "./imprint-footer-container.astro";
+import ImprintNote from "./imprint-note.astro";
+import LocationsColumn from "./locations-column.astro";
+import PagesColumn from "./pages-column.astro";
+import PrivacyLink from "./privacy-link.astro";
+import SocialColumn from "./social-column.astro";
+---
+
+<ImprintFooterContainer>
+  <ImprintNote slot="top" />
+  <CompanyColumn slot="columns" />
+  <LocationsColumn slot="columns" />
+  <HoursColumn slot="columns" />
+  <PagesColumn slot="columns" />
+  <SocialColumn slot="columns" />
+  <CopyrightLine slot="bottom" />
+  <PrivacyLink slot="bottom" />
+</ImprintFooterContainer>

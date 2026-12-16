@@ -1,0 +1,53 @@
+---
+/**
+ * The products an industry lists (its `products`, in that order), as
+ * datasheet cards, with ItemList structured data. Renders nothing when the
+ * industry lists none.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+import { getItemListJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+
+import { collectionIds, getText } from "../../content/server";
+import { DatasheetCard, getDatasheetCards } from "../products";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  industry: CollectionEntry<typeof collectionIds.industries>;
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { industry, title = text.industries.products, intro } = Astro.props;
+const entries = await Promise.all(
+  industry.data.products.map((id) =>
+    getLocalizedEntry(locale, collectionIds.products, id),
+  ),
+);
+const products = await getDatasheetCards(entries, locale);
+const hasProducts = products.length > 0;
+const absoluteBase = Astro.site ?? Astro.url;
+const itemList = getItemListJsonLd(
+  products.map((product) => ({
+    name: product.title,
+    url: new URL(product.href, absoluteBase).href,
+  })),
+);
+---
+
+{hasProducts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {products.map((product) => (
+          <li>
+            <DatasheetCard product={product} />
+          </li>
+        ))}
+      </ul>
+    </div>
+    <JsonLd data={itemList} />
+  </section>
+)}

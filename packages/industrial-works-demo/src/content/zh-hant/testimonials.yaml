@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-works.
+
+- id: kestrel
+  quote: 他們沒有等我們開口，就把我們的外殼改成單次夾持，之後孔徑報告就一直平淡無奇。這正是我們對機械加工廠的期待。
+  author: Renata Okafor
+  role: 供應鏈經理
+  company: Kestrel Hydraulics
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  featured: true
+- id: northfield
+  quote: 舊供應商漏掉了一次改版。Brightwater 在星期一就把新支架送到我們的碼頭。
+  author: Tom Haverkamp
+  role: 廠長
+  company: Northfield Conveyor Systems
+  rating: 5
+  source: Google
+  date: 2025-12-03
+  featured: true
+- id: clearwell
+  quote: 首件報告是所有供應商中最清楚的。我們的進料檢驗現在只要打個勾。
+  author: Mei Lindqvist
+  role: 品質工程師
+  company: Clearwell Diagnostics
+  rating: 5
+  date: 2026-04-28
+  featured: true

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-works.
+
+- id: kestrel
+  quote: ਉਨ੍ਹਾਂ ਨੇ ਬਿਨਾਂ ਕਹੇ ਸਾਡੀ ਹਾਊਸਿੰਗ ਇੱਕੋ ਸੈੱਟਅੱਪ ’ਤੇ ਕਰ ਦਿੱਤੀ, ਅਤੇ ਉਦੋਂ ਤੋਂ ਬੋਰ ਦੀਆਂ ਰਿਪੋਰਟਾਂ ਬਿਨਾਂ ਕਿਸੇ ਹੈਰਾਨੀ ਦੇ ਹੀ ਆਈਆਂ ਹਨ। ਇੱਕ ਮਸ਼ੀਨ ਦੁਕਾਨ ਤੋਂ ਅਸੀਂ ਇਹੀ ਚਾਹੁੰਦੇ ਹਾਂ।
+  author: Renata Okafor
+  role: ਸਪਲਾਈ ਚੇਨ ਮੈਨੇਜਰ
+  company: Kestrel Hydraulics
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  featured: true
+- id: northfield
+  quote: ਸਾਡੇ ਪੁਰਾਣੇ ਸਪਲਾਇਰ ਤੋਂ ਇੱਕ ਸੋਧ ਰਹਿ ਗਈ। Brightwater ਨੇ ਸੋਮਵਾਰ ਨੂੰ ਨਵੇਂ ਬਰੈਕਟ ਸਾਡੇ ਡੌਕ ’ਤੇ ਪਹੁੰਚਾ ਦਿੱਤੇ।
+  author: Tom Haverkamp
+  role: ਪਲਾਂਟ ਮੈਨੇਜਰ
+  company: Northfield Conveyor Systems
+  rating: 5
+  source: Google
+  date: 2025-12-03
+  featured: true
+- id: clearwell
+  quote: ਪਹਿਲੇ ਪੁਰਜ਼ੇ ਦੀਆਂ ਰਿਪੋਰਟਾਂ ਸਾਨੂੰ ਕਿਸੇ ਵੀ ਸਪਲਾਇਰ ਤੋਂ ਮਿਲਣ ਵਾਲੀਆਂ ਸਭ ਤੋਂ ਸਾਫ਼ ਹਨ। ਸਾਡੀ ਆਉਣ ਵਾਲੇ ਮਾਲ ਦੀ ਜਾਂਚ ਹੁਣ ਬਸ ਖਾਨਾ ਭਰ ਦਿੰਦੀ ਹੈ।
+  author: Mei Lindqvist
+  role: ਗੁਣਵੱਤਾ ਇੰਜੀਨੀਅਰ
+  company: Clearwell Diagnostics
+  rating: 5
+  date: 2026-04-28
+  featured: true

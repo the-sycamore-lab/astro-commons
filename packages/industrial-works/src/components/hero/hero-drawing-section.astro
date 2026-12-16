@@ -1,0 +1,22 @@
+---
+/**
+ * Hero variant, on graph paper: a headline in technical lettering with the
+ * intro, "Request a quote" first and the phone second, beside
+ * company.heroImage drawn as a view in a zoned frame. The default. Without
+ * heroImage the headline takes the full width; without a phone the quote
+ * button stands alone.
+ * Built from HeroDrawingSectionContainer and parts a site can recompose.
+ */
+import { CallButton, EnquireButton } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+import HeroDrawingBlock from "./hero-drawing-block.astro";
+import HeroDrawingSectionContainer from "./hero-drawing-section-container.astro";
+
+type Props = HeroComponentProps;
+---
+
+<HeroDrawingSectionContainer {...Astro.props}>
+  <EnquireButton slot="actions" class="btn-lg btn-primary" />
+  <CallButton slot="actions" class="btn-outline btn-lg" />
+  <HeroDrawingBlock slot="media" />
+</HeroDrawingSectionContainer>

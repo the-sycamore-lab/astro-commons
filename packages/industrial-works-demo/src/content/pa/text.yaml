@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Copy this company words differently, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-industrial-works.
+
+hero:
+  title: ਤੁਹਾਡੀ ਡਰਾਇੰਗ ਮੁਤਾਬਕ ਮਸ਼ੀਨ ਅਤੇ ਫਾਰਮ ਕੀਤੇ ਪੁਰਜ਼ੇ।
+customers:
+  title: ਜਿਨ੍ਹਾਂ ਲਈ ਪੁਰਜ਼ੇ ਉਤਪਾਦਨ ਵਿੱਚ ਹਨ

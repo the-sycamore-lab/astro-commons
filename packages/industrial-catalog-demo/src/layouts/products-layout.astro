@@ -1,0 +1,36 @@
+---
+/** The /products page: the catalogue's sections, the most specified parts, then why to trust us. */
+import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-catalog/server";
+import {
+  CredentialsSection,
+  FeaturedProductsSection,
+  getText,
+  PageHeader,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-industrial-catalog/server";
+
+import { CtaSection, ProductsSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+  categoriesTitle: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(Astro.currentLocale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.heading}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.products }]}
+  />
+  <ProductsSection title={props.categoriesTitle} intro="" />
+  <FeaturedProductsSection />
+  <CredentialsSection />
+  <CtaSection />
+</Layout>

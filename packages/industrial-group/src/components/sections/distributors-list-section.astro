@@ -1,0 +1,18 @@
+---
+/**
+ * The distributors page's body: every distributor, grouped by region, the
+ * region names as the page's second-level headings. Renders nothing without
+ * distributors.
+ */
+import { listDistributorRegions } from "../../content/server";
+import DistributorRegions from "./distributor-regions.astro";
+
+const regions = await listDistributorRegions({}, Astro.currentLocale!);
+const hasRegions = regions.length > 0;
+---
+
+{hasRegions && (
+  <section class="wrap pb-20">
+    <DistributorRegions regions={regions} as="h2" />
+  </section>
+)}

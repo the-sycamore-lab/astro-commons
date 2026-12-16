@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`; `order` sets
+# the order. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-works.
+- id: quote
+  order: 1
+  question: What do you need to quote a part?
+  answer: A drawing (PDF) and, if you have one, a 3D model (STEP), with the material, the finish and the quantities. Send a link to the files with the quote form. We quote within two business days.
+  home: true
+- id: files
+  order: 2
+  question: Which file formats do you take?
+  answer: PDF drawings, STEP and IGES models and DXF flat patterns. Native SolidWorks and Inventor files are fine too.
+  home: true
+- id: minimum
+  order: 3
+  question: Do you make prototypes and small runs?
+  answer: Yes. We make single prototypes and runs of ten, on the same machines and with the same inspection as production.
+  home: true
+- id: lead-time
+  order: 4
+  question: How long does an order take?
+  answer: Most machined parts ship three to five weeks after you approve the first article. Sheet-metal parts are often faster. Ask us for a rush date.
+- id: inspection
+  order: 5
+  question: Do you send inspection reports?
+  answer: Every first article ships with a full dimensional report from our CMM, in AS9102 format when you need it. Lot reports and material certificates are available on request.
+- id: shipping
+  order: 6
+  question: Do you ship outside the US?
+  answer: Yes, to Canada, Mexico and Germany every week, and anywhere else on request. Parts are packed to stop them moving, with the paperwork in the box.

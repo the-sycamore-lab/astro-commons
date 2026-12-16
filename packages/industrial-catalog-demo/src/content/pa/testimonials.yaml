@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
+- id: juniper-flats
+  quote: ਅਸੀਂ ਪੂਰੇ ਪਲਾਂਟ ਦੀ ਮੁੜ-ਉਸਾਰੀ ਲਈ Halvorsen ਦੇ ਫ਼ਲੈਂਜ ਵਾਲੇ ਵਾਲਵ ਚੁਣੇ। ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਕੋਲ ਉਹ ਸ਼ੈਲਫ਼ ’ਤੇ ਸਨ, ਅਤੇ ਡਾਟਾਸ਼ੀਟਾਂ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਸਨ ਜੋ ਟਰੱਕ ਤੋਂ ਉਤਰਿਆ।
+  author: Marisol Okafor
+  role: ਜ਼ਿਲ੍ਹਾ ਇੰਜੀਨੀਅਰ
+  company: Juniper Flats Water District
+  rating: 5
+  source: Google
+  date: 2026-05-20
+  featured: true
+- id: larkhollow
+  quote: ਸਾਡੀ ਸਫ਼ਾਈ ਵਾਲੀ ਲਾਈਨ ਦੇ ਐਕਚੁਏਟਰ ਵਾਲੇ ਵਾਲਵ ਲੱਗੇ ਹੋਏ, ਸੈੱਟ ਕੀਤੇ ਅਤੇ ਟੈਸਟ ਕੀਤੇ ਆਏ। ਅਸੀਂ ਉਨ੍ਹਾਂ ਨੂੰ ਬੋਲਟ ਕਰ ਦਿੱਤਾ ਅਤੇ ਉਦੋਂ ਤੋਂ ਉਹ ਹਜ਼ਾਰਾਂ ਵਾਰ ਚੱਲ ਚੁੱਕੇ ਹਨ।
+  author: Pete Lindqvist
+  role: ਮੁੱਖ ਬਰੂਅਰ
+  company: Larkhollow Brewing
+  rating: 5
+  source: Google
+  date: 2026-02-11
+  featured: true
+- id: bramblecrest
+  quote: ਸ਼ੁੱਕਰਵਾਰ ਨੂੰ ਇੱਕ ਚੈੱਕ ਵਾਲਵ ਫ਼ੇਲ ਹੋ ਗਿਆ। ਸਾਡੇ ਡਿਸਟ੍ਰੀਬਿਊਟਰ ਨੇ ਟਲਸਾ ਫ਼ੋਨ ਕੀਤਾ, ਅਤੇ ਸ਼ਨੀਵਾਰ ਨੂੰ ਬਦਲਵੇਂ ਵਾਲਵ ਟੈਸਟ ਰਿਪੋਰਟਾਂ ਸਮੇਤ ਡੱਬੇ ਵਿੱਚ ਸਾਈਟ ’ਤੇ ਪਹੁੰਚ ਗਏ।
+  author: Dwayne Castellano
+  role: ਰੱਖ-ਰਖਾਅ ਸੁਪਰਵਾਈਜ਼ਰ
+  company: Bramblecrest Midstream
+  rating: 5
+  featured: true

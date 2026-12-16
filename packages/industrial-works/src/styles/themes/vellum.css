@@ -1,0 +1,82 @@
+/*
+ * Vellum: a drawing on drafting film. Cream-grey vellum for the page, a
+ * brighter sheet for panels (base-200), graphite lines and lettering, and one
+ * blue pencil for the quote button, the callouts and the dimensions. The
+ * default.
+ * Import after the library's styles (@sycamore-lab/astro-industrial-works/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ecebe2;
+  --color-base-200: #f7f6f0;
+  --color-base-300: #d8d6c9;
+  --color-base-content: #24272b;
+  --color-primary: #1d4f91;
+  --color-primary-content: #f7f6f0;
+  --color-secondary: #4a5058;
+  --color-secondary-content: #f7f6f0;
+  --color-accent: #1d4f91;
+  --color-accent-content: #f7f6f0;
+  --color-neutral: #24272b;
+  --color-neutral-content: #ecebe2;
+  --color-info: #1d4f91;
+  --color-info-content: #f7f6f0;
+  --color-success: #2d6a3e;
+  --color-success-content: #f7f6f0;
+  --color-warning: #8a5a00;
+  --color-warning-content: #f7f6f0;
+  --color-error: #a3261b;
+  --color-error-content: #f7f6f0;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #1b1d20;
+  --color-base-200: #23262a;
+  --color-base-300: #363a40;
+  --color-base-content: #e3e1d6;
+  --color-primary: #8db8f0;
+  --color-primary-content: #10161f;
+  --color-secondary: #3a3f46;
+  --color-secondary-content: #e3e1d6;
+  --color-accent: #8db8f0;
+  --color-accent-content: #10161f;
+  --color-neutral: #101214;
+  --color-neutral-content: #e3e1d6;
+  --color-info: #8db8f0;
+  --color-info-content: #101214;
+  --color-success: #8fc79a;
+  --color-success-content: #101214;
+  --color-warning: #e3b04b;
+  --color-warning-content: #101214;
+  --color-error: #f08a7e;
+  --color-error-content: #101214;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Headline voice, shared by light and dark */
+:root {
+  --display-weight: 600;
+  --display-tracking: -0.005em;
+  --display-leading: 1.02;
+}

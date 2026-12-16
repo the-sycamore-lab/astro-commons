@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="12" class="plate" />
+  <path d="M12 22 32 33 52 22v26L32 37 12 48Z" class="mark" />
+  <circle cx="32" cy="35" r="6" class="plate" />
+  <path d="M29.5 10h5v14h-5ZM22 10h20v4H22Z" class="mark" />
+  <style>
+    .plate { fill: #0f4a35; }
+    .mark { fill: #f1f2ec; }
+    @media (prefers-color-scheme: dark) {
+      .plate { fill: #67c99b; }
+      .mark { fill: #101815; }
+    }
+  </style>
+</svg>

@@ -1,0 +1,25 @@
+---
+/**
+ * Header variant: the report's masthead. Logo, the links, the phone as an
+ * icon, the language and color controls and "Contact sales" on one row over
+ * a hairline. On a phone "Contact sales" moves into the menu. The default.
+ * Built from MastheadHeaderContainer and parts a site can recompose.
+ */
+import { CallButton, ContactSalesButton, Logo } from "../ui";
+import HeaderControls from "./header-controls.astro";
+import MastheadHeaderContainer from "./masthead-header-container.astro";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+---
+
+<MastheadHeaderContainer>
+  <Logo slot="start" />
+  <NavLinks slot="nav" />
+  <CallButton slot="end" label="" class="btn-square btn-ghost btn-sm" />
+  <HeaderControls slot="end" />
+  <ContactSalesButton
+    slot="end"
+    class="hidden btn-primary btn-sm sm:inline-flex"
+  />
+  <MobileNav slot="end" />
+</MastheadHeaderContainer>

@@ -1,0 +1,67 @@
+---
+/**
+ * One location as a row of the locations table. The optional columns appear
+ * only when LocationsSection shows them for some location.
+ */
+import { getText } from "../../content/server";
+import type { LocationRow } from "./location-views";
+
+interface Props {
+  row: LocationRow;
+  hasHeadcount: boolean;
+  hasCertificates: boolean;
+  hasPositions: boolean;
+}
+const { row, hasHeadcount, hasCertificates, hasPositions } = Astro.props;
+const { locations: columns } = await getText(Astro.currentLocale!);
+---
+
+<tr role="row">
+  <th
+    scope="row"
+    role="rowheader"
+    data-label={columns.site}
+    class="text-lg leading-snug font-medium"
+  >
+    {row.name}
+  </th>
+  <td role="cell" data-label={columns.role}>
+    {row.role}
+  </td>
+  <td role="cell" data-label={columns.address} class="text-[0.95rem]">
+    <div>
+      {row.addressLines.map((line) => (
+        <span class="block">{line}</span>
+      ))}
+    </div>
+  </td>
+  {hasHeadcount && (
+    <td
+      role="cell"
+      data-label={columns.headcount}
+      class="figure text-3xl md:text-right"
+    >
+      {row.headcount}
+    </td>
+  )}
+  {hasCertificates && (
+    <td role="cell" data-label={columns.certificates} class="text-[0.95rem]">
+      {row.certificates}
+    </td>
+  )}
+  {hasPositions && (
+    <td role="cell" data-label={columns.coordinates} class="text-sm">
+      {row.mapHref && (
+        <a
+          href={row.mapHref}
+          class="link tabular-nums link-hover"
+          rel="noopener"
+          target="_blank"
+        >
+          {row.position}
+          <span class="sr-only">{row.mapLabel}</span>
+        </a>
+      )}
+    </td>
+  )}
+</tr>

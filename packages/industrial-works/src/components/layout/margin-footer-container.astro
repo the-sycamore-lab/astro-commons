@@ -1,0 +1,54 @@
+---
+/**
+ * MarginFooter's frame: the sheet's margin, a scale bar over one line with
+ * `start` and `end`, and `bottom` in small print under it. Fill it with the
+ * parts MarginFooter uses (FooterNavLinks, CallButton, EmailLink,
+ * CopyrightLine, PrivacyLink) to build a footer that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="wrap mt-8 pb-8">
+  <div
+    class="scale-bar h-3 border-b-[1.5px] border-base-content/80"
+    aria-hidden="true"
+  ></div>
+  <div class="flex flex-col gap-5 pt-6 lg:flex-row lg:items-center lg:justify-between">
+    <slot name="start" />
+    {hasEnd && (
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+  {hasBottom && (
+    <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-base-content/80">
+      <slot name="bottom" />
+    </div>
+  )}
+</footer>
+
+<style>
+  /* A scale bar's ticks, long every fifth, standing on the margin line. */
+  .scale-bar {
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--color-base-content) 80%, transparent) 0 1px,
+        transparent 1px 2.5rem
+      ),
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--color-base-content) 45%, transparent) 0 1px,
+        transparent 1px 0.5rem
+      );
+    background-size:
+      100% 100%,
+      100% 45%;
+    background-position:
+      0 0,
+      0 100%;
+    background-repeat: no-repeat;
+  }
+</style>

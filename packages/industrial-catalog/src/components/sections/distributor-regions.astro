@@ -1,0 +1,113 @@
+---
+/**
+ * Distributors grouped by region, as `listDistributorRegions` gives them:
+ * each region a heading over a ruled list of the distributor's name and
+ * area, then its phone, email and website, each only when set. The call link
+ * is `phoneHref` when set, else the digits of `phone`. Renders nothing
+ * without a region.
+ */
+import type { DistributorRegion } from "../../content/server";
+import { getText } from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  regions: DistributorRegion[];
+  /** The region headings' level: h2 when the page has no section heading. */
+  as?: "h2" | "h3";
+}
+const { regions: source, as: Tag = "h3" } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const regions = source.map((region) => ({
+  region: region.region,
+  distributors: region.distributors.map(({ data }) => {
+    const links = [
+      data.phone && {
+        icon: "phone",
+        label: text.distributors.phone,
+        text: data.phone,
+        href: data.phoneHref ?? `tel:${data.phone.replaceAll(/[^\d+]/g, "")}`,
+      },
+      data.email && {
+        icon: "mail",
+        label: text.distributors.email,
+        text: data.email,
+        href: `mailto:${data.email}`,
+      },
+      data.url && {
+        icon: "external",
+        label: text.distributors.website,
+        text: new URL(data.url).hostname.replace(/^www\./, ""),
+        href: data.url,
+        target: "_blank",
+        rel: "noopener",
+      },
+    ].filter((link) => Boolean(link)) as DistributorLink[];
+    return {
+      name: data.name,
+      area: data.area,
+      links,
+      hasLinks: links.length > 0,
+    };
+  }),
+}));
+const hasRegions = regions.length > 0;
+
+type DistributorLink = {
+  icon: string;
+  label: string;
+  text: string;
+  href: string;
+  target?: string;
+  rel?: string;
+};
+---
+
+{hasRegions && (
+  <div class="space-y-12">
+    {regions.map((region) => (
+      <div>
+        <Tag class="flex items-center gap-3 font-display text-3xl sm:text-4xl">
+          <Icon name="pin" size={26} class="shrink-0 text-accent" />
+          {region.region}
+        </Tag>
+        <ul class="mt-3 ruled">
+          {region.distributors.map((distributor) => (
+            <li class="grid gap-3 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-center md:gap-8">
+              <div>
+                <p class="text-lg font-semibold">{distributor.name}</p>
+                {distributor.area && (
+                  <p class="text-base-content/75">
+                    <span class="sr-only">{text.distributors.area}</span>
+                    {distributor.area}
+                  </p>
+                )}
+              </div>
+              {distributor.hasLinks && (
+                <ul class="flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
+                  {distributor.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class="inline-flex items-center gap-2 break-all hover:underline"
+                        target={link.target}
+                        rel={link.rel}
+                      >
+                        <Icon
+                          name={link.icon}
+                          size={16}
+                          label={link.label}
+                          class="shrink-0 text-accent"
+                        />
+                        <span>{link.text}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+)}

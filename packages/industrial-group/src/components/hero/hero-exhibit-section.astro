@@ -1,0 +1,20 @@
+---
+/**
+ * Hero variant: photo-led. The company's photograph (company.heroImage) wide
+ * across the page with its caption, then the headline beside the intro,
+ * "Industries we serve" and "Contact sales". Without heroImage the text
+ * stands alone; without industries "View products" leads.
+ * Built from HeroExhibitSectionContainer and parts a site can recompose.
+ */
+import { LeadButtons } from "../ui";
+import ExhibitImage from "./exhibit-image.astro";
+import type { HeroComponentProps } from "./hero-component-props";
+import HeroExhibitSectionContainer from "./hero-exhibit-section-container.astro";
+
+type Props = HeroComponentProps;
+---
+
+<HeroExhibitSectionContainer {...Astro.props}>
+  <ExhibitImage slot="media" />
+  <LeadButtons slot="actions" />
+</HeroExhibitSectionContainer>

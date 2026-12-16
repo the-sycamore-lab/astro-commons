@@ -1,0 +1,38 @@
+---
+/**
+ * HeroSpecSection's frame: the headline across the page, `actions` beside
+ * the intro, and `spec` under them as the sheet's title block. Fill it with
+ * the parts HeroSpecSection uses (EnquireButton, CallButton, SpecBlock) to
+ * build a hero that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.hero.title, intro = text.hero.intro } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+const spec = (await Astro.slots.render("spec")).trim();
+const hasSpec = spec !== "";
+---
+
+<section>
+  <div class="wrap py-14 sm:py-20 lg:py-24">
+    <h1 class="max-w-5xl font-display text-6xl sm:text-7xl xl:text-8xl">
+      {title}
+    </h1>
+    <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <p class="max-w-xl text-lg text-base-content/85 sm:text-xl">{intro}</p>
+      {hasActions && (
+        <div class="flex flex-wrap gap-3">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+    {hasSpec && (
+      <div class="mt-12">
+        <Fragment set:html={spec} />
+      </div>
+    )}
+  </div>
+</section>

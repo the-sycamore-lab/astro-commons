@@ -1,0 +1,32 @@
+import { collectionIds } from "@sycamore-lab/astro-industrial-workshop/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-industrial-workshop/server";
+import { singletonEntryIds } from "@sycamore-lab/astro-industrial-workshop/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "es",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const emailHref =
+  company.contact.email && `mailto:${company.contact.email}`;
+
+<PrivacyLayout title="Política de privacidad">
+
+{company.legalName} usa los datos que nos envías por el formulario de solicitud o por correo (tu nombre, empresa, correo, teléfono y lo que quieres imprimir) solo para cotizar, producir tu pedido y responderte. No los vendemos ni los compartimos.
+
+El sitio no usa cookies de publicidad ni de seguimiento.
+
+{emailHref && (
+
+  <p>
+    Para saber qué datos tenemos sobre ti o pedir que se borren, escribe a{" "}
+    <a href={emailHref}>{company.contact.email}</a>.
+  </p>
+)}
+
+Reemplaza esta página con la política del cliente antes del lanzamiento.
+
+</PrivacyLayout>

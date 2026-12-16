@@ -1,0 +1,329 @@
+@import "tailwindcss";
+/*
+ * The library's own components. Tailwind skips node_modules, so they are listed
+ * here; the client project's files are picked up automatically.
+ * @sycamore-lab/astro-component-variation stays out: dev-only tools must not add utilities to the production CSS.
+ */
+@source "../components";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/*
+ * The design is a datasheet bound into an annual report: a restrained
+ * twelve-column grid, headings in a light grotesque with their intro in a
+ * column of their own, very large figures, hairline rules instead of boxes,
+ * and tables for what other sites draw as cards or maps. Colors come from one
+ * of ./themes/*.css, imported after this file; each sets the stock
+ * (base-100), the sheet (base-200), the ink, the button color (primary), one
+ * marker color (accent), the closing band (neutral) and the color of the
+ * figures (--figure). The industrialGroup() integration registers the faces:
+ * Hanken Grotesk (`--font-brand`) for headings, figures, tables and
+ * controls, and Source Serif 4 (`--font-brand-display`) for the narrative:
+ * intros, summaries, quotes and long text.
+ */
+@theme {
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-brand-display), ui-serif, Georgia, serif;
+}
+
+/* A heading: the light grotesque, tight, balanced. */
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* The report's narrative voice: intros, summaries, quotes and body text. */
+@utility font-narrative {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+/*
+ * Gurmukhi's vowel signs sit above and below the letters, so its lines need
+ * more room, and neither Gurmukhi nor Chinese has these faces. Outside any
+ * layer, so it wins over the utilities.
+ */
+.font-display:lang(pa),
+.figure:lang(pa) {
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+.font-display:lang(zh) {
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+
+/*
+ * A key figure, as an annual report sets it: very large, light, figures of
+ * one width, in the theme's figure color. Size it with a text utility.
+ */
+@utility figure {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: var(--figure, var(--color-base-content));
+}
+
+/* A part number or a value in a table: figures of one width. */
+@utility part-number {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.01em;
+}
+
+/* A table's column name or a field's label: small, quiet, never shouted. */
+@utility field-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  color: color-mix(in oklab, currentColor 78%, transparent);
+}
+
+/* Section rhythm: one place to control vertical spacing between page sections. */
+@utility section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Page width and gutters. */
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/*
+ * A button on the closing band (neutral): filled in the band's lettering
+ * color. Add to `btn`.
+ */
+@utility btn-band {
+  --btn-color: var(--color-neutral-content);
+  --btn-fg: var(--color-neutral);
+}
+
+/* An outlined button on the closing band, in its lettering color. Add to `btn btn-outline`. */
+@utility btn-band-outline {
+  --btn-color: var(--color-neutral-content);
+  --btn-fg: var(--color-neutral-content);
+  &:hover {
+    --btn-fg: var(--color-neutral);
+  }
+}
+
+/* A hairline in the ink. */
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-base-content) 18%, transparent);
+}
+
+/*
+ * The report's grid: four columns on a phone, twelve from lg up. Place
+ * children with col-span-* and col-start-*.
+ */
+@utility report-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+/*
+ * A ruled list or table: a rule in the ink over the first row, hairlines
+ * between rows and under the last. Put it on a <table> or on a list whose
+ * children are the rows.
+ */
+@utility ruled {
+  border-top: 1px solid var(--color-base-content);
+  border-bottom: 1px solid
+    color-mix(in oklab, var(--color-base-content) 18%, transparent);
+  & > tbody > tr:not(:last-child),
+  & > li:not(:last-child),
+  & > div:not(:last-child) {
+    border-bottom: 1px solid
+      color-mix(in oklab, var(--color-base-content) 18%, transparent);
+  }
+}
+
+/*
+ * Ruled cells: a hairline after and under each child, clipped at the edges,
+ * so a grid of any length reads as one ruled table.
+ */
+@utility ruled-grid {
+  overflow: hidden;
+  & > * {
+    box-shadow:
+      1px 0 0 0 color-mix(in oklab, var(--color-base-content) 18%, transparent),
+      0 1px 0 0 color-mix(in oklab, var(--color-base-content) 18%, transparent);
+  }
+}
+
+/*
+ * A data table that reflows on a phone: under 48rem each row becomes a block
+ * and each cell shows its column's name from its `data-label`, so nothing
+ * scrolls sideways. Put it on the <table>.
+ */
+@utility data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  & th,
+  & td {
+    padding: 0.85rem 1rem 0.85rem 0;
+    vertical-align: top;
+  }
+  & thead th {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+    border-bottom: 1px solid var(--color-base-content);
+    padding-block: 0.5rem;
+  }
+  & tbody tr {
+    border-bottom: 1px solid
+      color-mix(in oklab, var(--color-base-content) 18%, transparent);
+  }
+  @media (width < 48rem) {
+    & thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    & tbody {
+      border-top: 1px solid var(--color-base-content);
+    }
+    & tr,
+    & th,
+    & td {
+      display: block;
+    }
+    & tbody tr {
+      padding-block: 0.75rem;
+    }
+    & tbody th,
+    & tbody td {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+      padding: 0.2rem 0;
+    }
+    & tbody td::before,
+    & tbody th::before {
+      content: attr(data-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+    }
+    & tbody td:empty {
+      display: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-base-content);
+    outline-offset: 3px;
+  }
+  .prose-report {
+    font-family: var(--font-serif);
+    line-height: 1.7;
+  }
+  .prose-report h2 {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    font-size: 2rem;
+    line-height: 1.1;
+    margin-top: 2.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .prose-report h3 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-report > :first-child {
+    margin-top: 0;
+  }
+  .prose-report p {
+    margin-bottom: 1.15rem;
+  }
+  .prose-report ul,
+  .prose-report ol {
+    padding-left: 1.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .prose-report ul {
+    list-style: disc;
+  }
+  .prose-report ol {
+    list-style: decimal;
+  }
+  .prose-report li {
+    margin-bottom: 0.4rem;
+    padding-left: 0.25rem;
+  }
+  .prose-report a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .prose-report a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .prose-report strong {
+    font-weight: 600;
+  }
+  .prose-report code {
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-field);
+    background: var(--color-base-200);
+  }
+  .prose-report blockquote {
+    border-left: 1px solid var(--color-base-content);
+    padding-left: 1.25rem;
+    margin-block: 1.5rem;
+    color: color-mix(in oklab, var(--color-base-content) 85%, transparent);
+  }
+}

@@ -1,0 +1,70 @@
+---
+/**
+ * A photo. Pass `src` once the client supplies the image; until then a
+ * placeholder on a halftone screen says which shot belongs here.
+ */
+import { getText } from "../../content/server";
+import { getPublicUrl } from "./public-url";
+
+interface Props {
+  src?: string;
+  alt: string;
+  class?: string;
+  /** Describes the shot for the placeholder, e.g. "Ball valve on the test bench" */
+  brief?: string;
+  /** For the one photo at the top of a page: loads at once, ahead of the others. */
+  priority?: boolean;
+}
+const {
+  src,
+  alt,
+  class: className = "",
+  brief,
+  priority = false,
+} = Astro.props;
+const text = await getText(Astro.currentLocale);
+const imageSrc = getPublicUrl(src);
+const shot = brief ?? alt;
+const loading = priority ? "eager" : "lazy";
+const decoding = priority ? "sync" : "async";
+const fetchPriority = priority ? "high" : undefined;
+---
+
+{imageSrc ? (
+  <img
+    src={imageSrc}
+    alt={alt}
+    class:list={["object-cover", className]}
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchPriority}
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={[
+      "photo-slot relative flex flex-col justify-end overflow-hidden bg-base-300 p-4 text-left text-base-content/85",
+      className,
+    ]}
+  >
+    <span
+      class="flex max-w-sm flex-col gap-1 self-start rounded-field bg-base-100 px-3 py-2"
+      aria-hidden="true"
+    >
+      <span class="field-label">{text.photoPlaceholder}</span>
+      <span class="text-sm leading-snug">{shot}</span>
+    </span>
+  </div>
+)}
+
+<style>
+  /* A halftone screen, as a catalogue prints a picture that is still to come. */
+  .photo-slot {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-base-content) 22%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 0.5rem 0.5rem;
+  }
+</style>

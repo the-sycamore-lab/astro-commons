@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../../.astro/collections/customers.schema.json
+#
+# The companies we make parts for (all invented for the demo). Every entry
+# needs a unique `id`. Logos live in public/customers/. Field docs: the
+# customer schema in @sycamore-lab/astro-business-schemas.
+
+- id: kestrel-hydraulics
+  name: Kestrel Hydraulics
+  logo: /customers/kestrel-hydraulics.svg
+  group: 工业设备
+  featured: true
+- id: northfield-conveyor
+  name: Northfield Conveyor Systems
+  logo: /customers/northfield-conveyor.svg
+  url: https://example-northfieldconveyor.com
+  group: 工业设备
+  featured: true
+- id: clearwell-diagnostics
+  name: Clearwell Diagnostics
+  logo: /customers/clearwell-diagnostics.svg
+  group: 医疗和实验室
+  featured: true
+- id: harrow-vale
+  name: Harrow & Vale Robotics
+  logo: /customers/harrow-vale.svg
+  colorLogo: true
+  group: 工业设备
+  featured: true
+- id: larkspur-surgical
+  name: Larkspur Surgical
+  logo: /customers/larkspur-surgical.svg
+  group: 医疗和实验室
+  featured: true
+- id: duneline-pumps
+  name: Duneline Pumps
+  group: 工业设备
+  featured: true
+- id: ironleaf-agritech
+  name: Ironleaf Agritech
+  logo: /customers/ironleaf-agritech.svg
+  group: 工业设备
+  featured: true
+- id: meridale-instruments
+  name: Meridale Lab Instruments
+  logo: /customers/meridale-instruments.svg
+  group: 医疗和实验室
+  featured: true
+- id: tamarack-tools
+  name: Tamarack Power Tools
+  logo: /customers/tamarack-tools.svg
+  group: 工业设备
+- id: pinecrest-orthotics
+  name: Pinecrest Orthotics
+  logo: /customers/pinecrest-orthotics.svg
+  group: 医疗和实验室
+- id: osprey-optics
+  name: Osprey Optics
+  logo: /customers/osprey-optics.svg
+  group: 医疗和实验室
+- id: saltmarsh-fluidics
+  name: Saltmarsh Fluidics
+  group: 医疗和实验室

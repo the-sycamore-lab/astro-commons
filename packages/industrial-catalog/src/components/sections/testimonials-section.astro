@@ -1,0 +1,66 @@
+---
+/** Customers' quotes on the card stock under a heavy rule, with their rating and source. Renders nothing without testimonials. */
+import type { TestimonialsQuery } from "../../content/server";
+import { getText, listTestimonials } from "../../content/server";
+import { SectionHeading, Stars } from "../ui";
+
+type Props = TestimonialsQuery & { title?: string };
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.testimonials.title, ...query } = Astro.props;
+const testimonials = (await listTestimonials(query, locale)).map(
+  (testimonial) => ({
+    ...testimonial.data,
+    byline: [testimonial.data.role, testimonial.data.company]
+      .filter(Boolean)
+      .join(", "),
+    review: [
+      testimonial.data.source,
+      testimonial.data.date?.toLocaleDateString(locale, {
+        year: "numeric",
+        month: "long",
+      }),
+    ]
+      .filter(Boolean)
+      .join(", "),
+  }),
+);
+const hasTestimonials = testimonials.length > 0;
+const columns =
+  testimonials.length > 2
+    ? "md:grid-cols-2 lg:grid-cols-3"
+    : testimonials.length > 1
+      ? "md:grid-cols-2"
+      : "";
+---
+
+{hasTestimonials && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} />
+      <div class:list={["grid gap-6", columns]}>
+        {testimonials.map((testimonial) => (
+          <figure class="flex flex-col rounded-b-box border-t-[3px] border-base-content bg-base-200 p-6 sm:p-8">
+            {testimonial.rating && (
+              <Stars rating={testimonial.rating} class="mb-5 text-accent" />
+            )}
+            <blockquote class="mb-8 text-xl leading-snug font-medium sm:text-2xl">
+              <q>{testimonial.quote}</q>
+            </blockquote>
+            <figcaption class="mt-auto flex flex-wrap gap-x-3 border-t hairline pt-5 text-base-content/75">
+              <span class="font-semibold text-base-content">
+                {testimonial.author}
+              </span>
+              {testimonial.byline && <span>{testimonial.byline}</span>}
+              {testimonial.review && (
+                <span class="mt-1 basis-full text-sm">
+                  {testimonial.review}
+                </span>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

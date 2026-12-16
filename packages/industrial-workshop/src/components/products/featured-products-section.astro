@@ -1,0 +1,52 @@
+---
+/**
+ * The products marked `featured`, as hang tags, with a link to every product.
+ * Renders nothing without a featured product.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listProducts } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import ProductTicket from "./product-ticket.astro";
+import { getProductTickets } from "./product-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.products.featured.title,
+  intro = text.products.featured.intro,
+  limit,
+} = Astro.props;
+const products = await getProductTickets(
+  await listProducts({ featuredOnly: true, limit }, locale),
+  locale,
+);
+const hasProducts = products.length > 0;
+const productsHref = getRelativeLocaleUrl(locale, "/products");
+---
+
+{hasProducts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {products.map((product) => (
+          <li>
+            <ProductTicket product={product} />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10">
+        <a href={productsHref} class="btn btn-outline">
+          <span>{text.products.seeAll}</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      </p>
+    </div>
+  </section>
+)}

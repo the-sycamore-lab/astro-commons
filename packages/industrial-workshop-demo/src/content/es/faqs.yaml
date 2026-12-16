@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-workshop.
+- id: quote
+  order: 1
+  question: ¿Cómo pido una cotización?
+  answer: Envía el producto, el tamaño, la cantidad y tu arte por el formulario de solicitud, o llama a la planta. Cotizamos en un día hábil.
+  home: true
+- id: minimum
+  order: 2
+  question: ¿Cuál es el pedido mínimo?
+  answer: 500 etiquetas o etiquetas colgantes en la mayoría de los productos, 250 en stickers troquelados. Las reimpresiones del mismo trabajo pueden ser menores.
+  home: true
+- id: lead-time
+  order: 3
+  question: ¿Cuánto tarda un pedido?
+  answer: La mayoría de los trabajos se envían de 7 a 10 días hábiles después de que apruebas la prueba. Los trabajos urgentes pueden salir en 48 horas.
+  home: true
+- id: proof
+  order: 4
+  question: ¿Veré una prueba?
+  answer: Siempre. Una prueba digital por correo en cada trabajo, y una impresa en el material real si la pides.
+- id: samples
+  order: 5
+  question: ¿Puedo ver su trabajo antes?
+  answer: Pide el paquete de muestras y te enviamos por correo materiales, acabados y algunos trabajos terminados, sin costo.
+- id: shipping
+  order: 6
+  question: ¿A dónde envían y cómo?
+  answer: A cualquier parte de EE. UU. por UPS o carga, y a Canadá, México y el Reino Unido. Los pedidos salen de la planta el día en que se empacan, y los clientes locales pueden recogerlos en Railroad Avenue.

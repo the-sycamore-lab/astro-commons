@@ -1,0 +1,7 @@
+---
+layout: ../../../../layouts/category-layout.astro
+---
+
+import { getProductCategoryPageStaticPaths } from "@sycamore-lab/astro-industrial-workshop/server";
+
+export const getStaticPaths = () => getProductCategoryPageStaticPaths("pa");

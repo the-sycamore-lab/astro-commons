@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
+- id: juniper-flats
+  quote: 整座水厂改建，我们指定选用 Halvorsen 法兰阀门。经销商有现货，卸下来的货和数据表一致。
+  author: Marisol Okafor
+  role: 水务区工程师
+  company: Juniper Flats Water District
+  rating: 5
+  source: Google
+  date: 2026-05-20
+  featured: true
+- id: larkhollow
+  quote: 我们清洗管线上的带执行器阀门送来时已经装好、调好并测试完毕。我们直接装上去，之后已经动作了几千次。
+  author: Pete Lindqvist
+  role: 酿酒师
+  company: Larkhollow Brewing
+  rating: 5
+  source: Google
+  date: 2026-02-11
+  featured: true
+- id: bramblecrest
+  quote: 有一只止回阀在周五坏了。我们的经销商打电话到塔尔萨，周六替换件就送到了现场，试验报告也放在箱子里。
+  author: Dwayne Castellano
+  role: 维修主管
+  company: Bramblecrest Midstream
+  rating: 5
+  featured: true

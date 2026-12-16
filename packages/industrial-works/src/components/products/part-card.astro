@@ -1,0 +1,58 @@
+---
+/**
+ * One product as a small drawing sheet: its photo as the view, its first
+ * spec dimensioned under it, then its name and summary, and a title block
+ * with its drawing number, minimum order and lead time (each when set). The
+ * whole sheet links to the product's page.
+ */
+import { DimensionLine, Photo } from "../ui";
+import type { PartView } from "./product-views";
+
+interface Props {
+  product: PartView;
+  /** The name's heading level: h2 when the list has no heading of its own. */
+  as?: "h2" | "h3";
+}
+const { product, as: Tag = "h3" } = Astro.props;
+const hasFacts = product.facts.length > 0;
+const columns = product.facts.length > 1 ? "grid-cols-2" : "";
+---
+
+<article class="group relative flex h-full flex-col sheet transition-colors hover:border-base-content/80">
+  <div class="p-3 pb-0">
+    <Photo
+      src={product.image?.src}
+      alt={product.image?.alt ?? product.title}
+      class="aspect-4/3 w-full"
+    />
+  </div>
+  <DimensionLine
+    label={product.leadSpec?.value}
+    name={product.leadSpec?.label}
+    class="mx-3 mt-3"
+  />
+  <div class="flex flex-1 flex-col px-5 pt-4 pb-5">
+    <Tag class="font-display text-2xl">
+      <a
+        href={product.href}
+        class="group-hover:underline after:absolute after:inset-0"
+      >
+        {product.title}
+      </a>
+    </Tag>
+    <p class="mt-2 text-base-content/80">{product.summary}</p>
+  </div>
+  <div class="border-t hairline">
+    <p class="px-5 py-2 lettering opacity-80">{product.drawingNumber}</p>
+    {hasFacts && (
+      <dl class:list={["grid cells border-t hairline", columns]}>
+        {product.facts.map((fact) => (
+          <div class="px-5 py-2.5">
+            <dt class="lettering opacity-80">{fact.label}</dt>
+            <dd class="text-sm font-semibold">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+  </div>
+</article>

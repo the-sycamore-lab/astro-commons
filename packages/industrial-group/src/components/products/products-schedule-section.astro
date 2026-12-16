@@ -1,0 +1,108 @@
+---
+/**
+ * Products variant: the product lines as a report's schedule, one row each in
+ * a table: the line's name (linking to its page), its summary, its number of
+ * products and the range of its part numbers. On a phone each row becomes a
+ * block with its column names. Renders nothing without a category that holds
+ * a product.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import { getCategoryViews } from "./product-views";
+import type { ProductsComponentProps } from "./products-component-props";
+
+type Props = ProductsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.products.title,
+  intro = text.products.intro,
+  seeAll = false,
+} = Astro.props;
+const categories = await getCategoryViews(locale);
+const hasCategories = categories.length > 0;
+const hasPartNumbers = categories.some((category) => category.partNumberRange);
+const columns = text.products.schedule;
+const productsHref = getRelativeLocaleUrl(locale, "/products");
+---
+
+{hasCategories && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <table class="data-table" role="table">
+        <caption class="sr-only">{title}</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">
+              {columns.category}
+            </th>
+            <th scope="col" role="columnheader" class="hidden lg:table-cell">
+              {columns.summary}
+            </th>
+            <th scope="col" role="columnheader" class="text-right">
+              {columns.count}
+            </th>
+            {hasPartNumbers && (
+              <th scope="col" role="columnheader">
+                {columns.partNumbers}
+              </th>
+            )}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {categories.map((category) => (
+            <tr role="row">
+              <th
+                scope="row"
+                role="rowheader"
+                data-label={columns.category}
+                class="font-normal"
+              >
+                <a
+                  href={category.href}
+                  class="text-lg font-medium hover:underline hover:decoration-1 hover:underline-offset-4"
+                >
+                  {category.title}
+                </a>
+              </th>
+              <td
+                role="cell"
+                data-label={columns.summary}
+                class="hidden max-w-md font-narrative text-base-content/80 lg:table-cell"
+              >
+                {category.summary}
+              </td>
+              <td
+                role="cell"
+                data-label={columns.count}
+                class="figure text-3xl md:text-right md:text-4xl"
+              >
+                {category.countFigure}
+              </td>
+              {hasPartNumbers && (
+                <td
+                  role="cell"
+                  data-label={columns.partNumbers}
+                  class="part-number text-sm"
+                >
+                  {category.partNumberRange}
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={productsHref} class="btn btn-outline">
+            <span>{text.products.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

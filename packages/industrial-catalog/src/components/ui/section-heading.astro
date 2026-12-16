@@ -1,0 +1,48 @@
+---
+/**
+ * A section's title over a heavy rule, as a catalogue page's running head,
+ * with the page number (the folio, counted down the page) in a plate-colored
+ * corner tab at the rule's end, and the intro under the rule. Anything in the
+ * slot goes under the intro.
+ */
+import { getText } from "../../content/server";
+
+interface Props {
+  title: string;
+  intro?: string;
+  class?: string;
+  as?: "h1" | "h2";
+  /** Keep the intro under the title on wide screens, e.g. in a narrow column. */
+  stacked?: boolean;
+}
+const {
+  title,
+  intro,
+  class: className = "",
+  as: Tag = "h2",
+  stacked = false,
+} = Astro.props;
+const text = await getText(Astro.currentLocale);
+const [folioBefore, folioAfter] = text.folio.split("{number}");
+const introClass = stacked ? "max-w-xl" : "max-w-2xl";
+---
+
+<div class:list={["mb-10 sm:mb-12", className]}>
+  <div class="flex items-end justify-between gap-6 border-b-[3px] border-base-content">
+    <Tag class="pb-3 font-display text-4xl sm:text-6xl">{title}</Tag>
+    <p
+      class="shrink-0 rounded-t-md bg-neutral px-3 pt-1.5 pb-1 part-number text-lg text-neutral-content"
+      aria-hidden="true"
+    >
+      {folioBefore}
+      <span class="folio-counter"></span>
+      {folioAfter}
+    </p>
+  </div>
+  {intro && (
+    <p class:list={["mt-4 text-lg text-base-content/75", introClass]}>
+      {intro}
+    </p>
+  )}
+  <slot />
+</div>

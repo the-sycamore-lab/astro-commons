@@ -1,0 +1,182 @@
+---
+/**
+ * A product's catalogue page: the breadcrumb, the gallery, and beside it the
+ * section tab, the part number set large (when the product has a `sku`), the
+ * name, summary, the quote and distributor buttons and the features; then
+ * the ruled specification table (`specs`, then minimum order and lead time,
+ * each when set) beside the datasheets and downloads, and the description.
+ * The thumb index of every category runs down the page edge from lg up.
+ * Emits Product structured data (and, through the breadcrumb,
+ * BreadcrumbList). Without photos the text takes the full width.
+ */
+import {
+  destructureLocalizedId,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+import {
+  getBusinessId,
+  getProductJsonLd,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { collectionIds, getText } from "../../content/server";
+import {
+  Breadcrumbs,
+  DistributorButton,
+  DownloadList,
+  EnquireButton,
+  getPublicUrl,
+  Icon,
+  SpecTable,
+} from "../ui";
+import CategoryIndex from "./category-index.astro";
+import ProductGallery from "./product-gallery.astro";
+import { getCatalogCards } from "./product-views";
+
+interface Props {
+  product: CollectionEntry<typeof collectionIds.products>;
+}
+const { product } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { data } = product;
+const category = await getLocalizedEntry(
+  locale,
+  collectionIds.productCategories,
+  data.category,
+);
+const categoryId = destructureLocalizedId(category.id).id;
+const [card] = await getCatalogCards([product], locale);
+const { Content } = await render(product);
+const hasBody = Boolean(product.body?.trim());
+const productsHref = getRelativeLocaleUrl(locale, "/products");
+const categoryHref = getRelativeLocaleUrl(locale, `/products/${categoryId}`);
+const crumbs = [
+  { label: text.nav.links.products, href: productsHref },
+  { label: category.data.title, href: categoryHref },
+  { label: data.title },
+];
+const specRows = [
+  ...data.specs,
+  { label: text.products.detail.minimumOrder, value: data.minimumOrder },
+  { label: text.products.detail.leadTime, value: data.leadTime },
+].filter((row): row is { label: string; value: string } => Boolean(row.value));
+const sectionLabel = `${text.products.section} ${card.letter}`;
+const hasImages = data.images.length > 0;
+const hasHighlights = data.highlights.length > 0;
+const hasSpecs = specRows.length > 0;
+const hasDownloads = data.downloads.length > 0;
+const hasSheet = hasSpecs || hasDownloads;
+const layoutClass = hasImages
+  ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14"
+  : "";
+const absoluteBase = Astro.site ?? Astro.url;
+const productData = getProductJsonLd({
+  name: data.title,
+  description: data.summary,
+  url: new URL(card.href, absoluteBase).href,
+  image: data.images.flatMap((image) =>
+    image.src ? [new URL(getPublicUrl(image.src), absoluteBase).href] : [],
+  ),
+  sku: data.sku,
+  category: category.data.title,
+  brandId: getBusinessId(Astro.site),
+});
+---
+
+<section class="wrap pt-6 pb-16 sm:pt-10 sm:pb-20">
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_3rem] lg:gap-6">
+    <CategoryIndex
+      current={categoryId}
+      class="hidden lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:-mr-10 lg:block lg:self-start"
+    />
+    <div class="min-w-0 lg:col-start-1 lg:row-start-1">
+      <Breadcrumbs items={crumbs} />
+      <div class:list={["mt-8 grid gap-10", layoutClass]}>
+        {hasImages && <ProductGallery images={data.images} />}
+        <div>
+          <p class="flex items-center gap-3">
+            <span class="index-tab" title={sectionLabel}>
+              {card.letter}
+            </span>
+            <a href={categoryHref} class="link font-medium link-hover">
+              {category.data.title}
+            </a>
+          </p>
+          {data.sku && (
+            <p class="mt-6">
+              <span class="block field-label">{text.products.detail.sku}</span>
+              <span class="mt-1 block part-number text-6xl break-all text-accent sm:text-7xl">
+                {data.sku}
+              </span>
+            </p>
+          )}
+          <h1 class="mt-4 text-3xl leading-tight font-semibold sm:text-4xl">
+            {data.title}
+          </h1>
+          <p class="mt-4 max-w-xl text-lg text-base-content/80">
+            {data.summary}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <EnquireButton
+              product={data.title}
+              label={text.products.detail.enquire}
+              class="btn-primary"
+            />
+            <DistributorButton class="btn-outline" />
+          </div>
+          {hasHighlights && (
+            <div class="mt-10">
+              <h2 class="field-label">{text.products.detail.highlights}</h2>
+              <ul class="mt-3 space-y-2">
+                {data.highlights.map((highlight) => (
+                  <li class="flex gap-3">
+                    <Icon
+                      name="check"
+                      size={20}
+                      class="mt-0.5 shrink-0 text-accent"
+                    />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+      {hasSheet && (
+        <div class="mt-16 grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
+          {hasSpecs && (
+            <div>
+              <h2 id="product-specs" class="font-display text-3xl">
+                {text.products.detail.specs}
+              </h2>
+              <SpecTable
+                rows={specRows}
+                labelledBy="product-specs"
+                class="mt-4"
+              />
+            </div>
+          )}
+          {hasDownloads && (
+            <div>
+              <h2 class="font-display text-3xl">
+                {text.products.detail.downloads}
+              </h2>
+              <DownloadList downloads={data.downloads} class="mt-4" />
+            </div>
+          )}
+        </div>
+      )}
+      {hasBody && (
+        <div class="prose-catalog mt-14 max-w-2xl text-lg">
+          <Content />
+        </div>
+      )}
+    </div>
+  </div>
+  <JsonLd data={productData} />
+</section>

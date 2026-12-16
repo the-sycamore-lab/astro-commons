@@ -1,0 +1,23 @@
+---
+/**
+ * Footer variant: the compact margin of a sheet. A scale bar over the pages
+ * on one line, the quote button, the phone and the email beside them (each
+ * when there is one), and the copyright.
+ * Built from MarginFooterContainer and parts a site can recompose.
+ */
+import { CallButton, EnquireButton } from "../ui";
+import CopyrightLine from "./copyright-line.astro";
+import EmailLink from "./email-link.astro";
+import FooterNavLinks from "./footer-nav-links.astro";
+import MarginFooterContainer from "./margin-footer-container.astro";
+import PrivacyLink from "./privacy-link.astro";
+---
+
+<MarginFooterContainer>
+  <FooterNavLinks slot="start" />
+  <EnquireButton slot="end" class="btn-primary btn-sm" />
+  <CallButton slot="end" class="btn-ghost btn-sm" />
+  <EmailLink slot="end" />
+  <CopyrightLine slot="bottom" />
+  <PrivacyLink slot="bottom" />
+</MarginFooterContainer>

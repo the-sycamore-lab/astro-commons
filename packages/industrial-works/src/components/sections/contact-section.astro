@@ -1,0 +1,35 @@
+---
+/**
+ * The /contact page's body: the plant's address, phone, fax, email and
+ * hours as fields of a title block, the other ways to reach the company under them,
+ * and the embedded map beside them. Each field goes when contact leaves it
+ * out; without a map the fields take the full width.
+ * Built from ContactSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { ContactLinks } from "../ui";
+import AddressBlock from "./address-block.astro";
+import ContactSectionContainer from "./contact-section-container.astro";
+import EmailBlock from "./email-block.astro";
+import FaxBlock from "./fax-block.astro";
+import HoursBlock from "./hours-block.astro";
+import MapBlock from "./map-block.astro";
+import PhoneBlock from "./phone-block.astro";
+
+const text = await getText(Astro.currentLocale);
+---
+
+<ContactSectionContainer>
+  <AddressBlock slot="details" />
+  <HoursBlock slot="details" />
+  <PhoneBlock slot="details" />
+  <FaxBlock slot="details" />
+  <EmailBlock slot="details" />
+  <ContactLinks
+    slot="links"
+    class="mt-8"
+    title={text.contactLinks.title}
+    exclude={["call", "email"]}
+  />
+  <MapBlock slot="map" />
+</ContactSectionContainer>

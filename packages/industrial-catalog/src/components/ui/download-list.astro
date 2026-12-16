@@ -1,0 +1,41 @@
+---
+/**
+ * Files to download, one ruled row each: a document icon, the label as the
+ * content words it (file type and size included when the label gives them)
+ * and a download arrow. A path in public/ is put under the site's base.
+ * Renders nothing without a file.
+ */
+import type { ProductDownload } from "@sycamore-lab/astro-business-schemas/content";
+
+import Icon from "./icon.astro";
+import { getPublicUrl } from "./public-url";
+
+interface Props {
+  downloads: ProductDownload[];
+  class?: string;
+}
+const { downloads, class: className = "" } = Astro.props;
+const files = downloads.map((download) => ({
+  label: download.label,
+  href: getPublicUrl(download.href),
+}));
+const hasFiles = files.length > 0;
+---
+
+{hasFiles && (
+  <ul class:list={["ruled", className]}>
+    {files.map((file) => (
+      <li>
+        <a
+          href={file.href}
+          download
+          class="group flex items-center gap-3 py-3 font-medium"
+        >
+          <Icon name="file" size={20} class="shrink-0 text-accent" />
+          <span class="flex-1 group-hover:underline">{file.label}</span>
+          <Icon name="download" size={18} class="shrink-0" />
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

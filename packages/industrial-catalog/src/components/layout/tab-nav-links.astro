@@ -1,0 +1,37 @@
+---
+/**
+ * The header's links (see getNav's primaryOnly) as index tabs hanging from
+ * the rule above them, the current page's tab filled with the plate color.
+ */
+import { getText } from "../../content/server";
+import { getNav } from "./nav";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale;
+const text = await getText(locale);
+const nav = await getNav(locale, { primaryOnly: true });
+const path = Astro.url.pathname;
+const links = nav.map((item) => ({
+  ...item,
+  current: path.startsWith(item.href) ? ("page" as const) : undefined,
+}));
+---
+
+<nav aria-label={text.nav.main} class={className}>
+  <ul class="flex gap-1.5">
+    {links.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          aria-current={item.current}
+          class="block rounded-b-lg bg-base-300 px-4 pt-1.5 pb-2 text-[0.95rem] font-medium whitespace-nowrap transition-colors hover:bg-base-content/15 aria-[current=page]:bg-primary aria-[current=page]:text-primary-content"
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../.astro/collections/capabilities.schema.json
+#
+# What we can make, shown on the home page and /capabilities. Every entry
+# needs a unique `id`; `order` sets the order. Field docs: src/content/schemas.ts
+# in @sycamore-lab/astro-industrial-works.
+
+- id: cnc-milling
+  order: 1
+  title: Fresado CNC
+  summary: Carcasas, múltiples y placas a partir de barra, placa y piezas fundidas, en centros de mecanizado de tres y cinco ejes.
+  processes:
+    - Fresado de cinco ejes
+    - Fresado de tres ejes
+    - Fresado horizontal de producción
+    - Fresado de roscas y roscado con macho
+  materials:
+    - Aluminio 6061 y 7075
+    - Acero inoxidable 303, 304 y 316
+    - Acero 4140 y 1018
+    - Titanio grado 5
+    - PEEK y acetal
+  tolerance: ±0.0005 in
+  capacity: Piezas de hasta 40 × 20 × 25 in
+  image:
+    alt: Un centro de mecanizado de cinco ejes terminando un múltiple
+- id: cnc-turning
+  order: 2
+  title: Torneado CNC
+  summary: Ejes, pasadores, conexiones y bujes, torneados y fresados en una sola preparación o cortados de barra en el torno tipo suizo.
+  processes:
+    - Torneado con herramienta motriz
+    - Torneado tipo suizo
+    - Laminado de roscas
+    - Rectificado sin centros (subcontratado)
+  materials:
+    - Acero 12L14 y 1144
+    - Acero inoxidable 303 y 17-4 PH
+    - Latón 360
+    - Aluminio 6061
+  tolerance: ±0.0003 in en diámetros
+  capacity: Diámetros de 2 mm a 300 mm
+  image:
+    alt: El torno tipo suizo con una tanda de pasadores pequeños de acero inoxidable
+- id: sheet-metal
+  order: 3
+  title: Chapa metálica y soldadura
+  summary: Gabinetes, soportes y guardas cortados en el láser de fibra, doblados en prensas plegadoras y soldados en nuestras propias cabinas.
+  processes:
+    - Corte con láser de fibra
+    - Doblado en prensa plegadora
+    - Soldadura MIG y TIG
+    - Inserción de herrajes
+  materials:
+    - Acero laminado en frío y galvanizado
+    - Acero inoxidable 304 y 316
+    - Aluminio 5052
+  tolerance: ±0.005 in en las formas dobladas
+  capacity: Chapa de hasta 120 × 60 in y 3/4 in de espesor
+  image:
+    alt: Una prensa plegadora doblando un panel de gabinete de acero inoxidable
+- id: assembly-finishing
+  order: 4
+  title: Ensamble y acabados
+  summary: Las piezas que fabricamos y las que nos envías, ensambladas, probadas, etiquetadas y en kits, con acabados de proveedores aprobados.
+  processes:
+    - Ensamble mecánico
+    - Pruebas de presión y de fugas
+    - Anodizado y pintura en polvo (proveedores aprobados)
+    - Armado de kits y etiquetado
+  materials:
+    - Tu lista de materiales
+  capacity: Subensambles de hasta 300 lb

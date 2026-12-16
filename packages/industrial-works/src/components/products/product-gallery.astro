@@ -1,0 +1,115 @@
+---
+/**
+ * A product's photos: the first one large, the others as thumbnails under it.
+ * Without JavaScript a thumbnail links to its full image; with it, a
+ * thumbnail swaps the large photo in place and the change is announced. A
+ * photo without `src` shows the labelled placeholder and is not a link.
+ * Renders nothing without photos.
+ */
+import type { ProductImage } from "@sycamore-lab/astro-business-schemas/content";
+import { fillWording } from "@sycamore-lab/astro-i18n/server";
+
+import { getText } from "../../content/server";
+import { getPublicUrl, Photo } from "../ui";
+
+interface Props {
+  images: ProductImage[];
+}
+const { images } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const [lead] = images;
+const mainClass = "aspect-4/3 w-full";
+const thumbnails = images.map((image, index) => ({
+  ...image,
+  href: getPublicUrl(image.src),
+  label: fillWording(text.products.detail.showImage, {
+    number: String(index + 1),
+  }),
+  current: index === 0 ? ("true" as const) : undefined,
+}));
+const hasThumbnails = thumbnails.length > 1;
+---
+
+{lead && (
+  <div class="product-gallery">
+    <figure class="sheet p-3">
+      <div data-gallery-main data-image-class={mainClass}>
+        <Photo src={lead.src} alt={lead.alt} class={mainClass} priority />
+      </div>
+      <p class="sr-only" aria-live="polite" data-gallery-status></p>
+      <figcaption
+        class="px-1 pt-3 text-sm text-base-content/70"
+        hidden={!lead.caption}
+        data-gallery-caption
+      >
+        {lead.caption}
+      </figcaption>
+    </figure>
+    {hasThumbnails && (
+      <ul class="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-6">
+        {thumbnails.map((image) => (
+          <li>
+            {image.src ? (
+              <a
+                href={image.href}
+                class="block sheet p-1 aria-current:border-primary aria-current:outline-2 aria-current:outline-primary"
+                aria-label={image.label}
+                aria-current={image.current}
+                data-gallery-thumb
+                data-caption={image.caption}
+              >
+                <Photo
+                  src={image.src}
+                  alt={image.alt}
+                  class="aspect-4/3 w-full"
+                />
+              </a>
+            ) : (
+              <div class="sheet p-1">
+                <Photo
+                  alt={image.alt}
+                  class="aspect-4/3 w-full p-1! [&>span]:hidden"
+                />
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+)}
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>(".product-gallery")
+    .forEach((gallery) => {
+      const main = gallery.querySelector<HTMLElement>("[data-gallery-main]");
+      const caption = gallery.querySelector<HTMLElement>(
+        "[data-gallery-caption]",
+      );
+      const status = gallery.querySelector<HTMLElement>(
+        "[data-gallery-status]",
+      );
+      const thumbs = gallery.querySelectorAll<HTMLAnchorElement>(
+        "[data-gallery-thumb]",
+      );
+      thumbs.forEach((thumb) =>
+        thumb.addEventListener("click", (event) => {
+          if (!main) return;
+          event.preventDefault();
+          const image = document.createElement("img");
+          image.src = thumb.href;
+          image.alt = thumb.querySelector("img")?.alt ?? "";
+          image.className = `object-cover ${main.dataset.imageClass ?? ""}`;
+          main.replaceChildren(image);
+          if (status) status.textContent = image.alt;
+          if (caption) {
+            caption.textContent = thumb.dataset.caption ?? "";
+            caption.hidden = !thumb.dataset.caption;
+          }
+          thumbs.forEach((other) => other.removeAttribute("aria-current"));
+          thumb.setAttribute("aria-current", "true");
+        }),
+      );
+    });
+</script>

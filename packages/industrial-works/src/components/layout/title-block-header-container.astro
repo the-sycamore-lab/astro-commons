@@ -1,0 +1,31 @@
+---
+/**
+ * TitleBlockHeader's frame: one outlined row of ruled fields, like a
+ * drawing's title block, with `start` in the first field, `nav` filling the
+ * middle from lg up and `end` in the last. Fill it with the parts
+ * TitleBlockHeader uses (Logo, NavLinks, EnquireButton, CallButton,
+ * HeaderControls, MobileNav) to build a header that leaves some of them out.
+ */
+const hasNav = Astro.slots.has("nav");
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="relative z-30 bg-base-100">
+  <div class="wrap pt-3 sm:pt-4">
+    <div class="flex h-14 items-stretch border-[1.5px] border-base-content/80 bg-base-200 sm:h-16">
+      <div class="flex min-w-0 items-center px-3 sm:px-5">
+        <slot name="start" />
+      </div>
+      {hasNav && (
+        <div class="hidden flex-1 items-center border-l hairline px-6 lg:flex">
+          <slot name="nav" />
+        </div>
+      )}
+      {hasEnd && (
+        <div class="ml-auto flex items-center gap-1 border-l hairline px-2 sm:gap-2 sm:px-3">
+          <slot name="end" />
+        </div>
+      )}
+    </div>
+  </div>
+</header>

@@ -1,0 +1,112 @@
+---
+/**
+ * The quality page's body, from company.yaml: the certificates as rows of a
+ * register (name, number, issuer, expiry date and a link to the PDF, each
+ * when set), then how parts are inspected (`inspection`). Each block goes
+ * when its list is empty; renders nothing when both are.
+ */
+import {
+  fillWording,
+  getLocalizedEntry,
+} from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { getPublicUrl, Icon, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const {
+  data: { certificates, inspection },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.quality.certificates, intro = text.quality.intro } =
+  Astro.props;
+const register = certificates.map((certificate) => ({
+  name: certificate.name,
+  fields: [
+    { label: text.quality.number, value: certificate.number },
+    { label: text.quality.issuer, value: certificate.issuer },
+    {
+      label: text.quality.validUntil,
+      value: certificate.validUntil?.toLocaleDateString(locale, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC",
+      }),
+    },
+  ].filter((field) => Boolean(field.value)),
+  document: certificate.document && {
+    href: getPublicUrl(certificate.document),
+    label: fillWording(text.quality.document, { name: certificate.name }),
+  },
+}));
+const hasCertificates = register.length > 0;
+const hasInspection = inspection.length > 0;
+const hasQuality = hasCertificates || hasInspection;
+const inspectionHeadingClass = hasCertificates ? "mt-20" : "";
+---
+
+{hasQuality && (
+  <section class="wrap pb-16">
+    {hasCertificates && (
+      <div>
+        <SectionHeading title={title} intro={intro} />
+        <ul class="border-[1.5px] border-base-content/80 bg-base-200">
+          {register.map((certificate) => (
+            <li class="grid gap-4 border-b hairline p-5 last:border-b-0 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] lg:items-center lg:gap-8">
+              <h3 class="flex items-center gap-3 font-display text-2xl">
+                <Icon name="award" size={26} class="shrink-0 text-primary" />
+                {certificate.name}
+              </h3>
+              <dl class="grid gap-x-8 gap-y-2 sm:grid-cols-3">
+                {certificate.fields.map((field) => (
+                  <div>
+                    <dt class="lettering opacity-80">{field.label}</dt>
+                    <dd class="font-semibold">{field.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {certificate.document && (
+                <a
+                  href={certificate.document.href}
+                  class="inline-flex link items-center gap-2 font-semibold"
+                >
+                  <Icon name="download" size={18} class="text-primary" />
+                  <span>{certificate.document.label}</span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {hasInspection && (
+      <div class={inspectionHeadingClass}>
+        <SectionHeading title={text.quality.inspection} />
+        <ul class="grid gap-x-12 md:grid-cols-2">
+          {inspection.map((method) => (
+            <li class="flex gap-5 border-t hairline py-6">
+              <Icon name="caliper" size={30} class="shrink-0 text-primary" />
+              <div>
+                <h3 class="font-display text-2xl">{method.title}</h3>
+                <p class="mt-1 text-base-content/85">{method.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+)}

@@ -1,0 +1,72 @@
+---
+/**
+ * A dimension line across its width, as under a view on a drawing: extension
+ * ticks at both ends, arrowheads, and `label` lettered in the middle (a
+ * tolerance, a size, a spec). `name` is read out before it. Renders nothing
+ * without `label`.
+ */
+interface Props {
+  label?: string;
+  /** What the figure is, for screen readers, e.g. "Tolerance". */
+  name?: string;
+  class?: string;
+}
+const { label, name, class: className = "" } = Astro.props;
+---
+
+{label && (
+  <p
+    class:list={[
+      "dimension-line relative flex items-center gap-2 px-px lettering text-primary",
+      className,
+    ]}
+  >
+    <span
+      class="dimension-arrow h-px min-w-6 flex-1 bg-current"
+      aria-hidden="true"
+    ></span>
+    <span class="min-w-0 shrink text-center text-base-content">
+      {name && <span class="sr-only">{name}:</span>}
+      {label}
+    </span>
+    <span
+      class="dimension-arrow h-px min-w-6 flex-1 rotate-180 bg-current"
+      aria-hidden="true"
+    ></span>
+  </p>
+)}
+
+<style>
+  /* The extension lines the dimension runs between. */
+  .dimension-line::before,
+  .dimension-line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 1px;
+    height: 1.25rem;
+    translate: 0 -50%;
+    background: currentColor;
+  }
+  .dimension-line::before {
+    left: 0;
+  }
+  .dimension-line::after {
+    right: 0;
+  }
+  /* A filled arrowhead at the outer end of each half of the line. */
+  .dimension-arrow {
+    position: relative;
+  }
+  .dimension-arrow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0.6rem;
+    height: 0.4rem;
+    translate: 0 -50%;
+    background: currentColor;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  }
+</style>

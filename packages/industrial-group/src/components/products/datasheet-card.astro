@@ -1,0 +1,45 @@
+---
+/**
+ * One product as a datasheet's header: a rule in the ink, the part number
+ * (when the product has a `sku`), the photo, the name, the summary and the
+ * first rows of its spec table (when it has specs). No box: the rules carry
+ * it. The whole card links to the product's page.
+ */
+import { getText } from "../../content/server";
+import { Photo, SpecTable } from "../ui";
+import type { DatasheetCardView } from "./product-views";
+
+interface Props {
+  product: DatasheetCardView;
+  /** The name's heading level: h2 when the list has no heading of its own. */
+  as?: "h2" | "h3";
+}
+const { product, as: Tag = "h3" } = Astro.props;
+const text = await getText(Astro.currentLocale);
+---
+
+<article class="group relative flex h-full flex-col border-t border-base-content pt-3">
+  {product.partNumber && (
+    <p class="mb-3 flex items-baseline justify-between gap-3 text-sm">
+      <span class="text-base-content/75">{text.products.detail.sku}</span>
+      <span class="part-number">{product.partNumber}</span>
+    </p>
+  )}
+  <Photo
+    src={product.image?.src}
+    alt={product.image?.alt ?? product.title}
+    class="aspect-4/3 w-full"
+  />
+  <Tag class="mt-4 text-lg leading-snug font-medium">
+    <a
+      href={product.href}
+      class="group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 after:absolute after:inset-0"
+    >
+      {product.title}
+    </a>
+  </Tag>
+  <p class="mt-1.5 flex-1 font-narrative text-[0.95rem] text-base-content/80">
+    {product.summary}
+  </p>
+  <SpecTable rows={product.specs} label={product.title} compact class="mt-4" />
+</article>

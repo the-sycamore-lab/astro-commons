@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
+- id: juniper-flats
+  quote: We specified Halvorsen flanged valves for the whole plant rebuild. The distributor had them on the shelf and the datasheets matched what came off the truck.
+  author: Marisol Okafor
+  role: District engineer
+  company: Juniper Flats Water District
+  rating: 5
+  source: Google
+  date: 2026-05-20
+  featured: true
+- id: larkhollow
+  quote: The actuated valves on our cleaning line came mounted, set and tested. We bolted them in and they have cycled thousands of times since.
+  author: Pete Lindqvist
+  role: Head brewer
+  company: Larkhollow Brewing
+  rating: 5
+  source: Google
+  date: 2026-02-11
+  featured: true
+- id: bramblecrest
+  quote: A check valve failed on a Friday. Our distributor called Tulsa, and replacements were on site Saturday with the test reports in the box.
+  author: Dwayne Castellano
+  role: Maintenance supervisor
+  company: Bramblecrest Midstream
+  rating: 5
+  featured: true

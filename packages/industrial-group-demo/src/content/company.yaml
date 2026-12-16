@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company in every language: names, phone numbers,
+# addresses, links. Each language's own company.yaml is laid over this file key
+# by key, so a key written in both takes the language's value.
+
+name: Meridian Fastening Systems
+legalName: Meridian Fastening Systems, Inc.
+founded: 1961
+logo:
+  text: Meridian Fastening Systems
+  # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
+  svg: /logo.svg
+  ratio: 1
+
+# The picture shown when a page is shared, and with the business in search results (1200×630).
+# image: /images/share.jpg
+
+contact:
+  phone: +1 704 555 0130
+  phoneHref: tel:+17045550130
+  fax: +1 704 555 0131
+  email: sales@example-meridianfastening.com
+  # Each channel set here gets its own button; delete one to drop it.
+  sms: sms:+17045550130
+  whatsapp: "17045550130"
+  messenger: example.meridianfastening
+  instagram: example.meridianfastening
+  messaging:
+    - label: WeChat
+      url: https://example-meridianfastening.com/wechat
+  address:
+    street: 2200 Westinghouse Blvd
+    city: Charlotte
+    region: NC
+    postalCode: "28273"
+    country: US
+  mapEmbed: https://www.openstreetmap.org/export/embed.html?bbox=-80.9620%2C35.1170%2C-80.9420%2C35.1270&layer=mapnik&marker=35.1220%2C-80.9520
+
+# Who to talk to in each sales region, by region on the contact page. Only
+# `region` is required; `phoneHref` dials an extension.
+salesContacts:
+  - region: North America
+    name: Dana Whitfield, sales director
+    phone: +1 704 555 0144
+    phoneHref: tel:+17045550144
+    email: na.sales@example-meridianfastening.com
+  - region: North America
+    name: Rail and transit desk
+    phone: +1 704 555 0130 ext. 2
+    phoneHref: tel:+17045550130,2
+    email: rail@example-meridianfastening.com
+  - region: Mexico and Latin America
+    name: Rodrigo Saldívar, regional manager
+    phone: +52 81 5550 2210
+    email: latam.sales@example-meridianfastening.com
+  - region: Europe and Middle East
+    name: Jana Novák, key accounts
+    phone: +31 10 555 0172
+    email: emea.sales@example-meridianfastening.com
+  - region: Asia Pacific
+    email: apac.sales@example-meridianfastening.com
+
+# Scores on review platforms, the one to lead with first. Each links to the profile so visitors can check it.
+ratings:
+  - platform: Google
+    score: 4.6
+    count: 87
+    url: https://g.page/r/example-meridian-fastening/review
+
+# With `certificates` below, these names are not shown: the certificates are.
+# Keep them for a site that drops the certificates list.
+credentials:
+  certifications:
+    - IATF 16949
+    - ISO 9001:2015
+
+# The certificates on the quality page. A `document` is a PDF in public/ or a full URL.
+certificates:
+  - name: IATF 16949:2016
+    number: IATF-0418722
+    issuer: Northgate Certification Services
+    validUntil: 2027-06-30
+    document: /certificates/iatf-16949.pdf
+  - name: ISO 9001:2015
+    number: QMS-2009-55104
+    issuer: Northgate Certification Services
+    validUntil: 2028-02-28
+  - name: ISO 14001:2015
+    number: EMS-2014-30418
+  - name: ISO/TS 22163
+
+social:
+  - label: LinkedIn
+    url: https://www.linkedin.com/company/example-meridian-fastening
+  - label: YouTube
+    url: https://www.youtube.com/@example-meridianfastening

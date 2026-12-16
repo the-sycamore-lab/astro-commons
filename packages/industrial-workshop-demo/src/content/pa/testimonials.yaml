@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-workshop.
+- id: brickyard
+  quote: ਪਹਿਲਾਂ ਅਸੀਂ ਹਰ ਬੈਗ ’ਤੇ ਹੱਥ ਨਾਲ ਮੋਹਰ ਲਾਉਂਦੇ ਸੀ। ਹੁਣ ਲੇਬਲ ਰੋਲ ਵਿੱਚ ਆਉਂਦੇ ਹਨ, ਫ਼ੋਇਲ ਬਿਲਕੁਲ ਠੀਕ ਹੈ ਅਤੇ ਦੁਬਾਰਾ ਆਰਡਰ ਲਈ ਇੱਕ ਈਮੇਲ ਕਾਫ਼ੀ ਹੈ।
+  author: Dana Whitcombe
+  role: ਮਾਲਕ
+  company: Brickyard Coffee Roasters
+  rating: 5
+  source: Google
+  date: 2026-07-02
+  featured: true
+- id: kettle-ridge
+  quote: ਵੀਰਵਾਰ ਸ਼ਾਮ ਨੂੰ ਉਨ੍ਹਾਂ ਨੇ ਫ਼ੋਨ ਚੁੱਕਿਆ ਅਤੇ ਸ਼ਨਿੱਚਰਵਾਰ ਤੱਕ ਠੀਕ ਕੀਤੇ ਲੇਬਲ ਸਾਡੀ ਡੌਕ ’ਤੇ ਪਹੁੰਚ ਗਏ।
+  author: Luis Ferreira
+  role: ਸੰਚਾਲਨ
+  company: Kettle Ridge Farms
+  rating: 5
+  source: Google
+  date: 2025-11-20
+  featured: true
+- id: northgate
+  quote: ਅਸਲੀ ਕਰਾਫ਼ਟ ਬੋਰਡ ’ਤੇ ਛਪੇ ਪ੍ਰੂਫ਼ ਨੇ ਸਾਨੂੰ ਉਸ ਰੰਗ ਤੋਂ ਬਚਾ ਲਿਆ ਜੋ ਸਾਨੂੰ ਬਿਲਕੁਲ ਪਸੰਦ ਨਹੀਂ ਆਉਣਾ ਸੀ।
+  author: Priya Raman
+  company: Northgate Apparel
+  rating: 5

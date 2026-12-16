@@ -3,7 +3,7 @@ import path from "node:path";
 
 import type { CreateOptions } from "./options.ts";
 import { localesPattern } from "./theme.ts";
-import { removeMarkdownBody } from "./transforms.ts";
+import { emptyYamlKeys, removeMarkdownBody } from "./transforms.ts";
 
 /** Removes the content and pages of the demo's languages that are not in `options.locales`, and their entry in astro.config.mjs. */
 export async function keepLocales(
@@ -38,8 +38,11 @@ export async function keepLocales(
 
 /**
  * Empties what a demo makes up about its company and a client has to earn or write: reviews, the team,
- * specials, past works and the about page's story. What every site needs stays as an example to write
- * over: contact details, services and wording, and the ratings, which the demos' reviews pages read.
+ * specials, past works and the about page's story, and the industrial demos' customers, distributors, plants,
+ * capabilities and company facts: figures, certificates, equipment, testing,
+ * history, sales contacts and downloads. What every site needs stays as an
+ * example to write over: contact details, services and wording, and the
+ * ratings, which the demos' reviews pages read.
  */
 export async function emptyMadeUpContent(target: string): Promise<void> {
   const contentDir = path.join(target, "src", "content");
@@ -52,6 +55,8 @@ export async function emptyMadeUpContent(target: string): Promise<void> {
         await rm(file);
       } else if (madeUpLists.has(collection ?? "")) {
         await editFile(file, emptyYamlList);
+      } else if (path.basename(file) === "company.yaml") {
+        await editFile(file, (yaml) => emptyYamlKeys(yaml, madeUpCompanyKeys));
       }
     }),
     ...pages
@@ -64,11 +69,26 @@ const aboutPages: ReadonlySet<string> = new Set(["about.md", "about.mdx"]);
 
 /** The collections held as one YAML list per language. `works` is a folder of Markdown files. */
 const madeUpLists: ReadonlySet<string> = new Set([
+  "capabilities.yaml",
+  "customers.yaml",
+  "distributors.yaml",
+  "locations.yaml",
   "reviews.yaml",
   "specials.yaml",
   "team.yaml",
   "testimonials.yaml",
 ]);
+
+/** The lists in company.yaml, at the content's root or per language, that the industrial demos make up. */
+const madeUpCompanyKeys: readonly string[] = [
+  "certificates",
+  "downloads",
+  "equipment",
+  "inspection",
+  "salesContacts",
+  "stats",
+  "timeline",
+];
 
 /** Keeps the comments at the top, which name the collection's schema. */
 function emptyYamlList(yaml: string): string {

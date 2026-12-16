@@ -1,0 +1,100 @@
+---
+/**
+ * The plants, offices and warehouses (locations.yaml) as a table: the site,
+ * its role, its address, its headcount, its certificates and its coordinates
+ * as text linking to a map site (no embedded map). A column goes when no
+ * location sets it, a cell stays empty when one location leaves it out. On a
+ * phone each row becomes a block with its column names, so nothing scrolls
+ * sideways. With `seeAll`, a link to /locations under the table. Renders
+ * nothing without a location.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listLocations } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import LocationTableRow from "./location-table-row.astro";
+import { getLocationRows } from "./location-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  /** Show a link to /locations under the table. */
+  seeAll?: boolean;
+  /** Leave the section heading out, on a page whose header already names it. */
+  untitled?: boolean;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.locations.title,
+  intro = text.locations.intro,
+  seeAll = false,
+  untitled = false,
+} = Astro.props;
+const rows = await getLocationRows(await listLocations(locale), locale);
+const hasLocations = rows.length > 0;
+const hasHeadcount = rows.some((row) => row.headcount);
+const hasCertificates = rows.some((row) => row.certificates);
+const hasPositions = rows.some((row) => row.position);
+const showHeading = !untitled;
+const sectionClass = untitled ? "pb-16 sm:pb-24" : "section";
+const columns = text.locations;
+const locationsHref = getRelativeLocaleUrl(locale, "/locations");
+---
+
+{hasLocations && (
+  <section class={sectionClass}>
+    <div class="wrap">
+      {showHeading && <SectionHeading title={title} intro={intro} />}
+      <table class="data-table" role="table">
+        <caption class="sr-only">{title}</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">
+              {columns.site}
+            </th>
+            <th scope="col" role="columnheader">
+              {columns.role}
+            </th>
+            <th scope="col" role="columnheader">
+              {columns.address}
+            </th>
+            {hasHeadcount && (
+              <th scope="col" role="columnheader" class="md:text-right">
+                {columns.headcount}
+              </th>
+            )}
+            {hasCertificates && (
+              <th scope="col" role="columnheader">
+                {columns.certificates}
+              </th>
+            )}
+            {hasPositions && (
+              <th scope="col" role="columnheader">
+                {columns.coordinates}
+              </th>
+            )}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {rows.map((row) => (
+            <LocationTableRow
+              row={row}
+              hasHeadcount={hasHeadcount}
+              hasCertificates={hasCertificates}
+              hasPositions={hasPositions}
+            />
+          ))}
+        </tbody>
+      </table>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={locationsHref} class="btn btn-outline">
+            <span>{text.locations.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

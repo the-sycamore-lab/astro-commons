@@ -1,0 +1,73 @@
+---
+/**
+ * A photo. Pass `src` once the client supplies the image; until then a
+ * hatched placeholder, like a cut face on a drawing, says which shot belongs
+ * here.
+ */
+import { getText } from "../../content/server";
+import { getPublicUrl } from "./public-url";
+
+interface Props {
+  src?: string;
+  alt: string;
+  class?: string;
+  /** Describes the shot for the placeholder, e.g. "Five-axis machining cell" */
+  brief?: string;
+  /** For the one photo at the top of a page: loads at once, ahead of the others. */
+  priority?: boolean;
+}
+const {
+  src,
+  alt,
+  class: className = "",
+  brief,
+  priority = false,
+} = Astro.props;
+const text = await getText(Astro.currentLocale);
+const imageSrc = getPublicUrl(src);
+const shot = brief ?? alt;
+const loading = priority ? "eager" : "lazy";
+const decoding = priority ? "sync" : "async";
+const fetchPriority = priority ? "high" : undefined;
+---
+
+{imageSrc ? (
+  <img
+    src={imageSrc}
+    alt={alt}
+    class:list={["object-cover", className]}
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchPriority}
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={[
+      "photo-slot relative flex flex-col justify-end overflow-hidden bg-base-300 p-4 text-left",
+      className,
+    ]}
+  >
+    <span
+      class="flex max-w-sm flex-col gap-0.5 self-start border hairline bg-base-200 px-3 py-2"
+      aria-hidden="true"
+    >
+      <span class="lettering text-base-content/80">
+        {text.photoPlaceholder}
+      </span>
+      <span class="text-sm leading-snug">{shot}</span>
+    </span>
+  </div>
+)}
+
+<style>
+  /* Section hatching, as a drawing fills a cut face: a shot still to come. */
+  .photo-slot {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--color-base-content) 16%, transparent) 0 1px,
+      transparent 1px 0.6rem
+    );
+  }
+</style>

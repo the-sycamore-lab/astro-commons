@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-workshop.
+- id: brickyard
+  quote: We used to stamp every bag by hand. Now the labels come on a roll, the foil is perfect and the reorder takes one email.
+  author: Dana Whitcombe
+  role: Owner
+  company: Brickyard Coffee Roasters
+  rating: 5
+  source: Google
+  date: 2026-07-02
+  featured: true
+- id: kettle-ridge
+  quote: They answered the phone on a Thursday evening and had corrected labels on our dock by Saturday.
+  author: Luis Ferreira
+  role: Operations
+  company: Kettle Ridge Farms
+  rating: 5
+  source: Google
+  date: 2025-11-20
+  featured: true
+- id: northgate
+  quote: The printed proof on the real kraft board saved us from a color we would have hated.
+  author: Priya Raman
+  company: Northgate Apparel
+  rating: 5

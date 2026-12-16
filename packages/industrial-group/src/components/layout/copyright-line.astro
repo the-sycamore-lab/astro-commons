@@ -1,0 +1,16 @@
+---
+/** "© <year> <legal name>". */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+const { data: company } = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const year = new Date().getFullYear();
+const copyright = `© ${year} ${company.legalName ?? company.name}`;
+---
+
+<p>{copyright}</p>

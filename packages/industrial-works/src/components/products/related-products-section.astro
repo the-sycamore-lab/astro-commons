@@ -1,0 +1,41 @@
+---
+/**
+ * Up to four products to suggest beside `product`: the ones its `related`
+ * names, else others from its category. Renders nothing when there is none.
+ */
+import type { CollectionEntry } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText, listRelatedProducts } from "../../content/server";
+import { SectionHeading } from "../ui";
+import PartCard from "./part-card.astro";
+import { getPartViews } from "./product-views";
+
+interface Props {
+  product: CollectionEntry<typeof collectionIds.products>;
+  title?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { product, title = text.products.detail.related } = Astro.props;
+const products = await getPartViews(
+  await listRelatedProducts(product, locale),
+  locale,
+);
+const hasProducts = products.length > 0;
+---
+
+{hasProducts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} />
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {products.map((related) => (
+          <li>
+            <PartCard product={related} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

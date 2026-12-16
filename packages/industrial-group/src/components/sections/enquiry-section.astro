@@ -1,0 +1,31 @@
+---
+/**
+ * The enquiry form (its product filled from `?product=`), beside the phone
+ * and every other way to reach the company, for the /enquiry and /contact
+ * pages. When the form has nowhere to send (no Web3Forms key and no
+ * contact.email) it goes with its title and intro, and the channels take the
+ * full width.
+ * Built from EnquirySectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { EnquiryForm } from "../forms";
+import { PhoneNote } from "../layout";
+import { ContactLinks } from "../ui";
+import EnquirySectionContainer from "./enquiry-section-container.astro";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const text = await getText(Astro.currentLocale);
+---
+
+<EnquirySectionContainer {...Astro.props}>
+  <EnquiryForm slot="form" />
+  <PhoneNote slot="aside" />
+  <ContactLinks
+    slot="aside"
+    title={text.contactLinks.title}
+    exclude={["call"]}
+  />
+</EnquirySectionContainer>

@@ -1,0 +1,11 @@
+VALUE src/content/es/company.yaml exportMarkets[2]  # Colombia is spelled the same in Spanish
+VALUE src/content/es/distributors.yaml [3].region  # Texas is spelled the same in Spanish
+VALUE src/content/es/distributors.yaml [3].phone  # "ext." is the Spanish abbreviation too
+VALUE src/content/es/distributors.yaml [4].region  # Texas is spelled the same in Spanish
+VALUE src/content/es/products/compression-fittings.md specs[1].label  # "Material" is the Spanish word
+VALUE src/content/es/products/hose-adapters.md specs[1].label  # "Material" is the Spanish word
+VALUE src/content/es/products/pipe-fittings.md specs[2].label  # "Material" is the Spanish word
+VALUE src/content/es/products/quick-couplings.md specs[1].label  # "Material" is the Spanish word
+SHAPE src/content/pa/company.yaml contact.address.city  # local-script city override by design
+SHAPE src/content/zh-hans/company.yaml contact.address.city  # local-script city override by design
+SHAPE src/content/zh-hant/company.yaml contact.address.city  # local-script city override by design

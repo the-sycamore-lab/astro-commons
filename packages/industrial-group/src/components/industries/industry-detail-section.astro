@@ -1,0 +1,47 @@
+---
+/**
+ * An industry's page body: its photo (when it has one) beside the story of
+ * what the company supplies to it (the entry's Markdown body, in the
+ * narrative serif). Without a photo the story takes the reading column;
+ * renders nothing without either.
+ */
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { Photo } from "../ui";
+
+interface Props {
+  industry: CollectionEntry<typeof collectionIds.industries>;
+}
+const { industry } = Astro.props;
+const { image } = industry.data;
+const { Content } = await render(industry);
+const hasBody = Boolean(industry.body?.trim());
+const hasDetail = Boolean(image) || hasBody;
+const bodyClass = image
+  ? "col-span-4 lg:col-span-5 lg:col-start-8"
+  : "col-span-4 lg:col-span-7 lg:col-start-6";
+---
+
+{hasDetail && (
+  <section class="wrap pb-6">
+    <div class="report-grid gap-y-10">
+      {image && (
+        <figure class="col-span-4 lg:col-span-6">
+          <Photo
+            src={image.src}
+            alt={image.alt}
+            class="aspect-4/3 w-full"
+            priority
+          />
+        </figure>
+      )}
+      {hasBody && (
+        <div class:list={["prose-report max-w-2xl text-lg", bodyClass]}>
+          <Content />
+        </div>
+      )}
+    </div>
+  </section>
+)}

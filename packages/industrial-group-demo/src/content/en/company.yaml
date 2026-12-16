@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+
+tagline: Fasteners for the industries that build, since 1961
+description: Meridian Fastening Systems makes bolts, nuts, anchors and rail fastenings in its own plants in Monterrey, Mexico and Taichung, Taiwan, and sells them from Charlotte, North Carolina to vehicle makers, builders, railways and wind farms in 38 countries.
+
+heroImage:
+  alt: Cold-formed flange bolts leaving the heading line at the Monterrey plant
+
+hours:
+  - days: Mon–Fri
+    time: 8am – 6pm Eastern
+  - days: Sales offices
+    time: Office hours in each region
+
+credentials:
+  insured: Product liability and recall insured, $50M
+
+affiliations:
+  - Industrial Fasteners Institute
+  - North American Rail Suppliers Council
+  - Wind Supply Chain Forum
+
+exportMarkets:
+  - United States and Canada
+  - Mexico and Brazil
+  - European Union
+  - Taiwan, Japan and Korea
+
+guarantees:
+  - title: Traceable to the coil
+    body: Every box carries a lot number that leads back to the steel coil, the heat-treatment run and the test report.
+  - title: Approved parts stay approved
+    body: A part approved by your engineers is made the same way until you approve a change.
+  - title: Dual-plant supply
+    body: Programme parts can be made in Monterrey and in Taichung, so one plant can cover for the other.
+
+strengths:
+  - title: Our own plants
+    body: Forming, heat treatment and coating under one roof in Monterrey and in Taichung, not bought in.
+    icon: factory
+  - title: Sales in your region
+    body: Sales offices in Charlotte, Monterrey, Rotterdam and Taichung quote in your currency and your time zone.
+    icon: globe
+  - title: Engineering support
+    body: Application engineers help choose the grade, the coating and the tightening method, and test joints in our lab.
+    icon: gauge
+  - title: Programme logistics
+    body: Kanban, consignment stock and just-in-sequence deliveries for vehicle and rail programmes.
+    icon: truck
+
+strengthsImage:
+  alt: A Meridian application engineer running a torque-tension test in the Charlotte lab
+
+# How products are tested, for the quality page.
+inspection:
+  - title: Hardness and tensile testing
+    body: Every heat-treatment lot is tested for hardness, and parts from each lot are pulled to failure.
+  - title: Torque-tension testing
+    body: Coated parts are tested on a torque-tension rig to confirm the friction coefficient the drawing calls for.
+  - title: Salt-spray testing
+    body: Coatings are tested in the salt-spray cabinet to the hours each customer's standard requires.
+  - title: Optical sorting
+    body: Safety-critical automotive parts pass a 100% camera sort for length, thread and head defects.
+
+# The lines and machines across the plants, for /locations.
+equipment:
+  - name: Six-die cold formers
+    site: Monterrey
+    detail: Head flange bolts and wheel bolts from M6 to M20 at up to 180 parts a minute.
+  - name: Continuous mesh-belt furnaces
+    site: Monterrey
+    detail: Two lines that harden and temper 4 tonnes of parts an hour with controlled atmosphere.
+  - name: Hot forging presses
+    site: Taichung
+    detail: Forge tower bolts, anchor bolts and rail bolts up to M72 and 1.2 m long.
+    image:
+      alt: A hot forging press at the Taichung plant with a glowing bolt blank
+  - name: Thread rolling after heat treatment
+    site: Taichung
+    detail: Rolls the threads of fatigue-rated tower and blade bolts after hardening, for a longer life.
+  - name: Zinc-flake coating lines
+    site: Monterrey and Taichung
+    detail: Dip-spin and spray lines for the zinc-flake systems vehicle makers and wind farms specify.
+
+# The company's history, oldest first, for the about page.
+timeline:
+  - year: 1961
+    title: Founded in Charlotte
+    body: Two brothers open a bolt and nut warehouse serving the textile mills of the Carolinas.
+  - year: 1978
+    title: Structural bolts for the Southeast
+    body: Meridian begins making high-strength structural bolts for steel buildings and bridges.
+  - year: 1994
+    title: The Monterrey plant opens
+    body: Cold forming and heat treatment close to the vehicle plants of northern Mexico.
+  - year: 2008
+    title: The Taichung plant joins the group
+    body: Hot forging for large diameters, and a base for customers across Asia.
+  - year: 2016
+    title: First tower bolts for wind farms
+  - year: 2024
+    title: Rail approval under ISO/TS 22163
+    body: Rail clips and track bolts approved by three North American railroads.
+
+# Files that belong to no one product, listed first on /downloads.
+downloads:
+  - label: Product catalogue 2026 (PDF)
+    href: /downloads/meridian-catalogue-2026.pdf
+  - label: Annual review 2025 (PDF)
+    href: /downloads/meridian-annual-review-2025.pdf
+
+enquiry:
+  quantities:
+    - Under 10,000 a year
+    - 10,000 – 100,000 a year
+    - 100,000 – 1 million a year
+    - Over 1 million a year
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: "1.4 bn", label: Fasteners shipped in 2025 }
+  - { value: "2,150", label: People across three countries }
+  - { value: "38", label: Countries we ship to }
+  - { count: industries, label: Industries we make parts for }

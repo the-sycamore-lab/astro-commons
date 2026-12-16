@@ -1,0 +1,36 @@
+---
+/**
+ * company.heroImage as a report's opening exhibit: wide across the page, its
+ * alt text set as the caption under a hairline. Renders nothing without
+ * heroImage; a heroImage without `src` shows the labelled placeholder.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { Photo } from "../ui";
+
+const {
+  data: { heroImage },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+{heroImage && (
+  <figure>
+    <Photo
+      src={heroImage.src}
+      alt={heroImage.alt}
+      class="aspect-4/3 w-full sm:aspect-21/9"
+      priority
+    />
+    <figcaption
+      class="mt-2 border-t hairline pt-2 text-sm text-base-content/75"
+      aria-hidden="true"
+    >
+      {heroImage.alt}
+    </figcaption>
+  </figure>
+)}

@@ -1,0 +1,66 @@
+---
+/**
+ * The downloads page's body: company.yaml's own downloads (catalogues,
+ * guides) first, then, in catalogue order, each product that has files, its
+ * part number and name linking to its page, over its files. Each block goes
+ * when it has nothing to list; renders nothing when both are empty.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getProductPath, getText, listDownloads } from "../../content/server";
+import { DownloadList } from "../ui";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { general, products } = await listDownloads(locale);
+const productFiles = products.map((product) => ({
+  id: product.id,
+  title: product.data.title,
+  partNumber: product.data.sku,
+  href: getRelativeLocaleUrl(locale, getProductPath(product)),
+  downloads: product.data.downloads,
+}));
+const hasGeneral = general.length > 0;
+const hasProducts = productFiles.length > 0;
+const hasDownloads = hasGeneral || hasProducts;
+---
+
+{hasDownloads && (
+  <section class="wrap space-y-16 pb-20">
+    {hasGeneral && (
+      <div>
+        <h2 class="border-t border-base-content pt-5 font-display text-3xl sm:text-4xl">
+          {text.downloads.general}
+        </h2>
+        <DownloadList downloads={general} class="mt-4 max-w-3xl" />
+      </div>
+    )}
+    {hasProducts && (
+      <div>
+        <h2 class="border-t border-base-content pt-5 font-display text-3xl sm:text-4xl">
+          {text.downloads.products}
+        </h2>
+        <ul class="mt-6 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+          {productFiles.map((product) => (
+            <li>
+              <h3 class="flex flex-wrap items-baseline gap-x-3">
+                {product.partNumber && (
+                  <span class="part-number text-base-content/75">
+                    {product.partNumber}
+                  </span>
+                )}
+                <a
+                  href={product.href}
+                  class="link text-lg font-medium link-hover"
+                >
+                  {product.title}
+                </a>
+              </h3>
+              <DownloadList downloads={product.downloads} class="mt-3" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+)}

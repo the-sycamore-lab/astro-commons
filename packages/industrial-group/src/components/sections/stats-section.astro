@@ -1,0 +1,38 @@
+---
+/**
+ * The company's key figures (company.yaml `stats`, a count resolved from its
+ * collection) as an annual report sets them: very large and light, each over
+ * its label in the narrative serif, between hairlines that split the row.
+ * Renders nothing without figures.
+ */
+import { getText, listStats } from "../../content/server";
+
+interface Props {
+  title?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.stats.title } = Astro.props;
+const stats = await listStats(locale);
+const hasStats = stats.length > 0;
+---
+
+{hasStats && (
+  <section class="py-12 sm:py-16">
+    <div class="wrap">
+      <h2 class="field-label">{title}</h2>
+      <ul class="mt-4 grid border-t border-base-content sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
+        {stats.map((stat) => (
+          <li class="border-b hairline py-8 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0">
+            <p class="figure text-[clamp(3.5rem,6.5vw,6rem)] whitespace-nowrap">
+              {stat.value}
+            </p>
+            <p class="mt-5 max-w-56 font-narrative text-base-content/80">
+              {stat.label}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

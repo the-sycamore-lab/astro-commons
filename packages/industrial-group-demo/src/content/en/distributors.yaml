@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../../.astro/collections/distributors.schema.json
+#
+# The distributors that stock our parts, grouped by `region` in the order the
+# regions first appear. Every entry needs a unique `id`; `order` keeps them in
+# this file's order. `phoneHref` dials an extension; without it the call link
+# dials the digits of `phone`. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+- id: carolina-bolt-supply
+  order: 1
+  name: Carolina Bolt & Supply
+  region: United States
+  area: The Carolinas, Virginia and Georgia
+  phone: (704) 555-0188 ext. 3
+  phoneHref: tel:+17045550188,3
+  email: counter@example-carolinabolt.com
+  url: https://example-carolinabolt.com
+- id: gulf-coast-fastener
+  order: 2
+  name: Gulf Coast Fastener
+  region: United States
+  area: Texas and Louisiana
+  phone: (713) 555-0162
+- id: tornillos-del-bajio
+  order: 3
+  name: Tornillos del Bajío
+  region: Mexico
+  area: Guanajuato, Querétaro and Aguascalientes
+  email: ventas@example-tornillosbajio.com
+- id: noordzee-bevestiging
+  order: 4
+  name: Noordzee Bevestiging
+  region: Europe
+  area: Benelux and northern Germany
+  phone: +31 10 555 0144
+  url: https://example-noordzeebevestiging.com
+- id: hansa-fixings
+  order: 5
+  name: Hansa Fixings
+  region: Europe

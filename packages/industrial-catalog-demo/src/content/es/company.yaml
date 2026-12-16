@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-catalog.
+
+tagline: Válvulas, accesorios y actuadores industriales, Tulsa, OK
+description: Halvorsen Valve & Fitting diseña y fabrica válvulas de bola, válvulas de retención, accesorios y actuadores en Tulsa, Oklahoma, y los vende a través de distribuidores en el centro de EE. UU., Canadá y México. Cada válvula se prueba antes de enviarse.
+
+heroImage:
+  alt: La gama Halvorsen sobre el banco de pruebas, desde un accesorio de un cuarto de pulgada hasta una válvula con bridas de seis pulgadas
+
+hours:
+  - days: Lun–Vie
+    time: 7 a. m. – 5 p. m.
+  - days: Sáb
+    time: Entrega de pedidos para recoger, 8 a. m. – 12 p. m.
+
+credentials:
+  insured: Responsabilidad civil de producto asegurada, $5 M
+
+affiliations:
+  - Valve Makers Council of the Southwest
+  - Tulsa Regional Manufacturers Alliance
+
+exportMarkets:
+  - Canadá
+  - México
+  - Colombia
+
+guarantees:
+  - title: Se prueba antes de enviarse
+    body: Cada válvula pasa la prueba del cuerpo y la prueba del asiento, y el resultado se registra con el número de colada de su cuerpo.
+  - title: Cinco años de garantía en el cuerpo
+    body: Un cuerpo o una tapa que falle en servicio normal dentro de los cinco años se reemplaza sin costo.
+  - title: El mismo número de parte, la misma pieza
+    body: Un número de parte nunca cambia aquello en lo que la pieza encaja. Cuando mejoramos una pieza, recibe un número nuevo.
+
+strengths:
+  - title: Fabricamos en Tulsa desde 1958
+    body: Los cuerpos se maquinan, se ensamblan y se prueban en nuestra propia planta, así que respondemos por cada pieza.
+    icon: factory
+  - title: Un distribuidor cerca de ti
+    body: Nuestros distribuidores tienen la gama en existencia, así que la mayoría de las piezas están a poca distancia.
+    icon: truck
+  - title: Fichas técnicas con las que se puede diseñar
+    body: Cada pieza tiene una ficha técnica con sus dimensiones, materiales y presiones nominales, de descarga gratuita.
+    icon: file
+  - title: Ingenieros al teléfono
+    body: Llama a la planta y habla con quienes diseñan las válvulas sobre dimensionamiento, materiales y fabricaciones especiales.
+    icon: gauge
+
+strengthsImage:
+  alt: Un ingeniero de Halvorsen revisando una válvula con bridas en el banco de pruebas
+
+inspection:
+  - title: Prueba del cuerpo
+    body: Cada cuerpo de válvula se presuriza con agua a 1.5 veces su presión nominal y se mantiene hasta que el manómetro deja de moverse.
+  - title: Prueba del asiento
+    body: Cada asiento se prueba cerrado con aire y con agua según API 598, y no debe mostrar fugas visibles.
+  - title: Certificados de material
+    body: Los cuerpos, las bolas y los vástagos llegan con certificados de acería; los conservamos archivados por número de colada durante diez años.
+  - title: Inspección del primer artículo
+    body: La primera pieza de cada herramental o programa nuevo se mide por completo antes de continuar la serie.
+
+downloads:
+  - label: Catálogo completo 2026 (PDF)
+    href: /downloads/halvorsen-catalogue-2026.pdf
+  - label: Guía de instalación y mantenimiento de válvulas (PDF)
+    href: /downloads/halvorsen-installation-guide.pdf
+
+enquiry:
+  quantities:
+    - 1 – 10
+    - 10 – 100
+    - 100 – 1,000
+    - Más de 1,000
+
+stats:
+  - { value: "1958", label: Fabricando válvulas en Tulsa }
+  - { count: products, label: Piezas en este catálogo }
+  - { count: distributors, label: Distribuidores con la gama en existencia }
+  - { value: 48 h, label: Para enviar una pieza en existencia }

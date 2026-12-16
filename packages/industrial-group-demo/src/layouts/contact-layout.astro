@@ -1,0 +1,41 @@
+---
+/**
+ * The /contact page: the sales office for each region first, then the form,
+ * the head office's own details and where to buy from stock.
+ */
+import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-group/server";
+import {
+  ContactSection,
+  CredentialsSection,
+  DistributorsSection,
+  EnquirySection,
+  getText,
+  PageHeader,
+  SalesContactsSection,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-industrial-group/server";
+
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(Astro.currentLocale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.heading}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.contact }]}
+  />
+  <SalesContactsSection />
+  <EnquirySection />
+  <ContactSection />
+  <DistributorsSection regions={2} seeAll />
+  <CredentialsSection />
+</Layout>

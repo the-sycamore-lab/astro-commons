@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "import": ["../../cspell.json"],
+  "words": [
+    "Brightwater",
+    "contáctanos",
+    "grayscale",
+    "Lakeshore",
+    "nums",
+    "Thornapple",
+    "Trustpilot",
+    "wordmark"
+  ]
+}

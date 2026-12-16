@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-workshop.
+
+tagline: Etiquetas, stickers y etiquetas colgantes a medida, Paterson, NJ
+description: Marlow Label Co. imprime etiquetas, stickers, etiquetas colgantes y fajas de empaque a medida en sus propias máquinas en Paterson, Nueva Jersey. Tirajes desde 500 piezas, prueba antes de cada trabajo y, al teléfono, una persona que dirige la planta.
+
+heroImage:
+  alt: Una prensa flexográfica de seis colores imprimiendo etiquetas kraft en rollo en la planta de Marlow
+
+hours:
+  - days: Lun–Vie
+    time: 7 a. m. – 5 p. m.
+  - days: Sáb
+    time: 8 a. m. – 12 p. m., solo retiro de pedidos
+
+credentials:
+  insured: Asegurados, responsabilidad civil de producto por $2 M
+
+affiliations:
+  - Label Printers Guild of New Jersey
+  - Paterson Makers Association
+
+exportMarkets:
+  - Canadá
+  - México
+  - Reino Unido
+
+guarantees:
+  - title: Prueba antes de imprimir
+    body: No se imprime nada hasta que apruebes una prueba digital o impresa.
+  - title: Si nos equivocamos, reimprimimos
+    body: Un error de impresión, un troquel equivocado o una fecha incumplida los corregimos nosotros, sin costo.
+  - title: La fecha que te dimos
+    body: La fecha de envío de tu confirmación de pedido es el día en que sale de la planta.
+
+strengths:
+  - title: Nuestra propia planta
+    body: Seis máquinas, de la impresión al acabado, bajo un mismo techo en Paterson. No mandamos nada afuera.
+    icon: factory
+  - title: Tirajes cortos, bienvenidos
+    body: Desde 500 etiquetas. En las reimpresiones conservamos tus placas y ajustes, así que la segunda tirada sale más barata.
+    icon: layers
+  - title: Pruebas que puedes tocar
+    body: Pide una prueba impresa en el material real antes de comprometerte con la tirada.
+    icon: ruler
+  - title: Se envía el mismo día que termina
+    body: Lo empacamos en la planta y lo entregamos a la paquetería esa misma tarde, dentro de EE. UU. y al extranjero.
+    icon: truck
+
+strengthsImage:
+  alt: Rollos de etiquetas terminadas apilados en la mesa de empaque
+
+equipment:
+  - name: Prensa flexográfica de seis colores
+    detail: Etiquetas en rollo y stickers de hasta 330 mm de ancho, con tintas al agua y UV.
+    image:
+      alt: La prensa flexográfica con sus seis estaciones de impresión abiertas
+  - name: Prensa digital de etiquetas
+    detail: Tirajes cortos y datos variables, con una etiqueta distinta cada vez si hace falta.
+    image:
+      alt: La prensa digital imprimiendo una tirada de etiquetas numeradas
+  - name: Prensa tipográfica
+    detail: Etiquetas de cartón de algodón y papelería fina, con una impresión profunda que se siente al tacto.
+  - name: Línea de estampado en caliente y relieve
+    detail: Lámina dorada, plateada y de colores, y relieve seco o registrado.
+  - name: Troqueladora rotativa
+    detail: Cualquier forma, con corte parcial en el rollo o corte total para stickers sueltos.
+  - name: Troqueladora plana
+    detail: Etiquetas colgantes, fajas y hojas cortadas y hendidas según tu troquel.
+
+process:
+  - title: Solicitud
+    body: Envía el producto, la cantidad y tu arte, o pregúntanos qué conviene.
+  - title: Revisión del arte
+    body: Revisamos el sangrado, los colores y la línea de troquel, y te enviamos la cotización con la fecha de envío.
+  - title: Prueba
+    body: Una prueba digital por correo, o una impresa en el material real.
+  - title: Producción
+    body: Se imprime, se termina y se inspecciona en nuestra planta de Paterson.
+  - title: Envío
+    body: Se empaca y se entrega a la paquetería el día en que termina la tirada.
+
+samples:
+  title: Pide nuestro paquete de muestras
+  body: Materiales, acabados, láminas y algunos de nuestros trabajos favoritos en un sobre, gratis para cualquier negocio en EE. UU.
+
+enquiry:
+  quantities:
+    - 500 – 1,000
+    - 1,000 – 5,000
+    - 5,000 – 25,000
+    - Más de 25,000
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: "6", label: Máquinas en nuestra planta }
+  - { count: customers, suffix: +, label: Marcas para las que imprimimos }
+  - { value: "500", label: "Etiquetas, la tirada mínima" }
+  - { value: 48 h, label: Entrega urgente }

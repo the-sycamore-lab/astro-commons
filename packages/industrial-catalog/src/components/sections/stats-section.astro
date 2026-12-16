@@ -1,0 +1,35 @@
+---
+/**
+ * The company's figures (company.yaml `stats`, a count resolved from its
+ * collection) set large in the sign face, each against a plate-colored bar,
+ * in one row between heavy rules. Renders nothing without figures.
+ */
+import { getText, listStats } from "../../content/server";
+
+interface Props {
+  title?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.stats.title } = Astro.props;
+const stats = await listStats(locale);
+const hasStats = stats.length > 0;
+---
+
+{hasStats && (
+  <section class="py-10 sm:py-14">
+    <div class="wrap">
+      <h2 class="sr-only">{title}</h2>
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-8 border-y-[3px] border-base-content py-8 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <li class="border-l-[6px] border-neutral pl-4">
+            <p class="part-number text-5xl text-accent sm:text-6xl">
+              {stat.value}
+            </p>
+            <p class="mt-2 text-sm text-base-content/80">{stat.label}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

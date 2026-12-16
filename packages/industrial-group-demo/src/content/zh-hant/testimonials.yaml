@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-group.
+- id: halden
+  quote: Meridian 九年來一直為我們兩座廠房供應法蘭螺栓，由他們的兩座廠房供貨。颶風封閉一座港口時，另一座廠房照常出貨，我們的產線從未停過。
+  author: Teresa Lindqvist
+  role: 扣件採購經理
+  company: Halden Motors
+  rating: 5
+  source: Google
+  date: 2026-03-11
+  featured: true
+- id: northwind
+  quote: 每箱塔筒螺栓送達時都標明所屬風力機，箱內附試驗報告。在有 48 台風力機的現場，這讓我的施工班組省下好幾天。
+  author: Callum Reyes
+  role: 營建經理
+  company: Northwind Renewables
+  rating: 5
+  source: Google
+  date: 2025-10-02
+  featured: true
+- id: piedmont
+  quote: 他們的鐵路業務窗口一個月內就完成了軌夾核准，首批貨通過我們的趾端負荷檢驗，一件退貨也沒有。
+  author: Ayesha Grant
+  role: 軌道材料工程師
+  company: Piedmont Southern Railway
+  featured: true

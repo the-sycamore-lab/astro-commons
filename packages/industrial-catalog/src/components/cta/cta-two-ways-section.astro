@@ -1,0 +1,28 @@
+---
+/**
+ * CTA variant: the two ways to buy, side by side. "Through a distributor"
+ * with the distributor button, "From the factory" with the quote button and
+ * the phone, and every other channel under them. Each panel goes when it has
+ * no way to ask.
+ * Built from CtaTwoWaysSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { ContactLinks } from "../ui";
+import type { CtaComponentProps } from "./cta-component-props";
+import CtaTwoWaysSectionContainer from "./cta-two-ways-section-container.astro";
+import DistributorPanel from "./distributor-panel.astro";
+import FactoryPanel from "./factory-panel.astro";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+---
+
+<CtaTwoWaysSectionContainer {...Astro.props}>
+  <DistributorPanel slot="panels" />
+  <FactoryPanel slot="panels" />
+  <ContactLinks
+    slot="bottom"
+    title={text.contactLinks.title}
+    exclude={["call"]}
+  />
+</CtaTwoWaysSectionContainer>

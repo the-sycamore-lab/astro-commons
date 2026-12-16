@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-group.
+- id: halden
+  quote: Meridian has supplied flange bolts to two of our plants for nine years, from both of theirs. When a hurricane closed one port, the other plant shipped and our line never stopped.
+  author: Teresa Lindqvist
+  role: Purchasing manager, fasteners
+  company: Halden Motors
+  rating: 5
+  source: Google
+  date: 2026-03-11
+  featured: true
+- id: northwind
+  quote: Every crate of tower bolts arrives labelled for its turbine, with the test reports inside. On a 48-turbine site that saves my crews days.
+  author: Callum Reyes
+  role: Construction manager
+  company: Northwind Renewables
+  rating: 5
+  source: Google
+  date: 2025-10-02
+  featured: true
+- id: piedmont
+  quote: Their rail desk turned round a clip approval in a month, and the first lot passed our toe-load checks without a single reject.
+  author: Ayesha Grant
+  role: Track materials engineer
+  company: Piedmont Southern Railway
+  featured: true

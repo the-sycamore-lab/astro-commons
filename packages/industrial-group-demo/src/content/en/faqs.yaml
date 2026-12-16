@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`; `order` keeps
+# them in this file's order. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-group.
+- id: who-to-ask
+  order: 1
+  question: Who do I ask for a quote?
+  answer: The sales office for the country the parts are delivered to. It holds your prices, quotes in your currency and books the plant that will make the parts. The contact page lists each region's office.
+  home: true
+- id: minimum-order
+  order: 2
+  question: What is the minimum order?
+  answer: It depends on the part. Stock structural bolts and anchors start at a few thousand pieces; parts made to your drawing start at a production run, usually 50,000 pieces. Each product page gives its minimum.
+  home: true
+- id: lead-time
+  order: 3
+  question: How long does a new part take?
+  answer: Six to eight weeks from an approved drawing to the first production lot, including samples and PPAP where your industry asks for it. Repeat orders ship on kanban or to a schedule.
+  home: true
+- id: which-plant
+  order: 4
+  question: Which plant makes my parts?
+  answer: Cold-formed parts up to M20 come from Monterrey; hot-forged and large-diameter parts from Taichung. Programme parts can be approved in both plants, so one can cover for the other.
+- id: certificates
+  order: 5
+  question: Do parts come with certificates?
+  answer: Every shipment carries a lot number and an inspection certificate to EN 10204 3.1. Material certificates and test reports for each lot are on file for fifteen years.
+- id: shipping
+  order: 6
+  question: Where do you ship from?
+  answer: Programme parts ship straight from the plants. Stock parts ship from our warehouses in Charlotte and Rotterdam, usually within two business days.

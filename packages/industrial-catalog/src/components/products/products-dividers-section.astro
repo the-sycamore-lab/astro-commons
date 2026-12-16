@@ -1,0 +1,78 @@
+---
+/**
+ * Products variant: one divider card per product category, as the tabbed
+ * dividers between a catalogue's sections: the tab carries the section letter
+ * and the number of parts, stepped along the top from card to card, over the
+ * category's photo, name and summary. The default. Renders nothing without a
+ * category that holds a product.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import { Icon, Photo, SectionHeading } from "../ui";
+import { getCategoryViews } from "./product-views";
+import type { ProductsComponentProps } from "./products-component-props";
+
+type Props = ProductsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.products.title,
+  intro = text.products.intro,
+  seeAll = false,
+} = Astro.props;
+const tabSteps = 4;
+const categories = (await getCategoryViews(locale)).map((category, index) => ({
+  ...category,
+  tabStyle: `--step: ${index % tabSteps}`,
+}));
+const hasCategories = categories.length > 0;
+const productsHref = getRelativeLocaleUrl(locale, "/products");
+---
+
+{hasCategories && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {categories.map((category) => (
+          <li
+            class="group relative flex flex-col pt-9"
+            style={category.tabStyle}
+          >
+            <p class="absolute top-0 left-[calc(var(--step)*18%)] flex h-10 items-center gap-3 rounded-t-lg bg-neutral px-3 text-neutral-content">
+              <span class="part-number text-2xl">{category.letter}</span>
+              <span class="text-sm">{category.countLabel}</span>
+            </p>
+            <div class="flex flex-1 flex-col rounded-box border-t-4 border-neutral bg-base-200 p-3">
+              <Photo
+                src={category.image?.src}
+                alt={category.image?.alt ?? category.title}
+                class="aspect-4/3 w-full"
+              />
+              <h3 class="mt-4 px-2 font-display text-3xl">
+                <a
+                  href={category.href}
+                  class="group-hover:underline after:absolute after:inset-0"
+                >
+                  {category.title}
+                </a>
+              </h3>
+              <p class="my-2 flex-1 px-2 text-base-content/75">
+                {category.summary}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={productsHref} class="btn btn-outline">
+            <span>{text.products.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

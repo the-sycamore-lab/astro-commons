@@ -1,0 +1,27 @@
+---
+/**
+ * "Contact sales": leads to the contact page, where the sales offices are
+ * listed by region above the form. Renders nothing when there is no one to
+ * reach there: no sales contact, no form destination and no contact channel.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, hasSalesChannel } from "../../content/server";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = "btn-outline", label } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const href = getRelativeLocaleUrl(locale, "/contact");
+const buttonText = label ?? text.contactSales;
+const hasSales = await hasSalesChannel(locale);
+---
+
+{hasSales && (
+  <a href={href} class:list={["btn", className]}>
+    {buttonText}
+  </a>
+)}

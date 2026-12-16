@@ -1,0 +1,27 @@
+---
+/**
+ * CTA variant, split in two: "Write to us" with the quote button and the
+ * email, "Call us" with the number set large and WhatsApp, and every other
+ * channel under them. Each column goes when it has no way to ask.
+ * Built from CtaCorrespondenceSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { ContactLinks } from "../ui";
+import CallPanel from "./call-panel.astro";
+import type { CtaComponentProps } from "./cta-component-props";
+import CtaCorrespondenceSectionContainer from "./cta-correspondence-section-container.astro";
+import WritePanel from "./write-panel.astro";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+---
+
+<CtaCorrespondenceSectionContainer {...Astro.props}>
+  <WritePanel slot="panels" />
+  <CallPanel slot="panels" />
+  <ContactLinks
+    slot="bottom"
+    title={text.contactLinks.title}
+    exclude={["call", "email", "whatsapp"]}
+  />
+</CtaCorrespondenceSectionContainer>

@@ -1,0 +1,27 @@
+---
+/**
+ * FolioFooter's frame, compact like the foot of a report page: a rule in the
+ * ink, `start` on the left and `end` on the right, then `bottom` in small
+ * type over a hairline. Fill it with the parts FolioFooter uses (Logo,
+ * FooterNavLinks, CallButton, EmailLink, CopyrightLine, PrivacyLink) to build
+ * a footer that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="wrap mt-10 pb-8">
+  <div class="flex flex-col gap-6 border-t border-base-content pt-6 lg:flex-row lg:items-start lg:justify-between">
+    <slot name="start" />
+    {hasEnd && (
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <slot name="end" />
+      </div>
+    )}
+  </div>
+  {hasBottom && (
+    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t hairline pt-4 text-sm text-base-content/75">
+      <slot name="bottom" />
+    </div>
+  )}
+</footer>

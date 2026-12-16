@@ -1,0 +1,7 @@
+---
+layout: ../../../../layouts/product-layout.astro
+---
+
+import { getProductPageStaticPaths } from "@sycamore-lab/astro-industrial-group/server";
+
+export const getStaticPaths = () => getProductPageStaticPaths("es");

@@ -1,0 +1,54 @@
+---
+/**
+ * How an order goes through the shop (company.yaml `process`), as the
+ * operations of a route card, numbered 10, 20, 30 the way the floor numbers
+ * them, on one ticket. Renders nothing without steps.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const {
+  data: { process },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.process.title, intro = text.process.intro } = Astro.props;
+const steps = process.map((step, index) => ({
+  ...step,
+  operation: String((index + 1) * 10),
+}));
+const hasSteps = steps.length > 0;
+---
+
+{hasSteps && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ol class="flex flex-col divide-y-2 divide-dashed divide-base-content/30 ticket lg:flex-row lg:divide-x-2 lg:divide-y-0">
+        {steps.map((step) => (
+          <li class="flex-1 p-6 sm:p-7">
+            <p class="inline-block stamp px-2 py-0.5 label-mono font-semibold">
+              {step.operation}
+            </p>
+            <h3 class="mt-4 text-xl font-bold tracking-tight">{step.title}</h3>
+            <p class="mt-2 text-base-content/75">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

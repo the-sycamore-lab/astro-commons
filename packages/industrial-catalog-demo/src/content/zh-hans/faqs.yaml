@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-catalog.
+- id: where-to-buy
+  order: 1
+  question: 可以直接向工厂购买吗？
+  answer: 现货向附近的经销商采购最快，并可沿用您已有的账期条件。项目批量、特殊定制，或货架上没有的产品，请向我们申请报价。
+  home: true
+- id: part-numbers
+  order: 2
+  question: 型号怎么看？
+  answer: 前面的字母代表产品系列，后缀代表连接端或可选配置，因此 HV-BV2-T 是螺纹连接的两片式球阀。数据表列出了所有选项。
+  home: true
+- id: cross-reference
+  order: 3
+  question: 可以对照其他品牌的阀门吗？
+  answer: 请把对方品牌的型号或铭牌照片发给我们，工程师会找出能装在同一条管线上的 Halvorsen 产品。
+  home: true
+- id: lead-time
+  order: 4
+  question: 订单需要多久？
+  answer: 现货在 48 小时内发货。加装执行器的阀门需要一到两周完成安装和测试；特殊定制会另行报价，并注明交货日期。
+- id: test-reports
+  order: 5
+  question: 阀门附带试验报告吗？
+  answer: 每只阀门出厂前都会测试。订购时请索取试验报告和材质证明，我们会免费随阀门一起装箱。
+- id: specials
+  order: 6
+  question: 可以特殊定制吗？
+  answer: 可以。其他阀座材料、加长阀杆、氧气用脱脂清洗和特殊连接端，都可按需求报价。

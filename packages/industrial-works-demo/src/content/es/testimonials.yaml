@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-works.
+
+- id: kestrel
+  quote: Pasaron nuestra carcasa a una sola preparación sin que lo pidiéramos, y los informes de los barrenos no han tenido nada que reportar desde entonces. Eso es lo que queremos de un taller de maquinado.
+  author: Renata Okafor
+  role: Gerente de cadena de suministro
+  company: Kestrel Hydraulics
+  rating: 5
+  source: Google
+  date: 2026-09-12
+  featured: true
+- id: northfield
+  quote: Con nuestro proveedor anterior se coló una revisión. Brightwater tuvo los soportes nuevos en nuestro muelle el lunes.
+  author: Tom Haverkamp
+  role: Gerente de planta
+  company: Northfield Conveyor Systems
+  rating: 5
+  source: Google
+  date: 2025-12-03
+  featured: true
+- id: clearwell
+  quote: Los informes de primer artículo son los más claros que recibimos de cualquier proveedor. Nuestra inspección de recepción ahora solo marca la casilla.
+  author: Mei Lindqvist
+  role: Ingeniería de calidad
+  company: Clearwell Diagnostics
+  rating: 5
+  date: 2026-04-28
+  featured: true

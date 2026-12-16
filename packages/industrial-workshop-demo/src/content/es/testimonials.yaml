@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../.astro/collections/testimonials.schema.json
+#
+# Customers' quotes. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-workshop.
+- id: brickyard
+  quote: Antes sellábamos cada bolsa a mano. Ahora las etiquetas llegan en rollo, el estampado queda perfecto y reponerlas toma un solo correo.
+  author: Dana Whitcombe
+  role: Titular del negocio
+  company: Brickyard Coffee Roasters
+  rating: 5
+  source: Google
+  date: 2026-07-02
+  featured: true
+- id: kettle-ridge
+  quote: Contestaron el teléfono un jueves por la noche y el sábado ya tenían las etiquetas corregidas en nuestro muelle.
+  author: Luis Ferreira
+  role: Operaciones
+  company: Kettle Ridge Farms
+  rating: 5
+  source: Google
+  date: 2025-11-20
+  featured: true
+- id: northgate
+  quote: La prueba impresa en el cartón kraft real nos evitó un color que no nos habría gustado nada.
+  author: Priya Raman
+  company: Northgate Apparel
+  rating: 5

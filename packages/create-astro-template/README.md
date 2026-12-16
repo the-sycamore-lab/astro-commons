@@ -34,15 +34,15 @@ The demo on the default branch can be ahead of the published library. If a new p
 
 ## Flags
 
-| Flag                    | Default                         | What it does                                                                                              |
-| ----------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `[directory]`           | The name in kebab case          | Where to create the project. It must not exist, or be empty. Also gives `package.json` its name           |
-| `--name <company>`      | Required                        | The client's company name                                                                                 |
-| `--theme <theme>`       | Required                        | The theme to start from (below): any `packages/<name>` with a `packages/<name>-demo` beside it            |
-| `--locales <list>`      | All the demo's                  | The languages to keep, comma-separated (`en`, or `en,es`). The demo's default language, `en`, must be one |
-| `--blank`               | Off                             | Empties the demo's made-up reviews, team, specials, works and about story (see below)                     |
-| `--repo <url>`          | This repository on GitHub       | The repository to clone, as any URL `git clone` takes                                                     |
-| `--ref <branch-or-tag>` | The repository's default branch | The branch or tag to copy the demo from                                                                   |
+| Flag                    | Default                         | What it does                                                                                                     |
+| ----------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `[directory]`           | The name in kebab case          | Where to create the project. It must not exist, or be empty. Also gives `package.json` its name                  |
+| `--name <company>`      | Required                        | The client's company name                                                                                        |
+| `--theme <theme>`       | Required                        | The theme to start from (below): any `packages/<name>` with a `packages/<name>-demo` beside it                   |
+| `--locales <list>`      | All the demo's                  | The languages to keep, comma-separated (`en`, or `en,es`). The demo's default language, `en`, must be one        |
+| `--blank`               | Off                             | Empties the demo's made-up reviews, team, specials, works, customers, distributors and company facts (see below) |
+| `--repo <url>`          | This repository on GitHub       | The repository to clone, as any URL `git clone` takes                                                            |
+| `--ref <branch-or-tag>` | The repository's default branch | The branch or tag to copy the demo from                                                                          |
 
 An unknown theme fails with the list of those the repository has, and an unknown language with the list of those the demo is written in.
 
@@ -50,31 +50,39 @@ An unknown theme fails with the list of those the repository has, and an unknown
 
 A demo is a complete site for a company that doesn't exist. Most of it is worth keeping as an example to write over: the services, the service areas, the FAQs and the wording. Some of it a client has to earn or write, and would be false on their site. `--blank` empties that part, in every language kept:
 
-| What                  | Where                                                                   | Left as                             |
-| --------------------- | ----------------------------------------------------------------------- | ----------------------------------- |
-| Reviews, testimonials | `src/content/<locale>/reviews.yaml`, `testimonials.yaml`                | An empty list, under its comments   |
-| Team                  | `src/content/<locale>/team.yaml`                                        | An empty list, under its comments   |
-| Specials              | `src/content/<locale>/specials.yaml`                                    | An empty list, under its comments   |
-| Past works            | `src/content/<locale>/works/`                                           | No files                            |
-| The about story       | The body of `src/pages/about.mdx` or `about.md`, and of each language's | The page's title, heading and intro |
+| What                  | Where                                                                                                                                                                      | Left as                             |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Reviews, testimonials | `src/content/<locale>/reviews.yaml`, `testimonials.yaml`                                                                                                                   | An empty list, under its comments   |
+| Team                  | `src/content/<locale>/team.yaml`                                                                                                                                           | An empty list, under its comments   |
+| Specials              | `src/content/<locale>/specials.yaml`                                                                                                                                       | An empty list, under its comments   |
+| Past works            | `src/content/<locale>/works/`                                                                                                                                              | No files                            |
+| The about story       | The body of `src/pages/about.mdx` or `about.md`, and of each language's                                                                                                    | The page's title, heading and intro |
+| Customers             | `src/content/<locale>/customers.yaml` (the `industrial-*` themes)                                                                                                          | An empty list, under its comments   |
+| Distributors, plants  | `src/content/<locale>/distributors.yaml`, `locations.yaml`                                                                                                                 | An empty list, under its comments   |
+| Capabilities          | `src/content/<locale>/capabilities.yaml` (`industrial-works`)                                                                                                              | An empty list, under its comments   |
+| Company facts         | The lists `stats`, `certificates`, `inspection`, `timeline`, `equipment`, `salesContacts` and `downloads` in `src/content/company.yaml` and each language's `company.yaml` | An empty list, comments kept        |
 
-The pages stay, and the site builds, with a warning from Astro for each empty collection. The navigation links to the works page only once there is a work. Most other sections keep their heading over an empty list ("Recent reviews", "Current specials"), and the about page keeps the story's title, so until a collection is filled, take its sections out of the layouts in `src/layouts/`. The generated README says how to remove a page.
+The pages stay, and the site builds, with a warning from Astro for each empty collection. Only a list is emptied: a key that holds a map, such as the handyman demos' `stats`, stays. The `industrial-group` demo's industries (`industries/*.md`) are kept, like services: they are the structure its pages and products hang on, and the customer logos in `public/customers/` stay for the client to delete. The navigation links to the works page only once there is a work. Most other sections keep their heading over an empty list ("Recent reviews", "Current specials"), and the about page keeps the story's title, so until a collection is filled, take its sections out of the layouts in `src/layouts/`. The generated README says how to remove a page.
 
-`ratings` in `company.yaml` is not emptied, although the demo's scores are made up: the demos' reviews pages read the first rating, and fail to build without one. Replace it with the client's, with the contact details and the address.
+`ratings` in `company.yaml` is not emptied, although the demo's scores are made up: the demos' reviews pages read the first rating, and fail to build without one. Replace it with the client's, with the contact details and the address. `credentials` stays too, including `credentials.certifications`, which the industrial themes' credentials section falls back to when `certificates` is empty: replace it as well.
 
 ## Themes
 
-| Theme                 | For                                                                                  | Look                                                                          | Color themes, default first      |
-| --------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | -------------------------------- |
-| `handyman-corp`       | A medium plumbing or home-service firm with a crew and vans, selling trust and scale | Van-door lettering, form-led hero, trust strip, memberships and financing     | `livery`, `copper`, `clearwater` |
-| `handyman-fleet`      | A medium firm run from a dispatch desk, with residential and commercial customers    | Dispatch desk: booking-first hero, live stats, residential/commercial lines   | `dispatch`, `switchboard`        |
-| `handyman-family`     | A family practice known by name in its neighborhood                                  | Warm and neighborly: family photo, meet-the-family, community, plain prices   | `hearth`, `porch`                |
-| `handyman-heritage`   | A family firm trading on its generations and craft                                   | Sign-painter craft: seal, price board, generations timeline, signed guarantee | `bottle-green`, `oxblood`        |
-| `handyman-solo`       | One plumber or handyman, speaking in the first person, who is reached by text        | First person: portrait intro, price ranges, text-me call to action            | `ocotillo`, `porchlight`         |
-| `handyman-journeyman` | One handyman selling small jobs at posted rates, clear about what they don't do      | Work order: job-ticket form, rate card, punch-list reviews, what I don't do   | `carbon`, `blueprint`            |
-| `home-studio`         | A small service studio: a web agency, or a marketing or business consultancy         | Monochrome, built around the studio's SVG logo: services, use cases, guides   | `graphite`, `paper`              |
+| Theme                 | For                                                                                   | Look                                                                                                     | Color themes, default first      |
+| --------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `handyman-corp`       | A medium plumbing or home-service firm with a crew and vans, selling trust and scale  | Van-door lettering, form-led hero, trust strip, memberships and financing                                | `livery`, `copper`, `clearwater` |
+| `handyman-fleet`      | A medium firm run from a dispatch desk, with residential and commercial customers     | Dispatch desk: booking-first hero, live stats, residential/commercial lines                              | `dispatch`, `switchboard`        |
+| `handyman-family`     | A family practice known by name in its neighborhood                                   | Warm and neighborly: family photo, meet-the-family, community, plain prices                              | `hearth`, `porch`                |
+| `handyman-heritage`   | A family firm trading on its generations and craft                                    | Sign-painter craft: seal, price board, generations timeline, signed guarantee                            | `bottle-green`, `oxblood`        |
+| `handyman-solo`       | One plumber or handyman, speaking in the first person, who is reached by text         | First person: portrait intro, price ranges, text-me call to action                                       | `ocotillo`, `porchlight`         |
+| `handyman-journeyman` | One handyman selling small jobs at posted rates, clear about what they don't do       | Work order: job-ticket form, rate card, punch-list reviews, what I don't do                              | `carbon`, `blueprint`            |
+| `industrial-workshop` | A small job shop or family manufacturer: a label printer, a sign shop, a machine shop | Job ticket: route-card labels, numbered sheets, rubber-stamped facts, leading with the phone             | `kraft`, `press-blue`            |
+| `industrial-works`    | A mid-size contract manufacturer making parts to its customers' drawings              | Engineering drawing: title block, sheet frames, dimension lines, leading with the request for quote      | `vellum`, `anodize`              |
+| `industrial-catalog`  | A mid-size manufacturer with its own product lines: valves, fittings, pumps           | Printed parts catalogue: part numbers, thumb-index tabs, leading with the range and "Find a distributor" | `enamel`, `galvanized`           |
+| `industrial-group`    | A large exporter with several plants, selling by industry and region                  | Datasheet in an annual report: key figures, hairline rules, leading with industries and regional sales   | `steel`, `cobalt`                |
+| `home-studio`         | A small service studio: a web agency, or a marketing or business consultancy          | Monochrome, built around the studio's SVG logo: services, use cases, guides                              | `graphite`, `paper`              |
 
-The six `handyman-*` themes share their pages (services, service areas, specials, reviews, works, about, FAQ, contact) and differ in design and in the optional facts they show. `home-studio` has its own: services, use cases, client guides, works, a project enquiry form and a `/book` page for a scheduler. Every demo is written in `en`, `es`, `zh-hant`, `zh-hans` and `pa`. The [repository README](https://github.com/the-sycamore-lab/astro-commons#themes) names each demo's company, and each library's README lists its sections.
+The six `handyman-*` themes share their pages (services, service areas, specials, reviews, works, about, FAQ, contact) and differ in design and in the optional facts they show. The four `industrial-*` themes share a product showcase by category, customers, works, credentials and FAQ instead of services and service areas. `home-studio` has its own: services, use cases, client guides, works, a project enquiry form and a `/book` page for a scheduler. Every demo is written in `en`, `es`, `zh-hant`, `zh-hans` and `pa`. The [repository README](https://github.com/the-sycamore-lab/astro-commons#themes) names each demo's company, and each library's README lists its sections.
 
 ## What you get
 

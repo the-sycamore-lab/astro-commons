@@ -1,0 +1,52 @@
+---
+/** For each locale's industries/[industry].mdx: one page per industry, with its products and case studies. */
+import {
+  collectionIds,
+  getLocalizedEntry,
+  getText,
+  IndustryDetailSection,
+  IndustryProductsSection,
+  PageHeader,
+  WorksSection,
+} from "@sycamore-lab/astro-industrial-group/server";
+import type { MDXLayoutProps } from "astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = MDXLayoutProps<Record<string, never>>;
+const locale = Astro.currentLocale!;
+const industry = await getLocalizedEntry(
+  locale,
+  collectionIds.industries,
+  Astro.params.industry!,
+);
+const { title, summary, image } = industry.data;
+const text = await getText(locale);
+const industriesHref = getRelativeLocaleUrl(locale, "/industries");
+---
+
+<Layout
+  title={title}
+  description={summary}
+  image={image?.src}
+  imageAlt={image?.alt}
+>
+  <PageHeader
+    title={title}
+    intro={summary}
+    crumbs={[
+      { label: text.nav.links.industries, href: industriesHref },
+      { label: title },
+    ]}
+  />
+  <IndustryDetailSection industry={industry} />
+  <IndustryProductsSection industry={industry} />
+  <WorksSection
+    industry={Astro.params.industry}
+    title={text.industries.works}
+    intro=""
+  />
+  <CtaSection />
+</Layout>

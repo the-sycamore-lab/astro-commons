@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-works.
+
+tagline: Maquinado CNC y chapa metálica según plano, Grand Rapids, MI
+description: Brightwater Precision maquina, forma y ensambla piezas según el plano del cliente en Grand Rapids, Michigan. Desde prototipos hasta series de producción, con certificación ISO 9001 y AS9100, e inspección en nuestra propia CMM.
+heroImage:
+  alt: Un centro de mecanizado de cinco ejes cortando una carcasa de aluminio en Brightwater
+  callout: Celda 3, mecanizado de cinco ejes, dos turnos
+hours:
+  - days: Lun–Vie
+    time: 6 a. m. – 11:30 p. m., dos turnos
+  - days: Oficina
+    time: Lun–Vie, 7:30 a. m. – 5 p. m.
+credentials:
+  insured: Asegurados, responsabilidad civil de producto por $5 M
+affiliations:
+  - Precision Machined Products Association of West Michigan
+  - Grand Rapids Area Manufacturers Council
+exportMarkets:
+  - Canadá
+  - México
+  - Alemania
+guarantees:
+  - title: Un primer artículo antes de la serie
+    body: La producción empieza solo después de que apruebes la primera pieza y su informe de inspección.
+  - title: La rehacemos si queda fuera de tolerancia
+    body: Una pieza que no cumple tu plano se rehace por nuestra cuenta, y te explicamos por qué ocurrió.
+  - title: La fecha de envío que cotizamos
+    body: La fecha de envío de tu confirmación de pedido es el día en que las piezas salen de nuestro muelle.
+strengths:
+  - title: Maquinado y chapa metálica bajo un mismo techo
+    body: Fresado, torneado, corte láser, doblado, soldadura y ensamble en una sola planta, así que una pieza nunca espera un camión entre talleres.
+    icon: factory
+  - title: Ingenieros que leen cada plano
+    body: Antes de cotizar, un ingeniero revisa tus tolerancias y te sugiere dónde un cambio abarataría la pieza.
+    icon: ruler
+  - title: Del prototipo a la producción
+    body: Una pieza o diez mil, en las mismas máquinas, con el mismo programa y el mismo plan de inspección.
+    icon: layers
+  - title: Inspeccionado antes de enviarse
+    body: Inspección del primer artículo, durante el proceso y final en nuestra propia CMM, con el informe empacado junto con las piezas.
+    icon: caliper
+strengthsImage:
+  alt: Carcasas de aluminio terminadas, alineadas sobre el banco de inspección
+equipment:
+  - name: Centros de mecanizado de cinco ejes
+    detail: Carcasas y múltiples complejos en una sola preparación, en cubos de hasta 650 mm.
+    image:
+      alt: Un centro de mecanizado de cinco ejes con las puertas abiertas
+  - name: Centro de mecanizado horizontal
+    detail: Series de producción en una máquina de doble paleta que sigue cortando mientras se carga la siguiente pieza.
+    image:
+      alt: El cambiador de paletas del centro de mecanizado horizontal
+  - name: Tornos CNC con herramienta motriz
+    detail: Piezas torneadas de hasta 300 mm de diámetro, fresadas y taladradas en la misma preparación.
+  - name: Torno tipo suizo
+    detail: Piezas pequeñas y largas a partir de barra, desde 2 mm de diámetro.
+  - name: Láser de fibra y prensas plegadoras
+    detail: Chapa de hasta 3 × 1.5 m y 20 mm de espesor, doblada en prensas plegadoras de 135 toneladas.
+  - name: Máquina de medición por coordenadas
+    detail: Cada primer artículo y la inspección final, con un informe por cada lote.
+process:
+  - title: Revisión del plano
+    body: Envíanos el plano o el modelo. Un ingeniero lo revisa y pregunta lo que no esté claro.
+  - title: Cotización
+    body: Un precio por cantidad y una fecha de envío, en un plazo de dos días hábiles.
+  - title: Primer artículo
+    body: Hacemos la primera pieza y te la enviamos con su informe de inspección para tu aprobación.
+  - title: Producción
+    body: La serie con el mismo programa, con revisiones durante el proceso en cada turno.
+  - title: Inspección y envío
+    body: Inspección final en la CMM; después se empaca con su informe y se envía.
+inspection:
+  - title: Inspección del primer artículo
+    body: La primera pieza de cada trabajo nuevo se mide contra cada cota del plano, con un informe AS9102 cuando lo necesites.
+  - title: Medición por coordenadas
+    body: Las carcasas y los múltiples se miden en nuestra CMM, en una sala con temperatura controlada.
+  - title: Revisiones durante el proceso
+    body: Los operadores revisan las cotas críticas a intervalos fijos y las registran, para detectar una desviación antes de que se convierta en desecho.
+  - title: Certificados de material
+    body: Cada lote es trazable hasta su certificado de la acería, que se envía con las piezas si lo pides.
+enquiry:
+  quantities:
+    - Prototipo (1 – 10)
+    - 10 – 100
+    - 100 – 1,000
+    - 1,000 – 10,000
+    - Más de 10,000
+  materials:
+    - Aluminio
+    - Acero inoxidable
+    - Acero al carbono
+    - Latón o cobre
+    - Titanio
+    - Plásticos
+    - Aún no lo sé
+stats:
+  - value: ±0.0005 in
+    label: La tolerancia más estrecha que mantenemos
+  - count: customers
+    suffix: +
+    label: Empresas para las que fabricamos piezas
+  - value: 65,000 sq ft
+    label: Bajo un mismo techo
+  - value: "2"
+    label: Turnos, cinco días a la semana

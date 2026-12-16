@@ -1,0 +1,38 @@
+---
+/**
+ * Footer column with every plant, office and warehouse (locations.yaml): its
+ * name and role, and a link to /locations. Renders nothing without a
+ * location.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listLocations } from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const locations = (await listLocations(locale)).map(({ data }) => ({
+  name: data.name,
+  role: data.role,
+}));
+const hasLocations = locations.length > 0;
+const locationsHref = getRelativeLocaleUrl(locale, "/locations");
+---
+
+{hasLocations && (
+  <div>
+    <h2 class="border-b hairline pb-2 text-sm font-semibold">
+      {text.locations.title}
+    </h2>
+    <ul class="mt-4 space-y-2">
+      {locations.map((location) => (
+        <li class="leading-snug">
+          <span class="block">{location.name}</span>
+          <span class="text-sm text-base-content/75">{location.role}</span>
+        </li>
+      ))}
+    </ul>
+    <a href={locationsHref} class="mt-4 inline-block link text-sm link-hover">
+      {text.locations.seeAll}
+    </a>
+  </div>
+)}
