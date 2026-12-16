@@ -111,7 +111,9 @@ const thanksUrl =
       <span>{text.form.quantity}</span>
       {hasQuantities ? (
         <select class="select w-full select-lg" name="quantity">
-          <option value="" disabled selected></option>
+          <option value="" disabled selected>
+            {text.form.quantity}
+          </option>
           {quantities.map((quantity) => (
             <option>{quantity}</option>
           ))}

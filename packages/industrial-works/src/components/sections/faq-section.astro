@@ -10,13 +10,23 @@ interface Props {
   title?: string;
   intro?: string;
   homeOnly?: boolean;
+  /** Leave the heading out, e.g. under a page header that already says it. */
+  hideHeading?: boolean;
 }
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
-const { title = text.faq.title, intro, homeOnly = false } = Astro.props;
+const {
+  title = text.faq.title,
+  intro,
+  homeOnly = false,
+  hideHeading = false,
+} = Astro.props;
 const faqs = await listFaqs({ homeOnly }, locale);
 const faqHref = getRelativeLocaleUrl(locale, "/faq");
 const hasFaqs = faqs.length > 0;
+const columnsClass = hideHeading
+  ? "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
+  : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]";
 const faqPage = getFaqPageJsonLd(
   faqs.map((faq) => ({
     question: faq.data.question,
@@ -27,16 +37,18 @@ const faqPage = getFaqPageJsonLd(
 
 {hasFaqs && (
   <section class="section">
-    <div class="wrap grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-      <div>
-        <SectionHeading title={title} intro={intro} stacked />
-        {homeOnly && (
-          <a href={faqHref} class="btn btn-outline">
-            <span>{text.faq.all}</span>
-            <Icon name="arrow" size={18} />
-          </a>
-        )}
-      </div>
+    <div class:list={["wrap grid gap-8 lg:gap-16", columnsClass]}>
+      {!hideHeading && (
+        <div>
+          <SectionHeading title={title} intro={intro} stacked />
+          {homeOnly && (
+            <a href={faqHref} class="btn btn-outline">
+              <span>{text.faq.all}</span>
+              <Icon name="arrow" size={18} />
+            </a>
+          )}
+        </div>
+      )}
       <div class="border-[1.5px] border-base-content/80 bg-base-200 px-5 sm:px-7">
         {faqs.map((faq) => (
           <details class="group border-b hairline last:border-b-0">

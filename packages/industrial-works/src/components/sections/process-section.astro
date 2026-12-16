@@ -40,7 +40,7 @@ const hasSteps = steps.length > 0;
       <SectionHeading title={title} intro={intro} />
       <ol class="process-steps grid gap-8 lg:auto-cols-fr lg:grid-flow-col lg:gap-6">
         {steps.map((step) => (
-          <li class="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 lg:grid-cols-1">
+          <li class="relative grid grid-cols-[2.75rem_minmax(0,1fr)] content-start gap-4 lg:grid-cols-1">
             <span class="relative z-10 balloon bg-base-100 text-xl [--balloon:2.75rem]">
               {step.number}
             </span>

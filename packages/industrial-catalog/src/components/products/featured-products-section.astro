@@ -14,6 +14,8 @@ interface Props {
   title?: string;
   intro?: string;
   limit?: number;
+  /** Links to every product; false on the products page itself. */
+  seeAll?: boolean;
 }
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
@@ -21,6 +23,7 @@ const {
   title = text.products.featured.title,
   intro = text.products.featured.intro,
   limit,
+  seeAll = true,
 } = Astro.props;
 const products = await getCatalogCards(
   await listProducts({ featuredOnly: true, limit }, locale),
@@ -41,12 +44,14 @@ const productsHref = getRelativeLocaleUrl(locale, "/products");
           </li>
         ))}
       </ul>
-      <p class="mt-10">
-        <a href={productsHref} class="btn btn-outline">
-          <span>{text.products.seeAll}</span>
-          <Icon name="arrow" size={18} />
-        </a>
-      </p>
+      {seeAll && (
+        <p class="mt-10">
+          <a href={productsHref} class="btn btn-outline">
+            <span>{text.products.seeAll}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </p>
+      )}
     </div>
   </section>
 )}

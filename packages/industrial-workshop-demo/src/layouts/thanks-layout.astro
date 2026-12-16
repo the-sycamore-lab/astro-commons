@@ -1,8 +1,9 @@
 ---
-/** Where the enquiry form lands after Web3Forms emails the enquiry. */
+/** Where the enquiry form lands after Web3Forms emails the enquiry: no second enquiry button, a link home. */
 import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-workshop/server";
 import {
-  MessageSection,
+  HomeLinkLine,
+  MessageSectionContainer,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-industrial-workshop/server";
 
@@ -18,7 +19,8 @@ const props = unpackPageLayoutProps(Astro.props);
 
 <Layout title={props.title}>
   <meta name="robots" content="noindex" slot="head" />
-  <MessageSection title={props.heading} homeLinkLabel={props.homeLink}>
+  <MessageSectionContainer title={props.heading}>
     <slot />
-  </MessageSection>
+    <HomeLinkLine slot="bottom" label={props.homeLink} />
+  </MessageSectionContainer>
 </Layout>

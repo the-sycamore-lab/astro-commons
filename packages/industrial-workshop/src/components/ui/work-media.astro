@@ -2,7 +2,8 @@
 /**
  * One photo or video of a past job, with its caption. A
  * self-hosted video loads nothing until played; an embedded one shows its
- * poster and a play button, and loads the player only on click.
+ * poster (a plain panel without one) and a play button, and loads the
+ * player only on click.
  */
 import type { WorkMedia } from "@sycamore-lab/astro-business-schemas/content";
 
@@ -31,6 +32,7 @@ const videoSrc = item.type === "video" ? getPublicUrl(item.src) : undefined;
 const videoPoster =
   item.type === "video" ? getPublicUrl(item.poster) : undefined;
 const frameClass = `rounded-box ${className}`;
+const embedPoster = item.type === "embed" ? item.poster : undefined;
 const embedSrc =
   item.type === "embed"
     ? `${item.url}${item.url.includes("?") ? "&" : "?"}autoplay=1`
@@ -61,11 +63,15 @@ const embedSrc =
         data-title={item.title}
         aria-label={playLabel}
       >
-        <Photo
-          src={item.poster}
-          alt={item.title}
-          class="absolute inset-0 size-full rounded-box"
-        />
+        {embedPoster ? (
+          <Photo
+            src={embedPoster}
+            alt={item.title}
+            class="absolute inset-0 size-full rounded-box"
+          />
+        ) : (
+          <span class="absolute inset-0 rounded-box bg-base-300" />
+        )}
         <span class="absolute inset-0 grid place-items-center">
           <span class="grid size-16 place-items-center rounded-full bg-primary text-primary-content transition-transform group-hover:scale-105 motion-reduce:transition-none">
             <Icon name="play" size={26} class="translate-x-0.5 fill-current" />

@@ -228,6 +228,9 @@
     & tbody td::before,
     & tbody th::before {
       content: attr(data-label);
+      font-family: var(--font-sans);
+      letter-spacing: normal;
+      line-height: 1.5;
       font-size: 0.8125rem;
       font-weight: 500;
       color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
@@ -243,6 +246,12 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
+  }
+  /* A word too long for a phone, at display sizes, breaks instead of overflowing. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
