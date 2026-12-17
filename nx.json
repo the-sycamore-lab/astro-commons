@@ -2,6 +2,10 @@
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "parallel": 1,
   "targetDefaults": {
+    "setup": {
+      "outputs": ["{projectRoot}/.astro"],
+      "cache": true
+    },
     "check": {
       "dependsOn": ["setup", "^build"],
       "cache": true
