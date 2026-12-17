@@ -30,7 +30,7 @@ const text = await getText(Astro.currentLocale);
     crumbs={[{ label: text.nav.links.products }]}
   />
   <ProductsSection title={props.categoriesTitle} intro="" />
-  <FeaturedProductsSection />
+  <FeaturedProductsSection seeAll={false} />
   <CredentialsSection />
   <CtaSection />
 </Layout>

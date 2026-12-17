@@ -26,6 +26,6 @@ const text = await getText(Astro.currentLocale);
     intro={props.intro}
     crumbs={[{ label: text.nav.links.faq }]}
   />
-  <FaqSection />
+  <FaqSection hideHeading />
   <CtaSection />
 </Layout>

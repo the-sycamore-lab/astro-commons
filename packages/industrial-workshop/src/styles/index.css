@@ -169,6 +169,12 @@
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
   }
+  /* A word too long for a phone, at display sizes, breaks instead of overflowing. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

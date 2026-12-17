@@ -1,9 +1,9 @@
 ---
 /**
  * Header variant: logo, the links, the phone and the lead buttons ("Find a
- * distributor", then the quote button from xl up) on one row over a heavy
+ * distributor", then the quote button from 2xl up) on one row over a heavy
  * rule. On a phone the phone shrinks to its icon and the buttons move into
- * the menu. The default.
+ * the menu; from lg to xl they give the links their room. The default.
  * Built from CatalogBarHeaderContainer and parts a site can recompose.
  */
 import { CallButton, LeadButtons, Logo } from "../ui";
@@ -20,9 +20,9 @@ import NavLinks from "./nav-links.astro";
   <HeaderControls slot="end" />
   <LeadButtons
     slot="end"
-    class="hidden items-center gap-2 sm:flex"
+    class="hidden items-center gap-2 sm:flex lg:hidden xl:flex"
     leadClass="btn-primary btn-sm"
-    secondClass="hidden btn-outline btn-sm xl:inline-flex"
+    secondClass="hidden btn-outline btn-sm 2xl:inline-flex"
   />
   <MobileNav slot="end" />
 </CatalogBarHeaderContainer>

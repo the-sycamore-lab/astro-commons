@@ -63,7 +63,10 @@ const hasRegions = regions.length > 0;
               {contact.email && (
                 <p>
                   <span class="sr-only">{text.sales.email}</span>
-                  <a href={contact.emailHref} class="link break-all link-hover">
+                  <a
+                    href={contact.emailHref}
+                    class="link wrap-anywhere link-hover"
+                  >
                     {contact.email}
                   </a>
                 </p>

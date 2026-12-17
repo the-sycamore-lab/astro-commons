@@ -20,7 +20,9 @@ const links = nav.map((item) => {
   const active = path.startsWith(item.href);
   return { ...item, active, current: active ? ("page" as const) : undefined };
 });
-const listClass = tabs ? "flex items-end gap-1" : "flex items-center gap-6";
+const listClass = tabs
+  ? "flex items-end gap-1"
+  : "flex items-center gap-4 xl:gap-6";
 const linkClass = tabs
   ? "-mb-[1.5px] block border-[1.5px] border-b-0 border-base-content/30 px-4 py-2 whitespace-nowrap transition-colors hover:border-base-content/80"
   : "border-b border-transparent py-1 whitespace-nowrap transition-colors hover:border-base-content";
@@ -30,7 +32,7 @@ const activeClass = tabs
 ---
 
 <nav aria-label={text.nav.main} class:list={["hidden lg:block", className]}>
-  <ul class:list={[listClass, "font-display text-lg"]}>
+  <ul class:list={[listClass, "font-display text-base xl:text-lg"]}>
     {links.map((item) => (
       <li>
         <a

@@ -1,16 +1,23 @@
 ---
 /**
  * The /contact page: the sales office for each region first, then the form,
- * the head office's own details and where to buy from stock.
+ * the head office's own details (without a second row of contact buttons;
+ * the form has them) and where to buy from stock.
  */
 import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-group/server";
 import {
-  ContactSection,
+  AddressBlock,
+  ContactSectionContainer,
   CredentialsSection,
   DistributorsSection,
+  EmailBlock,
   EnquirySection,
+  FaxBlock,
   getText,
+  HoursBlock,
+  MapBlock,
   PageHeader,
+  PhoneBlock,
   SalesContactsSection,
   unpackPageLayoutProps,
 } from "@sycamore-lab/astro-industrial-group/server";
@@ -35,7 +42,14 @@ const text = await getText(Astro.currentLocale);
   />
   <SalesContactsSection />
   <EnquirySection />
-  <ContactSection />
+  <ContactSectionContainer>
+    <AddressBlock slot="details" />
+    <HoursBlock slot="details" />
+    <PhoneBlock slot="details" />
+    <FaxBlock slot="details" />
+    <EmailBlock slot="details" />
+    <MapBlock slot="map" />
+  </ContactSectionContainer>
   <DistributorsSection regions={2} seeAll />
   <CredentialsSection />
 </Layout>
