@@ -7,6 +7,6 @@ import type { APIRoute } from "astro";
 import { sitemapUrl } from "virtual:sycamore-seo/config";
 
 const rules = "User-agent: *\nAllow: /\n";
-const robotsTxt = sitemapUrl ? `${rules}\nSitemap: ${sitemapUrl}\n` : rules;
+const robotsTxt = sitemapUrl ? `${rules}\nSitema: ${sitemapUrl}\n` : rules;
 
 export const GET: APIRoute = () => new Response(robotsTxt);
