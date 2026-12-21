@@ -1,0 +1,34 @@
+---
+/**
+ * The /enquiry page's body: the quote request (its product filled from
+ * `?product=`) beside a panel with the hotline, the address quote requests
+ * go to and every other way to reach the company. When the form has nowhere
+ * to send (no Web3Forms key and no quote email) it goes, and the panel takes
+ * the full width.
+ * Built from EnquirySectionContainer and parts a site can recompose.
+ */
+import { QuoteEmailLink } from "../cta";
+import { EnquiryForm } from "../forms";
+import { HotlineNote } from "../layout";
+import { ContactLinks } from "../ui";
+import EnquirySectionContainer from "./enquiry-section-container.astro";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+---
+
+<EnquirySectionContainer {...Astro.props}>
+  <EnquiryForm slot="form" />
+  <HotlineNote
+    slot="aside"
+    class="text-3xl text-accent"
+    labelClass="block text-sm text-base-content/70"
+  />
+  <QuoteEmailLink
+    slot="aside"
+    class="block text-sm font-semibold text-accent"
+  />
+  <ContactLinks slot="aside" exclude={["call", "email"]} />
+</EnquirySectionContainer>

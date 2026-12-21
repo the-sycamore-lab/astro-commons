@@ -1,0 +1,32 @@
+---
+/**
+ * company.heroImage in a rounded frame with a deep shadow, for beside the
+ * hero's headline. Renders nothing without heroImage; a heroImage without
+ * `src` shows the labelled placeholder.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { Photo } from "../ui";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "aspect-3/2 shadow-xl" } = Astro.props;
+const {
+  data: { heroImage },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+{heroImage && (
+  <Photo
+    src={heroImage.src}
+    alt={heroImage.alt}
+    class:list={["size-full rounded-box", className]}
+    priority
+  />
+)}

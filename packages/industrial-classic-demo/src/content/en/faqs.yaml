@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-classic.
+- id: quote
+  order: 1
+  question: How do I get a quotation?
+  answer: Tell us the product size, quantity, printing colors and any finishing you need. Call our hotline, email quote@example-kwaifung.com, or fill in the quote form.
+  home: true
+- id: lead-time
+  order: 2
+  question: How long does production take?
+  answer: Stickers are usually produced in 5–7 working days after the artwork is confirmed, depending on the job.
+  home: true
+- id: minimum
+  order: 3
+  question: Is there a minimum order quantity?
+  answer: Most stickers, booklets, gift boxes and cards start from 500 or 1,000 pcs; leaflets start from 100 pcs and banners from one. The minimum order is listed on each product page.
+  home: true
+- id: proof
+  order: 4
+  question: Can I see a proof before printing?
+  answer: Yes. We offer digital proofs and press proofs at an extra charge; there are no free trial runs.
+  home: true
+- id: samples
+  order: 5
+  question: Do you have samples?
+  answer: We keep a large stock of printed sticker samples, available on request.
+- id: overseas
+  order: 6
+  question: Do you accept overseas orders?
+  answer: Yes, overseas orders are always welcome. We deliver by DHL or UPS.

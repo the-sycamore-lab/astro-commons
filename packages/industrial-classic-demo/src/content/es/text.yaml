@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Copy this company words differently, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-industrial-classic.
+
+hero:
+  title: "Impresión de etiquetas, adhesivos y papel,"
+  highlight: hecha en Hong Kong
+  intro: Kwai Fung Label Printing tiene más de 20 años de experiencia en impresión de etiquetas, con fábrica propia en Kwai Chung. Imprimimos adhesivos, productos de papel y plástico, gran formato por inyección de tinta y colgadores adhesivos.

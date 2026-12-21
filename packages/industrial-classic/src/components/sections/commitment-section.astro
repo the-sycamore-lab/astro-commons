@@ -1,0 +1,54 @@
+---
+/**
+ * The company's promise (company.yaml `commitment`), a line each, set large
+ * and centered under its title, with anything in the slot (a button) under
+ * it. Renders nothing without commitment lines.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  title?: string;
+  /** Leave the title out, e.g. on a page that only quotes the promise. */
+  hideHeading?: boolean;
+}
+const locale = Astro.currentLocale!;
+const {
+  data: { commitment },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.commitment.title, hideHeading = false } = Astro.props;
+const hasCommitment = commitment.length > 0;
+const actions = Astro.slots.has("default")
+  ? (await Astro.slots.render("default")).trim()
+  : "";
+---
+
+{hasCommitment && (
+  <section class="section">
+    <div class="wrap max-w-3xl text-center">
+      {!hideHeading && (
+        <h2 class="text-2xl font-display md:text-3xl">{title}</h2>
+      )}
+      <p class="mt-6 text-xl leading-relaxed text-balance text-base-content/85">
+        {commitment.map((line) => (
+          <span class="block">{line}</span>
+        ))}
+      </p>
+      {actions && (
+        <div class="mt-8">
+          <Fragment set:html={actions} />
+        </div>
+      )}
+    </div>
+  </section>
+)}

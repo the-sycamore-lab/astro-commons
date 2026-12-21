@@ -207,4 +207,6 @@ const madeUpCompanyKeys = [
   "salesContacts",
   "equipment",
   "downloads",
+  "photos",
+  "commitment",
 ] as const;

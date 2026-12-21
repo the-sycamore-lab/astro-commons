@@ -1,0 +1,46 @@
+---
+/**
+ * Footer column with every product category, and the hot items when products
+ * are featured. Renders nothing while there are no products.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listProducts } from "../../content/server";
+import { getCategoryViews } from "../products";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const categories = await getCategoryViews(locale);
+const hasCategories = categories.length > 0;
+const hasHotItems =
+  (await listProducts({ featuredOnly: true, limit: 1 }, locale)).length > 0;
+const hotItemsHref = `${getRelativeLocaleUrl(locale, "/products")}#hot-items`;
+---
+
+{hasCategories && (
+  <div>
+    <h2 class="font-bold">{text.footer.products}</h2>
+    <ul class="mt-3 grid gap-3 text-sm">
+      {categories.map((category) => (
+        <li>
+          <a
+            href={category.href}
+            class="text-base-content/70 transition-colors hover:text-accent"
+          >
+            {category.title}
+          </a>
+        </li>
+      ))}
+      {hasHotItems && (
+        <li>
+          <a
+            href={hotItemsHref}
+            class="text-base-content/70 transition-colors hover:text-accent"
+          >
+            {text.nav.hotItems}
+          </a>
+        </li>
+      )}
+    </ul>
+  </div>
+)}

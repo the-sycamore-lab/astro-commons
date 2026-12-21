@@ -1,0 +1,29 @@
+---
+/** contact.fax under its label. Renders nothing without it. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import ContactBlock from "./contact-block.astro";
+
+const locale = Astro.currentLocale!;
+const {
+  data: {
+    contact: { fax },
+  },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+{fax && (
+  <ContactBlock icon="printer" label={text.contact.faxTitle}>
+    <p class="text-base font-medium text-base-content">{fax}</p>
+  </ContactBlock>
+)}

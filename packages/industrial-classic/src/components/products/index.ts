@@ -1,0 +1,14 @@
+export { default as CategoryCard } from "./category-card.astro";
+export { default as CategoryIntroSection } from "./category-intro-section.astro";
+export { default as FeaturedProductsSection } from "./featured-products-section.astro";
+export { default as OtherCategoriesSection } from "./other-categories-section.astro";
+export { default as ProductCard } from "./product-card.astro";
+export { default as ProductDetailSection } from "./product-detail-section.astro";
+export { default as ProductGallery } from "./product-gallery.astro";
+export { default as ProductListSection } from "./product-list-section.astro";
+export * from "./product-views";
+export { default as ProductsCardsSection } from "./products-cards-section.astro";
+export * from "./products-component-props";
+export { default as ProductsTilesSection } from "./products-tiles-section.astro";
+export { default as QuotePanel } from "./quote-panel.astro";
+export { default as RelatedProductsSection } from "./related-products-section.astro";

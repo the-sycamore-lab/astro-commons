@@ -1,0 +1,117 @@
+---
+/**
+ * Footer column with the company's legal name and address, phone, fax,
+ * email and opening hours, each beside its icon and each when company sets
+ * it. Renders nothing when none is set.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const { contact } = company;
+const hours = company.hours ?? [];
+const text = await getText(locale);
+const addressLines = await getCompanyAddressLines(locale);
+const legalName = company.legalName ?? company.name;
+const emailHref = contact.email && `mailto:${contact.email}`;
+const hasAddress = addressLines.length > 0;
+const hasHours = hours.length > 0;
+const hasDetails = Boolean(
+  hasAddress || contact.phone || contact.fax || contact.email || hasHours,
+);
+const iconClass = "mt-0.5 shrink-0 text-accent";
+const linkClass = "transition-colors hover:text-accent";
+---
+
+{hasDetails && (
+  <div class="sm:col-span-2 lg:col-span-1">
+    <h2 class="font-bold">{text.footer.contact}</h2>
+    <address class="mt-3 grid gap-3 text-sm text-base-content/70 not-italic">
+      {hasAddress && (
+        <p class="flex gap-3">
+          <Icon
+            name="pin"
+            size={16}
+            class={iconClass}
+            label={text.contact.addressTitle}
+          />
+          <span>
+            {legalName}
+            {addressLines.map((line) => (
+              <span class="block">{line}</span>
+            ))}
+          </span>
+        </p>
+      )}
+      {contact.phone && (
+        <p class="flex gap-3">
+          <Icon
+            name="phone"
+            size={16}
+            class={iconClass}
+            label={text.contact.phoneTitle}
+          />
+          <a href={contact.phoneHref} class={linkClass}>
+            {contact.phone}
+          </a>
+        </p>
+      )}
+      {contact.fax && (
+        <p class="flex gap-3">
+          <Icon
+            name="printer"
+            size={16}
+            class={iconClass}
+            label={text.contact.faxTitle}
+          />
+          <span>{contact.fax}</span>
+        </p>
+      )}
+      {emailHref && (
+        <p class="flex gap-3">
+          <Icon
+            name="mail"
+            size={16}
+            class={iconClass}
+            label={text.contact.emailTitle}
+          />
+          <a href={emailHref} class:list={[linkClass, "wrap-anywhere"]}>
+            {contact.email}
+          </a>
+        </p>
+      )}
+      {hasHours && (
+        <div class="flex gap-3">
+          <Icon
+            name="clock"
+            size={16}
+            class={iconClass}
+            label={text.contact.hoursTitle}
+          />
+          <dl>
+            {hours.map((entry) => (
+              <div>
+                <dt class="inline after:content-['_']">{entry.days}</dt>
+                <dd class="inline font-medium text-base-content">
+                  {entry.time}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </address>
+  </div>
+)}

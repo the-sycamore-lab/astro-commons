@@ -1,0 +1,51 @@
+---
+/**
+ * CtaBandSection's frame: a rounded band in the brand color with the
+ * headline and intro on the left, `actions` on the right from lg up, and
+ * `bottom` under a rule. Fill it with the parts CtaBandSection uses
+ * (EnquireButton, CallButton, ContactLinks) to build a CTA that leaves some
+ * of them out. Renders nothing when `actions` and `bottom` both render
+ * nothing, since there is then no way to reach the company.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const { title = text.cta.band.title, intro = text.cta.band.intro } =
+  Astro.props;
+const actions = Astro.slots.has("actions")
+  ? (await Astro.slots.render("actions")).trim()
+  : "";
+const bottom = Astro.slots.has("bottom")
+  ? (await Astro.slots.render("bottom")).trim()
+  : "";
+const hasWayToAsk = Boolean(actions || bottom);
+---
+
+{hasWayToAsk && (
+  <section class="section">
+    <div class="wrap">
+      <div class="rounded-box bg-secondary p-8 text-secondary-content sm:p-12">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+          <div>
+            <h2 class="text-3xl font-display sm:text-4xl">{title}</h2>
+            <p class="mt-3 max-w-xl text-lg text-secondary-content/85">
+              {intro}
+            </p>
+          </div>
+          {actions && (
+            <div class="flex flex-wrap gap-3">
+              <Fragment set:html={actions} />
+            </div>
+          )}
+        </div>
+        {bottom && (
+          <div class="mt-8 border-t border-secondary-content/20 pt-6">
+            <Fragment set:html={bottom} />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}

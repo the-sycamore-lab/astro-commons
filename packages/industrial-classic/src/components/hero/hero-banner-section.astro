@@ -1,0 +1,25 @@
+---
+/**
+ * Hero variant: company.heroImage across a wide rounded banner, darkened on
+ * the left under the headline, intro, "Browse products" and "Get a quote",
+ * with the hotline number under them. For a company with one strong photo.
+ * Built from HeroBannerSectionContainer and parts a site can recompose.
+ */
+import { HotlineNote } from "../layout";
+import { BrowseButton, EnquireButton } from "../ui";
+import HeroBannerSectionContainer from "./hero-banner-section-container.astro";
+import type { HeroComponentProps } from "./hero-component-props";
+import HeroImage from "./hero-image.astro";
+
+type Props = HeroComponentProps;
+---
+
+<HeroBannerSectionContainer {...Astro.props}>
+  <HeroImage slot="media" class="" />
+  <BrowseButton slot="actions" class="btn-primary" />
+  <EnquireButton
+    slot="actions"
+    class="border-neutral-content/30 bg-transparent font-medium text-neutral-content hover:bg-neutral-content/10"
+  />
+  <HotlineNote slot="bottom" class="text-3xl sm:text-4xl" />
+</HeroBannerSectionContainer>

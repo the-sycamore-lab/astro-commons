@@ -1,0 +1,63 @@
+---
+/**
+ * Products variant: every category as a photo card, two to a row on wide
+ * screens, one wide and one narrow, the wide one swapping sides from row to
+ * row. A lone last card spans the row. The default.
+ * Renders nothing while no category holds a product.
+ */
+import { getText } from "../../content/server";
+import { BrowseButton, SectionHeading } from "../ui";
+import CategoryCard from "./category-card.astro";
+import { getCategoryViews } from "./product-views";
+import type { ProductsComponentProps } from "./products-component-props";
+
+type Props = ProductsComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.products.title,
+  intro = text.products.intro,
+  seeAll = false,
+} = Astro.props;
+const categories = await getCategoryViews(locale);
+const hasCategories = categories.length > 0;
+const cards = categories.map((category, index) => ({
+  category,
+  spanClass: getSpanClass(index, categories.length),
+}));
+
+/**
+ * Cards pair up into rows of three columns: the first of the first pair is
+ * wide, the second of the next, the first of the third, and so on.
+ */
+function getSpanClass(index: number, count: number): string {
+  const isLoneLast = index === count - 1 && count % 2 === 1;
+  if (isLoneLast) return "md:col-span-3";
+  const pair = Math.floor(index / 2);
+  const wideIndex = pair % 3 === 1 ? pair * 2 + 1 : pair * 2;
+  return index === wideIndex ? "md:col-span-2" : "";
+}
+---
+
+{hasCategories && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro}>
+        {seeAll && (
+          <BrowseButton
+            slot="action"
+            label={text.products.seeAll}
+            class="btn-secondary"
+          />
+        )}
+      </SectionHeading>
+      <ul class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+        {cards.map((card) => (
+          <li class={card.spanClass}>
+            <CategoryCard category={card.category} class="h-full" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

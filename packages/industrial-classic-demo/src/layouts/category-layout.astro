@@ -1,0 +1,48 @@
+---
+/** For each locale's products/[category]/index.mdx: one page per product category. */
+import {
+  CategoryIntroSection,
+  collectionIds,
+  getLocalizedEntry,
+  getText,
+  OtherCategoriesSection,
+  PageHeader,
+  ProductListSection,
+} from "@sycamore-lab/astro-industrial-classic/server";
+import type { MDXLayoutProps } from "astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = MDXLayoutProps<Record<string, never>>;
+const locale = Astro.currentLocale!;
+const categoryId = Astro.params.category!;
+const category = await getLocalizedEntry(
+  locale,
+  collectionIds.productCategories,
+  categoryId,
+);
+const { title, summary, image } = category.data;
+const text = await getText(locale);
+const productsHref = getRelativeLocaleUrl(locale, "/products");
+---
+
+<Layout
+  title={title}
+  description={summary}
+  image={image?.src}
+  imageAlt={image?.alt}
+>
+  <PageHeader
+    title={title}
+    crumbs={[
+      { label: text.nav.links.products, href: productsHref },
+      { label: title },
+    ]}
+  />
+  <CategoryIntroSection category={category} />
+  <ProductListSection category={categoryId} />
+  <OtherCategoriesSection current={categoryId} />
+  <CtaSection />
+</Layout>

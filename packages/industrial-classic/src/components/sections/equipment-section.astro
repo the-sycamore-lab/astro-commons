@@ -1,0 +1,67 @@
+---
+/**
+ * The company's machines (company.yaml `equipment`) as white cards, each
+ * with its photo when it has one, its name in bold and what it does. Renders
+ * nothing without equipment.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Photo, SectionHeading } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const {
+  data: { equipment },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.equipment.title, intro = text.equipment.intro } =
+  Astro.props;
+const hasEquipment = equipment.length > 0;
+const columnsClass =
+  equipment.length % 3 === 0
+    ? "md:grid-cols-2 lg:grid-cols-3"
+    : "md:grid-cols-2";
+---
+
+{hasEquipment && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class:list={["grid gap-6", columnsClass]}>
+        {equipment.map((machine) => (
+          <li>
+            <figure class="h-full overflow-hidden card-panel">
+              {machine.image && (
+                <Photo
+                  src={machine.image.src}
+                  alt={machine.image.alt}
+                  class="aspect-5/3 w-full"
+                />
+              )}
+              <figcaption class="p-5">
+                <p class="font-bold">{machine.name}</p>
+                {machine.detail && (
+                  <p class="mt-1 text-sm text-base-content/70">
+                    {machine.detail}
+                  </p>
+                )}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Copy this company words differently, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-industrial-classic.
+
+hero:
+  title: "标签、贴纸及纸品印刷，"
+  highlight: 香港制造
+  intro: 葵丰标签印刷拥有逾20年标签印刷经验，在葵涌自设厂房，承印各类贴纸、纸品、胶料、大幅喷画及粘贴挂钩。

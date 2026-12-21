@@ -1,0 +1,60 @@
+---
+/**
+ * ContactSection's frame: `heading` over `details` (one line each, ruled
+ * between) and `links` on the left; `map` over `form` on the right from lg
+ * up, the form on a white card under its title. When the right side renders
+ * nothing the details take the full width. Fill it with the parts
+ * ContactSection uses (LegalNameHeading, AddressBlock, PhoneBlock, FaxBlock,
+ * EmailBlock, QuoteEmailBlock, HoursBlock, ContactLinks, MapBlock,
+ * EnquiryForm) to build a contact page that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+
+interface Props {
+  /** The title over the form. */
+  formTitle?: string;
+}
+const text = await getText(Astro.currentLocale);
+const { formTitle = text.contact.formTitle } = Astro.props;
+const details = Astro.slots.has("details")
+  ? (await Astro.slots.render("details")).trim()
+  : "";
+const map = Astro.slots.has("map")
+  ? (await Astro.slots.render("map")).trim()
+  : "";
+const form = Astro.slots.has("form") ? await Astro.slots.render("form") : "";
+const hasDetails = details !== "";
+const hasForm = withoutScripts(form) !== "";
+const hasSide = map !== "" || hasForm;
+const layoutClass = hasSide ? "lg:grid-cols-2 lg:gap-16" : "";
+
+/** A form part leaves its <script> behind even when it renders no form. */
+function withoutScripts(html: string): string {
+  return html.replaceAll(/<script[\s\S]*?<\/script>/g, "").trim();
+}
+---
+
+<section class="wrap pt-6 pb-10 lg:pb-14">
+  <div class:list={["grid gap-10", layoutClass]}>
+    <div>
+      <slot name="heading" />
+      {hasDetails && (
+        <div class="divide-y divide-base-content/15">
+          <Fragment set:html={details} />
+        </div>
+      )}
+      <slot name="links" />
+    </div>
+    {hasSide && (
+      <div class="flex flex-col gap-8">
+        <Fragment set:html={map} />
+        {hasForm && (
+          <div class="card-panel p-5 sm:p-6">
+            <h2 class="mb-6 text-xl font-bold">{formTitle}</h2>
+            <Fragment set:html={form} />
+          </div>
+        )}
+      </div>
+    )}
+  </div>
+</section>

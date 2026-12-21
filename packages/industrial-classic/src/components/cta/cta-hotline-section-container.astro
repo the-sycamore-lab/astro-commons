@@ -1,0 +1,80 @@
+---
+/**
+ * CtaHotlineSection's frame: a dark rounded banner with `media` behind it
+ * (faded, anchored right), and on the left `eyebrow`, `hotline`, `email`,
+ * `actions` and `bottom` stacked. When `hotline` renders nothing (no phone)
+ * the banner sets the headline and intro in its place, asking for a quote
+ * instead. Fill it with the parts CtaHotlineSection uses (HotlineImage,
+ * TaglineEyebrow, HotlineNote, QuoteEmailLink, ContactButton, EnquireButton,
+ * ContactLinks) to build a CTA that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const wording = text.cta.hotline;
+const { title = wording.titleWithoutPhone, intro = wording.introWithoutPhone } =
+  Astro.props;
+const hasMedia = Astro.slots.has("media");
+const eyebrow = Astro.slots.has("eyebrow")
+  ? (await Astro.slots.render("eyebrow")).trim()
+  : "";
+const hotline = Astro.slots.has("hotline")
+  ? (await Astro.slots.render("hotline")).trim()
+  : "";
+const email = Astro.slots.has("email")
+  ? (await Astro.slots.render("email")).trim()
+  : "";
+const actions = Astro.slots.has("actions")
+  ? (await Astro.slots.render("actions")).trim()
+  : "";
+const bottom = Astro.slots.has("bottom")
+  ? (await Astro.slots.render("bottom")).trim()
+  : "";
+const hasHotline = hotline !== "";
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="relative isolate overflow-hidden rounded-box bg-neutral text-neutral-content">
+      {hasMedia && (
+        <div class="absolute inset-0 -z-10 opacity-40 *:size-full *:object-right sm:opacity-60">
+          <slot name="media" />
+        </div>
+      )}
+      <div class="relative max-w-xl p-8 sm:p-12">
+        {eyebrow && (
+          <div class="eyebrow text-neutral-content/80">
+            <Fragment set:html={eyebrow} />
+          </div>
+        )}
+        {hasHotline ? (
+          <div class="mt-2">
+            <Fragment set:html={hotline} />
+          </div>
+        ) : (
+          <>
+            <h2 class="mt-2 text-3xl font-display sm:text-4xl">{title}</h2>
+            <p class="mt-3 text-lg text-neutral-content/85">{intro}</p>
+          </>
+        )}
+        {email && (
+          <div class="mt-2 text-lg text-neutral-content/85">
+            <Fragment set:html={email} />
+          </div>
+        )}
+        {actions && (
+          <div class="mt-6 flex flex-wrap gap-3">
+            <Fragment set:html={actions} />
+          </div>
+        )}
+        {bottom && (
+          <div class="mt-8">
+            <Fragment set:html={bottom} />
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+/** Leads to the products page. Renders nothing while there are no products. */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, hasPageContent } from "../../content/server";
+import Icon from "./icon.astro";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { class: className = "btn-secondary", label = text.hero.browse } =
+  Astro.props;
+const hasProducts = await hasPageContent("/products", locale);
+const href = getRelativeLocaleUrl(locale, "/products");
+---
+
+{hasProducts && (
+  <a href={href} class:list={["group btn font-bold", className]}>
+    <span>{label}</span>
+    <Icon
+      name="arrow"
+      size={16}
+      class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+    />
+  </a>
+)}

@@ -1,0 +1,30 @@
+---
+/**
+ * Footer variant: a grey band with the logo, tagline and hotline number in a
+ * wide first column, then the product categories, the company's pages and
+ * its contact details, and a closing row with the copyright, the privacy
+ * page and the social profiles. Each column goes when it has nothing to
+ * show. The default.
+ * Built from ColumnsFooterContainer and parts a site can recompose.
+ */
+import BrandColumn from "./brand-column.astro";
+import ColumnsFooterContainer from "./columns-footer-container.astro";
+import CompanyColumn from "./company-column.astro";
+import CopyrightLine from "./copyright-line.astro";
+import PagesColumn from "./pages-column.astro";
+import PrivacyLink from "./privacy-link.astro";
+import ProductsColumn from "./products-column.astro";
+import SocialLinks from "./social-links.astro";
+---
+
+<ColumnsFooterContainer>
+  <BrandColumn slot="brand" />
+  <ProductsColumn slot="columns" />
+  <PagesColumn slot="columns" />
+  <CompanyColumn slot="columns" />
+  <div slot="bottom" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <CopyrightLine />
+    <PrivacyLink />
+  </div>
+  <SocialLinks slot="bottom" />
+</ColumnsFooterContainer>

@@ -1,0 +1,50 @@
+---
+/**
+ * Every product of one category, as photo tiles under a heading, for the
+ * category's page, with ItemList structured data. Renders nothing when the
+ * category holds no product.
+ */
+import { getItemListJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
+
+import { getText, listProducts } from "../../content/server";
+import { SectionHeading } from "../ui";
+import ProductCard from "./product-card.astro";
+import { getProductCards } from "./product-views";
+
+interface Props {
+  /** The category's id, without locale. */
+  category: string;
+  title?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { category, title = text.products.category.products } = Astro.props;
+const products = getProductCards(
+  await listProducts({ category }, locale),
+  locale,
+);
+const hasProducts = products.length > 0;
+const absoluteBase = Astro.site ?? Astro.url;
+const itemList = getItemListJsonLd(
+  products.map((product) => ({
+    name: product.title,
+    url: new URL(product.href, absoluteBase).href,
+  })),
+);
+---
+
+{hasProducts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} />
+      <ul class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:grid-cols-4">
+        {products.map((product) => (
+          <li>
+            <ProductCard product={product} />
+          </li>
+        ))}
+      </ul>
+      <JsonLd data={itemList} />
+    </div>
+  </section>
+)}

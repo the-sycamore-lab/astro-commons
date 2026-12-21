@@ -1,0 +1,50 @@
+---
+/**
+ * The hotline label over the phone number in large type, linked to call it.
+ * Renders nothing without contact.phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+interface Props {
+  /** Sizes the number, replacing the default large type. */
+  class?: string;
+  /** Styles the label over the number, replacing the default bold line. */
+  labelClass?: string;
+}
+const {
+  class: className = "text-5xl sm:text-6xl",
+  labelClass = "block text-lg font-bold",
+} = Astro.props;
+const locale = Astro.currentLocale!;
+const {
+  data: {
+    contact: { phone, phoneHref },
+  },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+{phone && (
+  <p>
+    <span class={labelClass}>{text.hotline}</span>
+    <a
+      href={phoneHref}
+      class:list={[
+        "mt-1 inline-block font-extrabold tracking-tight hover:underline",
+        className,
+      ]}
+    >
+      {phone}
+    </a>
+  </p>
+)}

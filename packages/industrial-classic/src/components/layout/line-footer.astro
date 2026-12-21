@@ -1,0 +1,32 @@
+---
+/**
+ * Footer variant: one compact band with the logo and every page on a line,
+ * the hotline and email beside them (each when contact sets it), and the
+ * copyright and social profiles under a rule.
+ * Built from LineFooterContainer and parts a site can recompose.
+ */
+import { CallButton, Logo } from "../ui";
+import CopyrightLine from "./copyright-line.astro";
+import EmailLink from "./email-link.astro";
+import FooterNavLinks from "./footer-nav-links.astro";
+import LineFooterContainer from "./line-footer-container.astro";
+import PrivacyLink from "./privacy-link.astro";
+import SocialLinks from "./social-links.astro";
+---
+
+<LineFooterContainer>
+  <div
+    slot="start"
+    class="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8"
+  >
+    <Logo />
+    <FooterNavLinks />
+  </div>
+  <CallButton slot="end" class="btn-secondary btn-sm" />
+  <EmailLink slot="end" />
+  <div slot="bottom" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <CopyrightLine />
+    <PrivacyLink />
+  </div>
+  <SocialLinks slot="bottom" />
+</LineFooterContainer>

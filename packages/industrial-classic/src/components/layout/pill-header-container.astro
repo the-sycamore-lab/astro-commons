@@ -1,0 +1,29 @@
+---
+/**
+ * PillHeader's frame: a rounded, translucent bar that floats over the top of
+ * the page and stays there on scroll, with `start` on the left, `nav` from lg
+ * up and `end` on the right. Fill it with the parts PillHeader uses (Logo,
+ * NavLinks, CallButton, EnquireButton, HeaderControls, MobileNav) to build a
+ * header that leaves some of them out.
+ */
+const hasNav = Astro.slots.has("nav");
+const hasEnd = Astro.slots.has("end");
+---
+
+<header class="pointer-events-none sticky top-0 z-40 pt-3 sm:pt-4">
+  <div class="wrap">
+    <div class="pointer-events-auto relative flex items-center justify-between gap-3 rounded-[2.25rem] border hairline bg-base-100/85 px-4 py-2.5 shadow-sm backdrop-blur-md lg:gap-6 lg:px-6 lg:py-1.5">
+      <slot name="start" />
+      {hasNav && (
+        <div class="hidden flex-1 justify-end lg:flex">
+          <slot name="nav" />
+        </div>
+      )}
+      {hasEnd && (
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <slot name="end" />
+        </div>
+      )}
+    </div>
+  </div>
+</header>

@@ -1,0 +1,29 @@
+---
+/**
+ * CTA variant: a rounded band in the brand color asking for the job, with
+ * "Get a quote" and the hotline beside the headline and every other channel
+ * under a rule. For a page that should end on the quote rather than the
+ * phone. Each channel goes when contact leaves it out.
+ * Built from CtaBandSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { CallButton, ContactLinks, EnquireButton } from "../ui";
+import CtaBandSectionContainer from "./cta-band-section-container.astro";
+import type { CtaComponentProps } from "./cta-component-props";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const onBrand =
+  "border-secondary-content/40 bg-transparent font-medium text-secondary-content hover:bg-secondary-content/10";
+---
+
+<CtaBandSectionContainer {...Astro.props}>
+  <EnquireButton slot="actions" class="btn-lg btn-primary" />
+  <CallButton slot="actions" class:list={["btn-lg", onBrand]} />
+  <ContactLinks
+    slot="bottom"
+    title={text.contactLinks.title}
+    exclude={["call"]}
+    buttonClass={onBrand}
+  />
+</CtaBandSectionContainer>

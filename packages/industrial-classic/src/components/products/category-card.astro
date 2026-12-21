@@ -1,0 +1,59 @@
+---
+/**
+ * A product category's card: its photo filling the card under a dark
+ * gradient, its badge in a pill at the top right, then its number of
+ * products, its name with an arrow and its summary in white. A category
+ * without a photo keeps the gradient over a grey placeholder.
+ */
+import { Icon, Photo } from "../ui";
+import type { CategoryView } from "./product-views";
+
+interface Props {
+  category: CategoryView;
+  /** The name's heading level: h3 under a section's heading, h2 on its own. */
+  as?: "h2" | "h3";
+  class?: string;
+}
+const { category, as: Tag = "h3", class: className = "" } = Astro.props;
+const imageAlt = category.image?.alt ?? category.title;
+---
+
+<a
+  href={category.href}
+  class:list={[
+    "group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-box bg-neutral text-neutral-content shadow-lg md:min-h-80",
+    className,
+  ]}
+>
+  <div class="absolute inset-0 -z-10 transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none">
+    <Photo
+      src={category.image?.src}
+      alt={imageAlt}
+      brief={category.title}
+      class="size-full justify-start! [&>span]:hidden"
+    />
+  </div>
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-neutral/95 via-neutral/45 to-transparent"
+    aria-hidden="true"
+  ></div>
+  {category.badge && (
+    <p class="absolute top-4 right-4 rounded-full bg-secondary px-3 py-1 text-sm font-semibold text-secondary-content shadow-md">
+      {category.badge}
+    </p>
+  )}
+  <div class="p-5 md:p-6">
+    <p class="eyebrow text-neutral-content/75">{category.countLabel}</p>
+    <Tag class="mt-1 text-xl font-bold md:text-2xl">
+      {category.title}
+      <Icon
+        name="arrow"
+        size={20}
+        class="ml-1 inline transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+      />
+    </Tag>
+    <p class="mt-2 line-clamp-3 text-sm text-pretty text-neutral-content/85">
+      {category.summary}
+    </p>
+  </div>
+</a>

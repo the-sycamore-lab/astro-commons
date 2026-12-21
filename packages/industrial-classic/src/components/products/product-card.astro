@@ -1,0 +1,45 @@
+---
+/**
+ * A product's tile: its first photo (which grows a little on hover), its name
+ * and its model number beside it, linking to its page. A product without
+ * photos shows the labelled placeholder.
+ */
+import { getText } from "../../content/server";
+import { Photo } from "../ui";
+import type { ProductCardView } from "./product-views";
+
+interface Props {
+  product: ProductCardView;
+  /** The name's heading level: h3 under a section's heading, h2 on its own. */
+  as?: "h2" | "h3";
+}
+const { product, as: Tag = "h3" } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const imageAlt = product.image?.alt ?? product.title;
+const skuLabel = `${text.products.detail.sku} ${product.sku ?? ""}`;
+---
+
+<a
+  href={product.href}
+  class="group flex h-full flex-col overflow-hidden card-panel transition-shadow hover:shadow-lg"
+>
+  <div class="aspect-10/7 overflow-hidden bg-base-200">
+    <Photo
+      src={product.image?.src}
+      alt={imageAlt}
+      brief={product.title}
+      class="size-full transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+    />
+  </div>
+  <div class="flex grow items-center justify-between gap-2 p-4">
+    <Tag class="font-semibold group-hover:text-accent">{product.title}</Tag>
+    {product.sku && (
+      <span
+        class="shrink-0 rounded-md bg-accent/10 px-2 py-0.5 font-mono text-xs font-semibold text-accent"
+        aria-label={skuLabel}
+      >
+        {product.sku}
+      </span>
+    )}
+  </div>
+</a>

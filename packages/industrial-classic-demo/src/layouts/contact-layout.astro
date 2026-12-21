@@ -1,0 +1,24 @@
+---
+/** The /contact page: every way to reach the company, the map and a message form. */
+import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-classic/server";
+import {
+  ContactSection,
+  PageHeader,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-industrial-classic/server";
+
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  heading: string;
+  intro: string;
+  description: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader title={props.heading} intro={props.intro} centered />
+  <ContactSection />
+</Layout>

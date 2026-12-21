@@ -1,0 +1,26 @@
+---
+/** Leads to the contact page, which every site has. */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText } from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { class: className = "btn-primary", label = text.cta.hotline.action } =
+  Astro.props;
+const href = getRelativeLocaleUrl(locale, "/contact");
+---
+
+<a href={href} class:list={["group btn font-bold", className]}>
+  <span>{label}</span>
+  <Icon
+    name="arrow"
+    size={16}
+    class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+  />
+</a>

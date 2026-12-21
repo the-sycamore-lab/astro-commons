@@ -1,0 +1,56 @@
+---
+/**
+ * A partner's tile: a small white card with its logo painted in the ink color
+ * (in its own colors when `colorLogo` is set), or its name set as text when
+ * it has no logo. With a `url` the tile links to the partner's site.
+ */
+import type { CustomerData } from "@sycamore-lab/astro-business-schemas/content";
+
+import { getPublicUrl } from "../ui";
+
+interface Props {
+  customer: CustomerData;
+  class?: string;
+}
+const { customer, class: className = "" } = Astro.props;
+const Tag = customer.url ? "a" : "div";
+const linkAttributes = customer.url
+  ? { href: customer.url, rel: "noopener nofollow", target: "_blank" }
+  : {};
+const logoSrc = getPublicUrl(customer.logo);
+const logoClass = customer.colorLogo ? "" : "customer-logo";
+---
+
+<Tag
+  {...linkAttributes}
+  class:list={[
+    "flex min-h-20 items-center justify-center overflow-hidden rounded-xl bg-base-100 p-3 text-center shadow-xs ring-1 ring-base-content/10 transition-shadow",
+    customer.url && "hover:shadow-md",
+    className,
+  ]}
+>
+  {logoSrc ? (
+    <img
+      src={logoSrc}
+      alt={customer.name}
+      class:list={["h-12 w-auto max-w-full object-contain", logoClass]}
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <span class="leading-tight font-bold text-base-content/80">
+      {customer.name}
+    </span>
+  )}
+</Tag>
+
+<style>
+  /* Any logo file, painted in the ink so a wall of mixed logos reads as one. */
+  .customer-logo {
+    filter: grayscale(1) brightness(0);
+    opacity: 0.82;
+  }
+  :global([data-theme="dark"]) .customer-logo {
+    filter: grayscale(1) brightness(0) invert(0.9);
+  }
+</style>

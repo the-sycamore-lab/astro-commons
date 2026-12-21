@@ -1,0 +1,16 @@
+---
+/** company.tagline as a line of small capitals. Renders nothing without it. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+const {
+  data: { tagline },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+---
+
+{tagline && <p>{tagline}</p>}

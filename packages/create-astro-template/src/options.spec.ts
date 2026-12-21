@@ -87,6 +87,7 @@ describe("resolveOptions", () => {
       companyName: "Dana Reyes Plumbing",
       shortName: "Dana Reyes",
       ownerName: "Dana Reyes",
+      otherNames: [],
       defaultLocale: "en",
       locales: ["en", "es", "pa"],
     },

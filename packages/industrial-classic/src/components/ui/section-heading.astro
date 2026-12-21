@@ -1,0 +1,28 @@
+---
+/**
+ * A section's bold title with its intro under it. Anything in the `action`
+ * slot (a "see all" button) sits at the right of the title on wide screens,
+ * and under it on a phone.
+ */
+interface Props {
+  title: string;
+  intro?: string;
+  class?: string;
+  as?: "h1" | "h2";
+}
+const { title, intro, class: className = "", as: Tag = "h2" } = Astro.props;
+const hasAction = Astro.slots.has("action");
+---
+
+<div
+  class:list={[
+    "mb-8 flex flex-wrap items-end justify-between gap-4",
+    className,
+  ]}
+>
+  <div class="max-w-2xl">
+    <Tag class="text-2xl font-display md:text-3xl">{title}</Tag>
+    {intro && <p class="mt-2 text-pretty text-base-content/70">{intro}</p>}
+  </div>
+  {hasAction && <slot name="action" />}
+</div>

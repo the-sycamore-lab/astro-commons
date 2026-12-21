@@ -1,0 +1,49 @@
+---
+/**
+ * Every partner, for the partners page, as walls of logo cards grouped by
+ * `group` in the order the groups first appear. Partners with no group come
+ * last, under their own heading only when others have one. Renders nothing
+ * without partners.
+ */
+import { getText, listCustomers } from "../../content/server";
+import CustomerTile from "./customer-tile.astro";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const customers = (await listCustomers({}, locale)).map(
+  (customer) => customer.data,
+);
+const groupNames = [
+  ...new Set(customers.flatMap((customer) => customer.group ?? [])),
+];
+const ungrouped = customers.filter((customer) => !customer.group);
+const hasGroups = groupNames.length > 0;
+const groups = [
+  ...groupNames.map((name) => ({
+    title: name,
+    customers: customers.filter((customer) => customer.group === name),
+  })),
+  {
+    title: hasGroups ? text.customers.otherGroup : undefined,
+    customers: ungrouped,
+  },
+].filter((group) => group.customers.length > 0);
+const hasCustomers = customers.length > 0;
+---
+
+{hasCustomers && (
+  <section class="wrap space-y-10 py-6">
+    {groups.map((group) => (
+      <div>
+        {group.title && <h2 class="mb-4 text-xl font-bold">{group.title}</h2>}
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          {group.customers.map((customer) => (
+            <li>
+              <CustomerTile customer={customer} class="h-full" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+)}

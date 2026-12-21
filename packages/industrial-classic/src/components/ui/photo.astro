@@ -1,0 +1,58 @@
+---
+/**
+ * A photo. Pass `src` once the client supplies the image; until then a
+ * placeholder framed by printer's crop marks says which shot belongs here.
+ */
+import { getText } from "../../content/server";
+import Icon from "./icon.astro";
+import { getPublicUrl } from "./public-url";
+
+interface Props {
+  src?: string;
+  alt: string;
+  class?: string;
+  /** Describes the shot for the placeholder, e.g. "Label printing press" */
+  brief?: string;
+  /** For the one photo at the top of a page: loads at once, ahead of the others. */
+  priority?: boolean;
+}
+const {
+  src,
+  alt,
+  class: className = "",
+  brief,
+  priority = false,
+} = Astro.props;
+const text = await getText(Astro.currentLocale);
+const imageSrc = getPublicUrl(src);
+const shot = brief ?? alt;
+const loading = priority ? "eager" : "lazy";
+const decoding = priority ? "sync" : "async";
+const fetchPriority = priority ? "high" : undefined;
+---
+
+{imageSrc ? (
+  <img
+    src={imageSrc}
+    alt={alt}
+    class:list={["object-cover", className]}
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchPriority}
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={[
+      "flex flex-col justify-end gap-3 overflow-hidden bg-base-300 p-5 text-left text-base-content/75",
+      className,
+    ]}
+  >
+    <Icon name="image" size={28} class="opacity-60" />
+    <span class="flex flex-col gap-0.5" aria-hidden="true">
+      <span class="eyebrow">{text.photoPlaceholder}</span>
+      <span class="max-w-sm text-sm leading-snug">{shot}</span>
+    </span>
+  </div>
+)}

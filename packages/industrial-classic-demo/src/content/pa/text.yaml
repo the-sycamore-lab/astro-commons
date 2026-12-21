@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../.astro/collections/text.schema.json
+#
+# Copy this company words differently, and any change to the interface wording
+# (labels, buttons, headings). Every key has a default and can be left out.
+# The wording is used as written. Field docs: src/content/text-schema.ts in
+# @sycamore-lab/astro-industrial-classic.
+
+hero:
+  title: "ਲੇਬਲ, ਸਟਿੱਕਰ ਅਤੇ ਕਾਗ਼ਜ਼ ਦੀ ਛਪਾਈ,"
+  highlight: ਹਾਂਗ ਕਾਂਗ ਵਿੱਚ ਬਣੀ
+  intro: Kwai Fung Label Printing ਕੋਲ ਲੇਬਲ ਛਪਾਈ ਦਾ 20 ਸਾਲ ਤੋਂ ਵੱਧ ਦਾ ਤਜਰਬਾ ਹੈ ਅਤੇ Kwai Chung ਵਿੱਚ ਆਪਣੀ ਫ਼ੈਕਟਰੀ ਹੈ। ਅਸੀਂ ਸਟਿੱਕਰ, ਕਾਗ਼ਜ਼ ਦੇ ਉਤਪਾਦ ਅਤੇ ਪਲਾਸਟਿਕ, ਵੱਡੇ ਆਕਾਰ ਦੀ ਇੰਕ-ਜੈੱਟ ਛਪਾਈ ਅਤੇ ਚਿਪਕਣ ਵਾਲੇ ਹੈਂਗ ਟੈਬ ਛਾਪਦੇ ਹਾਂ।

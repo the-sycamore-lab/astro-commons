@@ -1,0 +1,86 @@
+---
+/**
+ * FAQ as an accordion, the title and intro in a narrow column beside it,
+ * with FAQPage structured data. Renders nothing without questions.
+ */
+import { getFaqPageJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, hasPageContent, listFaqs } from "../../content/server";
+import { Icon } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  homeOnly?: boolean;
+  /** Leave the heading out, e.g. under a page header that already says it. */
+  hideHeading?: boolean;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.faq.title,
+  intro = text.faq.intro,
+  homeOnly = false,
+  hideHeading = false,
+} = Astro.props;
+const faqs = await listFaqs({ homeOnly }, locale);
+const faqHref = getRelativeLocaleUrl(locale, "/faq");
+const showAll = homeOnly && (await hasPageContent("/faq", locale));
+const hasFaqs = faqs.length > 0;
+const listClass = hideHeading ? "md:col-span-5" : "md:col-span-3";
+const faqPage = getFaqPageJsonLd(
+  faqs.map((faq) => ({
+    question: faq.data.question,
+    answer: faq.data.answer,
+  })),
+);
+---
+
+{hasFaqs && (
+  <section class="section">
+    <div class="wrap grid gap-10 md:grid-cols-5">
+      {!hideHeading && (
+        <div class="md:col-span-2">
+          <div class="max-w-xs">
+            <h2 class="text-2xl font-display md:text-4xl">{title}</h2>
+            {intro && (
+              <p class="mt-2 hidden text-base-content/70 md:block">{intro}</p>
+            )}
+            {showAll && (
+              <a
+                href={faqHref}
+                class="group mt-6 inline-flex items-center gap-2 font-semibold text-accent hover:underline"
+              >
+                {text.faq.all}
+                <Icon
+                  name="arrow"
+                  size={16}
+                  class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                />
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+      <div class:list={["divide-y divide-base-content/15", listClass]}>
+        {faqs.map((faq, index) => (
+          <details class="group py-5 first:pt-0" open={index === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-balance hover:text-base-content/70 md:text-lg [&::-webkit-details-marker]:hidden">
+              {faq.data.question}
+              <Icon
+                name="chevron"
+                size={20}
+                class="shrink-0 rotate-90 text-base-content/60 transition-transform group-open:-rotate-90 motion-reduce:transition-none"
+              />
+            </summary>
+            <p class="mt-3 text-pretty text-base-content/75">
+              {faq.data.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <JsonLd data={faqPage} />
+  </section>
+)}

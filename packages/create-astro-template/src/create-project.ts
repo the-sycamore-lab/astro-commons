@@ -99,6 +99,9 @@ async function replaceDemoValues(
   if (demo.shortName !== undefined && demo.shortName !== demo.ownerName) {
     replacements.set(demo.shortName, options.name);
   }
+  for (const otherName of demo.otherNames) {
+    if (otherName !== demo.ownerName) replacements.set(otherName, options.name);
+  }
   const files = await listTextFiles(target);
   await Promise.all(
     files.map((file) =>

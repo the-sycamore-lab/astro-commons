@@ -1,0 +1,40 @@
+---
+/**
+ * The company's key facts (company.yaml `stats`, a count resolved from its
+ * collection): one white card split into cells, each figure large in the
+ * brand color over its label. Renders nothing without figures.
+ */
+import { getText, listStats } from "../../content/server";
+
+interface Props {
+  title?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.stats.title } = Astro.props;
+const stats = await listStats(locale);
+const hasStats = stats.length > 0;
+const columnsClass =
+  stats.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4";
+---
+
+{hasStats && (
+  <section class="wrap">
+    <h2 class="sr-only">{title}</h2>
+    <dl
+      class:list={[
+        "grid grid-cols-2 gap-px overflow-hidden rounded-box bg-base-content/15 shadow-sm",
+        columnsClass,
+      ]}
+    >
+      {stats.map((stat) => (
+        <div class="flex flex-col-reverse bg-base-100 p-5 sm:p-6">
+          <dt class="mt-1 text-sm text-base-content/70">{stat.label}</dt>
+          <dd class="text-2xl font-extrabold tracking-tight text-accent sm:text-3xl">
+            {stat.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}

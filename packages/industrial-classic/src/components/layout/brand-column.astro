@@ -1,0 +1,42 @@
+---
+/**
+ * The footer's first column: the logo, the tagline when set, and the hotline
+ * number large in the brand color when contact sets a phone.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Logo } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { tagline, contact },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+---
+
+<div class="sm:col-span-2 lg:col-span-1">
+  <Logo />
+  {tagline && (
+    <p class="mt-4 text-sm font-medium text-base-content/70">{tagline}</p>
+  )}
+  {contact.phone && (
+    <>
+      <p class="mt-6 text-sm text-base-content/70">{text.hotline}</p>
+      <a
+        href={contact.phoneHref}
+        class="mt-1 inline-block text-3xl font-extrabold tracking-tight text-accent hover:underline"
+      >
+        {contact.phone}
+      </a>
+    </>
+  )}
+</div>

@@ -1,0 +1,32 @@
+import { collectionIds } from "@sycamore-lab/astro-industrial-classic/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-industrial-classic/server";
+import { singletonEntryIds } from "@sycamore-lab/astro-industrial-classic/server";
+
+import PrivacyLayout from "../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hant",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const emailHref =
+  company.contact.email && `mailto:${company.contact.email}`;
+
+<PrivacyLayout title="私隱政策">
+
+{company.legalName}只會將您透過查詢表格或電郵提供的資料（姓名、公司、電郵、電話及印刷要求）用於報價、處理訂單及回覆您。我們不會出售或與他人分享您的資料。
+
+本網站不使用廣告或追蹤 Cookie。
+
+{emailHref && (
+
+  <p>
+    如欲查閱我們持有的個人資料或要求刪除，請電郵至{" "}
+    <a href={emailHref}>{company.contact.email}</a>。
+  </p>
+)}
+
+網站正式上線前，請以客戶本身的私隱政策取代本頁。
+
+</PrivacyLayout>
