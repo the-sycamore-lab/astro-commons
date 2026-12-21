@@ -1,0 +1,55 @@
+---
+/**
+ * EnquirySection's frame: `form` over two thirds of the page, and beside it
+ * a panel tinted in the brand color that stays in view on scroll, with its
+ * title and intro over `aside`. When `form` is left empty or has nowhere to
+ * send (no Web3Forms key and no quote email), it goes and the panel takes
+ * the full width; with neither, nothing is left. Fill it with the parts
+ * EnquirySection uses (EnquiryForm, HotlineNote, QuoteEmailLink,
+ * ContactLinks) to build a request page that leaves some of them out.
+ */
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
+
+import { getQuoteEmail, getText } from "../../content/server";
+
+interface Props {
+  /** The panel's title. */
+  title?: string;
+  /** The panel's intro. */
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.enquiry.asideTitle, intro = text.enquiry.asideBody } =
+  Astro.props;
+const hasForm =
+  Astro.slots.has("form") &&
+  Boolean(getFormAction(await getQuoteEmail(locale)));
+const aside = Astro.slots.has("aside")
+  ? (await Astro.slots.render("aside")).trim()
+  : "";
+const hasAside = aside !== "";
+const layoutClass = hasForm && hasAside ? "grid gap-8 lg:grid-cols-3" : "";
+const formClass = hasAside ? "lg:col-span-2" : "";
+---
+
+{(hasForm || hasAside) && (
+  <section class="wrap pt-6 pb-10 lg:pb-14">
+    <div class={layoutClass}>
+      {hasForm && (
+        <div class={formClass}>
+          <slot name="form" />
+        </div>
+      )}
+      {hasAside && (
+        <aside class="h-fit space-y-5 brand-tint p-6 lg:sticky lg:top-28">
+          <div>
+            <h2 class="text-lg font-bold">{title}</h2>
+            <p class="mt-2 text-sm text-base-content/80">{intro}</p>
+          </div>
+          <Fragment set:html={aside} />
+        </aside>
+      )}
+    </div>
+  </section>
+)}

@@ -1,0 +1,58 @@
+---
+/**
+ * The company's address under its label, with a link to its place on Google
+ * Maps when contact.geo is set. Renders nothing without an address.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getCompanyAddressLines,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+import ContactBlock from "./contact-block.astro";
+
+const locale = Astro.currentLocale!;
+const {
+  data: {
+    contact: { geo },
+  },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const addressLines = await getCompanyAddressLines(locale);
+const hasAddress = addressLines.length > 0;
+const mapHref =
+  geo &&
+  `https://www.google.com/maps/search/?api=1&query=${geo.latitude},${geo.longitude}`;
+---
+
+{hasAddress && (
+  <ContactBlock icon="pin" label={text.contact.addressTitle}>
+    <address class="not-italic">
+      {addressLines.map((line) => (
+        <span class="block">{line}</span>
+      ))}
+    </address>
+    {mapHref && (
+      <a
+        href={mapHref}
+        target="_blank"
+        rel="noopener"
+        class="group mt-2 inline-flex items-center gap-2 font-medium text-base-content hover:text-accent"
+      >
+        {text.contact.openMap}
+        <Icon
+          name="arrow"
+          size={16}
+          class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+        />
+      </a>
+    )}
+  </ContactBlock>
+)}

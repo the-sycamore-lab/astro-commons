@@ -40,7 +40,7 @@ export async function keepLocales(
  * Empties what a demo makes up about its company and a client has to earn or write: reviews, the team,
  * specials, past works and the about page's story, and the industrial demos' customers, distributors, plants,
  * capabilities and company facts: figures, certificates, equipment, testing,
- * history, sales contacts and downloads. What every site needs stays as an
+ * history, sales contacts, downloads, photos and commitments. What every site needs stays as an
  * example to write over: contact details, services and wording, and the
  * ratings, which the demos' reviews pages read.
  */
@@ -82,9 +82,11 @@ const madeUpLists: ReadonlySet<string> = new Set([
 /** The lists in company.yaml, at the content's root or per language, that the industrial demos make up. */
 const madeUpCompanyKeys: readonly string[] = [
   "certificates",
+  "commitment",
   "downloads",
   "equipment",
   "inspection",
+  "photos",
   "salesContacts",
   "stats",
   "timeline",

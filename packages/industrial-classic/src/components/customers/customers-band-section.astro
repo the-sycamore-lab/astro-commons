@@ -1,0 +1,64 @@
+---
+/**
+ * Customers variant: a white band across the page with a short centered
+ * heading over one row of the partners' logos, faded until hovered, and a
+ * link to every partner under them. For the top of a page, right after the
+ * hero. Renders nothing without partners.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listCustomers } from "../../content/server";
+import { getPublicUrl, Icon } from "../ui";
+import type { CustomersComponentProps } from "./customers-component-props";
+
+type Props = CustomersComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.customers.title,
+  seeAll = false,
+  limit = 8,
+  ...query
+} = Astro.props;
+const customers = (await listCustomers(query, locale))
+  .slice(0, limit)
+  .map(({ data }) => ({ ...data, logoSrc: getPublicUrl(data.logo) }));
+const hasCustomers = customers.length > 0;
+const customersHref = getRelativeLocaleUrl(locale, "/customers");
+---
+
+{hasCustomers && (
+  <section class="my-6 bg-base-100 py-10">
+    <div class="wrap text-center">
+      <h2 class="eyebrow text-base-content/65">{title}</h2>
+      <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+        {customers.map((customer) => (
+          <li class="opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0">
+            {customer.logoSrc ? (
+              <img
+                src={customer.logoSrc}
+                alt={customer.name}
+                class="h-10 w-auto max-w-36 object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <span class="font-bold">{customer.name}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-6">
+          <a
+            href={customersHref}
+            class="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline"
+          >
+            {text.customers.seeAll}
+            <Icon name="arrow" size={16} />
+          </a>
+        </p>
+      )}
+    </div>
+  </section>
+)}

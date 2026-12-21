@@ -1,0 +1,66 @@
+/**
+ * The standard pages that exist only to list one collection, and the enquiry
+ * page, which needs somewhere to send an enquiry. With nothing to show for a
+ * locale, the navigation, footers and buttons leave the page's link out, and
+ * the integration's middleware leaves the page out of the build (a 404 on the
+ * dev server).
+ */
+import { listContactLinks } from "@sycamore-lab/astro-business-schemas/server";
+import {
+  defaultLocale,
+  getLocalizedCollection,
+  getLocalizedEntry,
+  locales,
+} from "@sycamore-lab/astro-i18n/server";
+import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
+
+import { collectionIds } from "./collection-ids";
+import { singletonEntryIds } from "./singleton-entry-ids";
+
+/**
+ * Whether the page at `path` ("/faq", without base or locale) has something to
+ * show in this locale. Always true for a page that isn't in the list above.
+ * The enquiry page has content when its form has somewhere to send (a
+ * Web3Forms key, enquiry.email or contact.email) or the company sets any other channel.
+ */
+export async function hasPageContent(
+  path: string,
+  locale: string = defaultLocale,
+): Promise<boolean> {
+  if (path === "/enquiry") return hasEnquiryChannel(locale);
+  const collection = pageCollections[path];
+  if (!collection) return true;
+  return (await getLocalizedCollection(locale, collection)).length > 0;
+}
+
+/** A route pattern (`Astro.routePattern`) without its locale: "/es/faq" → "/faq". */
+export function removeLocaleFromRoutePattern(routePattern: string): string {
+  const [first, ...rest] = routePattern.split("/").filter(Boolean);
+  const segments = locales.includes(first) ? rest : [first, ...rest];
+  return `/${segments.join("/")}`;
+}
+
+async function hasEnquiryChannel(locale: string): Promise<boolean> {
+  const {
+    data: { contact, enquiry },
+  } = await getLocalizedEntry(
+    locale,
+    collectionIds.company,
+    singletonEntryIds.company,
+  );
+  return (
+    Boolean(getFormAction(enquiry.email ?? contact.email)) ||
+    listContactLinks(contact).length > 0
+  );
+}
+
+const pageCollections: Record<string, PageCollectionId | undefined> = {
+  "/products": collectionIds.products,
+  "/customers": collectionIds.customers,
+  "/faq": collectionIds.faqs,
+};
+
+type PageCollectionId =
+  | typeof collectionIds.products
+  | typeof collectionIds.customers
+  | typeof collectionIds.faqs;

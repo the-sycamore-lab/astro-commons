@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-classic.
+- id: quote
+  order: 1
+  question: ਮੈਨੂੰ ਕੋਟੇਸ਼ਨ ਕਿਵੇਂ ਮਿਲੇਗੀ?
+  answer: ਸਾਨੂੰ ਉਤਪਾਦ ਦਾ ਆਕਾਰ, ਮਾਤਰਾ, ਛਪਾਈ ਦੇ ਰੰਗ ਅਤੇ ਲੋੜੀਂਦੀ ਫ਼ਿਨਿਸ਼ਿੰਗ ਦੱਸੋ। ਸਾਡੀ ਹੌਟਲਾਈਨ ’ਤੇ ਕਾਲ ਕਰੋ, quote@example-kwaifung.com ’ਤੇ ਈਮੇਲ ਕਰੋ, ਜਾਂ ਕੋਟੇਸ਼ਨ ਫ਼ਾਰਮ ਭਰੋ।
+  home: true
+- id: lead-time
+  order: 2
+  question: ਉਤਪਾਦਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ?
+  answer: ਆਰਟਵਰਕ ਪੱਕੀ ਹੋਣ ਤੋਂ ਬਾਅਦ ਸਟਿੱਕਰ ਆਮ ਤੌਰ ’ਤੇ 5–7 ਕੰਮ ਵਾਲੇ ਦਿਨਾਂ ਵਿੱਚ ਤਿਆਰ ਹੋ ਜਾਂਦੇ ਹਨ, ਕੰਮ ’ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ।
+  home: true
+- id: minimum
+  order: 3
+  question: ਕੀ ਕੋਈ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਮਾਤਰਾ ਹੈ?
+  answer: ਜ਼ਿਆਦਾਤਰ ਸਟਿੱਕਰ, ਕਿਤਾਬਚੇ, ਗਿਫ਼ਟ ਬਾਕਸ ਅਤੇ ਕਾਰਡ 500 ਜਾਂ 1,000 ਪੀਸ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ; ਪਰਚੇ 100 ਪੀਸ ਤੋਂ ਅਤੇ ਬੈਨਰ ਇੱਕ ਤੋਂ। ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਹਰ ਉਤਪਾਦ ਦੇ ਪੰਨੇ ’ਤੇ ਦਿੱਤਾ ਗਿਆ ਹੈ।
+  home: true
+- id: proof
+  order: 4
+  question: ਕੀ ਮੈਂ ਛਪਾਈ ਤੋਂ ਪਹਿਲਾਂ ਪਰੂਫ਼ ਵੇਖ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ?
+  answer: ਹਾਂ। ਅਸੀਂ ਵਾਧੂ ਖ਼ਰਚੇ ’ਤੇ ਡਿਜੀਟਲ ਪਰੂਫ਼ ਅਤੇ ਪ੍ਰੈੱਸ ਪਰੂਫ਼ ਦਿੰਦੇ ਹਾਂ; ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ ਛਪਾਈ ਨਹੀਂ ਹੁੰਦੀ।
+  home: true
+- id: samples
+  order: 5
+  question: ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਨਮੂਨੇ ਹਨ?
+  answer: ਸਾਡੇ ਕੋਲ ਛਪੇ ਹੋਏ ਸਟਿੱਕਰਾਂ ਦੇ ਨਮੂਨਿਆਂ ਦਾ ਵੱਡਾ ਭੰਡਾਰ ਹੈ, ਜੋ ਮੰਗਣ ’ਤੇ ਮਿਲਦੇ ਹਨ।
+- id: overseas
+  order: 6
+  question: ਕੀ ਤੁਸੀਂ ਵਿਦੇਸ਼ੀ ਆਰਡਰ ਲੈਂਦੇ ਹੋ?
+  answer: ਹਾਂ, ਵਿਦੇਸ਼ੀ ਆਰਡਰਾਂ ਦਾ ਹਮੇਸ਼ਾ ਸਵਾਗਤ ਹੈ। ਅਸੀਂ DHL ਜਾਂ UPS ਰਾਹੀਂ ਭੇਜਦੇ ਹਾਂ।

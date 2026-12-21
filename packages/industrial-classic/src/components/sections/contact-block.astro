@@ -1,0 +1,24 @@
+---
+/**
+ * One line of the contact page's details: an icon in the brand color beside
+ * a bold label over the value in the slot. Used by AddressBlock, PhoneBlock,
+ * FaxBlock, EmailBlock, QuoteEmailBlock and HoursBlock.
+ */
+import { Icon } from "../ui";
+
+interface Props {
+  icon: string;
+  label: string;
+}
+const { icon, label } = Astro.props;
+---
+
+<div class="flex gap-x-6 py-6">
+  <Icon name={icon} size={24} class="mt-1 shrink-0 text-accent" />
+  <div class="min-w-0 grow">
+    <h3 class="font-bold">{label}</h3>
+    <div class="mt-1 text-sm text-base-content/75">
+      <slot />
+    </div>
+  </div>
+</div>

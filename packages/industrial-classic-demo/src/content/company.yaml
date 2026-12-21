@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company in every language: phone numbers, addresses,
+# links, figures. Each language's own company.yaml is laid over this file key
+# by key, so a key written in both takes the language's value.
+
+# The names in Latin letters; the Chinese locales' own company.yaml sets theirs.
+name: Kwai Fung Label Printing
+legalName: Kwai Fung Label Printing Company Limited
+founded: 2002
+logo:
+  text: Kwai Fung Label Printing
+  # An SVG in public/. Painted in the theme's ink, so one file works in light and dark mode.
+  svg: /logo.svg
+  ratio: 1
+
+# The picture shown when a page is shared, and with the business in search results (1200×630).
+# image: /images/share.jpg
+
+contact:
+  phone: +852 2123 4567
+  phoneHref: tel:+85221234567
+  fax: +852 2123 4568
+  email: info@example-kwaifung.com
+  # Each channel set here gets its own button; delete one to drop it.
+  whatsapp: "85291234567"
+  messenger: example.kwaifung
+  messaging:
+    - label: WeChat
+      url: https://example-kwaifung.com/wechat
+  # Decimal degrees, for search engines and the "Open in Google Maps" link.
+  geo:
+    latitude: 22.3633
+    longitude: 114.1345
+  mapEmbed: https://www.openstreetmap.org/export/embed.html?bbox=114.1295%2C22.3603%2C114.1395%2C22.3663&layer=mapnik&marker=22.3633%2C114.1345
+
+enquiry:
+  # Quote requests go here, and the quote panels show it.
+  email: quote@example-kwaifung.com
+
+social:
+  - label: Facebook
+    url: https://www.facebook.com/example.kwaifung
+  - label: Instagram
+    url: https://www.instagram.com/example.kwaifung

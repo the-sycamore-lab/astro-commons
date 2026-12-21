@@ -1,0 +1,75 @@
+/*
+ * Marine: a harbor-side trading company. A cool slate page with white cards,
+ * a deep marine blue for figures, links and the brand button, and a signal
+ * amber for every call to action, lettered in near-black. Dark mode sets both
+ * on a navy night.
+ * Import after the library's styles (@sycamore-lab/astro-industrial-classic/styles). The color-mode script switches
+ * <html data-theme> between "light" and "dark".
+ */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: oklch(1 0 0);
+  --color-base-200: oklch(0.929 0.013 255.508);
+  --color-base-300: oklch(0.869 0.022 252.894);
+  --color-base-content: oklch(0.279 0.041 260.031);
+  --color-primary: oklch(0.83 0.17 80);
+  --color-primary-content: oklch(0.208 0.042 265.755);
+  --color-secondary: oklch(0.488 0.217 264);
+  --color-secondary-content: oklch(1 0 0);
+  --color-accent: oklch(0.488 0.217 264);
+  --color-accent-content: oklch(1 0 0);
+  --color-neutral: oklch(0.208 0.042 265.755);
+  --color-neutral-content: oklch(0.984 0.003 247.858);
+  --color-info: oklch(0.488 0.217 264);
+  --color-info-content: oklch(1 0 0);
+  --color-success: oklch(0.527 0.154 150.069);
+  --color-success-content: oklch(1 0 0);
+  --color-warning: oklch(0.553 0.195 38.402);
+  --color-warning-content: oklch(1 0 0);
+  --color-error: oklch(0.505 0.213 27.518);
+  --color-error-content: oklch(1 0 0);
+  --radius-selector: 2rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: oklch(0.208 0.042 265.755);
+  --color-base-200: oklch(0.279 0.041 260.031);
+  --color-base-300: oklch(0.208 0.042 265.755);
+  --color-base-content: oklch(0.929 0.013 255.508);
+  --color-primary: oklch(0.83 0.17 80);
+  --color-primary-content: oklch(0.208 0.042 265.755);
+  --color-secondary: oklch(0.488 0.217 264);
+  --color-secondary-content: oklch(1 0 0);
+  --color-accent: oklch(0.707 0.165 254);
+  --color-accent-content: oklch(0.208 0.042 265.755);
+  --color-neutral: oklch(0.129 0.042 264.695);
+  --color-neutral-content: oklch(0.984 0.003 247.858);
+  --color-info: oklch(0.707 0.165 254);
+  --color-info-content: oklch(0.208 0.042 265.755);
+  --color-success: oklch(0.792 0.209 151.711);
+  --color-success-content: oklch(0.208 0.042 265.755);
+  --color-warning: oklch(0.75 0.18 55);
+  --color-warning-content: oklch(0.208 0.042 265.755);
+  --color-error: oklch(0.704 0.191 22.216);
+  --color-error-content: oklch(0.208 0.042 265.755);
+  --radius-selector: 2rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

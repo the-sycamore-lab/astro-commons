@@ -1,0 +1,50 @@
+---
+/**
+ * HeroSplitSection's frame: the headline (its highlight in the brand color),
+ * intro and `actions` on the left, `media` on the right from md up. Without
+ * `media` (or when it renders nothing) the text takes the full width. Fill
+ * it with the parts HeroSplitSection uses (BrowseButton, EnquireButton,
+ * HeroImage) to build a hero that leaves some of them out.
+ */
+import { getText } from "../../content/server";
+import type { HeroComponentProps } from "./hero-component-props";
+
+type Props = HeroComponentProps;
+const text = await getText(Astro.currentLocale);
+const {
+  title = text.hero.title,
+  highlight = text.hero.highlight,
+  intro = text.hero.intro,
+} = Astro.props;
+// A space before the highlight, unless the title ends in Chinese or Japanese.
+const gap = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]$/u.test(title)
+  ? ""
+  : " ";
+const hasActions = Astro.slots.has("actions");
+const media = Astro.slots.has("media")
+  ? (await Astro.slots.render("media")).trim()
+  : "";
+const hasMedia = media !== "";
+const layoutClass = hasMedia ? "md:grid-cols-2 md:items-center" : "";
+---
+
+<section>
+  <div class:list={["wrap grid gap-8 py-10 sm:py-14 md:gap-10", layoutClass]}>
+    <div>
+      <h1 class="text-3xl font-display sm:text-4xl lg:text-6xl">
+        {title}
+        {gap}
+        {highlight && <span class="text-accent">{highlight}</span>}
+      </h1>
+      <p class="mt-4 text-lg text-pretty text-base-content/75 lg:w-4/5">
+        {intro}
+      </p>
+      {hasActions && (
+        <div class="mt-7 grid gap-3 sm:inline-flex sm:flex-wrap">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+    {hasMedia && <Fragment set:html={media} />}
+  </div>
+</section>

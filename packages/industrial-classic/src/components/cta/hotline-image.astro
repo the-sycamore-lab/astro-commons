@@ -1,0 +1,24 @@
+---
+/**
+ * company.hotlineImage, to fill the hotline banner behind its text. Renders
+ * nothing without hotlineImage, or while it has no `src`: a placeholder
+ * would only darken the banner.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { Photo } from "../ui";
+
+const {
+  data: { hotlineImage },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const hasImage = Boolean(hotlineImage?.src);
+---
+
+{hasImage && hotlineImage && (
+  <Photo src={hotlineImage.src} alt="" class="size-full" />
+)}

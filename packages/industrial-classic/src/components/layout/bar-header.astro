@@ -1,0 +1,23 @@
+---
+/**
+ * Header variant: a dark strip with the hotline, the hours and the language
+ * and color-mode switches, over a white bar across the page with the logo,
+ * the links and the quote button. For a company whose phone rings all day.
+ * Built from BarHeaderContainer and parts a site can recompose.
+ */
+import { EnquireButton, Logo } from "../ui";
+import BarHeaderContainer from "./bar-header-container.astro";
+import HeaderControls from "./header-controls.astro";
+import HotlineBar from "./hotline-bar.astro";
+import MobileNav from "./mobile-nav.astro";
+import NavLinks from "./nav-links.astro";
+---
+
+<BarHeaderContainer>
+  <HotlineBar slot="top" />
+  <HeaderControls slot="controls" />
+  <Logo slot="start" />
+  <NavLinks slot="nav" />
+  <EnquireButton slot="end" class="hidden btn-primary btn-sm sm:inline-flex" />
+  <MobileNav slot="end" />
+</BarHeaderContainer>

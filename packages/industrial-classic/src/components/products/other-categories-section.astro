@@ -1,0 +1,39 @@
+---
+/**
+ * The other product categories as a row of pill links, for the bottom of a
+ * category's page. Renders nothing when there is no other category.
+ */
+import { getText } from "../../content/server";
+import { getCategoryViews } from "./product-views";
+
+interface Props {
+  /** The current category's id, without locale. */
+  current: string;
+  title?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { current, title = text.products.category.others } = Astro.props;
+const others = (await getCategoryViews(locale)).filter(
+  (category) => category.id !== current,
+);
+const hasOthers = others.length > 0;
+---
+
+{hasOthers && (
+  <nav class="wrap py-6" aria-label={title}>
+    <h2 class="text-lg font-bold">{title}</h2>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      {others.map((category) => (
+        <li>
+          <a
+            href={category.href}
+            class="inline-block rounded-full border hairline bg-base-100 px-4 py-2 text-sm font-medium text-base-content/80 transition-colors hover:border-accent hover:text-accent"
+          >
+            {category.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

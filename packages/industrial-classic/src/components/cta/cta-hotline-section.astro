@@ -1,0 +1,39 @@
+---
+/**
+ * CTA variant: a dark rounded banner over company.hotlineImage, with the
+ * tagline, the customer service hotline in large type, the address quote
+ * requests go to, the button to the contact page and every other channel
+ * under them. The default. Each line goes when its data is unset; without a
+ * phone the banner asks for a quote instead.
+ * Built from CtaHotlineSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { HotlineNote } from "../layout";
+import { ContactLinks, EnquireButton } from "../ui";
+import ContactButton from "./contact-button.astro";
+import type { CtaComponentProps } from "./cta-component-props";
+import CtaHotlineSectionContainer from "./cta-hotline-section-container.astro";
+import HotlineImage from "./hotline-image.astro";
+import QuoteEmailLink from "./quote-email-link.astro";
+import TaglineEyebrow from "./tagline-eyebrow.astro";
+
+type Props = CtaComponentProps;
+const text = await getText(Astro.currentLocale);
+const onDark =
+  "border-neutral-content/30 bg-transparent font-medium text-neutral-content hover:bg-neutral-content/10";
+---
+
+<CtaHotlineSectionContainer {...Astro.props}>
+  <HotlineImage slot="media" />
+  <TaglineEyebrow slot="eyebrow" />
+  <HotlineNote slot="hotline" class="text-5xl sm:text-6xl" />
+  <QuoteEmailLink slot="email" />
+  <ContactButton slot="actions" />
+  <EnquireButton slot="actions" class={onDark} />
+  <ContactLinks
+    slot="bottom"
+    title={text.contactLinks.title}
+    exclude={["call", "email"]}
+    buttonClass={onDark}
+  />
+</CtaHotlineSectionContainer>

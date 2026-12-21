@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-classic.
+- id: quote
+  order: 1
+  question: 如何获取报价？
+  answer: 请告诉我们产品尺寸、数量、印刷颜色及所需的后加工。您可以致电客户服务热线、发送电子邮件至 quote@example-kwaifung.com，或填写报价表单。
+  home: true
+- id: lead-time
+  order: 2
+  question: 生产需要多长时间？
+  answer: 贴纸一般在确认稿件后 5–7 个工作日内完成，视具体订单而定。
+  home: true
+- id: minimum
+  order: 3
+  question: 有起订量吗？
+  answer: 大部分贴纸、画册、礼盒及卡片的起订量为 500 或 1,000 张；宣传单 100 张起订，横幅 1 张起订。各产品页均列明起订量。
+  home: true
+- id: proof
+  order: 4
+  question: 印刷前可以先看打样吗？
+  answer: 可以。我们提供数码打样及上机打样，需另行收费；不设免费试印。
+  home: true
+- id: samples
+  order: 5
+  question: 有样品可以参考吗？
+  answer: 我们备有大量贴纸印刷样板，欢迎索取。
+- id: overseas
+  order: 6
+  question: 接受海外订单吗？
+  answer: 接受，欢迎海外订单。我们通过 DHL 或 UPS 发货。

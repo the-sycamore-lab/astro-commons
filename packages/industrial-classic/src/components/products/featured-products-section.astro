@@ -1,0 +1,56 @@
+---
+/**
+ * The hot items: the products marked `featured`, as photo tiles, with a
+ * button to every product under them. Its anchor is #hot-items, which the
+ * header's products menu and the footer link to on /products. Renders nothing
+ * without a featured product.
+ */
+import { getText, listProducts } from "../../content/server";
+import { BrowseButton, SectionHeading } from "../ui";
+import ProductCard from "./product-card.astro";
+import { getProductCards } from "./product-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+  /** Links to every product; false on the products page itself. */
+  seeAll?: boolean;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.products.featured.title,
+  intro = text.products.featured.intro,
+  limit,
+  seeAll = true,
+} = Astro.props;
+const products = getProductCards(
+  await listProducts({ featuredOnly: true, limit }, locale),
+  locale,
+);
+const hasProducts = products.length > 0;
+---
+
+{hasProducts && (
+  <section id="hot-items" class="scroll-mt-28 section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:grid-cols-4">
+        {products.map((product) => (
+          <li>
+            <ProductCard product={product} />
+          </li>
+        ))}
+      </ul>
+      {seeAll && (
+        <p class="mt-8">
+          <BrowseButton
+            label={text.products.featured.seeAll}
+            class="btn-primary"
+          />
+        </p>
+      )}
+    </div>
+  </section>
+)}

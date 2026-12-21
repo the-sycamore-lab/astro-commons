@@ -1,0 +1,72 @@
+---
+/**
+ * Why customers choose the company: `strengthsImage` as a wide rounded
+ * banner when set, then the title and intro in a narrow column beside the
+ * strengths (company.yaml `strengths`), each with its icon in the action
+ * color. Renders nothing without strengths.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon, Photo } from "../ui";
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+const locale = Astro.currentLocale!;
+const {
+  data: { strengths, strengthsImage },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const { title = text.strengths.title, intro = text.strengths.intro } =
+  Astro.props;
+const hasStrengths = strengths.length > 0;
+---
+
+{hasStrengths && (
+  <section class="section">
+    <div class="wrap">
+      {strengthsImage && (
+        <Photo
+          src={strengthsImage.src}
+          alt={strengthsImage.alt}
+          class="mb-8 aspect-21/9 w-full rounded-box lg:mb-16 lg:aspect-3/1"
+        />
+      )}
+      <div class="grid gap-8 lg:grid-cols-3 lg:gap-12">
+        <div>
+          <h2 class="text-2xl font-display md:text-3xl">{title}</h2>
+          {intro && (
+            <p class="mt-2 text-pretty text-base-content/70 md:mt-4">{intro}</p>
+          )}
+        </div>
+        <ul class="grid gap-8 sm:grid-cols-2 md:gap-12 lg:col-span-2">
+          {strengths.map((strength) => (
+            <li class="flex gap-x-5">
+              <Icon
+                name={strength.icon ?? "check-circle"}
+                size={32}
+                class="mt-1 shrink-0 text-primary"
+              />
+              <div>
+                <h3 class="text-lg font-bold text-balance">{strength.title}</h3>
+                <p class="mt-1 text-pretty text-base-content/80">
+                  {strength.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}

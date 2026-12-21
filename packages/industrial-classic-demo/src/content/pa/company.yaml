@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-classic.
+
+name: Kwai Fung Label Printing
+legalName: Kwai Fung Label Printing Company Limited
+tagline: ਹਾਂਗ ਕਾਂਗ ਵਿੱਚ ਬਣਿਆ · ਸਾਡੀ ਆਪਣੀ ਫ਼ੈਕਟਰੀ
+description: Kwai Fung Label Printing ਹਾਂਗ ਕਾਂਗ ਦੀ ਇੱਕ ਲੇਬਲ ਅਤੇ ਸਟਿੱਕਰ ਛਪਾਈ ਕੰਪਨੀ ਹੈ, ਜਿਸ ਕੋਲ 20 ਸਾਲ ਤੋਂ ਵੱਧ ਦਾ ਤਜਰਬਾ ਹੈ। ਇਹ Kwai Chung ਵਿੱਚ ਆਪਣੀ ਫ਼ੈਕਟਰੀ ਤੋਂ ਲੇਬਲ, ਸਟਿੱਕਰ, ਕਾਗ਼ਜ਼, ਪਲਾਸਟਿਕ ਅਤੇ ਇੰਕ-ਜੈੱਟ ਛਪਾਈ ਕਰਦੀ ਹੈ।
+logo:
+  text: Kwai Fung Label Printing
+
+contact:
+  address:
+    street: Unit 9, 12/F, Fung Lok Industrial Centre, 18 Kwai Hei Street
+    city: Kwai Chung
+    region: New Territories
+    country: HK
+
+hours:
+  - days: ਸੋਮ–ਸ਼ੁੱਕਰ
+    time: 9:00 – 18:00
+  - days: ਸ਼ਨਿੱਚਰ
+    time: 9:00 – 13:00
+
+heroImage:
+  alt: ਪ੍ਰੈੱਸ ਵਿੱਚੋਂ ਨਿਕਲਦਾ ਛਪੇ ਹੋਏ ਰੰਗਦਾਰ ਲੇਬਲਾਂ ਦਾ ਰੋਲ
+
+hotlineImage:
+  alt: ਛੇ-ਰੰਗੀ ਲੇਬਲ ਪ੍ਰੈੱਸ
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: 20+, label: ਸਾਲਾਂ ਦਾ ਲੇਬਲ ਛਪਾਈ ਤਜਰਬਾ }
+  - { value: ਹਾਂਗ ਕਾਂਗ ਵਿੱਚ ਬਣਿਆ, label: ਸਾਡੀ ਆਪਣੀ ਫ਼ੈਕਟਰੀ ਵਿੱਚ }
+  - {
+      value: 5–7,
+      label: "ਕੰਮ ਵਾਲੇ ਦਿਨਾਂ ਵਿੱਚ ਸਟਿੱਕਰ ਤਿਆਰ, ਆਰਟਵਰਕ ਮਨਜ਼ੂਰ ਹੋਣ ਤੋਂ ਬਾਅਦ",
+    }
+  - { count: customers, label: ਭਾਈਵਾਲ ਬ੍ਰਾਂਡ ਅਤੇ ਕਾਰੋਬਾਰ }
+
+strengths:
+  - title: ਸਾਡੀ ਆਪਣੀ ਫ਼ੈਕਟਰੀ
+    body: ਹਾਂਗ ਕਾਂਗ ਵਿੱਚ ਸਾਡੀ ਆਪਣੀ ਫ਼ੈਕਟਰੀ ਵਿੱਚ ਬਣਿਆ, ਪ੍ਰੀ-ਪ੍ਰੈੱਸ ਤੋਂ ਫ਼ਿਨਿਸ਼ਿੰਗ ਤੱਕ, ਤਜਰਬੇਕਾਰ ਪ੍ਰੈੱਸ ਇੰਜੀਨੀਅਰਾਂ ਦੀ ਨਿਗਰਾਨੀ ਹੇਠ।
+    icon: factory
+  - title: ਇੱਕ ਸਪਲਾਇਰ, ਹਰ ਫ਼ਿਨਿਸ਼
+    body: ਲੇਬਲ ਅਤੇ ਸਟਿੱਕਰ, ਸੁਰੱਖਿਆ ਅਤੇ ਸਟੈਟਿਕ-ਕਲਿੰਗ ਲੇਬਲ, ਹੈਂਗ ਟੈਬ, ਲੈਮੀਨੇਸ਼ਨ, ਆਫ਼ਸੈੱਟ ਛਪਾਈ ਅਤੇ ਪਲਾਸਟਿਕ ਕਾਰਡ।
+    icon: swatch
+  - title: ਮੰਗਣ ’ਤੇ ਨਮੂਨੇ
+    body: ਸਾਡੇ ਕੋਲ ਛਪੇ ਹੋਏ ਸਟਿੱਕਰਾਂ ਦੇ ਨਮੂਨਿਆਂ ਦਾ ਵੱਡਾ ਭੰਡਾਰ ਹੈ। ਕੀ-ਕੀ ਹੋ ਸਕਦਾ ਹੈ, ਵੇਖਣ ਲਈ ਸਾਨੂੰ ਕਾਲ ਕਰੋ।
+    icon: spark
+  - title: ਵਿਦੇਸ਼ੀ ਆਰਡਰਾਂ ਦਾ ਸਵਾਗਤ ਹੈ
+    body: ਅਸੀਂ DHL ਜਾਂ UPS ਰਾਹੀਂ ਦੁਨੀਆ ਭਰ ਵਿੱਚ ਭੇਜਦੇ ਹਾਂ।
+    icon: truck
+
+strengthsImage:
+  alt: ਆਫ਼ਸੈੱਟ ਪ੍ਰੈੱਸ ’ਤੇ ਰੰਗਦਾਰ ਛਪੀਆਂ ਸ਼ੀਟਾਂ
+
+photos:
+  - alt: ਕਾਗ਼ਜ਼ ਕਟਰ ਚਲਾਉਂਦਾ ਕਰਮਚਾਰੀ
+  - alt: ਲੇਬਲ ਛਪਾਈ ਪ੍ਰੈੱਸ ਚਲਾਉਂਦਾ ਕਰਮਚਾਰੀ
+  - alt: ਪ੍ਰੈੱਸ ਦੇ ਕੰਟਰੋਲ ਪੈਨਲ ’ਤੇ ਕਰਮਚਾਰੀ
+  - alt: ਪ੍ਰੈੱਸ ਵਿੱਚੋਂ ਨਿਕਲਦਾ ਰੰਗਦਾਰ ਲੇਬਲ ਰੋਲ
+
+equipment:
+  - name: ਇੰਟਰਮਿਟੈਂਟ ਰੋਟਰੀ ਲੈਟਰਪ੍ਰੈੱਸ
+    detail: ਪੰਜ ਰੰਗ ਯੂਨਿਟ ਅਤੇ ਇੱਕ ਵਾਰਨਿਸ਼ ਯੂਨਿਟ, ਰੋਲ ਲੇਬਲਾਂ ਅਤੇ ਸਟਿੱਕਰਾਂ ਲਈ।
+    image:
+      alt: ਇੰਟਰਮਿਟੈਂਟ ਰੋਟਰੀ ਲੈਟਰਪ੍ਰੈੱਸ
+  - name: ਛੇ-ਰੰਗੀ ਆਫ਼ਸੈੱਟ ਪ੍ਰੈੱਸ
+    detail: ਪੂਰੇ ਰੰਗਾਂ ਵਿੱਚ ਪਰਚੇ, ਪੋਸਟਰ, ਕਿਤਾਬਚੇ ਅਤੇ ਗਿਫ਼ਟ ਬਾਕਸ।
+    image:
+      alt: ਛੇ-ਰੰਗੀ ਆਫ਼ਸੈੱਟ ਪ੍ਰੈੱਸ
+
+commitment:
+  - ਅਸੀਂ ਉਤਪਾਦਨ ਦੇ ਗੁਣਵੱਤਾ ਕੰਟਰੋਲ ਨੂੰ ਗੰਭੀਰਤਾ ਨਾਲ ਲੈਂਦੇ ਹਾਂ,
+  - ਲਗਾਤਾਰ ਸੁਧਾਰ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ,
+  - ਆਪਣੇ ਗਾਹਕਾਂ ਨੂੰ ਹੋਰ ਵਧੀਆ ਗੁਣਵੱਤਾ ਨਾਲ ਸੇਵਾ ਦਿੰਦੇ ਹਾਂ,
+  - ਅਤੇ ਨਵੀਂ ਛਪਾਈ ਤਕਨੀਕ ਦੀ ਖੋਜ, ਵਿਕਾਸ ਅਤੇ ਵਰਤੋਂ ਕਰਦੇ ਰਹਿੰਦੇ ਹਾਂ।
+
+enquiry:
+  quantities:
+    - 1,000 – 5,000
+    - 5,000 – 20,000
+    - 20,000 – 100,000
+    - 100,000 ਤੋਂ ਵੱਧ

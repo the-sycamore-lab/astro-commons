@@ -1,0 +1,28 @@
+---
+/**
+ * LineFooter's frame: a grey band with `start` and `end` on one line and
+ * `bottom` in small type under a rule. Fill it with the parts LineFooter uses
+ * (Logo, FooterNavLinks, CallButton, EmailLink, CopyrightLine, PrivacyLink,
+ * SocialLinks) to build a footer that leaves some of them out.
+ */
+const hasEnd = Astro.slots.has("end");
+const hasBottom = Astro.slots.has("bottom");
+---
+
+<footer class="mt-8 bg-base-300">
+  <div class="wrap py-8">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <slot name="start" />
+      {hasEnd && (
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <slot name="end" />
+        </div>
+      )}
+    </div>
+    {hasBottom && (
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t hairline pt-5 text-sm text-base-content/70">
+        <slot name="bottom" />
+      </div>
+    )}
+  </div>
+</footer>

@@ -1,0 +1,22 @@
+---
+/** "© <year> <legal name>." then footer.rights, e.g. "All rights reserved." */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { data: company } = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const year = new Date().getFullYear();
+const copyright = `© ${year} ${company.legalName ?? company.name}. ${text.footer.rights}`;
+---
+
+<p>{copyright}</p>

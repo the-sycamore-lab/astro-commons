@@ -1,0 +1,17 @@
+---
+/** The company's legal name (else its name) as a heading in the brand color. */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+
+const {
+  data: { name, legalName },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const heading = legalName ?? name;
+---
+
+<h2 class="text-xl font-bold text-accent">{heading}</h2>

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-classic.
+
+tagline: Hecho en Hong Kong · Fábrica propia
+description: Kwai Fung Label Printing es una imprenta de etiquetas y adhesivos de Hong Kong con más de 20 años de experiencia, que ofrece impresión de etiquetas, adhesivos, papel, plástico e inyección de tinta desde su propia fábrica en Kwai Chung.
+
+contact:
+  address:
+    street: Unit 9, 12/F, Fung Lok Industrial Centre, 18 Kwai Hei Street
+    city: Kwai Chung
+    region: New Territories
+    country: HK
+
+hours:
+  - days: Lun–Vie
+    time: 9:00 – 18:00
+  - days: Sáb
+    time: 9:00 – 13:00
+
+heroImage:
+  alt: Un rollo de etiquetas impresas a color saliendo de la prensa
+
+hotlineImage:
+  alt: La prensa de etiquetas de seis colores
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: 20+, label: años de experiencia en impresión de etiquetas }
+  - { value: Hecho en HK, label: en nuestra propia fábrica }
+  - {
+      value: 5–7,
+      label: días hábiles para producir adhesivos tras aprobar el arte,
+    }
+  - { count: customers, label: marcas y empresas clientes }
+
+strengths:
+  - title: Fábrica propia
+    body: Hecho en Hong Kong en nuestra propia fábrica, de la preimpresión al acabado, bajo la supervisión de técnicos de impresión con experiencia.
+    icon: factory
+  - title: Un solo proveedor, todos los acabados
+    body: Etiquetas y adhesivos, etiquetas de seguridad y electrostáticas, colgadores, laminado, impresión offset y tarjetas plásticas.
+    icon: swatch
+  - title: Muestras a pedido
+    body: Tenemos un amplio muestrario de adhesivos impresos. Llámenos para ver lo que es posible.
+    icon: spark
+  - title: Pedidos del extranjero bienvenidos
+    body: Enviamos a todo el mundo por DHL o UPS.
+    icon: truck
+
+strengthsImage:
+  alt: Pliegos impresos a color en la prensa offset
+
+photos:
+  - alt: Personal operando la guillotina de papel
+  - alt: Personal manejando la prensa de impresión de etiquetas
+  - alt: Personal en el panel de control de la prensa
+  - alt: Un rollo de etiquetas a color saliendo de la prensa
+
+equipment:
+  - name: Prensa tipográfica rotativa intermitente
+    detail: Cinco unidades de color y una de barniz, para etiquetas en rollo y adhesivos.
+    image:
+      alt: La prensa tipográfica rotativa intermitente
+  - name: Prensa offset de seis colores
+    detail: Volantes, pósteres, folletos y cajas de regalo a todo color.
+    image:
+      alt: La prensa offset de seis colores
+
+commitment:
+  - Nos tomamos en serio el control de calidad de la producción,
+  - seguimos esforzándonos por mejorar,
+  - atendemos a nuestros clientes con una calidad cada vez mayor,
+  - y seguimos buscando, desarrollando y adoptando nuevas tecnologías de impresión.
+
+enquiry:
+  quantities:
+    - 1,000 – 5,000
+    - 5,000 – 20,000
+    - 20,000 – 100,000
+    - Más de 100,000

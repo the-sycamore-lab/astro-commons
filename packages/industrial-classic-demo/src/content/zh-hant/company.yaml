@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-classic.
+
+name: 葵豐標籤印刷
+legalName: 葵豐標籤印刷有限公司
+tagline: 香港製造・自設廠房
+description: 葵豐標籤印刷是香港商標貼紙印刷公司，擁有20多年經驗，於葵涌自設廠房，承印各類標籤、貼紙、紙品、膠料及噴畫。
+logo:
+  text: 葵豐標籤印刷
+
+contact:
+  address:
+    street: 葵喜街18號豐樂工業中心12樓9室
+    city: 葵涌
+    region: 新界
+    country: HK
+
+hours:
+  - days: 星期一至五
+    time: 9:00 – 18:00
+  - days: 星期六
+    time: 9:00 – 13:00
+
+heroImage:
+  alt: 印刷機上印好的彩色標籤卷
+
+hotlineImage:
+  alt: 六色標籤印刷機
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: 20+, label: 年商標貼紙印刷經驗 }
+  - { value: 香港製造, label: 自設廠房 }
+  - { value: 5–7, label: 個工作天完成貼紙生產（確認稿件後） }
+  - { count: customers, label: 合作品牌及企業 }
+
+strengths:
+  - title: 自設廠房
+    body: 香港製造、自設廠房，由印前到後加工一手包辦，資深印刷工程師監察生產。
+    icon: factory
+  - title: 一站式印刷加工
+    body: 標籤貼紙、防偽貼紙、靜電貼、黏貼掛勾、裱膠、柯式印刷及膠咭，一站完成。
+    icon: swatch
+  - title: 大量實版 歡迎索取
+    body: 我們備有大量貼紙樣辦，歡迎致電了解！
+    icon: spark
+  - title: 歡迎海外訂單
+    body: 我們以 DHL 或 UPS 將產品寄送到世界各地。
+    icon: truck
+
+strengthsImage:
+  alt: 柯式印刷機上的彩色印刷品
+
+photos:
+  - alt: 員工操作切紙機
+  - alt: 員工操作標籤印刷機
+  - alt: 員工操作印刷機控制屏
+  - alt: 印刷中的彩色標籤卷
+
+equipment:
+  - name: 間歇式輪轉凸版印刷機
+    detail: 五色印刷加一光油組，印製卷裝標籤及貼紙。
+    image:
+      alt: 間歇式輪轉凸版印刷機
+  - name: 六色柯式印刷機
+    detail: 全彩印製宣傳單張、海報、書刊及禮盒。
+    image:
+      alt: 六色柯式印刷機
+
+commitment:
+  - 我們著重生產品質的管控，
+  - 抱著不斷追求進步的態度，
+  - 以更優質的品質水準服務客戶，
+  - 努力尋找、研發及採用嶄新印刷技術。
+
+enquiry:
+  quantities:
+    - 1,000 – 5,000
+    - 5,000 – 20,000
+    - 20,000 – 100,000
+    - 100,000 以上

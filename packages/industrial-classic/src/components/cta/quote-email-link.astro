@@ -1,0 +1,23 @@
+---
+/**
+ * "Email: <address>", linked, for the address quote requests go to
+ * (enquiry.email, else contact.email). Renders nothing without either.
+ */
+import { getQuoteEmail, getText } from "../../content/server";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const quoteEmail = await getQuoteEmail(locale);
+const href = quoteEmail && `mailto:${quoteEmail}`;
+const label = `${text.contact.emailTitle}: ${quoteEmail ?? ""}`;
+---
+
+{href && (
+  <a href={href} class:list={["wrap-anywhere hover:underline", className]}>
+    {label}
+  </a>
+)}

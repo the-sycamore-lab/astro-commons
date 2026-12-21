@@ -8,7 +8,12 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
 import type { CreatedProject } from "./test-project.mock.ts";
-import { createTestProject, repoDir, themes } from "./test-project.mock.ts";
+import {
+  createTestProject,
+  readDefaultLocale,
+  repoDir,
+  themes,
+} from "./test-project.mock.ts";
 
 /** The repository's own cspell, as a created project has no node_modules. Rejects when a word is unknown. */
 const cspellBin = path.join(repoDir, "node_modules/.bin/cspell");
@@ -32,15 +37,19 @@ describe("createProject with --locales and --blank", () => {
   it.each(themes)(
     "keeps only the languages asked for in a %s project",
     async (theme) => {
-      const project = await create(theme, undefined, ["--locales", "en,es"]);
-      expect(project.options.locales).toEqual(["en", "es"]);
-      expect(await project.read("astro.config.mjs")).toContain(
-        'locales: ["en", "es"]',
-      );
-      expect(await project.listLocaleFolders("src/content")).toEqual([
-        "en",
-        "es",
+      // The default language, which every project keeps, and Spanish.
+      const kept = [await readDefaultLocale(theme), "es"];
+      const project = await create(theme, undefined, [
+        "--locales",
+        kept.join(","),
       ]);
+      expect(project.options.locales).toEqual(kept);
+      expect(await project.read("astro.config.mjs")).toContain(
+        `locales: ${JSON.stringify(kept).replaceAll(",", ", ")}`,
+      );
+      expect(await project.listLocaleFolders("src/content")).toEqual(
+        kept.toSorted(),
+      );
       expect(await project.listLocaleFolders("src/pages")).toEqual(
         expect.arrayContaining(["es"]),
       );
@@ -88,9 +97,11 @@ describe("createProject with --locales and --blank", () => {
   it.each(themes)(
     "passes the spell-check as an English-only, blank %s project",
     async (theme) => {
+      // With the default language, when it isn't English.
+      const locales = new Set([await readDefaultLocale(theme), "en"]);
       const project = await create(theme, undefined, [
         "--locales",
-        "en",
+        [...locales].join(","),
         "--blank",
       ]);
       await expect(
@@ -207,4 +218,6 @@ const madeUpCompanyKeys = [
   "salesContacts",
   "equipment",
   "downloads",
+  "photos",
+  "commitment",
 ] as const;

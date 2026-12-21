@@ -1,0 +1,60 @@
+---
+/**
+ * The social profiles in company.yaml, each as its icon when the library has
+ * one for the platform (Facebook, Instagram), else as its name. Renders
+ * nothing without any.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import { Icon } from "../ui";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { social },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const iconNames = new Set(["facebook", "instagram", "whatsapp", "messenger"]);
+const profiles = social.map((profile) => {
+  const key = profile.label.toLowerCase();
+  return { ...profile, icon: iconNames.has(key) ? key : undefined };
+});
+const hasProfiles = profiles.length > 0;
+---
+
+{hasProfiles && (
+  <nav aria-label={text.footer.social}>
+    <ul class="flex flex-wrap items-center gap-1">
+      {profiles.map((profile) => (
+        <li>
+          {profile.icon ? (
+            <a
+              href={profile.url}
+              rel="noopener me"
+              class="btn btn-circle btn-ghost btn-sm"
+              aria-label={profile.label}
+            >
+              <Icon name={profile.icon} size={18} />
+            </a>
+          ) : (
+            <a
+              href={profile.url}
+              rel="noopener me"
+              class="btn btn-ghost font-medium btn-sm"
+            >
+              {profile.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

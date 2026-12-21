@@ -1,0 +1,23 @@
+---
+/**
+ * Standalone message page body (404, form confirmation): H1, the client's
+ * wording in the slot, the enquiry button and an optional link home.
+ * Built from MessageSectionContainer and parts a site can recompose.
+ */
+import { EnquireButton } from "../ui";
+import HomeLinkLine from "./home-link-line.astro";
+import MessageSectionContainer from "./message-section-container.astro";
+
+interface Props {
+  title: string;
+  /** Shows a link back to the home page with this label */
+  homeLinkLabel?: string;
+}
+const { title, homeLinkLabel } = Astro.props;
+---
+
+<MessageSectionContainer title={title}>
+  <slot />
+  <EnquireButton slot="actions" class="btn-primary" />
+  <HomeLinkLine slot="bottom" label={homeLinkLabel} />
+</MessageSectionContainer>

@@ -1,0 +1,58 @@
+---
+/**
+ * Customers variant: the partners' logos as a wall of small white cards, six
+ * to a row on wide screens, under a heading with a button to every partner
+ * beside it. The default. Renders nothing without partners.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listCustomers } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import CustomerTile from "./customer-tile.astro";
+import type { CustomersComponentProps } from "./customers-component-props";
+
+type Props = CustomersComponentProps;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.customers.title,
+  seeAll = false,
+  limit,
+  ...query
+} = Astro.props;
+const customers = (await listCustomers(query, locale))
+  .slice(0, limit)
+  .map((customer) => customer.data);
+const hasCustomers = customers.length > 0;
+const customersHref = getRelativeLocaleUrl(locale, "/customers");
+---
+
+{hasCustomers && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={text.customers.intro}>
+        {seeAll && (
+          <a
+            slot="action"
+            href={customersHref}
+            class="group btn font-bold btn-secondary"
+          >
+            <span>{text.customers.seeAll}</span>
+            <Icon
+              name="arrow"
+              size={16}
+              class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+            />
+          </a>
+        )}
+      </SectionHeading>
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {customers.map((customer) => (
+          <li>
+            <CustomerTile customer={customer} class="h-full" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

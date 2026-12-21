@@ -1,0 +1,88 @@
+---
+/**
+ * The top of a category's page after its header: the category's Markdown
+ * body and its highlights (each with a check, in two columns when they carry
+ * a body, else three) beside its photo with the note under it. Each part goes
+ * when unset; renders nothing when the category has none of them.
+ */
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+import { Icon, Photo } from "../ui";
+
+interface Props {
+  category: CollectionEntry<typeof collectionIds.productCategories>;
+}
+const { category } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const { data } = category;
+const { Content } = await render(category);
+const hasBody = Boolean(category.body?.trim());
+const hasHighlights = data.highlights.length > 0;
+const hasText = hasBody || hasHighlights;
+const hasMedia = Boolean(data.image);
+const hasIntro = hasText || hasMedia;
+const highlightColumns = data.highlights.some((item) => item.body)
+  ? "sm:grid-cols-2"
+  : "grid-cols-2 sm:grid-cols-3";
+const layoutClass = hasText && hasMedia ? "lg:grid-cols-5 lg:gap-12" : "";
+const textClass = hasMedia ? "lg:col-span-3" : "";
+const mediaClass = hasText ? "lg:col-span-2" : "max-w-2xl";
+---
+
+{hasIntro && (
+  <section class="wrap py-6">
+    <div class:list={["grid gap-8", layoutClass]}>
+      {hasText && (
+        <div class={textClass}>
+          {hasBody && (
+            <div class="prose-classic text-lg leading-relaxed text-base-content/85">
+              <Content />
+            </div>
+          )}
+          {hasHighlights && (
+            <>
+              <h2 class="mt-10 text-xl font-bold first:mt-0">
+                {text.products.category.highlights}
+              </h2>
+              <ul class:list={["mt-4 grid gap-3", highlightColumns]}>
+                {data.highlights.map((item) => (
+                  <li class="flex gap-3 card-panel rounded-xl p-4">
+                    <Icon
+                      name="check-circle"
+                      size={20}
+                      class="mt-0.5 shrink-0 text-accent"
+                    />
+                    <div>
+                      <p class="font-semibold">{item.title}</p>
+                      {item.body && (
+                        <p class="mt-1 text-sm text-base-content/70">
+                          {item.body}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
+      {data.image && (
+        <div class={mediaClass}>
+          <Photo
+            src={data.image.src}
+            alt={data.image.alt}
+            class="aspect-3/2 w-full rounded-box shadow-lg"
+            priority
+          />
+          {data.note && (
+            <p class="mt-2 text-sm text-base-content/65">{data.note}</p>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+)}

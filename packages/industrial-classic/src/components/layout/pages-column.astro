@@ -1,0 +1,27 @@
+---
+/** Footer column with the company's pages: every page but home and products. */
+import { getText } from "../../content/server";
+import { getNav } from "./nav";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const pages = (await getNav(locale)).filter(
+  (item) => item.path !== "/" && item.path !== "/products",
+);
+---
+
+<nav aria-label={text.nav.footer}>
+  <h2 class="font-bold">{text.footer.company}</h2>
+  <ul class="mt-3 grid gap-3 text-sm">
+    {pages.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          class="text-base-content/70 transition-colors hover:text-accent"
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

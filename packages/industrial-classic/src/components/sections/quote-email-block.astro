@@ -1,0 +1,39 @@
+---
+/**
+ * enquiry.email, the address quote requests go to, under its label, as a
+ * mailto: link. Renders nothing without it, or when it is contact.email,
+ * which EmailBlock shows.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import {
+  collectionIds,
+  getText,
+  singletonEntryIds,
+} from "../../content/server";
+import ContactBlock from "./contact-block.astro";
+
+const locale = Astro.currentLocale!;
+const {
+  data: { contact, enquiry },
+} = await getLocalizedEntry(
+  locale,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const text = await getText(locale);
+const quoteEmail =
+  enquiry.email && enquiry.email !== contact.email ? enquiry.email : undefined;
+const emailHref = quoteEmail && `mailto:${quoteEmail}`;
+---
+
+{emailHref && (
+  <ContactBlock icon="swatch" label={text.contact.quoteEmailTitle}>
+    <a
+      href={emailHref}
+      class="text-base font-medium wrap-anywhere text-base-content hover:text-accent"
+    >
+      {quoteEmail}
+    </a>
+  </ContactBlock>
+)}

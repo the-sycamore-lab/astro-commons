@@ -1,0 +1,24 @@
+---
+/**
+ * Hero variant: a bold headline ending in the brand color, the intro, and
+ * "Browse products" with "Get a quote" beside it, next to company.heroImage
+ * in a rounded frame. The default. Without heroImage the headline takes the
+ * full width; without products the quote button stands alone.
+ * Built from HeroSplitSectionContainer and parts a site can recompose.
+ */
+import { BrowseButton, EnquireButton } from "../ui";
+import type { HeroComponentProps } from "./hero-component-props";
+import HeroImage from "./hero-image.astro";
+import HeroSplitSectionContainer from "./hero-split-section-container.astro";
+
+type Props = HeroComponentProps;
+---
+
+<HeroSplitSectionContainer {...Astro.props}>
+  <BrowseButton slot="actions" class="btn-primary" />
+  <EnquireButton
+    slot="actions"
+    class="border-base-content/10 bg-base-300 font-medium text-base-content/80 hover:bg-base-300/70"
+  />
+  <HeroImage slot="media" />
+</HeroSplitSectionContainer>

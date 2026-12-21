@@ -1,0 +1,42 @@
+---
+/**
+ * The about page's opening: the page's own text in large type, beside the
+ * company's photos (company.yaml `photos`) in a grid of two. Without photos
+ * the text takes the width of a column.
+ */
+import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
+
+import { collectionIds, singletonEntryIds } from "../../content/server";
+import { Photo } from "../ui";
+
+const {
+  data: { photos },
+} = await getLocalizedEntry(
+  Astro.currentLocale!,
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+const hasPhotos = photos.length > 0;
+const layoutClass = hasPhotos ? "lg:grid-cols-2 lg:gap-16" : "";
+---
+
+<section class="section">
+  <div class:list={["wrap grid gap-10", layoutClass]}>
+    <div class="prose-classic max-w-3xl text-lg leading-relaxed text-base-content/85">
+      <slot />
+    </div>
+    {hasPhotos && (
+      <ul class="grid grid-cols-2 gap-3 self-start sm:gap-4">
+        {photos.map((photo) => (
+          <li>
+            <Photo
+              src={photo.src}
+              alt={photo.alt}
+              class="aspect-3/2 w-full rounded-xl shadow-sm"
+            />
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

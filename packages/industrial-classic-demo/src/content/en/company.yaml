@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-classic.
+
+tagline: Made in Hong Kong · Our own factory
+description: Kwai Fung Label Printing is a Hong Kong label and sticker printer with over 20 years of experience, offering label, sticker, paper, plastic and ink-jet printing from its own factory in Kwai Chung.
+
+contact:
+  address:
+    street: Unit 9, 12/F, Fung Lok Industrial Centre, 18 Kwai Hei Street
+    city: Kwai Chung
+    region: New Territories
+    country: HK
+
+hours:
+  - days: Mon–Fri
+    time: 9:00 – 18:00
+  - days: Sat
+    time: 9:00 – 13:00
+
+heroImage:
+  alt: A roll of printed color labels coming off the press
+
+hotlineImage:
+  alt: The six-color label press
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: 20+, label: years of label printing experience }
+  - { value: Made in HK, label: in our own factory }
+  - {
+      value: 5–7,
+      label: working days to produce stickers after artwork approval,
+    }
+  - { count: customers, label: partner brands and businesses }
+
+strengths:
+  - title: Our own factory
+    body: Made in Hong Kong in our own factory, from pre-press to finishing, supervised by experienced press engineers.
+    icon: factory
+  - title: One supplier, every finish
+    body: Labels and stickers, security and static-cling labels, hang tabs, lamination, offset printing and plastic cards.
+    icon: swatch
+  - title: Samples on request
+    body: We keep a large library of printed sticker samples. Call us to see what is possible.
+    icon: spark
+  - title: Overseas orders welcome
+    body: We deliver worldwide by DHL or UPS.
+    icon: truck
+
+strengthsImage:
+  alt: Color print sheets on the offset press
+
+photos:
+  - alt: Staff operating the paper cutter
+  - alt: Staff running the label printing press
+  - alt: Staff at the press control panel
+  - alt: A color label roll coming off the press
+
+equipment:
+  - name: Intermittent rotary letterpress
+    detail: Five color units and one varnish unit, for roll labels and stickers.
+    image:
+      alt: The intermittent rotary letterpress
+  - name: Six-color offset press
+    detail: Leaflets, posters, booklets and gift boxes in full color.
+    image:
+      alt: The six-color offset press
+
+commitment:
+  - We take production quality control seriously,
+  - keep striving to improve,
+  - serve our customers with ever better quality,
+  - and keep searching for, developing and adopting new printing technology.
+
+enquiry:
+  quantities:
+    - 1,000 – 5,000
+    - 5,000 – 20,000
+    - 20,000 – 100,000
+    - Over 100,000

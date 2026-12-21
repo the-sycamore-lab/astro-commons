@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-classic.
+- id: quote
+  order: 1
+  question: 如何索取報價？
+  answer: 請提供產品尺寸、數量、印刷顏色及所需加工，致電客戶服務熱線、電郵至 quote@example-kwaifung.com，或填寫報價表格。
+  home: true
+- id: lead-time
+  order: 2
+  question: 生產需時多久？
+  answer: 貼紙一般於確認稿件後 5–7 個工作天完成（視乎個別工作而定）。
+  home: true
+- id: minimum
+  order: 3
+  question: 有最低起訂量嗎？
+  answer: 大部分貼紙、書刊、禮盒及咭類 500 或 1,000 張起訂；宣傳單張 100 張起訂，橫額 1 張起訂。各產品的起訂量詳見產品頁。
+  home: true
+- id: proof
+  order: 4
+  question: 印刷前可以先看樣辦嗎？
+  answer: 可以。我們提供數碼辦及實辦，需另加收費，不設免費試印。
+  home: true
+- id: samples
+  order: 5
+  question: 有樣本可以參考嗎？
+  answer: 我們備有大量貼紙實版，歡迎索取。
+- id: overseas
+  order: 6
+  question: 接受海外訂單嗎？
+  answer: 歡迎海外訂單，我們以 DHL 或 UPS 寄送。

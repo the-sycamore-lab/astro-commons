@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../.astro/collections/faqs.schema.json
+#
+# Frequently asked questions. Every entry needs a unique `id`. Field docs:
+# src/content/schemas.ts in @sycamore-lab/astro-industrial-classic.
+- id: quote
+  order: 1
+  question: ¿Cómo obtengo una cotización?
+  answer: Indíquenos el tamaño del producto, la cantidad, los colores de impresión y el acabado que necesita. Llame a nuestra línea de atención, escriba a quote@example-kwaifung.com o complete el formulario de cotización.
+  home: true
+- id: lead-time
+  order: 2
+  question: ¿Cuánto tarda la producción?
+  answer: Los adhesivos suelen producirse en 5–7 días hábiles después de confirmar el arte, según el trabajo.
+  home: true
+- id: minimum
+  order: 3
+  question: ¿Hay una cantidad mínima de pedido?
+  answer: La mayoría de los adhesivos, folletos, cajas de regalo y tarjetas parten de 500 o 1,000 unidades; los volantes, de 100 unidades, y los banners, de una. El pedido mínimo figura en la página de cada producto.
+  home: true
+- id: proof
+  order: 4
+  question: ¿Puedo ver una prueba antes de imprimir?
+  answer: Sí. Ofrecemos pruebas digitales y pruebas de imprenta con costo adicional; no hacemos tirajes de prueba gratuitos.
+  home: true
+- id: samples
+  order: 5
+  question: ¿Tienen muestras?
+  answer: Tenemos un amplio surtido de muestras de adhesivos impresos, disponibles a pedido.
+- id: overseas
+  order: 6
+  question: ¿Aceptan pedidos del extranjero?
+  answer: Sí, los pedidos del extranjero siempre son bienvenidos. Enviamos por DHL o UPS.

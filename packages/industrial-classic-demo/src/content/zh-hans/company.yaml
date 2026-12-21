@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../.astro/collections/company.partial.schema.json
+#
+# What is true about the company. Optional fields can be deleted; whatever
+# shows them is then left out. Field docs: src/content/schemas.ts in
+# @sycamore-lab/astro-industrial-classic.
+
+name: 葵丰标签印刷
+legalName: 葵丰标签印刷有限公司
+tagline: 香港制造 · 自设厂房
+description: 葵丰标签印刷是香港的标签及贴纸印刷商，拥有逾20年经验，在葵涌自设厂房，承印标签、贴纸、纸品、胶料及喷画。
+logo:
+  text: 葵丰标签印刷
+
+contact:
+  address:
+    street: 葵喜街18号丰乐工业中心12楼9室
+    city: 葵涌
+    region: 新界
+    country: HK
+
+hours:
+  - days: 周一至周五
+    time: 9:00 – 18:00
+  - days: 周六
+    time: 9:00 – 13:00
+
+heroImage:
+  alt: 一卷刚印好的彩色标签从印刷机上卷出
+
+hotlineImage:
+  alt: 六色标签印刷机
+
+# Figures with their labels, in the order shown.
+stats:
+  - { value: 20+, label: 年标签印刷经验 }
+  - { value: 香港制造, label: 自设厂房 }
+  - { value: 5–7, label: 个工作日完成贴纸生产（确认稿件后） }
+  - { count: customers, label: 合作品牌及企业 }
+
+strengths:
+  - title: 自设厂房
+    body: 香港制造、自设厂房，从印前到后加工一手包办，由资深印刷工程师监督生产。
+    icon: factory
+  - title: 一站式印刷加工
+    body: 标签贴纸、防伪贴纸、静电贴、粘贴挂钩、过胶、胶印及塑料卡。
+    icon: swatch
+  - title: 大量样板，欢迎索取
+    body: 我们备有大量贴纸印刷样板，欢迎致电了解更多可能。
+    icon: spark
+  - title: 欢迎海外订单
+    body: 我们通过 DHL 或 UPS 发货至全球各地。
+    icon: truck
+
+strengthsImage:
+  alt: 胶印机上的彩色印张
+
+photos:
+  - alt: 员工操作切纸机
+  - alt: 员工操作标签印刷机
+  - alt: 员工在印刷机控制台前
+  - alt: 一卷彩色标签从印刷机上卷出
+
+equipment:
+  - name: 间歇式轮转凸版印刷机
+    detail: 五个色组加一个上光单元，用于印刷卷装标签及贴纸。
+    image:
+      alt: 间歇式轮转凸版印刷机
+  - name: 六色胶印机
+    detail: 全彩印刷宣传单、海报、画册及礼盒。
+    image:
+      alt: 六色胶印机
+
+commitment:
+  - 我们严格把控生产品质，
+  - 精益求精，不断改进，
+  - 以更优质的产品服务客户，
+  - 并持续探索、开发和引进新的印刷技术。
+
+enquiry:
+  quantities:
+    - 1,000 – 5,000
+    - 5,000 – 20,000
+    - 20,000 – 100,000
+    - 100,000 以上

@@ -1,0 +1,32 @@
+import { collectionIds } from "@sycamore-lab/astro-industrial-classic/server";
+import { getLocalizedEntry } from "@sycamore-lab/astro-industrial-classic/server";
+import { singletonEntryIds } from "@sycamore-lab/astro-industrial-classic/server";
+
+import PrivacyLayout from "../../layouts/privacy-layout.astro";
+
+export const entry = await getLocalizedEntry(
+  "zh-hans",
+  collectionIds.company,
+  singletonEntryIds.company,
+);
+export const company = entry.data;
+export const emailHref =
+  company.contact.email && `mailto:${company.contact.email}`;
+
+<PrivacyLayout title="隐私政策">
+
+{company.legalName}通过报价表单或电子邮件收到的资料（您的姓名、公司、电子邮件、电话及印刷需求），仅用于报价、处理订单及回复您。我们不会出售或分享这些资料。
+
+本网站不使用广告或跟踪 Cookie。
+
+{emailHref && (
+
+  <p>
+    如需查询我们持有的您的资料或要求删除，请发送电子邮件至{" "}
+    <a href={emailHref}>{company.contact.email}</a>。
+  </p>
+)}
+
+网站上线前，请将本页替换为客户自己的隐私政策。
+
+</PrivacyLayout>

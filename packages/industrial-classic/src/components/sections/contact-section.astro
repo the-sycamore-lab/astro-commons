@@ -1,0 +1,42 @@
+---
+/**
+ * The /contact page's body: the company's legal name over its address, phone,
+ * fax, email, quote email and hours, one line each with its icon, and the
+ * other ways to reach it; beside them the embedded map over a short message
+ * form. Each line goes when contact leaves it out; without a map and a form
+ * the details take the full width.
+ * Built from ContactSectionContainer and parts a site can recompose.
+ */
+import { getText } from "../../content/server";
+import { EnquiryForm } from "../forms";
+import { ContactLinks } from "../ui";
+import AddressBlock from "./address-block.astro";
+import ContactSectionContainer from "./contact-section-container.astro";
+import EmailBlock from "./email-block.astro";
+import FaxBlock from "./fax-block.astro";
+import HoursBlock from "./hours-block.astro";
+import LegalNameHeading from "./legal-name-heading.astro";
+import MapBlock from "./map-block.astro";
+import PhoneBlock from "./phone-block.astro";
+import QuoteEmailBlock from "./quote-email-block.astro";
+
+const text = await getText(Astro.currentLocale);
+---
+
+<ContactSectionContainer>
+  <LegalNameHeading slot="heading" />
+  <AddressBlock slot="details" />
+  <PhoneBlock slot="details" />
+  <FaxBlock slot="details" />
+  <EmailBlock slot="details" />
+  <QuoteEmailBlock slot="details" />
+  <HoursBlock slot="details" />
+  <ContactLinks
+    slot="links"
+    class="mt-4"
+    title={text.contactLinks.title}
+    exclude={["call", "email"]}
+  />
+  <MapBlock slot="map" />
+  <EnquiryForm slot="form" id="message" compact />
+</ContactSectionContainer>
