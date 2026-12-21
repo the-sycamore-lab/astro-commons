@@ -21,7 +21,9 @@ jobs:
       - name: Restore nx cache
         uses: actions/cache/restore@v5
         with:
-          path: .nx/cache
+          path: |
+            .nx/cache
+            .nx/workspace-data/*.db
           key: nx-${{ runner.os }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-
       - name: Login to github container registry
@@ -37,3 +39,5 @@ jobs:
           cacheFrom: ghcr.io/the-sycamore-lab/astro-commons-dev-container
           push: always
           runCmd: nx affected --target=check,test --base=origin/${{ github.base_ref }}
+          env: |
+            NX_CACHE_DIRECTORY=.nx/cache
