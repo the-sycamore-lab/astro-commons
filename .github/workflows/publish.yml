@@ -41,6 +41,12 @@ jobs:
           cacheFrom: ghcr.io/the-sycamore-lab/astro-commons-dev-container
           push: always
           runCmd: nx run-many --target=check,test
+      - name: Save nx cache
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v5
+        with:
+          path: .nx/cache
+          key: nx-${{ runner.os }}-${{ github.sha }}
   publish:
     name: Publish
     needs: [verify]
