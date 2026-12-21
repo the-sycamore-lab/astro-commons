@@ -35,6 +35,11 @@ export async function prepareProject(
   return resolveOptions(commandLine, await describeTheme(repoDir, resolved));
 }
 
+/** The language of a theme's demo pages outside a language folder, which every project keeps. */
+export async function readDefaultLocale(theme: string): Promise<string> {
+  return (await describeTheme(repoDir, theme)).demo.defaultLocale;
+}
+
 export async function createTestProject(
   parent: string,
   theme: string,
@@ -48,7 +53,9 @@ export async function createTestProject(
     read: (file) => readFile(path.join(options.directory, file), "utf8"),
     exists: (file) => existsSync(path.join(options.directory, file)),
     readAll: async (folder) => {
-      const files = await listFiles(path.join(options.directory, folder));
+      const directory = path.join(options.directory, folder);
+      if (!existsSync(directory)) return "";
+      const files = await listFiles(directory);
       const texts = await Promise.all(
         files.map((file) => readFile(file, "utf8")),
       );
@@ -71,7 +78,7 @@ export type CreatedProject = {
   readonly options: CreateOptions;
   readonly read: (file: string) => Promise<string>;
   readonly exists: (file: string) => boolean;
-  /** Every file under `folder`, joined. */
+  /** Every file under `folder`, joined; "" when there is no such folder. */
   readonly readAll: (folder: string) => Promise<string>;
   /** The folders of `folder` named after one of the demo's languages, sorted. */
   readonly listLocaleFolders: (folder: string) => Promise<string[]>;
