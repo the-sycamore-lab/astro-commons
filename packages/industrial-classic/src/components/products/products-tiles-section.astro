@@ -3,7 +3,7 @@
  * Products variant: every category as a white tile, its photo on top, then
  * its number of products, name and summary, three to a row on wide screens.
  * For a catalogue with many categories, or few photos.
- * Renders nothing while no category holds a product.
+ * Renders nothing while there are no categories.
  */
 import { getText } from "../../content/server";
 import { BrowseButton, Icon, Photo, SectionHeading } from "../ui";
@@ -55,7 +55,9 @@ const hasCategories = categories.length > 0;
                 )}
               </div>
               <div class="flex grow flex-col p-5">
-                <p class="eyebrow text-accent">{category.countLabel}</p>
+                {category.countLabel && (
+                  <p class="eyebrow text-accent">{category.countLabel}</p>
+                )}
                 <h3 class="mt-1 text-lg font-bold group-hover:text-accent">
                   {category.title}
                   <Icon

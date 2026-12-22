@@ -19,8 +19,8 @@ import { collectionIds } from "./collection-ids";
 import { pick } from "./pick";
 
 /**
- * The product categories that hold at least one product in this locale, by
- * `order`, each with its number of products. An empty category is left out.
+ * The product categories in this locale, by `order`, each with its number of
+ * products. A category without a product is listed too, with a count of 0.
  */
 export async function listProductCategories(
   locale: string = defaultLocale,
@@ -35,8 +35,7 @@ export async function listProductCategories(
     .map((entry) => ({
       entry,
       count: counts.get(destructureLocalizedId(entry.id).id) ?? 0,
-    }))
-    .filter(({ count }) => count > 0);
+    }));
 }
 
 export type ProductCategoryListing = {
