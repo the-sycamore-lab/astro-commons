@@ -6,7 +6,7 @@ import type { GetStaticPathsResult } from "astro";
 
 import { listProductCategories, listProducts } from "./content/server";
 
-/** One page per product category that holds a product, for /products/[category]. */
+/** One page per product category, for /products/[category]. */
 export async function getProductCategoryPageStaticPaths(
   locale: string = defaultLocale,
 ): Promise<GetStaticPathsResult> {

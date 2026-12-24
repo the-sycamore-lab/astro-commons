@@ -168,7 +168,7 @@ related: [synthetic-stickers]
 The product's description.
 ```
 
-A product names its category by id, and a product with an unknown category fails the build. A category with no product is left out of the listings and the menus, and gets no page. A partner is `{ id, name, logo, url, group, featured, colorLogo }`, each but `id` and `name` optional; a partner without a logo shows its name.
+A product names its category by id, and a product with an unknown category fails the build. A category with no product is still listed, in the menus too, and keeps its page: its card shows no product count and its page no product list. A partner is `{ id, name, logo, url, group, featured, colorLogo }`, each but `id` and `name` optional; a partner without a logo shows its name.
 
 **5. Pick the variants** of the sections that come in more than one style:
 

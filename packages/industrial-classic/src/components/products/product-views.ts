@@ -28,7 +28,7 @@ export function getProductCards(
   }));
 }
 
-/** The product categories that hold a product, as their cards show them. */
+/** The product categories, as their cards show them. */
 export async function getCategoryViews(
   locale: string,
 ): Promise<CategoryView[]> {
@@ -42,14 +42,18 @@ export async function getCategoryViews(
       image: entry.data.image,
       badge: entry.data.badge,
       href: getRelativeLocaleUrl(locale, `/products/${id}`),
-      countLabel:
-        count === 1
-          ? text.products.countOne
-          : fillWording(text.products.count, {
-              count: count.toLocaleString(locale),
-            }),
+      countLabel: getCountLabel(count),
     };
   });
+
+  function getCountLabel(count: number): string | undefined {
+    if (count === 0) return undefined;
+    return count === 1
+      ? text.products.countOne
+      : fillWording(text.products.count, {
+          count: count.toLocaleString(locale),
+        });
+  }
 }
 
 export type ProductCardView = {
@@ -71,8 +75,8 @@ export type CategoryView = {
   /** A short word on the card, e.g. "Most popular". */
   badge?: string;
   href: string;
-  /** "12 products" */
-  countLabel: string;
+  /** "12 products"; unset while the category has no product. */
+  countLabel?: string;
 };
 
 type ProductEntry = CollectionEntry<typeof collectionIds.products>;

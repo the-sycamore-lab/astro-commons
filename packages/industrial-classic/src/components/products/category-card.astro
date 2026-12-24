@@ -43,7 +43,9 @@ const imageAlt = category.image?.alt ?? category.title;
     </p>
   )}
   <div class="p-5 md:p-6">
-    <p class="eyebrow text-neutral-content/75">{category.countLabel}</p>
+    {category.countLabel && (
+      <p class="eyebrow text-neutral-content/75">{category.countLabel}</p>
+    )}
     <Tag class="mt-1 text-xl font-bold md:text-2xl">
       {category.title}
       <Icon
