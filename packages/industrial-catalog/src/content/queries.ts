@@ -121,14 +121,18 @@ export type DistributorRegion = {
   distributors: CollectionEntry<typeof collectionIds.distributors>[];
 };
 
-/** Customers, featured first. */
+/** Customers, featured first, then by `order`, then in the file's order. */
 export async function listCustomers(
   { featuredOnly = false }: CustomersQuery = {},
   locale: string = defaultLocale,
 ): Promise<CollectionEntry<typeof collectionIds.customers>[]> {
   const list = (
     await getLocalizedCollection(locale, collectionIds.customers)
-  ).toSorted((a, b) => Number(b.data.featured) - Number(a.data.featured));
+  ).toSorted(
+    (a, b) =>
+      Number(b.data.featured) - Number(a.data.featured) ||
+      a.data.order - b.data.order,
+  );
   return pick(list, featuredOnly, undefined);
 }
 

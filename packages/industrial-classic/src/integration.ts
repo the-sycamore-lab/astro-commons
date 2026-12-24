@@ -15,6 +15,10 @@
  * `seo: { index: false }` keeps the site out of search results, with `noindex`
  * on every page.
  *
+ * `paths: { customers: "/partners" }` tells the library a standard page lives
+ * at another address (the site names its file src/pages/partners.md), so its
+ * links and the empty-page check follow. See ./page-paths.ts for the pages.
+ *
  * Each installed integration's options are an option of industrialClassic() under the
  * same name, and everything their ./integration entries export is re-exported
  * here, so a client's astro.config.mjs only imports this package.
@@ -31,11 +35,16 @@ import { isBuiltPage, seoConfig } from "@sycamore-lab/astro-seo/integration";
 import { web3Forms } from "@sycamore-lab/astro-web3-forms/integration";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroConfig, AstroIntegration } from "astro";
+import type { Plugin } from "vite";
+
+import type { PagePaths, PagePathsOptions } from "./page-paths";
+import { defaultPagePaths } from "./page-paths";
 
 export function industrialClassic(
   options: IndustrialClassicOptions = {},
 ): AstroIntegration {
   let builtConfig: AstroConfig;
+  const pagePaths: PagePaths = { ...defaultPagePaths, ...options.paths };
   return {
     name: "@sycamore-lab/astro-industrial-classic",
     hooks: {
@@ -48,7 +57,7 @@ export function industrialClassic(
           // Only when unset: Astro merges this into the existing config, which
           // would repeat every locale.
           ...(config.i18n ? {} : { i18n: englishOnly }),
-          vite: { plugins: [tailwindcss()] },
+          vite: { plugins: [tailwindcss(), configModule(pagePaths)] },
           integrations: [
             mdx(),
             sitemap({
@@ -86,9 +95,26 @@ const englishOnly: AstroConfig["i18n"] = {
 export interface IndustrialClassicOptions {
   colorMode?: ColorModeOptions;
   i18n?: I18nOptions;
+  /** The standard pages a site keeps at another address: `{ customers: "/partners" }`. */
+  paths?: PagePathsOptions;
   seo?: SeoOptions;
 }
 
+const configModuleId = "virtual:sycamore-industrial-classic/config";
+const resolvedConfigModuleId = `\0${configModuleId}`;
+
+function configModule(pagePaths: PagePaths): Plugin {
+  return {
+    name: "sycamore-industrial-classic-config",
+    resolveId: (id) => (id === configModuleId ? resolvedConfigModuleId : null),
+    load: (id) =>
+      id === resolvedConfigModuleId
+        ? `export const pagePaths = ${JSON.stringify(pagePaths)};`
+        : null,
+  };
+}
+
+export type { PageId, PagePathsOptions } from "./page-paths";
 export * from "@sycamore-lab/astro-color-mode/integration";
 export * from "@sycamore-lab/astro-component-variation/integration";
 export * from "@sycamore-lab/astro-i18n/integration";

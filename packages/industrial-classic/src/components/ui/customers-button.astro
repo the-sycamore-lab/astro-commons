@@ -2,7 +2,7 @@
 /** Leads to the partners page. Renders nothing while there are no partners. */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getText, hasPageContent } from "../../content/server";
+import { getPagePath, getText, hasPageContent } from "../../content/server";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -13,8 +13,8 @@ const locale = Astro.currentLocale!;
 const text = await getText(locale);
 const { class: className = "btn-secondary", label = text.customers.seeAll } =
   Astro.props;
-const hasCustomers = await hasPageContent("/customers", locale);
-const href = getRelativeLocaleUrl(locale, "/customers");
+const hasCustomers = await hasPageContent(getPagePath("customers"), locale);
+const href = getRelativeLocaleUrl(locale, getPagePath("customers"));
 ---
 
 {hasCustomers && (

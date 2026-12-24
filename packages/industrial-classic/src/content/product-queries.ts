@@ -44,13 +44,19 @@ export type ProductCategoryListing = {
 };
 
 /**
- * Products, featured first, then in catalogue order (their category's
- * `order`, then their own). `category` keeps the products of
- * that category id (without locale). A product naming a category that has no
- * file fails the build.
+ * Products, featured first (by `featuredOrder`, those without one after), then
+ * in catalogue order (their category's `order`, then their own).
+ * `featuredFirst: false` keeps catalogue order alone. `category` keeps the
+ * products of that category id (without locale). A product naming a category
+ * that has no file fails the build.
  */
 export async function listProducts(
-  { category, featuredOnly = false, limit }: ProductsQuery = {},
+  {
+    category,
+    featuredOnly = false,
+    featuredFirst = true,
+    limit,
+  }: ProductsQuery = {},
   locale: string = defaultLocale,
 ): Promise<ProductEntry[]> {
   const [products, categories] = await Promise.all([
@@ -69,7 +75,7 @@ export async function listProducts(
   );
   const sorted = products.toSorted(
     (a, b) =>
-      Number(b.data.featured) - Number(a.data.featured) ||
+      (featuredFirst ? getFeaturedRank(a) - getFeaturedRank(b) : 0) ||
       categoryOrder.get(a.data.category)! -
         categoryOrder.get(b.data.category)! ||
       a.data.order - b.data.order,
@@ -83,6 +89,8 @@ export async function listProducts(
 export type ProductsQuery = {
   category?: string;
   featuredOnly?: boolean;
+  /** Set false to list in catalogue order, as a category's page may. */
+  featuredFirst?: boolean;
   limit?: number;
 };
 
@@ -106,6 +114,15 @@ export function getProductPath(product: ProductEntry): string {
 }
 
 type ProductEntry = CollectionEntry<typeof collectionIds.products>;
+
+/**
+ * Where a product sorts among the featured: its `featuredOrder`, a featured
+ * product without one after those, and every other product last.
+ */
+function getFeaturedRank({ data }: ProductEntry): number {
+  if (!data.featured) return Number.MAX_SAFE_INTEGER;
+  return data.featuredOrder ?? Number.MAX_SAFE_INTEGER - 1;
+}
 
 /** The entry with its id free of the locale, as business-schemas' helpers expect. */
 function withBareId<T extends { id: string }>(entry: T): T {

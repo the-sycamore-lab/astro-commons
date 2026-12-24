@@ -78,6 +78,14 @@
   }
 }
 
+/*
+ * The logo's height in the header and footer. A site with a tall or wide logo
+ * sets --logo-height (on :root, or on `footer` for the footer's alone).
+ */
+@utility logo-mark {
+  height: var(--logo-height, 1.75rem);
+}
+
 /* A white card on the grey page. */
 @utility card-panel {
   border-radius: var(--radius-box);

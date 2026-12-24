@@ -1,7 +1,8 @@
 ---
 /**
  * A partner's tile: a small white card with its logo painted in the ink color
- * (in its own colors when `colorLogo` is set), or its name set as text when
+ * (in its own colors when `colorLogo` is set, on a tile that stays white in
+ * dark mode), or its name set as text when
  * it has no logo. With a `url` the tile links to the partner's site.
  */
 import type { CustomerData } from "@sycamore-lab/astro-business-schemas/content";
@@ -19,12 +20,15 @@ const linkAttributes = customer.url
   : {};
 const logoSrc = getPublicUrl(customer.logo);
 const logoClass = customer.colorLogo ? "" : "customer-logo";
+// A logo in its own colors was drawn for a white ground, in dark mode too.
+const tileClass = customer.colorLogo && logoSrc ? "bg-white" : "bg-base-100";
 ---
 
 <Tag
   {...linkAttributes}
   class:list={[
-    "flex min-h-20 items-center justify-center overflow-hidden rounded-xl bg-base-100 p-3 text-center shadow-xs ring-1 ring-base-content/10 transition-shadow",
+    "flex min-h-20 items-center justify-center overflow-hidden rounded-xl p-3 text-center shadow-xs ring-1 ring-base-content/10 transition-shadow",
+    tileClass,
     customer.url && "hover:shadow-md",
     className,
   ]}

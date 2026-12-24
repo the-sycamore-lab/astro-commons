@@ -1,3 +1,6 @@
+// An import can't load a file of ambient declarations.
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference
+/// <reference path="../virtual-config.d.ts" />
 /**
  * The standard pages that exist only to list one collection, and the enquiry
  * page, which needs somewhere to send an enquiry. With nothing to show for a
@@ -13,13 +16,26 @@ import {
   locales,
 } from "@sycamore-lab/astro-i18n/server";
 import { getFormAction } from "@sycamore-lab/astro-web3-forms/server";
+import { pagePaths } from "virtual:sycamore-industrial-classic/config";
 
+import type { PageId } from "../page-paths";
+import { defaultPagePaths } from "../page-paths";
 import { collectionIds } from "./collection-ids";
 import { singletonEntryIds } from "./singleton-entry-ids";
 
 /**
+ * A standard page's path without base or locale: "/customers", or the one the
+ * site gave in industrialClassic({ paths }). Build every link to those pages
+ * from it.
+ */
+export function getPagePath(page: PageId): string {
+  return pagePaths[page];
+}
+
+/**
  * Whether the page at `path` ("/faq", without base or locale) has something to
  * show in this locale. Always true for a page that isn't in the list above.
+ * A page the site moved answers to both its own path and the default one.
  * The enquiry page has content when its form has somewhere to send (a
  * Web3Forms key, enquiry.email or contact.email) or the company sets any other channel.
  */
@@ -27,8 +43,10 @@ export async function hasPageContent(
   path: string,
   locale: string = defaultLocale,
 ): Promise<boolean> {
-  if (path === "/enquiry") return hasEnquiryChannel(locale);
-  const collection = pageCollections[path];
+  const defaultPath = getDefaultPagePath(path);
+  if (defaultPath === defaultPagePaths.enquiry)
+    return hasEnquiryChannel(locale);
+  const collection = pageCollections[defaultPath];
   if (!collection) return true;
   return (await getLocalizedCollection(locale, collection)).length > 0;
 }
@@ -39,6 +57,14 @@ export function removeLocaleFromRoutePattern(routePattern: string): string {
   const segments = locales.includes(first) ? rest : [first, ...rest];
   return `/${segments.join("/")}`;
 }
+
+/** The default path of the standard page a site keeps at `path`, else `path`. */
+function getDefaultPagePath(path: string): string {
+  const page = pageIds.find((id) => pagePaths[id] === path);
+  return page ? defaultPagePaths[page] : path;
+}
+
+const pageIds = Object.keys(defaultPagePaths) as PageId[];
 
 async function hasEnquiryChannel(locale: string): Promise<boolean> {
   const {
@@ -56,8 +82,8 @@ async function hasEnquiryChannel(locale: string): Promise<boolean> {
 
 const pageCollections: Record<string, PageCollectionId | undefined> = {
   "/products": collectionIds.products,
-  "/customers": collectionIds.customers,
-  "/faq": collectionIds.faqs,
+  [defaultPagePaths.customers]: collectionIds.customers,
+  [defaultPagePaths.faq]: collectionIds.faqs,
 };
 
 type PageCollectionId =

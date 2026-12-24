@@ -93,6 +93,8 @@ export const companySchema = z.object({
   strengthsImage: imageSlot.optional(),
   /** Photos of the company at work, beside the about page's text. */
   photos: z.array(imageSlot).default([]),
+  /** A wide photo of the shop floor, set beside the equipment's title and intro. */
+  equipmentImage: imageSlot.optional(),
   /** The machines the company works with, each with a photo. */
   equipment: z
     .array(

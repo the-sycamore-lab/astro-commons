@@ -11,6 +11,8 @@ export const customerSchema = z.object({
   group: z.string().optional(),
   /** Featured customers come first. */
   featured: z.boolean().default(false),
+  /** Lower numbers come first; equal numbers keep the file's order. */
+  order: z.number().default(0),
   /** Set when the logo is already in color, so templates don't turn it grayscale. */
   colorLogo: z.boolean().default(false),
 });

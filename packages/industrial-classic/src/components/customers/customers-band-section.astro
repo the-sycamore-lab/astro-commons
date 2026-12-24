@@ -7,7 +7,7 @@
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getText, listCustomers } from "../../content/server";
+import { getPagePath, getText, listCustomers } from "../../content/server";
 import { getPublicUrl, Icon } from "../ui";
 import type { CustomersComponentProps } from "./customers-component-props";
 
@@ -24,7 +24,7 @@ const customers = (await listCustomers(query, locale))
   .slice(0, limit)
   .map(({ data }) => ({ ...data, logoSrc: getPublicUrl(data.logo) }));
 const hasCustomers = customers.length > 0;
-const customersHref = getRelativeLocaleUrl(locale, "/customers");
+const customersHref = getRelativeLocaleUrl(locale, getPagePath("customers"));
 ---
 
 {hasCustomers && (

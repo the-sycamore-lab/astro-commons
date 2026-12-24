@@ -7,6 +7,7 @@
  * HotlineNote) to build a hero that leaves some of them out.
  */
 import { getText } from "../../content/server";
+import { splitHeadline } from "./headline";
 import type { HeroComponentProps } from "./hero-component-props";
 
 type Props = HeroComponentProps;
@@ -17,10 +18,7 @@ const {
   intro = text.hero.intro,
 } = Astro.props;
 const hasMedia = Astro.slots.has("media");
-// A space before the highlight, unless the title ends in Chinese or Japanese.
-const gap = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]$/u.test(title)
-  ? ""
-  : " ";
+const headline = splitHeadline(title, highlight);
 const hasActions = Astro.slots.has("actions");
 const hasBottom = Astro.slots.has("bottom");
 ---
@@ -38,9 +36,11 @@ const hasBottom = Astro.slots.has("bottom");
     ></div>
     <div class="max-w-2xl px-6 py-14 sm:px-12 sm:py-20 lg:py-28">
       <h1 class="text-3xl font-display sm:text-4xl lg:text-6xl">
-        {title}
-        {gap}
-        {highlight && <span class="text-primary">{highlight}</span>}
+        {headline.before}
+        {headline.highlight && (
+          <span class="text-primary">{headline.highlight}</span>
+        )}
+        {headline.after}
       </h1>
       <p class="mt-4 text-lg text-pretty text-neutral-content/85">{intro}</p>
       {hasActions && (

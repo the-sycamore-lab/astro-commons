@@ -1,7 +1,7 @@
 import { defaultLocale } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getText, hasPageContent } from "../../content/server";
+import { getPagePath, getText, hasPageContent } from "../../content/server";
 
 /**
  * Navigation: the standard pages, home first. A page that only lists a
@@ -47,9 +47,9 @@ const standardPages: {
 }[] = [
   { label: "home", path: "/", primary: true },
   { label: "products", path: "/products", primary: true },
-  { label: "about", path: "/about", primary: true },
-  { label: "customers", path: "/customers", primary: true },
-  { label: "faq", path: "/faq", primary: false },
-  { label: "contact", path: "/contact", primary: true },
-  { label: "enquiry", path: "/enquiry", primary: false },
+  { label: "about", path: getPagePath("about"), primary: true },
+  { label: "customers", path: getPagePath("customers"), primary: true },
+  { label: "faq", path: getPagePath("faq"), primary: false },
+  { label: "contact", path: getPagePath("contact"), primary: true },
+  { label: "enquiry", path: getPagePath("enquiry"), primary: false },
 ];

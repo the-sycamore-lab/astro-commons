@@ -2,7 +2,8 @@
 /**
  * The header's logo, linking home: the SVG from company.yaml with the
  * company's name set beside it (unless logo.wordmark says the SVG spells it),
- * or the name alone.
+ * or the name alone. The SVG is as tall as --logo-height (1.75rem unless the
+ * site's stylesheet sets it).
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -37,7 +38,7 @@ const showName = !logo.svg || !logo.wordmark;
   class:list={["inline-flex min-w-0 items-center gap-2.5", className]}
   aria-label={text.logoHome}
 >
-  {showMark && <LogoMark class="h-7" decorative />}
+  {showMark && <LogoMark class="logo-mark" decorative />}
   {showName && (
     <span class="text-base leading-tight font-extrabold tracking-tight sm:text-xl">
       {logo.text}
