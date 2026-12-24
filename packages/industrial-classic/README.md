@@ -39,7 +39,7 @@ export default defineConfig({
 });
 ```
 
-It adds Tailwind, MDX, the sitemap, the color mode, the dev variant switcher and the Web3Forms key. `industrialClassic({ colorMode: { default: "system", toggle: true } })` sets the starting mode and the light/dark button in the header.
+It adds Tailwind, MDX, the sitemap, the color mode, the dev variant switcher and the Web3Forms key. `industrialClassic({ colorMode: { default: "system", toggle: true } })` sets the starting mode and the light/dark button in the header. `paths: { customers: "/partners" }` tells the library a standard page lives at another address, when the site names its file `src/pages/partners.md`.
 
 **2. Use the library's content collections.**
 
@@ -61,6 +61,14 @@ Each theme file defines daisyUI's `light` and `dark` themes:
 - **`jade.css`**: a light grey page with white cards, a jade green for figures, links and the brand button, and a warm orange for every call to action; charcoal in dark mode.
 - **`marine.css`**: a cool slate page with white cards, a deep marine blue for figures, links and the brand button, and a signal amber for every call to action; navy in dark mode.
 
+The logo is 1.75rem high in the header and the footer. A wide wordmark may need more: set `--logo-height` in the same file, on `:root` for both or on `footer` for the footer's alone. The logo carries the class `logo-mark` for anything else it needs, such as a plate behind it in dark mode.
+
+```css
+:root {
+  --logo-height: 2.5rem;
+}
+```
+
 **4. Describe the company** in `src/content/<locale>/`: the company's details in `company.yaml`, one Markdown file per entry in `product-categories/` and `products/`, and the lists `customers.yaml` and `faqs.yaml`. Optional fields can be left out: whatever displays them, from a label to a whole section, is then left out too. In `faqs.yaml`, `order` (a number, default 0) sets where a question sits: lower numbers first, equal numbers in the file's order.
 
 ```yaml
@@ -75,7 +83,7 @@ logo:
   svg: /logo.svg # in public/; without it the name is set as text
   ratio: 1 # width ÷ height of the SVG
   monochrome: true # paint it in the theme's ink (default); false shows the file's own colors
-  wordmark: false # true when the SVG already spells the name
+  wordmark: false # true when the SVG already spells the name; then set --logo-height (below) to suit it
 image: /images/share.jpg # the link-preview picture, 1200×630
 heroImage: { src: /images/press.jpg, alt: … } # beside the hero's headline
 hotlineImage: { src: /images/press-wide.jpg, alt: … } # behind the hotline banner, faded
@@ -115,6 +123,7 @@ stats: # one white card split in cells, the figures large in the brand color
 strengths:
   - { title: Our own factory, body: …, icon: factory }
 strengthsImage: { alt: Color print sheets on the offset press } # the wide photo over them
+equipmentImage: { alt: Staff running the label press } # optional: a wide photo beside the equipment's title
 photos: # beside the about page's text, two to a row
   - { src: /images/cutter.jpg, alt: Staff operating the paper cutter }
 equipment:
@@ -153,6 +162,7 @@ summary: Labels on the roll for hand or machine application.
 category: labels-and-stickers
 sku: KF-RL # the model number, beside the name
 featured: true # a hot item
+featuredOrder: 1 # optional: its place among the hot items; those without one follow
 order: 1
 images: # the first is the large one; leave out src until the photo exists
   - { src: /images/products/roll-labels-1.webp, alt: …, caption: … }
@@ -168,7 +178,7 @@ related: [synthetic-stickers]
 The product's description.
 ```
 
-A product names its category by id, and a product with an unknown category fails the build. A category with no product is still listed, in the menus too, and keeps its page: its card shows no product count and its page no product list. A partner is `{ id, name, logo, url, group, featured, colorLogo }`, each but `id` and `name` optional; a partner without a logo shows its name.
+A product names its category by id, and a product with an unknown category fails the build. A category with no product is still listed, in the menus too, and keeps its page: its card shows no product count and its page no product list. A partner is `{ id, name, logo, url, group, featured, order, colorLogo }`, each but `id` and `name` optional; partners are listed featured first, then by `order`, then as the file lists them. A partner without a logo shows its name, and a `colorLogo` keeps a white tile in dark mode.
 
 **5. Pick the variants** of the sections that come in more than one style:
 
@@ -202,7 +212,7 @@ export const {
 | `CustomersSection` | `CustomersWallSection` (logos on small white cards, six to a row, with "See all partners"), `CustomersBandSection` (one faded row of logos on a white band)                                                     |
 | `CtaSection`       | `CtaHotlineSection` (a dark banner led by the hotline over `hotlineImage`, with the quote email and "Contact us"), `CtaBandSection` (a band in the brand color: "Get a quote" and the hotline)                  |
 
-`ProductsSection` takes `title`, `intro` and `seeAll`; `CustomersSection` takes `title`, `featuredOnly`, `limit` and `seeAll`; `HeroSection` takes `title`, `highlight` and `intro`; `CtaSection` takes `title` and `intro`. On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
+`ProductsSection` takes `title`, `intro` and `seeAll`; `CustomersSection` takes `title`, `featuredOnly`, `limit` and `seeAll`; `HeroSection` takes `title`, `highlight` and `intro` (a `highlight` the title contains is colored where it stands, any other follows the title); `CtaSection` takes `title` and `intro`. On the dev server, a button on each of these sections cycles through its variants, so you can compare them in place.
 
 **Recomposing.** The headers, footers, mobile menu, heroes, CTAs and the contact and enquiry pages' bodies are also sold in parts, for a site that wants one without some of its blocks. Each is a `…Container` (the frame, with named slots) filled with parts that read their own data and render nothing without it:
 
@@ -295,11 +305,11 @@ import Layout from "./layout.astro";
 
 The sections read the company's details themselves. Most take `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-industrial-classic/server`: `PageHeader` (`centered` for the contact page), `StatsSection`, `FeaturedProductsSection` (the hot items, at `#hot-items`; `seeAll={false}` on the products page itself), `CategoryIntroSection` (a category's text, highlights and photo), `ProductListSection` (a category's products), `OtherCategoriesSection`, `ProductDetailSection` (a product page's body), `RelatedProductsSection`, `StrengthsSection`, `AboutSection` (the about page's text beside `photos`), `EquipmentSection`, `CommitmentSection`, `CustomersListSection` (the partners page), `FaqSection` (`hideHeading` under a page header that says it), `ContactSection`, `EnquirySection`, `ProseSection` and `MessageSection`. The UI blocks include `CallButton`, `WhatsAppButton`, `EnquireButton` (takes `product` to fill the form), `BrowseButton`, `CustomersButton`, `ContactButton`, `ContactLinks` (a button per contact channel; takes `title`, `lead`, `exclude` and `buttonClass`), `ProductCard`, `CategoryCard`, `ProductGallery`, `QuotePanel`, `CustomerTile`, `SectionHeading` (an `action` slot beside the title), `Logo`, `LogoMark`, `Icon` and `Photo` (a grey placeholder until `src` is set).
+Sections with a single style are imported straight from `@sycamore-lab/astro-industrial-classic/server`: `PageHeader` (`centered` for the contact page), `StatsSection`, `FeaturedProductsSection` (the hot items, at `#hot-items`; `seeAll={false}` on the products page itself), `CategoryIntroSection` (a category's text, highlights and photo), `ProductListSection` (a category's products, featured first; `featuredFirst={false}` lists them by `order` alone), `OtherCategoriesSection`, `ProductDetailSection` (a product page's body), `RelatedProductsSection`, `StrengthsSection`, `AboutSection` (the about page's text beside `photos`), `EquipmentSection`, `CommitmentSection`, `CustomersListSection` (the partners page), `FaqSection` (`hideHeading` under a page header that says it), `ContactSection`, `EnquirySection`, `ProseSection` and `MessageSection`. The UI blocks include `CallButton`, `WhatsAppButton`, `EnquireButton` (takes `product` to fill the form), `BrowseButton`, `CustomersButton`, `ContactButton`, `ContactLinks` (a button per contact channel; takes `title`, `lead`, `exclude` and `buttonClass`), `ProductCard`, `CategoryCard`, `ProductGallery`, `QuotePanel`, `CustomerTile`, `SectionHeading` (an `action` slot beside the title), `Logo`, `LogoMark`, `Icon` and `Photo` (a grey placeholder until `src` is set).
 
 Pages read their data with `listProductCategories`, `listProducts`, `listRelatedProducts`, `getProductPath`, `listCustomers`, `listStats`, `listFaqs`, `getQuoteEmail` and `getText`; `getProductCards` and `getCategoryViews` give products and categories as the cards show them. `getProductCategoryPageStaticPaths` and `getProductPageStaticPaths` give `products/[category]/index.mdx` and `products/[category]/[product].mdx` their paths. Content paths to files in `public/` follow a sub-path `base` through `getPublicUrl`.
 
-The header, footer and buttons link to the standard pages: `/products`, `/about`, `/customers`, `/faq`, `/contact`, `/enquiry` and `/privacy`, plus `/thanks` for the request form. A site keeps a page file for each.
+The header, footer and buttons link to the standard pages: `/products`, `/about`, `/customers`, `/faq`, `/contact`, `/enquiry` and `/privacy`, plus `/thanks` for the request form. A site keeps a page file for each. A site that keeps `/about`, `/customers`, `/faq`, `/contact` or `/enquiry` at another address names the file as it likes and says so in `industrialClassic({ paths: { customers: "/partners" } })`: the navigation, the buttons, the "see all" links and the empty-page check follow, and `getPagePath("customers")` gives the path to a site's own links.
 
 A page that only lists something follows the content: while it is empty for a locale, the links to the page go, the page isn't built (a 404 on the dev server) and the sitemap leaves it out. That covers `/products` (`products/`), `/customers` (`customers.yaml`) and `/faq` (`faqs.yaml`). So a client with no FAQs empties `faqs.yaml` to `[]` and leaves `src/pages/faq.md` alone. `/enquiry` goes when the form has nowhere to send and `contact` sets no other channel. Keep a collection filled or empty in every locale together, since the language switcher and the hreflang links expect each page in every locale.
 

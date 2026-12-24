@@ -61,6 +61,11 @@ export const productSchema = z.object({
   related: z.array(z.string()).default([]),
   /** Featured products come first. */
   featured: z.boolean().default(false),
+  /**
+   * A featured product's place among the featured ones, lower numbers first.
+   * Those without one follow, in catalogue order.
+   */
+  featuredOrder: z.number().optional(),
   /** Lower numbers come first. */
   order: z.number().default(0),
 });

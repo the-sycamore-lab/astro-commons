@@ -1,7 +1,8 @@
 ---
 /**
  * Footer column with the company's legal name and address, phone, fax,
- * email and opening hours, each beside its icon and each when company sets
+ * email, the address quote requests go to (enquiry.email, when it isn't the
+ * email) and opening hours, each beside its icon and each when company sets
  * it. Renders nothing when none is set.
  */
 import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
@@ -26,10 +27,22 @@ const text = await getText(locale);
 const addressLines = await getCompanyAddressLines(locale);
 const legalName = company.legalName ?? company.name;
 const emailHref = contact.email && `mailto:${contact.email}`;
+const { email: enquiryEmail } = company.enquiry;
+const quoteEmail =
+  enquiryEmail && enquiryEmail !== contact.email ? enquiryEmail : undefined;
+const quoteEmailHref = quoteEmail && `mailto:${quoteEmail}`;
+const quoteEmailLabel = quoteEmail
+  ? `${quoteEmail} (${text.contact.quoteEmailTitle})`
+  : undefined;
 const hasAddress = addressLines.length > 0;
 const hasHours = hours.length > 0;
 const hasDetails = Boolean(
-  hasAddress || contact.phone || contact.fax || contact.email || hasHours,
+  hasAddress ||
+  contact.phone ||
+  contact.fax ||
+  contact.email ||
+  quoteEmail ||
+  hasHours,
 );
 const iconClass = "mt-0.5 shrink-0 text-accent";
 const linkClass = "transition-colors hover:text-accent";
@@ -89,6 +102,19 @@ const linkClass = "transition-colors hover:text-accent";
           />
           <a href={emailHref} class:list={[linkClass, "wrap-anywhere"]}>
             {contact.email}
+          </a>
+        </p>
+      )}
+      {quoteEmailHref && (
+        <p class="flex gap-3">
+          <Icon
+            name="swatch"
+            size={16}
+            class={iconClass}
+            label={text.contact.quoteEmailTitle}
+          />
+          <a href={quoteEmailHref} class:list={[linkClass, "wrap-anywhere"]}>
+            {quoteEmailLabel}
           </a>
         </p>
       )}

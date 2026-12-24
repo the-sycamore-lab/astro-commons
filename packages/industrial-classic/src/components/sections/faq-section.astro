@@ -6,7 +6,12 @@
 import { getFaqPageJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { getText, hasPageContent, listFaqs } from "../../content/server";
+import {
+  getPagePath,
+  getText,
+  hasPageContent,
+  listFaqs,
+} from "../../content/server";
 import { Icon } from "../ui";
 
 interface Props {
@@ -25,8 +30,8 @@ const {
   hideHeading = false,
 } = Astro.props;
 const faqs = await listFaqs({ homeOnly }, locale);
-const faqHref = getRelativeLocaleUrl(locale, "/faq");
-const showAll = homeOnly && (await hasPageContent("/faq", locale));
+const faqHref = getRelativeLocaleUrl(locale, getPagePath("faq"));
+const showAll = homeOnly && (await hasPageContent(getPagePath("faq"), locale));
 const hasFaqs = faqs.length > 0;
 const listClass = hideHeading ? "md:col-span-5" : "md:col-span-3";
 const faqPage = getFaqPageJsonLd(

@@ -1,7 +1,7 @@
 ---
 /**
- * Every product of one category, as photo tiles under a heading, for the
- * category's page, with ItemList structured data. Renders nothing when the
+ * Every product of one category (featured first, unless `featuredFirst` is
+ * false), as photo tiles under a heading, for the category's page, with ItemList structured data. Renders nothing when the
  * category holds no product.
  */
 import { getItemListJsonLd, JsonLd } from "@sycamore-lab/astro-seo/server";
@@ -15,12 +15,18 @@ interface Props {
   /** The category's id, without locale. */
   category: string;
   title?: string;
+  /** Set false to list the products by `order` alone, featured or not. */
+  featuredFirst?: boolean;
 }
 const locale = Astro.currentLocale!;
 const text = await getText(locale);
-const { category, title = text.products.category.products } = Astro.props;
+const {
+  category,
+  title = text.products.category.products,
+  featuredFirst = true,
+} = Astro.props;
 const products = getProductCards(
-  await listProducts({ category }, locale),
+  await listProducts({ category, featuredFirst }, locale),
   locale,
 );
 const hasProducts = products.length > 0;

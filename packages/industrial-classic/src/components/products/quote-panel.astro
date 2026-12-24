@@ -10,6 +10,7 @@ import { getLocalizedEntry } from "@sycamore-lab/astro-i18n/server";
 
 import {
   collectionIds,
+  getPagePath,
   getQuoteEmail,
   getText,
   hasPageContent,
@@ -35,7 +36,7 @@ const text = await getText(locale);
 const { quote } = text.products;
 const quoteEmail = await getQuoteEmail(locale);
 const quoteEmailHref = quoteEmail && `mailto:${quoteEmail}`;
-const hasEnquiryPage = await hasPageContent("/enquiry", locale);
+const hasEnquiryPage = await hasPageContent(getPagePath("enquiry"), locale);
 const hasLines = Boolean(contact.phone || quoteEmail);
 const hasPanel = hasLines || hasEnquiryPage;
 const showOr = hasLines && hasEnquiryPage;

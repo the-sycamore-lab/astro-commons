@@ -7,6 +7,7 @@
  * HeroImage) to build a hero that leaves some of them out.
  */
 import { getText } from "../../content/server";
+import { splitHeadline } from "./headline";
 import type { HeroComponentProps } from "./hero-component-props";
 
 type Props = HeroComponentProps;
@@ -16,10 +17,7 @@ const {
   highlight = text.hero.highlight,
   intro = text.hero.intro,
 } = Astro.props;
-// A space before the highlight, unless the title ends in Chinese or Japanese.
-const gap = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]$/u.test(title)
-  ? ""
-  : " ";
+const headline = splitHeadline(title, highlight);
 const hasActions = Astro.slots.has("actions");
 const media = Astro.slots.has("media")
   ? (await Astro.slots.render("media")).trim()
@@ -32,9 +30,11 @@ const layoutClass = hasMedia ? "md:grid-cols-2 md:items-center" : "";
   <div class:list={["wrap grid gap-8 py-10 sm:py-14 md:gap-10", layoutClass]}>
     <div>
       <h1 class="text-3xl font-display sm:text-4xl lg:text-6xl">
-        {title}
-        {gap}
-        {highlight && <span class="text-accent">{highlight}</span>}
+        {headline.before}
+        {headline.highlight && (
+          <span class="text-accent">{headline.highlight}</span>
+        )}
+        {headline.after}
       </h1>
       <p class="mt-4 text-lg text-pretty text-base-content/75 lg:w-4/5">
         {intro}
