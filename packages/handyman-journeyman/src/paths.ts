@@ -14,6 +14,14 @@ export async function getServicePageStaticPaths(
   );
 }
 
+export async function getPostPageStaticPaths(
+  locale: string = defaultLocale,
+): Promise<GetStaticPathsResult> {
+  return getStaticPathFromEntries(
+    await getLocalizedCollection(locale, collectionIds.posts),
+  );
+}
+
 /** Each page gets its area (name, region, blurb, …) as the `area` prop. */
 export async function getAreaPageStaticPaths(
   locale: string = defaultLocale,

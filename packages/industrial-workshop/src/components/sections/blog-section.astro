@@ -1,0 +1,90 @@
+---
+/**
+ * The newest blog posts from src/content/blog/, each a ticket: the date and
+ * author over a perforation, the cover photo, the title and the summary. A
+ * post without a cover is a written card, its summary in large type. Pass
+ * `exclude` (a post's id) under that post. Renders nothing when there are no
+ * posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { PostsQuery } from "../../content/server";
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo, SectionHeading } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+type Props = PostsQuery & {
+  title?: string;
+  intro?: string;
+};
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.blog.title,
+  intro = text.blog.intro,
+  ...query
+} = Astro.props;
+const posts = (await getPostViews(await listPosts(query, locale), locale)).map(
+  (post) => ({
+    ...post,
+    summaryClass: post.cover
+      ? "mt-2 text-base-content/75"
+      : "mt-5 text-xl leading-snug font-bold tracking-tight sm:text-2xl",
+  }),
+);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li class="group relative flex flex-col ticket transition-transform hover:-translate-y-0.5 motion-reduce:transition-none">
+            <PostMeta post={post} class="px-5 py-3" />
+            <div
+              class="perforation [--hole:var(--color-base-100)]"
+              aria-hidden="true"
+            />
+            {post.cover && (
+              <div class="px-3 pt-3">
+                <Photo
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  class="aspect-16/10 w-full"
+                />
+              </div>
+            )}
+            <div class="flex flex-1 flex-col px-5 pt-5 pb-6">
+              <h3 class="font-display text-2xl">
+                <a
+                  href={post.href}
+                  class="group-hover:underline after:absolute after:inset-0"
+                >
+                  {post.title}
+                </a>
+              </h3>
+              <p class={post.summaryClass}>{post.summary}</p>
+              <span
+                class="mt-auto inline-flex items-center gap-2 pt-6 font-semibold"
+                aria-hidden="true"
+              >
+                {text.blog.readMore}
+                <Icon name="arrow" size={18} />
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-12">
+        <a href={blogHref} class="btn btn-outline">
+          <span>{text.blog.seeAll}</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      </p>
+    </div>
+  </section>
+)}

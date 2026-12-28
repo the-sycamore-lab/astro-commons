@@ -1,0 +1,67 @@
+---
+/**
+ * The newest blog posts from src/content/blog/ as cards: the cover photo, or a
+ * written card for a post without one. Pass `exclude` (a post's id) under that
+ * post. Renders nothing when there are no posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo, SectionHeading } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+  /** Leave out the post with this id. */
+  exclude?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.blog.title, intro, ...query } = Astro.props;
+const posts = await getPostViews(await listPosts(query, locale), locale);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li class="flex flex-col">
+            {post.cover ? (
+              <Photo
+                src={post.cover.src}
+                alt={post.cover.alt}
+                class="aspect-4/3 w-full rounded-box"
+              />
+            ) : (
+              <div class="flex aspect-4/3 flex-col justify-between rounded-box border-t-4 border-primary bg-base-200 p-6">
+                <Icon name="message" size={32} class="text-primary" />
+                <p class="font-display text-2xl leading-snug">{post.summary}</p>
+              </div>
+            )}
+            <PostMeta post={post} class="mt-4" />
+            <h3 class="mt-1 font-display text-2xl">
+              <a href={post.href} class="hover:underline">
+                {post.title}
+              </a>
+            </h3>
+            {post.cover && (
+              <p class="mt-2 text-base-content/75">{post.summary}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8">
+        <a href={blogHref} class="link font-semibold">
+          {text.blog.seeAll}
+        </a>
+      </p>
+    </div>
+  </section>
+)}

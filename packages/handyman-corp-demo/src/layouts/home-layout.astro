@@ -2,6 +2,7 @@
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-corp/server";
 import {
   AreasListSection,
+  BlogSection,
   CouponsSection,
   FaqSection,
   FinancingSection,
@@ -46,4 +47,5 @@ const props = unpackPageLayoutProps(Astro.props);
   <FinancingSection />
   <AreasListSection showMap={false} />
   <FaqSection homeOnly />
+  <BlogSection limit={3} />
 </Layout>

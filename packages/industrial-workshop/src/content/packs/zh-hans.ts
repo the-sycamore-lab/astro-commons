@@ -14,6 +14,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         products: "产品",
         customers: "客户",
         works: "案例展示",
+        blog: "车间笔记",
         about: "关于我们",
         faq: "常见问题",
         contact: "联系我们",
@@ -83,6 +84,15 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       readStory: "查看案例",
       productTitle: "使用此产品的案例",
       play: "播放视频",
+    },
+    blog: {
+      title: "车间笔记",
+      intro:
+        "把生产中学到的经验写下来：怎样准备订单、如何选择，以及车间的新动态。",
+      seeAll: "全部笔记",
+      readMore: "阅读全文",
+      by: "作者：{author}",
+      more: "更多车间笔记",
     },
     stats: {
       title: "数据一览",

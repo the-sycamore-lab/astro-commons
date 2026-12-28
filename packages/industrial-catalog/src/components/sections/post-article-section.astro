@@ -1,0 +1,66 @@
+---
+/**
+ * Body of a post's page: its date, author and topics in the margin, then the
+ * cover photo in its frame (when it has one) and the article itself, with
+ * Article structured data.
+ */
+import {
+  getArticleJsonLd,
+  getBusinessId,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getPublicUrl, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import PostTags from "./post-tags.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  post: CollectionEntry<typeof collectionIds.posts>;
+}
+const { post: entry } = Astro.props;
+const locale = Astro.currentLocale!;
+const [post] = await getPostViews([entry], locale);
+const { Content } = await render(entry);
+const base = Astro.site ?? Astro.url;
+const imageSrc = getPublicUrl(entry.data.image);
+const article = {
+  ...getArticleJsonLd({
+    headline: post.title,
+    description: post.summary,
+    url: new URL(Astro.url.pathname, base).href,
+    image: imageSrc && new URL(imageSrc, base).href,
+    locale,
+    businessId: getBusinessId(Astro.site),
+  }),
+  datePublished: entry.data.date.toISOString(),
+};
+---
+
+<section class="wrap pb-24">
+  <article class="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
+    <div class="flex flex-col gap-4">
+      <PostMeta post={post} class="lg:flex-col" />
+      <PostTags post={post} />
+    </div>
+    <div class="min-w-0">
+      {post.cover && (
+        <div class="mb-10 max-w-3xl rounded-box border hairline bg-base-200 p-3">
+          <Photo
+            src={post.cover.src}
+            alt={post.cover.alt}
+            class="aspect-video w-full rounded-[calc(var(--radius-box)-0.25rem)]"
+            priority
+          />
+        </div>
+      )}
+      <div class="prose-catalog max-w-2xl text-lg">
+        <Content />
+      </div>
+    </div>
+  </article>
+  <JsonLd data={article} />
+</section>

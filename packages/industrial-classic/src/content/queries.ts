@@ -8,6 +8,7 @@
  */
 import {
   defaultLocale,
+  destructureLocalizedId,
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
@@ -130,6 +131,23 @@ export async function listFaqs(
 
 export type FaqsQuery = {
   homeOnly?: boolean;
+};
+
+/** Blog posts, newest first. `exclude` leaves out one post, by its id without locale. */
+export async function listPosts(
+  { limit, exclude }: PostsQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.posts>[]> {
+  const list = (await getLocalizedCollection(locale, collectionIds.posts))
+    .filter((post) => destructureLocalizedId(post.id).id !== exclude)
+    .toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return limit ? list.slice(0, limit) : list;
+}
+
+export type PostsQuery = {
+  limit?: number;
+  /** Leave out the post with this id. */
+  exclude?: string;
 };
 
 async function getStatCounts(

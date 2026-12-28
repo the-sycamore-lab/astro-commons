@@ -2,6 +2,7 @@
 import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-solo/server";
 import {
   AreasListSection,
+  BlogSection,
   CredentialsSection,
   FaqSection,
   HowIWorkSection,
@@ -36,6 +37,7 @@ const props = unpackPageLayoutProps(Astro.props);
   <ReviewsSection featuredOnly limit={2} />
   <HowIWorkSection />
   <FaqSection homeOnly />
+  <BlogSection limit={3} />
   <AreasListSection showMap={false} />
   <CtaSection />
 </Layout>

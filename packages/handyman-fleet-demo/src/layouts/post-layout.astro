@@ -1,0 +1,41 @@
+---
+/** For each locale's blog/[slug].mdx: one page per post in blog/. */
+import {
+  BlogSection,
+  BookButton,
+  collectionIds,
+  getLocalizedEntry,
+  getText,
+  PageHeader,
+  PostArticleSection,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+import type { MDXLayoutProps } from "astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = MDXLayoutProps<Record<string, never>>;
+const locale = Astro.currentLocale!;
+const post = await getLocalizedEntry(
+  locale,
+  collectionIds.posts,
+  Astro.params.slug!,
+);
+const { title, summary, image, imageAlt } = post.data;
+const text = await getText(locale);
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+<Layout title={title} description={summary} image={image} imageAlt={imageAlt}>
+  <PageHeader
+    title={title}
+    intro={summary}
+    crumbs={[{ label: text.nav.links.blog, href: blogHref }, { label: title }]}
+  >
+    <BookButton class="btn-primary" />
+  </PageHeader>
+  <PostArticleSection post={post} />
+  <BlogSection exclude={Astro.params.slug} title={text.blog.more} limit={3} />
+  <CtaSection />
+</Layout>

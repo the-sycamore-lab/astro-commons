@@ -92,7 +92,7 @@ function formatNextSteps(options: CreateOptions): string {
     "  npm install",
     "  npm run run",
     "",
-    `Languages: ${options.locales.join(", ")}.${options.blank ? " The demo's reviews, team, specials, works and about story are emptied." : ""}`,
+    `Languages: ${options.locales.join(", ")}.${options.blank ? " The demo's reviews, team, specials, works, blog posts and about story are emptied." : ""}`,
     "Then replace the demo's facts and wording: the site in astro.config.mjs, src/content/ and src/pages/ (see README.md).",
     "",
   ].join("\n");

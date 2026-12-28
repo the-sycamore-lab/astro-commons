@@ -1,5 +1,7 @@
 import { z } from "astro/zod";
 
+import { blogTextSchema } from "./blog-text-schema";
+
 const step = z.object({ title: z.string(), body: z.string() });
 
 /**
@@ -23,6 +25,7 @@ export const textSchema = z.object({
       contact: key(),
       home: key(),
       works: key(),
+      blog: key(),
     }),
     main: key(),
     footer: key(),
@@ -152,6 +155,7 @@ export const textSchema = z.object({
     areaTitle: key(),
     play: key(),
   }),
+  blog: blogTextSchema.optional(),
   commercial: group({
     accounts: key(),
     servicesTitle: key(),

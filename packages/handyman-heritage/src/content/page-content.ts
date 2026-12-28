@@ -35,6 +35,7 @@ export function removeLocaleFromRoutePattern(routePattern: string): string {
 const pageCollections: Record<string, PageCollectionId | undefined> = {
   "/services": collectionIds.services,
   "/works": collectionIds.works,
+  "/blog": collectionIds.posts,
   "/specials": collectionIds.specials,
   "/service-areas": collectionIds.areas,
   "/reviews": collectionIds.reviews,
@@ -44,6 +45,7 @@ const pageCollections: Record<string, PageCollectionId | undefined> = {
 type PageCollectionId =
   | typeof collectionIds.services
   | typeof collectionIds.works
+  | typeof collectionIds.posts
   | typeof collectionIds.specials
   | typeof collectionIds.areas
   | typeof collectionIds.reviews

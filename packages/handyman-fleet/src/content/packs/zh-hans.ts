@@ -25,6 +25,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         contact: "预约与联系",
         home: "首页",
         works: "工单记录",
+        blog: "博客",
       },
       main: "主菜单",
       footer: "页脚",
@@ -146,6 +147,14 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       serviceTitle: "这项服务的工单记录",
       areaTitle: "这个区域的近期工单",
       play: "播放视频",
+    },
+    blog: {
+      title: "一线笔记",
+      intro: "技师的实用建议，还有调度中心的最新动态。",
+      seeAll: "查看全部一线笔记",
+      readMore: "阅读全文",
+      by: "作者：{author}",
+      more: "更多一线笔记",
     },
     commercial: {
       accounts: "拨打商业服务专线",

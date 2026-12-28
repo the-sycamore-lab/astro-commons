@@ -1,0 +1,52 @@
+---
+/**
+ * The newest blog posts from src/content/blog/, as entries down the reading
+ * column between rules: the title and summary with the cover photo beside
+ * them, or a written note card for a post without one. Pass `exclude` (a
+ * post's id) under that post. Renders nothing when there are no posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listPosts } from "../../content/server";
+import { SectionHeading } from "../ui";
+import PostNote from "./post-note.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+  /** Leave out the post with this id. */
+  exclude?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.blog.title,
+  intro = text.blog.intro,
+  ...query
+} = Astro.props;
+const posts = await getPostViews(await listPosts(query, locale), locale);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="border-y border-base-content/20">
+        {posts.map((post) => (
+          <li class="border-b border-dashed border-base-content/20 py-8 last:border-b-0">
+            <PostNote post={post} />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6">
+        <a href={blogHref} class="link font-semibold link-primary">
+          {text.blog.seeAll}
+        </a>
+      </p>
+    </div>
+  </section>
+)}

@@ -21,6 +21,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       links: {
         services: "服务项目",
         works: "施工案例",
+        blog: "店里手记",
         specials: "优惠活动",
         serviceAreas: "服务区域",
         reviews: "客户评价",
@@ -134,6 +135,14 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       serviceTitle: "类似的施工案例",
       areaTitle: "附近的施工案例",
       play: "播放视频",
+    },
+    blog: {
+      title: "店里手记",
+      intro: "我们一家在别人家地下室里学到的经验，趁干活的空当记了下来。",
+      seeAll: "阅读全部手记",
+      readMore: "阅读这篇手记",
+      by: "作者：{author}",
+      more: "更多店里手记",
     },
     cta: {
       signboard: {

@@ -14,6 +14,7 @@
  */
 import {
   customerSchema,
+  postSchema,
   productCategorySchema,
   productSchema,
   workSchema,
@@ -85,5 +86,11 @@ export const collections = {
   [collectionIds.works]: defineCollection({
     loader: localizedGlob({ base: "works", pattern: "**/*.md" }),
     schema: workSchema,
+  }),
+  // One Markdown file per blog post in blog/, the article as its body. The file
+  // name is the post's address: blog/thread-galling.md is /blog/thread-galling.
+  [collectionIds.posts]: defineCollection({
+    loader: localizedGlob({ base: "blog", pattern: "**/*.md" }),
+    schema: postSchema,
   }),
 };

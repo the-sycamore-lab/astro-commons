@@ -1,5 +1,7 @@
 import { z } from "astro/zod";
 
+import { blogTextSchema } from "./blog-text-schema";
+
 const text = z.string().optional();
 
 /**
@@ -25,6 +27,7 @@ export const textSchema = z.object({
           contact: text,
           home: text,
           works: text,
+          blog: text,
         })
         .optional(),
       main: text,
@@ -160,6 +163,7 @@ export const textSchema = z.object({
       play: text,
     })
     .optional(),
+  blog: blogTextSchema.optional(),
   reviews: z
     .object({
       leave: text,

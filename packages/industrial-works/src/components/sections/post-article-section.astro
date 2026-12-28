@@ -1,0 +1,67 @@
+---
+/**
+ * Body of a post's page: its date, author and topics in the margin, the cover
+ * photo on a sheet when it has one, and the article itself, with Article
+ * structured data.
+ */
+import {
+  getArticleJsonLd,
+  getBusinessId,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getPublicUrl, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import PostTags from "./post-tags.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  post: CollectionEntry<typeof collectionIds.posts>;
+}
+const { post: entry } = Astro.props;
+const locale = Astro.currentLocale!;
+const [post] = await getPostViews([entry], locale);
+const { Content } = await render(entry);
+const absoluteBase = Astro.site ?? Astro.url;
+const article = {
+  ...getArticleJsonLd({
+    headline: post.title,
+    description: post.summary,
+    url: new URL(Astro.url.pathname, absoluteBase).href,
+    image:
+      entry.data.image &&
+      new URL(getPublicUrl(entry.data.image), absoluteBase).href,
+    locale,
+    businessId: getBusinessId(Astro.site),
+  }),
+  datePublished: entry.data.date.toISOString(),
+};
+---
+
+<section class="wrap pb-24">
+  <article class="grid gap-x-16 gap-y-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
+    <div class="flex flex-col gap-4">
+      <PostMeta post={post} class="lg:flex-col" />
+      <PostTags post={post} />
+    </div>
+    <div class="min-w-0">
+      {post.cover && (
+        <div class="mb-10 max-w-3xl sheet p-3">
+          <Photo
+            src={post.cover.src}
+            alt={post.cover.alt}
+            class="aspect-video w-full"
+            priority
+          />
+        </div>
+      )}
+      <div class="prose-drawing max-w-2xl text-lg">
+        <Content />
+      </div>
+    </div>
+  </article>
+  <JsonLd data={article} />
+</section>

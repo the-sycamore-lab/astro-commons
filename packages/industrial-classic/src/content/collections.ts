@@ -14,6 +14,7 @@
  */
 import {
   customerSchema,
+  postSchema,
   productSchema,
 } from "@sycamore-lab/astro-business-schemas/content";
 import { localizedFile, localizedGlob } from "@sycamore-lab/astro-i18n/content";
@@ -56,5 +57,12 @@ export const collections = {
   [collectionIds.faqs]: defineCollection({
     loader: localizedFile("faqs.yaml"),
     schema: faqSchema,
+  }),
+  // One Markdown file per post in blog/, the article as its body. The file
+  // name is the post's address: blog/choosing-label-stock.md is
+  // /blog/choosing-label-stock.
+  [collectionIds.posts]: defineCollection({
+    loader: localizedGlob({ base: "blog", pattern: "**/*.md" }),
+    schema: postSchema,
   }),
 };

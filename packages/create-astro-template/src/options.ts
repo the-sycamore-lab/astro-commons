@@ -69,7 +69,7 @@ Options:
   --name <company>         Required. The client's company name
   --theme <theme>          Required. A theme in the repository, such as handyman-solo or home-studio
   --locales <list>         Languages to keep, comma-separated, such as en or en,es (default: all the demo's)
-  --blank                  Empty the demo's made-up reviews, team, specials, works and about story
+  --blank                  Empty the demo's made-up reviews, team, specials, works, blog posts and about story
   --repo <url>             Repository to clone (default: ${defaultRepository})
   --ref <branch-or-tag>    Branch or tag to copy from (default: the repository's default branch)
   -h, --help               Show this help

@@ -1,0 +1,72 @@
+---
+/**
+ * The blog page: every post in src/content/blog/, newest first, as a ruled
+ * log. The cover photo on the left when the post has one; its date, author,
+ * title, summary and topics beside it, linking to the post's own page.
+ * Renders nothing when there are no posts.
+ */
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const posts = (await getPostViews(await listPosts({}, locale), locale)).map(
+  (post) => ({
+    ...post,
+    hasTags: post.tags.length > 0,
+    /** A post with no cover runs the width of the log. */
+    columns: post.cover
+      ? "md:grid-cols-[18rem_1fr] lg:grid-cols-[22rem_1fr]"
+      : "",
+  }),
+);
+const hasPosts = posts.length > 0;
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      {posts.map((post) => (
+        <article
+          class:list={[
+            "grid gap-6 border-t border-base-300 py-10 first:border-t-0 first:pt-0 last:pb-0 md:gap-10",
+            post.columns,
+          ]}
+        >
+          {post.cover && (
+            <Photo
+              src={post.cover.src}
+              alt={post.cover.alt}
+              class="aspect-4/3 w-full"
+            />
+          )}
+          <div class="flex flex-col items-start gap-4">
+            <PostMeta post={post} />
+            <h2 class="font-display text-3xl sm:text-4xl">
+              <a href={post.href} class="hover:underline">
+                {post.title}
+              </a>
+            </h2>
+            <p class="max-w-3xl text-lg text-base-content/80">{post.summary}</p>
+            {post.hasTags && (
+              <ul class="flex flex-wrap gap-2">
+                {post.tags.map((tag) => (
+                  <li class="badge badge-ghost">{tag}</li>
+                ))}
+              </ul>
+            )}
+            <a
+              href={post.href}
+              class="inline-flex link items-center gap-1.5 font-semibold"
+            >
+              {text.blog.readMore}
+              <Icon name="arrow" size={18} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

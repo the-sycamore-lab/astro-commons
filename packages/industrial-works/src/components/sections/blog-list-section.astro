@@ -1,0 +1,73 @@
+---
+/**
+ * The blog page: every post in src/content/blog/, newest first, as the rows
+ * of a ruled register: the date and author in the margin, then the title,
+ * summary and topics, beside the cover photo when the post has one. Each row
+ * links to the post's own page. Renders nothing when there are no posts.
+ */
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import PostTags from "./post-tags.astro";
+import { getPostViews } from "./post-views";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const posts = (await getPostViews(await listPosts({}, locale), locale)).map(
+  (post) => ({
+    ...post,
+    layoutClass: post.cover
+      ? "md:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_22rem]"
+      : "",
+  }),
+);
+const hasPosts = posts.length > 0;
+---
+
+{hasPosts && (
+  <section class="wrap pb-24">
+    <ul class="border-t-[1.5px] border-base-content/80">
+      {posts.map((post) => (
+        <li class="grid gap-x-16 gap-y-5 border-b hairline py-10 sm:py-14 lg:grid-cols-[12rem_minmax(0,1fr)]">
+          <PostMeta post={post} class="lg:flex-col" />
+          <article
+            class:list={[
+              "grid gap-x-12 gap-y-8 md:items-start",
+              post.layoutClass,
+            ]}
+          >
+            {post.cover && (
+              <div class="sheet p-3 md:order-last">
+                <Photo
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  class="aspect-4/3 w-full"
+                />
+              </div>
+            )}
+            <div>
+              <h2 class="max-w-3xl font-display text-4xl sm:text-5xl">
+                <a href={post.href} class="hover:underline">
+                  {post.title}
+                </a>
+              </h2>
+              <p class="mt-5 max-w-2xl text-lg text-base-content/85">
+                {post.summary}
+              </p>
+              <PostTags post={post} class="mt-5" />
+              <p class="mt-6">
+                <a
+                  href={post.href}
+                  class="inline-flex items-center gap-2 font-semibold hover:underline"
+                >
+                  <span>{text.blog.readMore}</span>
+                  <Icon name="arrow" size={18} />
+                </a>
+              </p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

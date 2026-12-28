@@ -1,0 +1,21 @@
+---
+/** A post's topics as small dashed labels. Renders nothing without tags. */
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  class?: string;
+}
+const { post, class: className = "" } = Astro.props;
+const hasTags = post.tags.length > 0;
+---
+
+{hasTags && (
+  <ul class:list={["flex flex-wrap gap-2 text-sm", className]}>
+    {post.tags.map((tag) => (
+      <li class="rounded-field border border-dashed border-base-content/30 px-2.5 py-0.5 text-base-content/75">
+        {tag}
+      </li>
+    ))}
+  </ul>
+)}

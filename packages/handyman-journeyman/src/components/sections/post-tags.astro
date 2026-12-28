@@ -1,0 +1,24 @@
+---
+/**
+ * A post's topics as typed labels, each in its own box. Renders nothing for a
+ * post without tags.
+ */
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  class?: string;
+}
+const { post, class: className = "" } = Astro.props;
+const hasTags = post.tags.length > 0;
+---
+
+{hasTags && (
+  <ul class:list={["flex flex-wrap gap-2", className]}>
+    {post.tags.map((tag) => (
+      <li class="border border-base-content/40 px-2 py-0.5 font-mono text-xs">
+        {tag}
+      </li>
+    ))}
+  </ul>
+)}

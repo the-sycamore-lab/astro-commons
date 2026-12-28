@@ -1,0 +1,66 @@
+---
+/**
+ * Body of a post's page: its date, author and topics, the cover photo when it
+ * has one, and the article itself, with Article structured data.
+ */
+import {
+  getArticleJsonLd,
+  getBusinessId,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  post: CollectionEntry<typeof collectionIds.posts>;
+}
+const { post: entry } = Astro.props;
+const locale = Astro.currentLocale!;
+const [post] = await getPostViews([entry], locale);
+const { Content } = await render(entry);
+const hasTags = post.tags.length > 0;
+const base = Astro.site ?? Astro.url;
+const article = {
+  ...getArticleJsonLd({
+    headline: post.title,
+    description: post.summary,
+    url: new URL(Astro.url.pathname, base).href,
+    image: entry.data.image && new URL(entry.data.image, base).href,
+    locale,
+    businessId: getBusinessId(Astro.site),
+  }),
+  datePublished: entry.data.date.toISOString(),
+};
+---
+
+<section class="section">
+  <article class="wrap">
+    <div class="max-w-3xl">
+      <PostMeta post={post} />
+      {hasTags && (
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {post.tags.map((tag) => (
+            <li class="badge badge-ghost">{tag}</li>
+          ))}
+        </ul>
+      )}
+      {post.cover && (
+        <Photo
+          src={post.cover.src}
+          alt={post.cover.alt}
+          class="mt-8 aspect-video w-full rounded-box"
+          priority
+        />
+      )}
+      <div class="prose-trade mt-8 text-lg">
+        <Content />
+      </div>
+    </div>
+  </article>
+  <JsonLd data={article} />
+</section>

@@ -1,0 +1,105 @@
+---
+/**
+ * The blog page: every post in src/content/blog/, newest first, with its date,
+ * author, summary and topics, linking to the post's own page. A post's cover
+ * is a snapshot beside it; a post with none is a note on ruled paper. Renders
+ * nothing when there are no posts.
+ */
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const posts = (await getPostViews(await listPosts({}, locale), locale)).map(
+  (post) => ({
+    ...post,
+    hasTags: post.tags.length > 0,
+    /** A post with no cover reads as a handwritten note. */
+    pageClass: post.cover
+      ? "grid items-start gap-8 md:grid-cols-[20rem_1fr] md:gap-12"
+      : "post-note max-w-3xl paper px-6 py-10 sm:px-12 sm:py-12",
+  }),
+);
+const hasPosts = posts.length > 0;
+---
+
+{hasPosts && (
+  <section class="section pt-6!">
+    <div class="wrap">
+      {posts.map((post) => (
+        <article class:list={["post-page", post.pageClass]}>
+          {post.cover && (
+            <div class="post-snapshot rounded-2xl bg-base-100 p-2.5 pb-3 shadow-lg">
+              <Photo
+                src={post.cover.src}
+                alt={post.cover.alt}
+                class="aspect-4/3 w-full rounded-xl"
+              />
+            </div>
+          )}
+          <div>
+            <PostMeta post={post} />
+            <h2 class="mt-3 font-display text-3xl sm:text-4xl">
+              <a
+                href={post.href}
+                class="decoration-primary decoration-wavy decoration-2 underline-offset-[0.3em] hover:underline"
+              >
+                {post.title}
+              </a>
+            </h2>
+            <p class="mt-4 max-w-3xl text-xl text-base-content/85">
+              {post.summary}
+            </p>
+            {post.hasTags && (
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {post.tags.map((tag) => (
+                  <li class="rounded-full bg-base-200 px-3 py-1 text-sm font-semibold">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p class="mt-6">
+              <a
+                href={post.href}
+                class="inline-flex items-center gap-2 font-bold underline decoration-primary decoration-wavy underline-offset-4"
+              >
+                {text.blog.readMore}
+                <Icon name="arrow" size={18} class="text-primary" />
+              </a>
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  /* One post after another, parted by a drawn-on dashed line. */
+  .post-page + .post-page {
+    margin-top: 4rem;
+  }
+  .post-page:not(.post-note) + .post-page:not(.post-note) {
+    padding-top: 4rem;
+    border-top: 3px dashed
+      color-mix(in oklab, var(--color-secondary) 70%, transparent);
+  }
+  .post-page:nth-child(odd) .post-snapshot {
+    rotate: -1deg;
+  }
+  .post-page:nth-child(even) .post-snapshot {
+    rotate: 0.8deg;
+  }
+  .post-note {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(2rem - 1px),
+      color-mix(in oklab, var(--color-primary) 14%, transparent)
+        calc(2rem - 1px) 2rem
+    );
+    background-position: 0 1.6rem;
+  }
+</style>

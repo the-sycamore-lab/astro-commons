@@ -127,6 +127,7 @@ describe("createProject with --locales and --blank", () => {
           }
         }
         expect(await project.readAll(`${folder}/works`)).toBe("");
+        expect(await project.readAll(`${folder}/blog`)).toBe("");
         const kept = project.exists(`${folder}/services`)
           ? "services"
           : "products";

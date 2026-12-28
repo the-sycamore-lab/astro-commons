@@ -1,0 +1,83 @@
+---
+/**
+ * The newest blog posts from src/content/blog/, each as a small drawing sheet:
+ * the cover photo as its view, or a written card on graph paper (the summary
+ * in the display face) for a post without one, with the date and author in
+ * the sheet's bottom field. Pass `exclude` (a post's id) under that post.
+ * Renders nothing when there are no posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { PostsQuery } from "../../content/server";
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo, SectionHeading } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+type Props = PostsQuery & {
+  title?: string;
+  intro?: string;
+};
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.blog.title,
+  intro = text.blog.intro,
+  ...query
+} = Astro.props;
+const posts = await getPostViews(await listPosts(query, locale), locale);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li>
+            <article class="group relative flex h-full flex-col sheet transition-colors hover:border-base-content/80">
+              {post.cover ? (
+                <div class="p-3 pb-0">
+                  <Photo
+                    src={post.cover.src}
+                    alt={post.cover.alt}
+                    class="aspect-16/10 w-full"
+                  />
+                </div>
+              ) : (
+                <div class="m-3 mb-0 flex aspect-16/10 flex-col justify-between gap-6 border hairline sheet-grid p-5">
+                  <Icon name="file" size={28} class="text-primary" />
+                  <p class="font-display text-2xl leading-tight">
+                    {post.summary}
+                  </p>
+                </div>
+              )}
+              <div class="flex flex-1 flex-col px-5 pt-4 pb-5">
+                <h3 class="font-display text-2xl sm:text-3xl">
+                  <a
+                    href={post.href}
+                    class="group-hover:underline after:absolute after:inset-0"
+                  >
+                    {post.title}
+                  </a>
+                </h3>
+                {post.cover && (
+                  <p class="mt-2 text-base-content/80">{post.summary}</p>
+                )}
+              </div>
+              <PostMeta post={post} class="border-t hairline px-5 py-2.5" />
+            </article>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-12">
+        <a href={blogHref} class="btn btn-outline">
+          <span>{text.blog.seeAll}</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      </p>
+    </div>
+  </section>
+)}

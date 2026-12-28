@@ -1,0 +1,81 @@
+---
+/**
+ * The blog page: every post in src/content/blog/, newest first, under a heavy
+ * rule with its number (the oldest post is 01), date and author, then its
+ * title, summary, topics stamped as labels and, when it has one, its cover
+ * photo. Each links to the post's own page. Renders nothing when there are no
+ * posts.
+ */
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const postViews = await getPostViews(await listPosts({}, locale), locale);
+const posts = postViews.map((post, index) => ({
+  ...post,
+  number: String(postViews.length - index).padStart(2, "0"),
+  hasTags: post.tags.length > 0,
+  layoutClass: post.cover
+    ? "md:grid-cols-[minmax(0,1fr)_18rem] md:gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]"
+    : "",
+}));
+const hasPosts = posts.length > 0;
+---
+
+{hasPosts && (
+  <section class="wrap pb-24">
+    <ul class="space-y-14 sm:space-y-20">
+      {posts.map((post) => (
+        <li class="group relative grid gap-6 border-t-[3px] border-base-content pt-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
+          <div class="flex flex-wrap items-baseline gap-x-5 gap-y-3 lg:flex-col">
+            <span class="label-mono opacity-75">{post.number}</span>
+            <PostMeta post={post} class="lg:flex-col" />
+          </div>
+          <article class:list={["grid min-w-0 gap-8", post.layoutClass]}>
+            {post.cover && (
+              <div class="self-start ticket p-3 md:order-last">
+                <Photo
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  class="aspect-4/3 w-full"
+                />
+              </div>
+            )}
+            <div>
+              <h2 class="max-w-3xl font-display text-3xl sm:text-4xl">
+                <a
+                  href={post.href}
+                  class="group-hover:underline after:absolute after:inset-0"
+                >
+                  {post.title}
+                </a>
+              </h2>
+              <p class="mt-4 max-w-2xl text-lg text-base-content/75">
+                {post.summary}
+              </p>
+              {post.hasTags && (
+                <ul class="mt-6 flex flex-wrap gap-3">
+                  {post.tags.map((tag) => (
+                    <li class="stamp px-2 py-0.5 label-mono font-semibold">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <span
+                class="mt-6 inline-flex items-center gap-2 font-semibold"
+                aria-hidden="true"
+              >
+                {text.blog.readMore}
+                <Icon name="arrow" size={18} />
+              </span>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

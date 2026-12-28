@@ -34,15 +34,15 @@ The demo on the default branch can be ahead of the published library. If a new p
 
 ## Flags
 
-| Flag                    | Default                         | What it does                                                                                                     |
-| ----------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `[directory]`           | The name in kebab case          | Where to create the project. It must not exist, or be empty. Also gives `package.json` its name                  |
-| `--name <company>`      | Required                        | The client's company name                                                                                        |
-| `--theme <theme>`       | Required                        | The theme to start from (below): any `packages/<name>` with a `packages/<name>-demo` beside it                   |
-| `--locales <list>`      | All the demo's                  | The languages to keep, comma-separated (`en`, or `en,es`). The demo's default language, `en`, must be one        |
-| `--blank`               | Off                             | Empties the demo's made-up reviews, team, specials, works, customers, distributors and company facts (see below) |
-| `--repo <url>`          | This repository on GitHub       | The repository to clone, as any URL `git clone` takes                                                            |
-| `--ref <branch-or-tag>` | The repository's default branch | The branch or tag to copy the demo from                                                                          |
+| Flag                    | Default                         | What it does                                                                                                                 |
+| ----------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `[directory]`           | The name in kebab case          | Where to create the project. It must not exist, or be empty. Also gives `package.json` its name                              |
+| `--name <company>`      | Required                        | The client's company name                                                                                                    |
+| `--theme <theme>`       | Required                        | The theme to start from (below): any `packages/<name>` with a `packages/<name>-demo` beside it                               |
+| `--locales <list>`      | All the demo's                  | The languages to keep, comma-separated (`en`, or `en,es`). The demo's default language, `en`, must be one                    |
+| `--blank`               | Off                             | Empties the demo's made-up reviews, team, specials, works, blog posts, customers, distributors and company facts (see below) |
+| `--repo <url>`          | This repository on GitHub       | The repository to clone, as any URL `git clone` takes                                                                        |
+| `--ref <branch-or-tag>` | The repository's default branch | The branch or tag to copy the demo from                                                                                      |
 
 An unknown theme fails with the list of those the repository has, and an unknown language with the list of those the demo is written in.
 
@@ -56,6 +56,7 @@ A demo is a complete site for a company that doesn't exist. Most of it is worth 
 | Team                  | `src/content/<locale>/team.yaml`                                                                                                                                           | An empty list, under its comments   |
 | Specials              | `src/content/<locale>/specials.yaml`                                                                                                                                       | An empty list, under its comments   |
 | Past works            | `src/content/<locale>/works/`                                                                                                                                              | No files                            |
+| Blog posts            | `src/content/<locale>/blog/`                                                                                                                                               | No files                            |
 | The about story       | The body of `src/pages/about.mdx` or `about.md`, and of each language's                                                                                                    | The page's title, heading and intro |
 | Customers             | `src/content/<locale>/customers.yaml` (the `industrial-*` themes)                                                                                                          | An empty list, under its comments   |
 | Distributors, plants  | `src/content/<locale>/distributors.yaml`, `locations.yaml`                                                                                                                 | An empty list, under its comments   |
@@ -83,7 +84,7 @@ The pages stay, and the site builds, with a warning from Astro for each empty co
 | `industrial-classic`  | A small manufacturer or printer selling from a catalogue: labels, stickers, packaging | Classic company site: pill nav, photo category cards, hot items, leading with the hotline                | `jade`, `marine`                 |
 | `home-studio`         | A small service studio: a web agency, or a marketing or business consultancy          | Monochrome, built around the studio's SVG logo: services, use cases, guides                              | `graphite`, `paper`              |
 
-The six `handyman-*` themes share their pages (services, service areas, specials, reviews, works, about, FAQ, contact) and differ in design and in the optional facts they show. The `industrial-*` themes share a product showcase by category, customers and FAQ instead of services and service areas; all but `industrial-classic` add works and credentials. `home-studio` has its own: services, use cases, client guides, works, a project enquiry form and a `/book` page for a scheduler. Every demo is written in `en`, `es`, `zh-hant`, `zh-hans` and `pa`; `industrial-classic`'s default is `zh-hant`, so `--locales` must include it. The [repository README](https://github.com/the-sycamore-lab/astro-commons#themes) names each demo's company, and each library's README lists its sections.
+Every theme has a blog at `/blog`, which shows only while `src/content/<locale>/blog/` holds a post. The six `handyman-*` themes share their pages (services, service areas, specials, reviews, works, about, FAQ, contact) and differ in design and in the optional facts they show. The `industrial-*` themes share a product showcase by category, customers and FAQ instead of services and service areas; all but `industrial-classic` add works and credentials. `home-studio` has its own: services, use cases, client guides, works, a project enquiry form and a `/book` page for a scheduler. Every demo is written in `en`, `es`, `zh-hant`, `zh-hans` and `pa`; `industrial-classic`'s default is `zh-hant`, so `--locales` must include it. The [repository README](https://github.com/the-sycamore-lab/astro-commons#themes) names each demo's company, and each library's README lists its sections.
 
 ## What you get
 

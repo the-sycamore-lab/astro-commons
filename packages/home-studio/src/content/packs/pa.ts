@@ -19,6 +19,7 @@ export async function pa(locale: string): Promise<LocalePack> {
         book: "ਕਾਲ ਬੁੱਕ ਕਰੋ",
         home: "ਮੁੱਖ ਪੰਨਾ",
         works: "ਸਾਡਾ ਕੰਮ",
+        blog: "ਬਲੌਗ",
       },
       main: "ਮੁੱਖ",
       footer: "ਫੁੱਟਰ",
@@ -92,6 +93,15 @@ export async function pa(locale: string): Promise<LocalePack> {
       readStory: "ਪ੍ਰੋਜੈਕਟ ਬਾਰੇ ਪੜ੍ਹੋ",
       serviceTitle: "ਇਸ ਵਰਗੇ ਪ੍ਰੋਜੈਕਟ",
       play: "ਵੀਡੀਓ ਚਲਾਓ",
+    },
+    blog: {
+      title: "ਸਟੂਡੀਓ ਤੋਂ ਨੋਟ",
+      intro:
+        "ਅਸੀਂ ਕੀ ਬਣਾ ਰਹੇ ਹਾਂ, ਕੀ ਸਿੱਖਿਆ ਹੈ ਅਤੇ ਕਦੇ-ਕਦੇ ਆਪਣੀ ਰਾਏ, ਕੰਮ ਕਰਨ ਵਾਲਿਆਂ ਦੀ ਆਪਣੀ ਕਲਮ ਤੋਂ।",
+      seeAll: "ਸਾਰੀਆਂ ਪੋਸਟਾਂ",
+      readMore: "ਪੋਸਟ ਪੜ੍ਹੋ",
+      by: "ਲੇਖਕ: {author}",
+      more: "ਸਟੂਡੀਓ ਤੋਂ ਹੋਰ ਨੋਟ",
     },
     process: {
       title: "ਅਸੀਂ ਕਿਵੇਂ ਕੰਮ ਕਰਦੇ ਹਾਂ",

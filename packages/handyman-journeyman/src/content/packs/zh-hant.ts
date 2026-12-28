@@ -30,6 +30,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         contact: "聯絡",
         home: "首頁",
         works: "完工實例",
+        blog: "工作筆記",
       },
       main: "主選單",
       footer: "頁尾",
@@ -126,6 +127,14 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       serviceTitle: "我做過的類似工作",
       areaTitle: "我在附近做過的工作",
       play: "播放影片",
+    },
+    blog: {
+      title: "我的工作筆記",
+      intro: "工作中學到的經驗和建議，趁兩張工單之間記下來。",
+      seeAll: "查看全部筆記",
+      readMore: "閱讀全文",
+      by: "作者：{author}",
+      more: "更多工作筆記",
     },
     reviews: {
       leave: "給我留個評價",

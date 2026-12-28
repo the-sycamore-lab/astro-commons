@@ -1,0 +1,69 @@
+---
+/**
+ * Body of a post's page, set in one centered column like a notice: its date,
+ * author and topics between double rules, the cover photo when it has one, and
+ * the article itself, closed by an ornament, with Article structured data.
+ */
+import {
+  getArticleJsonLd,
+  getBusinessId,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { Ornament, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  post: CollectionEntry<typeof collectionIds.posts>;
+}
+const { post: entry } = Astro.props;
+const locale = Astro.currentLocale!;
+const [post] = await getPostViews([entry], locale);
+const { Content } = await render(entry);
+const base = Astro.site ?? Astro.url;
+const article = {
+  ...getArticleJsonLd({
+    headline: post.title,
+    description: post.summary,
+    url: new URL(Astro.url.pathname, base).href,
+    image: entry.data.image && new URL(entry.data.image, base).href,
+    locale,
+    businessId: getBusinessId(Astro.site),
+  }),
+  datePublished: entry.data.date.toISOString(),
+};
+---
+
+<section class="section">
+  <article class="wrap max-w-3xl">
+    <header class="flex flex-col items-center gap-4 border-y-4 border-double border-base-content/50 py-4">
+      <PostMeta post={post} class="justify-center" />
+      {post.hasTags && (
+        <ul class="flex flex-wrap justify-center gap-2">
+          {post.tags.map((tag) => (
+            <li class="border border-secondary px-2.5 py-0.5 text-sm smallcaps">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+    {post.cover && (
+      <Photo
+        src={post.cover.src}
+        alt={post.cover.alt}
+        class="mt-10 aspect-video w-full"
+        priority
+      />
+    )}
+    <div class="prose-trade mt-10 text-lg">
+      <Content />
+    </div>
+    <Ornament class="mx-auto mt-12 max-w-xs text-secondary" />
+  </article>
+  <JsonLd data={article} />
+</section>

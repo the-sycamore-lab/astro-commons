@@ -12,6 +12,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       links: {
         products: "ਉਤਪਾਦ",
         customers: "ਭਾਈਵਾਲ",
+        blog: "ਖ਼ਬਰਾਂ",
         about: "ਸਾਡੇ ਬਾਰੇ",
         faq: "ਆਮ ਸਵਾਲ",
         contact: "ਸੰਪਰਕ ਕਰੋ",
@@ -81,6 +82,14 @@ export async function pa(locale: string): Promise<LocalePack> {
         "ਕੁਝ ਬ੍ਰਾਂਡ ਅਤੇ ਅਦਾਰੇ ਜਿਨ੍ਹਾਂ ਨਾਲ ਅਸੀਂ ਕੰਮ ਕਰਦੇ ਹਾਂ, ਅੰਤਰਰਾਸ਼ਟਰੀ ਨਾਵਾਂ ਤੋਂ ਲੈ ਕੇ ਸਥਾਨਕ ਪਸੰਦੀਦਾ ਨਾਵਾਂ ਤੱਕ।",
       seeAll: "ਸਾਰੇ ਭਾਈਵਾਲ ਵੇਖੋ",
       otherGroup: "ਅਤੇ ਹੋਰ",
+    },
+    blog: {
+      title: "ਫ਼ੈਕਟਰੀ ਤੋਂ ਖ਼ਬਰਾਂ",
+      intro: "ਸਾਡੀ ਫ਼ੈਕਟਰੀ ਤੋਂ ਨਵੀਆਂ ਖ਼ਬਰਾਂ ਅਤੇ ਕੰਮ ਦੀਆਂ ਗੱਲਾਂ।",
+      seeAll: "ਸਾਰੀਆਂ ਖ਼ਬਰਾਂ",
+      readMore: "ਲੇਖ ਪੜ੍ਹੋ",
+      by: "ਲੇਖਕ: {author}",
+      more: "ਹੋਰ ਖ਼ਬਰਾਂ",
     },
     stats: {
       title: "ਮੁੱਖ ਤੱਥ",

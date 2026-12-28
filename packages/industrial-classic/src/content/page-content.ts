@@ -82,11 +82,13 @@ async function hasEnquiryChannel(locale: string): Promise<boolean> {
 
 const pageCollections: Record<string, PageCollectionId | undefined> = {
   "/products": collectionIds.products,
+  "/blog": collectionIds.posts,
   [defaultPagePaths.customers]: collectionIds.customers,
   [defaultPagePaths.faq]: collectionIds.faqs,
 };
 
 type PageCollectionId =
   | typeof collectionIds.products
+  | typeof collectionIds.posts
   | typeof collectionIds.customers
   | typeof collectionIds.faqs;

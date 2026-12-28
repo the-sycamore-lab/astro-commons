@@ -1,0 +1,73 @@
+---
+/**
+ * The newest blog posts from src/content/blog/ as dated cards, three across:
+ * the cover photo, or a written card (the summary in the display face) for a
+ * post without one. Pass `exclude` (a post's id) under that post. Renders
+ * nothing when there are no posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { PostsQuery } from "../../content/server";
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo, SectionHeading } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+type Props = PostsQuery & {
+  title?: string;
+  intro?: string;
+};
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.blog.title,
+  intro = text.blog.intro,
+  ...query
+} = Astro.props;
+const posts = await getPostViews(await listPosts(query, locale), locale);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="border-t hairline section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li class="relative flex flex-col">
+            {post.cover ? (
+              <Photo
+                src={post.cover.src}
+                alt={post.cover.alt}
+                class="aspect-3/2 w-full rounded-box"
+              />
+            ) : (
+              <div class="flex aspect-3/2 flex-col justify-between gap-6 rounded-box border hairline bg-base-200 p-6">
+                <Icon name="message" size={26} />
+                <p class="font-display text-xl sm:text-2xl">{post.summary}</p>
+              </div>
+            )}
+            <PostMeta post={post} class="mt-5" />
+            <h3 class="mt-3 font-display text-2xl">
+              <a href={post.href} class="after:absolute after:inset-0">
+                {post.title}
+              </a>
+            </h3>
+            {post.cover && (
+              <p class="mt-3 text-base-content/70">{post.summary}</p>
+            )}
+            <span class="mt-4 inline-block font-medium" aria-hidden="true">
+              {text.blog.readMore} →
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-14">
+        <a href={blogHref} class="link font-medium link-hover">
+          {text.blog.seeAll} <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </div>
+  </section>
+)}

@@ -58,6 +58,7 @@ const pageCollections: Record<string, PageCollectionId | undefined> = {
   "/products": collectionIds.products,
   "/customers": collectionIds.customers,
   "/works": collectionIds.works,
+  "/blog": collectionIds.posts,
   "/faq": collectionIds.faqs,
 };
 
@@ -65,4 +66,5 @@ type PageCollectionId =
   | typeof collectionIds.products
   | typeof collectionIds.customers
   | typeof collectionIds.works
+  | typeof collectionIds.posts
   | typeof collectionIds.faqs;

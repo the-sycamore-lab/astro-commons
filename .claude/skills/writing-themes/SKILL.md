@@ -90,14 +90,29 @@ Every way a visitor can start a conversation, each its own button or link, each 
 - Button labels and prefilled messages are wording keys in every pack; the links are built in frontmatter from
   content.
 
+## Blog
+
+Every theme also ships a blog, though a client may leave it empty: a `posts` collection of `postSchema` entries
+(business-schemas), one Markdown file per post in `blog/`, whose file name is its address under `/blog`.
+
+- `BlogSection` shows the newest posts as cards on the home page and under each post (`exclude`),
+  `BlogListSection` lists them on `/blog`, and `PostArticleSection` is the post's own page, with `Article`
+  structured data.
+- A post with `image` shows its cover, one with only `imageAlt` the labelled `Photo` placeholder, and one with
+  neither is a written card. `author` and `tags` are optional.
+- `/blog` has its row in `page-content.ts`, so with no posts in a locale the section, the pages, the nav link
+  and the sitemap entries all go.
+- The demo has three posts in every locale, with the same file names, covering each of those cases.
+
 ## Optional content
 
-A client may have none of something: no FAQs, no service areas, no works, no reviews, no specials, no team. Whatever
+A client may have none of something: no FAQs, no service areas, no works, no blog posts, no reviews, no
+specials, no team. Whatever
 depends on content follows it, at three levels, for required features and every other one:
 
 - **Sections.** A section whose list is empty or whose field is unset renders nothing: no heading, wrapper or empty
   box. Compute `hasX` in the frontmatter and wrap the whole section in it.
-- **Pages.** A standard page that exists only to list a collection (`/faq`, `/service-areas`, `/works`, `/reviews`,
+- **Pages.** A standard page that exists only to list a collection (`/faq`, `/service-areas`, `/works`, `/blog`, `/reviews`,
   `/specials`, `/services`, and a theme's own, such as home-studio's `/guides`) is in the table of
   `src/content/page-content.ts`. While its collection is empty for a locale, `hasPageContent` is false and the
   integration's `src/middleware.ts` leaves the page out: no file in the build, no sitemap entry (`isBuiltPage` in

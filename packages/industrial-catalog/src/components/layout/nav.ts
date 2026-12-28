@@ -5,7 +5,7 @@ import { getText, hasPageContent } from "../../content/server";
 
 /**
  * Navigation: the standard pages. A page that only lists something (products,
- * distributors, downloads, quality, case studies, customers, FAQ) is linked
+ * distributors, downloads, quality, case studies, customers, blog, FAQ) is linked
  * once it has something to list. `primaryOnly` keeps the ones the header
  * shows (products, distributors, downloads, quality, about, contact); the
  * header's buttons lead to the distributors and enquiry pages.
@@ -51,6 +51,7 @@ const standardPages: {
   { label: "quality", path: "/quality", primary: true },
   { label: "works", path: "/works", primary: false },
   { label: "customers", path: "/customers", primary: false },
+  { label: "blog", path: "/blog", primary: false },
   { label: "about", path: "/about", primary: true },
   { label: "faq", path: "/faq", primary: false },
   { label: "contact", path: "/contact", primary: true },

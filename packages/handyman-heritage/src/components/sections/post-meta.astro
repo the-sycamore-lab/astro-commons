@@ -1,0 +1,39 @@
+---
+/**
+ * A post's date and, when it names one, its author, in small caps with a brass
+ * lozenge between them.
+ */
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  class?: string;
+}
+const { post, class: className = "" } = Astro.props;
+---
+
+<ul
+  class:list={[
+    "post-meta flex flex-wrap items-center gap-x-3 gap-y-1 smallcaps text-base-content/75",
+    className,
+  ]}
+>
+  <li>
+    <time datetime={post.dateTime}>{post.dateLabel}</time>
+  </li>
+  {post.byline && <li>{post.byline}</li>}
+</ul>
+
+<style>
+  /* A small brass lozenge between the facts, as between a job's facts */
+  .post-meta > li + li::before {
+    content: "";
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline-end: 0.75rem;
+    vertical-align: 0.15em;
+    rotate: 45deg;
+    background: var(--color-secondary);
+  }
+</style>

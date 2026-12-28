@@ -1,0 +1,34 @@
+---
+/** The blog page: every post, newest first. */
+import type { PageLayoutProps } from "@sycamore-lab/astro-handyman-fleet/server";
+import {
+  BlogListSection,
+  BookButton,
+  getText,
+  PageHeader,
+  unpackPageLayoutProps,
+} from "@sycamore-lab/astro-handyman-fleet/server";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = PageLayoutProps<{
+  title: string;
+  description: string;
+  intro: string;
+}>;
+const props = unpackPageLayoutProps(Astro.props);
+const text = await getText(Astro.currentLocale);
+---
+
+<Layout title={props.title} description={props.description}>
+  <PageHeader
+    title={props.title}
+    intro={props.intro}
+    crumbs={[{ label: text.nav.links.blog }]}
+  >
+    <BookButton class="btn-primary" />
+  </PageHeader>
+  <BlogListSection />
+  <CtaSection />
+</Layout>

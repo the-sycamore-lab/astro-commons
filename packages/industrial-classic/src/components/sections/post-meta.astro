@@ -1,0 +1,24 @@
+---
+/** A post's date beside a calendar mark and, when it names one, its author. */
+import { Icon } from "../ui";
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  class?: string;
+}
+const { post, class: className = "" } = Astro.props;
+---
+
+<ul
+  class:list={[
+    "flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-base-content/70",
+    className,
+  ]}
+>
+  <li class="inline-flex items-center gap-1.5">
+    <Icon name="calendar" size={16} class="text-accent" />
+    <time datetime={post.dateTime}>{post.dateLabel}</time>
+  </li>
+  {post.byline && <li>{post.byline}</li>}
+</ul>

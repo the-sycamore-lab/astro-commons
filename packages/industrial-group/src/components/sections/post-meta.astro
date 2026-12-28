@@ -1,0 +1,25 @@
+---
+/**
+ * A post's date, its author when it names one and, with `showTags`, its
+ * topics, as small labels on one line.
+ */
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  showTags?: boolean;
+  class?: string;
+}
+const { post, showTags = false, class: className = "" } = Astro.props;
+const tags = showTags ? post.tags : [];
+---
+
+<ul class:list={["flex flex-wrap gap-x-5 gap-y-1.5 field-label", className]}>
+  <li>
+    <time datetime={post.dateTime}>{post.dateLabel}</time>
+  </li>
+  {post.byline && <li>{post.byline}</li>}
+  {tags.map((tag) => (
+    <li class="text-base-content">{tag}</li>
+  ))}
+</ul>

@@ -29,6 +29,7 @@ export default defineConfig([
             "mode-icon-sun",
             "photo-hatch",
             "photo-slot",
+            "post-meta",
             "prose-trade",
             "quote-form",
             "story",

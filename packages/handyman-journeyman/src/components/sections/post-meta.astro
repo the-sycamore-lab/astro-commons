@@ -1,0 +1,25 @@
+---
+/**
+ * A post's date and, when it names one, its author, typed in mono like the
+ * header row of a work order.
+ */
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  class?: string;
+}
+const { post, class: className = "" } = Astro.props;
+---
+
+<ul
+  class:list={[
+    "flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs leading-relaxed text-base-content/75",
+    className,
+  ]}
+>
+  <li>
+    <time datetime={post.dateTime}>{post.dateLabel}</time>
+  </li>
+  {post.byline && <li>{post.byline}</li>}
+</ul>

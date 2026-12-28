@@ -1,0 +1,19 @@
+---
+/** A post's topics as small labels in the brand color. Renders nothing without tags. */
+interface Props {
+  tags: string[];
+  class?: string;
+}
+const { tags, class: className = "" } = Astro.props;
+const hasTags = tags.length > 0;
+---
+
+{hasTags && (
+  <ul class:list={["flex flex-wrap gap-2", className]}>
+    {tags.map((tag) => (
+      <li class="rounded-md bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">
+        {tag}
+      </li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,87 @@
+---
+/**
+ * The newest blog posts from src/content/blog/, each a sheet off the notepad:
+ * the pad's binding along the top, the date and author typed under it, the
+ * cover photo clipped on, and a tear-off link to the post. A post without a
+ * cover is a written card, its summary on the pad's ruled lines beside the
+ * margin line. Pass `exclude` (a post's id) under that post. Cards in a row
+ * share their rows, so the photos line up. Renders nothing when there are no
+ * posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo, SectionHeading } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+  /** Leave out the post with this id. */
+  exclude?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.blog.title, intro, ...query } = Astro.props;
+const posts = await getPostViews(await listPosts(query, locale), locale);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li class="row-span-4 grid grid-rows-subgrid gap-y-0 border-2 border-t-8 border-base-content bg-base-100 shadow-[5px_5px_0_0_var(--color-base-300)]">
+            <div class="border-b border-base-content/25 px-4 py-2">
+              <PostMeta post={post} />
+            </div>
+            <div class="px-3 pt-3">
+              {post.cover ? (
+                <Photo
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  class="aspect-4/3 w-full"
+                />
+              ) : (
+                <div class="h-full border border-base-content/30 ruled pl-5 [--rule:2rem]">
+                  <p class="h-full border-l-2 border-primary px-3 pt-9.5 pb-8 text-lg leading-8 text-secondary">
+                    {post.summary}
+                  </p>
+                </div>
+              )}
+            </div>
+            <div class="px-4 pt-4 pb-5">
+              <h3 class="font-display text-2xl">
+                <a href={post.href} class="hover:underline">
+                  {post.title}
+                </a>
+              </h3>
+              {post.cover && (
+                <p class="mt-2 text-base-content/80">{post.summary}</p>
+              )}
+            </div>
+            <p class="px-4 py-3 perforated">
+              <a
+                href={post.href}
+                class="inline-flex items-center gap-2 font-medium hover:underline"
+              >
+                {text.blog.readMore}
+                <Icon name="arrow" size={18} class="text-primary" />
+              </a>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10">
+        <a href={blogHref} class="link font-medium">
+          {text.blog.seeAll}
+        </a>
+      </p>
+    </div>
+  </section>
+)}

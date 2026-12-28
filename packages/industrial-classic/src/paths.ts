@@ -4,7 +4,11 @@ import {
 } from "@sycamore-lab/astro-i18n/server";
 import type { GetStaticPathsResult } from "astro";
 
-import { listProductCategories, listProducts } from "./content/server";
+import {
+  listPosts,
+  listProductCategories,
+  listProducts,
+} from "./content/server";
 
 /** One page per product category, for /products/[category]. */
 export async function getProductCategoryPageStaticPaths(
@@ -24,5 +28,14 @@ export async function getProductPageStaticPaths(
       category: product.data.category,
       product: destructureLocalizedId(product.id).id,
     },
+  }));
+}
+
+/** One page per blog post, for /blog/[slug]. */
+export async function getPostPageStaticPaths(
+  locale: string = defaultLocale,
+): Promise<GetStaticPathsResult> {
+  return (await listPosts({}, locale)).map((post) => ({
+    params: { slug: destructureLocalizedId(post.id).id },
   }));
 }

@@ -5,9 +5,9 @@ import { getPagePath, getText, hasPageContent } from "../../content/server";
 
 /**
  * Navigation: the standard pages, home first. A page that only lists a
- * collection (products, partners, FAQ) is linked once the collection has
+ * collection (products, blog, partners, FAQ) is linked once the collection has
  * entries. `primaryOnly` keeps the ones the header shows (home, products,
- * about, partners, contact); the header's quote button leads to the enquiry
+ * blog, about, partners, contact); the header's quote button leads to the enquiry
  * page.
  */
 export async function getNav(
@@ -47,6 +47,7 @@ const standardPages: {
 }[] = [
   { label: "home", path: "/", primary: true },
   { label: "products", path: "/products", primary: true },
+  { label: "blog", path: "/blog", primary: true },
   { label: "about", path: getPagePath("about"), primary: true },
   { label: "customers", path: getPagePath("customers"), primary: true },
   { label: "faq", path: getPagePath("faq"), primary: false },

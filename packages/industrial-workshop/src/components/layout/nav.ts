@@ -5,9 +5,9 @@ import { getText, hasPageContent } from "../../content/server";
 
 /**
  * Navigation: the standard pages. A page that only lists a collection
- * (products, customers, works, FAQ) is linked once the collection has entries.
- * `primaryOnly` keeps the ones the header shows (products, customers, works,
- * about, contact); the header's quote button leads to the enquiry page.
+ * (products, customers, works, blog, FAQ) is linked once the collection has
+ * entries. `primaryOnly` keeps the ones the header shows (products, customers,
+ * works, about, contact); the header's quote button leads to the enquiry page.
  */
 export async function getNav(
   locale: string = defaultLocale,
@@ -47,6 +47,7 @@ const standardPages: {
   { label: "products", path: "/products", primary: true },
   { label: "customers", path: "/customers", primary: true },
   { label: "works", path: "/works", primary: true },
+  { label: "blog", path: "/blog", primary: false },
   { label: "about", path: "/about", primary: true },
   { label: "faq", path: "/faq", primary: false },
   { label: "contact", path: "/contact", primary: true },

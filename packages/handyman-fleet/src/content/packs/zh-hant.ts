@@ -25,6 +25,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         contact: "預約與聯絡",
         home: "首頁",
         works: "施工紀錄",
+        blog: "部落格",
       },
       main: "主選單",
       footer: "頁尾",
@@ -146,6 +147,14 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       serviceTitle: "這項服務的施工紀錄",
       areaTitle: "這個地區的近期案件",
       play: "播放影片",
+    },
+    blog: {
+      title: "第一線筆記",
+      intro: "技師的實用建議，還有派工中心的最新消息。",
+      seeAll: "查看全部第一線筆記",
+      readMore: "閱讀全文",
+      by: "作者：{author}",
+      more: "更多第一線筆記",
     },
     commercial: {
       accounts: "撥打商業服務專線",

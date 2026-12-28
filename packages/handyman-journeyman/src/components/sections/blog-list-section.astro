@@ -1,0 +1,80 @@
+---
+/**
+ * The blog page: every post in src/content/blog/, newest first, each a sheet
+ * off the notepad with its date and author typed along the top, the title and
+ * summary beside the margin line, its topics as typed labels and a tear-off
+ * link to the post's own page. A post without a cover has its summary written
+ * on ruled lines. Renders nothing when there are no posts.
+ */
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import PostTags from "./post-tags.astro";
+import { getPostViews } from "./post-views";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const posts = (await getPostViews(await listPosts({}, locale), locale)).map(
+  (post) => ({
+    ...post,
+    bodyGrid: post.cover ? "md:grid-cols-[18rem_minmax(0,1fr)] md:gap-10" : "",
+  }),
+);
+const hasPosts = posts.length > 0;
+---
+
+{hasPosts && (
+  <section class="section">
+    <ul class="wrap space-y-10 sm:space-y-14">
+      {posts.map((post) => (
+        <li>
+          <article class="border-2 border-t-8 border-base-content bg-base-100 shadow-[6px_6px_0_0_var(--color-base-300)]">
+            <div class="border-b border-base-content/25 px-4 py-2 sm:px-6">
+              <PostMeta post={post} />
+            </div>
+            <div
+              class:list={[
+                "grid gap-6 px-4 py-6 sm:px-6 sm:py-8",
+                post.bodyGrid,
+              ]}
+            >
+              {post.cover && (
+                <Photo
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  class="aspect-4/3 w-full"
+                />
+              )}
+              <div class="border-l-2 border-primary pl-4 sm:pl-6">
+                <h2 class="font-display text-3xl sm:text-4xl">
+                  <a href={post.href} class="hover:underline">
+                    {post.title}
+                  </a>
+                </h2>
+                {post.cover ? (
+                  <p class="mt-4 max-w-3xl text-lg text-base-content/80">
+                    {post.summary}
+                  </p>
+                ) : (
+                  <p class="mt-2 max-w-3xl ruled pt-9.5 pb-px text-xl leading-8 text-secondary [--rule:2rem]">
+                    {post.summary}
+                  </p>
+                )}
+                <PostTags post={post} class="mt-5" />
+              </div>
+            </div>
+            <p class="px-4 py-3 perforated sm:px-6">
+              <a
+                href={post.href}
+                class="inline-flex items-center gap-2 font-medium hover:underline"
+              >
+                {text.blog.readMore}
+                <Icon name="arrow" size={18} class="text-primary" />
+              </a>
+            </p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

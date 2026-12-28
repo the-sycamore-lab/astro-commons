@@ -13,6 +13,7 @@ export async function pa(locale: string): Promise<LocalePack> {
         products: "ਉਤਪਾਦ",
         customers: "ਗਾਹਕ",
         works: "ਸਾਡਾ ਕੰਮ",
+        blog: "ਫ਼ੈਕਟਰੀ ਦੇ ਨੋਟ",
         about: "ਸਾਡੇ ਬਾਰੇ",
         faq: "ਸਵਾਲ",
         contact: "ਸੰਪਰਕ",
@@ -84,6 +85,15 @@ export async function pa(locale: string): Promise<LocalePack> {
       readStory: "ਕਹਾਣੀ ਪੜ੍ਹੋ",
       productTitle: "ਇਸ ਉਤਪਾਦ ਨਾਲ ਬਣੇ ਕੰਮ",
       play: "ਵੀਡੀਓ ਚਲਾਓ",
+    },
+    blog: {
+      title: "ਫ਼ੈਕਟਰੀ ਤੋਂ ਨੋਟ",
+      intro:
+        "ਕੰਮ ਕਰਦਿਆਂ ਜੋ ਅਸੀਂ ਸਿੱਖਦੇ ਹਾਂ, ਲਿਖ ਕੇ: ਆਰਡਰ ਕਿਵੇਂ ਤਿਆਰ ਕਰਨਾ ਹੈ, ਕੀ ਚੁਣਨਾ ਹੈ, ਅਤੇ ਫ਼ੈਕਟਰੀ ਦੀਆਂ ਖ਼ਬਰਾਂ।",
+      seeAll: "ਸਾਰੇ ਨੋਟ",
+      readMore: "ਨੋਟ ਪੜ੍ਹੋ",
+      by: "ਲੇਖਕ: {author}",
+      more: "ਫ਼ੈਕਟਰੀ ਤੋਂ ਹੋਰ ਨੋਟ",
     },
     stats: {
       title: "ਅੰਕੜਿਆਂ ਵਿੱਚ",
