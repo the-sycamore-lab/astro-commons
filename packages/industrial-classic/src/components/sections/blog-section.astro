@@ -1,0 +1,59 @@
+---
+/**
+ * The newest posts from blog/ as cards, three to a row on wide screens, under
+ * a heading with a button to every post beside it. Pass `exclude` (a post's
+ * id) under that post. Renders nothing when there are no posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listPosts } from "../../content/server";
+import { Icon, SectionHeading } from "../ui";
+import PostCard from "./post-card.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+  /** Leave out the post with this id. */
+  exclude?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const {
+  title = text.blog.title,
+  intro = text.blog.intro,
+  ...query
+} = Astro.props;
+const posts = await getPostViews(await listPosts(query, locale), locale);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro}>
+        <a
+          slot="action"
+          href={blogHref}
+          class="group btn font-bold btn-secondary"
+        >
+          <span>{text.blog.seeAll}</span>
+          <Icon
+            name="arrow"
+            size={16}
+            class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+          />
+        </a>
+      </SectionHeading>
+      <ul class="grid gap-4 md:grid-cols-3 md:gap-6">
+        {posts.map((post) => (
+          <li>
+            <PostCard post={post} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

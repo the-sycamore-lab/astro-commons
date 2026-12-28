@@ -1,0 +1,68 @@
+---
+/**
+ * The blog page: every post in src/content/blog/ down the reading column,
+ * newest first, between dashed rules: its date, author, cover photo, summary
+ * and topics, linking to the post's own page. A post with no cover is a
+ * written note card. Renders nothing when there are no posts.
+ */
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import PostTags from "./post-tags.astro";
+import { getPostViews } from "./post-views";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const posts = (await getPostViews(await listPosts({}, locale), locale)).map(
+  (post) => ({
+    ...post,
+    /** A post with no cover reads as a written note card. */
+    cardClass: post.cover ? "" : "rounded-box bg-base-200 p-7 sm:p-10",
+  }),
+);
+const hasPosts = posts.length > 0;
+---
+
+{hasPosts && (
+  <section class="section pt-0">
+    <div class="wrap">
+      <ul class="border-t border-base-content/20">
+        {posts.map((post) => (
+          <li class="border-b border-dashed border-base-content/20 py-12 last:border-b-0">
+            <article class={post.cardClass}>
+              <PostMeta post={post} />
+              <h2 class="mt-3 font-display text-3xl sm:text-4xl">
+                <a
+                  href={post.href}
+                  class="decoration-accent decoration-2 underline-offset-[0.2em] hover:underline"
+                >
+                  {post.title}
+                </a>
+              </h2>
+              <p class="mt-4 text-xl leading-relaxed text-base-content/75">
+                {post.summary}
+              </p>
+              {post.cover && (
+                <Photo
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  class="mt-6 aspect-3/2 w-full rounded-box"
+                />
+              )}
+              <PostTags post={post} class="mt-6" />
+              <a
+                href={post.href}
+                tabindex="-1"
+                aria-hidden="true"
+                class="mt-5 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+              >
+                {text.blog.readMore}
+                <Icon name="arrow" size={18} />
+              </a>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

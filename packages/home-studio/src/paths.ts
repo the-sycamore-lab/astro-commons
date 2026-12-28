@@ -34,6 +34,15 @@ export async function getGuidePageStaticPaths(
   );
 }
 
+/** One page per Markdown file in blog/. */
+export async function getPostPageStaticPaths(
+  locale: string = defaultLocale,
+): Promise<GetStaticPathsResult> {
+  return getStaticPathFromEntries(
+    await getLocalizedCollection(locale, collectionIds.posts),
+  );
+}
+
 function getStaticPathFromEntries(
   entries: { id: string }[],
 ): GetStaticPathsResult {

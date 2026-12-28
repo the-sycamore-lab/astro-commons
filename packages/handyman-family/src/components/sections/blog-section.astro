@@ -1,0 +1,97 @@
+---
+/**
+ * The newest blog posts from src/content/blog/ as sheets of paper: the cover
+ * photo on top, or, for a post without one, its summary handwritten on ruled
+ * paper. Pass `exclude` (a post's id) under that post. Renders nothing when
+ * there are no posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo, SectionHeading } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+  /** Leave out the post with this id. */
+  exclude?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.blog.title, intro, ...query } = Astro.props;
+const posts = (await getPostViews(await listPosts(query, locale), locale)).map(
+  (post) => ({
+    ...post,
+    /** A post with no cover reads as a handwritten note. */
+    cardClass: post.cover ? "" : "post-note",
+  }),
+);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} />
+      <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li class:list={["post-card flex flex-col paper", post.cardClass]}>
+            {post.cover ? (
+              <div class="p-3 pb-0">
+                <Photo
+                  src={post.cover.src}
+                  alt={post.cover.alt}
+                  class="aspect-4/3 w-full rounded-2xl"
+                />
+              </div>
+            ) : (
+              <div class="flex flex-1 flex-col gap-5 px-6 pt-7">
+                <Icon name="mail" size={30} class="text-primary" />
+                <p class="font-hand text-2xl leading-8">{post.summary}</p>
+              </div>
+            )}
+            <div class="px-6 pt-5 pb-7">
+              <PostMeta post={post} />
+              <h3 class="mt-2 font-display text-2xl">
+                <a
+                  href={post.href}
+                  class="decoration-primary decoration-wavy decoration-2 underline-offset-[0.3em] hover:underline"
+                >
+                  {post.title}
+                </a>
+              </h3>
+              {post.cover && (
+                <p class="mt-3 text-base-content/80">{post.summary}</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-12">
+        <a
+          href={blogHref}
+          class="font-bold underline decoration-primary decoration-wavy underline-offset-4"
+        >
+          {text.blog.seeAll}
+        </a>
+      </p>
+    </div>
+  </section>
+)}
+
+<style>
+  /* Faint ruled lines under the handwriting of a post with no cover. */
+  .post-note {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(2rem - 1px),
+      color-mix(in oklab, var(--color-primary) 14%, transparent)
+        calc(2rem - 1px) 2rem
+    );
+    background-position: 0 1.4rem;
+  }
+</style>

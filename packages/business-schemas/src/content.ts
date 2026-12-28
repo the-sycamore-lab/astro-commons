@@ -3,6 +3,7 @@ export * from "./contact";
 export * from "./credentials";
 export * from "./customer";
 export * from "./hours";
+export * from "./post";
 export * from "./product";
 export * from "./rating";
 export * from "./social";

@@ -13,6 +13,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       links: {
         products: "產品",
         customers: "合作夥伴",
+        blog: "最新消息",
         about: "公司簡介",
         faq: "常見問題",
         contact: "聯絡我們",
@@ -81,6 +82,14 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       intro: "我們合作的部分品牌及機構，由國際品牌到本地老字號。",
       seeAll: "查看全部合作夥伴",
       otherGroup: "其他",
+    },
+    blog: {
+      title: "廠房動態",
+      intro: "來自生產車間的最新消息與實用心得。",
+      seeAll: "全部文章",
+      readMore: "閱讀全文",
+      by: "作者：{author}",
+      more: "更多文章",
     },
     stats: {
       title: "公司概覽",

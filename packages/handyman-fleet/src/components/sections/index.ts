@@ -1,6 +1,8 @@
 export { default as AboutUsSection } from "./about-us-section.astro";
 export { default as AboutUsSectionHeader } from "./about-us-section-header.astro";
 export { default as AreasCoverageSection } from "./areas-coverage-section.astro";
+export { default as BlogListSection } from "./blog-list-section.astro";
+export { default as BlogSection } from "./blog-section.astro";
 export { default as BookingFormCard } from "./booking-form-card.astro";
 export { default as BookingPhoneBlock } from "./booking-phone-block.astro";
 export { default as BookingSection } from "./booking-section.astro";
@@ -22,6 +24,7 @@ export { default as MembershipSection } from "./membership-section.astro";
 export { default as MessageSection } from "./message-section.astro";
 export { default as MessageSectionContainer } from "./message-section-container.astro";
 export { default as PageHeader } from "./page-header.astro";
+export { default as PostArticleSection } from "./post-article-section.astro";
 export { default as PostalCodesSection } from "./postal-codes-section.astro";
 export { default as ProcessSection } from "./process-section.astro";
 export { default as ProseSection } from "./prose-section.astro";

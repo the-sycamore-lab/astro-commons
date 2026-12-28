@@ -1,0 +1,7 @@
+---
+layout: ../../../layouts/post-layout.astro
+---
+
+import { getPostPageStaticPaths } from "@sycamore-lab/astro-industrial-catalog/server";
+
+export const getStaticPaths = () => getPostPageStaticPaths("zh-hans");

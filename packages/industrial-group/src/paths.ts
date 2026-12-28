@@ -1,10 +1,12 @@
 import {
   defaultLocale,
   destructureLocalizedId,
+  getLocalizedCollection,
 } from "@sycamore-lab/astro-i18n/server";
 import type { GetStaticPathsResult } from "astro";
 
 import {
+  collectionIds,
   listIndustries,
   listProductCategories,
   listProducts,
@@ -38,4 +40,13 @@ export async function getIndustryPageStaticPaths(
   return (await listIndustries(locale)).map((industry) => ({
     params: { industry: destructureLocalizedId(industry.id).id },
   }));
+}
+
+/** One page per blog post, for /blog/[slug]. */
+export async function getPostPageStaticPaths(
+  locale: string = defaultLocale,
+): Promise<GetStaticPathsResult> {
+  return (await getLocalizedCollection(locale, collectionIds.posts)).map(
+    (post) => ({ params: { slug: destructureLocalizedId(post.id).id } }),
+  );
 }

@@ -12,6 +12,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       links: {
         products: "产品",
         customers: "合作伙伴",
+        blog: "新闻动态",
         about: "公司简介",
         faq: "常见问题",
         contact: "联系我们",
@@ -80,6 +81,14 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       intro: "我们合作的部分品牌及机构，从国际品牌到本地老字号。",
       seeAll: "查看全部合作伙伴",
       otherGroup: "其他",
+    },
+    blog: {
+      title: "工厂动态",
+      intro: "来自生产车间的最新消息与实用心得。",
+      seeAll: "全部文章",
+      readMore: "阅读全文",
+      by: "作者：{author}",
+      more: "更多文章",
     },
     stats: {
       title: "公司概况",

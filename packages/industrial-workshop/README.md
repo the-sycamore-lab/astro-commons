@@ -7,6 +7,7 @@ A site built with it is a small project that fills in the company's details in Y
 ## What it covers
 
 - **Past works.** A portfolio of jobs, one Markdown file each in `works/`, each optionally linked to the product it made and the customer it was for: photos (before/after pairs included), self-hosted videos and embedded ones (YouTube, Vimeo) that load nothing until played, and written job cards for jobs with no media. `WorksSection` shows them as cards on the home page and, filtered by `product`, on product pages; `WorksListSection` tells each job's story on `/works`.
+- **Blog.** One Markdown file per post in `blog/`, with a title, summary and date, and optionally an author, a cover photo (`image`, or just `imageAlt` for a labelled placeholder until the photo exists) and `tags`, stamped as labels. `BlogSection` shows the newest posts as tickets on the home page and under each post, `BlogListSection` lists them all, numbered, on `/blog`, and `PostArticleSection` is the post's own page at `/blog/<file name>`, with `Article` structured data. With no posts, the section, the pages and every link to them are left out.
 - **Credentials.** `CredentialsSection` stamps the certifications ("ISO 9001:2015") first, then shows years in business, affiliations, export markets, insurance and license, the score on each review platform (Google, Trustpilot, Alibaba…) with stars, review count and a link to the profile, and the company's guarantees, each only when set. Testimonials can carry a rating, source and date. `StatsSection` stamps the company's figures, including counts of its products, customers or works.
 - **Basic info.** Name, phone, fax, email, address with the embedded map, opening hours and social profiles, on the contact page and in the footer, and in the `LocalBusiness` (or `Organization`) structured data of every page.
 - **Calls to action.** The phone leads: the header, the hero and the CTA section put the call button first, and the hero and the CTA follow it with WhatsApp and "Get a quote". `ContactLinks` follows with a button for every other channel `contact` sets: text, WhatsApp (with a prefilled message), Messenger, Instagram, any other platform in `messaging`, and email. Each is left out when its field is unset.
@@ -62,7 +63,7 @@ Each theme file defines daisyUI's `light` and `dark` themes and a headline voice
 
 `industrialWorkshop()` registers Archivo as `--font-brand` (headlines and text) and Martian Mono as `--font-brand-mono` (route-card labels).
 
-**4. Describe the company** in `src/content/en/`: the company's details in `company.yaml`, one Markdown file per entry in `product-categories/`, `products/` and `works/`, and the lists `customers.yaml`, `testimonials.yaml` and `faqs.yaml`. Optional fields can be left out: whatever displays them, from a label to a whole section, is then left out too. In `faqs.yaml`, `order` (a number, default 0) sets where a question sits: lower numbers first, equal numbers in the file's order.
+**4. Describe the company** in `src/content/en/`: the company's details in `company.yaml`, one Markdown file per entry in `product-categories/`, `products/`, `works/` and `blog/`, and the lists `customers.yaml`, `testimonials.yaml` and `faqs.yaml`. Optional fields can be left out: whatever displays them, from a label to a whole section, is then left out too. In `faqs.yaml`, `order` (a number, default 0) sets where a question sits: lower numbers first, equal numbers in the file's order.
 
 ```yaml
 # company.yaml
@@ -263,6 +264,7 @@ type Props = BaseLayoutProps;
 ---
 // src/layouts/home-layout.astro
 import {
+  BlogSection,
   CredentialsSection,
   FaqSection,
   FeaturedProductsSection,
@@ -296,19 +298,20 @@ import Layout from "./layout.astro";
   <CredentialsSection />
   <TestimonialsSection featuredOnly limit={3} />
   <FaqSection homeOnly />
+  <BlogSection limit={3} />
   <CtaSection />
 </Layout>
 ```
 
 The sections read the company's details themselves. Most take `title` and `intro` to override their default wording.
 
-Sections with a single style are imported straight from `@sycamore-lab/astro-industrial-workshop/server`: `PageHeader`, `StatsSection`, `FeaturedProductsSection` (`seeAll={false}` leaves out the link to every product, on the products page itself), `ProductListSection` (a category's products), `ProductDetailSection` (a product page's body), `RelatedProductsSection`, `CustomersListSection` (the customers page), `StrengthsSection`, `EquipmentSection`, `ProcessSection`, `SamplesSection`, `CredentialsSection` (on the home, products, about and contact pages), `TestimonialsSection`, `WorksSection`, `WorksListSection` (the works page), `FaqSection` (`hideHeading` leaves its heading out under a page header that says it), `ContactSection` (the contact page), `EnquirySection` (the enquiry page), `ProseSection` and `MessageSection`. The UI blocks include `CallButton`, `WhatsAppButton`, `EnquireButton` (takes `product` to fill the form), `ContactLinks` (a button per contact channel; takes `title`, `lead`, `exclude` and `buttonClass`), `ProductTicket`, `ProductGallery`, `CustomerTile`, `Stars`, `Logo`, `LogoMark`, `Icon`, `Photo` (a placeholder framed by crop marks until `src` is set) and `WorkMedia`.
+Sections with a single style are imported straight from `@sycamore-lab/astro-industrial-workshop/server`: `PageHeader`, `StatsSection`, `FeaturedProductsSection` (`seeAll={false}` leaves out the link to every product, on the products page itself), `ProductListSection` (a category's products), `ProductDetailSection` (a product page's body), `RelatedProductsSection`, `CustomersListSection` (the customers page), `StrengthsSection`, `EquipmentSection`, `ProcessSection`, `SamplesSection`, `CredentialsSection` (on the home, products, about and contact pages), `TestimonialsSection`, `WorksSection`, `WorksListSection` (the works page), `BlogSection` (takes `limit`, and `exclude` to leave out the post it sits under), `BlogListSection` (the blog page), `PostArticleSection` (a post's page, with its own breadcrumb and H1), `FaqSection` (`hideHeading` leaves its heading out under a page header that says it), `ContactSection` (the contact page), `EnquirySection` (the enquiry page), `ProseSection` and `MessageSection`. The UI blocks include `CallButton`, `WhatsAppButton`, `EnquireButton` (takes `product` to fill the form), `ContactLinks` (a button per contact channel; takes `title`, `lead`, `exclude` and `buttonClass`), `ProductTicket`, `ProductGallery`, `CustomerTile`, `Stars`, `Logo`, `LogoMark`, `Icon`, `Photo` (a placeholder framed by crop marks until `src` is set) and `WorkMedia`.
 
-Pages read their data with `listProductCategories`, `listProducts`, `listRelatedProducts`, `getProductPath`, `listCustomers`, `listWorks`, `listStats`, `listTestimonials` and `getText`. `getProductCategoryPageStaticPaths` and `getProductPageStaticPaths` give `products/[category]/index.mdx` and `products/[category]/[product].mdx` their paths. Content paths to files in `public/` (logos, photos, videos, downloads) follow a sub-path `base` through `getPublicUrl`.
+Pages read their data with `listProductCategories`, `listProducts`, `listRelatedProducts`, `getProductPath`, `listCustomers`, `listWorks`, `listPosts`, `listStats`, `listTestimonials` and `getText`. `getProductCategoryPageStaticPaths` and `getProductPageStaticPaths` give `products/[category]/index.mdx` and `products/[category]/[product].mdx` their paths, and `getPostPageStaticPaths` gives `blog/[slug].mdx` its own. Content paths to files in `public/` (logos, photos, videos, downloads) follow a sub-path `base` through `getPublicUrl`.
 
-The header, footer and buttons link to the standard pages: `/products`, `/customers`, `/works`, `/about`, `/faq`, `/contact`, `/enquiry` and `/privacy`, plus `/thanks` for the enquiry form. A site keeps a page file for each.
+The header, footer and buttons link to the standard pages: `/products`, `/customers`, `/works`, `/blog`, `/about`, `/faq`, `/contact`, `/enquiry` and `/privacy`, plus `/thanks` for the enquiry form. A site keeps a page file for each.
 
-A page that only lists a collection follows the content: while the collection is empty for a locale, the links to the page go, the page isn't built (a 404 on the dev server) and the sitemap leaves it out. That covers `/products` (`products/`), `/customers` (`customers.yaml`), `/works` (`works/`) and `/faq` (`faqs.yaml`). So a client with no FAQs empties `faqs.yaml` to `[]` and leaves `src/pages/faq.md` alone. `/enquiry` follows `company.yaml` the same way: it goes when the form has nowhere to send and `contact` sets no other channel. Keep a collection filled or empty in every locale together, since the language switcher and the hreflang links expect each page in every locale.
+A page that only lists a collection follows the content: while the collection is empty for a locale, the links to the page go, the page isn't built (a 404 on the dev server) and the sitemap leaves it out. That covers `/products` (`products/`), `/customers` (`customers.yaml`), `/works` (`works/`), `/blog` (`blog/`) and `/faq` (`faqs.yaml`). So a client with no FAQs empties `faqs.yaml` to `[]` and leaves `src/pages/faq.md` alone. `/enquiry` follows `company.yaml` the same way: it goes when the form has nowhere to send and `contact` sets no other channel. Keep a collection filled or empty in every locale together, since the language switcher and the hreflang links expect each page in every locale.
 
 ## Enquiry emails
 

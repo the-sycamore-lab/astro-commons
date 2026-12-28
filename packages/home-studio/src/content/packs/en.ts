@@ -19,6 +19,7 @@ export async function en(locale: string): Promise<LocalePack> {
         book: "Book a call",
         home: "Home",
         works: "Work",
+        blog: "Blog",
       },
       main: "Main",
       footer: "Footer",
@@ -92,6 +93,15 @@ export async function en(locale: string): Promise<LocalePack> {
       readStory: "Read the project",
       serviceTitle: "Projects like this",
       play: "Play video",
+    },
+    blog: {
+      title: "Notes from the studio",
+      intro:
+        "What we’re building, what we’ve learned and the odd opinion, written by the people who do the work.",
+      seeAll: "All posts",
+      readMore: "Read the post",
+      by: "By {author}",
+      more: "More notes from the studio",
     },
     process: {
       title: "How we work",

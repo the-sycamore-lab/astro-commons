@@ -1,0 +1,89 @@
+---
+/**
+ * A post's page, laid out like a product's: the breadcrumb, then the date and
+ * author, the title (the page's H1), the summary, the topics stamped as
+ * labels, the cover photo when it has one, and the article under a heavy
+ * rule. Emits Article structured data (and, through the breadcrumb,
+ * BreadcrumbList).
+ */
+import {
+  getArticleJsonLd,
+  getBusinessId,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { collectionIds } from "../../content/server";
+import { getText } from "../../content/server";
+import { Breadcrumbs, getPublicUrl, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  post: CollectionEntry<typeof collectionIds.posts>;
+}
+const { post: entry } = Astro.props;
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const [post] = await getPostViews([entry], locale);
+const { Content } = await render(entry);
+const hasTags = post.tags.length > 0;
+const crumbs = [
+  { label: text.nav.links.blog, href: getRelativeLocaleUrl(locale, "/blog") },
+  { label: post.title },
+];
+const absoluteBase = Astro.site ?? Astro.url;
+const article = {
+  ...getArticleJsonLd({
+    headline: post.title,
+    description: post.summary,
+    url: new URL(post.href, absoluteBase).href,
+    image:
+      entry.data.image &&
+      new URL(getPublicUrl(entry.data.image), absoluteBase).href,
+    locale,
+    businessId: getBusinessId(Astro.site),
+  }),
+  datePublished: entry.data.date.toISOString(),
+};
+---
+
+<section class="wrap pt-6 pb-16 sm:pt-10 sm:pb-20">
+  <Breadcrumbs items={crumbs} />
+  <article class="mt-8">
+    <header>
+      <PostMeta post={post} />
+      <h1 class="mt-3 max-w-4xl font-display text-4xl sm:text-6xl">
+        {post.title}
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-base-content/80 sm:text-xl">
+        {post.summary}
+      </p>
+      {hasTags && (
+        <ul class="mt-7 flex flex-wrap gap-3">
+          {post.tags.map((tag) => (
+            <li class="stamp px-2 py-0.5 label-mono font-semibold">{tag}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+    {post.cover && (
+      <div class="mt-10 max-w-4xl ticket p-3">
+        <Photo
+          src={post.cover.src}
+          alt={post.cover.alt}
+          class="aspect-video w-full"
+          priority
+        />
+      </div>
+    )}
+    <div class="mt-10 border-t-[3px] border-base-content pt-8">
+      <div class="prose-workshop max-w-2xl text-lg">
+        <Content />
+      </div>
+    </div>
+  </article>
+  <JsonLd data={article} />
+</section>

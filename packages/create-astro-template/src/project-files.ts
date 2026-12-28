@@ -218,7 +218,7 @@ node_modules/
 function formatReadme({ name, theme, locales, blank }: CreateOptions): string {
   const languages = locales.map((locale) => `\`${locale}\``).join(", ");
   const start = blank
-    ? "The project starts as a copy of the demo with the company name set, and with what the demo makes up about its company emptied: reviews, team, specials, past works and the story on the about page. Their pages still build, but most of their sections keep a heading over an empty list: fill each one in, or take its sections out of the layouts in `src/layouts/` until you do. Everything else is still the demo's: contact details, site, services, wording and photos."
+    ? "The project starts as a copy of the demo with the company name set, and with what the demo makes up about its company emptied: reviews, team, specials, past works, blog posts and the story on the about page. Their pages still build, but most of their sections keep a heading over an empty list: fill each one in, or take its sections out of the layouts in `src/layouts/` until you do. Everything else is still the demo's: contact details, site, services, wording and photos."
     : "The project starts as a copy of the demo with the company name set. Everything else is still the demo's: contact details, site, reviews, team, wording and photos.";
   return `# ${name}
 
@@ -259,7 +259,7 @@ function formatFieldDocs(library: string): string {
 Each field of a content file is documented beside its schema, in two packages under \`node_modules/\`:
 
 - \`${library}\`, in \`src/content/schemas.ts\`: the company's own fields and every other collection (services, reviews…), and in \`src/content/text-schema.ts\`: the wording keys of \`text.yaml\`.
-- \`@sycamore-lab/astro-business-schemas\`, in \`src/\`: the fields most businesses share. \`contact.ts\` and \`address.ts\` for \`contact\` and its \`address\`, \`rating.ts\` for \`ratings\`, \`credentials.ts\` for \`credentials\`, \`hours.ts\` for \`hours\`, \`social.ts\` for \`social\`, and \`work.ts\` for the files in \`works/\`.
+- \`@sycamore-lab/astro-business-schemas\`, in \`src/\`: the fields most businesses share. \`contact.ts\` and \`address.ts\` for \`contact\` and its \`address\`, \`rating.ts\` for \`ratings\`, \`credentials.ts\` for \`credentials\`, \`hours.ts\` for \`hours\`, \`social.ts\` for \`social\`, \`work.ts\` for the files in \`works/\`, and \`post.ts\` for the blog posts in \`blog/\`.
 `;
 }
 
@@ -269,7 +269,7 @@ const removalGuide = `## Removing a page
 2. Delete its layout in \`src/layouts/\`, unless another page uses it.
 3. Remove what links to it. The library's header and footer always link to the standard pages, and some sections end in a "see all" link to one, so a deleted page leaves links that lead to the 404 page. Search the built site for them: \`npm run build\`, then \`grep -rl 'href="/<page>' dist\`. Take the sections that link to it out of the layouts in \`src/layouts/\`. A header or footer has no setting for its links: the theme has to be changed, or the page kept.
 
-The works page is the exception: the navigation links to it only while \`src/content/<locale>/works/\` holds a file.
+The works page and the blog are the exception: the navigation links to each only while \`src/content/<locale>/works/\` or \`src/content/<locale>/blog/\` holds a file.
 
 ## Removing a language
 

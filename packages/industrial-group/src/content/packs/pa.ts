@@ -19,6 +19,7 @@ export async function pa(locale: string): Promise<LocalePack> {
         quality: "ਗੁਣਵੱਤਾ",
         customers: "ਗਾਹਕ",
         works: "ਕੇਸ ਸਟੱਡੀਆਂ",
+        blog: "ਨੋਟ",
         about: "ਸਾਡੇ ਬਾਰੇ",
         faq: "ਸਵਾਲ",
         contact: "ਸੰਪਰਕ",
@@ -94,6 +95,15 @@ export async function pa(locale: string): Promise<LocalePack> {
       readStory: "ਕੇਸ ਸਟੱਡੀ ਪੜ੍ਹੋ",
       productTitle: "ਇਹ ਉਤਪਾਦ ਕਿੱਥੇ ਕੰਮ ਕਰ ਰਿਹਾ ਹੈ",
       play: "ਵੀਡੀਓ ਚਲਾਓ",
+    },
+    blog: {
+      title: "ਪਲਾਂਟਾਂ ਤੋਂ ਨੋਟ",
+      intro:
+        "ਸਾਡੇ ਇੰਜੀਨੀਅਰਾਂ ਅਤੇ ਸੇਲਜ਼ ਦਫ਼ਤਰਾਂ ਨੇ ਲਾਈਨ ਅਤੇ ਟੈਸਟ ਬੈਂਚ ’ਤੇ ਜੋ ਸਿੱਖਿਆ, ਉਹ ਸਾਡੇ ਪੁਰਜ਼ੇ ਚੁਣਨ ਅਤੇ ਖਰੀਦਣ ਵਾਲਿਆਂ ਲਈ ਲਿਖਿਆ ਹੈ।",
+      seeAll: "ਸਾਰੇ ਨੋਟ",
+      readMore: "ਨੋਟ ਪੜ੍ਹੋ",
+      by: "ਲੇਖਕ: {author}",
+      more: "ਹੋਰ ਨੋਟ",
     },
     stats: {
       title: "ਅੰਕੜਿਆਂ ਵਿੱਚ",

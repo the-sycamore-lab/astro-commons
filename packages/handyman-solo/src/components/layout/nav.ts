@@ -6,7 +6,7 @@ import { getText, hasPageContent } from "../../content/server";
 /**
  * Navigation: the standard pages. `primaryOnly` keeps the few a one-person
  * site leads with (services, about, reviews, contact), for the header. A page
- * that only lists a collection (services, works, reviews, service areas,
+ * that only lists a collection (services, works, blog, reviews, service areas,
  * specials, FAQ) is linked once the collection has entries.
  */
 export async function getNav(
@@ -46,6 +46,7 @@ const standardPages: {
 }[] = [
   { label: "services", path: "/services", primary: true },
   { label: "works", path: "/works", primary: false },
+  { label: "blog", path: "/blog", primary: false },
   { label: "about", path: "/about", primary: true },
   { label: "reviews", path: "/reviews", primary: true },
   { label: "serviceAreas", path: "/service-areas", primary: false },

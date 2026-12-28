@@ -26,7 +26,7 @@ This repository is an [Nx](https://nx.dev) monorepo on npm workspaces. Everythin
 | `@sycamore-lab/astro-singleton-loader`     | `singleton-loader`       | `singleton()`, a content loader that reads one YAML file as a single entry                                                                                                                                                                                                                                                              |
 | `@sycamore-lab/astro-page-layout`          | `page-layout`            | `unpackPageLayoutProps`, for a layout to take its props from a Markdown page's frontmatter or an MDX page                                                                                                                                                                                                                               |
 | `@sycamore-lab/astro-cloudflare-404-pages` | `cloudflare-404-pages`   | `cloudflare404Pages()`, for sites hosted on Cloudflare: writes a 404 page in a folder (`src/pages/es/404.astro`) to `es/404.html`, where Cloudflare looks for the 404 page of URLs under `/es/`                                                                                                                                         |
-| `@sycamore-lab/astro-business-schemas`     | `business-schemas`       | Zod schemas for the facts most business sites hold (`contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`, `workSchema`, `ratingsSchema`, `credentialsSchema`) and `listContactLinks`                                                                                                                                         |
+| `@sycamore-lab/astro-business-schemas`     | `business-schemas`       | Zod schemas for the facts most business sites hold (`contactSchema`, `addressSchema`, `hoursSchema`, `socialSchema`, `workSchema`, `postSchema`, `ratingsSchema`, `credentialsSchema`) and `listContactLinks`                                                                                                                           |
 | `@sycamore-lab/create-astro-template`      | `create-astro-template`  | `npm init @sycamore-lab/astro-template`: clones this repository and copies a demo as a client project, given the theme and the client's name                                                                                                                                                                                            |
 
 Every `handyman-*` and `industrial-*` library, and `home-studio`, depends on `i18n`, `component-variation`, `color-mode`, `web3-forms`, `seo`, `singleton-loader`, `page-layout` and `business-schemas`. Those eight are template-agnostic: they know nothing about the template libraries or each other, and can be used by any Astro site.
@@ -43,6 +43,8 @@ Every `handyman-*` template library targets handyman and plumbing businesses and
 | Family practice               | `handyman-heritage`   | Sign-painter craft: seal, price board, generations timeline, signed guarantee | `bottle-green`, `oxblood`        | Brandt & Daughters Plumbing, Milwaukee     |
 | Solo practice                 | `handyman-solo`       | First person: portrait intro, price ranges, text-me call to action            | `ocotillo`, `porchlight`         | Dana Reyes Plumbing, Tucson                |
 | Solo practice                 | `handyman-journeyman` | Work order: job-ticket form, rate card, punch-list reviews, what I don't do   | `carbon`, `blueprint`            | Mike Kowalski Home Repair, Pittsburgh      |
+
+Every theme, in all three families, also has a blog: one Markdown file per post in `src/content/<locale>/blog/` (`postSchema` from `business-schemas`), shown as a section on the home page, a list at `/blog` and a page per post. It follows the content like every other collection: with no posts in a locale, the section, the pages and the links to them are left out.
 
 `home-studio` has the same technical shape for a different kind of business: a small service studio, such as a web agency or a marketing or business consultancy. Its `homeStudio()` integration and collections cover services, use cases (restaurants, booking systems), client guides (buying a domain, getting listed on maps), testimonials, a project enquiry form and a `/book` page for a scheduler. Its look is monochrome, with a landing page built around the studio's SVG logo, in two themes: `graphite` (default) and `paper`. Like the handyman libraries, it ships the five wording packs, and its demo, Halden Studio, Portland, is in all five languages. See [its README](packages/home-studio/README.md).
 
@@ -181,7 +183,7 @@ Inside a package, a folder whose code all runs in one place has an `index.ts` ba
 `integrations: [handymanCorp()]` is all a client's `astro.config.mjs` needs. It adds:
 
 - Tailwind, MDX (for `[slug]` pages) and the sitemap, which leaves out the quote form's `/thanks` page and any page that wasn't built
-- A middleware that leaves out a page that only lists a collection (`/faq`, `/service-areas`, `/works`…) while that collection is empty: no file in the build, a 404 on the dev server
+- A middleware that leaves out a page that only lists a collection (`/faq`, `/service-areas`, `/works`, `/blog`…) while that collection is empty: no file in the build, a 404 on the dev server
 - The brand font, Archivo, as `--font-brand`
 - `i18nConfig()`, `seoConfig()`, `colorModeConfig()`, `variantSwitcher()` and `web3Forms()` from the child packages
 - A single English locale when the config has no `i18n`, because `astro:i18n` needs one
@@ -198,7 +200,7 @@ Component names end with their type: page sections end in `Section` (`ReviewsSpo
 - **Run by the developer.** You set up and maintain each client site. Clients don't edit content themselves.
 - **One company per build.** A build produces a single static site for a single business.
 - **Multi-page.** The demo has a home page, a services overview and a page per service, a service-areas overview and a page per area, specials, reviews, about, FAQ, contact, privacy, a thanks page for the quote form, and a 404.
-- **Optional by default.** Optional fields in `company.yaml` can be deleted; whatever displays them (a badge, a button, a whole section) is then left out. The same goes for a collection: with no FAQs, service areas, works, reviews or specials, the sections that show them, the page that lists them and every link to that page are left out.
+- **Optional by default.** Optional fields in `company.yaml` can be deleted; whatever displays them (a badge, a button, a whole section) is then left out. The same goes for a collection: with no FAQs, service areas, works, blog posts, reviews or specials, the sections that show them, the page that lists them and every link to that page are left out.
 
 What the library covers:
 

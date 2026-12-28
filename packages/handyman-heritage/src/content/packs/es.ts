@@ -28,6 +28,7 @@ export async function es(locale: string): Promise<LocalePack> {
       links: {
         services: "Servicios",
         works: "Trabajos realizados",
+        blog: "Notas del taller",
         specials: "Ofertas",
         serviceAreas: "Zonas de servicio",
         reviews: "Reseñas",
@@ -145,6 +146,15 @@ export async function es(locale: string): Promise<LocalePack> {
       serviceTitle: "Trabajos como este, de nuestro libro",
       areaTitle: "Trabajos que hicimos cerca",
       play: "Reproducir video",
+    },
+    blog: {
+      title: "Notas del taller",
+      intro:
+        "Lo que la familia ha aprendido en sótanos ajenos, anotado entre un trabajo y otro.",
+      seeAll: "Leer todas las notas del taller",
+      readMore: "Leer la nota",
+      by: "Por {author}",
+      more: "Más notas del taller",
     },
     cta: {
       signboard: {

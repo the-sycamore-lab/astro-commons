@@ -31,6 +31,7 @@ export async function en(locale: string): Promise<LocalePack> {
         contact: "Contact",
         home: "Home",
         works: "Past jobs",
+        blog: "Notebook",
       },
       main: "Main",
       footer: "Footer",
@@ -131,6 +132,15 @@ export async function en(locale: string): Promise<LocalePack> {
       serviceTitle: "Jobs like this I’ve done",
       areaTitle: "Jobs I’ve done nearby",
       play: "Play video",
+    },
+    blog: {
+      title: "From my notebook",
+      intro:
+        "Tips and things I’ve learned on the job, written down between visits.",
+      seeAll: "See the whole notebook",
+      readMore: "Read the note",
+      by: "Written by {author}",
+      more: "More from my notebook",
     },
     reviews: {
       leave: "Leave me a review",

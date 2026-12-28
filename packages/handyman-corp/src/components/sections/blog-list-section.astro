@@ -1,0 +1,61 @@
+---
+/**
+ * The blog page: every post in src/content/blog/, newest first, with its date,
+ * author, summary and topics, linking to the post's own page. Renders nothing
+ * when there are no posts.
+ */
+import { getText, listPosts } from "../../content/server";
+import { Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const posts = (await getPostViews(await listPosts({}, locale), locale)).map(
+  (post) => ({ ...post, hasTags: post.tags.length > 0 }),
+);
+const hasPosts = posts.length > 0;
+---
+
+{hasPosts && (
+  <section class="section">
+    <ul class="wrap space-y-12">
+      {posts.map((post) => (
+        <li>
+          <article class="grid gap-6 border-b border-base-300 pb-12 md:grid-cols-[18rem_1fr] md:gap-10">
+            {post.cover && (
+              <Photo
+                src={post.cover.src}
+                alt={post.cover.alt}
+                class="aspect-4/3 w-full rounded-box"
+              />
+            )}
+            <div class:list={[!post.cover && "md:col-span-2"]}>
+              <PostMeta post={post} />
+              <h2 class="mt-2 font-display text-3xl sm:text-4xl">
+                <a href={post.href} class="hover:underline">
+                  {post.title}
+                </a>
+              </h2>
+              <p class="mt-4 max-w-3xl text-lg text-base-content/80">
+                {post.summary}
+              </p>
+              {post.hasTags && (
+                <ul class="mt-4 flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <li class="badge badge-ghost">{tag}</li>
+                  ))}
+                </ul>
+              )}
+              <p class="mt-5">
+                <a href={post.href} class="link font-semibold">
+                  {text.blog.readMore}
+                </a>
+              </p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

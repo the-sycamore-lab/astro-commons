@@ -1,0 +1,26 @@
+---
+/** A post's date and, when it names one, its author in the family's handwriting. */
+import { Icon } from "../ui";
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  class?: string;
+}
+const { post, class: className = "" } = Astro.props;
+---
+
+<ul
+  class:list={[
+    "flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-base-content/75",
+    className,
+  ]}
+>
+  <li class="flex items-center gap-1.5">
+    <Icon name="calendar" size={16} class="text-secondary" />
+    <time datetime={post.dateTime}>{post.dateLabel}</time>
+  </li>
+  {post.byline && (
+    <li class="font-hand text-lg leading-6 text-base-content">{post.byline}</li>
+  )}
+</ul>

@@ -1,0 +1,66 @@
+---
+/**
+ * Body of a post's page, set as a sheet of the report: the date, author and
+ * topics in the first columns under a rule in the ink, and beside them the
+ * cover photo (when the post has one) over the article in the narrative
+ * serif. Emits Article structured data.
+ */
+import {
+  getArticleJsonLd,
+  getBusinessId,
+  JsonLd,
+} from "@sycamore-lab/astro-seo/server";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+import type { collectionIds } from "../../content/server";
+import { getPublicUrl, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  post: CollectionEntry<typeof collectionIds.posts>;
+}
+const { post: entry } = Astro.props;
+const locale = Astro.currentLocale!;
+const [post] = await getPostViews([entry], locale);
+const { Content } = await render(entry);
+const absoluteBase = Astro.site ?? Astro.url;
+const article = {
+  ...getArticleJsonLd({
+    headline: post.title,
+    description: post.summary,
+    url: new URL(Astro.url.pathname, absoluteBase).href,
+    image:
+      entry.data.image &&
+      new URL(getPublicUrl(entry.data.image), absoluteBase).href,
+    locale,
+    businessId: getBusinessId(Astro.site),
+  }),
+  datePublished: entry.data.date.toISOString(),
+};
+---
+
+<section class="wrap pb-16 sm:pb-24">
+  <article class="report-grid gap-y-8 border-t border-base-content pt-6">
+    <PostMeta
+      post={post}
+      showTags
+      class="col-span-4 content-start lg:col-span-3 lg:flex-col"
+    />
+    <div class="col-span-4 lg:col-span-8 lg:col-start-5">
+      {post.cover && (
+        <Photo
+          src={post.cover.src}
+          alt={post.cover.alt}
+          class="mb-10 aspect-16/10 w-full rounded-box"
+          priority
+        />
+      )}
+      <div class="prose-report max-w-2xl text-lg">
+        <Content />
+      </div>
+    </div>
+  </article>
+  <JsonLd data={article} />
+</section>

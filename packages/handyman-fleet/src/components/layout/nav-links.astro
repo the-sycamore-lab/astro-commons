@@ -10,7 +10,7 @@ interface Props {
 const { class: className = "", skipServices = false } = Astro.props;
 const locale = Astro.currentLocale;
 const text = await getText(locale);
-const nav = await getNav(locale);
+const nav = await getNav(locale, { headerOnly: true });
 const path = Astro.url.pathname;
 const links = nav
   .filter((item) => !(skipServices && item.path === "/services"))

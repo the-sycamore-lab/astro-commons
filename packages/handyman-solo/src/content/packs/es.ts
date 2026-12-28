@@ -27,6 +27,7 @@ export async function es(locale: string): Promise<LocalePack> {
         contact: "Contacto",
         home: "Inicio",
         works: "Trabajos",
+        blog: "Blog",
       },
       main: "Principal",
       footer: "Pie de página",
@@ -126,6 +127,15 @@ export async function es(locale: string): Promise<LocalePack> {
       serviceTitle: "Trabajos como este que he hecho",
       areaTitle: "Trabajos que hice cerca",
       play: "Reproducir video",
+    },
+    blog: {
+      title: "De mi cuaderno",
+      intro:
+        "Cosas que termino explicando en los trabajos, puestas por escrito para que las tenga antes de necesitarme.",
+      seeAll: "Todo lo que he escrito",
+      readMore: "Leer el resto",
+      by: "Escrito por {author}",
+      more: "Más de mi cuaderno",
     },
     reviews: {
       title: "En sus palabras",

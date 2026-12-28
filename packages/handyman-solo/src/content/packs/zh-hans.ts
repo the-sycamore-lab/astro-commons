@@ -30,6 +30,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         contact: "联系我",
         home: "首页",
         works: "做过的活",
+        blog: "博客",
       },
       main: "主导航",
       footer: "页脚",
@@ -128,6 +129,14 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       serviceTitle: "我做过的类似的活",
       areaTitle: "我在附近做过的活",
       play: "播放视频",
+    },
+    blog: {
+      title: "我的笔记本",
+      intro: "干活时我常跟客户讲的那些事，写下来，让你在需要找我之前就能用上。",
+      seeAll: "看我写的全部文章",
+      readMore: "读完全文",
+      by: "作者：{author}",
+      more: "笔记本里的其他文章",
     },
     reviews: {
       title: "客户怎么说",

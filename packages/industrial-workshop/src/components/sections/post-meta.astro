@@ -1,0 +1,22 @@
+---
+/** A post's date and, when it names one, its author, as small mono labels. */
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  class?: string;
+}
+const { post, class: className = "" } = Astro.props;
+---
+
+<ul
+  class:list={[
+    "flex flex-wrap gap-x-5 gap-y-1.5 label-mono text-base-content/75",
+    className,
+  ]}
+>
+  <li>
+    <time datetime={post.dateTime}>{post.dateLabel}</time>
+  </li>
+  {post.byline && <li>{post.byline}</li>}
+</ul>

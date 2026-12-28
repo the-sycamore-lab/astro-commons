@@ -1,6 +1,7 @@
 ---
 import type { PageLayoutProps } from "@sycamore-lab/astro-industrial-group/server";
 import {
+  BlogSection,
   CredentialsSection,
   DistributorsSection,
   DownloadsSection,
@@ -49,5 +50,6 @@ const props = unpackPageLayoutProps(Astro.props);
   <DownloadsSection />
   <DistributorsSection regions={2} seeAll />
   <FaqSection homeOnly />
+  <BlogSection limit={3} />
   <CtaSection />
 </Layout>

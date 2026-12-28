@@ -1,5 +1,7 @@
 import { z } from "astro/zod";
 
+import { blogTextSchema } from "./blog-text-schema";
+
 /**
  * The wording the library's components use: interface labels, headings and
  * button text, and the copy each company words differently. Lives in
@@ -16,6 +18,7 @@ export const textSchema = z.object({
         .object({
           products: z.string().optional(),
           customers: z.string().optional(),
+          blog: z.string().optional(),
           about: z.string().optional(),
           faq: z.string().optional(),
           contact: z.string().optional(),
@@ -128,6 +131,8 @@ export const textSchema = z.object({
       otherGroup: z.string().optional(),
     })
     .optional(),
+  /** The posts in blog/. */
+  blog: blogTextSchema.optional(),
   /** Over company.stats, for screen readers. */
   stats: z
     .object({

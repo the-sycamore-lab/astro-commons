@@ -1,0 +1,67 @@
+---
+/**
+ * A post's card, linking to its page: a white card with the cover photo
+ * (which grows a little on hover; the labelled placeholder while the post has
+ * only `imageAlt`), the date and author, the title and the summary. A post
+ * without a cover is a written card instead: no image box, on the brand tint,
+ * with the title and summary set larger.
+ */
+import { getText } from "../../content/server";
+import { Icon, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  /** The title's heading level: h3 under a section's heading, h2 on its own. */
+  as?: "h2" | "h3";
+}
+const { post, as: Tag = "h3" } = Astro.props;
+const text = await getText(Astro.currentLocale);
+const panelClass = post.cover ? "card-panel" : "brand-tint shadow-xs";
+const bodyClass = post.cover ? "p-5" : "p-6 md:p-8";
+const titleClass = post.cover ? "text-lg font-bold" : "text-2xl font-display";
+const summaryClass = post.cover
+  ? "line-clamp-3 text-sm text-base-content/75"
+  : "text-lg text-base-content/85";
+---
+
+<article
+  class:list={[
+    "group relative flex h-full flex-col overflow-hidden transition-shadow hover:shadow-lg",
+    panelClass,
+  ]}
+>
+  {post.cover && (
+    <div class="aspect-10/7 overflow-hidden bg-base-200">
+      <Photo
+        src={post.cover.src}
+        alt={post.cover.alt}
+        class="size-full transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+      />
+    </div>
+  )}
+  <div class:list={["flex grow flex-col", bodyClass]}>
+    <PostMeta post={post} />
+    <Tag class:list={["mt-3 text-balance", titleClass]}>
+      <a
+        href={post.href}
+        class="group-hover:text-accent after:absolute after:inset-0"
+      >
+        {post.title}
+      </a>
+    </Tag>
+    <p class:list={["mt-2 text-pretty", summaryClass]}>{post.summary}</p>
+    <p
+      class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-accent"
+      aria-hidden="true"
+    >
+      {text.blog.readMore}
+      <Icon
+        name="arrow"
+        size={16}
+        class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+      />
+    </p>
+  </div>
+</article>

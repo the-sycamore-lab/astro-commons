@@ -13,4 +13,5 @@ export const collectionIds = {
   team: "team",
   specials: "specials",
   works: "works",
+  posts: "posts",
 } as const;

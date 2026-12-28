@@ -8,6 +8,7 @@
  */
 import {
   defaultLocale,
+  destructureLocalizedId,
   getLocalizedCollection,
   getLocalizedEntry,
 } from "@sycamore-lab/astro-i18n/server";
@@ -187,6 +188,22 @@ export async function getWorksCoverImage(
 }
 
 export type WorksCoverImage = { src: string; alt: string };
+
+/** Blog posts, newest first. `exclude` leaves out one post, by its id without locale. */
+export async function listPosts(
+  { limit, exclude }: PostsQuery = {},
+  locale: string = defaultLocale,
+): Promise<CollectionEntry<typeof collectionIds.posts>[]> {
+  const list = (await getLocalizedCollection(locale, collectionIds.posts))
+    .filter((post) => destructureLocalizedId(post.id).id !== exclude)
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return limit ? list.slice(0, limit) : list;
+}
+
+export type PostsQuery = {
+  limit?: number;
+  exclude?: string;
+};
 
 /**
  * The pack with a site's overrides over it, group by group: overriding one key

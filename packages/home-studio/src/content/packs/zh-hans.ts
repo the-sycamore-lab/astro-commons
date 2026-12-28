@@ -19,6 +19,7 @@ export async function zhHans(locale: string): Promise<LocalePack> {
         book: "预约通话",
         home: "首页",
         works: "作品",
+        blog: "博客",
       },
       main: "主导航",
       footer: "页脚",
@@ -90,6 +91,15 @@ export async function zhHans(locale: string): Promise<LocalePack> {
       readStory: "阅读项目详情",
       serviceTitle: "类似的项目",
       play: "播放视频",
+    },
+    blog: {
+      title: "工作室手记",
+      intro:
+        "我们正在做什么、学到了什么，偶尔也说说自己的看法，都由动手做事的人来写。",
+      seeAll: "全部文章",
+      readMore: "阅读全文",
+      by: "作者：{author}",
+      more: "更多工作室手记",
     },
     process: {
       title: "我们的工作方式",

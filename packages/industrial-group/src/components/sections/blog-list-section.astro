@@ -1,0 +1,70 @@
+---
+/**
+ * The blog page: every post in src/content/blog/, newest first, as the rows
+ * of a ruled index. The date, author and topics sit in the first columns, the
+ * title and summary in the reading column, and the cover photo (when the post
+ * has one) on the right; without it the text takes that room. Each row links
+ * to the post's own page. Renders nothing when there are no posts.
+ */
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const posts = (await getPostViews(await listPosts({}, locale), locale)).map(
+  (post) => ({
+    ...post,
+    textClass: post.cover
+      ? "col-span-4 lg:col-span-5 lg:col-start-4"
+      : "col-span-4 lg:col-span-9 lg:col-start-4",
+  }),
+);
+const hasPosts = posts.length > 0;
+---
+
+{hasPosts && (
+  <section class="wrap pb-24">
+    <ul class="border-b hairline">
+      {posts.map((post) => (
+        <li>
+          <article class="group relative report-grid gap-y-5 border-t border-base-content pt-6 pb-10 sm:pb-14">
+            <PostMeta
+              post={post}
+              showTags
+              class="col-span-4 content-start lg:col-span-3 lg:flex-col"
+            />
+            <div class={post.textClass}>
+              <h2 class="max-w-2xl font-display text-3xl sm:text-4xl">
+                <a
+                  href={post.href}
+                  class="group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 after:absolute after:inset-0"
+                >
+                  {post.title}
+                </a>
+              </h2>
+              <p class="mt-4 max-w-2xl font-narrative text-lg text-base-content/80">
+                {post.summary}
+              </p>
+              <span
+                class="mt-5 inline-flex items-center gap-2 font-medium"
+                aria-hidden="true"
+              >
+                {text.blog.readMore}
+                <Icon name="arrow" size={18} />
+              </span>
+            </div>
+            {post.cover && (
+              <Photo
+                src={post.cover.src}
+                alt={post.cover.alt}
+                class="col-span-4 aspect-16/10 w-full rounded-box lg:col-start-9"
+              />
+            )}
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

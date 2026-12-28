@@ -21,6 +21,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       links: {
         services: "服務項目",
         works: "施工實例",
+        blog: "店裡手記",
         specials: "優惠活動",
         serviceAreas: "服務地區",
         reviews: "顧客評價",
@@ -134,6 +135,14 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       serviceTitle: "類似的施工實例",
       areaTitle: "附近的施工實例",
       play: "播放影片",
+    },
+    blog: {
+      title: "店裡手記",
+      intro: "我們一家在別人家地下室裡學到的經驗，趁工作的空檔記了下來。",
+      seeAll: "閱讀全部手記",
+      readMore: "閱讀這篇手記",
+      by: "作者：{author}",
+      more: "更多店裡手記",
     },
     cta: {
       signboard: {

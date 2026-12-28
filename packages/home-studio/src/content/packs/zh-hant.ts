@@ -19,6 +19,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         book: "預約通話",
         home: "首頁",
         works: "作品",
+        blog: "部落格",
       },
       main: "主選單",
       footer: "頁尾",
@@ -91,6 +92,15 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       readStory: "閱讀專案經過",
       serviceTitle: "類似的專案",
       play: "播放影片",
+    },
+    blog: {
+      title: "工作室手記",
+      intro:
+        "我們正在做什麼、學到了什麼，偶爾也談談自己的看法，都由實際動手的人來寫。",
+      seeAll: "所有文章",
+      readMore: "閱讀全文",
+      by: "作者：{author}",
+      more: "更多工作室手記",
     },
     process: {
       title: "我們的合作方式",

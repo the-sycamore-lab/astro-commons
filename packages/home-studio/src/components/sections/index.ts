@@ -1,6 +1,8 @@
 export { default as AddressBlock } from "./address-block.astro";
 export { default as AppointmentSection } from "./appointment-section.astro";
 export { default as AppointmentSectionContainer } from "./appointment-section-container.astro";
+export { default as BlogListSection } from "./blog-list-section.astro";
+export { default as BlogSection } from "./blog-section.astro";
 export { default as BookCallCard } from "./book-call-card.astro";
 export { default as CallDurationLine } from "./call-duration-line.astro";
 export { default as CallStepsList } from "./call-steps-list.astro";
@@ -18,6 +20,7 @@ export { default as MessageSection } from "./message-section.astro";
 export { default as MessageSectionContainer } from "./message-section-container.astro";
 export { default as PageHeader } from "./page-header.astro";
 export { default as PhoneBlock } from "./phone-block.astro";
+export { default as PostArticleSection } from "./post-article-section.astro";
 export { default as PrinciplesSection } from "./principles-section.astro";
 export { default as ProcessSection } from "./process-section.astro";
 export { default as ProseSection } from "./prose-section.astro";

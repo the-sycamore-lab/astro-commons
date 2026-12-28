@@ -1,4 +1,6 @@
 export { default as AddressBlock } from "./address-block.astro";
+export { default as BlogListSection } from "./blog-list-section.astro";
+export { default as BlogSection } from "./blog-section.astro";
 export { default as ContactSection } from "./contact-section.astro";
 export { default as ContactSectionContainer } from "./contact-section-container.astro";
 export { default as CredentialsSection } from "./credentials-section.astro";
@@ -15,6 +17,7 @@ export { default as MessageSection } from "./message-section.astro";
 export { default as MessageSectionContainer } from "./message-section-container.astro";
 export { default as PageHeader } from "./page-header.astro";
 export { default as PhoneBlock } from "./phone-block.astro";
+export { default as PostArticleSection } from "./post-article-section.astro";
 export { default as ProcessSection } from "./process-section.astro";
 export { default as ProseSection } from "./prose-section.astro";
 export { default as SamplesSection } from "./samples-section.astro";

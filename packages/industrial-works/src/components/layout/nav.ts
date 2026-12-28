@@ -5,7 +5,7 @@ import { getText, hasPageContent } from "../../content/server";
 
 /**
  * Navigation: the standard pages. A page that only lists a collection
- * (capabilities, products, customers, works, FAQ) is linked once the
+ * (capabilities, products, customers, works, blog, FAQ) is linked once the
  * collection has entries, the quality page once there are certificates or
  * inspection methods. `primaryOnly` keeps the ones the header shows
  * (capabilities, parts, quality, projects, about, contact); the header's quote
@@ -51,6 +51,7 @@ const standardPages: {
   { label: "quality", path: "/quality", primary: true },
   { label: "works", path: "/works", primary: true },
   { label: "customers", path: "/customers", primary: false },
+  { label: "blog", path: "/blog", primary: false },
   { label: "about", path: "/about", primary: true },
   { label: "faq", path: "/faq", primary: false },
   { label: "contact", path: "/contact", primary: true },

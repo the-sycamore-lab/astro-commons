@@ -5,18 +5,22 @@ import { getText, hasPageContent } from "../../content/server";
 
 /**
  * Main navigation: the standard pages. A page that only lists a collection
- * (services, works, specials, service areas, reviews, FAQ) is linked once the
- * collection has entries.
+ * (services, works, specials, service areas, reviews, blog, FAQ) is linked
+ * once the collection has entries. `headerOnly` leaves out the blog, which the
+ * desktop header has no room for: the mobile menu and the footer link it.
  */
 export async function getNav(
   locale: string = defaultLocale,
+  { headerOnly = false }: { headerOnly?: boolean } = {},
 ): Promise<NavItem[]> {
   const text = await getText(locale);
   const pages = await Promise.all(
-    standardPages.map(async (page) => ({
-      ...page,
-      hasContent: await hasPageContent(page.path, locale),
-    })),
+    standardPages
+      .filter((page) => !headerOnly || page.path !== "/blog")
+      .map(async (page) => ({
+        ...page,
+        hasContent: await hasPageContent(page.path, locale),
+      })),
   );
   return pages
     .filter((page) => page.hasContent)
@@ -44,6 +48,7 @@ const standardPages: {
   { label: "specials", path: "/specials" },
   { label: "serviceAreas", path: "/service-areas" },
   { label: "reviews", path: "/reviews" },
+  { label: "blog", path: "/blog" },
   { label: "about", path: "/about" },
   { label: "faq", path: "/faq" },
   { label: "contact", path: "/contact" },

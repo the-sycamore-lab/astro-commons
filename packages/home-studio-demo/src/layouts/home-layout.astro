@@ -1,6 +1,7 @@
 ---
 import type { PageLayoutProps } from "@sycamore-lab/astro-home-studio/server";
 import {
+  BlogSection,
   ClientsSection,
   CredentialsSection,
   FaqSection,
@@ -38,5 +39,6 @@ const props = unpackPageLayoutProps(Astro.props);
   <TestimonialsSection featuredOnly limit={2} />
   <GuidesSection limit={3} seeAll />
   <FaqSection homeOnly />
+  <BlogSection limit={3} />
   <CtaSection />
 </Layout>

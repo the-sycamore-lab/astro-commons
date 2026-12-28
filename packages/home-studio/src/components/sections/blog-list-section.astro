@@ -1,0 +1,63 @@
+---
+/**
+ * The blog page: every post in src/content/blog/, newest first, as rows
+ * between hairlines with the date and author in the margin, then the title,
+ * summary and topics, and the cover photo when the post has one. Each row
+ * links to the post's own page. Renders nothing when there are no posts.
+ */
+import { getText, listPosts } from "../../content/server";
+import { Photo } from "../ui";
+import PostMeta from "./post-meta.astro";
+import PostTags from "./post-tags.astro";
+import { getPostViews } from "./post-views";
+
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const posts = (await getPostViews(await listPosts({}, locale), locale)).map(
+  (post) => ({
+    ...post,
+    columns: post.cover ? "md:grid-cols-[minmax(0,1fr)_18rem] md:gap-12" : "",
+  }),
+);
+const hasPosts = posts.length > 0;
+---
+
+{hasPosts && (
+  <section class="wrap pb-24">
+    <ul class="border-t hairline">
+      {posts.map((post) => (
+        <li class="grid gap-6 border-b hairline py-10 sm:py-14 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
+          <PostMeta post={post} class="lg:flex-col" />
+          <article
+            class:list={[
+              "relative grid min-w-0 items-start gap-8",
+              post.columns,
+            ]}
+          >
+            {post.cover && (
+              <Photo
+                src={post.cover.src}
+                alt={post.cover.alt}
+                class="aspect-3/2 w-full rounded-box md:order-last"
+              />
+            )}
+            <div>
+              <h2 class="max-w-2xl font-display text-3xl sm:text-4xl">
+                <a href={post.href} class="after:absolute after:inset-0">
+                  {post.title}
+                </a>
+              </h2>
+              <p class="mt-4 max-w-2xl text-lg text-base-content/70">
+                {post.summary}
+              </p>
+              <PostTags post={post} class="mt-6" />
+              <span class="mt-6 inline-block font-medium" aria-hidden="true">
+                {text.blog.readMore} →
+              </span>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

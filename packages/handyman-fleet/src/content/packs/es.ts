@@ -25,6 +25,7 @@ export async function es(locale: string): Promise<LocalePack> {
         contact: "Reservar y contacto",
         home: "Inicio",
         works: "Registro de trabajos",
+        blog: "Blog",
       },
       main: "Principal",
       footer: "Pie de página",
@@ -148,6 +149,14 @@ export async function es(locale: string): Promise<LocalePack> {
       serviceTitle: "Trabajos registrados de este servicio",
       areaTitle: "Trabajos recientes en esta zona",
       play: "Reproducir video",
+    },
+    blog: {
+      title: "Notas de campo",
+      intro: "Consejos de nuestros técnicos y novedades del despacho.",
+      seeAll: "Leer todas las notas de campo",
+      readMore: "Leer la nota",
+      by: "Por {author}",
+      more: "Más notas de campo",
     },
     commercial: {
       accounts: "Llamar al despacho comercial",

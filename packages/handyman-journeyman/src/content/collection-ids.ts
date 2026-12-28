@@ -12,4 +12,5 @@ export const collectionIds = {
   faqs: "faqs",
   specials: "specials",
   works: "works",
+  posts: "posts",
 } as const;

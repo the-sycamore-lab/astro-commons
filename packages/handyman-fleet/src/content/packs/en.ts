@@ -28,6 +28,7 @@ export async function en(locale: string): Promise<LocalePack> {
         contact: "Book & contact",
         home: "Home",
         works: "Job log",
+        blog: "Blog",
       },
       main: "Main",
       footer: "Footer",
@@ -149,6 +150,14 @@ export async function en(locale: string): Promise<LocalePack> {
       serviceTitle: "Logged jobs for this service",
       areaTitle: "Recent jobs in this area",
       play: "Play video",
+    },
+    blog: {
+      title: "Notes from the field",
+      intro: "Advice from our technicians and news from the dispatch desk.",
+      seeAll: "Read all the field notes",
+      readMore: "Read the note",
+      by: "Filed by {author}",
+      more: "More notes from the field",
     },
     commercial: {
       accounts: "Call the commercial desk",

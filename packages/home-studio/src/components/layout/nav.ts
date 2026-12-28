@@ -5,8 +5,8 @@ import { getText, hasPageContent } from "../../content/server";
 
 /**
  * Navigation: the standard pages. A page that only lists a collection
- * (services, works, use cases, guides, FAQ) is linked once the collection has
- * entries, and /book once there is a way to arrange a call.
+ * (services, works, use cases, guides, blog, FAQ) is linked once the collection
+ * has entries, and /book once there is a way to arrange a call.
  * `primaryOnly` keeps the ones the header shows (services, works, use cases,
  * guides, about, contact); /book has its own button.
  */
@@ -49,6 +49,7 @@ const standardPages: {
   { label: "works", path: "/works", primary: true },
   { label: "useCases", path: "/use-cases", primary: true },
   { label: "guides", path: "/guides", primary: true },
+  { label: "blog", path: "/blog", primary: false },
   { label: "about", path: "/about", primary: true },
   { label: "faq", path: "/faq", primary: false },
   { label: "contact", path: "/contact", primary: true },

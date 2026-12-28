@@ -28,6 +28,7 @@ export async function pa(locale: string): Promise<LocalePack> {
       links: {
         services: "ਸੇਵਾਵਾਂ",
         works: "ਕੀਤੇ ਕੰਮ",
+        blog: "ਦੁਕਾਨ ਦੇ ਨੋਟ",
         specials: "ਖ਼ਾਸ ਪੇਸ਼ਕਸ਼ਾਂ",
         serviceAreas: "ਸੇਵਾ ਖੇਤਰ",
         reviews: "ਸਮੀਖਿਆਵਾਂ",
@@ -144,6 +145,15 @@ export async function pa(locale: string): Promise<LocalePack> {
       serviceTitle: "ਇਸ ਵਰਗੇ ਕੰਮ, ਸਾਡੀ ਵਹੀ ਵਿੱਚੋਂ",
       areaTitle: "ਨੇੜੇ ਕੀਤੇ ਕੰਮ",
       play: "ਵੀਡੀਓ ਚਲਾਓ",
+    },
+    blog: {
+      title: "ਦੁਕਾਨ ਤੋਂ ਕੁਝ ਨੋਟ",
+      intro:
+        "ਜੋ ਕੁਝ ਪਰਿਵਾਰ ਨੇ ਲੋਕਾਂ ਦੀਆਂ ਬੇਸਮੈਂਟਾਂ ਵਿੱਚ ਸਿੱਖਿਆ, ਕੰਮਾਂ ਦੇ ਵਿਚਕਾਰ ਲਿਖਿਆ ਹੋਇਆ।",
+      seeAll: "ਦੁਕਾਨ ਦੇ ਸਾਰੇ ਨੋਟ ਪੜ੍ਹੋ",
+      readMore: "ਨੋਟ ਪੜ੍ਹੋ",
+      by: "ਲੇਖਕ: {author}",
+      more: "ਦੁਕਾਨ ਤੋਂ ਹੋਰ ਨੋਟ",
     },
     cta: {
       signboard: {

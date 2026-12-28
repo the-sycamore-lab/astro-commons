@@ -1,0 +1,81 @@
+---
+/**
+ * The newest blog posts from src/content/blog/ as notices under a double rule:
+ * the cover photo, or, for a post without one, its summary lettered on a
+ * brass-ruled card. Pass `exclude` (a post's id) under that post. Renders
+ * nothing when there are no posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listPosts } from "../../content/server";
+import { Icon, Ornament, Photo, SectionHeading } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+  /** Leave out the post with this id. */
+  exclude?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.blog.title, intro, ...query } = Astro.props;
+const posts = await getPostViews(await listPosts(query, locale), locale);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro} align="center" />
+      <ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li class="flex flex-col border-t-4 border-double border-base-content/50 pt-4">
+            <PostMeta post={post} />
+            {post.cover ? (
+              <Photo
+                src={post.cover.src}
+                alt={post.cover.alt}
+                class="mt-4 aspect-4/3 w-full"
+              />
+            ) : (
+              <div class="mt-4 flex aspect-4/3 w-full flex-col items-center justify-center gap-5 bg-base-200 p-8 text-center framed">
+                <Ornament class="w-32 text-secondary" />
+                <p class="font-display text-xl leading-snug italic">
+                  {post.summary}
+                </p>
+              </div>
+            )}
+            <h3 class="mt-5 font-display text-2xl">
+              <a href={post.href} class="hover:underline">
+                {post.title}
+              </a>
+            </h3>
+            {post.cover && (
+              <p class="mt-3 text-base-content/80">{post.summary}</p>
+            )}
+            <a
+              href={post.href}
+              class="mt-auto inline-flex items-center gap-2 pt-4 smallcaps text-primary underline decoration-secondary underline-offset-4"
+            >
+              {text.blog.readMore}
+              <Icon name="arrow" size={16} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Ornament class="mx-auto mt-12 max-w-xs text-secondary" />
+      <p class="mt-6 text-center">
+        <a
+          href={blogHref}
+          class="text-xl smallcaps text-primary underline decoration-secondary underline-offset-4"
+        >
+          {text.blog.seeAll}
+        </a>
+      </p>
+    </div>
+  </section>
+)}

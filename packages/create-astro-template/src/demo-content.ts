@@ -38,7 +38,7 @@ export async function keepLocales(
 
 /**
  * Empties what a demo makes up about its company and a client has to earn or write: reviews, the team,
- * specials, past works and the about page's story, and the industrial demos' customers, distributors, plants,
+ * specials, past works, blog posts and the about page's story, and the industrial demos' customers, distributors, plants,
  * capabilities and company facts: figures, certificates, equipment, testing,
  * history, sales contacts, downloads, photos and commitments. What every site needs stays as an
  * example to write over: contact details, services and wording, and the
@@ -51,7 +51,7 @@ export async function emptyMadeUpContent(target: string): Promise<void> {
   await Promise.all([
     ...content.map(async (file) => {
       const [, collection] = path.relative(contentDir, file).split(path.sep);
-      if (collection === "works") {
+      if (madeUpFolders.has(collection ?? "")) {
         await rm(file);
       } else if (madeUpLists.has(collection ?? "")) {
         await editFile(file, emptyYamlList);
@@ -67,7 +67,10 @@ export async function emptyMadeUpContent(target: string): Promise<void> {
 
 const aboutPages: ReadonlySet<string> = new Set(["about.md", "about.mdx"]);
 
-/** The collections held as one YAML list per language. `works` is a folder of Markdown files. */
+/** The collections held as a folder of Markdown files per language. */
+const madeUpFolders: ReadonlySet<string> = new Set(["blog", "works"]);
+
+/** The collections held as one YAML list per language. */
 const madeUpLists: ReadonlySet<string> = new Set([
   "capabilities.yaml",
   "customers.yaml",

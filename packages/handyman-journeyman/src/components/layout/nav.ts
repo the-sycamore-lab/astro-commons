@@ -5,7 +5,7 @@ import { getText, hasPageContent } from "../../content/server";
 
 /**
  * Main navigation: the standard pages. A page that only lists a collection
- * (services, works, specials, service areas, reviews, FAQ) is linked once the
+ * (services, works, specials, service areas, reviews, blog, FAQ) is linked once the
  * collection has entries.
  */
 export async function getNav(
@@ -44,6 +44,7 @@ const standardPages: {
   { label: "specials", path: "/specials" },
   { label: "serviceAreas", path: "/service-areas" },
   { label: "reviews", path: "/reviews" },
+  { label: "blog", path: "/blog" },
   { label: "about", path: "/about" },
   { label: "faq", path: "/faq" },
   { label: "contact", path: "/contact" },

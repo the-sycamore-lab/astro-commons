@@ -1,0 +1,35 @@
+---
+/** For each locale's blog/[slug].mdx: one page per post in blog/. */
+import {
+  BlogSection,
+  collectionIds,
+  getLocalizedEntry,
+  getText,
+  PostArticleSection,
+} from "@sycamore-lab/astro-industrial-workshop/server";
+import type { MDXLayoutProps } from "astro";
+
+import { CtaSection } from "../config";
+import Layout from "./layout.astro";
+
+type Props = MDXLayoutProps<Record<string, never>>;
+const locale = Astro.currentLocale!;
+const post = await getLocalizedEntry(
+  locale,
+  collectionIds.posts,
+  Astro.params.slug!,
+);
+const { title, summary, image, imageAlt } = post.data;
+const text = await getText(locale);
+---
+
+<Layout title={title} description={summary} image={image} imageAlt={imageAlt}>
+  <PostArticleSection post={post} />
+  <BlogSection
+    exclude={Astro.params.slug}
+    title={text.blog.more}
+    intro=""
+    limit={3}
+  />
+  <CtaSection />
+</Layout>

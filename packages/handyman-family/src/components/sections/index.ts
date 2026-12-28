@@ -1,4 +1,6 @@
 export { default as AreasListSection } from "./areas-list-section.astro";
+export { default as BlogListSection } from "./blog-list-section.astro";
+export { default as BlogSection } from "./blog-section.astro";
 export { default as CommunitySection } from "./community-section.astro";
 export { default as ContactFormCard } from "./contact-form-card.astro";
 export { default as ContactHoursBlock } from "./contact-hours-block.astro";
@@ -13,6 +15,7 @@ export { default as HomeLinkLine } from "./home-link-line.astro";
 export { default as MessageSection } from "./message-section.astro";
 export { default as MessageSectionContainer } from "./message-section-container.astro";
 export { default as PageHeader } from "./page-header.astro";
+export { default as PostArticleSection } from "./post-article-section.astro";
 export { default as PostalCodesSection } from "./postal-codes-section.astro";
 export { default as PricingSection } from "./pricing-section.astro";
 export { default as PromisesSection } from "./promises-section.astro";

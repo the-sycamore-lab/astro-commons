@@ -20,6 +20,7 @@ export async function zhHant(locale: string): Promise<LocalePack> {
         quality: "品質",
         customers: "客戶",
         works: "案例",
+        blog: "札記",
         about: "關於我們",
         faq: "常見問題",
         contact: "聯絡我們",
@@ -94,6 +95,15 @@ export async function zhHant(locale: string): Promise<LocalePack> {
       readStory: "閱讀案例",
       productTitle: "此產品的應用案例",
       play: "播放影片",
+    },
+    blog: {
+      title: "工廠札記",
+      intro:
+        "我們的工程師與業務據點在生產線和試驗台上累積的經驗，寫給選用和採購我們零件的人。",
+      seeAll: "全部札記",
+      readMore: "閱讀全文",
+      by: "作者：{author}",
+      more: "更多札記",
     },
     stats: {
       title: "數字一覽",

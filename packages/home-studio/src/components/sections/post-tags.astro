@@ -1,0 +1,20 @@
+---
+/** A post's topics as outlined mono labels. Renders nothing without tags. */
+import type { PostView } from "./post-views";
+
+interface Props {
+  post: PostView;
+  class?: string;
+}
+const { post, class: className = "" } = Astro.props;
+---
+
+{post.hasTags && (
+  <ul class:list={["flex flex-wrap gap-2", className]}>
+    {post.tags.map((tag) => (
+      <li class="rounded-field border hairline px-2.5 py-1 label-mono text-base-content/70">
+        {tag}
+      </li>
+    ))}
+  </ul>
+)}

@@ -16,6 +16,7 @@ export async function es(locale: string): Promise<LocalePack> {
         quality: "Calidad",
         customers: "Clientes",
         works: "Proyectos",
+        blog: "Notas del taller",
         about: "Nosotros",
         faq: "Preguntas",
         contact: "Contacto",
@@ -108,6 +109,15 @@ export async function es(locale: string): Promise<LocalePack> {
       readStory: "Leer el proyecto",
       productTitle: "Proyectos con esta pieza",
       play: "Reproducir video",
+    },
+    blog: {
+      title: "Notas desde el taller",
+      intro:
+        "Lo que vamos aprendiendo en las máquinas, contado por quienes las operan.",
+      seeAll: "Todas las notas",
+      readMore: "Leer la nota",
+      by: "Por {author}",
+      more: "Más notas del taller",
     },
     stats: {
       title: "En cifras",

@@ -12,7 +12,10 @@
  * shares can be in a file at the same path outside the locale folders
  * (src/content/company.yaml): each locale's entry is merged over it.
  */
-import { workSchema } from "@sycamore-lab/astro-business-schemas/content";
+import {
+  postSchema,
+  workSchema,
+} from "@sycamore-lab/astro-business-schemas/content";
 import { localizedFile, localizedGlob } from "@sycamore-lab/astro-i18n/content";
 import { defineCollection } from "astro:content";
 
@@ -62,5 +65,11 @@ export const collections = {
   [collectionIds.works]: defineCollection({
     loader: localizedGlob({ base: "works", pattern: "**/*.md" }),
     schema: workSchema,
+  }),
+  // One Markdown file per blog post in blog/, the article as its body. The file
+  // name is the post's address: blog/fixed-prices.md is /blog/fixed-prices.
+  [collectionIds.posts]: defineCollection({
+    loader: localizedGlob({ base: "blog", pattern: "**/*.md" }),
+    schema: postSchema,
   }),
 };

@@ -13,6 +13,7 @@ export async function es(locale: string): Promise<LocalePack> {
       links: {
         products: "Productos",
         customers: "Clientes",
+        blog: "Noticias",
         about: "Nosotros",
         faq: "Preguntas frecuentes",
         contact: "Contacto",
@@ -87,6 +88,14 @@ export async function es(locale: string): Promise<LocalePack> {
         "Algunas de las marcas y organizaciones con las que trabajamos, desde nombres internacionales hasta favoritos locales.",
       seeAll: "Ver todos los clientes",
       otherGroup: "Y también",
+    },
+    blog: {
+      title: "Noticias de la fábrica",
+      intro: "Novedades y notas prácticas de nuestra planta de producción.",
+      seeAll: "Todas las noticias",
+      readMore: "Leer el artículo",
+      by: "Por {author}",
+      more: "Más noticias",
     },
     stats: {
       title: "Datos clave",

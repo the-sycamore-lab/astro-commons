@@ -1,0 +1,77 @@
+---
+/**
+ * The newest blog posts from src/content/blog/ as notes on the board: the
+ * cover photo, or the summary set large as a written note for a post without
+ * one, then the date, author and title. Pass `exclude` (a post's id) under
+ * that post. Renders nothing when there are no posts to show.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { getText, listPosts } from "../../content/server";
+import { Icon, Photo, SectionHeading } from "../ui";
+import PostMeta from "./post-meta.astro";
+import { getPostViews } from "./post-views";
+
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+  /** Leave out the post with this id. */
+  exclude?: string;
+}
+const locale = Astro.currentLocale!;
+const text = await getText(locale);
+const { title = text.blog.title, intro, ...query } = Astro.props;
+const posts = await getPostViews(await listPosts(query, locale), locale);
+const hasPosts = posts.length > 0;
+const blogHref = getRelativeLocaleUrl(locale, "/blog");
+---
+
+{hasPosts && (
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title={title} intro={intro}>
+        <a href={blogHref} class="mt-3 inline-block link font-semibold">
+          {text.blog.seeAll}
+        </a>
+      </SectionHeading>
+      <ul class="board sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li class="flex flex-col bg-base-100">
+            {post.cover ? (
+              <Photo
+                src={post.cover.src}
+                alt={post.cover.alt}
+                class="aspect-video w-full"
+              />
+            ) : (
+              <div class="flex aspect-video flex-col justify-center border-b border-base-300 bg-base-200 p-5 sm:p-6">
+                <p class="border-l-4 border-primary pl-4 font-display text-2xl">
+                  {post.summary}
+                </p>
+              </div>
+            )}
+            <div class="flex flex-1 flex-col gap-2 p-5 sm:p-6">
+              <PostMeta post={post} class="text-sm" />
+              <h3 class="font-display text-2xl">
+                <a href={post.href} class="hover:underline">
+                  {post.title}
+                </a>
+              </h3>
+              {post.cover && <p class="text-base-content/80">{post.summary}</p>}
+              <p class="mt-auto border-t border-base-300 pt-3">
+                <a
+                  href={post.href}
+                  class="inline-flex link items-center gap-1.5 text-sm font-semibold"
+                >
+                  {text.blog.readMore}
+                  <Icon name="arrow" size={16} />
+                </a>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
