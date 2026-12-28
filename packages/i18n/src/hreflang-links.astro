@@ -1,7 +1,8 @@
 ---
 /**
  * <head> links to the current page in the site's other locales. 404 and 500
- * pages get none; every other page exists in every locale (see hasAlternates).
+ * pages get none, a locale's own (`/es/404`) included; every other page exists
+ * in every locale (see hasAlternates).
  */
 import { getRelativeLocaleUrl } from "astro:i18n";
 

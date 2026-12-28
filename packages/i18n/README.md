@@ -123,7 +123,7 @@ fillWording(text.reviewCount, { count: (3260).toLocaleString(locale) }); // "3,2
 
 ## Pages in every locale
 
-Each page has a file per locale: `src/pages/about.astro` and `src/pages/es/about.astro`. The integration fails the build when a page is missing from a locale, and the dev server warns. The 404 and 500 pages are left out, since Astro serves them once for the whole site.
+Each page has a file per locale: `src/pages/about.astro` and `src/pages/es/about.astro`. The integration fails the build when a page is missing from a locale, and the dev server warns. The 404 and 500 pages are left out: `src/pages/404.astro` is the whole site's, and a locale may have its own, `src/pages/es/404.astro`, without the other locales having one. Astro's dev server answers `/es/no-such-page` with the locale's 404 page when there is one, and the site's otherwise. A built site does so only when its host is given the page where it looks for it, which [`@sycamore-lab/astro-cloudflare-404-pages`](../cloudflare-404-pages) does for Cloudflare.
 
 Add hreflang links to your layout's `<head>`. They need `site` in your Astro config:
 
