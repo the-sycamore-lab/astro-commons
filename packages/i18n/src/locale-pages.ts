@@ -1,7 +1,13 @@
 import type { AstroConfig, IntegrationResolvedRoute } from "astro";
 
-/** Pages Astro serves once for the whole site, so they belong to no locale. */
-export const localeNeutralRoutes = ["/404", "/500"];
+/**
+ * Whether the route pattern is a 404 or 500 page: the site's (`/404`) or one
+ * locale's (`/es/404`). The site's belongs to no locale, and a locale may go
+ * without its own, as Astro then serves the site's.
+ */
+export function isErrorPage(pattern: string, locales: string[]): boolean {
+  return errorPaths.includes(splitLocale(pattern, locales, "").path);
+}
 
 /**
  * The URL patterns of pages in src/pages/ that exist in some locales but not
@@ -23,7 +29,7 @@ export function findMissingPages(
       (route) =>
         route.type === "page" &&
         route.origin === "project" &&
-        !localeNeutralRoutes.includes(route.pattern),
+        !isErrorPage(route.pattern, locales),
     )
     .forEach((route) => {
       const { locale, path } = splitLocale(
@@ -46,6 +52,8 @@ export function findMissingPages(
       ),
   );
 }
+
+const errorPaths = ["/404", "/500"];
 
 function splitLocale(
   pattern: string,

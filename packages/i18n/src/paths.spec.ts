@@ -72,8 +72,8 @@ describe("hasAlternates", () => {
     },
   );
 
-  it.each(["/404", "/500"])(
-    "is false for %s, which belongs to no locale",
+  it.each(["/404", "/500", "/es/404", "/french/500"])(
+    "is false for %s, which no other locale has to have",
     (routePattern) => {
       expect(hasAlternates(routePattern)).toBe(false);
     },

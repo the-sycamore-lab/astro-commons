@@ -1,7 +1,7 @@
 import type { AstroConfig, IntegrationResolvedRoute } from "astro";
 import { describe, expect, it } from "vitest";
 
-import { findMissingPages } from "./locale-pages";
+import { findMissingPages, isErrorPage } from "./locale-pages";
 
 describe("findMissingPages", () => {
   it("finds nothing when every page exists in every locale", () => {
@@ -100,6 +100,26 @@ describe("findMissingPages", () => {
     },
   );
 
+  it("ignores a 404 or 500 page that only some locales have", () => {
+    const routes = pages("/404", "/es/404", "/es/500", "/about", "/es/about");
+    const config = i18n({ locales: ["en", "es", "fr"] });
+
+    expect(findMissingPages(routes, config)).toEqual(["/fr/about"]);
+  });
+
+  it("ignores the 404 page of a prefixed default locale", () => {
+    const routes = pages("/404", "/en/404", "/en", "/es");
+    const config = i18n({ prefixDefaultLocale: true });
+
+    expect(findMissingPages(routes, config)).toEqual([]);
+  });
+
+  it("finds a page under a 404 page", () => {
+    const routes = pages("/es/404/help");
+
+    expect(findMissingPages(routes, i18n())).toEqual(["/404/help"]);
+  });
+
   it.each(["endpoint", "redirect", "fallback"] as const)(
     "ignores a route of type %s",
     (type) => {
@@ -115,6 +135,24 @@ describe("findMissingPages", () => {
       const routes = [route({ pattern: "/about", origin })];
 
       expect(findMissingPages(routes, i18n())).toEqual([]);
+    },
+  );
+});
+
+describe("isErrorPage", () => {
+  const locales = ["en", "es", "pt-BR", "french"];
+
+  it.each(["/404", "/500", "/es/404", "/es/500", "/pt-br/404", "/french/404"])(
+    "is true for %s",
+    (pattern) => {
+      expect(isErrorPage(pattern, locales)).toBe(true);
+    },
+  );
+
+  it.each(["/", "/es", "/about", "/es/about", "/es/404/help", "/docs/404"])(
+    "is false for %s",
+    (pattern) => {
+      expect(isErrorPage(pattern, locales)).toBe(false);
     },
   );
 });
